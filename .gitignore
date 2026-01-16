@@ -52,3 +52,6 @@ result-*
 /run/secrets/
 secrets.yaml
 secrets.yml
+
+
+/inspiration/
