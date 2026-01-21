@@ -28,8 +28,8 @@
           pname = "j12zdotcom";
           version = "1.0.0";
           src = ./.;
-          # Hash mis à jour le 2026-01-21 pour les pages test SSR
-          hash = "sha256-+y/RrQWMkIZNGb7ZR9RC7iyZxKLuW6j/Gre3l+Ky6CI=";
+          # Hash mis à jour le 2026-01-21 pour les pages test SSR (Linux x86_64)
+          hash = "sha256-tEvlYkHoSmWAOZNvm/0nwqjFNztWLVq8RMFYWFUgSFE=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
