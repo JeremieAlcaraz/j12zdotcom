@@ -28,8 +28,8 @@
           pname = "j12zdotcom";
           version = "1.0.0";
           src = ./.;
-          # ← Laisse vide, on le remplit après un 1er build (Nix affichera "got: sha256-...")
-          hash = "sha256-aN7Q6+w0W2zhPl39TVIvc6xsqK27+Kx+x4oKWw0p7ko=";
+          # Hash mis à jour le 2026-01-21 pour les pages test SSR
+          hash = "sha256-+y/RrQWMkIZNGb7ZR9RC7iyZxKLuW6j/Gre3l+Ky6CI=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
