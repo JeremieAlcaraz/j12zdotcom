@@ -71,12 +71,23 @@
           installPhase = ''
             set -eux
             mkdir -p "$out"
+
+            # Copier le build
             if [ -d "dist" ]; then
               cp -r dist/* "$out/"
             else
               echo "Error: dist directory not found"
               exit 1
             fi
+
+            # Installer les dépendances de production uniquement pour le runtime SSR
+            export HOME=$TMPDIR
+            export PNPM_HOME=$TMPDIR/.pnpm-home
+            export NODE_ENV=production
+            pnpm install --prod --offline --frozen-lockfile
+
+            # Copier node_modules de production
+            cp -r node_modules "$out/"
           '';
 
           meta = with pkgs.lib; {
