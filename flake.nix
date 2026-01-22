@@ -55,7 +55,7 @@
           SHARP_IGNORE_GLOBAL_LIBVIPS = "0";
 
           buildPhase = ''
-            set -eux
+            set -ex
             export HOME=$TMPDIR
             export PNPM_HOME=$TMPDIR/.pnpm-home
 
@@ -69,7 +69,7 @@
           '';
 
           installPhase = ''
-            set -eux
+            set -ex
             mkdir -p "$out"
 
             # Copier le build
