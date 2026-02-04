@@ -24,7 +24,7 @@
  * </BaseCard>
  * ```
  */
-import type { JSX } from 'astro/jsx-runtime'
+import type { HTMLAttributes } from 'astro/types'
 
 const SHADOWS = ['none', 'sm', 'md', 'lg', 'xl', '2xl'] as const
 const BORDERS = ['none', 'default', 'primary', 'secondary', 'accent', 'neutral', 'warning'] as const
@@ -44,7 +44,9 @@ export type Border = (typeof BORDERS)[number]
 export type Rounding = (typeof ROUNDINGS)[number]
 export type Background = (typeof BACKGROUNDS)[number]
 
-interface Props extends JSX.HTMLAttributes {
+interface Props extends HTMLAttributes<'div'> {
+  /** Classes utilitaires additionnelles */
+  class?: string
   /** Intensité de l'ombre portée */
   shadow?: Shadow
   /** Style et couleur de bordure */
