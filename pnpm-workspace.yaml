@@ -1,0 +1,5 @@
+# pnpm-workspace.yaml
+# Définit les packages du monorepo
+packages:
+  - 'apps/*'
+  - 'packages/**/*'
