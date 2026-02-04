@@ -27,10 +27,7 @@
       "vite/*": [
         "./node_modules/astro/node_modules/vite/*"
       ],
-      "@ui/*": [
-        "src/ui/*"
-      ],
-      "@jeremie/ui": [
+"@jeremie/ui": [
         "packages/ui/ui-astro/src/index.ts"
       ],
       "@jeremie/ui/*": [
