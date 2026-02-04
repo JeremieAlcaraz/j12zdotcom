@@ -29,7 +29,7 @@
           version = "1.0.0";
           src = ./.;
           # Hash mis à jour le 2026-01-21 pour les pages test SSR (Linux x86_64)
-          hash = "sha256-sO5JfbnkjZdUnxICCx3bDD3lHT48emjVEc5B/yhBk/4=";
+          hash = "sha256-oyV/yoDzqsFMUxq+i16cr6/O/Izjrx3LNuqW1MvzvBo=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
