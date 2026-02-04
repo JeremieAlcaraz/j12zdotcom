@@ -29,6 +29,12 @@
       ],
       "@ui/*": [
         "src/ui/*"
+      ],
+      "@jeremie/ui": [
+        "packages/ui/ui-astro/src/index.ts"
+      ],
+      "@jeremie/ui/*": [
+        "packages/ui/ui-astro/src/*"
       ]
     },
     "types": [

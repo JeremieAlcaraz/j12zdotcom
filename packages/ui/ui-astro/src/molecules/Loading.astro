@@ -1,0 +1,14 @@
+---
+import Loader from '../atoms/Loader.astro'
+import Section from '../atoms/Section.astro'
+
+interface Props {
+  text?: string
+}
+const { text = 'Chargement...' } = Astro.props as Props
+---
+
+<Section class="flex items-center justify-center space-x-2">
+  <Loader variant="ring" />
+  <span>{text}</span>
+</Section>
