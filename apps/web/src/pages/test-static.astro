@@ -1,0 +1,167 @@
+---
+// PAS de "export const prerender = false" -> page statique générée au build
+// Cette date sera générée UNE SEULE FOIS au moment du build
+const buildDate = new Date();
+const formattedDate = new Intl.DateTimeFormat('fr-FR', {
+  dateStyle: 'full',
+  timeStyle: 'long',
+  timeZone: 'Europe/Paris'
+}).format(buildDate);
+
+const buildTime = buildDate.toISOString();
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test STATIC - Pre-rendered</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+    }
+    h1 {
+      color: #f5576c;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #f59e0b;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .info-box {
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .info-label {
+      color: #6b7280;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .info-value {
+      color: #1f2937;
+      font-size: 1.125rem;
+      font-weight: 500;
+      word-break: break-all;
+    }
+    .iso-time {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    .button {
+      background: #f5576c;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+      margin-bottom: 10px;
+    }
+    .button:hover {
+      background: #e14560;
+    }
+    .button-secondary {
+      background: #6b7280;
+    }
+    .button-secondary:hover {
+      background: #4b5563;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    .highlight {
+      color: #f5576c;
+      font-weight: 600;
+    }
+    .warning {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      color: #92400e;
+    }
+    .warning-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📄 Test STATIC</h1>
+    <span class="badge">⚡ Pre-rendered (Build Time)</span>
+
+    <div class="warning">
+      <div class="warning-title">⚠️ Mode Statique</div>
+      Cette page a été générée au moment du build. La date ci-dessous ne changera <strong>PAS</strong> au refresh !
+    </div>
+
+    <div class="info-box">
+      <div class="info-label">Date du build (figée)</div>
+      <div class="info-value">{formattedDate}</div>
+      <div class="iso-time">{buildTime}</div>
+    </div>
+
+    <button class="button" onclick="window.location.reload()">
+      🔄 Rafraîchir la page (la date restera identique)
+    </button>
+
+    <a href="/test-ssr" style="text-decoration: none;">
+      <button class="button button-secondary">
+        🚀 Voir la version SSR
+      </button>
+    </a>
+
+    <div class="footer">
+      Cette page est <span class="highlight">pré-générée</span> au build.<br>
+      La date est figée et ne changera pas au refresh ! 📌
+    </div>
+  </div>
+</body>
+</html>

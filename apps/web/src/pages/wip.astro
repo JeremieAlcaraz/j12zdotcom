@@ -1,0 +1,599 @@
+---
+// Page "Under Construction" - Fun animated cat typing
+// Standalone page without BaseLayout for full-screen experience
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Work in Progress - j12z.com</title>
+    <meta name="description" content="Cette section est en cours de construction. Revenez bientôt !" />
+  </head>
+  <body class="wip-body">
+    <main class="wip-split">
+      <!-- Left Panel: Cat Animation -->
+      <section class="wip-panel wip-panel-left">
+        <div class="wip-cat-wrapper">
+          <div class="wip-cat-container">
+            <div class="wip-cat">
+              <div class="wip-head">
+                <div class="wip-ear-container">
+                  <div class="wip-ear-left"></div>
+                  <div class="wip-ear-right"></div>
+                </div>
+                <div class="wip-eye-container">
+                  <div class="wip-eye-left"></div>
+                  <div class="wip-eye-right"></div>
+                </div>
+                <div class="wip-nose"></div>
+              </div>
+
+              <div class="wip-cat-body"></div>
+              <div class="wip-hand-left"></div>
+              <div class="wip-hand-right"></div>
+            </div>
+
+            <div class="wip-lap wip-lap-left">
+              <div class="wip-lid"></div>
+              <div class="wip-keyboard"></div>
+            </div>
+            <div class="wip-lap wip-lap-center">
+              <div class="wip-lid"></div>
+            </div>
+            <div class="wip-lap wip-lap-right">
+              <div class="wip-lid"></div>
+              <div class="wip-keyboard"></div>
+            </div>
+          </div>
+
+          <h1 class="wip-title">Site en construction</h1>
+          <p class="wip-subtitle">J'ai embauché une équipe de chatons ultra compétents pour le dev !<br />Merci de revenir plus tard 💜</p>
+        </div>
+      </section>
+
+      <!-- Right Panel: Social & Calendar -->
+      <section class="wip-panel wip-panel-right">
+        <div class="wip-social-wrapper">
+          <h2 class="wip-social-title">En attendant, retrouve-moi sur les réseaux !</h2>
+
+          <a href="https://www.linkedin.com/in/jeremie-alcaraz/" target="_blank" rel="noopener noreferrer" class="wip-btn-linkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <div class="wip-calendar-section">
+            <h3 class="wip-calendar-title">Prendre rendez-vous</h3>
+            <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-rdv-decouverte"></div>
+            <script type="text/javascript">
+              (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+              Cal("init", "rdv-decouverte", {origin:"https://app.cal.com"});
+
+              Cal.ns["rdv-decouverte"]("inline", {
+                elementOrSelector:"#my-cal-inline-rdv-decouverte",
+                config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+                calLink: "jeremiealcaraz/rdv-decouverte",
+              });
+
+              Cal.ns["rdv-decouverte"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#ff55c8"},"dark":{"cal-brand":"#a95bff"}},"hideEventTypeDetails":false,"layout":"month_view"});
+            </script>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <a href="/" class="wip-back-link">← Retour à l'accueil</a>
+  </body>
+</html>
+
+<style is:global>
+  @import '@jeremie/tokens/typography.css';
+
+  /* Reset & Base for WIP page */
+  .wip-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    min-height: 100vh !important;
+    background: #20252c !important;
+    color: #ffffff !important;
+    font-family: var(--font-family-sans) !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .wip-body * {
+    box-sizing: border-box !important;
+  }
+
+  /* Split Layout */
+  .wip-split {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  @media (min-width: 1024px) {
+    .wip-split {
+      flex-direction: row !important;
+    }
+  }
+
+  /* Panels */
+  .wip-panel {
+    flex: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 3rem 2rem !important;
+    min-height: 50vh !important;
+  }
+
+  @media (min-width: 1024px) {
+    .wip-panel {
+      min-height: 100vh !important;
+      width: 50% !important;
+    }
+  }
+
+  .wip-panel-left {
+    background: #20252c !important;
+    align-items: flex-start !important;
+    padding-top: 8.5rem !important;
+  }
+
+  .wip-panel-right {
+    background: #13161a !important;
+  }
+
+  /* Cat Animation Wrapper */
+  .wip-cat-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .wip-cat-container {
+    position: relative !important;
+    width: 300px !important;
+    height: 300px !important;
+    transform: scale(0.75) !important;
+  }
+
+  @media (min-width: 640px) {
+    .wip-cat-container {
+      transform: scale(0.9) !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wip-cat-container {
+      transform: scale(1) !important;
+    }
+  }
+
+  /* Cat */
+  .wip-cat {
+    position: absolute !important;
+    top: 10% !important;
+    left: 50% !important;
+    width: 200px !important;
+    height: 100px !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .wip-head {
+    position: absolute !important;
+    bottom: 0px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: #ffffff !important;
+    width: 130px !important;
+    height: 100px !important;
+    border: 5px solid #13161a !important;
+    border-radius: 50% !important;
+  }
+
+  .wip-head::before,
+  .wip-head::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform-origin: left center !important;
+    width: 70% !important;
+    height: 50px !important;
+    background: #13161a !important;
+    border-radius: 100% !important;
+    z-index: -1 !important;
+  }
+
+  .wip-head::before {
+    transform: translateY(-50%) rotate(45deg) rotateY(180deg) rotate(90deg) !important;
+  }
+
+  .wip-head::after {
+    transform: translateY(-50%) rotate(45deg) !important;
+  }
+
+  /* Ears */
+  .wip-ear-container {
+    position: absolute !important;
+    top: 0px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    height: 20px !important;
+    width: 80% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .wip-ear-left,
+  .wip-ear-right {
+    position: relative !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 20px solid transparent !important;
+    border-right: 20px solid transparent !important;
+    border-bottom: 40px solid #e6096c !important;
+  }
+
+  .wip-ear-left::before,
+  .wip-ear-left::after,
+  .wip-ear-right::before,
+  .wip-ear-right::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 32px !important;
+    height: 32px !important;
+    background: #13161a !important;
+  }
+
+  .wip-ear-left::before,
+  .wip-ear-right::before {
+    border-radius: 40px 0px !important;
+    transform: translate(-26px, 4px) rotate(-19deg) !important;
+  }
+
+  .wip-ear-left::after,
+  .wip-ear-right::after {
+    border-radius: 0px 40px !important;
+    transform: translate(-6px, 4px) rotate(19deg) !important;
+  }
+
+  .wip-ear-left {
+    transform: translateY(-50%) rotate(-41deg) translate(-28px, -11px) !important;
+  }
+
+  .wip-ear-right {
+    transform: translateY(-50%) rotate(41deg) translate(28px, -11px) !important;
+  }
+
+  /* Eyes */
+  .wip-eye-container {
+    position: absolute !important;
+    top: 25px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    height: 20px !important;
+    width: 60% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .wip-eye-left,
+  .wip-eye-right {
+    position: relative !important;
+    height: 20px !important;
+    width: 20px !important;
+    background: #ffffff !important;
+    border-radius: 50% !important;
+  }
+
+  .wip-eye-left::after,
+  .wip-eye-right::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 9px !important;
+    width: 12px !important;
+    height: 12px !important;
+    background: #13161a !important;
+    border-radius: 50% !important;
+    animation: wip-eye 2s infinite alternate !important;
+  }
+
+  /* Nose */
+  .wip-nose {
+    position: absolute !important;
+    top: 52% !important;
+    left: 50% !important;
+    width: 12px !important;
+    height: 9px !important;
+    transform: translate(-50%) !important;
+    background: #13161a !important;
+    border-radius: 2px 2px 50% 50% !important;
+  }
+
+  /* Body */
+  .wip-cat-body {
+    position: absolute !important;
+    bottom: 0px !important;
+    left: 50% !important;
+    background: #ffffff !important;
+    width: 100px !important;
+    height: 100px !important;
+    transform: translate(-50%, 95px) !important;
+    border-top-right-radius: 50% !important;
+    border-top-left-radius: 50% !important;
+    border: 5px solid #13161a !important;
+  }
+
+  /* Hands */
+  .wip-hand-left,
+  .wip-hand-right {
+    position: absolute !important;
+    top: 100px !important;
+    left: 50% !important;
+    border: 5px solid #13161a !important;
+    width: 30px !important;
+    height: 120px !important;
+    transform-origin: center top !important;
+    z-index: -1 !important;
+    background: #13161a !important;
+    animation-duration: 0.2s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .wip-hand-left {
+    animation-name: wip-move-left-hand !important;
+    border-radius: 30px 0px 10px 30px !important;
+    animation-delay: 0.1s !important;
+    transform: translateX(-42px) rotate(80deg);
+  }
+
+  .wip-hand-right {
+    animation-name: wip-move-right-hand !important;
+    border-radius: 0px 30px 30px 5px !important;
+    transform: translateX(12px) rotate(-80deg);
+  }
+
+  /* Laptops */
+  .wip-lap {
+    position: absolute !important;
+    width: 120px !important;
+    height: 80px !important;
+  }
+
+  .wip-lid {
+    width: 100% !important;
+    height: 100% !important;
+    background: #e6096c !important;
+    border: 5px solid #13161a !important;
+    position: relative !important;
+  }
+
+  .wip-lid::before {
+    position: absolute !important;
+    content: "" !important;
+    left: 50% !important;
+    top: 40% !important;
+    transform: translate(-50%) !important;
+    width: 0px !important;
+    height: 0px !important;
+    border-right: 10px solid transparent !important;
+    border-top: 10px solid #e6db74 !important;
+    border-left: 10px solid #e6db74 !important;
+    border-bottom: 10px solid #e6db74 !important;
+    border-radius: 10px !important;
+  }
+
+  .wip-lid::after {
+    content: "" !important;
+    box-sizing: border-box !important;
+    position: absolute !important;
+    width: 100% !important;
+    height: 20px !important;
+    background: #e6db74 !important;
+    border: 5px solid #13161a !important;
+    bottom: 5px !important;
+    transform: translateY(100%) !important;
+    left: 0px !important;
+  }
+
+  .wip-keyboard {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #63666b !important;
+    border: 5px solid #13161a !important;
+  }
+
+  .wip-lap-center {
+    left: 50% !important;
+    top: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .wip-lap-left {
+    width: 100px !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translate(-90%, -60%) skew(0deg, 15deg) !important;
+    z-index: -1 !important;
+  }
+
+  .wip-lap-left .wip-keyboard {
+    border-width: 10px 10px 5px 0px !important;
+    transform-origin: center bottom !important;
+    transform: rotateX(70deg) skewX(-30deg) translate(25px, 42px) !important;
+    z-index: -1 !important;
+  }
+
+  .wip-lap-right {
+    width: 100px !important;
+    right: 0 !important;
+    left: auto !important;
+    top: 50% !important;
+    transform: translate(90%, -60%) skew(0deg, -15deg) !important;
+    z-index: -1 !important;
+  }
+
+  .wip-lap-right .wip-keyboard {
+    border-width: 10px 0px 5px 10px !important;
+    transform-origin: center bottom !important;
+    transform: rotateX(70deg) skewX(30deg) translate(-25px, 42px) !important;
+    z-index: -1 !important;
+  }
+
+  /* Text */
+  .wip-title {
+    margin: 2rem 0 0 0 !important;
+    font-family: var(--font-family-heading) !important;
+    font-size: clamp(1.8rem, 4vw, 2.5rem) !important;
+    letter-spacing: 1px !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5) !important;
+    animation: wip-pulse 2s ease-in-out infinite !important;
+    text-align: center !important;
+    color: #ffffff !important;
+  }
+
+  .wip-subtitle {
+    margin: 1rem 0 0 0 !important;
+    font-family: var(--font-family-sans) !important;
+    font-size: clamp(0.9rem, 1.5vw, 1rem) !important;
+    color: #63666b !important;
+    text-align: center !important;
+    line-height: 1.6 !important;
+    max-width: 350px !important;
+    padding: 0 1rem !important;
+  }
+
+  /* Social Section */
+  .wip-social-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2rem !important;
+    max-width: 720px !important;
+    width: 100% !important;
+  }
+
+  .wip-social-title {
+    margin: 0 !important;
+    font-family: var(--font-family-heading) !important;
+    font-size: clamp(1.5rem, 3vw, 2rem) !important;
+    letter-spacing: 1px !important;
+    text-align: center !important;
+    color: #ffffff !important;
+  }
+
+  .wip-btn-linkedin {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    padding: 1rem 2rem !important;
+    background: #0a66c2 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 1.1rem !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .wip-btn-linkedin:hover {
+    background: #0d7fe8 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(10, 102, 194, 0.4) !important;
+  }
+
+  .wip-btn-linkedin svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .wip-calendar-section {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+
+  .wip-calendar-title {
+    margin: 0 0 1rem 0 !important;
+    font-size: 1.1rem !important;
+    font-family: var(--font-family-sans) !important;
+    color: #63666b !important;
+    text-align: center !important;
+  }
+
+  .wip-calendar-placeholder {
+    width: 100% !important;
+    min-height: 200px !important;
+    background: #363b41 !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border: 2px dashed #63666b !important;
+  }
+
+  .wip-calendar-placeholder span {
+    color: #63666b !important;
+    font-size: 1rem !important;
+  }
+
+  /* Back Link */
+  .wip-back-link {
+    position: fixed !important;
+    bottom: 1.5rem !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    color: #63666b !important;
+    text-decoration: none !important;
+    font-size: 0.9rem !important;
+    font-family: var(--font-family-sans) !important;
+    transition: color 0.2s ease !important;
+    z-index: 10 !important;
+    background: rgba(19, 22, 26, 0.9) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 20px !important;
+  }
+
+  .wip-back-link:hover {
+    color: #e6096c !important;
+  }
+
+  /* Animations */
+  @keyframes wip-move-left-hand {
+    from { transform: translateX(-42px) rotate(80deg); }
+    to { transform: translateX(-42px) rotate(60deg); }
+  }
+
+  @keyframes wip-move-right-hand {
+    from { transform: translateX(12px) rotate(-80deg); }
+    to { transform: translateX(12px) rotate(-60deg); }
+  }
+
+  @keyframes wip-eye {
+    0% { left: 5px; }
+    50% { left: 15px; }
+    100% { left: 5px; }
+  }
+
+  @keyframes wip-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+</style>

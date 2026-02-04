@@ -1,0 +1,322 @@
+---
+import type { NavLink } from '@/types/navigation'
+import Icon from '@jeremie/ui/atoms/Icon.astro'
+import Logo from '@jeremie/ui/atoms/Logo.astro'
+import { defaultLinks } from '@/config/navigation' // Valeurs par défaut pour les liens
+
+interface Props {
+  links?: NavLink[]
+}
+
+// ✅ DESTRUCTURATION DES PROPS avec valeurs par défaut
+const { links = defaultLinks } = Astro.props
+---
+
+<!-- ==========================================
+     SECTION TEMPLATE (HTML + COMPOSANTS)
+     ========================================== --><!-- Cette section définit la structure HTML du composant --><!-- CONTENEUR PRINCIPAL DE LA NAVBAR --><!-- Utilise les classes DaisyUI pour le styling (navbar, bg-base-100, shadow-md) -->
+<nav class="navbar bg-base-100 shadow-md">
+  <!-- PARTIE GAUCHE DE LA NAVBAR (logo + nom) -->
+  <div class="navbar-start">
+    <!-- LIEN LOGO - Retour à l'accueil -->
+    <a href="/" class="btn btn-ghost normal-case flex items-center gap-3">
+      <!-- LOGO INLINE SVG -->
+      <Logo height="3rem" />
+      <span class="font-illustration text-2xl leading-none">Jeremie Alcaraz</span>
+    </a>
+  </div>
+
+  <!-- PARTIE CENTRALE DE LA NAVBAR (navigation principale) -->
+  <div class="navbar-center hidden overflow-visible lg:flex">
+    <!-- LISTE DE NAVIGATION HORIZONTALE -->
+    <ul class="menu menu-horizontal overflow-visible px-1">
+      {
+        /* BOUCLE JAVASCRIPT pour générer les liens de navigation */
+        links.map((link: NavLink) => {
+          // Si le lien a des enfants, créer un dropdown
+          if (link.children && link.children.length > 0) {
+            return (
+              <li>
+                <details class="dropdown">
+                  <summary class="hover:bg-primary hover:text-primary-content rounded-lg">
+                    {link.label}
+                  </summary>
+                  <ul class="menu dropdown-content bg-base-100 rounded-box z-[1] w-52 p-2 shadow">
+                    {link.children.map((child: NavLink) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          class="nav-link-with-tooltip"
+                          data-tooltip={child.tooltip}
+                          data-tooltip-position="right"
+                        >
+                          {child.label}
+                          {child.tooltip && (
+                            <span class="tooltip-bubble" data-position="right">
+                              {child.tooltip}
+                            </span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            )
+          }
+          // Sinon, créer un lien simple
+          return (
+            <li>
+              <a
+                href={link.href}
+                class="hover:bg-primary hover:text-primary-content rounded-lg nav-link-with-tooltip"
+                data-tooltip={link.tooltip}
+                data-tooltip-position="bottom"
+              >
+                {link.label}
+                {link.tooltip && (
+                  <span class="tooltip-bubble" data-position="bottom">
+                    {link.tooltip}
+                  </span>
+                )}
+              </a>
+            </li>
+          )
+        })
+      }
+    </ul>
+  </div>
+
+  <!-- PARTIE DROITE DE LA NAVBAR (bouton thème + menu mobile) -->
+  <div class="navbar-end">
+    <!-- BOUTON DE CHANGEMENT DE THÈME -->
+    <!-- btn-circle = bouton rond, id pour le ciblage JavaScript -->
+    <button id="theme-toggle" class="btn btn-ghost btn-circle">
+      <!-- ICÔNE SOLEIL (thème clair) -->
+      <Icon name="sun" id="sun-icon" size={20} class="inline-block" title="Activer le mode clair" />
+
+      <!-- ICÔNE LUNE (thème sombre) -->
+      <Icon name="moon" id="moon-icon" size={20} class="inline-block hidden" title="Activer le mode sombre" />
+    </button>
+
+    <!-- MENU MOBILE (hamburger menu) -->
+    <!-- dropdown-end = alignement à droite, lg:hidden = caché sur grands écrans -->
+    <div class="dropdown dropdown-end lg:hidden">
+      <!-- BOUTON HAMBURGER (3 lignes) -->
+      <!-- tabindex="0" = rend l'élément focusable au clavier -->
+      <label tabindex="0" class="btn btn-ghost btn-circle">
+        <!-- ICÔNE HAMBURGER (3 lignes horizontales) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <!-- Path SVG pour dessiner les 3 lignes du menu hamburger -->
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h8m-8 6h16"></path>
+        </svg>
+      </label>
+
+      <!-- CONTENU DU DROPDOWN (menu déroulant mobile) -->
+      <!-- menu-sm = petite taille, dropdown-content = contenu du dropdown -->
+      <!-- mt-3 = marge top, z-[1] = z-index pour être au-dessus, p-2 = padding -->
+      <!-- shadow = ombre, bg-base-100 = couleur de fond, rounded-box = coins arrondis -->
+      <ul
+        tabindex="0"
+        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
+      >
+        {
+          /* MÊME BOUCLE que pour le menu desktop mais adapté pour mobile */
+          links.map((link: NavLink) => {
+            // Si le lien a des enfants, créer un sous-menu
+            if (link.children && link.children.length > 0) {
+              return (
+                <li>
+                  <details>
+                    <summary>{link.label}</summary>
+                    <ul>
+                      {link.children.map((child: NavLink) => (
+                        <li>
+                          <a
+                            href={child.href}
+                            class="nav-link-with-tooltip"
+                            data-tooltip={child.tooltip}
+                            data-tooltip-position="right"
+                          >
+                            {child.label}
+                            {child.tooltip && (
+                              <span class="tooltip-bubble" data-position="right">
+                                {child.tooltip}
+                              </span>
+                            )}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              )
+            }
+            // Sinon, créer un lien simple
+            return (
+              <li>
+                <a
+                  href={link.href}
+                  class="nav-link-with-tooltip"
+                  data-tooltip={link.tooltip}
+                  data-tooltip-position="right"
+                >
+                  {link.label}
+                  {link.tooltip && (
+                    <span class="tooltip-bubble" data-position="right">
+                      {link.tooltip}
+                    </span>
+                  )}
+                </a>
+              </li>
+            )
+          })
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ==========================================
+     SECTION SCRIPT JAVASCRIPT CLIENT
+     ========================================== -->
+<script>
+  import '@/utils/toggleDark'
+  import '@/utils/navigationShortcuts'
+</script>
+
+<script>
+  // Fermer les dropdowns quand on clique à l'extérieur
+  document.addEventListener('click', (event) => {
+    const dropdowns = document.querySelectorAll('.navbar details.dropdown')
+
+    dropdowns.forEach((dropdown) => {
+      // Si le clic est en dehors du dropdown, le fermer
+      if (!dropdown.contains(event.target as Node)) {
+        dropdown.removeAttribute('open')
+      }
+    })
+  })
+
+  // Fermer les dropdowns quand on appuie sur ESC
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const dropdowns = document.querySelectorAll('.navbar details.dropdown[open]')
+      dropdowns.forEach((dropdown) => {
+        dropdown.removeAttribute('open')
+      })
+    }
+  })
+</script>
+
+<style>
+  .nav-link-with-tooltip {
+    position: relative;
+  }
+
+  .tooltip-bubble {
+    visibility: hidden;
+    opacity: 0;
+    z-index: 50;
+
+    width: max-content;
+    max-width: 200px;
+    padding: 8px 16px;
+
+    background: #333;
+    color: #e086d3;
+
+    position: absolute;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+  }
+
+  /* Position bottom (default) */
+  .tooltip-bubble[data-position='bottom'] {
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+  }
+
+  .tooltip-bubble[data-position='bottom']::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 6px 6px 6px;
+    border-color: transparent transparent #333 transparent;
+  }
+
+  /* Position right */
+  .tooltip-bubble[data-position='right'] {
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translateY(-50%) translateX(-4px);
+  }
+
+  .tooltip-bubble[data-position='right']::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 6px 6px 6px 0;
+    border-color: transparent #333 transparent transparent;
+  }
+
+  /* Show on hover */
+  .nav-link-with-tooltip:hover .tooltip-bubble {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .nav-link-with-tooltip:hover .tooltip-bubble[data-position='bottom'] {
+    transform: translateX(-50%) translateY(0);
+    animation: float-bottom 1s ease-in-out infinite alternate;
+  }
+
+  .nav-link-with-tooltip:hover .tooltip-bubble[data-position='right'] {
+    transform: translateY(-50%) translateX(0);
+    animation: float-right 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes float-bottom {
+    0% {
+      transform: translateX(-50%) translateY(0);
+    }
+    100% {
+      transform: translateX(-50%) translateY(4px);
+    }
+  }
+
+  @keyframes float-right {
+    0% {
+      transform: translateY(-50%) translateX(0);
+    }
+    100% {
+      transform: translateY(-50%) translateX(4px);
+    }
+  }
+</style>

@@ -1,0 +1,355 @@
+---
+import '@/styles/index.css'
+import Header from '@/layouts/partials/Header.astro'
+import Footer from '@/layouts/partials/Footer.astro'
+import TwSizeIndicator from '@/domain/dev/TwSizeIndicator.astro'
+import { ClientRouter } from 'astro:transitions'
+import FocusModeController from '@/domain/shared/controllers/FocusModeController.astro'
+import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
+import { siteConfig } from '@/config/siteConfig'
+
+const {
+  title = 'Mon Site',
+  meta_title,
+  description,
+  image,
+  contentType = 'website',
+  publishedTime,
+  modifiedTime,
+  author
+} = Astro.props
+const pageTitle = meta_title || title
+
+// Valeurs par défaut depuis siteConfig
+const pageDescription = description || siteConfig.metadata.description
+const pageImage = image || siteConfig.metadata.image
+
+// URL canonique - essentielle pour Google
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || siteConfig.site.baseUrl)
+
+// Image Open Graph complète (URL absolue)
+const ogImageURL = new URL(pageImage, Astro.site || siteConfig.site.baseUrl).href
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Atom Feeds -->
+    <link rel="alternate" type="application/atom+xml" title="Tout le contenu - Jérémie Alcaraz" href="/atom/index.xml" />
+    <link rel="alternate" type="application/atom+xml" title="Articles - Jérémie Alcaraz" href="/atom/article" />
+    <link rel="alternate" type="application/atom+xml" title="Now - Jérémie Alcaraz" href="/atom/now" />
+    <link rel="alternate" type="application/atom+xml" title="TIL - Jérémie Alcaraz" href="/atom/til" />
+
+    <!-- Canonical URL - Essential for Google indexing -->
+    <link rel="canonical" href={canonicalURL.href} />
+
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonicalURL.href} />
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={siteConfig.metadata.author} />
+
+    <!-- Open Graph - Pour Facebook, LinkedIn, etc. -->
+    <meta property="og:type" content={contentType} />
+    <meta property="og:site_name" content={siteConfig.site.title} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:locale" content="fr_FR" />
+    {contentType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {contentType === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
+    {contentType === 'article' && author && (
+      <meta property="article:author" content={author} />
+    )}
+
+    <!-- Twitter Card - Pour Twitter/X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={siteConfig.site.title} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <ClientRouter />
+
+    <!-- Transition: désactiver le swap des feuilles de style pour éviter le flash -->
+    <script>
+      document.addEventListener('astro:before-swap', (ev) => {
+        // Préserver toutes les feuilles de style lors des transitions
+        const existingStyles = [...document.querySelectorAll('link[rel="stylesheet"], style')];
+        existingStyles.forEach(style => {
+          const clone = style.cloneNode(true);
+          ev.newDocument.head.appendChild(clone);
+        });
+      });
+    </script>
+
+    <script is:inline>
+      // Immédiatement vérifier si l'animation a été vue pour éviter le FOUC
+      const hasSeenAnimation = localStorage.getItem('catAnimationSeen')
+      if (hasSeenAnimation === 'true') {
+        document.documentElement.classList.add('cat-seen')
+      }
+      
+      // Re-vérifier à chaque navigation (pour les View Transitions)
+      document.addEventListener('astro:after-swap', () => {
+        const hasSeenAnimation = localStorage.getItem('catAnimationSeen')
+        if (hasSeenAnimation === 'true') {
+          document.documentElement.classList.add('cat-seen')
+        } else {
+          document.documentElement.classList.remove('cat-seen')
+        }
+      })
+    </script>
+
+    <script is:inline>
+      function initTheme() {
+        const THEME_STORAGE_KEY = 'theme'
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY)
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        const initialThemeIsDark = savedTheme ? savedTheme === 'douceurDark' : prefersDark
+        document.documentElement.setAttribute(
+          'data-theme',
+          initialThemeIsDark ? 'douceurDark' : 'douceurLight'
+        )
+      }
+
+      // Initialisation au chargement
+      initTheme()
+
+      // Réinitialisation après chaque navigation ViewTransition
+      document.addEventListener('astro:after-swap', initTheme)
+    </script>
+
+    <!-- Global initializer for FAB Speed Dial (works across ViewTransitions) -->
+    <script is:inline>
+      (() => {
+        function initFab(root) {
+          if (!root || root.__fabInited) return
+          root.__fabInited = true
+          const main = root.querySelector('[data-fab-main]')
+          const items = root.querySelectorAll('[data-fab-item]')
+
+          const setExpanded = (val) => {
+            if (main) main.setAttribute('aria-expanded', val ? 'true' : 'false')
+          }
+          const close = () => {
+            setExpanded(false)
+            const active = document.activeElement
+            if (active && root.contains(active) && active.blur) active.blur()
+            else if (main && main.blur) main.blur()
+          }
+
+          if (main) {
+            main.addEventListener('click', () => {
+              main.focus()
+              setExpanded(true)
+            })
+            main.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') close()
+            })
+          }
+
+          items.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const action = btn.getAttribute('data-fab-action')
+              if (action) {
+                const ev = new CustomEvent('fab:action', {
+                  detail: { action },
+                  bubbles: true,
+                  composed: true,
+                })
+                btn.dispatchEvent(ev)
+              }
+              close()
+            })
+          })
+        }
+
+        function scanAndInitFabs() {
+          document.querySelectorAll('.fab').forEach((el) => initFab(el))
+        }
+
+        // Initial page load
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', scanAndInitFabs)
+        } else {
+          scanAndInitFabs()
+        }
+
+        // After every client navigation
+        document.addEventListener('astro:page-load', scanAndInitFabs)
+        document.addEventListener('astro:after-swap', scanAndInitFabs)
+      })()
+    </script>
+
+    <!-- Global initializer for FocusEscapeHint (ESC helper on focus mode) -->
+    <script is:inline>
+      (() => {
+        const state = (window.__focusHintState = window.__focusHintState || {
+          hideTimeout: null,
+          observer: null,
+          keydownAttached: false,
+        })
+
+        function getHint() {
+          return document.getElementById('focus-escape-hint')
+        }
+
+        function showHint() {
+          const el = getHint()
+          if (!el) return
+          if (state.hideTimeout) {
+            clearTimeout(state.hideTimeout)
+            state.hideTimeout = null
+          }
+          el.classList.remove('fade-out')
+          el.classList.add('show')
+          state.hideTimeout = setTimeout(() => hideHint(), 3000)
+        }
+
+        function hideHint() {
+          const el = getHint()
+          if (!el) return
+          el.classList.remove('show')
+          el.classList.add('fade-out')
+          if (state.hideTimeout) {
+            clearTimeout(state.hideTimeout)
+            state.hideTimeout = null
+          }
+        }
+
+        function ensureObserver() {
+          if (state.observer) return
+          state.observer = new MutationObserver((mutations) => {
+            for (const m of mutations) {
+              if (m.type === 'attributes' && m.attributeName === 'class') {
+                if (document.body.classList.contains('focus-mode')) showHint()
+                else hideHint()
+              }
+            }
+          })
+          state.observer.observe(document.body, {
+            attributes: true,
+            attributeFilter: ['class'],
+          })
+        }
+
+        function ensureKeydown() {
+          if (state.keydownAttached) return
+          document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape' && document.body.classList.contains('focus-mode')) {
+              showHint()
+            }
+          })
+          state.keydownAttached = true
+        }
+
+        function initHint() {
+          // Only act when the element exists on the current page
+          const el = getHint()
+          if (!el) return
+          ensureObserver()
+          ensureKeydown()
+          if (document.body.classList.contains('focus-mode')) showHint()
+        }
+
+        // Initial page load
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initHint)
+        } else {
+          initHint()
+        }
+
+        // Run after client navigations
+        document.addEventListener('astro:page-load', initHint)
+        document.addEventListener('astro:after-swap', initHint)
+      })()
+    </script>
+  </head>
+
+  <body class="min-h-screen">
+    <CatLoading />
+    <!-- Global controller: resets focus-mode on navigation; only active on posts -->
+    <FocusModeController />
+    <!-- Layout principal avec Grid Tailwind -->
+    <div class="grid min-h-screen grid-rows-[auto_1fr_auto]">
+      {import.meta.env.DEV && <TwSizeIndicator />}
+      <!-- HEADER fixe -->
+      <header class="fixed top-0 right-0 left-0 z-50 bg-transparent">
+        <Header />
+      </header>
+
+      <!-- MAIN avec Hero full-width -->
+      <main class="overflow-x-clip pt-16">
+        <!-- Hero full-width -->
+        <div id="hero-container" class="relative">
+          <slot name="hero" />
+        </div>
+        <!-- Contenu centré pour les autres sections -->
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <slot />
+        </div>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="mt-auto">
+        <Footer />
+      </footer>
+    </div>
+  </body>
+</html>
+
+<!-- CSS minimal - seulement pour les spécificités impossibles avec Tailwind -->
+<style>
+  /* Tailwind CSS v4 gère automatiquement le reset via @import "tailwindcss" */
+  /* Plus besoin de reset manual ni de CSS custom pour le layout */
+
+  /* Transition douce et fluide pour ViewTransitions */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.25s;
+    animation-timing-function: ease-in-out;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    animation-name: fade-out-smooth;
+  }
+
+  ::view-transition-new(root) {
+    animation-name: fade-in-smooth;
+  }
+
+  @keyframes fade-out-smooth {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in-smooth {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+</style>

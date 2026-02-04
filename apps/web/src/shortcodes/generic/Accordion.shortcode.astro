@@ -1,0 +1,11 @@
+---
+import AccordionComponent from '@jeremie/ui/molecules/Accordion.astro'
+import type { Props } from '@jeremie/ui/molecules/Accordion.astro'
+
+const { ...props } = Astro.props as Props
+---
+
+<AccordionComponent {...props}>
+  <slot />
+</AccordionComponent>
+

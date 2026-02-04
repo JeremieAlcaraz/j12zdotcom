@@ -2,6 +2,9 @@
   "name": "@jeremie/tokens",
   "version": "0.1.0",
   "type": "module",
+  "dependencies": {
+    "daisyui": "^5.1.8"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./typography.css": "./src/typography.css",

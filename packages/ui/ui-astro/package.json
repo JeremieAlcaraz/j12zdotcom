@@ -3,7 +3,12 @@
   "version": "0.1.0",
   "type": "module",
   "dependencies": {
-    "@jeremie/tokens": "workspace:^0.1.0"
+    "@jeremie/tokens": "workspace:^0.1.0",
+    "@justinribeiro/lite-youtube": "^1.8.0",
+    "@lottiefiles/dotlottie-web": "^0.50.2",
+    "astro-icon": "^1.1.5",
+    "gsap": "^3.13.0",
+    "lottie-web": "^5.13.0"
   },
   "exports": {
     ".": "./src/index.ts",
