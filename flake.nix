@@ -29,7 +29,7 @@
           version = "1.0.0";
           src = ./.;
           # Hash mis à jour le 2026-01-21 pour les pages test SSR (Linux x86_64)
-          hash = "sha256-tEvlYkHoSmWAOZNvm/0nwqjFNztWLVq8RMFYWFUgSFE=";
+          hash = "sha256-sO5JfbnkjZdUnxICCx3bDD3lHT48emjVEc5B/yhBk/4=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
@@ -63,31 +63,31 @@
             unset NODE_ENV
             pnpm install --offline --frozen-lockfile
 
-            # Build en mode production
+            # Build en mode production (uniquement apps/web)
             export NODE_ENV=production
-            pnpm build
+            pnpm --filter @jeremie/web build
           '';
 
           installPhase = ''
             set -ex
             mkdir -p "$out"
 
-            # Copier le build
-            if [ -d "dist" ]; then
-              cp -r dist/* "$out/"
+            # Copier le build de apps/web
+            if [ -d "apps/web/dist" ]; then
+              cp -r apps/web/dist/* "$out/"
             else
-              echo "Error: dist directory not found"
+              echo "Error: apps/web/dist directory not found"
               exit 1
             fi
 
-            # Installer les dépendances de production uniquement pour le runtime SSR
+            # Installer les dépendancies de production uniquement pour le runtime SSR
             export HOME=$TMPDIR
             export PNPM_HOME=$TMPDIR/.pnpm-home
             export NODE_ENV=production
             pnpm install --prod --offline --frozen-lockfile
 
-            # Copier node_modules de production
-            cp -r node_modules "$out/"
+            # Copier node_modules avec -L pour déféréencer les symlinks pnpm workspace
+            cp -rL apps/web/node_modules "$out/"
           '';
 
           meta = with pkgs.lib; {
@@ -104,6 +104,7 @@
         packages = {
           default = site;
           site = site;
+          deps = pnpmDeps;   # expose uniquement pour recalculer le hash rapidement
         };
 
         # Shell dev
@@ -115,9 +116,8 @@
             echo "pnpm: $(pnpm --version)"
             echo
             echo "Commandes:"
-            echo "  pnpm dev     - Dev server"
-            echo "  pnpm build   - Build"
-            echo "  pnpm preview - Preview"
+            echo "  just dev-web - Dev server (apps/web)"
+            echo "  just         - Liste des recettes"
             echo
           '';
         };
@@ -127,13 +127,13 @@
           dev = {
             type = "app";
             program = "${pkgs.writeShellScript "dev" ''
-              ${pkgs.pnpm_9}/bin/pnpm dev
+              ${pkgs.pnpm_9}/bin/pnpm --filter @jeremie/web dev
             ''}";
           };
           build = {
             type = "app";
             program = "${pkgs.writeShellScript "build" ''
-              ${pkgs.pnpm_9}/bin/pnpm build
+              ${pkgs.pnpm_9}/bin/pnpm --filter @jeremie/web build
             ''}";
           };
         };
