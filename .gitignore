@@ -26,6 +26,9 @@ pnpm-debug.log*
 secrets/*.env
 !secrets/*.enc.env
 
+# Claude Code local settings
+.claude/settings.local.json
+
 # macOS-specific files
 .DS_Store
 

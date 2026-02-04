@@ -1,0 +1,11 @@
+{
+  "name": "@jeremie/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./typography.css": "./src/typography.css",
+    "./themes": "./src/themes/daisyui-themes.css"
+  }
+}
