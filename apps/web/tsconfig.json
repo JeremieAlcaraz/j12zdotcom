@@ -6,14 +6,14 @@
       "@assets/*": [
         "src/assets/*"
       ],
-      "@utils/*": [
-        "src/utils/*"
+      "@modules/*": [
+        "src/modules/*"
+      ],
+      "@lib/*": [
+        "src/lib/*"
       ],
       "@types/*": [
         "src/types/*"
-      ],
-      "@playground/*": [
-        "src/playground/*"
       ],
       "@styles/*": [
         "src/styles/*"
@@ -27,11 +27,11 @@
       "vite/*": [
         "./node_modules/astro/node_modules/vite/*"
       ],
-"@jeremie/ui": [
-        "packages/ui/ui-astro/src/index.ts"
+      "@jeremie/ui": [
+        "../../packages/ui/ui-astro/src/index.ts"
       ],
       "@jeremie/ui/*": [
-        "packages/ui/ui-astro/src/*"
+        "../../packages/ui/ui-astro/src/*"
       ]
     },
     "types": [
@@ -46,8 +46,6 @@
     "**/*.astro"
   ],
   "exclude": [
-    "eslint.config.ts",
-    "inspiration",
     "node_modules",
     "dist"
   ]

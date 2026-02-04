@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content'
 import type { APIRoute } from 'astro'
-import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@/utils/atomFeed'
+import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@/lib/rss/atomFeed'
 
 export const GET: APIRoute = async ({ site }) => {
   const siteUrl = site?.href || 'https://jeremiealcaraz.com/'

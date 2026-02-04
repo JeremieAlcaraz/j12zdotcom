@@ -1,12 +1,12 @@
 ---
 import '@/styles/index.css'
-import Header from '@/layouts/partials/Header.astro'
-import Footer from '@/layouts/partials/Footer.astro'
-import TwSizeIndicator from '@/domain/dev/TwSizeIndicator.astro'
+import Header from '@/modules/site/components/Header.astro'
+import Footer from '@/modules/site/components/Footer.astro'
+import TwSizeIndicator from '@/modules/dev/TwSizeIndicator.astro'
 import { ClientRouter } from 'astro:transitions'
-import FocusModeController from '@/domain/shared/controllers/FocusModeController.astro'
+import FocusModeController from '@/modules/shared/controllers/FocusModeController.astro'
 import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
-import { siteConfig } from '@/config/siteConfig'
+import { siteConfig } from '@/modules/site/config/siteConfig'
 
 const {
   title = 'Mon Site',

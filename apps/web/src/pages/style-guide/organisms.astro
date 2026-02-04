@@ -1,19 +1,19 @@
 ---
-import StyleGuideLayout from '@/domain/style-guide/layouts/StyleGuideLayout.astro'
+import StyleGuideLayout from '@/modules/style-guide/layouts/StyleGuideLayout.astro'
 import Section from '@jeremie/ui/atoms/Section.astro'
 import Divider from '@jeremie/ui/atoms/Divider.astro'
 // eslint-disable-next-line import/no-restricted-paths
-import CardVariantsGallery from '@/domain/dev/CardVariantsGallery.astro'
+import CardVariantsGallery from '@/modules/dev/CardVariantsGallery.astro'
 // eslint-disable-next-line import/no-restricted-paths
-import CardBlogGallery from '@/domain/dev/CardBlogGallery.astro'
+import CardBlogGallery from '@/modules/dev/CardBlogGallery.astro'
 // eslint-disable-next-line import/no-restricted-paths
-import CardPricingGallery from '@/domain/dev/CardPricingGallery.astro'
+import CardPricingGallery from '@/modules/dev/CardPricingGallery.astro'
 // eslint-disable-next-line import/no-restricted-paths
-import MusicPlayerGallery from '@/domain/dev/MusicPlayerGallery.astro'
-import EquipmentFiltersSidebarGallery from '@/domain/dev/EquipmentFiltersSidebarGallery.astro'
+import MusicPlayerGallery from '@/modules/dev/MusicPlayerGallery.astro'
+import EquipmentFiltersSidebarGallery from '@/modules/dev/EquipmentFiltersSidebarGallery.astro'
 import PodcastPlayer from '@jeremie/ui/organisms/PodcastPlayer.astro'
-import { getSinglePage } from '@/utils/contentParser'
-import { sortByDate } from '@/utils/sortFunctions'
+import { getSinglePage } from '@/lib/utils/contentParser'
+import { sortByDate } from '@/lib/utils/sortFunctions'
 
 const BLOG_FOLDER = 'blog'
 const posts = await getSinglePage(BLOG_FOLDER)

@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import BlogCard from '@/domain/blog/components/BlogCard.astro'
+import BlogCard from '@/modules/blog/components/BlogCard.astro'
 import Pagination from '@jeremie/ui/molecules/Pagination.astro'
-import config from '@/config/siteConfig.ts'
-import { sortByDate } from '@utils/sortFunctions'
-import { getSinglePage } from '@/utils/contentParser'
+import config from '@/modules/site/config/siteConfig.ts'
+import { sortByDate } from '@/lib/utils/sortFunctions'
+import { getSinglePage } from '@/lib/utils/contentParser'
 import type { CollectionEntry } from 'astro:content'
 import { getEntry } from 'astro:content'
-import { makePaginationLinks } from '@/utils/pagination'
+import { makePaginationLinks } from '@/lib/utils/pagination'
 
 const COLLECTION = 'blog' // <-- utilisé hors getStaticPaths
 const { page: pageParam } = Astro.params

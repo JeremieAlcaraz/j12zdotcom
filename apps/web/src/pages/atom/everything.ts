@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { siteConfig } from '@/config/siteConfig'
+import { siteConfig } from '@/modules/site/config/siteConfig'
 
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = site?.href || siteConfig.site.baseUrl

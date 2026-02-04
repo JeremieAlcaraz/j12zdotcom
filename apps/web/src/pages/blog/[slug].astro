@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import PostSingle from '@/domain/blog/layouts/PostSingle.astro'
-import { getSinglePage } from '@/utils/contentParser'
+import PostSingle from '@/modules/blog/layouts/PostSingle.astro'
+import { getSinglePage } from '@/lib/utils/contentParser'
 
 export async function getStaticPaths() {
   const BLOG_FOLDER = 'blog'
