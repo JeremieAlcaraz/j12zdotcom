@@ -34,7 +34,7 @@ secrets/*.env
 
 # jetbrains setting folder
 .idea/
-public/musics/jeremie-theme.mp3
+apps/web/public/musics/
 
 # Docker & Infrastructure
 logs/
