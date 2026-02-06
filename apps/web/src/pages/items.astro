@@ -105,11 +105,16 @@ try {
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
       }
 
-      /* Ensure form card stays stable during transitions */
-      [data-astro-reload="never"] {
-        backface-visibility: hidden;
-        transform: translateZ(0);
-        will-change: auto;
+      /* Lock the form card completely - no transitions */
+      #item-form-card {
+        view-transition-name: form-persist;
+      }
+
+      /* Disable all animations on the form */
+      ::view-transition-old(form-persist),
+      ::view-transition-new(form-persist) {
+        animation: none !important;
+        opacity: 1 !important;
       }
       h2 {
         color: #333;
@@ -218,12 +223,12 @@ try {
         </div>
 
         <!-- Formulaire (Client-Side React) -->
-        <div class="card" transition:persist="form-card" data-astro-reload="never">
+        <div id="item-form-card" class="card" transition:persist transition:animate="none">
           <h2>
             <span class="icon">✨</span>
             Créer un Item
           </h2>
-          <ItemForm client:only="react" transition:persist />
+          <ItemForm client:only="react" />
         </div>
       </div>
 
