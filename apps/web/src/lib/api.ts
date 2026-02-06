@@ -5,7 +5,7 @@
  * Types are automatically inferred from the Core API routes.
  */
 
-import { createClient } from '@jeremie/sdk';
+import { createClient, type ApiClient } from '@jeremie/sdk';
 
 /**
  * API Client Instance
@@ -15,7 +15,7 @@ import { createClient } from '@jeremie/sdk';
  * - Uses http://localhost/api in development
  * - Should use https://your-domain.com/api in production
  */
-export const api = createClient({
+export const api: ApiClient = createClient({
   baseUrl: 'http://localhost',  // SDK adds /api automatically
 });
 

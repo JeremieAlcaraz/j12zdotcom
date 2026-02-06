@@ -82,7 +82,7 @@ export default defineConfig({
             svg.replaceAll('stroke="none"', '').replaceAll('fill="none"', 'fill="currentColor"')
           ),
         },
-      }),
+      }) as any,
     ],
   },
 

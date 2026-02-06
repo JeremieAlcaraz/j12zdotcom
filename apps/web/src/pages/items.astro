@@ -8,11 +8,12 @@
 
 import { ClientRouter } from 'astro:transitions';
 import { api } from '@/lib/api';
+import type { Item } from '@jeremie/sdk';
 import ItemForm from '@/components/demo/ItemForm';
 
 // Fetch items server-side with type safety
-let items = [];
-let error = null;
+let items: Item[] = [];
+let error: string | null = null;
 
 try {
   const response = await api.items.$get();
