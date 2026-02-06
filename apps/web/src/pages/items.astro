@@ -104,6 +104,13 @@ try {
         padding: 2rem;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
       }
+
+      /* Ensure form card stays stable during transitions */
+      [data-astro-reload="never"] {
+        backface-visibility: hidden;
+        transform: translateZ(0);
+        will-change: auto;
+      }
       h2 {
         color: #333;
         margin-bottom: 1.5rem;
@@ -211,12 +218,12 @@ try {
         </div>
 
         <!-- Formulaire (Client-Side React) -->
-        <div class="card" transition:persist="form-card">
+        <div class="card" transition:persist="form-card" data-astro-reload="never">
           <h2>
             <span class="icon">✨</span>
             Créer un Item
           </h2>
-          <ItemForm client:only="react" />
+          <ItemForm client:only="react" transition:persist />
         </div>
       </div>
 
