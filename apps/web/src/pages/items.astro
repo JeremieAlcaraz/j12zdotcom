@@ -262,7 +262,9 @@ try {
             <span class="icon">✨</span>
             Créer un Item
           </h2>
-          <ItemForm client:load transition:persist transition:persist-props />
+          <div data-react-component="item-form" style="display: contents;">
+            <ItemForm client:load transition:persist="item-form-component" transition:persist-props />
+          </div>
         </div>
       </div>
 
