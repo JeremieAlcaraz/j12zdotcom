@@ -6,7 +6,7 @@
  * Types are automatically inferred from the Core API
  */
 
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import { api } from '@/lib/api';
 import ItemForm from '@/components/demo/ItemForm';
 
@@ -38,7 +38,19 @@ try {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Items Demo - SDK Integration</title>
-    <ViewTransitions />
+    <ClientRouter />
+
+    <!-- Preserve styles during transition (no flash) -->
+    <script>
+      document.addEventListener('astro:before-swap', (ev) => {
+        const existingStyles = [...document.querySelectorAll('link[rel="stylesheet"], style')];
+        existingStyles.forEach(style => {
+          const clone = style.cloneNode(true);
+          ev.newDocument.head.appendChild(clone);
+        });
+      });
+    </script>
+
     <style>
       * {
         box-sizing: border-box;
