@@ -57,10 +57,10 @@ export default function ItemForm() {
       setSuccess(true);
       setForm({ name: '', description: '', quantity: 1 });
 
-      // Refresh page after 1s to show new item
+      // Soft navigate with View Transitions (smooth update)
       setTimeout(() => {
-        window.location.reload();
-      }, 1000);
+        window.location.href = '/items';
+      }, 800);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {

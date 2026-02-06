@@ -6,6 +6,7 @@
  * Types are automatically inferred from the Core API
  */
 
+import { ViewTransitions } from 'astro:transitions';
 import { api } from '@/lib/api';
 import ItemForm from '@/components/demo/ItemForm';
 
@@ -37,6 +38,7 @@ try {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Items Demo - SDK Integration</title>
+    <ViewTransitions />
     <style>
       * {
         box-sizing: border-box;
@@ -160,7 +162,7 @@ try {
 
       <div class="grid">
         <!-- Liste des items (SSR) -->
-        <div class="card">
+        <div class="card" transition:name="items-list" transition:animate="slide">
           <h2>
             <span class="icon">📦</span>
             Items ({items.length})
@@ -197,7 +199,7 @@ try {
         </div>
 
         <!-- Formulaire (Client-Side React) -->
-        <div class="card">
+        <div class="card" transition:persist="form-card">
           <h2>
             <span class="icon">✨</span>
             Créer un Item
