@@ -32,7 +32,7 @@
           version = "1.0.0";
           src = ./.;
           # Hash mis à jour le 2026-02-06 via preflight Linux CI
-          hash = "sha256-XgVM2Lzbs02g/dW3184uKNm92QmIYitKThC37EImi3Y=";
+          hash = "sha256-3Rb/Il4YsZA9zX42NbDsHyWT/gjlsh/HCk7dJBc5k3Q=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
