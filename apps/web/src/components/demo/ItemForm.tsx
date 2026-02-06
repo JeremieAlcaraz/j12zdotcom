@@ -28,8 +28,12 @@ export default function ItemForm() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
+  // Debug
+  console.log('Form state:', form, 'Button disabled:', loading || !form.name);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log('Form submitted:', form);
     setLoading(true);
     setError(null);
     setSuccess(false);
