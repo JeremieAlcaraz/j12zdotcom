@@ -55,12 +55,15 @@ export default function ItemForm() {
 
       // Success!
       setSuccess(true);
-      setForm({ name: '', description: '', quantity: 1 });
 
-      // Soft navigate with View Transitions (smooth update)
+      // Trigger smooth page refresh after showing success
       setTimeout(() => {
+        // Reset form for next use
+        setForm({ name: '', description: '', quantity: 1 });
+
+        // Navigate smoothly (ClientRouter will handle transition)
         window.location.href = '/items';
-      }, 800);
+      }, 600);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {
