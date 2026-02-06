@@ -322,6 +322,22 @@ importers:
         specifier: ^5.8.3
         version: 5.9.2
 
+  packages/sdk:
+    dependencies:
+      '@jeremie/core':
+        specifier: workspace:*
+        version: link:../../apps/core
+      hono:
+        specifier: ^4.7.14
+        version: 4.11.8
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.5
+        version: 22.19.9
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.2
+
   packages/shared:
     dependencies:
       zod:
