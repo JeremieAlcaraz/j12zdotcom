@@ -4,6 +4,9 @@ import { z } from "zod";
  * Common types shared across the monorepo
  */
 
+// Re-export Item types
+export * from "./item";
+
 // Example: API Response wrapper
 export const ApiResponseSchema = z.object({
   success: z.boolean(),
