@@ -1,0 +1,45 @@
+/**
+ * API Client - Type-safe API calls using Hono RPC
+ *
+ * This client provides end-to-end type safety between the frontend and backend.
+ * Types are automatically inferred from the Core API routes.
+ */
+
+import { createClient } from '@jeremie/sdk';
+
+/**
+ * API Client Instance
+ *
+ * Configuration:
+ * - baseUrl: Gateway URL (same origin, no CORS)
+ * - Uses http://localhost/api in development
+ * - Should use https://your-domain.com/api in production
+ */
+export const api = createClient({
+  baseUrl: 'http://localhost/api',
+});
+
+/**
+ * Usage Examples:
+ *
+ * Server-side (Astro pages):
+ * ```astro
+ * ---
+ * import { api } from '@/lib/api';
+ *
+ * const response = await api.items.$get();
+ * const items = await response.json();
+ * ---
+ * ```
+ *
+ * Client-side (React components):
+ * ```tsx
+ * import { api } from '@/lib/api';
+ *
+ * const fetchItems = async () => {
+ *   const response = await api.items.$get();
+ *   const data = await response.json();
+ *   return data;
+ * };
+ * ```
+ */
