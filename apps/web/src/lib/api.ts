@@ -16,7 +16,7 @@ import { createClient } from '@jeremie/sdk';
  * - Should use https://your-domain.com/api in production
  */
 export const api = createClient({
-  baseUrl: 'http://localhost/api',
+  baseUrl: 'http://localhost',  // SDK adds /api automatically
 });
 
 /**
