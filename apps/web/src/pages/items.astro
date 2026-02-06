@@ -40,6 +40,25 @@ try {
     <title>Items Demo - SDK Integration</title>
     <ViewTransitions />
     <style>
+      /* Custom View Transitions - Ultra smooth */
+      @view-transition {
+        navigation: auto;
+      }
+
+      /* Smooth fade for the list */
+      ::view-transition-old(items-list),
+      ::view-transition-new(items-list) {
+        animation-duration: 0.3s;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Prevent flash by keeping background */
+      ::view-transition-old(root) {
+        animation: none;
+      }
+      ::view-transition-new(root) {
+        animation: none;
+      }
       * {
         box-sizing: border-box;
         margin: 0;
@@ -50,6 +69,8 @@ try {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         min-height: 100vh;
         padding: 2rem;
+        /* Prevent flash during transition */
+        view-transition-name: none;
       }
       .container {
         max-width: 1200px;
@@ -162,7 +183,7 @@ try {
 
       <div class="grid">
         <!-- Liste des items (SSR) -->
-        <div class="card" transition:name="items-list" transition:animate="slide">
+        <div class="card" transition:name="items-list" transition:animate="fade">
           <h2>
             <span class="icon">📦</span>
             Items ({items.length})
