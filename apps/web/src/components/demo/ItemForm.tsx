@@ -8,7 +8,7 @@
  * - Loading states
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { api } from '@/lib/api';
 
 interface FormState {
@@ -28,8 +28,20 @@ export default function ItemForm() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
+  // 🔍 DIAGNOSTIC: Lifecycle logging
+  useEffect(() => {
+    console.log('🟢 [ItemForm] MOUNTED - Component initialized');
+    return () => {
+      console.log('🔴 [ItemForm] UNMOUNTED - Component destroyed');
+    };
+  }, []);
+
+  useEffect(() => {
+    console.log('🔄 [ItemForm] RE-RENDERED - State changed:', { form, loading, success });
+  });
+
   // Debug
-  console.log('Form state:', form, 'Button disabled:', loading || !form.name);
+  console.log('📊 [ItemForm] RENDER - State:', { form, loading, success });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

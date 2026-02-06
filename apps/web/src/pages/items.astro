@@ -51,6 +51,40 @@ try {
       });
     </script>
 
+    <!-- 🔍 DIAGNOSTIC: Transition lifecycle logging -->
+    <script>
+      // Log all Astro transition events
+      document.addEventListener('astro:before-preparation', () => {
+        console.log('🟡 [Astro] BEFORE-PREPARATION - Starting transition');
+      });
+
+      document.addEventListener('astro:after-preparation', () => {
+        console.log('🟡 [Astro] AFTER-PREPARATION - DOM ready for transition');
+      });
+
+      document.addEventListener('astro:before-swap', (ev) => {
+        console.log('🟠 [Astro] BEFORE-SWAP - About to swap DOM');
+        console.log('  → Old document:', ev.viewTransition);
+        console.log('  → New document:', ev.newDocument);
+
+        // Check if form persists
+        const oldForm = document.querySelector('#item-form-card');
+        const newForm = ev.newDocument.querySelector('#item-form-card');
+        console.log('  → Form in old doc:', !!oldForm, oldForm);
+        console.log('  → Form in new doc:', !!newForm, newForm);
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        console.log('🟢 [Astro] AFTER-SWAP - DOM swapped successfully');
+        const form = document.querySelector('#item-form-card');
+        console.log('  → Form after swap:', !!form, form);
+      });
+
+      document.addEventListener('astro:page-load', () => {
+        console.log('✅ [Astro] PAGE-LOAD - Transition complete');
+      });
+    </script>
+
     <style>
       * {
         box-sizing: border-box;
