@@ -109,7 +109,7 @@
 
         # Shell dev
         devShells.default = pkgs.mkShell {
-          buildInputs = buildInputs ++ (with pkgs; [ git docker docker-compose ]);
+          buildInputs = buildInputs ++ (with pkgs; [ git docker docker-compose process-compose ]);
           shellHook = ''
             echo "🚀 Environnement de développement j12zdotcom"
             echo "Node.js: $(node --version)"
