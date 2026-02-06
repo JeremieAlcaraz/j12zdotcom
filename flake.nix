@@ -12,7 +12,10 @@
     in
     flake-utils.lib.eachSystem systems (system:
       let
-        pkgs = import nixpkgs { inherit system; };
+        pkgs = import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;  # Allow unfree packages (SurrealDB uses BSL 1.1)
+        };
 
         # Toolchain
         nodejs = pkgs.nodejs_22;
