@@ -53,15 +53,14 @@ export default function ItemForm() {
         throw new Error(errorData.error || 'Failed to create item');
       }
 
-      // Success! Show feedback immediately
+      // Success!
       setSuccess(true);
       setForm({ name: '', description: '', quantity: 1 });
 
-      // Navigate instantly for ultra-smooth transition
-      // Astro View Transitions will handle the smooth animation
+      // Soft navigate with View Transitions (smooth update)
       setTimeout(() => {
         window.location.href = '/items';
-      }, 400);
+      }, 800);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {
