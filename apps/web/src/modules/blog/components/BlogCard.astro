@@ -4,7 +4,6 @@ import ImageMod from '@jeremie/ui/atoms/ImageMod.astro'
 import config from '@/modules/site/config/siteConfig.ts'
 import dateFormat from '@/lib/utils/dateFormat'
 import { humanize, slugify, smartTruncate } from '@/lib/utils/textConverter'
-import { FaRegUserCircle } from 'react-icons/fa'
 
 interface Props {
   data: any
@@ -34,8 +33,8 @@ const { title, image, date, author, description } = data.data
     {title}
   </a>
   <div class="mb-3 flex flex-wrap items-center gap-3 text-sm opacity-70">
-    <div class="flex items-center gap-1.5">
-      <FaRegUserCircle className="shrink-0 text-xs" />
+    <div class="inline-flex items-center gap-1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 opacity-70"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>
       <a href={`/authors/${slugify(author)}`} class="link link-hover text-xs">
         {humanize(author)}
       </a>
