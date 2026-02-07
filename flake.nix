@@ -83,11 +83,9 @@
               exit 1
             fi
 
-            # Installer les dépendancies de production uniquement pour le runtime SSR
-            export HOME=$TMPDIR
-            export PNPM_HOME=$TMPDIR/.pnpm-home
+            # Supprimer les devDependencies (plus rapide que reinstall)
             export NODE_ENV=production
-            pnpm install --prod --offline --frozen-lockfile
+            pnpm prune --prod
 
             # Copier node_modules avec -L pour déféréencer les symlinks pnpm workspace
             cp -rL apps/web/node_modules "$out/"
