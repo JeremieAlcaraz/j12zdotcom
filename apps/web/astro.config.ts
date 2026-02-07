@@ -9,9 +9,6 @@ import tsconfigPaths from 'vite-tsconfig-paths'
 import AutoImport from 'astro-auto-import'
 import remarkCollapse from 'remark-collapse'
 import remarkToc from 'remark-toc'
-import Icons from 'unplugin-icons/vite'
-import { FileSystemIconLoader } from 'unplugin-icons/loaders'
-import astroIcon from 'astro-icon'
 import remarkDirective from 'remark-directive'
 import remarkHighlight from './src/lib/rss/remarkHighlight.ts'
 import node from '@astrojs/node'
@@ -34,16 +31,12 @@ export default defineConfig({
     react(),
     svelte(),
     sitemap(),
-    astroIcon(),
     AutoImport({
       // export default requis (ou map explicite, cf. ci-dessous)
       imports: [
         {
           '@/shortcodes/generic/Accordion.shortcode.astro': [['default', 'Accordion']],
           '@/shortcodes/generic/Button.shortcode.astro': [['default', 'Button']],
-          '@/shortcodes/generic/DotLottiePlayer.shortcode.astro': [['default', 'DotLottiePlayer']],
-          '@/shortcodes/generic/Icon.shortcode.astro': [['default', 'Icon']],
-          '@/shortcodes/generic/LottiePlayer.shortcode.astro': [['default', 'LottiePlayer']],
           '@/shortcodes/generic/Notice.shortcode.astro': [['default', 'Notice']],
           '@/shortcodes/generic/Video.shortcode.astro': [['default', 'Video']],
           '@/shortcodes/generic/Youtube.shortcode.astro': [['default', 'Youtube']],
@@ -74,15 +67,6 @@ export default defineConfig({
       // Tailwind en premier pour éviter les conflits de traitement CSS
       tailwindcss(),
       tsconfigPaths(),
-      Icons({
-        compiler: 'astro',
-        autoInstall: true,
-        customCollections: {
-          custom: FileSystemIconLoader('src/assets/icons', svg =>
-            svg.replaceAll('stroke="none"', '').replaceAll('fill="none"', 'fill="currentColor"')
-          ),
-        },
-      }) as any,
     ],
   },
 

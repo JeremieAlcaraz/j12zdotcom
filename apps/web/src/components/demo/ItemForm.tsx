@@ -28,24 +28,24 @@ export default function ItemForm() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-  // 🔍 DIAGNOSTIC: Lifecycle logging
-  useEffect(() => {
-    console.log('🟢 [ItemForm] MOUNTED - Component initialized');
-    return () => {
-      console.log('🔴 [ItemForm] UNMOUNTED - Component destroyed');
-    };
-  }, []);
+  // 🔍 DIAGNOSTIC: Lifecycle logging (disabled in production)
+  // useEffect(() => {
+  //   console.log('🟢 [ItemForm] MOUNTED - Component initialized');
+  //   return () => {
+  //     console.log('🔴 [ItemForm] UNMOUNTED - Component destroyed');
+  //   };
+  // }, []);
 
-  useEffect(() => {
-    console.log('🔄 [ItemForm] RE-RENDERED - State changed:', { form, loading, success });
-  });
+  // useEffect(() => {
+  //   console.log('🔄 [ItemForm] RE-RENDERED - State changed:', { form, loading, success });
+  // });
 
   // Debug
-  console.log('📊 [ItemForm] RENDER - State:', { form, loading, success });
+  // console.log('📊 [ItemForm] RENDER - State:', { form, loading, success });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', form);
+    // console.log('Form submitted:', form);
     setLoading(true);
     setError(null);
     setSuccess(false);
