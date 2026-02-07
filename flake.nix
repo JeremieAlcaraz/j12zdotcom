@@ -31,8 +31,8 @@
           pname = "j12zdotcom";
           version = "1.0.0";
           src = ./.;
-          # Hash invalidé pour forcer rebuild (test optimisation pnpm prune)
-          hash = "sha256-5rWRHnuCORaF/ogUK+fgM1I+/fN08DnzgiKx5t8wYzX=";
+          # Hash correct après optimisations
+          hash = "sha256-5rWRHnuCORaF/ogUK+fgM1I+/fN08DnzgiKx5t8wYzo=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
