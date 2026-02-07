@@ -31,8 +31,8 @@
           pname = "j12zdotcom";
           version = "1.0.0";
           src = ./.;
-          # Hash mis à jour le 2026-02-07 via preflight full sur Magnolia
-          hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+          # Hash mis à jour après optimisations (react-icons supprimé, etc.)
+          hash = "sha256-5rWRHnuCORaF/ogUK+fgM1I+/fN08DnzgiKx5t8wYzo=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
