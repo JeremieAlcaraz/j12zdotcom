@@ -31,8 +31,8 @@
           pname = "j12zdotcom";
           version = "1.0.0";
           src = ./.;
-          # Hash mis à jour après optimisations (react-icons supprimé, etc.)
-          hash = "sha256-5rWRHnuCORaF/ogUK+fgM1I+/fN08DnzgiKx5t8wYzo=";
+          # Hash invalidé pour forcer rebuild (test optimisation pnpm prune)
+          hash = "sha256-5rWRHnuCORaF/ogUK+fgM1I+/fN08DnzgiKx5t8wYzX=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
