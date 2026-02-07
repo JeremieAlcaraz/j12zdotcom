@@ -32,7 +32,7 @@
           version = "1.0.0";
           src = ./.;
           # Hash mis à jour le 2026-02-07 via preflight full sur Magnolia
-          hash = "sha256-3Rb/Il4YsZA9zX42NbDsHyWT/gjlsh/HCk7dJBc5k3Q=";
+          hash = "sha256-6372bRWpoZTOzmoxZZQOY36jgtBTOJhyciVJbcBjC+Q=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
