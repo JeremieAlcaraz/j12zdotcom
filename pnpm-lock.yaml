@@ -347,9 +347,9 @@ importers:
 
   packages/ui/ui-astro:
     dependencies:
-      '@jeremie/tokens':
+      '@jeremie/tokens-next':
         specifier: workspace:^0.1.0
-        version: link:../tokens
+        version: link:../../tokens
       '@justinribeiro/lite-youtube':
         specifier: ^1.8.0
         version: 1.8.2

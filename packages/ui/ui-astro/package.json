@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "dependencies": {
-    "@jeremie/tokens": "workspace:^0.1.0",
+    "@jeremie/tokens-next": "workspace:^0.1.0",
     "@justinribeiro/lite-youtube": "^1.8.0",
     "@lottiefiles/dotlottie-web": "^0.50.2",
     "astro-icon": "^1.1.5",
