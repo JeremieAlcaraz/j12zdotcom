@@ -1,1 +1,57 @@
-:root {}
+@font-face {
+  font-family: 'Nunito';
+  src: url('./fonts/nunito.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Excalidraw';
+  src: url('./fonts/excalidraw.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-family-sans: 'Nunito', system-ui, sans-serif;
+  --font-family-heading: 'Nunito', system-ui, sans-serif;
+  --font-family-illustration: 'Excalidraw', 'Nunito', system-ui, sans-serif;
+  --text-foreground: var(--color-base-content, #0f172a);
+  --text-muted: color-mix(in oklab, var(--text-foreground) 70%, transparent);
+}
+
+:root[data-theme='douceurDark'],
+[data-theme='douceurDark'] {
+  --text-foreground: var(--color-base-content, #e2e8f0);
+  --text-muted: color-mix(in oklab, var(--text-foreground) 65%, transparent);
+}
+
+.font-sans {
+  font-family: var(--font-family-sans);
+}
+
+.font-heading {
+  font-family: var(--font-family-heading);
+}
+
+.font-illustration {
+  font-family: var(--font-family-illustration);
+}
+
+.text-foreground\/80 {
+  color: color-mix(in oklab, var(--text-foreground) 80%, transparent);
+}
+
+.text-foreground\/70 {
+  color: color-mix(in oklab, var(--text-foreground) 70%, transparent);
+}
+
+.text-muted-foreground {
+  color: var(--text-muted);
+}
+
+body {
+  font-family: var(--font-family-sans);
+}
