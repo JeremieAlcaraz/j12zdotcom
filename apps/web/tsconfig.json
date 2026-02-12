@@ -32,6 +32,12 @@
       ],
       "@jeremie/ui/*": [
         "../../packages/ui/ui-astro/src/*"
+      ],
+      "@jeremie/shared": [
+        "../../packages/shared/src/index.ts"
+      ],
+      "@jeremie/shared/*": [
+        "../../packages/shared/src/*"
       ]
     },
     "types": [

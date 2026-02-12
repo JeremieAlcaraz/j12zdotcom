@@ -27,6 +27,7 @@
     "@astrojs/svelte": "^7.1.0",
     "@digi4care/astro-google-tagmanager": "1.4.0",
     "@jeremie/sdk": "workspace:*",
+    "@jeremie/shared": "workspace:*",
     "@jeremie/tokens-next": "workspace:^0.1.0",
     "@jeremie/ui": "workspace:^0.1.0",
     "@justinribeiro/lite-youtube": "^1.8.0",

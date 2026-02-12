@@ -164,6 +164,9 @@ importers:
       '@jeremie/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
+      '@jeremie/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@jeremie/tokens-next':
         specifier: workspace:^0.1.0
         version: link:../../packages/tokens
