@@ -1,0 +1,16 @@
+/*
+ * UnoCSS theme adapter placeholder.
+ * Keep token aliases in `bridges.css` and use them from Uno rules/shortcuts.
+ * This file is intentionally small so framework switch is low-risk.
+ */
+
+:root {
+  /*
+   * Optional additional aliases for Uno conventions.
+   * Example: map semantic names used in shortcuts/components.
+   */
+  --uno-bg: var(--ds-bg);
+  --uno-text: var(--ds-text);
+  --uno-primary: var(--ds-primary);
+}
+

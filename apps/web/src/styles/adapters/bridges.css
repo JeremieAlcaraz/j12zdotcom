@@ -1,0 +1,27 @@
+/*
+ * Framework-agnostic token bridges.
+ * These aliases let components target stable design-system names
+ * independently from DaisyUI, UnoCSS, or a custom framework.
+ */
+
+:root {
+  --ds-bg: var(--color-base-100);
+  --ds-bg-muted: var(--color-base-200);
+  --ds-border: var(--color-base-300);
+  --ds-text: var(--color-base-content);
+
+  --ds-primary: var(--color-primary);
+  --ds-primary-content: var(--color-primary-content);
+  --ds-secondary: var(--color-secondary);
+  --ds-secondary-content: var(--color-secondary-content);
+  --ds-accent: var(--color-accent);
+  --ds-accent-content: var(--color-accent-content);
+  --ds-success: var(--color-success);
+  --ds-warning: var(--color-warning);
+  --ds-error: var(--color-error);
+
+  --ds-radius-sm: var(--radius-field);
+  --ds-radius-md: var(--radius-selector);
+  --ds-radius-lg: var(--radius-box);
+}
+
