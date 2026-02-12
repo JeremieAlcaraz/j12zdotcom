@@ -1,0 +1,31 @@
+---
+import Button from '@jeremie/ui/atoms/Button.astro'
+import '@styles/index.css'
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button Pilot - Uno Ready</title>
+  </head>
+  <body class="min-h-screen bg-base-100 text-base-content">
+    <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
+      <h1 class="mb-3 text-3xl font-bold">Button Pilot</h1>
+      <p class="mb-8 text-base-content/70">
+        Démo du bouton token-driven (sans classes Daisy `btn*`), prêt pour migration UnoCSS.
+      </p>
+
+      <section class="rounded-box border border-base-300 bg-base-200/40 p-6">
+        <h2 class="mb-4 text-lg font-semibold">Variantes</h2>
+        <div class="flex flex-wrap items-center">
+          <Button label="Solid (default)" link="#" />
+          <Button label="Outline" link="#" style="outline" />
+          <Button label="Solid explicite" link="#" style="solid" />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
