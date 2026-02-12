@@ -19,6 +19,7 @@
 @import '@jeremie/tokens-next/css';
 @import '@jeremie/tokens-next/themes/light.css';
 @import '@jeremie/tokens-next/themes/dark.css';
+@import './adapters/bridges.css';
 @import './adapters/daisyui-themes.css';
 
 @layer base {
