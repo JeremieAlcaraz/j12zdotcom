@@ -1,0 +1,55 @@
+---
+/**
+ * UserMenu - Wrapper Astro pour le composant React UserMenu
+ *
+ * Ce wrapper permet d'utiliser le composant UserMenu interactif dans les pages Astro.
+ * Le composant s'hydrate côté client avec `client:load`.
+ *
+ * @example
+ * ```astro
+ * ---
+ * import UserMenu from '@jeremie/ui/organisms/UserMenu'
+ * import type { User } from '@jeremie/shared'
+ *
+ * const user: User = {
+ *   id: '1',
+ *   name: 'Amélie Poulain',
+ *   email: 'amelie@example.com',
+ *   avatarUrl: 'https://picsum.photos/seed/amelie/200/200',
+ *   status: 'online',
+ * }
+ * ---
+ *
+ * <UserMenu user={user} client:load />
+ * ```
+ *
+ * @example
+ * ```astro
+ * <!-- Avec callback logout -->
+ * <UserMenu
+ *   user={currentUser}
+ *   onLogout={() => console.log('Logging out...')}
+ *   client:load
+ * />
+ * ```
+ */
+import type { User, MenuItem } from '@jeremie/shared'
+import UserMenuClient from '@/components/UserMenu'
+
+interface Props {
+  user: User
+  menuItems?: MenuItem[]
+  onLogout?: () => void
+  className?: string
+}
+
+const { user, menuItems, onLogout, className } = Astro.props as Props
+---
+
+<UserMenuClient
+  user={user}
+  menuItems={menuItems}
+  onLogout={onLogout}
+  className={className}
+  client:load
+/>

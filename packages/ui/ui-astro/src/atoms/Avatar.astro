@@ -1,12 +1,136 @@
 ---
+/**
+ * Avatar - Composant atomique pour afficher un avatar utilisateur
+ *
+ * Affiche une image avatar circulaire avec un badge de statut optionnel.
+ * Supporte différentes tailles et les URLs externes ET images locales.
+ *
+ * @example
+ * ```astro
+ * <!-- URL externe -->
+ * <Avatar
+ *   src="https://example.com/avatar.jpg"
+ *   alt="John Doe"
+ *   status="online"
+ *   size="md"
+ * />
+ * ```
+ *
+ * @example
+ * ```astro
+ * <!-- Image locale (optimisée via ImageMod) -->
+ * <Avatar
+ *   src="avatars/jane"
+ *   alt="Jane Smith"
+ *   ring
+ *   size="lg"
+ * />
+ * ```
+ */
+import type { HTMLAttributes } from 'astro/types'
 import ImageMod from './ImageMod.astro'
 
-interface Props {
+const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const
+const STATUSES = ['online', 'offline', 'away', 'busy'] as const
+
+export type AvatarSize = (typeof SIZES)[number]
+export type AvatarStatus = (typeof STATUSES)[number]
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'class' | 'size'> {
+  /** URL de l'image avatar (externe) ou chemin local (depuis /src/assets/) */
   src: string
+  /** Texte alternatif (nom de l'utilisateur) */
   alt?: string
-  size?: number
+  /** Taille de l'avatar */
+  size?: AvatarSize
+  /** Badge de statut à afficher */
+  status?: AvatarStatus
+  /** Ajoute un ring autour de l'avatar */
+  ring?: boolean
+  /** Classes utilitaires additionnelles */
+  class?: string
 }
-const { src, alt = 'Avatar', size = 40 } = Astro.props as Props
+
+const {
+  src,
+  alt = 'Avatar',
+  size = 'md',
+  status,
+  ring = false,
+  class: className,
+  ...rest
+} = Astro.props as Props
+
+// Détection URL externe vs image locale
+const isExternalUrl = src.startsWith('http://') || src.startsWith('https://')
+
+const sizeClasses: Record<AvatarSize, string> = {
+  xs: 'w-6 h-6',
+  sm: 'w-8 h-8',
+  md: 'w-10 h-10',
+  lg: 'w-12 h-12',
+  xl: 'w-16 h-16',
+}
+
+const sizePx: Record<AvatarSize, number> = {
+  xs: 24,
+  sm: 32,
+  md: 40,
+  lg: 48,
+  xl: 64,
+}
+
+const badgeSizeClasses: Record<AvatarSize, string> = {
+  xs: 'w-1.5 h-1.5',
+  sm: 'w-2 h-2',
+  md: 'w-3 h-3',
+  lg: 'w-3.5 h-3.5',
+  xl: 'w-4 h-4',
+}
+
+const statusColors: Record<AvatarStatus, string> = {
+  online: 'bg-success',
+  offline: 'bg-base-300',
+  away: 'bg-warning',
+  busy: 'bg-error',
+}
+
+const containerClasses = ['relative inline-block shrink-0', className].filter(Boolean).join(' ')
+
+const imageClasses = [
+  sizeClasses[size],
+  'rounded-full object-cover',
+  ring ? 'ring-2 ring-primary/10 ring-offset-2' : 'border-2 border-primary/10',
+  'shadow-sm',
+]
+  .filter(Boolean)
+  .join(' ')
+
+const badgeClasses = [
+  'absolute bottom-0 right-0',
+  badgeSizeClasses[size],
+  'rounded-full border-2 border-base-100',
+  status ? statusColors[status] : '',
+]
+  .filter(Boolean)
+  .join(' ')
 ---
 
-<ImageMod src={src} alt={alt} width={size} height={size} class="rounded-full object-cover" />
+<div class={containerClasses}>
+  {
+    isExternalUrl ? (
+      <img src={src} alt={alt} class={imageClasses} loading="lazy" {...rest} />
+    ) : (
+      <ImageMod
+        src={src}
+        alt={alt}
+        width={sizePx[size]}
+        height={sizePx[size]}
+        class={imageClasses}
+        loading="lazy"
+      />
+    )
+  }
+
+  {status && <div class={badgeClasses} aria-label={`Status: ${status}`} />}
+</div>

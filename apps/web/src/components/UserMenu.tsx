@@ -1,0 +1,222 @@
+/**
+ * UserMenu - Interactive User Menu Component
+ *
+ * Avatar pill qui s'étend au hover et affiche un dropdown menu au clic.
+ * Avec gestion du click outside et animations smooth.
+ *
+ * @example
+ * ```astro
+ * <UserMenu
+ *   user={currentUser}
+ *   onLogout={() => console.log('logout')}
+ *   client:load
+ * />
+ * ```
+ */
+
+import { useState, useRef, useEffect } from 'react'
+import { ChevronDown, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
+import type { User, MenuItem } from '@jeremie/shared'
+
+interface UserMenuProps {
+  user: User
+  menuItems?: MenuItem[]
+  onLogout?: () => void
+  className?: string
+}
+
+// Composant interne : DropdownMenuItem
+interface DropdownMenuItemProps {
+  icon: React.ReactNode
+  label: string
+  onClick: () => void
+  variant?: 'default' | 'danger'
+  highlight?: boolean
+}
+
+function DropdownMenuItem({
+  icon,
+  label,
+  onClick,
+  variant = 'default',
+  highlight = false,
+}: DropdownMenuItemProps) {
+  const baseStyles =
+    'flex items-center gap-2 w-full px-3 py-2 text-xs font-semibold rounded-xl transition-all duration-200 group'
+
+  const variantStyles = {
+    default: highlight
+      ? 'bg-gradient-to-r from-warning/10 to-accent/10 text-accent-content hover:to-accent/20 hover:shadow-sm'
+      : 'text-base-content/70 hover:bg-base-200 hover:text-base-content',
+    danger: 'text-error hover:bg-error/10 hover:text-error',
+  }
+
+  const iconBgStyles =
+    variant === 'danger'
+      ? 'bg-error/10 text-error group-hover:bg-error/20'
+      : highlight
+        ? 'bg-accent/20 text-accent-content group-hover:bg-base-100'
+        : 'bg-base-200 text-base-content/60 group-hover:bg-base-100 group-hover:shadow-sm'
+
+  return (
+    <button onClick={onClick} className={`${baseStyles} ${variantStyles[variant]}`}>
+      <span className={`rounded-lg p-1.5 transition-colors ${iconBgStyles}`}>{icon}</span>
+      {label}
+    </button>
+  )
+}
+
+export default function UserMenu({ user, menuItems, onLogout, className = '' }: UserMenuProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+      }
+    }
+
+    document.addEventListener('keydown', handleEscape)
+    return () => {
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [])
+
+  const toggleMenu = () => setIsOpen(!isOpen)
+
+  // Menu items par défaut si non fournis
+  const defaultMenuItems: MenuItem[] = [
+    { label: 'My Profile', icon: 'user', variant: 'default', highlight: false },
+    { label: 'Upgrade Plan', icon: 'sparkles', variant: 'default', highlight: true },
+    { label: 'Settings', icon: 'settings', variant: 'default', highlight: false },
+  ]
+
+  const items = menuItems || defaultMenuItems
+
+  // Mapper les noms d'icônes aux composants Lucide
+  const iconMap: Record<string, React.ReactNode> = {
+    user: <UserIcon size={14} />,
+    sparkles: <Sparkles size={14} />,
+    settings: <Settings size={14} />,
+    logout: <LogOut size={14} />,
+  }
+
+  return (
+    <div className={`relative ${className}`} ref={menuRef}>
+      {/* Avatar Pill Trigger */}
+      <button
+        onClick={toggleMenu}
+        className={`border-primary/20 bg-base-100 hover:bg-base-100/80 group flex items-center rounded-full border p-1 shadow-md transition-all duration-[1500ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:shadow-lg ${isOpen ? 'ring-primary/30 scale-105 pr-3.5 ring-2 ring-offset-2' : 'pr-1 hover:pr-3.5'} `}
+        aria-expanded={isOpen}
+        aria-haspopup="true"
+        aria-label="User menu"
+      >
+        <div className="relative shrink-0">
+          <img
+            src={user.avatarUrl}
+            alt={user.name}
+            className="border-primary/10 h-7 w-7 rounded-full border-2 object-cover shadow-sm"
+          />
+          {user.status && (
+            <div
+              className={`border-base-100 absolute bottom-0 right-0 h-2 w-2 rounded-full border-2 ${
+                user.status === 'online'
+                  ? 'bg-success'
+                  : user.status === 'away'
+                    ? 'bg-warning'
+                    : user.status === 'busy'
+                      ? 'bg-error'
+                      : 'bg-base-300'
+              }`}
+              aria-label={`Status: ${user.status}`}
+            />
+          )}
+        </div>
+
+        <div
+          className={`flex items-center overflow-hidden whitespace-nowrap transition-all duration-[1500ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+            isOpen
+              ? 'ml-2 max-w-[200px] opacity-100'
+              : 'ml-0 max-w-0 opacity-0 group-hover:ml-2 group-hover:max-w-[200px] group-hover:opacity-100'
+          } `}
+        >
+          <div className="flex flex-col items-start text-xs">
+            <span className="text-base-content group-hover:text-primary font-bold transition-colors">
+              {user.name}
+            </span>
+            <span className="text-base-content/50 text-[10px] font-medium">Pro Member</span>
+          </div>
+
+          <ChevronDown
+            size={12}
+            className={`text-base-content/50 ml-2 transition-transform duration-[1500ms] ease-in-out ${isOpen ? 'text-primary rotate-180' : ''} `}
+          />
+        </div>
+      </button>
+
+      {/* Dropdown Menu */}
+      <div
+        className={`cubic-bezier(0.34, 1.56, 0.64, 1) border-base-300/50 bg-base-100/95 absolute right-0 top-full z-50 mt-2 w-56 origin-top-right transform rounded-2xl border p-1.5 shadow-xl backdrop-blur-xl transition-all duration-300 ${
+          isOpen
+            ? 'visible translate-y-0 scale-100 opacity-100'
+            : 'pointer-events-none invisible -translate-y-2 scale-95 opacity-0'
+        } `}
+        role="menu"
+        aria-orientation="vertical"
+      >
+        {/* Menu Header with User Info */}
+        <div className="from-primary/10 to-secondary/10 mb-1.5 rounded-xl bg-gradient-to-r px-3 py-2">
+          <p className="text-primary mb-0.5 text-[10px] font-semibold uppercase tracking-wider">
+            Signed in as
+          </p>
+          <p className="text-base-content truncate text-xs font-bold">{user.email}</p>
+        </div>
+
+        {/* Menu Items */}
+        <div className="flex flex-col gap-1">
+          {items.map((item, index) => (
+            <DropdownMenuItem
+              key={index}
+              icon={iconMap[item.icon || 'user']}
+              label={item.label}
+              onClick={() => {
+                console.log(`${item.label} clicked`)
+                setIsOpen(false)
+              }}
+              variant={item.variant}
+              highlight={item.highlight}
+            />
+          ))}
+
+          <div className="bg-base-300 mx-1.5 my-0.5 h-px" />
+
+          <DropdownMenuItem
+            icon={<LogOut size={14} />}
+            label="Log Out"
+            onClick={() => {
+              onLogout?.()
+              setIsOpen(false)
+            }}
+            variant="danger"
+          />
+        </div>
+      </div>
+    </div>
+  )
+}

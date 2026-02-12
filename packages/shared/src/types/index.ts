@@ -7,6 +7,9 @@ import { z } from "zod";
 // Re-export Item types
 export * from "./item";
 
+// Re-export User Menu types
+export * from "./user-menu";
+
 // Example: API Response wrapper
 export const ApiResponseSchema = z.object({
   success: z.boolean(),
@@ -46,6 +49,3 @@ export const TimestampsSchema = z.object({
 });
 
 export type Timestamps = z.infer<typeof TimestampsSchema>;
-
-// Export all schemas
-export * from "./index";

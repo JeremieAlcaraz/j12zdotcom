@@ -2,6 +2,8 @@
 import type { NavLink } from '@/modules/site/types/navigation'
 import Icon from '@jeremie/ui/atoms/Icon.astro'
 import Logo from '@jeremie/ui/atoms/Logo.astro'
+import UserMenu from '@jeremie/ui/organisms/UserMenu.astro'
+import type { User } from '@jeremie/shared'
 import { defaultLinks } from '@/modules/site/config/navigation' // Valeurs par défaut pour les liens
 
 interface Props {
@@ -10,6 +12,15 @@ interface Props {
 
 // ✅ DESTRUCTURATION DES PROPS avec valeurs par défaut
 const { links = defaultLinks } = Astro.props
+
+// Mock user pour démonstration (à remplacer par l'utilisateur authentifié)
+const mockUser: User = {
+  id: '1',
+  name: 'Amélie Poulain',
+  email: 'amelie@example.com',
+  avatarUrl: 'https://picsum.photos/seed/amelie/200/200',
+  status: 'online',
+}
 ---
 
 <!-- ==========================================
@@ -19,7 +30,7 @@ const { links = defaultLinks } = Astro.props
   <!-- PARTIE GAUCHE DE LA NAVBAR (logo + nom) -->
   <div class="navbar-start">
     <!-- LIEN LOGO - Retour à l'accueil -->
-    <a href="/" class="btn btn-ghost normal-case flex items-center gap-3">
+    <a href="/" class="btn btn-ghost flex items-center gap-3 normal-case">
       <!-- LOGO INLINE SVG -->
       <Logo height="3rem" />
       <span class="font-illustration text-2xl leading-none">Jeremie Alcaraz</span>
@@ -69,7 +80,7 @@ const { links = defaultLinks } = Astro.props
             <li>
               <a
                 href={link.href}
-                class="hover:bg-primary hover:text-primary-content rounded-lg nav-link-with-tooltip"
+                class="hover:bg-primary hover:text-primary-content nav-link-with-tooltip rounded-lg"
                 data-tooltip={link.tooltip}
                 data-tooltip-position="bottom"
               >
@@ -88,7 +99,10 @@ const { links = defaultLinks } = Astro.props
   </div>
 
   <!-- PARTIE DROITE DE LA NAVBAR (bouton thème + menu mobile) -->
-  <div class="navbar-end">
+  <div class="navbar-end gap-2">
+    <!-- USER MENU -->
+    <UserMenu user={mockUser} />
+
     <!-- BOUTON DE CHANGEMENT DE THÈME -->
     <!-- btn-circle = bouton rond, id pour le ciblage JavaScript -->
     <button id="theme-toggle" class="btn btn-ghost btn-circle">
@@ -96,7 +110,13 @@ const { links = defaultLinks } = Astro.props
       <Icon name="sun" id="sun-icon" size={20} class="inline-block" title="Activer le mode clair" />
 
       <!-- ICÔNE LUNE (thème sombre) -->
-      <Icon name="moon" id="moon-icon" size={20} class="inline-block hidden" title="Activer le mode sombre" />
+      <Icon
+        name="moon"
+        id="moon-icon"
+        size={20}
+        class="inline-block hidden"
+        title="Activer le mode sombre"
+      />
     </button>
 
     <!-- MENU MOBILE (hamburger menu) -->
@@ -197,10 +217,10 @@ const { links = defaultLinks } = Astro.props
 
 <script>
   // Fermer les dropdowns quand on clique à l'extérieur
-  document.addEventListener('click', (event) => {
+  document.addEventListener('click', event => {
     const dropdowns = document.querySelectorAll('.navbar details.dropdown')
 
-    dropdowns.forEach((dropdown) => {
+    dropdowns.forEach(dropdown => {
       // Si le clic est en dehors du dropdown, le fermer
       if (!dropdown.contains(event.target as Node)) {
         dropdown.removeAttribute('open')
@@ -209,10 +229,10 @@ const { links = defaultLinks } = Astro.props
   })
 
   // Fermer les dropdowns quand on appuie sur ESC
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       const dropdowns = document.querySelectorAll('.navbar details.dropdown[open]')
-      dropdowns.forEach((dropdown) => {
+      dropdowns.forEach(dropdown => {
         dropdown.removeAttribute('open')
       })
     }
