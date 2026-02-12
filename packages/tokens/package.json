@@ -2,6 +2,9 @@
   "name": "@jeremie/tokens-next",
   "version": "0.1.0",
   "type": "module",
+  "scripts": {
+    "build:tokens": "node ./scripts/build-tokens.mjs"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./css": "./src/tokens.css",
