@@ -164,9 +164,9 @@ importers:
       '@jeremie/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
-      '@jeremie/tokens':
+      '@jeremie/tokens-next':
         specifier: workspace:^0.1.0
-        version: link:../../packages/ui/tokens
+        version: link:../../packages/tokens
       '@jeremie/ui':
         specifier: workspace:^0.1.0
         version: link:../../packages/ui/ui-astro
@@ -336,6 +336,8 @@ importers:
       typescript:
         specifier: ^5.8.3
         version: 5.9.2
+
+  packages/tokens: {}
 
   packages/ui/tokens:
     dependencies:

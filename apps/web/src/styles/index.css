@@ -15,12 +15,15 @@
 @plugin "@tailwindcss/typography";
 @plugin "daisyui";
 
-/* Thèmes depuis @jeremie/tokens */
-@import '@jeremie/tokens/themes';
+/* Tokens agnostiques + adapter Daisy local */
+@import '@jeremie/tokens-next/css';
+@import '@jeremie/tokens-next/themes/light.css';
+@import '@jeremie/tokens-next/themes/dark.css';
+@import './adapters/daisyui-themes.css';
 
 @layer base {
   @import "./base.css";
-  @import '@jeremie/tokens/typography.css';
+  @import '@jeremie/tokens-next/typography.css';
 }
 
 @layer components {
