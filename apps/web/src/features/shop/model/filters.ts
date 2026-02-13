@@ -1,4 +1,4 @@
-import type { EquipmentFiltersView } from '@/modules/equipment/types'
+import type { EquipmentFiltersView } from '@features/shop/model/types'
 
 export const EQUIPMENT_FILTERS: EquipmentFiltersView = {
   quickFilters: [
