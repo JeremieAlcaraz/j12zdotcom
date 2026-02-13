@@ -2,33 +2,22 @@
 import '@/styles/index.css'
 import Header from '@site/shell/Header.astro'
 import Footer from '@site/shell/Footer.astro'
+import Seo from '@site/seo/Seo.astro'
 import TwSizeIndicator from '@/modules/dev/TwSizeIndicator.astro'
 import { ClientRouter } from 'astro:transitions'
 import FocusModeController from '@/modules/shared/controllers/FocusModeController.astro'
 import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
-import { siteConfig } from '@site/config/siteConfig'
 
 const {
-  title = 'Mon Site',
+  title,
   meta_title,
   description,
   image,
-  contentType = 'website',
+  contentType,
   publishedTime,
   modifiedTime,
   author
 } = Astro.props
-const pageTitle = meta_title || title
-
-// Valeurs par défaut depuis siteConfig
-const pageDescription = description || siteConfig.metadata.description
-const pageImage = image || siteConfig.metadata.image
-
-// URL canonique - essentielle pour Google
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || siteConfig.site.baseUrl)
-
-// Image Open Graph complète (URL absolue)
-const ogImageURL = new URL(pageImage, Astro.site || siteConfig.site.baseUrl).href
 ---
 
 <!doctype html>
@@ -51,38 +40,17 @@ const ogImageURL = new URL(pageImage, Astro.site || siteConfig.site.baseUrl).hre
     <link rel="alternate" type="application/atom+xml" title="Now - Jérémie Alcaraz" href="/atom/now" />
     <link rel="alternate" type="application/atom+xml" title="TIL - Jérémie Alcaraz" href="/atom/til" />
 
-    <!-- Canonical URL - Essential for Google indexing -->
-    <link rel="canonical" href={canonicalURL.href} />
-
-    <title>{pageTitle}</title>
-    <link rel="canonical" href={canonicalURL.href} />
-    <meta name="description" content={pageDescription} />
-    <meta name="author" content={siteConfig.metadata.author} />
-
-    <!-- Open Graph - Pour Facebook, LinkedIn, etc. -->
-    <meta property="og:type" content={contentType} />
-    <meta property="og:site_name" content={siteConfig.site.title} />
-    <meta property="og:url" content={canonicalURL.href} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={pageDescription} />
-    <meta property="og:image" content={ogImageURL} />
-    <meta property="og:locale" content="fr_FR" />
-    {contentType === 'article' && publishedTime && (
-      <meta property="article:published_time" content={publishedTime} />
-    )}
-    {contentType === 'article' && modifiedTime && (
-      <meta property="article:modified_time" content={modifiedTime} />
-    )}
-    {contentType === 'article' && author && (
-      <meta property="article:author" content={author} />
-    )}
-
-    <!-- Twitter Card - Pour Twitter/X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content={siteConfig.site.title} />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={pageDescription} />
-    <meta name="twitter:image" content={ogImageURL} />
+    <!-- SEO: meta, canonical, OG, Twitter Card -->
+    <Seo
+      title={title}
+      meta_title={meta_title}
+      description={description}
+      image={image}
+      contentType={contentType}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      author={author}
+    />
 
     <ClientRouter />
 
