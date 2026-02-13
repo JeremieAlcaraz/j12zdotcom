@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content'
 import type { APIRoute } from 'astro'
-import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@/lib/rss/atomFeed'
+import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@features/blog/rss/atomFeed'
 
 export const GET: APIRoute = async ({ site }) => {
   // Récupérer toutes les pages "now"

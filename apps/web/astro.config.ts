@@ -10,7 +10,7 @@ import AutoImport from 'astro-auto-import'
 import remarkCollapse from 'remark-collapse'
 import remarkToc from 'remark-toc'
 import remarkDirective from 'remark-directive'
-import remarkHighlight from './src/lib/rss/remarkHighlight.ts'
+import remarkHighlight from './src/features/blog/rss/remarkHighlight.ts'
 import node from '@astrojs/node'
 
 export default defineConfig({
