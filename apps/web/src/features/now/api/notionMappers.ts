@@ -2,7 +2,7 @@
  * Mappers pour transformer les données Notion en format utilisable
  */
 
-import type { NotionNowPage, NotionNowData } from './types'
+import type { NotionNowPage, NotionNowData } from '../model/types'
 
 /**
  * Extrait le texte brut d'une propriété rich_text Notion

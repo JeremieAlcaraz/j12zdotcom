@@ -3,7 +3,7 @@
  */
 
 import { Client } from '@notionhq/client'
-import { NotionError } from './types'
+import { NotionError } from '../model/types'
 
 /**
  * Crée et configure un client Notion

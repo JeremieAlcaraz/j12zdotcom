@@ -3,10 +3,10 @@
  * Récupère et transforme les données de la database Notion
  */
 
-import { createNotionClient, handleNotionRequest } from './client'
-import { mapNotionPageToNowData, findCurrentPage } from './mappers'
-import { NotionError } from './types'
-import type { NotionConfig, NotionNowData, NotionNowPage } from './types'
+import { createNotionClient, handleNotionRequest } from './notionClient'
+import { mapNotionPageToNowData, findCurrentPage } from './notionMappers'
+import { NotionError } from '../model/types'
+import type { NotionConfig, NotionNowData, NotionNowPage } from '../model/types'
 import type { QueryDatabaseResponse } from '@notionhq/client/build/src/api-endpoints'
 
 function isNotionNowPage(result: unknown): result is NotionNowPage {
