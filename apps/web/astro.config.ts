@@ -35,11 +35,11 @@ export default defineConfig({
       // export default requis (ou map explicite, cf. ci-dessous)
       imports: [
         {
-          '@/shortcodes/generic/Accordion.shortcode.astro': [['default', 'Accordion']],
-          '@/shortcodes/generic/Button.shortcode.astro': [['default', 'Button']],
-          '@/shortcodes/generic/Notice.shortcode.astro': [['default', 'Notice']],
-          '@/shortcodes/generic/Video.shortcode.astro': [['default', 'Video']],
-          '@/shortcodes/generic/Youtube.shortcode.astro': [['default', 'Youtube']],
+          '@shared/shortcodes/Accordion.shortcode.astro': [['default', 'Accordion']],
+          '@shared/shortcodes/Button.shortcode.astro': [['default', 'Button']],
+          '@shared/shortcodes/Notice.shortcode.astro': [['default', 'Notice']],
+          '@shared/shortcodes/Video.shortcode.astro': [['default', 'Video']],
+          '@shared/shortcodes/Youtube.shortcode.astro': [['default', 'Youtube']],
         },
       ],
     }),
