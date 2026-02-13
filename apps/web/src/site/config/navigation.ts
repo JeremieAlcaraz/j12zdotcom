@@ -7,7 +7,7 @@
        2) defaultLinks  → tableau de liens réutilisable
 -------------------------------------------------------------------- */
 
-import type { NavLink } from '@/modules/site/types/navigation'
+import type { NavLink } from '@site/config/types'
 import mainLogo from '@assets/logos/logo.svg'
 
 /** Logo par défaut pour le thème clair */

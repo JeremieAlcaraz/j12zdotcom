@@ -1,4 +1,4 @@
-import type { NavLink } from '@/modules/site/types/navigation'
+import type { NavLink } from '@site/config/types'
 
 export const getPageList = (total: number): number[] =>
   Array.from({ length: total }, (_, i) => i + 1)

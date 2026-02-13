@@ -1,10 +1,10 @@
 ---
-import type { NavLink } from '@/modules/site/types/navigation'
+import type { NavLink } from '@site/config/types'
 import Icon from '@jeremie/ui/atoms/Icon.astro'
 import Logo from '@jeremie/ui/atoms/Logo.astro'
 import UserMenu from '@jeremie/ui/organisms/UserMenu.astro'
 import type { User } from '@jeremie/shared'
-import { defaultLinks } from '@/modules/site/config/navigation' // Valeurs par défaut pour les liens
+import { defaultLinks } from '@site/config/navigation' // Valeurs par défaut pour les liens
 
 interface Props {
   links?: NavLink[]
