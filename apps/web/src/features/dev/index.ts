@@ -5,3 +5,6 @@ export { default as EquipmentFiltersSidebarGallery } from './ui/EquipmentFilters
 export { default as MusicPlayerGallery } from './ui/MusicPlayerGallery.astro'
 export { default as TwSizeIndicator } from './ui/TwSizeIndicator.astro'
 export { default as ItemForm } from './ui/ItemForm'
+export { default as StyleGuideLayout } from './style-guide/StyleGuideLayout.astro'
+export { default as StyleGuideHeader } from './style-guide/StyleGuideHeader.astro'
+export { default as StyleGuideFooter } from './style-guide/StyleGuideFooter.astro'
