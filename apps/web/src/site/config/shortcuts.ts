@@ -2,7 +2,7 @@
 // RACCOURCIS CLAVIER DE NAVIGATION
 // ==========================================
 
-import { keyboardShortcuts } from './keyboardShortcuts'
+import { keyboardShortcuts } from '@shared/utils/keyboardShortcuts'
 
 // ==========================================
 // SÉQUENCES DE NAVIGATION (style Vim)

@@ -29,3 +29,6 @@ export {
   type PageLink,
   type PaginationLinks,
 } from './pagination'
+
+// Keyboard shortcuts
+export { keyboardShortcuts, type Shortcut, type ShortcutHandler, type SequenceShortcut } from './keyboardShortcuts'
