@@ -32,7 +32,7 @@
           version = "1.0.0";
           src = ./.;
           # Hash correct après optimisations
-          hash = "sha256-5rWRHnuCORaF/ogUK+fgM1I+/fN08DnzgiKx5t8wYzo=";
+          hash = "sha256-a0O/4hiBzkmySjCvoU6t2190oylK98Kj4S6HJjFvBZs=";
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
