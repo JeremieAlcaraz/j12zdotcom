@@ -15,15 +15,6 @@
       "@shared/*": [
         "src/shared/*"
       ],
-      "@modules/*": [
-        "src/modules/*"
-      ],
-      "@lib/*": [
-        "src/lib/*"
-      ],
-      "@types/*": [
-        "src/types/*"
-      ],
       "@styles/*": [
         "src/styles/*"
       ],
