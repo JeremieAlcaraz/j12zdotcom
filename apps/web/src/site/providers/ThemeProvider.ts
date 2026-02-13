@@ -2,7 +2,7 @@
 // CONSTANTES ET UTILITAIRES
 // ==========================================
 
-import { keyboardShortcuts } from './keyboardShortcuts'
+import { keyboardShortcuts } from '@/lib/browser/keyboardShortcuts'
 
 // CLÉ pour stocker le thème dans localStorage du navigateur
 const THEME_STORAGE_KEY = 'theme'
