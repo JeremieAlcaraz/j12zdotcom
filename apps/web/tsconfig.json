@@ -6,6 +6,15 @@
       "@assets/*": [
         "src/assets/*"
       ],
+      "@site/*": [
+        "src/site/*"
+      ],
+      "@features/*": [
+        "src/features/*"
+      ],
+      "@shared/*": [
+        "src/shared/*"
+      ],
       "@modules/*": [
         "src/modules/*"
       ],
