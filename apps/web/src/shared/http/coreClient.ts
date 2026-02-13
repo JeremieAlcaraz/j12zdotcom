@@ -25,7 +25,7 @@ export const api: ApiClient = createClient({
  * Server-side (Astro pages):
  * ```astro
  * ---
- * import { api } from '@/lib/api';
+ * import { api } from '@shared/http';
  *
  * const response = await api.items.$get();
  * const items = await response.json();
@@ -34,7 +34,7 @@ export const api: ApiClient = createClient({
  *
  * Client-side (React components):
  * ```tsx
- * import { api } from '@/lib/api';
+ * import { api } from '@shared/http';
  *
  * const fetchItems = async () => {
  *   const response = await api.items.$get();
