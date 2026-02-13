@@ -1,5 +1,5 @@
-import { getSinglePage } from '@/lib/utils/contentParser'
-import { slugify } from '@/lib/utils/textConverter'
+import { getSinglePage } from '@shared/utils/contentParser'
+import { slugify } from '@shared/utils/text'
 
 // get taxonomy from frontmatter
 export const getTaxonomy = async (collection: any, name: string) => {

@@ -3,7 +3,7 @@ import ImageMod from '@jeremie/ui/atoms/ImageMod.astro'
 import Badge from '@jeremie/ui/atoms/Badge.astro'
 import Checkbox from '@jeremie/ui/atoms/Checkbox.astro'
 import TestimonialCardV2 from '@jeremie/ui/molecules/TestimonialCardV2.astro'
-import { markdownify } from '@/lib/utils/textConverter'
+import { markdownify } from '@shared/utils/text'
 import { getEntry } from 'astro:content'
 
 const aboutEntry = await getEntry('about', 'index')

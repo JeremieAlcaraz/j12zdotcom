@@ -2,8 +2,8 @@
 import Card from '@jeremie/ui/organisms/Card.astro'
 import ImageMod from '@jeremie/ui/atoms/ImageMod.astro'
 import config from '@site/config/siteConfig.ts'
-import dateFormat from '@/lib/utils/dateFormat'
-import { humanize, slugify, smartTruncate } from '@/lib/utils/textConverter'
+import dateFormat from '@shared/utils/date'
+import { humanize, slugify, smartTruncate } from '@shared/utils/text'
 
 interface Props {
   data: any
