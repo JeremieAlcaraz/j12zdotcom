@@ -4,7 +4,7 @@ This folder isolates framework-specific theme wiring from design tokens.
 
 ## Current behavior
 - Tokens source of truth: `packages/tokens/src/tokens.json`
-- Generated CSS tokens: `@jeremie/tokens-next/*`
+- Generated CSS tokens: `@jeremie/tokens/*`
 - Active adapter: `active.css` -> `daisyui-themes.css`
 
 ## Why this helps

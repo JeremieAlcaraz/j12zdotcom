@@ -16,15 +16,15 @@
 @plugin "daisyui";
 
 /* Tokens agnostiques + adapter Daisy local */
-@import '@jeremie/tokens-next/css';
-@import '@jeremie/tokens-next/themes/light.css';
-@import '@jeremie/tokens-next/themes/dark.css';
+@import '@jeremie/tokens/css';
+@import '@jeremie/tokens/themes/light.css';
+@import '@jeremie/tokens/themes/dark.css';
 @import './adapters/bridges.css';
 @import './adapters/active.css';
 
 @layer base {
   @import "./base.css";
-  @import '@jeremie/tokens-next/typography.css';
+  @import '@jeremie/tokens/typography.css';
 }
 
 @layer components {

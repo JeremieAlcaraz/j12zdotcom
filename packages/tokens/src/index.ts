@@ -1,10 +1,10 @@
-// @jeremie/tokens-next
+// @jeremie/tokens
 // Framework-agnostic design tokens package.
 //
 // CSS exports (via package.json exports map):
-//   import '@jeremie/tokens-next/css'
-//   import '@jeremie/tokens-next/typography.css'
-//   import '@jeremie/tokens-next/themes/light.css'
-//   import '@jeremie/tokens-next/themes/dark.css'
+//   import '@jeremie/tokens/css'
+//   import '@jeremie/tokens/typography.css'
+//   import '@jeremie/tokens/themes/light.css'
+//   import '@jeremie/tokens/themes/dark.css'
 
 export {}
