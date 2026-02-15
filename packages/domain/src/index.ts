@@ -12,3 +12,4 @@
 
 // Item domain
 export type { Item, CreateItemInput, UpdateItemInput, ItemRepository } from "./item"
+export { makeItemService, type ItemService, type ItemServiceDeps } from "./item"
