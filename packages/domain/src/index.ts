@@ -10,5 +10,5 @@
  * Il définit des contrats que les adapters (packages/db) implémentent.
  */
 
-// Re-exports will be added as we build the domain
-export {}
+// Item domain
+export type { Item, CreateItemInput, UpdateItemInput, ItemRepository } from "./item"

@@ -5,6 +5,9 @@
  * used across the monorepo (core, web, auth, etc.)
  */
 
+// Re-export base types (composable building blocks)
+export * from "./base";
+
 // Re-export types
 export * from "./types/index";
 
