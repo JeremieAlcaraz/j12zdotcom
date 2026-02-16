@@ -211,11 +211,11 @@ const gridClasses = ['space-y-6 rounded-2xl bg-base-100/70 p-6', className]
         if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount !== 0)
       }
 
-      const applyFilters = (animate = true) => {
+      const applyFilters = () => {
         runFilters()
       }
 
-      const handleChange = () => applyFilters(true)
+      const handleChange = () => applyFilters()
 
       sidebarRoot.addEventListener('change', handleChange)
       listeners.push(() => sidebarRoot.removeEventListener('change', handleChange))
@@ -225,7 +225,7 @@ const gridClasses = ['space-y-6 rounded-2xl bg-base-100/70 p-6', className]
         listeners.push(() => resetBtn.removeEventListener('click', resetFilters))
       }
 
-      applyFilters(false)
+      applyFilters()
 
       cleanupFn = () => {
         listeners.forEach((cleanup) => cleanup())

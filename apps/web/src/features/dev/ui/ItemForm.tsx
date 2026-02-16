@@ -8,7 +8,7 @@
  * - Loading states
  */
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { api } from '@shared/http';
 
 interface FormState {

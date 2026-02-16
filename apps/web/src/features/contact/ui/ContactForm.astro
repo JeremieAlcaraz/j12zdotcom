@@ -18,7 +18,7 @@ export interface ContactFormProps {
   description?: string
 }
 
-const { contactFormAction, contactSuccessUrl } = siteConfig.params
+const { contactFormAction } = siteConfig.params
 
 const {
   title = 'Fais-moi signe !',
@@ -173,7 +173,7 @@ const {
 
     // Prénom
     if (firstname) {
-      firstname.addEventListener('invalid', (e) => {
+      firstname.addEventListener('invalid', () => {
         firstname.setCustomValidity('Veuillez renseigner votre prénom.')
       })
       firstname.addEventListener('input', () => {
@@ -183,7 +183,7 @@ const {
 
     // Nom
     if (lastname) {
-      lastname.addEventListener('invalid', (e) => {
+      lastname.addEventListener('invalid', () => {
         lastname.setCustomValidity('Veuillez renseigner votre nom.')
       })
       lastname.addEventListener('input', () => {
@@ -193,7 +193,7 @@ const {
 
     // Email
     if (email) {
-      email.addEventListener('invalid', (e) => {
+      email.addEventListener('invalid', () => {
         if (email.validity.valueMissing) {
           email.setCustomValidity('Veuillez renseigner votre e-mail.')
         } else if (email.validity.typeMismatch) {
@@ -207,7 +207,7 @@ const {
 
     // Message
     if (message) {
-      message.addEventListener('invalid', (e) => {
+      message.addEventListener('invalid', () => {
         message.setCustomValidity('Veuillez écrire votre message.')
       })
       message.addEventListener('input', () => {
@@ -228,7 +228,6 @@ const {
       }
 
       // Désactiver le bouton pendant l'envoi
-      const originalText = submitButton.textContent
       submitButton.disabled = true
       submitButton.textContent = 'Envoi en cours...'
 

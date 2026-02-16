@@ -26,29 +26,7 @@ const {
 
 const href = `/equipment/${item.id}`
 const isFree = price === 0
-const typeLabel = type === 'product' ? 'Produit' : 'Service'
 const subtype = productType ?? serviceType ?? ''
-
-const categoryLabels: Record<string, string> = {
-  notion: 'Notion',
-  automatisation: 'Automatisation',
-  ai: 'AI',
-  sante: 'Sante',
-  'prendre-soin': 'Prendre soin',
-}
-
-const subtypeLabels: Record<string, string> = {
-  'templates-notion': 'Templates Notion',
-  musiques: 'Musiques',
-  prompts: 'Prompts',
-  divers: 'Divers',
-  formation: 'Formation',
-  coaching: 'Coaching',
-  ateliers: 'Ateliers',
-}
-
-const displayCategories = categories.map((category) => categoryLabels[category] ?? category)
-const subtypeLabel = subtype ? subtypeLabels[subtype] ?? subtype : ''
 const dataType = type === 'product' ? 'products' : 'services'
 const dataCategories = categories.join('|')
 ---
