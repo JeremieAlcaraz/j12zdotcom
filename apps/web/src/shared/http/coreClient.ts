@@ -7,16 +7,6 @@
 
 import { hc } from 'hono/client';
 import type { AppType } from '@jeremie/core/routes';
-import type { ItemCreate } from '@jeremie/shared/types';
-
-type ItemsApiShim = {
-  items: {
-    $get: () => Promise<Response>;
-    $post: (args: { json: ItemCreate }) => Promise<Response>;
-  };
-};
-
-export type ApiClient = ReturnType<typeof hc<AppType>> & ItemsApiShim;
 
 /**
  * API Client Instance
@@ -26,7 +16,8 @@ export type ApiClient = ReturnType<typeof hc<AppType>> & ItemsApiShim;
  * - Uses http://localhost/api in development
  * - Should use https://your-domain.com/api in production
  */
-export const api = hc<AppType>('http://localhost/api') as ApiClient;
+export const api = hc<AppType>('http://localhost/api');
+export type ApiClient = typeof api;
 
 /**
  * Usage Examples:
