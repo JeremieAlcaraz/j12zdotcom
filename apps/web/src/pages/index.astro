@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/Base.astro'
 import Hero from '@shared/ui/HeroSection.astro'
 import FluidCursor from '@jeremie/ui/atoms/FluidCursor.astro'
 import { siteConfig } from '@site/config/siteConfig'
+import AuthStatus from '@/components/AuthStatus.astro'
 
 ---
 
@@ -19,6 +20,9 @@ import { siteConfig } from '@site/config/siteConfig'
     <!-- Overlay fluide (home uniquement) - utilise le parent direct -->
     <FluidCursor scoped />
   </div>
+  <section class="pt-8">
+    <AuthStatus />
+  </section>
   <!-- <Section> -->
   <!--   <Testimonial testimonial={testimonial} /> -->
   <!-- </Section> -->

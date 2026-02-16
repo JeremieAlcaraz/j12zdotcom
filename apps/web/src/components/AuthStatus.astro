@@ -1,0 +1,91 @@
+<div data-auth-status class="alert bg-base-100 border border-base-300 shadow-sm">
+  <span data-auth-status-text>Chargement de la session...</span>
+</div>
+
+<script>
+  import { authClient } from "../lib/auth-client";
+
+  function extractSessionPayload(result: unknown) {
+    if (result && typeof result === "object" && "data" in result) {
+      return result.data;
+    }
+    return result;
+  }
+
+  function asRecord(value: unknown): Record<string, unknown> | null {
+    return value && typeof value === "object" ? (value as Record<string, unknown>) : null;
+  }
+
+  function extractErrorMessage(error: unknown, fallback: string) {
+    if (!error) return fallback;
+    if (typeof error === "string") return error;
+    if (typeof error === "object" && "message" in error && typeof error.message === "string") {
+      return error.message;
+    }
+    return fallback;
+  }
+
+  async function renderAuthStatus(container: Element) {
+    const textNode = container.querySelector("[data-auth-status-text]");
+    if (!(textNode instanceof HTMLElement)) return;
+
+    try {
+      const sessionResult = await authClient.getSession();
+      const payload = extractSessionPayload(sessionResult);
+      const payloadRecord = asRecord(payload);
+      const userRecord = asRecord(payloadRecord?.user);
+
+      if (userRecord) {
+        const identity = (typeof userRecord.email === "string" && userRecord.email) ||
+          (typeof userRecord.name === "string" && userRecord.name) ||
+          "Utilisateur";
+
+        textNode.innerHTML = `
+          <div class="flex w-full items-center justify-between gap-4">
+            <span class="text-sm">
+              Connecté: <strong>${identity}</strong>
+            </span>
+            <button type="button" data-auth-signout class="btn btn-xs btn-outline btn-error">Déconnexion</button>
+          </div>
+        `;
+
+        const signoutBtn = container.querySelector("[data-auth-signout]");
+        signoutBtn?.addEventListener("click", async () => {
+          const result = await authClient.signOut();
+          if (result?.error) {
+            textNode.textContent = extractErrorMessage(result.error, "Impossible de se déconnecter.");
+            return;
+          }
+          window.location.reload();
+        });
+        return;
+      }
+
+      textNode.innerHTML = `
+        <div class="flex w-full items-center justify-between gap-4">
+          <span class="text-sm">Non connecté</span>
+          <span class="flex items-center gap-2">
+            <a href="/auth/signin" class="btn btn-xs btn-primary">Connexion</a>
+            <a href="/auth/signup" class="btn btn-xs btn-outline">Inscription</a>
+          </span>
+        </div>
+      `;
+    } catch (error) {
+      textNode.textContent = extractErrorMessage(error, "Erreur lors de la récupération de session.");
+    }
+  }
+
+  async function initAuthStatus() {
+    const containers = document.querySelectorAll("[data-auth-status]");
+    await Promise.all(Array.from(containers).map((container: Element) => renderAuthStatus(container)));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAuthStatus);
+  } else {
+    initAuthStatus();
+  }
+
+  document.addEventListener("astro:page-load", initAuthStatus);
+  document.addEventListener("astro:after-swap", initAuthStatus);
+</script>

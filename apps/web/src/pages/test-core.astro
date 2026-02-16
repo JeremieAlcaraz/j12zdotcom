@@ -1,8 +1,36 @@
 ---
 // Page de test pour l'API Core - Création d'utilisateurs
+import AuthStatus from "../components/AuthStatus.astro";
+
 export const prerender = false;
 
 const API_URL = 'http://localhost:3000/api';
+const AUTH_BASE_URL = (import.meta.env.PUBLIC_AUTH_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+const getSessionUrl = AUTH_BASE_URL.includes('/api/auth')
+  ? `${AUTH_BASE_URL}/get-session`
+  : `${AUTH_BASE_URL}/api/auth/get-session`;
+
+const cookieHeader = Astro.request.headers.get('cookie') ?? '';
+let isAuthenticated = false;
+
+if (cookieHeader) {
+  try {
+    const response = await fetch(getSessionUrl, {
+      headers: {
+        cookie: cookieHeader,
+      },
+    });
+    const result = await response.json();
+    const payload = result && typeof result === 'object' && 'data' in result ? result.data : result;
+    isAuthenticated = Boolean(payload?.user);
+  } catch (error) {
+    console.error('Session check failed:', error);
+  }
+}
+
+if (!isAuthenticated) {
+  return Astro.redirect(`/auth/signin?redirect=${encodeURIComponent('/test-core')}`);
+}
 ---
 
 <!DOCTYPE html>
@@ -188,6 +216,12 @@ const API_URL = 'http://localhost:3000/api';
   <div class="container">
     <h1>🧪 Test Core API</h1>
     <span class="badge">Création d'utilisateurs</span>
+    <p style="margin-top: 0.75rem; color: #4b5563;">
+      Page protégée: session active requise.
+    </p>
+    <div style="margin-top: 1rem;">
+      <AuthStatus />
+    </div>
 
     <!-- Formulaire de création -->
     <div class="section">
@@ -290,6 +324,7 @@ Statut: En attente...</pre>
       try {
         const response = await fetch(`${API_URL}/users`, {
           method: 'POST',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
           },
@@ -323,7 +358,9 @@ Statut: En attente...</pre>
       updateDebug('Chargement des utilisateurs...');
 
       try {
-        const response = await fetch(`${API_URL}/users`);
+        const response = await fetch(`${API_URL}/users`, {
+          credentials: 'include',
+        });
         const result = await response.json();
 
         updateDebug(`Utilisateurs chargés:\n${JSON.stringify(result, null, 2)}`);
