@@ -10,6 +10,9 @@ export * from "./item";
 // Re-export User types
 export * from "./user";
 
+// Re-export Product types
+export * from "./product";
+
 // Re-export User Menu types
 export * from "./user-menu";
 
