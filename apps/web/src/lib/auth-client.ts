@@ -4,8 +4,10 @@ import { createAuthClient } from "better-auth/client";
  * Better Auth client for browser-side authentication flows.
  * If baseURL has no path, Better Auth appends /api/auth automatically.
  */
+const runtimeOrigin = typeof window !== "undefined" ? window.location.origin : undefined;
+
 export const authClient = createAuthClient({
-  baseURL: import.meta.env.PUBLIC_AUTH_BASE_URL || "http://localhost:3000",
+  baseURL: import.meta.env.PUBLIC_AUTH_BASE_URL || runtimeOrigin || "https://jeremie.local",
   fetchOptions: {
     credentials: "include",
   },

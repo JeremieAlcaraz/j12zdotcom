@@ -173,6 +173,7 @@
             docker
             docker-compose
             process-compose
+            caddy
             jq              # JSON processor
             bun             # JS runtime
             surrealdb       # SurrealDB CLI

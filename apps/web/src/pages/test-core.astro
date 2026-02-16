@@ -4,8 +4,9 @@ import AuthStatus from "../components/AuthStatus.astro";
 
 export const prerender = false;
 
-const API_URL = 'http://localhost:3000/api';
-const AUTH_BASE_URL = (import.meta.env.PUBLIC_AUTH_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+const REQUEST_ORIGIN = new URL(Astro.request.url).origin;
+const API_URL = import.meta.env.PUBLIC_CORE_URL || `${REQUEST_ORIGIN}/api`;
+const AUTH_BASE_URL = (import.meta.env.PUBLIC_AUTH_BASE_URL || REQUEST_ORIGIN).replace(/\/+$/, '');
 const getSessionUrl = AUTH_BASE_URL.includes('/api/auth')
   ? `${AUTH_BASE_URL}/get-session`
   : `${AUTH_BASE_URL}/api/auth/get-session`;
@@ -344,7 +345,7 @@ Statut: En attente...</pre>
         }
       } catch (error) {
         showAlert(`Erreur réseau: ${error.message}`, 'error');
-        updateDebug(`Erreur:\n${error.message}\n\nAssurez-vous que l'API Core tourne sur http://localhost:3000`);
+        updateDebug(`Erreur:\n${error.message}\n\nVérifie que la gateway locale répond sur https://jeremie.local`);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = '✨ Créer l\'utilisateur';
