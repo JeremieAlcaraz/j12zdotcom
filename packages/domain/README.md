@@ -12,6 +12,15 @@ Ce package contient le **cœur métier** de l'application :
 **Important :** Ce package ne dépend d'**aucune DB** (ni SurrealDB, ni Postgres).
 Il définit des **contrats** que les adapters DB implémentent.
 
+## Domaines disponibles
+
+| Domaine   | Types                  | Règles métier                           |
+|-----------|------------------------|-----------------------------------------|
+| `item`    | Item, CreateItemInput  | Name required, trimmed                  |
+| `user`    | User, CreateUserInput  | Email unique, format validation         |
+| `product` | Product, CreateProductInput | Price >= 0, SKU unique             |
+| `article` | Article, CreateArticleInput | Slug auto-generated, unique        |
+
 ## Structure
 
 ```
@@ -22,11 +31,20 @@ src/
     item.service.ts    # Règles métier
     index.ts           # Exports publics
   user/
-    ...                # Même pattern
+    user.types.ts      # User + email + role
+    user.repo.ts       # UserRepository + getByEmail()
+    user.service.ts    # Validation email, unicité
+    index.ts
   product/
-    ...
+    product.types.ts   # Product + priceCents + sku
+    product.repo.ts    # ProductRepository
+    product.service.ts # Validation prix, SKU unicité
+    index.ts
   article/
-    ...
+    article.types.ts   # Article + title + slug + status
+    article.repo.ts    # ArticleRepository + getBySlug()
+    article.service.ts # Auto-slug, validation
+    index.ts
 ```
 
 ## Exemple : Item
