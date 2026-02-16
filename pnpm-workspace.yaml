@@ -2,4 +2,5 @@
 # Définit les packages du monorepo
 packages:
   - 'apps/*'
-  - 'packages/**/*'
+  - 'packages/*'
+  - 'packages/ui/*'

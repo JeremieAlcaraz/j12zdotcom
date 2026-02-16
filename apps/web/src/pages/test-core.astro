@@ -1,0 +1,361 @@
+---
+// Page de test pour l'API Core - Création d'utilisateurs
+export const prerender = false;
+
+const API_URL = 'http://localhost:3000/api';
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Core API - Création User</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+    }
+    h1 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+    }
+    .section {
+      margin-bottom: 40px;
+    }
+    .section-title {
+      color: #1f2937;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      color: #374151;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    .button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    .button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .button-secondary {
+      background: #6b7280;
+      margin-top: 12px;
+    }
+    .button-secondary:hover {
+      background: #4b5563;
+    }
+    .alert {
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 0.875rem;
+      display: none;
+    }
+    .alert.show {
+      display: block;
+    }
+    .alert-success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 2px solid #10b981;
+    }
+    .alert-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #ef4444;
+    }
+    .user-list {
+      margin-top: 20px;
+    }
+    .user-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .user-name {
+      font-weight: 600;
+      color: #1f2937;
+      font-size: 1.125rem;
+      margin-bottom: 4px;
+    }
+    .user-email {
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+    }
+    .user-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+    .role-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .role-badge.admin {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #9ca3af;
+    }
+    pre {
+      background: #1f2937;
+      color: #10b981;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Test Core API</h1>
+    <span class="badge">Création d'utilisateurs</span>
+
+    <!-- Formulaire de création -->
+    <div class="section">
+      <h2 class="section-title">Créer un nouvel utilisateur</h2>
+
+      <form id="createUserForm">
+        <div class="form-group">
+          <label for="name">Nom d'utilisateur</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="jean_dupont"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="jean@example.com"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="role">Rôle</label>
+          <select id="role" name="role">
+            <option value="user">User (défaut)</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <button type="submit" class="button" id="submitBtn">
+          ✨ Créer l'utilisateur
+        </button>
+      </form>
+
+      <!-- Zone de notification -->
+      <div id="alert" class="alert"></div>
+    </div>
+
+    <!-- Liste des utilisateurs -->
+    <div class="section">
+      <h2 class="section-title">Utilisateurs existants</h2>
+      <button type="button" class="button button-secondary" id="loadUsersBtn">
+        🔄 Charger les utilisateurs
+      </button>
+      <div id="userList" class="user-list"></div>
+    </div>
+
+    <!-- Debug info -->
+    <div class="section">
+      <h2 class="section-title">Debug Info</h2>
+      <pre id="debugInfo">API URL: {API_URL}
+Statut: En attente...</pre>
+    </div>
+  </div>
+
+  <script define:vars={{ API_URL }}>
+    const form = document.getElementById('createUserForm');
+    const alert = document.getElementById('alert');
+    const submitBtn = document.getElementById('submitBtn');
+    const loadUsersBtn = document.getElementById('loadUsersBtn');
+    const userList = document.getElementById('userList');
+    const debugInfo = document.getElementById('debugInfo');
+
+    // Afficher un message
+    function showAlert(message, type = 'success') {
+      alert.textContent = message;
+      alert.className = `alert alert-${type} show`;
+      setTimeout(() => {
+        alert.classList.remove('show');
+      }, 5000);
+    }
+
+    // Mettre à jour le debug
+    function updateDebug(text) {
+      debugInfo.textContent = `API URL: ${API_URL}\n${text}`;
+    }
+
+    // Créer un utilisateur
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        role: formData.get('role')
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ Création...';
+      updateDebug('Envoi de la requête POST /api/users...');
+
+      try {
+        const response = await fetch(`${API_URL}/users`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        updateDebug(`Réponse reçue:\n${JSON.stringify(result, null, 2)}`);
+
+        if (result.success) {
+          showAlert(result.message || 'Utilisateur créé avec succès! 🎉', 'success');
+          form.reset();
+          // Recharger automatiquement la liste
+          loadUsers();
+        } else {
+          showAlert(`Erreur: ${result.error}`, 'error');
+        }
+      } catch (error) {
+        showAlert(`Erreur réseau: ${error.message}`, 'error');
+        updateDebug(`Erreur:\n${error.message}\n\nAssurez-vous que l'API Core tourne sur http://localhost:3000`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✨ Créer l\'utilisateur';
+      }
+    });
+
+    // Charger les utilisateurs
+    async function loadUsers() {
+      loadUsersBtn.disabled = true;
+      loadUsersBtn.textContent = '⏳ Chargement...';
+      updateDebug('Chargement des utilisateurs...');
+
+      try {
+        const response = await fetch(`${API_URL}/users`);
+        const result = await response.json();
+
+        updateDebug(`Utilisateurs chargés:\n${JSON.stringify(result, null, 2)}`);
+
+        if (result.success && result.data.length > 0) {
+          userList.innerHTML = result.data.map(user => `
+            <div class="user-card">
+              <div class="user-name">${user.name}</div>
+              <div class="user-email">${user.email}</div>
+              <div class="user-meta">
+                <span class="role-badge ${user.role === 'admin' ? 'admin' : ''}">${user.role}</span>
+                <span>ID: ${user.id}</span>
+                <span>${new Date(user.created_at).toLocaleString('fr-FR')}</span>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          userList.innerHTML = '<div class="empty-state">Aucun utilisateur trouvé. Créez-en un! 👆</div>';
+        }
+      } catch (error) {
+        userList.innerHTML = `<div class="empty-state">Erreur: ${error.message}</div>`;
+        updateDebug(`Erreur:\n${error.message}`);
+      } finally {
+        loadUsersBtn.disabled = false;
+        loadUsersBtn.textContent = '🔄 Charger les utilisateurs';
+      }
+    }
+
+    loadUsersBtn.addEventListener('click', loadUsers);
+
+    // Charger automatiquement au démarrage
+    loadUsers();
+  </script>
+</body>
+</html>
