@@ -52,7 +52,9 @@
     "remark-toc": "9.0.0",
     "svelte": "^5.35.2",
     "swiper": "11.2.6",
-    "vite": "6.3.3"
+    "vite": "6.3.3",
+    "@jeremie/core": "workspace:*",
+    "hono": "^4.7.14"
   },
   "devDependencies": {
     "@astrojs/mdx": "4.2.5",

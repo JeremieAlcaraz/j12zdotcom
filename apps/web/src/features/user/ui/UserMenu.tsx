@@ -16,10 +16,10 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { ChevronDown, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
-import type { User, MenuItem } from '@jeremie/shared'
+import type { UserProfile, MenuItem } from '@jeremie/shared'
 
 interface UserMenuProps {
-  user: User
+  user: UserProfile
   menuItems?: MenuItem[]
   onLogout?: () => void
   className?: string

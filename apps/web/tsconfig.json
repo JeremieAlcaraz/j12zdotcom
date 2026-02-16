@@ -38,6 +38,18 @@
       ],
       "@jeremie/shared/*": [
         "../../packages/shared/src/*"
+      ],
+      "@jeremie/sdk": [
+        "../../packages/sdk/src/index.ts"
+      ],
+      "@jeremie/sdk/*": [
+        "../../packages/sdk/src/*"
+      ],
+      "@jeremie/core/routes": [
+        "../../apps/core/src/routes/index.ts"
+      ],
+      "@jeremie/core/*": [
+        "../../apps/core/src/*"
       ]
     },
     "types": [

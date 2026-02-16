@@ -16,8 +16,13 @@ export * from "./product";
 // Re-export Article types
 export * from "./article";
 
-// Re-export User Menu types
-export * from "./user-menu";
+// Re-export User Profile UI types (separate from auth/domain User)
+export {
+  UserProfileSchema,
+  type UserProfile,
+  MenuItemSchema,
+  type MenuItem,
+} from "./user-profile";
 
 // Example: API Response wrapper
 export const ApiResponseSchema = z.object({
