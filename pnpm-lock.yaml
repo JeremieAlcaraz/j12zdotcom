@@ -78,6 +78,9 @@ importers:
       '@jeremie/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@jeremie/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@jeremie/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -303,6 +306,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@jeremie/domain':
+        specifier: workspace:*
+        version: link:../domain
       '@jeremie/shared':
         specifier: workspace:*
         version: link:../shared
@@ -313,6 +319,16 @@ importers:
       '@types/node':
         specifier: ^22.10.5
         version: 22.19.9
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.2
+
+  packages/domain:
+    dependencies:
+      '@jeremie/shared':
+        specifier: workspace:*
+        version: link:../shared
+    devDependencies:
       typescript:
         specifier: ^5.8.3
         version: 5.9.2
