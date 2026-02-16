@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./base": "./src/base.ts",
     "./types": "./src/types/index.ts",
     "./utils": "./src/utils/index.ts"
   },
