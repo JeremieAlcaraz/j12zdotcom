@@ -22,6 +22,7 @@ interface UserMenuProps {
   user: UserProfile
   menuItems?: MenuItem[]
   onLogout?: () => void
+  onMenuItemClick?: (item: MenuItem) => void
   subtitle?: string
   className?: string
 }
@@ -71,6 +72,7 @@ export default function UserMenu({
   user,
   menuItems,
   onLogout,
+  onMenuItemClick,
   subtitle = 'Pro Member',
   className = '',
 }: UserMenuProps) {
@@ -203,7 +205,7 @@ export default function UserMenu({
               icon={iconMap[item.icon || 'user']}
               label={item.label}
               onClick={() => {
-                console.log(`${item.label} clicked`)
+                onMenuItemClick?.(item)
                 setIsOpen(false)
               }}
               variant={item.variant}

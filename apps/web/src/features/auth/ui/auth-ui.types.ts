@@ -10,6 +10,10 @@ export interface AuthEntryViewProps extends AuthUiSharedProps {
   redirectTo?: string
 }
 
+export interface AuthSettingsViewProps extends AuthUiSharedProps {
+  className?: string
+}
+
 export interface AuthUserMenuProps extends AuthUiSharedProps {
   className?: string
   align?: 'center' | 'start' | 'end'

@@ -98,6 +98,11 @@ export default function AuthPillUserMenu() {
       user={user}
       menuItems={menuItems}
       subtitle={roleLabel(role)}
+      onMenuItemClick={item => {
+        if (item.icon === 'settings' || item.icon === 'user') {
+          window.location.href = '/auth/settings'
+        }
+      }}
       onLogout={async () => {
         const result = await authClient.signOut()
         if (result?.error) return

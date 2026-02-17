@@ -1,0 +1,26 @@
+---
+import BaseLayout from "@/layouts/Base.astro";
+import { AuthSettingsView } from "@features/auth";
+import { siteConfig } from "@site/config/siteConfig";
+
+export const prerender = false;
+---
+
+<BaseLayout
+  title="Parametres du compte"
+  meta_title={`Parametres du compte | ${siteConfig.site.title}`}
+  description="Gere ton profil, ta securite et tes sessions de connexion."
+  image={siteConfig.metadata.image}
+>
+  <section class="mx-auto max-w-6xl space-y-6 px-4 py-10 md:px-6">
+    <header class="rounded-3xl border border-base-300/80 bg-base-100 p-6 shadow-sm md:p-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-base-content/60">Compte</p>
+      <h1 class="mt-2 text-2xl font-semibold md:text-3xl">Parametres Auth</h1>
+      <p class="mt-3 max-w-3xl text-sm text-base-content/70 md:text-base">
+        Espace central pour gerer ton profil et la securite de ton compte.
+      </p>
+    </header>
+
+    <AuthSettingsView client:load />
+  </section>
+</BaseLayout>

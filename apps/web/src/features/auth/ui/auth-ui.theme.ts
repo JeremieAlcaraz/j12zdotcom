@@ -1,4 +1,4 @@
-import type { AuthViewClassNames } from '@daveyplate/better-auth-ui'
+import type { AuthViewClassNames, SettingsCardClassNames } from '@daveyplate/better-auth-ui'
 
 export const authViewClassNames: AuthViewClassNames = {
   base: 'w-full max-w-[44rem] overflow-hidden rounded-[1.75rem] border border-base-300/70 bg-base-100 shadow-[0_24px_70px_-38px_rgba(0,0,0,0.45)]',
@@ -27,3 +27,33 @@ export const authViewClassNames: AuthViewClassNames = {
     otpInput: 'input input-bordered h-12 w-12 text-center text-lg font-semibold',
   },
 }
+
+export const authSettingsCardClassNames: SettingsCardClassNames = {
+  base: 'rounded-2xl border border-base-300/70 bg-base-100 shadow-sm',
+  header: 'grid gap-1 px-5 pt-5',
+  title: 'text-base font-semibold text-base-content',
+  description: 'text-sm text-base-content/65',
+  instructions: 'px-5 text-xs text-base-content/60',
+  content: 'grid gap-3 px-5 pb-4',
+  footer: 'flex flex-wrap items-center gap-2 px-5 pb-5',
+  label: 'text-sm font-medium text-base-content/80',
+  input:
+    'input input-bordered h-11 w-full rounded-xl border-base-300/70 bg-base-100 text-base-content focus:border-primary/70 focus:outline-none',
+  icon: 'text-base-content/60',
+  checkbox: 'checkbox checkbox-primary',
+  cell: 'rounded-xl border border-base-300/70 bg-base-100 p-3',
+  button:
+    'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-[0_10px_24px_-14px_rgba(0,0,0,0.5)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
+  primaryButton:
+    'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-[0_10px_24px_-14px_rgba(0,0,0,0.5)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
+  secondaryButton: 'btn h-10 rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
+  outlineButton: 'btn h-10 rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
+  destructiveButton: 'btn h-10 rounded-xl border-0 bg-error text-error-content hover:bg-error/90',
+  error: 'text-xs font-medium text-error',
+  skeleton: 'animate-pulse rounded-xl bg-base-300/70',
+}
+
+export const authSettingsCardsClassNames = {
+  cards: 'grid gap-4',
+  card: authSettingsCardClassNames,
+} as const
