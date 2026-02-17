@@ -12,6 +12,7 @@
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx,.astro,.svelte --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "arch:check-urls": "bash ./scripts/check-web-no-direct-core.sh",
     "typecheck:workspace": "NODE_OPTIONS='--max-old-space-size=8192' tsc -b tsconfig.build.json"
   },
   "pnpm": {
