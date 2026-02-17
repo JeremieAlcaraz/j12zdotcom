@@ -25,6 +25,8 @@ const props = Astro.props;
       this._wrap = wrap;
       this._scoped = false;
       this._containerEl = null;
+      this._themeObserver = null;
+      this._colorProbe = null;
     }
 
     connectedCallback() {
@@ -73,7 +75,14 @@ const props = Astro.props;
       this._start();
     }
     disconnectedCallback() {
-      // (Optionnel) nettoyage si nécessaire
+      if (this._themeObserver) {
+        this._themeObserver.disconnect();
+        this._themeObserver = null;
+      }
+      if (this._colorProbe && this._colorProbe.isConnected) {
+        this._colorProbe.remove();
+      }
+      this._colorProbe = null;
     }
 
     _start() {
@@ -94,11 +103,198 @@ const props = Astro.props;
       SPLAT_RADIUS: 0.2,
       SPLAT_FORCE: 6000,
       SHADING: true,
-      COLOR_UPDATE_SPEED: 10,
+      COLOR_UPDATE_SPEED: 6,
       PAUSED: false,
       BACK_COLOR: { r: 0.5, g: 0, b: 0 },
       TRANSPARENT: true,
     };
+
+      const defaultTokenColorExpressions = [
+        'var(--color-primary, oklch(67.76% 0.12 355.76))',
+        'var(--color-primary, oklch(67.76% 0.12 355.76))',
+        'var(--color-secondary, oklch(75.46% 0.08 221.25))',
+      ];
+      const defaultSoftnessTintExpressions = [
+        'var(--color-base-100, oklch(96.96% 0.01 60.5))',
+        'var(--color-base-content, oklch(40.2% 0.03 252.1))',
+      ];
+
+      const rawColorTokens = this.getAttribute('color-tokens') || '';
+      const tokenColorExpressions = rawColorTokens
+        ? rawColorTokens
+            .split(',')
+            .map((token) => normalizeTokenColorExpression(token))
+            .filter(Boolean)
+        : defaultTokenColorExpressions;
+
+      const colorIntensityAttr = Number.parseFloat(this.getAttribute('color-intensity') || '');
+      const tokenColorIntensity = Number.isFinite(colorIntensityAttr) ? Math.max(colorIntensityAttr, 0) : 0.15;
+      const colorSoftnessAttr = Number.parseFloat(this.getAttribute('color-softness') || '');
+      const tokenColorSoftness = Number.isFinite(colorSoftnessAttr) ? clamp01(colorSoftnessAttr) : 0.22;
+
+      const colorProbe = document.createElement('span');
+      colorProbe.style.cssText = `
+        position: fixed;
+        left: -9999px;
+        top: -9999px;
+        visibility: hidden;
+        pointer-events: none;
+      `;
+      (document.body || document.documentElement).appendChild(colorProbe);
+      this._colorProbe = colorProbe;
+
+      const colorParserCanvas = document.createElement('canvas');
+      colorParserCanvas.width = 1;
+      colorParserCanvas.height = 1;
+      const colorParserContext = colorParserCanvas.getContext('2d');
+      const sentinelColor = 'rgb(1 2 3)';
+
+      let tokenPalette = [];
+      let softnessTintColor = { r: 1, g: 1, b: 1 };
+      refreshTokenPalette();
+
+      if (typeof MutationObserver !== 'undefined') {
+        this._themeObserver = new MutationObserver((mutations) => {
+          for (const mutation of mutations) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+              refreshTokenPalette();
+              break;
+            }
+          }
+        });
+        this._themeObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme'],
+        });
+      }
+
+      function normalizeTokenColorExpression(tokenName) {
+        const token = tokenName.trim();
+        if (!token) return null;
+        if (token.startsWith('var(')) return token;
+        if (token.startsWith('--')) return `var(${token})`;
+        if (token.startsWith('color-')) return `var(--${token})`;
+        return `var(--color-${token})`;
+      }
+
+      function refreshTokenPalette() {
+        softnessTintColor = pickSoftnessTintColor();
+        const parsedPalette = tokenColorExpressions
+          .map((expression) => parseCssColorExpression(expression))
+          .filter(Boolean);
+
+        const fallbackPalette = defaultTokenColorExpressions
+          .map((expression) => parseCssColorExpression(expression))
+          .filter(Boolean);
+
+        const sourcePalette = parsedPalette.length ? parsedPalette : fallbackPalette;
+        tokenPalette = sourcePalette.map((color) => scaleTokenColor(color));
+      }
+
+      function pickSoftnessTintColor() {
+        const tintPalette = defaultSoftnessTintExpressions
+          .map((expression) => parseCssColorExpression(expression))
+          .filter(Boolean);
+        if (!tintPalette.length) return { r: 1, g: 1, b: 1 };
+
+        let chosen = tintPalette[0];
+        for (let i = 1; i < tintPalette.length; i++) {
+          if (relativeLuminance(tintPalette[i]) > relativeLuminance(chosen)) {
+            chosen = tintPalette[i];
+          }
+        }
+        return chosen;
+      }
+
+      function parseCssColorExpression(expression) {
+        colorProbe.style.color = sentinelColor;
+        const previousInlineColor = colorProbe.style.color;
+        colorProbe.style.color = expression;
+        if (colorProbe.style.color === previousInlineColor) return null;
+        const resolvedColor = window.getComputedStyle(colorProbe).color;
+        return parseResolvedColor(resolvedColor);
+      }
+
+      function parseResolvedColor(colorValue) {
+        const parsedByCanvas = parseColorWithCanvas(colorValue);
+        if (parsedByCanvas) return parsedByCanvas;
+
+        const channels = parseRgbChannels(colorValue);
+        if (!channels) return null;
+        return {
+          r: clamp01(channels[0] / 255),
+          g: clamp01(channels[1] / 255),
+          b: clamp01(channels[2] / 255),
+        };
+      }
+
+      function parseColorWithCanvas(colorValue) {
+        if (!colorParserContext || !colorValue) return null;
+        try {
+          colorParserContext.clearRect(0, 0, 1, 1);
+          colorParserContext.fillStyle = '#000';
+          colorParserContext.fillStyle = colorValue;
+          colorParserContext.fillRect(0, 0, 1, 1);
+          const pixel = colorParserContext.getImageData(0, 0, 1, 1).data;
+          return {
+            r: clamp01(pixel[0] / 255),
+            g: clamp01(pixel[1] / 255),
+            b: clamp01(pixel[2] / 255),
+          };
+        } catch {
+          return null;
+        }
+      }
+
+      function parseRgbChannels(colorValue) {
+        if (!colorValue) return null;
+        const match = colorValue.match(/rgba?\(([^)]+)\)/i);
+        if (!match) return null;
+        const channels = match[1]
+          .replace(/\//g, ' ')
+          .replace(/,/g, ' ')
+          .trim()
+          .split(/\s+/)
+          .slice(0, 3)
+          .map((part) => {
+            if (part.endsWith('%')) return (Number.parseFloat(part) / 100) * 255;
+            return Number.parseFloat(part);
+          });
+
+        if (channels.length < 3 || channels.some((value) => Number.isNaN(value))) return null;
+        return channels;
+      }
+
+      function clamp01(value) {
+        return Math.max(0, Math.min(1, value));
+      }
+
+      function scaleTokenColor(color) {
+        const softenedColor = blendColors(color, softnessTintColor, tokenColorSoftness);
+        return {
+          r: clamp01(softenedColor.r * tokenColorIntensity),
+          g: clamp01(softenedColor.g * tokenColorIntensity),
+          b: clamp01(softenedColor.b * tokenColorIntensity),
+        };
+      }
+
+      function blendColors(sourceColor, tintColor, ratio) {
+        const t = clamp01(ratio);
+        return {
+          r: sourceColor.r * (1 - t) + tintColor.r * t,
+          g: sourceColor.g * (1 - t) + tintColor.g * t,
+          b: sourceColor.b * (1 - t) + tintColor.b * t,
+        };
+      }
+
+      function relativeLuminance(color) {
+        const toLinear = (channel) =>
+          channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        const r = toLinear(color.r);
+        const g = toLinear(color.g);
+        const b = toLinear(color.b);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      }
 
       // ---- Utilitaires / structures ----
       function pointerPrototype() {
@@ -807,7 +1003,7 @@ const props = Astro.props;
       }
       function clickSplat(p) {
         const color = generateColor();
-        color.r *= 10; color.g *= 10; color.b *= 10;
+        color.r *= 7; color.g *= 7; color.b *= 7;
         const dx = 10 * (Math.random() - 0.5);
         const dy = 30 * (Math.random() - 0.5);
         splat(p.texcoordX, p.texcoordY, dx, dy, color);
@@ -852,22 +1048,15 @@ const props = Astro.props;
       function correctDeltaY(d) { const ar = canvas.width / canvas.height; if (ar > 1) d /= ar; return d; }
 
       function generateColor() {
-        const c = HSVtoRGB(Math.random(), 1.0, 1.0);
-        c.r *= 0.15; c.g *= 0.15; c.b *= 0.15;
-        return c;
-      }
-      function HSVtoRGB(h, s, v) {
-        let r = 0, g = 0, b = 0;
-        const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
-        switch (i % 6) {
-          case 0: r = v; g = t; b = p; break;
-          case 1: r = q; g = v; b = p; break;
-          case 2: r = p; g = v; b = t; break;
-          case 3: r = p; g = q; b = v; break;
-          case 4: r = t; g = p; b = v; break;
-          case 5: r = v; g = p; b = q; break;
+        if (!tokenPalette.length) refreshTokenPalette();
+        if (!tokenPalette.length) {
+          const fallbackColor = parseCssColorExpression(defaultTokenColorExpressions[0]);
+          if (fallbackColor) return scaleTokenColor(fallbackColor);
+          return { r: 0.15, g: 0.15, b: 0.15 };
         }
-        return { r, g, b };
+        const paletteIndex = Math.floor(Math.random() * tokenPalette.length);
+        const color = tokenPalette[paletteIndex];
+        return { r: color.r, g: color.g, b: color.b };
       }
       function wrap(v, min, max) {
         const range = max - min; if (range === 0) return min; return ((v - min) % range) + min;
@@ -1030,4 +1219,3 @@ const props = Astro.props;
 </script>
 
 <jz-fluid-cursor {...props} />
-
