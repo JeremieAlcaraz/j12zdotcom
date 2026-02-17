@@ -3,6 +3,7 @@ import { AuthView } from '@daveyplate/better-auth-ui'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
+import { authViewClassNames } from './auth-ui.theme'
 import type { AuthEntryViewProps } from './auth-ui.types'
 
 export default function SignUpView({
@@ -26,7 +27,12 @@ export default function SignUpView({
         )
       }
     >
-      <AuthView className={className} view="SIGN_UP" redirectTo={redirectTo} />
+      <AuthView
+        className={className ?? 'mx-auto w-full max-w-xl'}
+        classNames={authViewClassNames}
+        view="SIGN_UP"
+        redirectTo={redirectTo}
+      />
     </AuthUiErrorBoundary>
   )
 
