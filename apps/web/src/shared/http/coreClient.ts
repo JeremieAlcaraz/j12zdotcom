@@ -19,7 +19,7 @@ function buildBrowserApiBaseUrl() {
     ? window.location.origin
     : (import.meta.env.PUBLIC_SITE_ORIGIN ||
       import.meta.env.PUBLIC_AUTH_BASE_URL ||
-      'https://jeremie.local'
+      'https://jeremie.test'
     ).replace(/\/+$/, '');
 
   const path = PUBLIC_API_PATH.startsWith('/') ? PUBLIC_API_PATH : `/${PUBLIC_API_PATH}`;

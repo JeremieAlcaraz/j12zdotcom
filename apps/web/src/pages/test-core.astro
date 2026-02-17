@@ -343,7 +343,7 @@ Statut: En attente...</pre>
         }
       } catch (error) {
         showAlert(`Erreur réseau: ${error.message}`, 'error');
-        updateDebug(`Erreur:\n${error.message}\n\nVérifie que la gateway locale répond sur https://jeremie.local`);
+        updateDebug(`Erreur:\n${error.message}\n\nVérifie que la gateway locale répond sur https://jeremie.test`);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = '✨ Créer l\'utilisateur';

@@ -7,7 +7,7 @@ import { createAuthClient } from "better-auth/client";
 const runtimeOrigin = typeof window !== "undefined" ? window.location.origin : undefined;
 
 export const authClient = createAuthClient({
-  baseURL: import.meta.env.PUBLIC_AUTH_BASE_URL || runtimeOrigin || "https://jeremie.local",
+  baseURL: import.meta.env.PUBLIC_AUTH_BASE_URL || runtimeOrigin || "https://jeremie.test",
   fetchOptions: {
     credentials: "include",
   },
