@@ -9,7 +9,7 @@
  */
 
 import { useState } from 'react';
-import { api } from '@shared/http';
+import { bffClient } from '@shared/http';
 
 interface FormState {
   name: string;
@@ -51,19 +51,11 @@ export default function ItemForm() {
     setSuccess(false);
 
     try {
-      // Type-safe API call with SDK
-      const response = await api.items.$post({
-        json: {
-          name: form.name,
-          description: form.description || undefined,
-          quantity: form.quantity,
-        },
+      await bffClient.items.create({
+        name: form.name,
+        description: form.description || undefined,
+        quantity: form.quantity,
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to create item');
-      }
 
       // Success!
       setSuccess(true);
@@ -259,16 +251,14 @@ export default function ItemForm() {
             fontFamily: 'monospace',
           }}
         >
-          {`api.items.$post({
-  json: {
-    name,      // ✓ type: string
-    description, // ✓ type: string?
-    quantity   // ✓ type: number
-  }
+          {`bffClient.items.create({
+  name,         // ✓ type: string
+  description,  // ✓ type: string?
+  quantity      // ✓ type: number
 })`}
         </code>
         <div style={{ marginTop: '0.5rem', color: '#6b7280' }}>
-          Types inférés automatiquement depuis le backend Hono
+          Client BFF minimal et typé, puis proxy Astro vers Core interne
         </div>
       </div>
     </form>
