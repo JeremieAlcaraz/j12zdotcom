@@ -1,8 +1,11 @@
 ---
 import BaseLayout from "@/layouts/Base.astro";
+import { SignInView } from "@features/auth";
 import { siteConfig } from "@site/config/siteConfig";
 
 export const prerender = false;
+
+const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
 ---
 
 <BaseLayout
@@ -12,90 +15,6 @@ export const prerender = false;
   image={siteConfig.metadata.image}
 >
   <section class="mx-auto max-w-xl py-12">
-    <div class="card bg-base-100 border border-base-300 shadow-xl">
-      <div class="card-body">
-        <h1 class="card-title text-2xl">Connexion</h1>
-        <p class="text-sm text-base-content/70">
-          Pas encore de compte ? <a href="/auth/signup" class="link link-primary">Créer un compte</a>
-        </p>
-
-        <form id="signinForm" class="mt-4 grid gap-4">
-          <label class="form-control">
-            <span class="label-text mb-1">Email</span>
-            <input id="email" name="email" type="email" class="input input-bordered" required />
-          </label>
-
-          <label class="form-control">
-            <span class="label-text mb-1">Mot de passe</span>
-            <input id="password" name="password" type="password" class="input input-bordered" required />
-          </label>
-
-          <button id="submitBtn" type="submit" class="btn btn-primary mt-2">Se connecter</button>
-        </form>
-
-        <p id="message" class="text-sm mt-2" aria-live="polite"></p>
-      </div>
-    </div>
+    <SignInView client:load redirectTo={redirectTo} />
   </section>
-
-  <script>
-    import { authClient } from "../../lib/auth-client";
-
-    const form = document.getElementById("signinForm");
-    const message = document.getElementById("message");
-    const submitBtn = document.getElementById("submitBtn");
-
-    function setMessage(text: string, type: "error" | "success") {
-      if (!message) return;
-      message.textContent = text;
-      message.className = `text-sm mt-2 ${type === "error" ? "text-error" : "text-success"}`;
-    }
-
-    function extractErrorMessage(error: unknown, fallback: string) {
-      if (!error) return fallback;
-      if (typeof error === "string") return error;
-      if (typeof error === "object" && "message" in error && typeof error.message === "string") {
-        return error.message;
-      }
-      return fallback;
-    }
-
-    form?.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!(form instanceof HTMLFormElement)) return;
-
-      const formData = new FormData(form);
-      const payload = {
-        email: String(formData.get("email") || ""),
-        password: String(formData.get("password") || ""),
-      };
-
-      if (submitBtn instanceof HTMLButtonElement) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Connexion...";
-      }
-      setMessage("", "success");
-
-      try {
-        const result = await authClient.signIn.email(payload);
-        if (result?.error) {
-          setMessage(extractErrorMessage(result.error, "Connexion impossible."), "error");
-          return;
-        }
-
-        setMessage("Connexion réussie. Redirection...", "success");
-        const redirectTo = new URLSearchParams(window.location.search).get("redirect") || "/";
-        window.setTimeout(() => {
-          window.location.href = redirectTo;
-        }, 700);
-      } catch (error) {
-        setMessage(extractErrorMessage(error, "Erreur réseau."), "error");
-      } finally {
-        if (submitBtn instanceof HTMLButtonElement) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Se connecter";
-        }
-      }
-    });
-  </script>
 </BaseLayout>
