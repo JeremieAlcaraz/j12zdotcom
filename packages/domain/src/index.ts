@@ -25,3 +25,6 @@ export { makeProductService, type ProductService, type ProductServiceDeps } from
 // Article domain
 export type { Article, CreateArticleInput, UpdateArticleInput, ArticleRepository } from "./article"
 export { makeArticleService, type ArticleService, type ArticleServiceDeps } from "./article"
+
+// Auth (RBAC)
+export * from "./auth"
