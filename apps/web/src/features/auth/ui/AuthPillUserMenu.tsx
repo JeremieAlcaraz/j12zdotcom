@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { MenuItem, UserProfile } from '@jeremie/shared'
 import { authClient } from '@/lib/auth-client'
 import UserMenu from '@features/user/ui/UserMenu'
+import { resolveAuthAvatarUrl } from './avatar.utils'
 
 type Role = 'user' | 'moderator' | 'admin' | string
 
@@ -12,19 +13,11 @@ function roleLabel(role: Role): string {
   return 'Utilisateur'
 }
 
-function defaultAvatar(name: string): string {
-  const seed = encodeURIComponent(name || 'user')
-  return `https://api.dicebear.com/9.x/adventurer/svg?seed=${seed}`
-}
-
 function mapSessionUserToProfile(sessionUser: Record<string, unknown>): UserProfile {
   const userId = String(sessionUser.id ?? '')
   const name = String(sessionUser.name ?? 'Utilisateur')
   const email = String(sessionUser.email ?? '')
-  const avatarUrl =
-    typeof sessionUser.image === 'string' && sessionUser.image.length > 0
-      ? sessionUser.image
-      : defaultAvatar(name)
+  const avatarUrl = resolveAuthAvatarUrl(sessionUser)
 
   return {
     userId,

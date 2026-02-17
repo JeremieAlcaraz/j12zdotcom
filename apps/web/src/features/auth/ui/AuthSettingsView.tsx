@@ -8,6 +8,12 @@ import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
 import type { AuthSettingsViewProps } from './auth-ui.types'
 
+const securityCardClassNames = {
+  card: {
+    destructiveButton: 'btn btn-error btn-sm border-0 text-error-content hover:bg-error/90',
+  },
+} as const
+
 export default function AuthSettingsView({
   className,
   fallback,
@@ -33,7 +39,7 @@ export default function AuthSettingsView({
         <AuthSignedIn withProvider={false}>
           <div className="space-y-4">
             <AccountSettingsCards />
-            <SecuritySettingsCards />
+            <SecuritySettingsCards classNames={securityCardClassNames} />
           </div>
         </AuthSignedIn>
 
