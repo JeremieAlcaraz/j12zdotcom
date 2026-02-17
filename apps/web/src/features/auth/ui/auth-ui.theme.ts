@@ -13,7 +13,8 @@ export const authViewClassNames: AuthViewClassNames = {
   form: {
     base: 'grid w-full gap-4 p-0',
     label: 'text-sm font-semibold text-base-content/80',
-    input: 'input input-bordered h-12 w-full rounded-xl border-base-300/70 bg-base-100 text-base-content shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all focus:border-primary/70 focus:outline-none',
+    input:
+      'input input-bordered h-12 w-full rounded-xl border-base-300/80 bg-base-100/95 text-base-content placeholder:text-base-content/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_1px_rgba(255,255,255,0.08)] transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_1px_rgba(255,255,255,0.14)] focus:border-primary/70 focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_0_0_1px_rgba(255,255,255,0.24),0_0_0_4px_rgba(255,255,255,0.12)] focus:outline-none',
     checkbox: 'checkbox checkbox-primary',
     icon: 'text-base-content/70',
     error: 'mt-1 text-xs font-medium text-error',
@@ -24,7 +25,8 @@ export const authViewClassNames: AuthViewClassNames = {
     providerButton: 'btn h-11 w-full justify-start rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
     forgotPasswordLink: 'text-sm font-medium text-primary underline underline-offset-4 transition-colors hover:text-primary/80',
     otpInputContainer: 'flex items-center justify-center gap-2',
-    otpInput: 'input input-bordered h-12 w-12 text-center text-lg font-semibold',
+    otpInput:
+      'input input-bordered h-12 w-12 rounded-xl border-base-300/80 bg-base-100/95 text-center text-lg font-semibold text-base-content shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_1px_rgba(255,255,255,0.08)] transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_1px_rgba(255,255,255,0.14)] focus:border-primary/70 focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_0_0_1px_rgba(255,255,255,0.24),0_0_0_4px_rgba(255,255,255,0.12)] focus:outline-none',
   },
 }
 
@@ -38,7 +40,7 @@ export const authSettingsCardClassNames: SettingsCardClassNames = {
   footer: 'flex flex-wrap items-center gap-2 px-5 pb-5',
   label: 'text-sm font-medium text-base-content/80',
   input:
-    'input input-bordered h-11 w-full rounded-xl border-base-300/70 bg-base-100 text-base-content focus:border-primary/70 focus:outline-none',
+    'input input-bordered h-11 w-full rounded-xl border-base-300/80 bg-base-100/95 text-base-content placeholder:text-base-content/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_1px_rgba(255,255,255,0.08)] transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_1px_rgba(255,255,255,0.14)] focus:border-primary/70 focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_0_0_1px_rgba(255,255,255,0.24),0_0_0_4px_rgba(255,255,255,0.12)] focus:outline-none',
   icon: 'text-base-content/60',
   checkbox: 'checkbox checkbox-primary',
   cell: 'rounded-xl border border-base-300/70 bg-base-100 p-3',
