@@ -31,35 +31,41 @@ export default function AuthSettingsView({
         )
       }
     >
-      <div className={className ?? 'grid gap-6'}>
+      <div className={className ?? 'space-y-10'}>
         <AuthSignedIn withProvider={false}>
-          <div className="grid gap-6 lg:grid-cols-2">
-            <section className="rounded-3xl border border-base-300/80 bg-base-100 p-5 shadow-sm">
-              <header className="mb-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/50">
-                  Profil
-                </p>
-                <h2 className="mt-1 text-lg font-semibold">Informations du compte</h2>
-                <p className="mt-2 text-sm text-base-content/70">
-                  Mets a jour ton identite, email et informations publiques.
+          <div className="space-y-10">
+            <section className="space-y-4">
+              <header className="flex flex-col gap-2 border-b border-base-300/70 pb-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/50">
+                    Profil
+                  </p>
+                  <h2 className="mt-1 text-lg font-semibold">Informations du compte</h2>
+                </div>
+                <p className="max-w-xl text-sm text-base-content/70">
+                  Mets a jour ton identite, ton email et tes informations publiques.
                 </p>
               </header>
+
               <AccountSettingsCards
                 classNames={authSettingsCardsClassNames}
                 localization={authViewLocalization}
               />
             </section>
 
-            <section className="rounded-3xl border border-base-300/80 bg-base-100 p-5 shadow-sm">
-              <header className="mb-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/50">
-                  Securite
-                </p>
-                <h2 className="mt-1 text-lg font-semibold">Protection et sessions</h2>
-                <p className="mt-2 text-sm text-base-content/70">
-                  Gere ton mot de passe, tes sessions actives et les options sensibles.
+            <section className="space-y-4">
+              <header className="flex flex-col gap-2 border-b border-base-300/70 pb-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/50">
+                    Securite
+                  </p>
+                  <h2 className="mt-1 text-lg font-semibold">Protection et sessions</h2>
+                </div>
+                <p className="max-w-xl text-sm text-base-content/70">
+                  Gere mot de passe, sessions actives et options sensibles.
                 </p>
               </header>
+
               <SecuritySettingsCards
                 classNames={authSettingsCardsClassNames}
                 localization={authViewLocalization}

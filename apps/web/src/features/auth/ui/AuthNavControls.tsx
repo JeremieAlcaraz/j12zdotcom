@@ -8,9 +8,6 @@ export default function AuthNavControls() {
     <AuthProviderBridge>
       <div className="flex items-center gap-2">
         <AuthSignedIn withProvider={false}>
-          <a href="/auth/settings" className="btn btn-sm btn-ghost hidden md:inline-flex">
-            Compte
-          </a>
           <AuthPillUserMenu />
         </AuthSignedIn>
 
