@@ -5,4 +5,5 @@
  */
 
 export { api } from './coreClient';
+export { coreServerApi, createCoreServerClient } from './coreServerClient';
 export { HttpError, throwIfNotOk, parseApiResponse } from './errors';
