@@ -19,10 +19,10 @@ export type PermissionAction<R extends Resource = Resource> = Permission[R]
 
 export type RolePermissionsMap = Record<
   Role,
-  Partial<{ [R in Resource]: PermissionAction<R>[] }>
+  Partial<{ [R in Resource]: readonly PermissionAction<R>[] }>
 >
 
-export const RolePermissions = {
+export const RolePermissions: RolePermissionsMap = {
   user: {
     items: ["read"],
     products: ["read"],
@@ -39,4 +39,4 @@ export const RolePermissions = {
     products: ["read", "create", "update", "delete"],
     articles: ["read", "create", "update", "delete"],
   },
-} as const satisfies RolePermissionsMap
+}
