@@ -6,10 +6,9 @@ export const prerender = false;
 
 const REQUEST_ORIGIN = new URL(Astro.request.url).origin;
 const API_URL = import.meta.env.PUBLIC_CORE_URL || `${REQUEST_ORIGIN}/api`;
-const AUTH_BASE_URL = (import.meta.env.PUBLIC_AUTH_BASE_URL || REQUEST_ORIGIN).replace(/\/+$/, '');
-const getSessionUrl = AUTH_BASE_URL.includes('/api/auth')
-  ? `${AUTH_BASE_URL}/get-session`
-  : `${AUTH_BASE_URL}/api/auth/get-session`;
+const CORE_INTERNAL_BASE_URL =
+  (import.meta.env.CORE_INTERNAL_BASE_URL || "http://127.0.0.1:3000").replace(/\/+$/, "");
+const getSessionUrl = `${CORE_INTERNAL_BASE_URL}/api/auth/get-session`;
 
 const cookieHeader = Astro.request.headers.get('cookie') ?? '';
 let isAuthenticated = false;
