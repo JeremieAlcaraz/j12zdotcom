@@ -2,8 +2,7 @@
 import type { NavLink } from '@site/config/types'
 import Icon from '@jeremie/ui/atoms/Icon.astro'
 import Logo from '@jeremie/ui/atoms/Logo.astro'
-import UserMenu from '@features/user/ui/UserMenu'
-import type { UserProfile } from '@jeremie/shared'
+import { AuthNavControls } from '@features/auth'
 import { defaultLinks } from '@site/config/navigation' // Valeurs par défaut pour les liens
 
 interface Props {
@@ -12,15 +11,6 @@ interface Props {
 
 // ✅ DESTRUCTURATION DES PROPS avec valeurs par défaut
 const { links = defaultLinks } = Astro.props
-
-// Mock user pour démonstration (à remplacer par l'utilisateur authentifié)
-const mockUser: UserProfile = {
-  userId: '1',
-  name: 'Amélie Poulain',
-  email: 'amelie@example.com',
-  avatarUrl: 'https://picsum.photos/seed/amelie/200/200',
-  status: 'online',
-}
 ---
 
 <!-- ==========================================
@@ -100,8 +90,8 @@ const mockUser: UserProfile = {
 
   <!-- PARTIE DROITE DE LA NAVBAR (bouton thème + menu mobile) -->
   <div class="navbar-end gap-2">
-    <!-- USER MENU -->
-    <UserMenu user={mockUser} client:load />
+    <!-- AUTH NAV -->
+    <AuthNavControls client:load />
 
     <!-- BOUTON DE CHANGEMENT DE THÈME -->
     <!-- btn-circle = bouton rond, id pour le ciblage JavaScript -->
