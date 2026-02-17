@@ -1,5 +1,7 @@
 /* Imports Tailwind et DaisyUI */
 @import 'tailwindcss';
+/* Better Auth UI preset styles (Tailwind v4) */
+@import '@daveyplate/better-auth-ui/css';
 
 /* Scan des composants UI dans le package workspace */
 @source '../../../../packages/ui/ui-astro/src/**/*.astro';

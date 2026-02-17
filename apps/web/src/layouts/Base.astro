@@ -7,6 +7,7 @@ import TwSizeIndicator from '@features/dev/ui/TwSizeIndicator.astro'
 import { ClientRouter } from 'astro:transitions'
 import FocusModeController from '@site/shell/FocusModeController.astro'
 import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
+import AuthToaster from '@features/auth/ui/AuthToaster'
 
 const {
   title,
@@ -279,6 +280,7 @@ const {
         <Footer />
       </footer>
     </div>
+    <AuthToaster client:load />
   </body>
 </html>
 
