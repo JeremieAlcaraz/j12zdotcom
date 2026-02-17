@@ -12,16 +12,7 @@ export const prerender = false;
   description="Gere ton profil, ta securite et tes sessions de connexion."
   image={siteConfig.metadata.image}
 >
-  <section class="mx-auto max-w-6xl space-y-6 px-4 py-10 md:px-6">
-    <header class="space-y-3">
-      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-base-content/60">Compte</p>
-      <h1 class="mt-2 text-2xl font-semibold md:text-3xl">Parametres Auth</h1>
-      <p class="mt-3 max-w-3xl text-sm text-base-content/70 md:text-base">
-        Espace central pour gerer ton profil et la securite de ton compte.
-      </p>
-    </header>
-    <div aria-hidden="true" class="h-px bg-gradient-to-r from-transparent via-base-300/80 to-transparent"></div>
-
+  <section class="mx-auto max-w-4xl px-4 py-8 sm:py-10">
     <AuthSettingsView client:load />
   </section>
 </BaseLayout>
