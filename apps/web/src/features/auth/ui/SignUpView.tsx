@@ -7,6 +7,15 @@ import { authViewLocalization } from './auth-ui.localization'
 import { authViewClassNames } from './auth-ui.theme'
 import type { AuthEntryViewProps } from './auth-ui.types'
 
+const signUpAuthViewClassNames = {
+  ...authViewClassNames,
+  form: {
+    ...authViewClassNames.form,
+    providerButton:
+      'btn h-11 w-auto grow justify-center rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
+  },
+} as const
+
 export default function SignUpView({
   className,
   redirectTo = '/',
@@ -30,10 +39,11 @@ export default function SignUpView({
     >
       <AuthView
         className={className ?? 'mx-auto w-full max-w-[44rem]'}
-        classNames={authViewClassNames}
+        classNames={signUpAuthViewClassNames}
         localization={authViewLocalization}
         view="SIGN_UP"
         redirectTo={redirectTo}
+        socialLayout="horizontal"
       />
     </AuthUiErrorBoundary>
   )

@@ -6,6 +6,7 @@ import AuthSignedIn from './AuthSignedIn'
 import AuthSignedOut from './AuthSignedOut'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
+import { authViewLocalization } from './auth-ui.localization'
 import type { AuthSettingsViewProps } from './auth-ui.types'
 
 const securityCardClassNames = {
@@ -38,8 +39,11 @@ export default function AuthSettingsView({
       <div className={className ?? 'mx-auto w-full max-w-3xl'}>
         <AuthSignedIn withProvider={false}>
           <div className="space-y-4">
-            <AccountSettingsCards />
-            <SecuritySettingsCards classNames={securityCardClassNames} />
+            <AccountSettingsCards localization={authViewLocalization} />
+            <SecuritySettingsCards
+              classNames={securityCardClassNames}
+              localization={authViewLocalization}
+            />
           </div>
         </AuthSignedIn>
 
