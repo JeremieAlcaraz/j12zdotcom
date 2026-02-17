@@ -4,11 +4,10 @@ import AuthStatus from "../components/AuthStatus.astro";
 
 export const prerender = false;
 
-const REQUEST_ORIGIN = new URL(Astro.request.url).origin;
-const API_URL = import.meta.env.PUBLIC_CORE_URL || `${REQUEST_ORIGIN}/api`;
 const CORE_INTERNAL_BASE_URL =
   (import.meta.env.CORE_INTERNAL_BASE_URL || "http://127.0.0.1:3000").replace(/\/+$/, "");
 const getSessionUrl = `${CORE_INTERNAL_BASE_URL}/api/auth/get-session`;
+const BFF_USERS_URL = '/bff/users';
 
 const cookieHeader = Astro.request.headers.get('cookie') ?? '';
 let isAuthenticated = false;
@@ -279,12 +278,12 @@ if (!isAuthenticated) {
     <!-- Debug info -->
     <div class="section">
       <h2 class="section-title">Debug Info</h2>
-      <pre id="debugInfo">API URL: {API_URL}
+      <pre id="debugInfo">BFF URL: {BFF_USERS_URL}
 Statut: En attente...</pre>
     </div>
   </div>
 
-  <script is:inline define:vars={{ API_URL }}>
+  <script is:inline define:vars={{ BFF_USERS_URL }}>
     const form = document.getElementById('createUserForm');
     const alert = document.getElementById('alert');
     const submitBtn = document.getElementById('submitBtn');
@@ -303,7 +302,7 @@ Statut: En attente...</pre>
 
     // Mettre à jour le debug
     function updateDebug(text) {
-      debugInfo.textContent = `API URL: ${API_URL}\n${text}`;
+      debugInfo.textContent = `BFF URL: ${BFF_USERS_URL}\n${text}`;
     }
 
     // Créer un utilisateur
@@ -319,10 +318,10 @@ Statut: En attente...</pre>
 
       submitBtn.disabled = true;
       submitBtn.textContent = '⏳ Création...';
-      updateDebug('Envoi de la requête POST /api/users...');
+      updateDebug('Envoi de la requête POST /bff/users...');
 
       try {
-        const response = await fetch(`${API_URL}/users`, {
+        const response = await fetch(BFF_USERS_URL, {
           method: 'POST',
           credentials: 'include',
           headers: {
@@ -358,7 +357,7 @@ Statut: En attente...</pre>
       updateDebug('Chargement des utilisateurs...');
 
       try {
-        const response = await fetch(`${API_URL}/users`, {
+        const response = await fetch(BFF_USERS_URL, {
           credentials: 'include',
         });
         const result = await response.json();
