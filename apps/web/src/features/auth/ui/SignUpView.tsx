@@ -1,0 +1,38 @@
+import { AuthView } from '@daveyplate/better-auth-ui'
+
+import AuthProviderBridge from './AuthProviderBridge'
+import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
+import AuthUiFallback from './AuthUiFallback'
+import type { AuthEntryViewProps } from './auth-ui.types'
+
+export default function SignUpView({
+  className,
+  redirectTo = '/',
+  fallback,
+  withProvider = true,
+}: AuthEntryViewProps) {
+  const content = (
+    <AuthUiErrorBoundary
+      fallback={
+        fallback ?? (
+          <AuthUiFallback
+            title="Inscription indisponible"
+            action={
+              <a className="btn btn-primary btn-sm" href="/auth/signup">
+                Recharger la page
+              </a>
+            }
+          />
+        )
+      }
+    >
+      <AuthView className={className} view="SIGN_UP" redirectTo={redirectTo} />
+    </AuthUiErrorBoundary>
+  )
+
+  if (!withProvider) {
+    return content
+  }
+
+  return <AuthProviderBridge redirectTo={redirectTo}>{content}</AuthProviderBridge>
+}

@@ -1,0 +1,38 @@
+import { AuthView } from '@daveyplate/better-auth-ui'
+
+import AuthProviderBridge from './AuthProviderBridge'
+import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
+import AuthUiFallback from './AuthUiFallback'
+import type { AuthEntryViewProps } from './auth-ui.types'
+
+export default function SignInView({
+  className,
+  redirectTo = '/',
+  fallback,
+  withProvider = true,
+}: AuthEntryViewProps) {
+  const content = (
+    <AuthUiErrorBoundary
+      fallback={
+        fallback ?? (
+          <AuthUiFallback
+            title="Connexion indisponible"
+            action={
+              <a className="btn btn-primary btn-sm" href="/auth/signin">
+                Recharger la page
+              </a>
+            }
+          />
+        )
+      }
+    >
+      <AuthView className={className} view="SIGN_IN" redirectTo={redirectTo} />
+    </AuthUiErrorBoundary>
+  )
+
+  if (!withProvider) {
+    return content
+  }
+
+  return <AuthProviderBridge redirectTo={redirectTo}>{content}</AuthProviderBridge>
+}
