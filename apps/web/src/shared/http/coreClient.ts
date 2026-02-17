@@ -1,22 +1,40 @@
 /**
  * API Client - Type-safe API calls using Hono RPC
  *
- * This client provides end-to-end type safety between the frontend and backend.
- * Types are automatically inferred from the Core API routes.
+ * Public-facing client used by browser code.
+ * - Browser: calls public API path on current origin
+ * - Server fallback: uses internal Core URL to avoid public gateway hop
  */
 
 import { hc } from 'hono/client';
 import type { AppType } from '@jeremie/core/routes';
 
-/**
- * API Client Instance
- *
- * Configuration:
- * - baseUrl: Gateway URL (same origin, no CORS)
- * - Uses http://localhost/api in development
- * - Should use https://your-domain.com/api in production
- */
-export const api = hc<AppType>('http://localhost/api');
+const PUBLIC_API_PATH = (import.meta.env.PUBLIC_CORE_URL || '/api').replace(/\/+$/, '');
+const INTERNAL_CORE_BASE_URL = (
+  import.meta.env.CORE_INTERNAL_BASE_URL || 'http://127.0.0.1:3000'
+).replace(/\/+$/, '');
+
+function buildBrowserApiBaseUrl() {
+  const origin = typeof window !== 'undefined'
+    ? window.location.origin
+    : (import.meta.env.PUBLIC_SITE_ORIGIN ||
+      import.meta.env.PUBLIC_AUTH_BASE_URL ||
+      'https://jeremie.local'
+    ).replace(/\/+$/, '');
+
+  const path = PUBLIC_API_PATH.startsWith('/') ? PUBLIC_API_PATH : `/${PUBLIC_API_PATH}`;
+  return `${origin}${path}`;
+}
+
+function buildServerApiBaseUrl() {
+  return `${INTERNAL_CORE_BASE_URL}/api`;
+}
+
+const baseUrl = typeof window !== 'undefined'
+  ? buildBrowserApiBaseUrl()
+  : buildServerApiBaseUrl();
+
+export const api = hc<AppType>(baseUrl);
 export type ApiClient = typeof api;
 
 /**
