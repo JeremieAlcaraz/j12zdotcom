@@ -2,10 +2,28 @@ import { useEffect, useState } from 'react'
 
 type Role = 'user' | 'moderator' | 'admin' | string
 
-function roleClassName(role: Role): string {
-  if (role === 'admin') return 'badge-error'
-  if (role === 'moderator') return 'badge-warning'
-  return 'badge-neutral'
+function getRoleStyle(role: Role): { container: string; dot: string; label: string } {
+  if (role === 'admin') {
+    return {
+      container: 'border-error/30 bg-error/10 text-error',
+      dot: 'bg-error',
+      label: 'Admin',
+    }
+  }
+
+  if (role === 'moderator') {
+    return {
+      container: 'border-warning/30 bg-warning/10 text-warning',
+      dot: 'bg-warning',
+      label: 'Moderateur',
+    }
+  }
+
+  return {
+    container: 'border-base-300 bg-base-200 text-base-content/80',
+    dot: 'bg-base-content/50',
+    label: 'Utilisateur',
+  }
 }
 
 export default function AuthRoleBadge() {
@@ -42,9 +60,14 @@ export default function AuthRoleBadge() {
 
   if (!role) return null
 
+  const style = getRoleStyle(role)
+
   return (
-    <span className={`badge badge-sm uppercase tracking-wide ${roleClassName(role)}`}>
-      {role}
+    <span
+      className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold ${style.container}`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} aria-hidden="true" />
+      {style.label}
     </span>
   )
 }

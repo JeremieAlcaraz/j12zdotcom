@@ -1,5 +1,6 @@
 export { default as AuthProviderBridge } from './AuthProviderBridge'
 export { default as AuthNavControls } from './AuthNavControls'
+export { default as AuthPillUserMenu } from './AuthPillUserMenu'
 export { default as AuthRedirectToSignIn } from './AuthRedirectToSignIn'
 export { default as AuthRedirectToSignUp } from './AuthRedirectToSignUp'
 export { default as AuthRoleBadge } from './AuthRoleBadge'

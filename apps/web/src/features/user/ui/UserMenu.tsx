@@ -22,6 +22,7 @@ interface UserMenuProps {
   user: UserProfile
   menuItems?: MenuItem[]
   onLogout?: () => void
+  subtitle?: string
   className?: string
 }
 
@@ -66,7 +67,13 @@ function DropdownMenuItem({
   )
 }
 
-export default function UserMenu({ user, menuItems, onLogout, className = '' }: UserMenuProps) {
+export default function UserMenu({
+  user,
+  menuItems,
+  onLogout,
+  subtitle = 'Pro Member',
+  className = '',
+}: UserMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
@@ -160,7 +167,7 @@ export default function UserMenu({ user, menuItems, onLogout, className = '' }: 
             <span className="text-base-content group-hover:text-primary font-bold transition-colors">
               {user.name}
             </span>
-            <span className="text-base-content/50 text-[10px] font-medium">Pro Member</span>
+            <span className="text-base-content/50 text-[10px] font-medium">{subtitle}</span>
           </div>
 
           <ChevronDown
