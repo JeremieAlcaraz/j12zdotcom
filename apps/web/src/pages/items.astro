@@ -7,7 +7,7 @@
  */
 
 import { ClientRouter } from 'astro:transitions';
-import { api } from '@shared/http';
+import { coreServerApi } from '@shared/http';
 import type { Item } from '@jeremie/sdk';
 import ItemForm from '@features/dev/ui/ItemForm';
 
@@ -16,7 +16,7 @@ let items: Item[] = [];
 let error: string | null = null;
 
 try {
-  const response = await api.items.$get();
+  const response = await coreServerApi.items.$get();
 
   // Debug: check response status
   if (!response.ok) {
