@@ -1,58 +1,37 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import EquipmentFiltersSidebar from '@features/shop/ui/EquipmentFiltersSidebar.astro'
-import EquipmentGrid from '@features/shop/ui/EquipmentGrid.astro'
-import { EQUIPMENT_FILTERS } from '@features/shop/model/filters'
-import Icon from '@jeremie/ui/atoms/Icon.astro'
+import AppShell from '@features/shop/ui/AppShell.astro'
+import ShopExperience from '@features/shop/islands/ShopExperience'
+import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
+import { CustomCursor } from '@features/shop/ui/CustomCursor'
+import { mapShopEntriesToPastelProducts } from '@features/shop/model/pastel.mapper'
 import { getCollection } from 'astro:content'
 
-const sidebarId = 'equipment-filters'
-const equipmentItems = (await getCollection('shop')).filter((item) => !item.data.draft)
+const shopEntries = (await getCollection('shop')).filter((item) => !item.data.draft)
+const products = mapShopEntriesToPastelProducts(shopEntries)
 ---
 
 <BaseLayout title="S'équiper">
-  <section class="equipment-page py-8 sm:py-12">
-    <div class="space-y-6">
-      <div class="flex items-center justify-between lg:hidden">
-        <h1 class="text-2xl font-semibold text-base-content">S'équiper</h1>
-        <button
-          type="button"
-          class="btn btn-primary btn-sm gap-2"
-          data-shop-sidebar-open={sidebarId}
-          aria-controls={sidebarId}
-          aria-expanded="false"
-        >
-          <Icon name="lucide:sliders-horizontal" size={16} />
-          Filtres
-        </button>
-      </div>
-
-      <div class="equipment-layout flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
-        <EquipmentFiltersSidebar
-          id={sidebarId}
-          filters={EQUIPMENT_FILTERS}
-          class="lg:basis-[18%] lg:shrink-0"
-        />
-
-        <div class="flex-1 lg:flex-[0_0_82%] min-w-0">
-          <EquipmentGrid items={equipmentItems} sidebarId={sidebarId} />
-        </div>
-      </div>
-    </div>
+  <section class="shop-pastel-page">
+    <AppShell>
+      <ShopExperience client:load products={products} />
+      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+      <CustomCursor client:only="react" />
+    </AppShell>
   </section>
 </BaseLayout>
 
 <style>
-  :global(main:has(.equipment-page) > div:last-child) {
+  :global(main:has(.shop-pastel-page) > div:last-child) {
     max-width: 100% !important;
-    padding-left: 4rem !important;
-    padding-right: 4rem !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 
   @media (max-width: 1024px) {
-    :global(main:has(.equipment-page) > div:last-child) {
-      padding-left: 1.5rem !important;
-      padding-right: 1.5rem !important;
+    :global(main:has(.shop-pastel-page) > div:last-child) {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
     }
   }
 </style>

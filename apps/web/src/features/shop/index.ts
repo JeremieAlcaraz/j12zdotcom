@@ -1,17 +1,37 @@
 /**
  * Shop Feature - Public API
  *
- * Equipment and product catalog management
+ * Pastel shop experience + legacy compatibility layer
  */
 
-// UI Components
-export { default as EquipmentCard } from './ui/EquipmentCard.astro'
-export { default as EquipmentFiltersSidebar } from './ui/EquipmentFiltersSidebar.astro'
-export { default as EquipmentGrid } from './ui/EquipmentGrid.astro'
+// V2 UI Components
+export { default as AppShell } from './ui/AppShell.astro'
+export { CuratorCat } from './ui/CuratorCat'
+export { CustomCursor } from './ui/CustomCursor'
+export { ParticleButton } from './ui/ParticleButton'
+export { ProductCard } from './ui/ProductCard'
+export { ProductDetailPage } from './ui/ProductDetailPage'
+export { ShopPage } from './ui/ShopPage'
+export { StatBar } from './ui/StatBar'
 export { default as EquipmentImage } from './ui/EquipmentImage.astro'
-export { default as EquipmentSingle } from './ui/EquipmentSingle.astro'
-export { default as PriceTag } from './ui/PriceTag.astro'
 
-// Model & Types
-export type { EquipmentFilterOption, EquipmentFiltersView } from './model/types'
-export { EQUIPMENT_FILTERS } from './model/filters'
+// V2 Islands
+export { default as CuratorCatIsland } from './islands/CuratorCatIsland'
+export { default as ShopExperience } from './islands/ShopExperience'
+
+// V2 Models
+export type { PastelProduct, PastelProductType, ShopExperienceView } from './model/pastel.types'
+export {
+  findPastelProductBySlug,
+  mapShopEntriesToPastelProducts,
+  mapShopEntryToPastelProduct,
+} from './model/pastel.mapper'
+
+// Legacy components (V1)
+export { default as LegacyEquipmentCard } from './legacy/ui/EquipmentCard.astro'
+export { default as LegacyEquipmentFiltersSidebar } from './legacy/ui/EquipmentFiltersSidebar.astro'
+export { default as LegacyEquipmentGrid } from './legacy/ui/EquipmentGrid.astro'
+export { default as LegacyEquipmentSingle } from './ui/EquipmentSingle.astro'
+export { default as LegacyPriceTag } from './ui/PriceTag.astro'
+export type { EquipmentFilterOption, EquipmentFiltersView } from './legacy/model/types'
+export { EQUIPMENT_FILTERS as LEGACY_EQUIPMENT_FILTERS } from './legacy/model/filters'

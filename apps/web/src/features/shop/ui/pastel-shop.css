@@ -1,0 +1,71 @@
+.shop-pastel-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.shop-pastel-shell,
+.shop-pastel-shell a,
+.shop-pastel-shell button {
+  cursor: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shop-fade-up {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.shop-hero-reveal {
+  animation: shop-fade-up 0.6s ease-out both;
+}
+
+.shop-hero-reveal-delay {
+  animation-delay: 0.1s;
+}
+
+.shop-card-reveal {
+  animation: shop-fade-up 0.4s ease-out both;
+}
+
+@keyframes cat-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes cat-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cat-float {
+  animation: cat-float 4s ease-in-out infinite;
+}
+
+.cat-bubble {
+  animation: cat-bubble-in 180ms ease-out both;
+}

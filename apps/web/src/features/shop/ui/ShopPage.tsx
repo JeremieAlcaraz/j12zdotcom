@@ -1,0 +1,95 @@
+import { useEffect, useState } from 'react'
+import { Loader2 } from 'lucide-react'
+import { ProductCard } from '@features/shop/ui/ProductCard'
+import type { PastelProduct } from '@features/shop/model/pastel.types'
+
+export type ShopPageProps = {
+  products: PastelProduct[]
+  onProductClick: (product: PastelProduct) => void
+  setCatMessage: (msg: string | null, durationMs?: number) => void
+}
+
+export const ShopPage = ({ products, onProductClick, setCatMessage }: ShopPageProps) => {
+  const [visibleRows, setVisibleRows] = useState(4)
+  const itemsPerRow = 4
+  const visibleCount = visibleRows * itemsPerRow
+  const visibleProducts = products.slice(0, visibleCount)
+  const hasMore = visibleCount < products.length
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setCatMessage(null), 4000)
+    return () => window.clearTimeout(timer)
+  }, [setCatMessage])
+
+  const loadMore = () => {
+    setVisibleRows((prev) => prev + 2)
+    setCatMessage('Unfolding more treasures...', 2000)
+  }
+
+  const handleHoverProduct = (product: PastelProduct) => {
+    const phrases = [
+      'Oh, exquisite choice.',
+      'Very soothing.',
+      'One of my favorites.',
+      'This would look great.',
+      'Pure aesthetic.',
+      'Meow! nice pick.',
+      'A classic.',
+      'So colorful!',
+    ]
+    const phraseIndex = product.id.length % phrases.length
+    const phrase = phrases[phraseIndex] ?? phrases[0]
+    setCatMessage(phrase)
+  }
+
+  const handleHoverEnd = () => {
+    setCatMessage(null)
+  }
+
+  return (
+    <div className="pb-24">
+      <header className="shop-hero-reveal px-6 pt-24 pb-16 text-center relative mx-auto max-w-7xl">
+        <h1 className="mb-4 text-5xl font-semibold tracking-tight text-gray-900 md:text-7xl">
+          Curated Essentials
+        </h1>
+        <p className="mx-auto max-w-2xl text-lg text-gray-500">
+          Explore a world of calm. Hover to inspect, click to collect.
+        </p>
+      </header>
+
+      <main className="relative mx-auto max-w-[1600px] px-6">
+        <div className="perspective-1000 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {visibleProducts.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              index={index}
+              onClick={onProductClick}
+              onHoverStart={handleHoverProduct}
+              onHoverEnd={handleHoverEnd}
+            />
+          ))}
+        </div>
+
+        {hasMore && (
+          <div className="mt-24 flex justify-center">
+            <button
+              onClick={loadMore}
+              data-hoverable="true"
+              className="group relative flex cursor-none items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-8 py-4 font-medium text-gray-600 shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:border-indigo-200 hover:shadow-lg"
+            >
+              <span>View more collection</span>
+              <Loader2 className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100" />
+            </button>
+          </div>
+        )}
+
+        {!hasMore && (
+          <div className="mt-20 text-center text-sm text-gray-400">
+            You've collected all available inspiration.
+          </div>
+        )}
+      </main>
+    </div>
+  )
+}
