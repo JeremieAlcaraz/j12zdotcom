@@ -128,12 +128,12 @@ const MediaDeck = ({
   const resetTimerRef = useRef<number | null>(null)
 
   const getSlideContent = (index: number): MediaSlideContent => {
-    if (index === 0) return { type: 'Main', bg: product.gradient, text: 'FIG A. Main View' }
-    if (index === 1) return { type: 'Detail', bg: 'bg-gray-100', text: 'FIG B. Texture Detail' }
+    if (index === 0) return { type: 'Main', bg: product.gradient, text: 'FIG A. Vue principale' }
+    if (index === 1) return { type: 'Detail', bg: 'bg-gray-100', text: 'FIG B. Detail de texture' }
     if (index === 2)
-      return { type: 'Context', bg: product.gradient, text: 'FIG C. In Situ' }
-    if (index === 3) return { type: 'Video', bg: 'bg-black', text: 'FIG D. Motion Preview' }
-    return { type: 'End', bg: 'bg-white', text: 'End of Deck' }
+      return { type: 'Context', bg: product.gradient, text: 'FIG C. Mise en ambiance' }
+    if (index === 3) return { type: 'Video', bg: 'bg-black', text: 'FIG D. Apercu en mouvement' }
+    return { type: 'End', bg: 'bg-white', text: 'Fin du deck' }
   }
 
   const removeCard = () => {
@@ -152,7 +152,7 @@ const MediaDeck = ({
       }
       return next
     })
-    setCatMessage('Swiping through the archives...')
+    setCatMessage('On feuillette les archives tout en douceur 🌸')
   }
 
   useEffect(
@@ -184,13 +184,13 @@ const MediaDeck = ({
 
       {cards.length === 0 && (
         <div className="absolute inset-0 flex items-center justify-center rounded-[2.5rem] border-2 border-dashed border-gray-200 text-sm tracking-widest text-gray-400 uppercase">
-          Reloading Deck...
+          Rechargement des cartes...
         </div>
       )}
 
       <div className="absolute -bottom-12 left-0 right-0 flex justify-center gap-2 text-xs tracking-widest text-gray-400 uppercase">
         <MoveRight className="h-4 w-4 animate-pulse" />
-        Swipe to explore gallery
+        Glisse pour explorer la galerie
       </div>
     </div>
   )
@@ -198,9 +198,10 @@ const MediaDeck = ({
 
 export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDetailPageProps) => {
   const [entered, setEntered] = useState(false)
+  const typeLabel = product.type === 'service' ? 'Service' : 'Produit'
 
   useEffect(() => {
-    setCatMessage('Welcome to the lab. Swipe the cards to inspect.')
+    setCatMessage("Bienvenue dans l atelier doux 🌷 Glisse les cartes pour explorer.")
   }, [setCatMessage])
 
   useEffect(() => {
@@ -229,14 +230,19 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
         <div className="absolute top-0 left-1/2 h-full w-[1px] -translate-x-1/2 bg-gray-200/50" />
       </div>
 
-      <button
-        onClick={onBack}
-        data-hoverable="true"
-        className="fixed top-8 right-8 z-[60] cursor-none rounded-full border border-gray-200 bg-white/80 p-4 shadow-sm backdrop-blur-md transition-transform duration-500 hover:rotate-90"
-        style={revealStyle(120, 'translate3d(0, -10px, 0) scale(0.92)', 360)}
-      >
-        <X className="h-6 w-6 text-gray-400" />
-      </button>
+      <div className="pointer-events-none fixed inset-x-0 top-[4.5rem] z-[60]">
+        <div className="mx-auto flex max-w-7xl justify-end px-6">
+          <button
+            onClick={onBack}
+            data-hoverable="true"
+            aria-label="Fermer la fiche"
+            className="pointer-events-auto cursor-none rounded-full border border-gray-200 bg-white/80 p-4 shadow-sm backdrop-blur-md transition-transform duration-500 hover:rotate-90"
+            style={revealStyle(120, 'translate3d(0, -10px, 0) scale(0.92)', 360)}
+          >
+            <X className="h-6 w-6 text-gray-400" />
+          </button>
+        </div>
+      </div>
 
       <section className="relative mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-between gap-12 px-6 py-20 md:flex-row">
         <div
@@ -245,7 +251,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
         >
           <div>
             <div className="mb-4 inline-block rounded-full bg-gray-100 px-3 py-1 text-xs font-bold tracking-widest text-gray-500 uppercase">
-              {product.type}
+              {typeLabel}
             </div>
             <h1 className="mb-2 text-5xl leading-tight font-bold text-gray-900 md:text-7xl">
               {product.title}
@@ -257,7 +263,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
 
           <div className="mt-12 hidden items-center gap-2 text-xs font-medium tracking-widest text-gray-400 uppercase md:flex">
             <div className="h-8 w-1 rounded-full bg-gradient-to-b from-gray-400 to-transparent" />
-            Scroll for details
+            Fais defiler pour les details
           </div>
         </div>
 
@@ -279,16 +285,16 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
                 Composition
               </span>
             </div>
-            <StatBar label="Aesthetics" value={stat1} color="bg-rose-400" delay={0.4} />
-            <StatBar label="Durability" value={stat2} color="bg-indigo-400" delay={0.5} />
-            <StatBar label="Uniqueness" value={stat3} color="bg-amber-400" delay={0.6} />
+            <StatBar label="Esthetique" value={stat1} color="bg-rose-400" delay={0.4} />
+            <StatBar label="Durabilite" value={stat2} color="bg-indigo-400" delay={0.5} />
+            <StatBar label="Singularite" value={stat3} color="bg-amber-400" delay={0.6} />
           </div>
 
           <ParticleButton
-            onClick={() => setCatMessage('Excellent decision.')}
+            onClick={() => setCatMessage('Excellente decision, tout en douceur ✨')}
             className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gray-900 py-6 text-lg font-bold tracking-widest text-white uppercase shadow-xl shadow-gray-200 hover:bg-gray-800"
           >
-            <span>{product.type === 'service' ? 'Book Now' : 'Add to Cart'}</span>
+            <span>{product.type === 'service' ? 'Reserver en douceur' : 'Ajouter au panier'}</span>
           </ParticleButton>
         </div>
       </section>
@@ -301,20 +307,21 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           <div className="grid items-center gap-16 md:grid-cols-2">
             <div>
               <span className="mb-2 block text-sm font-bold tracking-widest text-indigo-500 uppercase">
-                The Concept
+                Le concept
               </span>
               <h2 className="mb-8 text-4xl font-bold text-gray-900 md:text-5xl">
-                Crafted for the modern sanctuary.
+                Pense pour un refuge moderne et apaisant 🌿
               </h2>
               <div className="space-y-6 text-lg leading-relaxed text-gray-600">
                 <p>
-                  Every curve and hue is intentional. In a world of noise, this object serves as
-                  an anchor of silence and beauty. We worked with artisans who understand that
-                  imperfection is the soul of perfection.
+                  Chaque courbe et chaque nuance est pensee avec soin. Dans un monde charge,
+                  cet objet devient un point d ancrage de calme et de beaute. Nous avons
+                  collabore avec des artisans qui savent que l imperfection rend chaque piece
+                  vivante.
                 </p>
                 <p>
-                  Whether placed in a bustling studio or a quiet living room, it adapts, reflects,
-                  and enhances the atmosphere around it.
+                  Que ce soit dans un studio anime ou un salon paisible, il s adapte avec
+                  douceur et sublime naturellement l ambiance autour de toi.
                 </p>
               </div>
             </div>
@@ -342,9 +349,9 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-16 text-center">
             <span className="text-sm font-bold tracking-widest text-gray-400 uppercase">
-              Specification
+              Fiche technique
             </span>
-            <h2 className="mt-2 text-3xl font-bold text-gray-900 md:text-4xl">Data & Dimensions</h2>
+            <h2 className="mt-2 text-3xl font-bold text-gray-900 md:text-4xl">Donnees & dimensions</h2>
           </div>
 
           <div className="grid gap-8 md:grid-cols-3">
@@ -352,17 +359,17 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
               <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
                 <Layers size={20} />
               </div>
-              <h3 className="mb-4 text-lg font-bold text-gray-900">Materiality</h3>
+              <h3 className="mb-4 text-lg font-bold text-gray-900">Materiaux</h3>
               <ul className="space-y-3 text-gray-600">
                 <li className="flex justify-between border-b border-gray-50 pb-2">
-                  <span>Core</span> <span className="font-medium text-gray-900">Sustainable Resin</span>
+                  <span>Noyau</span> <span className="font-medium text-gray-900">Resine durable</span>
                 </li>
                 <li className="flex justify-between border-b border-gray-50 pb-2">
-                  <span>Finish</span>{' '}
-                  <span className="font-medium text-gray-900">Matte / Soft-touch</span>
+                  <span>Finition</span>{' '}
+                  <span className="font-medium text-gray-900">Mat / toucher doux</span>
                 </li>
                 <li className="flex justify-between border-b border-gray-50 pb-2">
-                  <span>Weight</span> <span className="font-medium text-gray-900">450g</span>
+                  <span>Poids</span> <span className="font-medium text-gray-900">450g</span>
                 </li>
               </ul>
             </div>
@@ -371,9 +378,9 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
               <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-rose-50 text-rose-600">
                 <Heart size={20} />
               </div>
-              <h3 className="mb-4 text-lg font-bold text-gray-900">Impact</h3>
+              <h3 className="mb-4 text-lg font-bold text-gray-900">Impact doux</h3>
               <p className="mb-4 text-sm leading-relaxed text-gray-600">
-                Designed to improve mental clarity and aesthetic coherence in your workspace.
+                Pense pour apporter clarte mentale et harmonie visuelle dans ton espace de travail.
               </p>
               <ul className="space-y-2">
                 {product.benefits.slice(0, 3).map((benefit, index) => (
@@ -392,12 +399,12 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
               <h3 className="mb-4 text-lg font-bold text-gray-900">Production</h3>
               <div className="space-y-4">
                 <div>
-                  <div className="mb-1 text-xs tracking-wide text-gray-400 uppercase">Origin</div>
-                  <div className="font-medium text-gray-900">Kyoto, Japan (Designed)</div>
+                  <div className="mb-1 text-xs tracking-wide text-gray-400 uppercase">Origine</div>
+                  <div className="font-medium text-gray-900">Kyoto, Japon (conception)</div>
                 </div>
                 <div>
-                  <div className="mb-1 text-xs tracking-wide text-gray-400 uppercase">Batch</div>
-                  <div className="font-medium text-gray-900">Series 04 - Limited</div>
+                  <div className="mb-1 text-xs tracking-wide text-gray-400 uppercase">Serie</div>
+                  <div className="font-medium text-gray-900">Serie 04 - Edition limitee</div>
                 </div>
               </div>
             </div>
@@ -409,7 +416,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
         className="relative z-10 border-t border-gray-100 bg-white py-12 text-center"
         style={revealStyle(380, 'translate3d(0, 20px, 0) scale(0.995)', 420)}
       >
-        <p className="text-sm text-gray-400">Pastel Shop (c) 2024. Curated with care.</p>
+        <p className="text-sm text-gray-400">Pastel Shop (c) 2024. Compose avec douceur 🌸</p>
       </footer>
     </div>
   )

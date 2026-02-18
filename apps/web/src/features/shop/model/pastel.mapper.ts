@@ -13,50 +13,50 @@ const PASTEL_GRADIENTS = [
 ] as const
 
 const DEFAULT_BENEFITS = [
-  'Instantly elevates your environment',
-  'Crafted with mindful attention to detail',
-  'Sustainable and eco-friendly materials',
-  'Designed for long-lasting impact',
+  'Eleve instantanement ton environnement avec douceur',
+  'Concu avec une attention artisanale aux details',
+  'Materiaux durables et respectueux de ton rythme',
+  'Pense pour un impact positif qui dure',
 ] as const
 
 const PRODUCT_SUBTITLE_BY_TYPE = {
-  'templates-notion': 'Premium Template',
-  musiques: 'Immersive Soundscape',
-  prompts: 'Curated Prompt Pack',
-  divers: 'Digital Toolkit',
+  'templates-notion': 'Template premium tout doux',
+  musiques: 'Ambiance sonore immersive',
+  prompts: 'Pack de prompts choisis avec soin',
+  divers: 'Boite a outils digitale',
 } as const
 
 const SERVICE_SUBTITLE_BY_TYPE = {
-  formation: 'Practical Training',
-  coaching: '1-on-1 Guidance',
-  ateliers: 'Hands-on Workshop',
+  formation: 'Formation pratique et bienveillante',
+  coaching: 'Accompagnement 1:1 en douceur',
+  ateliers: 'Atelier pratique',
 } as const
 
 const BENEFITS_BY_CATEGORY = {
   notion: [
-    'Clear structure for your daily flow',
-    'Actionable views without overload',
-    'Easier decisions with cleaner information',
+    'Une structure claire pour ton quotidien',
+    'Des vues actionnables sans surcharge mentale',
+    'Des decisions plus simples avec des infos lisibles',
   ],
   automatisation: [
-    'Less repetitive tasks, more focus time',
-    'Reliable routines that reduce friction',
-    'Scales with your workflow growth',
+    'Moins de taches repetitives, plus de temps de focus',
+    'Des routines fiables qui reduisent les frictions',
+    'Une base qui grandit avec ton workflow',
   ],
   ai: [
-    'Faster ideation with better prompts',
-    'Sharper outputs with less trial and error',
-    'Confident AI usage in daily work',
+    'Une ideation plus rapide avec de meilleurs prompts',
+    'Des resultats plus nets avec moins d essais',
+    'Une IA utilisee avec confiance au quotidien',
   ],
   sante: [
-    'Health signals become easier to track',
-    'Smoother habits with lower cognitive load',
-    'A calmer rhythm for better consistency',
+    'Des signaux sante plus faciles a suivre',
+    'Des habitudes plus fluides et moins chargees',
+    'Un rythme plus calme pour rester constant',
   ],
   'prendre-soin': [
-    'Supports a calmer, sustainable pace',
-    'Reduces digital fatigue and noise',
-    'Builds routines that feel lighter',
+    'Soutient un rythme plus calme et durable',
+    'Reduit la fatigue numerique et le bruit',
+    'Construit des routines plus legeres',
   ],
 } as const
 
@@ -76,8 +76,8 @@ const pickGradient = (seed: string): string =>
   PASTEL_GRADIENTS[hashString(seed) % PASTEL_GRADIENTS.length] ?? PASTEL_GRADIENTS[0]
 
 const formatPrice = (price: number, currency: string, priceType?: 'from'): string => {
-  if (price === 0) return 'Free'
-  if (priceType === 'from') return `From ${price} ${currency}`
+  if (price === 0) return 'Gratuit'
+  if (priceType === 'from') return `A partir de ${price} ${currency}`
   return `${price} ${currency}`
 }
 
@@ -88,7 +88,7 @@ const getSubtypeSubtitle = (entry: CollectionEntry<'shop'>): string => {
   if (entry.data.type === 'service' && entry.data.serviceType) {
     return SERVICE_SUBTITLE_BY_TYPE[entry.data.serviceType as ServiceSubtype]
   }
-  return entry.data.type === 'service' ? 'Curated Service' : 'Curated Product'
+  return entry.data.type === 'service' ? 'Service choisi avec soin' : 'Produit choisi avec soin'
 }
 
 const buildBenefits = (categories: string[]): string[] => {
@@ -147,4 +147,3 @@ export const findPastelProductBySlug = (
   if (!entry) return null
   return mapShopEntryToPastelProduct(entry)
 }
-

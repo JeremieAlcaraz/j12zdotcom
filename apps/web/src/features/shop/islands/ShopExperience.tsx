@@ -70,7 +70,7 @@ export const ShopExperience = ({
   }, [])
 
   useEffect(() => {
-    dispatchCatMessage("Welcome! I'm Purr, your curator.", 4000)
+    dispatchCatMessage("Bienvenue 🌸 Moi c'est Purr, ton petit curateur.", 4000)
   }, [])
 
   useEffect(() => {
@@ -95,13 +95,13 @@ export const ShopExperience = ({
   const handleProductClick = (product: PastelProduct) => {
     setSelectedSlug(product.slug)
     pushUrl(`${detailPathBase}/${encodeURIComponent(product.slug)}`)
-    dispatchCatMessage('Ooh, excellent choice!', 2000)
+    dispatchCatMessage('Ohhh, tres joli choix ✨', 2000)
   }
 
   const handleBack = () => {
     setSelectedSlug(null)
     pushUrl(listingPath)
-    dispatchCatMessage('Back to the collection.', 2000)
+    dispatchCatMessage('On revient a la collection, tout doux 🌷', 2000)
   }
 
   return (
@@ -112,7 +112,7 @@ export const ShopExperience = ({
         <Suspense
           fallback={
             <div className="flex min-h-screen items-center justify-center text-sm tracking-wide text-gray-400">
-              Loading details...
+              Chargement des details... 🌙
             </div>
           }
         >

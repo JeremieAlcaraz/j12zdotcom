@@ -20,6 +20,7 @@ export const ProductCard = ({
   const ref = useRef<HTMLDivElement>(null)
   const rectRef = useRef<DOMRect | null>(null)
   const [tiltEnabled, setTiltEnabled] = useState(false)
+  const typeLabel = product.type === 'service' ? 'Service' : 'Produit'
 
   const revealDelayMs = Math.min(index * 25, 300)
 
@@ -85,7 +86,7 @@ export const ProductCard = ({
         >
           <div className="absolute inset-0 bg-white/10 transition-colors duration-500 group-hover:bg-transparent" />
           <div className="absolute top-4 left-4 rounded-full bg-white/80 px-3 py-1 text-xs font-medium uppercase tracking-wider text-gray-600 shadow-sm backdrop-blur-md">
-            {product.type}
+            {typeLabel}
           </div>
         </div>
 

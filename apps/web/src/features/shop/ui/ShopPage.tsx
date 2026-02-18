@@ -23,19 +23,19 @@ export const ShopPage = ({ products, onProductClick, setCatMessage }: ShopPagePr
 
   const loadMore = () => {
     setVisibleRows((prev) => prev + 2)
-    setCatMessage('Unfolding more treasures...', 2000)
+    setCatMessage('On ouvre encore quelques merveilles 🌸', 2000)
   }
 
   const handleHoverProduct = (product: PastelProduct) => {
     const phrases = [
-      'Oh, exquisite choice.',
-      'Very soothing.',
-      'One of my favorites.',
-      'This would look great.',
-      'Pure aesthetic.',
-      'Meow! nice pick.',
-      'A classic.',
-      'So colorful!',
+      'Oh, quel joli choix 🌷',
+      'C est tres apaisant 🍃',
+      'Un de mes petits favoris ✨',
+      'Ca irait merveilleusement bien ici 💫',
+      'Pure douceur visuelle 🌸',
+      'Miaou, superbe selection 🐾',
+      'Un grand classique tout doux 🤍',
+      'Quelle belle palette pastel 🎨',
     ]
     const phraseIndex = product.id.length % phrases.length
     const phrase = phrases[phraseIndex] ?? phrases[0]
@@ -50,10 +50,10 @@ export const ShopPage = ({ products, onProductClick, setCatMessage }: ShopPagePr
     <div className="pb-24">
       <header className="shop-hero-reveal px-6 pt-24 pb-16 text-center relative mx-auto max-w-7xl">
         <h1 className="mb-4 text-5xl font-semibold tracking-tight text-gray-900 md:text-7xl">
-          Curated Essentials
+          Essentiels choisis avec douceur 🌸
         </h1>
         <p className="mx-auto max-w-2xl text-lg text-gray-500">
-          Explore a world of calm. Hover to inspect, click to collect.
+          Explore un univers apaisant. Survole pour ressentir, clique pour decouvrir ✨
         </p>
       </header>
 
@@ -78,7 +78,7 @@ export const ShopPage = ({ products, onProductClick, setCatMessage }: ShopPagePr
               data-hoverable="true"
               className="group relative flex cursor-none items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-8 py-4 font-medium text-gray-600 shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:border-indigo-200 hover:shadow-lg"
             >
-              <span>View more collection</span>
+              <span>Voir plus de douceurs</span>
               <Loader2 className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100" />
             </button>
           </div>
@@ -86,7 +86,7 @@ export const ShopPage = ({ products, onProductClick, setCatMessage }: ShopPagePr
 
         {!hasMore && (
           <div className="mt-20 text-center text-sm text-gray-400">
-            You've collected all available inspiration.
+            Tu as decouvert toute l inspiration disponible 🫶
           </div>
         )}
       </main>
