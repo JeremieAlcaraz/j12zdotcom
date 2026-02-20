@@ -215,11 +215,15 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
   const stat2 = 60 + ((seed * 2) % 40)
   const stat3 = 85 + ((seed * 3) % 15)
 
-  const revealStyle = (delayMs: number, fromTransform: string, durationMs = 420) => ({
-    opacity: entered ? 1 : 0,
-    transform: entered ? 'translate3d(0,0,0) scale(1)' : fromTransform,
-    transition: `opacity ${durationMs}ms cubic-bezier(0.22,1,0.36,1) ${delayMs}ms, transform ${durationMs}ms cubic-bezier(0.22,1,0.36,1) ${delayMs}ms`,
-  })
+  const revealStyle = (delayMs: number, fromTransform: string, durationMs = 420) => {
+    return {
+      opacity: entered ? 1 : 0,
+      transform: entered ? 'translate3d(0,0,0) scale(1)' : fromTransform,
+      transition: `opacity ${durationMs}ms cubic-bezier(0.22,1,0.36,1) ${delayMs}ms, transform ${durationMs}ms cubic-bezier(0.22,1,0.36,1) ${delayMs}ms`,
+    }
+  }
+
+  const closeButtonStyle = revealStyle(120, 'translate3d(0, -10px, 0) scale(0.92)', 360)
 
   return (
     <div
@@ -230,16 +234,16 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
         <div className="absolute top-0 left-1/2 h-full w-[1px] -translate-x-1/2 bg-gray-200/50" />
       </div>
 
-      <div className="pointer-events-none fixed inset-x-0 top-[4.5rem] z-[60]">
+      <div className="pointer-events-none fixed inset-x-0 top-[6.5rem] z-[60]">
         <div className="mx-auto flex max-w-7xl justify-end px-6">
           <button
             onClick={onBack}
             data-hoverable="true"
             aria-label="Fermer la fiche"
-            className="pointer-events-auto cursor-none rounded-full border border-gray-200 bg-white/80 p-4 shadow-sm backdrop-blur-md transition-transform duration-500 hover:rotate-90"
-            style={revealStyle(120, 'translate3d(0, -10px, 0) scale(0.92)', 360)}
+            className="group pointer-events-auto cursor-none rounded-full border border-gray-200 bg-white/80 p-4 shadow-sm backdrop-blur-md transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md"
+            style={closeButtonStyle}
           >
-            <X className="h-6 w-6 text-gray-400" />
+            <X className="h-6 w-6 text-gray-400 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-90 group-hover:scale-95" />
           </button>
         </div>
       </div>

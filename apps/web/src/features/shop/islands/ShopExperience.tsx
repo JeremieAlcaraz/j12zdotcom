@@ -24,6 +24,23 @@ export const ShopExperience = ({
   detailPathBase = '/equipment',
 }: ShopExperienceProps) => {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug)
+  const runViewTransition = useCallback((update: () => void) => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      update()
+      return
+    }
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const hasViewTransition = 'startViewTransition' in document
+    if (!hasViewTransition || prefersReducedMotion) {
+      update()
+      return
+    }
+    ;(
+      document as Document & {
+        startViewTransition: (callback: () => void) => unknown
+      }
+    ).startViewTransition(update)
+  }, [])
 
   useEffect(() => {
     setSelectedSlug(initialSlug)
@@ -78,30 +95,40 @@ export const ShopExperience = ({
 
     const handlePopstate = () => {
       const slugFromPath = parseSlugFromPath(window.location.pathname)
-      setSelectedSlug(isKnownSlug(slugFromPath) ? slugFromPath : null)
+      runViewTransition(() => {
+        setSelectedSlug(isKnownSlug(slugFromPath) ? slugFromPath : null)
+      })
     }
 
     const slugFromCurrentPath = parseSlugFromPath(window.location.pathname)
     if (isKnownSlug(slugFromCurrentPath)) {
-      setSelectedSlug(slugFromCurrentPath)
+      runViewTransition(() => {
+        setSelectedSlug(slugFromCurrentPath)
+      })
     } else if (window.location.pathname === listingPath) {
-      setSelectedSlug(null)
+      runViewTransition(() => {
+        setSelectedSlug(null)
+      })
     }
 
     window.addEventListener('popstate', handlePopstate)
     return () => window.removeEventListener('popstate', handlePopstate)
-  }, [isKnownSlug, listingPath, parseSlugFromPath, syncUrl])
+  }, [isKnownSlug, listingPath, parseSlugFromPath, runViewTransition, syncUrl])
 
   const handleProductClick = (product: PastelProduct) => {
-    setSelectedSlug(product.slug)
-    pushUrl(`${detailPathBase}/${encodeURIComponent(product.slug)}`)
-    dispatchCatMessage('Ohhh, tres joli choix ✨', 2000)
+    runViewTransition(() => {
+      setSelectedSlug(product.slug)
+      pushUrl(`${detailPathBase}/${encodeURIComponent(product.slug)}`)
+      dispatchCatMessage('Ohhh, tres joli choix ✨', 2000)
+    })
   }
 
   const handleBack = () => {
-    setSelectedSlug(null)
-    pushUrl(listingPath)
-    dispatchCatMessage('On revient a la collection, tout doux 🌷', 2000)
+    runViewTransition(() => {
+      setSelectedSlug(null)
+      pushUrl(listingPath)
+      dispatchCatMessage('On revient a la collection, tout doux 🌷', 2000)
+    })
   }
 
   return (
