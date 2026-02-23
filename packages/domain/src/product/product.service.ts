@@ -3,7 +3,7 @@
  */
 
 import type { ProductRepository } from "./product.repo"
-import type { Product, CreateProductInput, UpdateProductInput } from "./product.types"
+import type { Product, UpsertProductInput, UpdateProductInput } from "./product.types"
 
 export type ProductServiceDeps = {
   products: ProductRepository
@@ -15,95 +15,56 @@ export function makeProductService(deps: ProductServiceDeps) {
       return deps.products.list()
     },
 
+    async listPublished(): Promise<Product[]> {
+      return deps.products.listPublished()
+    },
+
     async getById(id: string): Promise<Product | null> {
-      if (!id?.trim()) {
-        throw new Error("Product ID is required")
-      }
+      if (!id?.trim()) throw new Error("Product ID is required")
       return deps.products.getById(id)
     },
 
-    async getBySku(sku: string): Promise<Product | null> {
-      if (!sku?.trim()) {
-        throw new Error("SKU is required")
-      }
-      return deps.products.getBySku(sku.trim().toUpperCase())
+    async getBySlug(slug: string): Promise<Product | null> {
+      if (!slug?.trim()) throw new Error("Product slug is required")
+      return deps.products.getBySlug(slug.trim())
     },
 
-    async create(input: CreateProductInput): Promise<Product> {
-      // Validation : name requis
-      if (!input.name?.trim()) {
-        throw new Error("Product name is required and cannot be empty")
-      }
+    async upsert(input: UpsertProductInput): Promise<Product> {
+      if (!input.slug?.trim()) throw new Error("Product slug is required")
+      if (!input.name?.trim()) throw new Error("Product name is required")
+      if (input.priceCents < 0) throw new Error("Product price cannot be negative")
 
-      // Validation : price >= 0
-      if (input.priceCents < 0) {
-        throw new Error("Product price cannot be negative")
-      }
-
-      // Validation : SKU unique si fourni
-      if (input.sku) {
-        const normalizedSku = input.sku.trim().toUpperCase()
-        const existing = await deps.products.getBySku(normalizedSku)
-        if (existing) {
-          throw new Error(`SKU "${normalizedSku}" is already taken`)
-        }
-      }
-
-      // Normalisation
-      const normalized: CreateProductInput = {
+      return deps.products.upsert({
+        ...input,
+        slug: input.slug.trim(),
         name: input.name.trim(),
-        priceCents: input.priceCents,
-        description: input.description?.trim() || undefined,
-        sku: input.sku?.trim().toUpperCase() || undefined,
-      }
+        currency: (input.currency ?? "eur").toLowerCase(),
+        categories: input.categories ?? [],
+        gallery: input.gallery ?? [],
+        isNew: input.isNew ?? false,
+        draft: input.draft ?? false,
+      })
+    },
 
-      return deps.products.create(normalized)
+    async create(input: UpsertProductInput): Promise<Product> {
+      return this.upsert(input)
     },
 
     async update(id: string, patch: UpdateProductInput): Promise<Product> {
-      if (!id?.trim()) {
-        throw new Error("Product ID is required")
-      }
-
-      // Validation : name non vide si fourni
+      if (!id?.trim()) throw new Error("Product ID is required")
       if (patch.name !== undefined && !patch.name?.trim()) {
         throw new Error("Product name cannot be empty")
       }
-
-      // Validation : price >= 0 si fourni
       if (patch.priceCents !== undefined && patch.priceCents < 0) {
         throw new Error("Product price cannot be negative")
       }
-
-      // Validation : SKU unique si fourni
-      if (patch.sku !== undefined) {
-        const normalizedSku = patch.sku.trim().toUpperCase()
-        const existing = await deps.products.getBySku(normalizedSku)
-        if (existing && existing.id !== id) {
-          throw new Error(`SKU "${normalizedSku}" is already taken`)
-        }
-      }
-
-      // Normalisation
-      const normalized: UpdateProductInput = {}
-      if (patch.name !== undefined) normalized.name = patch.name.trim()
-      if (patch.priceCents !== undefined) normalized.priceCents = patch.priceCents
-      if (patch.description !== undefined) normalized.description = patch.description?.trim() || undefined
-      if (patch.sku !== undefined) normalized.sku = patch.sku.trim().toUpperCase()
-
-      return deps.products.update(id, normalized)
+      return deps.products.update(id, patch)
     },
 
     async remove(id: string): Promise<void> {
-      if (!id?.trim()) {
-        throw new Error("Product ID is required")
-      }
-
+      if (!id?.trim()) throw new Error("Product ID is required")
       const existing = await deps.products.getById(id)
-      if (!existing) {
-        throw new Error(`Product with id "${id}" not found`)
-      }
-
+      if (!existing) throw new Error(`Product with id "${id}" not found`)
       return deps.products.remove(id)
     },
   }
