@@ -46,7 +46,7 @@ export const POST: APIRoute = async ({ request }) => {
           product_data: {
             name: product.title,
             description: product.description,
-            ...(product.cover ? { images: [`${origin}${product.cover}`] } : {}),
+            ...(product.cover ? { images: [product.cover.startsWith('http') ? product.cover : `${origin}${product.cover}`] } : {}),
           },
           unit_amount: priceInCents,
         },
