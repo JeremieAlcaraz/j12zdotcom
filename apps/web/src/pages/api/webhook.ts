@@ -9,6 +9,8 @@
 //   → copier le whsec_... dans secrets/dev.enc.env : STRIPE_WEBHOOK_SECRET=whsec_...
 // =============================================================================
 
+export const prerender = false
+
 import type { APIRoute } from "astro"
 import type Stripe from "stripe"
 import { createElement } from "react"

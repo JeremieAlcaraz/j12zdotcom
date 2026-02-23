@@ -5,6 +5,8 @@
 // avec price_data dynamique (prix issu des collections Astro) et renvoie l'URL.
 // =============================================================================
 
+export const prerender = false
+
 import type { APIRoute } from "astro"
 import { getCollection } from "astro:content"
 import { stripe } from "@features/shop/lib/stripe"
