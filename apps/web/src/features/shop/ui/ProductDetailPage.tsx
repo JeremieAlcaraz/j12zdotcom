@@ -198,7 +198,36 @@ const MediaDeck = ({
 
 export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDetailPageProps) => {
   const [entered, setEntered] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const typeLabel = product.type === 'service' ? 'Service' : 'Produit'
+
+  const handleBuy = async () => {
+    if (isLoading) return
+
+    // Service avec lien externe (ex: Calendly) → redirection directe
+    if (product.type === 'service' && product.ctaUrl) {
+      window.location.href = product.ctaUrl
+      return
+    }
+
+    setIsLoading(true)
+    setCatMessage('Ouverture du paiement sécurisé... 🔒')
+
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: product.slug }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.url) throw new Error(data.error ?? 'Erreur inconnue')
+      window.location.href = data.url
+    } catch (err: any) {
+      console.error('[checkout]', err)
+      setCatMessage('Oups, une erreur est survenue 😔', 3000)
+      setIsLoading(false)
+    }
+  }
 
   useEffect(() => {
     setCatMessage("Bienvenue dans l atelier doux 🌷 Glisse les cartes pour explorer.")
@@ -295,10 +324,17 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           </div>
 
           <ParticleButton
-            onClick={() => setCatMessage('Excellente decision, tout en douceur ✨')}
-            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gray-900 py-6 text-lg font-bold tracking-widest text-white uppercase shadow-xl shadow-gray-200 hover:bg-gray-800"
+            onClick={handleBuy}
+            disabled={isLoading}
+            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gray-900 py-6 text-lg font-bold tracking-widest text-white uppercase shadow-xl shadow-gray-200 hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            <span>{product.type === 'service' ? 'Reserver en douceur' : 'Ajouter au panier'}</span>
+            <span>
+              {isLoading
+                ? 'Chargement...'
+                : product.type === 'service'
+                  ? 'Réserver en douceur'
+                  : 'Acheter'}
+            </span>
           </ParticleButton>
         </div>
       </section>

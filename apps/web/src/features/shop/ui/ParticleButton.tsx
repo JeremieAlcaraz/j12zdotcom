@@ -4,6 +4,7 @@ export type ParticleButtonProps = {
   onClick: () => void
   children: ReactNode
   className?: string
+  disabled?: boolean
 }
 
 type Particle = {
@@ -13,7 +14,7 @@ type Particle = {
   color: string
 }
 
-export const ParticleButton = ({ onClick, children, className }: ParticleButtonProps) => {
+export const ParticleButton = ({ onClick, children, className, disabled }: ParticleButtonProps) => {
   const [particles, setParticles] = useState<Particle[]>([])
   const [exploded, setExploded] = useState(false)
   const timeoutRef = useRef<number | null>(null)
@@ -22,6 +23,7 @@ export const ParticleButton = ({ onClick, children, className }: ParticleButtonP
   const colors = ['bg-rose-400', 'bg-indigo-400', 'bg-teal-400', 'bg-amber-400']
 
   const handleClick = () => {
+    if (disabled) return
     const newParticles: Particle[] = Array.from({ length: 12 }).map((_, index) => ({
       id: Date.now() + index,
       dx: Math.cos((Math.PI * 2 * index) / 12) * 100 + (Math.random() * 40 - 20),
@@ -63,6 +65,7 @@ export const ParticleButton = ({ onClick, children, className }: ParticleButtonP
     <div className="relative isolate">
       <button
         onClick={handleClick}
+        disabled={disabled}
         data-hoverable="true"
         className={`${className ?? ''} relative z-10 cursor-none transition-transform duration-200 hover:scale-105 active:scale-90`}
       >
