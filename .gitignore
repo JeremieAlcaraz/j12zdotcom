@@ -26,6 +26,7 @@ pnpm-debug.log*
 # mais on ignore les versions déchiffrées
 secrets/*.env
 !secrets/*.enc.env
+!secrets/*.example.env
 
 # Claude Code local settings
 .claude/settings.local.json
