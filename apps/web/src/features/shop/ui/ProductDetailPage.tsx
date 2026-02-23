@@ -265,7 +265,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
 
           <div className="text-4xl font-medium text-gray-900">{product.price}</div>
 
-          <div className="mt-12 hidden items-center gap-2 text-xs font-medium tracking-widest text-gray-400 uppercase md:flex">
+          <div className="mt-12 hidden items-center gap-2 text-xs font-medium tracking-widest text-gray-400 uppercase md:flex animate-bounce">
             <div className="h-8 w-1 rounded-full bg-gradient-to-b from-gray-400 to-transparent" />
             Fais defiler pour les details
           </div>
