@@ -49,7 +49,7 @@ export default defineConfig({
   // 2) Vite
   vite: {
     server: {
-      allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test'],
+      allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test', 'dev.jeremiealcaraz.com'],
       // Désactiver le HMR pour les fichiers CSS (évite les reloads intempestifs)
       hmr: {
         overlay: true,
