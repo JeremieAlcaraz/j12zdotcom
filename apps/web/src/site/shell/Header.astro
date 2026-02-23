@@ -91,7 +91,7 @@ const { links = defaultLinks } = Astro.props
   <!-- PARTIE DROITE DE LA NAVBAR (bouton thème + menu mobile) -->
   <div class="navbar-end gap-2">
     <!-- AUTH NAV -->
-    <AuthNavControls client:load />
+    <AuthNavControls client:only="react" />
 
     <!-- BOUTON DE CHANGEMENT DE THÈME -->
     <!-- btn-circle = bouton rond, id pour le ciblage JavaScript -->
