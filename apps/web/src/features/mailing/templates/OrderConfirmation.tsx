@@ -87,7 +87,7 @@ export function OrderConfirmation({
 
       {/* CTA boutique */}
       <Section style={styles.ctaSection}>
-        <Button href="https://jeremiealcaraz.com/equipment" style={styles.button}>
+        <Button href="https://jeremiealcaraz.com/shop" style={styles.button}>
           Retour à la boutique
         </Button>
       </Section>
