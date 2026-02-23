@@ -32,6 +32,9 @@ export const POST: APIRoute = async ({ request }) => {
     })
   }
 
+  const CURRENCY_SYMBOLS: Record<string, string> = { "€": "eur", "$": "usd", "£": "gbp" }
+  const currency = CURRENCY_SYMBOLS[product.currency] ?? product.currency.toLowerCase()
+
   const priceInCents = Math.round(product.priceValue * 100)
   const origin = new URL(request.url).origin
 
@@ -39,7 +42,7 @@ export const POST: APIRoute = async ({ request }) => {
     line_items: [
       {
         price_data: {
-          currency: product.currency.toLowerCase(),
+          currency,
           product_data: {
             name: product.title,
             description: product.description,
