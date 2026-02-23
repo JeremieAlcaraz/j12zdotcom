@@ -19,7 +19,7 @@ export type { User, CreateUserInput, UpdateUserInput, UserRepository } from "./u
 export { makeUserService, type UserService, type UserServiceDeps } from "./user"
 
 // Product domain
-export type { Product, CreateProductInput, UpdateProductInput, ProductRepository } from "./product"
+export type { Product, ProductKind, UpsertProductInput, CreateProductInput, UpdateProductInput, ProductRepository } from "./product"
 export { makeProductService, type ProductService, type ProductServiceDeps } from "./product"
 
 // Article domain

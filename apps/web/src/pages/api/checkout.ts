@@ -8,9 +8,8 @@
 export const prerender = false
 
 import type { APIRoute } from "astro"
-import { getCollection } from "astro:content"
+import { createRepositories } from "@jeremie/db"
 import { stripe } from "@features/shop/lib/stripe"
-import { findPastelProductBySlug } from "@features/shop/model/pastel.mapper"
 
 export const POST: APIRoute = async ({ request }) => {
   const { slug } = await request.json()
@@ -22,8 +21,8 @@ export const POST: APIRoute = async ({ request }) => {
     })
   }
 
-  const entries = await getCollection("shop")
-  const product = findPastelProductBySlug(entries, slug)
+  const repos = await createRepositories()
+  const product = await repos.products.getBySlug(slug)
 
   if (!product) {
     return new Response(JSON.stringify({ error: "Product not found" }), {
@@ -40,10 +39,8 @@ export const POST: APIRoute = async ({ request }) => {
     })
   }
 
-  const CURRENCY_SYMBOLS: Record<string, string> = { "€": "eur", "$": "usd", "£": "gbp" }
-  const currency = CURRENCY_SYMBOLS[product.currency] ?? product.currency.toLowerCase()
-
-  const priceInCents = Math.round(product.priceValue * 100)
+  const currency = product.currency.toLowerCase()
+  const priceInCents = product.priceCents
   const origin = new URL(request.url).origin
 
   try {
@@ -53,8 +50,8 @@ export const POST: APIRoute = async ({ request }) => {
           price_data: {
             currency,
             product_data: {
-              name: product.title,
-              description: product.description,
+              name: product.name,
+              description: product.description ?? product.name,
               ...(product.cover ? { images: [product.cover.startsWith('http') ? product.cover : `${origin}${product.cover}`] } : {}),
             },
             unit_amount: priceInCents,
@@ -67,7 +64,7 @@ export const POST: APIRoute = async ({ request }) => {
       cancel_url: `${origin}/shop/cancel`,
       metadata: {
         productSlug: product.slug,
-        productName: product.title,
+        productName: product.name,
         productImageUrl: product.cover ?? "",
         downloadUrl: product.ctaUrl ?? "",
       },

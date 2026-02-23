@@ -1,35 +1,31 @@
 ---
+export const prerender = false
+
 import BaseLayout from '@/layouts/Base.astro'
 import AppShell from '@features/shop/ui/AppShell.astro'
 import ShopExperience from '@features/shop/islands/ShopExperience'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import { CustomCursor } from '@features/shop/ui/CustomCursor'
-import { mapShopEntriesToPastelProducts } from '@features/shop/model/pastel.mapper'
-import { getCollection } from 'astro:content'
+import { mapDbProductsToPastelProducts } from '@features/shop/model/db.mapper'
+import { createRepositories } from '@jeremie/db'
 
-export async function getStaticPaths() {
-  const items = await getCollection('shop')
+const { slug } = Astro.params
 
-  const paths = items
-    .filter((item) => !item.data.draft)
-    .map((item) => ({
-      params: { slug: item.id },
-      props: { item },
-    }))
+const repos = await createRepositories()
+const dbProducts = await repos.products.listPublished()
 
-  return paths
+if (!dbProducts.find((p) => p.slug === slug)) {
+  return Astro.redirect('/equipment', 302)
 }
 
-const { item } = Astro.props
-const { title, description, cover } = item.data
-const shopEntries = (await getCollection('shop')).filter((entry) => !entry.data.draft)
-const products = mapShopEntriesToPastelProducts(shopEntries)
+const products = mapDbProductsToPastelProducts(dbProducts)
+const current = products.find((p) => p.slug === slug)!
 ---
 
-<BaseLayout title={title} description={description} image={cover} contentType="article">
+<BaseLayout title={current.title} description={current.description} image={current.cover} contentType="article">
   <section class="shop-pastel-page">
     <AppShell>
-      <ShopExperience client:load products={products} initialSlug={item.id} />
+      <ShopExperience client:load products={products} initialSlug={slug} />
       <CuratorCatIsland client:idle={{ timeout: 2000 }} />
       <CustomCursor client:only="react" />
     </AppShell>
