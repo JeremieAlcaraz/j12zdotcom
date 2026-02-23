@@ -33,6 +33,18 @@
       "@jeremie/ui/*": [
         "../../packages/ui/ui-astro/src/*"
       ],
+      "@jeremie/db": [
+        "../../packages/db/src/index.ts"
+      ],
+      "@jeremie/db/*": [
+        "../../packages/db/src/*"
+      ],
+      "@jeremie/domain": [
+        "../../packages/domain/src/index.ts"
+      ],
+      "@jeremie/domain/*": [
+        "../../packages/domain/src/*"
+      ],
       "@jeremie/shared": [
         "../../packages/shared/src/index.ts"
       ],

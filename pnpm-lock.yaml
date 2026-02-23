@@ -179,6 +179,12 @@ importers:
       '@jeremie/core':
         specifier: workspace:*
         version: link:../core
+      '@jeremie/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@jeremie/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@jeremie/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk

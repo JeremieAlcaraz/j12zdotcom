@@ -30,6 +30,8 @@
     "@digi4care/astro-google-tagmanager": "1.4.0",
     "@hookform/resolvers": "^5.2.2",
     "@jeremie/core": "workspace:*",
+    "@jeremie/db": "workspace:*",
+    "@jeremie/domain": "workspace:*",
     "@jeremie/sdk": "workspace:*",
     "@jeremie/shared": "workspace:*",
     "@jeremie/tokens": "workspace:^0.1.0",
