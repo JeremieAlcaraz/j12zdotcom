@@ -32,6 +32,7 @@
     "@jeremie/core": "workspace:*",
     "@jeremie/db": "workspace:*",
     "@jeremie/domain": "workspace:*",
+    "@jeremie/notion": "workspace:*",
     "@jeremie/sdk": "workspace:*",
     "@jeremie/shared": "workspace:*",
     "@jeremie/tokens": "workspace:^0.1.0",
