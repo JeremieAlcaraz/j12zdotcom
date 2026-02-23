@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "clean": "rm -rf dist .astro",
-    "type-check": "astro sync && tsc --noEmit",
+    "type-check": "astro check",
     "img:avif": "mkdir -p src/assets/img_opt src/assets/img_raw && { ls src/assets/img_raw/*.png src/assets/img_raw/*.jpg src/assets/img_raw/*.jpeg >/dev/null 2>&1 && pnpm exec sharp -i src/assets/img_raw/*.png -i src/assets/img_raw/*.jpg -i src/assets/img_raw/*.jpeg -o src/assets/img_opt/{name}.avif -f avif -q 75 resize 1500 || echo \"No raw images to convert (avif)\"; }",
     "img:webp": "mkdir -p src/assets/img_opt src/assets/img_raw && { ls src/assets/img_raw/*.png src/assets/img_raw/*.jpg src/assets/img_raw/*.jpeg >/dev/null 2>&1 && pnpm exec sharp -i src/assets/img_raw/*.png -i src/assets/img_raw/*.jpg -i src/assets/img_raw/*.jpeg -o src/assets/img_opt/{name}.webp -f webp -q 75 resize 1500 || echo \"No raw images to convert (webp)\"; }",
     "img:png": "mkdir -p src/assets/img_opt src/assets/img_raw && { ls src/assets/img_raw/*.png src/assets/img_raw/*.jpg src/assets/img_raw/*.jpeg >/dev/null 2>&1 && pnpm exec sharp -i src/assets/img_raw/*.png -i src/assets/img_raw/*.jpg -i src/assets/img_raw/*.jpeg -o src/assets/img_opt/{name}.png  -f png  -q 80 resize 1500 || echo \"No raw images to convert (png)\"; }",
