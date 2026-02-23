@@ -210,6 +210,12 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
       return
     }
 
+    // Service sans ctaUrl → pas de paiement, message d'info
+    if (product.type === 'service' && !product.ctaUrl) {
+      setCatMessage('Ce service se réserve sur devis — contacte-moi directement 🌷', 4000)
+      return
+    }
+
     setIsLoading(true)
     setCatMessage('Ouverture du paiement sécurisé... 🔒')
 
