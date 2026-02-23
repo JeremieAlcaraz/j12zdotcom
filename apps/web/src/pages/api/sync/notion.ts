@@ -59,9 +59,10 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // Notion envoie d'abord une vérification de l'endpoint (challenge)
+  // L'endpoint doit écho le token pour que Notion confirme automatiquement.
   if (payload.verification_token) {
-    console.log("[notion/webhook] Verification token received — endpoint confirmed")
-    return new Response(JSON.stringify({ ok: true }), {
+    console.log(`[notion/webhook] Verification token: ${payload.verification_token}`)
+    return new Response(JSON.stringify({ verification_token: payload.verification_token }), {
       status: 200,
       headers: { "Content-Type": "application/json" },
     })
