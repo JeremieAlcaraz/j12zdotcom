@@ -1,0 +1,30 @@
+/*
+ * Card semantic tokens.
+ * This layer is framework-agnostic and maps to DS aliases.
+ */
+
+:root {
+  --card-bg: var(--ds-bg);
+  --card-bg-muted: var(--ds-bg-muted);
+  --card-border: var(--ds-border);
+  --card-text: var(--ds-text);
+  --card-text-muted: color-mix(in srgb, var(--ds-text) 70%, transparent);
+
+  --card-radius-sm: var(--ds-radius-sm);
+  --card-radius-md: var(--ds-radius-md);
+  --card-radius-lg: var(--ds-radius-lg);
+  --card-radius-xl: calc(var(--ds-radius-lg) + 0.25rem);
+  --card-radius-2xl: calc(var(--ds-radius-lg) + 0.5rem);
+
+  --card-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --card-shadow-md: 0 4px 10px rgb(0 0 0 / 0.08);
+  --card-shadow-lg: 0 10px 24px rgb(0 0 0 / 0.12);
+  --card-shadow-xl: 0 20px 48px rgb(0 0 0 / 0.16);
+
+  --card-space-sm: 0.75rem;
+  --card-space-md: 1rem;
+  --card-space-lg: 1.5rem;
+  --card-space-xl: 2rem;
+
+  --card-focus-ring: color-mix(in srgb, var(--ds-primary) 45%, white);
+}

@@ -23,5 +23,10 @@
   --ds-radius-sm: var(--radius-field);
   --ds-radius-md: var(--radius-selector);
   --ds-radius-lg: var(--radius-box);
-}
 
+  /* Card semantic aliases (DS-level) */
+  --ds-card-bg: var(--ds-bg);
+  --ds-card-bg-muted: var(--ds-bg-muted);
+  --ds-card-border: var(--ds-border);
+  --ds-card-text: var(--ds-text);
+}

@@ -22,6 +22,7 @@
 @import '@jeremie/tokens/themes/light.css';
 @import '@jeremie/tokens/themes/dark.css';
 @import './adapters/bridges.css';
+@import './tokens/card.css';
 @import './adapters/active.css';
 
 @layer base {
