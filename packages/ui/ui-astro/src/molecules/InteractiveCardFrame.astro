@@ -1,0 +1,227 @@
+---
+interface Props {
+  interactionPreset?: 'none' | 'soft' | 'immersive'
+  tilt?: boolean
+  tiltMaxDeg?: number
+  revealDelayMs?: number
+  hoverLift?: boolean
+  interactive?: boolean
+  glow?: boolean
+  glowIntensity?: 'subtle' | 'md' | 'strong'
+  class?: string
+}
+
+const {
+  interactionPreset = 'none',
+  tilt,
+  tiltMaxDeg,
+  revealDelayMs = 0,
+  hoverLift,
+  interactive = true,
+  glow,
+  glowIntensity,
+  class: className,
+} = Astro.props as Props
+
+const presetMap = {
+  none: {
+    tilt: false,
+    tiltMaxDeg: 0,
+    hoverLift: false,
+    glow: false,
+    glowIntensity: 'subtle' as const,
+  },
+  soft: {
+    tilt: true,
+    tiltMaxDeg: 4,
+    hoverLift: true,
+    glow: true,
+    glowIntensity: 'subtle' as const,
+  },
+  immersive: {
+    tilt: true,
+    tiltMaxDeg: 7,
+    hoverLift: true,
+    glow: true,
+    glowIntensity: 'md' as const,
+  },
+}
+
+const preset = presetMap[interactionPreset]
+
+const resolvedTilt = tilt ?? preset.tilt
+const resolvedTiltMaxDeg = Math.max(0, tiltMaxDeg ?? preset.tiltMaxDeg)
+const resolvedHoverLift = hoverLift ?? preset.hoverLift
+const resolvedGlow = glow ?? preset.glow
+const resolvedGlowIntensity = glowIntensity ?? preset.glowIntensity
+
+const classes = [
+  'interactive-card-frame',
+  className,
+  resolvedHoverLift ? 'icf-hover-lift' : '',
+  resolvedGlow ? 'icf-glow' : '',
+]
+  .filter(Boolean)
+  .join(' ')
+---
+
+<div
+  class={classes}
+  data-interactive-card-frame
+  data-icf-interactive={String(interactive)}
+  data-icf-tilt={String(resolvedTilt)}
+  data-icf-tilt-max={String(resolvedTiltMaxDeg)}
+  data-icf-glow={String(resolvedGlow)}
+  data-icf-glow-intensity={resolvedGlowIntensity}
+  style={`--icf-reveal-delay: ${Math.max(0, revealDelayMs)}ms;`}
+>
+  <slot />
+</div>
+
+<script is:inline>
+  (() => {
+    const SELECTOR = '[data-interactive-card-frame]'
+    const INIT_ATTR = 'data-icf-initialized'
+
+    const initOne = (el) => {
+      if (!(el instanceof HTMLElement)) return
+      if (el.hasAttribute(INIT_ATTR)) return
+      el.setAttribute(INIT_ATTR, 'true')
+
+      const interactive = el.dataset.icfInteractive === 'true'
+      const tilt = el.dataset.icfTilt === 'true'
+      const tiltMaxDeg = Number.parseFloat(el.dataset.icfTiltMax || '0') || 0
+      if (!interactive || !tilt || tiltMaxDeg <= 0) return
+
+      const mqFine = window.matchMedia('(pointer: fine) and (hover: hover)')
+      const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+      let rect = null
+
+      const canTilt = () => mqFine.matches && !mqReduce.matches
+
+      const reset = () => {
+        el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)'
+      }
+
+      const cacheRect = () => {
+        rect = el.getBoundingClientRect()
+      }
+
+      const onPointerEnter = () => {
+        if (!canTilt()) return
+        cacheRect()
+      }
+
+      const onPointerMove = (event) => {
+        if (!canTilt() || !rect) return
+        const width = rect.width
+        const height = rect.height
+        if (width <= 0 || height <= 0) return
+
+        const mouseX = event.clientX - rect.left
+        const mouseY = event.clientY - rect.top
+        const xPct = mouseX / width - 0.5
+        const yPct = mouseY / height - 0.5
+        const rotateX = -yPct * tiltMaxDeg
+        const rotateY = xPct * tiltMaxDeg
+
+        el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`
+      }
+
+      const onPointerLeave = () => {
+        rect = null
+        reset()
+      }
+
+      const onViewportChange = () => {
+        if (!canTilt()) reset()
+      }
+
+      el.addEventListener('pointerenter', onPointerEnter)
+      el.addEventListener('pointermove', onPointerMove)
+      el.addEventListener('pointerleave', onPointerLeave)
+      mqFine.addEventListener('change', onViewportChange)
+      mqReduce.addEventListener('change', onViewportChange)
+    }
+
+    const initAll = () => {
+      document.querySelectorAll(SELECTOR).forEach(initOne)
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll, { once: true })
+    } else {
+      initAll()
+    }
+
+    document.addEventListener('astro:page-load', initAll)
+    document.addEventListener('astro:after-swap', initAll)
+  })()
+</script>
+
+<style>
+  .interactive-card-frame {
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
+    animation: icf-reveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--icf-reveal-delay, 0ms);
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .interactive-card-frame.icf-hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .interactive-card-frame.icf-glow::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+    z-index: -1;
+  }
+
+  .interactive-card-frame.icf-glow:hover::after {
+    opacity: 1;
+  }
+
+  .interactive-card-frame[data-icf-glow-intensity='subtle']::after {
+    box-shadow: 0 14px 28px color-mix(in srgb, var(--ds-primary) 12%, transparent);
+  }
+
+  .interactive-card-frame[data-icf-glow-intensity='md']::after {
+    box-shadow: 0 22px 42px color-mix(in srgb, var(--ds-primary) 20%, transparent);
+  }
+
+  .interactive-card-frame[data-icf-glow-intensity='strong']::after {
+    box-shadow: 0 28px 54px color-mix(in srgb, var(--ds-primary) 28%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .interactive-card-frame {
+      animation: none;
+      transition: box-shadow 180ms ease;
+    }
+
+    .interactive-card-frame.icf-hover-lift:hover {
+      transform: none;
+    }
+  }
+
+  @keyframes icf-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
