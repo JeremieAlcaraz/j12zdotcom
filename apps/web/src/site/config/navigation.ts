@@ -29,20 +29,9 @@ export const defaultLinks: NavLink[] = [
     tooltip: "Découvre des réflexions et astuces pour avancer en douceur 📝",
   },
   {
+    href: '/events',
     label: 'Events',
     tooltip: "Des moments pour se retrouver et grandir ensemble 🌱",
-    children: [
-      {
-        href: '/events/me',
-        label: 'Mes Events',
-        tooltip: "Les événements que j'organise avec soin 💫",
-      },
-      {
-        href: '/events/community',
-        label: 'Événements Communautaires',
-        tooltip: "Rejoins notre communauté bienveillante 🤝",
-      },
-    ],
   },
   {
     href: '/shop',

@@ -1,8 +1,8 @@
 /**
  * Events Feature - Public API
  *
- * Event calendar and scheduling management
+ * Event listings
  */
 
-// UI Components
-export { default as LumaCalendar } from './ui/LumaCalendar.astro'
+export { default as EventListingView } from './ui/EventListingView'
+export { default as EventCardClient } from './ui/EventCardClient'

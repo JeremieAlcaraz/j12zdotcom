@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+import AppShell from '@features/shop/ui/AppShell.astro'
+import { CustomCursor } from '@features/shop/ui/CustomCursor'
+import EventListingView from '@features/events/ui/EventListingView'
+
+const title = 'Events'
+const description = 'Evenements et formations a venir'
+
+const items = [
+  {
+    id: 'evt-1',
+    title: 'Live Notion & Productivite Douce',
+    subtitle: 'Atelier pratique pour clarifier ton systeme sans surcharge.',
+    tag: 'atelier',
+    dateLabel: '12 Mars 2026',
+    href: 'https://lu.ma',
+  },
+  {
+    id: 'evt-2',
+    title: 'Session Q&A Automatisation',
+    subtitle: 'Questions/reponses autour des workflows simples et robustes.',
+    tag: 'qa',
+    dateLabel: '19 Mars 2026',
+    href: 'https://lu.ma',
+  },
+  {
+    id: 'evt-3',
+    title: 'Masterclass Focus & IA',
+    subtitle: 'Construire des routines IA utiles sans perdre son style.',
+    tag: 'masterclass',
+    dateLabel: '26 Mars 2026',
+    href: 'https://lu.ma',
+  },
+  {
+    id: 'evt-4',
+    title: 'Meetup Astro & UX',
+    subtitle: 'Partages de patterns frontend et retours d experience terrain.',
+    tag: 'meetup',
+    dateLabel: '05 Avril 2026',
+    href: 'https://lu.ma',
+  },
+]
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="shop-pastel-page">
+    <AppShell>
+      <EventListingView
+        client:load
+        title={title}
+        subtitle="Une selection de rendez-vous en format cartes, avec le meme rendu que shop/blog."
+        items={items}
+      />
+      <CustomCursor client:only="react" />
+    </AppShell>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(main:has(.shop-pastel-page) > div:last-child) {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+</style>
