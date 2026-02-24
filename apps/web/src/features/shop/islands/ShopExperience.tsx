@@ -20,8 +20,8 @@ export const ShopExperience = ({
   products,
   initialSlug = null,
   syncUrl = true,
-  listingPath = '/equipment',
-  detailPathBase = '/equipment',
+  listingPath = '/shop',
+  detailPathBase = '/shop',
 }: ShopExperienceProps) => {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug)
   const runViewTransition = useCallback((update: () => void) => {

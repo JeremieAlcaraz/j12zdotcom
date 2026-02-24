@@ -45,7 +45,7 @@ export const defaultLinks: NavLink[] = [
     ],
   },
   {
-    href: '/equipment',
+    href: '/shop',
     label: "S'équiper",
     tooltip: "Mes meilleurs outils et systèmes pour gagner du temps en douceur 🫶🌸",
   },
