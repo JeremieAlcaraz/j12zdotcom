@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react'
 import type { PastelProduct } from '@features/shop/model/pastel.types'
 import { useShopExperienceState } from '@features/shop/presentation/useShopExperienceState'
-import { ShopPage } from '@features/shop/ui/ShopPage'
+import { ShopListingView } from '@features/shop/ui/ShopListingView'
 
 const ProductDetailPage = lazy(async () => {
   const module = await import('@features/shop/ui/ProductDetailPage')
@@ -34,7 +34,7 @@ export const ShopExperience = ({
   return (
     <div className="relative z-10">
       {!selectedProduct ? (
-        <ShopPage products={products} onProductClick={openProduct} setCatMessage={setCatMessage} />
+        <ShopListingView products={products} onProductClick={openProduct} setCatMessage={setCatMessage} />
       ) : (
         <Suspense
           fallback={

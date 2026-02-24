@@ -11,7 +11,7 @@ export { CustomCursor } from './ui/CustomCursor'
 export { ParticleButton } from './ui/ParticleButton'
 export { ProductCard } from './ui/ProductCard'
 export { ProductDetailPage } from './ui/ProductDetailPage'
-export { ShopPage } from './ui/ShopPage'
+export { ShopListingView } from './ui/ShopListingView'
 export { StatBar } from './ui/StatBar'
 
 // V2 Islands

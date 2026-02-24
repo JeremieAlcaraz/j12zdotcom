@@ -3,13 +3,13 @@ import { Loader2 } from 'lucide-react'
 import { ProductCard } from '@features/shop/ui/ProductCard'
 import type { PastelProduct } from '@features/shop/model/pastel.types'
 
-export type ShopPageProps = {
+export type ShopListingViewProps = {
   products: PastelProduct[]
   onProductClick: (product: PastelProduct) => void
   setCatMessage: (msg: string | null, durationMs?: number) => void
 }
 
-export const ShopPage = ({ products, onProductClick, setCatMessage }: ShopPageProps) => {
+export const ShopListingView = ({ products, onProductClick, setCatMessage }: ShopListingViewProps) => {
   const [visibleRows, setVisibleRows] = useState(4)
   const itemsPerRow = 4
   const visibleCount = visibleRows * itemsPerRow
