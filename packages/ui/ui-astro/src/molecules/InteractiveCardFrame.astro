@@ -176,31 +176,25 @@ const classes = [
     transform: translateY(-4px);
   }
 
-  .interactive-card-frame.icf-glow::after {
-    content: '';
-    position: absolute;
-    inset: -6px;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 240ms ease;
-    z-index: -1;
+  .interactive-card-frame.icf-glow:hover {
+    box-shadow: var(--icf-glow-shadow, none);
   }
 
-  .interactive-card-frame.icf-glow:hover::after {
-    opacity: 1;
+  .interactive-card-frame[data-icf-glow-intensity='subtle'] {
+    --icf-glow-shadow: 0 14px 28px color-mix(in srgb, var(--ds-primary) 12%, transparent);
   }
 
-  .interactive-card-frame[data-icf-glow-intensity='subtle']::after {
-    box-shadow: 0 14px 28px color-mix(in srgb, var(--ds-primary) 12%, transparent);
+  .interactive-card-frame[data-icf-glow-intensity='md'] {
+    --icf-glow-shadow: 0 22px 42px color-mix(in srgb, var(--ds-primary) 20%, transparent);
   }
 
-  .interactive-card-frame[data-icf-glow-intensity='md']::after {
-    box-shadow: 0 22px 42px color-mix(in srgb, var(--ds-primary) 20%, transparent);
+  .interactive-card-frame[data-icf-glow-intensity='strong'] {
+    --icf-glow-shadow: 0 28px 54px color-mix(in srgb, var(--ds-primary) 28%, transparent);
   }
 
-  .interactive-card-frame[data-icf-glow-intensity='strong']::after {
-    box-shadow: 0 28px 54px color-mix(in srgb, var(--ds-primary) 28%, transparent);
+  /* Visible fallback tilt when JS tilt is unavailable */
+  .interactive-card-frame[data-icf-tilt='true']:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg);
   }
 
   @media (prefers-reduced-motion: reduce) {

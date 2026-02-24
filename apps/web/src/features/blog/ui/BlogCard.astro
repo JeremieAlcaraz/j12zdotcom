@@ -1,56 +1,41 @@
 ---
-import Card from '@jeremie/ui/organisms/Card.astro'
-import ImageMod from '@jeremie/ui/atoms/ImageMod.astro'
 import config from '@site/config/siteConfig.ts'
-import dateFormat from '@shared/utils/date'
-import { humanize, slugify, smartTruncate } from '@shared/utils/text'
+import { smartTruncate, humanize } from '@shared/utils/text'
+import BlogCardClient from './BlogCardClient'
 
 interface Props {
   data: any
-  base?: 100 | 200 | 300
+  index?: number
 }
 
-const { data, base = 100 } = Astro.props as Props
+const { data, index = 0 } = Astro.props as Props
 const { summaryLength, blogFolder }: { summaryLength: number; blogFolder: string } = config.settings
-const { title, image, date, author, description } = data.data
+
+const href = `/${blogFolder}/${data.id}`
+const title = data?.data?.title ?? ''
+const excerpt = data?.data?.description || smartTruncate(data?.body || '', summaryLength || 150)
+const author = data?.data?.author ? humanize(data.data.author) : 'Auteur inconnu'
+const tag = data?.data?.categories?.[0] ? String(data.data.categories[0]) : 'article'
+const imageValue = data?.data?.image
+const cover =
+  typeof imageValue === 'string'
+    ? imageValue
+    : imageValue && typeof imageValue === 'object' && 'src' in imageValue
+      ? String((imageValue as { src?: string }).src ?? '')
+      : null
 ---
 
-<Card class="flex h-full flex-col" base={base} shadow="sm" hover>
-  {
-    image && (
-      <ImageMod
-        slot="image"
-        class="h-48 w-full object-cover"
-        src={image}
-        alt={title}
-        width={445}
-        height={230}
-        format="webp"
-      />
-    )
-  }
-  <a slot="title" href={`/${blogFolder}/${data.id}`} class="link link-hover line-clamp-2">
-    {title}
-  </a>
-  <div class="mb-3 flex flex-wrap items-center gap-3 text-sm opacity-70">
-    <div class="inline-flex items-center gap-1">
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 opacity-70"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>
-      <a href={`/authors/${slugify(author)}`} class="link link-hover text-xs">
-        {humanize(author)}
-      </a>
-    </div>
-    {
-      date && (
-        <time datetime={date} class="text-xs">
-          {dateFormat(date)}
-        </time>
-      )
-    }
-  </div>
-  <p class="text-base-content/70 line-clamp-3 text-sm leading-relaxed">
-    {description || smartTruncate(data.body || '', summaryLength || 150)}
-  </p>
-  <div slot="actions" class="mt-4 justify-end pt-3">
-    <a href={`/${blogFolder}/${data.id}`} class="btn btn-primary btn-sm"> Lire la suite </a>
-  </div>
-</Card>
+<BlogCardClient
+  client:load
+  id={data.id}
+  href={href}
+  title={title}
+  excerpt={excerpt}
+  author={author}
+  tag={tag}
+  cover={cover}
+  index={index}
+  onClick={() => {
+    window.location.href = href
+  }}
+/>

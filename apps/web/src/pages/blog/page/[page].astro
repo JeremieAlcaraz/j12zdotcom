@@ -1,37 +1,43 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import BlogCard from '@features/blog/ui/BlogCard.astro'
-import Pagination from '@jeremie/ui/molecules/Pagination.astro'
+import AppShell from '@features/shop/ui/AppShell.astro'
+import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
+import { CustomCursor } from '@features/shop/ui/CustomCursor'
+import BlogExperience from '@features/blog/islands/BlogExperience'
 import config from '@site/config/siteConfig.ts'
 import { sortByDate } from '@shared/utils/sort'
 import { getSinglePage } from '@shared/utils/contentParser'
 import type { CollectionEntry } from 'astro:content'
 import { getEntry } from 'astro:content'
-import { makePaginationLinks } from '@shared/utils/pagination'
+import { humanize, smartTruncate } from '@shared/utils/text'
 
-const COLLECTION = 'blog' // <-- utilisé hors getStaticPaths
-const { page: pageParam } = Astro.params
-
-// Page d'index (meta, title, etc.)
+const COLLECTION = 'blog'
 const postIndex = (await getEntry(COLLECTION, '-index')) as CollectionEntry<'blog'>
-
-// Récup + tri des posts
 const posts = await getSinglePage(COLLECTION)
 const sortedPosts = sortByDate(posts)
 
-// Pagination
-const perPage = config.settings.pagination
-const currentPage = Math.max(1, parseInt(pageParam ?? '1', 10) || 1)
-const totalPages = Math.ceil(sortedPosts.length / perPage)
-const start = (currentPage - 1) * perPage
-const end = start + perPage
-const currentPosts = sortedPosts.slice(start, end)
+const items = sortedPosts.map((post) => {
+  const imageValue = post?.data?.image
+  const cover =
+    typeof imageValue === 'string'
+      ? imageValue
+      : imageValue && typeof imageValue === 'object' && 'src' in imageValue
+        ? String((imageValue as { src?: string }).src ?? '')
+        : null
 
-const { pages, prev, next } = makePaginationLinks(COLLECTION, currentPage, totalPages)
+  return {
+    id: post.id,
+    href: `/${COLLECTION}/${post.id}`,
+    title: post?.data?.title ?? '',
+    excerpt: post?.data?.description || smartTruncate(post?.body || '', config.settings.summaryLength || 150),
+    author: post?.data?.author ? humanize(post.data.author) : 'Auteur inconnu',
+    tag: post?.data?.categories?.[0] ? String(post.data.categories[0]) : 'article',
+    cover,
+  }
+})
 
-// Génération des chemins (param = "page")
 export async function getStaticPaths() {
-  const COLLECTION_FOLDER = 'blog' // <-- redéclaré ici
+  const COLLECTION_FOLDER = 'blog'
   const posts = await getSinglePage(COLLECTION_FOLDER)
   const perPage = config.settings.pagination
   const totalPages = Math.ceil(posts.length / perPage)
@@ -48,29 +54,26 @@ export async function getStaticPaths() {
   image={postIndex.data.image}
   description={postIndex.data.description}
 >
-  <section class="px-4 py-8 sm:py-12 lg:py-16">
-    <div class="mx-auto max-w-6xl">
-      <div class="flex flex-col gap-8 lg:flex-row">
-        <div class="flex-1">
-          <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
-            {
-              currentPosts.map(post => (
-                <div class="w-full">
-                  <BlogCard data={post} />
-                </div>
-              ))
-            }
-          </div>
-
-          {
-            totalPages > 1 && (
-              <div class="mt-12 flex justify-center">
-                <Pagination pages={pages} prev={prev} next={next} />
-              </div>
-            )
-          }
-        </div>
-      </div>
-    </div>
+  <section class="shop-pastel-page">
+    <AppShell>
+      <BlogExperience client:load items={items} />
+      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+      <CustomCursor client:only="react" />
+    </AppShell>
   </section>
 </BaseLayout>
+
+<style>
+  :global(main:has(.shop-pastel-page) > div:last-child) {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  @media (max-width: 1024px) {
+    :global(main:has(.shop-pastel-page) > div:last-child) {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+</style>

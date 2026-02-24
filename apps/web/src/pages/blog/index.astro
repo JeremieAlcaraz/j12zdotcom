@@ -1,21 +1,40 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import BlogCard from '@features/blog/ui/BlogCard.astro'
-import Pagination from '@jeremie/ui/molecules/Pagination.astro'
-import config from '@site/config/siteConfig.ts'
+import AppShell from '@features/shop/ui/AppShell.astro'
+import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
+import { CustomCursor } from '@features/shop/ui/CustomCursor'
+import BlogExperience from '@features/blog/islands/BlogExperience'
 import { sortByDate } from '@shared/utils/sort'
 import { getSinglePage } from '@shared/utils/contentParser'
 import type { CollectionEntry } from 'astro:content'
 import { getEntry } from 'astro:content'
-import { makePaginationLinks } from '@shared/utils/pagination'
+import config from '@site/config/siteConfig.ts'
+import { humanize, smartTruncate } from '@shared/utils/text'
 
 const BLOG_FOLDER = 'blog'
 const postIndex = (await getEntry(BLOG_FOLDER, '-index')) as CollectionEntry<'blog'>
 const posts = await getSinglePage(BLOG_FOLDER)
 const sortedPosts = sortByDate(posts)
-const totalPages = Math.ceil(posts.length / config.settings.pagination)
-const currentPosts = sortedPosts.slice(0, config.settings.pagination)
-const { pages, prev, next } = makePaginationLinks(BLOG_FOLDER, 1, totalPages)
+
+const items = sortedPosts.map((post) => {
+  const imageValue = post?.data?.image
+  const cover =
+    typeof imageValue === 'string'
+      ? imageValue
+      : imageValue && typeof imageValue === 'object' && 'src' in imageValue
+        ? String((imageValue as { src?: string }).src ?? '')
+        : null
+
+  return {
+    id: post.id,
+    href: `/${BLOG_FOLDER}/${post.id}`,
+    title: post?.data?.title ?? '',
+    excerpt: post?.data?.description || smartTruncate(post?.body || '', config.settings.summaryLength || 150),
+    author: post?.data?.author ? humanize(post.data.author) : 'Auteur inconnu',
+    tag: post?.data?.categories?.[0] ? String(post.data.categories[0]) : 'article',
+    cover,
+  }
+})
 ---
 
 <BaseLayout
@@ -24,42 +43,26 @@ const { pages, prev, next } = makePaginationLinks(BLOG_FOLDER, 1, totalPages)
   image={postIndex.data.image}
   description={postIndex.data.description}
 >
-  <!-- Section principale avec padding top pour éviter que ça colle au header -->
-  <section class="px-4 py-8 sm:py-12 lg:py-16">
-    <div class="mx-auto max-w-6xl">
-      <div class="flex flex-col gap-8 lg:flex-row">
-        <!-- Colonne principale pour les articles -->
-        <div class="flex-1">
-          <!-- Grid responsive pour les cartes -->
-          <div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
-            {
-              currentPosts.map(post => (
-                <div class="w-full">
-                  <BlogCard data={post} />
-                </div>
-              ))
-            }
-          </div>
-          <!-- Pagination -->
-          {
-            totalPages > 1 && (
-              <div class="mt-12 flex justify-center">
-                <Pagination pages={pages} prev={prev} next={next} />
-              </div>
-            )
-          }
-        </div>
-
-        <!-- Sidebar (décommentez si vous voulez l'activer) -->
-        <!-- 
-        <div class="lg:w-1/3">
-          <PostSidebar
-            categories={categories}
-            allCategories={allCategories}
-          />
-        </div>
-        -->
-      </div>
-    </div>
+  <section class="shop-pastel-page">
+    <AppShell>
+      <BlogExperience client:load items={items} />
+      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+      <CustomCursor client:only="react" />
+    </AppShell>
   </section>
 </BaseLayout>
+
+<style>
+  :global(main:has(.shop-pastel-page) > div:last-child) {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  @media (max-width: 1024px) {
+    :global(main:has(.shop-pastel-page) > div:last-child) {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+</style>
