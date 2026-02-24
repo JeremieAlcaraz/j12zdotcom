@@ -3,6 +3,7 @@ import type { PastelProduct } from '@features/shop/model/pastel.types'
 import { Heart, Layers, MoveRight, Play, ShieldCheck, X, Zap } from 'lucide-react'
 import { ParticleButton } from '@features/shop/ui/ParticleButton'
 import { StatBar } from '@features/shop/ui/StatBar'
+import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
 
 export type ProductDetailPageProps = {
   product: PastelProduct
@@ -317,7 +318,11 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           className="relative z-10 order-3 flex w-full flex-col space-y-8 md:w-1/3"
           style={revealStyle(240, 'translate3d(28px, 0, 0) scale(0.98)')}
         >
-          <div className="rounded-3xl border border-gray-100 bg-white/80 p-8 shadow-xl shadow-gray-100/50 backdrop-blur-sm">
+          <InteractiveCardFrameReact
+            reveal={false}
+            interactionPreset="soft"
+            className="rounded-3xl border border-gray-100 bg-white/80 p-8 shadow-xl shadow-gray-100/50 backdrop-blur-sm"
+          >
             <div className="mb-6 flex items-center gap-2">
               <Layers className="h-5 w-5 text-indigo-500" />
               <span className="text-sm font-bold tracking-widest text-gray-900 uppercase">
@@ -327,7 +332,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
             <StatBar label="Esthetique" value={stat1} color="bg-rose-400" delay={0.4} />
             <StatBar label="Durabilite" value={stat2} color="bg-indigo-400" delay={0.5} />
             <StatBar label="Singularite" value={stat3} color="bg-amber-400" delay={0.6} />
-          </div>
+          </InteractiveCardFrameReact>
 
           <ParticleButton
             onClick={handleBuy}
@@ -372,7 +377,12 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
               </div>
             </div>
 
-            <div className="group relative cursor-none" data-hoverable="true">
+            <InteractiveCardFrameReact
+              reveal={false}
+              interactionPreset="soft"
+              dataHoverable
+              className="group relative cursor-none"
+            >
               <div className="relative aspect-video overflow-hidden rounded-3xl bg-gray-100 shadow-lg">
                 <div className={`absolute inset-0 opacity-30 ${product.gradient}`} />
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -383,7 +393,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
               </div>
               <div className="absolute -right-6 -bottom-6 -z-10 h-24 w-24 rounded-full bg-indigo-100" />
               <div className="absolute -top-6 -left-6 -z-10 h-32 w-32 rounded-full bg-rose-50" />
-            </div>
+            </InteractiveCardFrameReact>
           </div>
         </div>
       </section>
@@ -401,7 +411,11 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           </div>
 
           <div className="grid gap-8 md:grid-cols-3">
-            <div className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100">
+            <InteractiveCardFrameReact
+              reveal={false}
+              interactionPreset="soft"
+              className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100"
+            >
               <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
                 <Layers size={20} />
               </div>
@@ -418,9 +432,13 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
                   <span>Poids</span> <span className="font-medium text-gray-900">450g</span>
                 </li>
               </ul>
-            </div>
+            </InteractiveCardFrameReact>
 
-            <div className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100">
+            <InteractiveCardFrameReact
+              reveal={false}
+              interactionPreset="soft"
+              className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100"
+            >
               <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-rose-50 text-rose-600">
                 <Heart size={20} />
               </div>
@@ -436,9 +454,13 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
                   </li>
                 ))}
               </ul>
-            </div>
+            </InteractiveCardFrameReact>
 
-            <div className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100">
+            <InteractiveCardFrameReact
+              reveal={false}
+              interactionPreset="soft"
+              className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100"
+            >
               <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-amber-600">
                 <Zap size={20} />
               </div>
@@ -453,7 +475,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
                   <div className="font-medium text-gray-900">Serie 04 - Edition limitee</div>
                 </div>
               </div>
-            </div>
+            </InteractiveCardFrameReact>
           </div>
         </div>
       </section>

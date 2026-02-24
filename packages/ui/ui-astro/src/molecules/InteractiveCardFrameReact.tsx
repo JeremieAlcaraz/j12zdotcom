@@ -13,6 +13,7 @@ type Props = {
   interactive?: boolean
   glow?: boolean
   glowIntensity?: 'subtle' | 'md' | 'strong'
+  reveal?: boolean
   onMouseEnter?: () => void
   onMouseLeave?: () => void
   onClick?: () => void
@@ -42,6 +43,7 @@ export function InteractiveCardFrameReact({
   interactive = true,
   glow,
   glowIntensity = 'md',
+  reveal = true,
   onMouseEnter,
   onMouseLeave,
   onClick,
@@ -99,8 +101,11 @@ export function InteractiveCardFrameReact({
     return classes.join(' ')
   }, [resolvedGlow, resolvedHoverLift, glowIntensity])
 
+  const wrapperClasses = [reveal ? 'shop-card-reveal' : '', 'h-full'].filter(Boolean).join(' ')
+  const wrapperStyle = reveal ? { animationDelay: `${Math.max(0, revealDelayMs)}ms` } : undefined
+
   return (
-    <div className="shop-card-reveal h-full" style={{ animationDelay: `${Math.max(0, revealDelayMs)}ms` }}>
+    <div className={wrapperClasses} style={wrapperStyle}>
       <div
         ref={ref}
         data-hoverable={dataHoverable ? 'true' : undefined}
