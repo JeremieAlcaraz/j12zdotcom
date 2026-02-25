@@ -1,0 +1,41 @@
+/*
+ * Events New — styles locaux POC
+ *
+ * Portés tel quel depuis le POC, sans alignement design system.
+ * Importé uniquement dans les pages/layouts events-new (pas de fuite globale).
+ * Voir plans/events/poc-scope.md pour les contraintes.
+ *
+ * TODO P4 (T15/T16): renommer `pastel-bg` → `pastel` pour éviter la
+ * redondance bg-pastel-bg. Ref: plans/events/logs.md
+ */
+
+/* ── Tokens Tailwind v4 ──────────────────────────────────────────────────── */
+/* Noms uniques, sans conflit avec le design system du projet.               */
+@theme {
+  /* Fond pastel chaud utilisé comme background global de la feature */
+  --color-pastel-bg: #faf8f5;
+
+  /* font-display → Nunito (déjà chargé dans le projet)
+     Le POC ciblait DM Sans — renommer en P4 si les fonts sont alignées */
+  --font-display: 'Nunito', system-ui, sans-serif;
+
+  /* font-handwriting → Excalidraw (déjà chargé dans le projet)
+     Le POC ciblait Caveat — renommer en P4 si les fonts sont alignées */
+  --font-handwriting: 'Excalidraw', 'Nunito', system-ui, sans-serif;
+}
+
+/* ── Utilitaires custom ──────────────────────────────────────────────────── */
+
+@utility soft-shadow {
+  box-shadow:
+    0 2px 20px -2px rgb(0 0 0 / 0.08),
+    0 1px 6px -1px rgb(0 0 0 / 0.04);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
