@@ -5,4 +5,12 @@
  * See plans/events/poc-scope.md for migration constraints.
  */
 
-// UI exports added progressively as components are ported (T08)
+export { default as EventCard } from './ui/EventCard'
+export { default as EventsIndexView } from './ui/EventsIndexView'
+export { default as EventDetailView } from './ui/EventDetailView'
+export { default as CalendarView } from './ui/CalendarView'
+export { default as ShareModal } from './ui/ShareModal'
+export { default as CalendarModal } from './ui/CalendarModal'
+export { default as ICalModal } from './ui/ICalModal'
+export * from './ui/HandDrawnIcons'
+export type * from './model/types'
