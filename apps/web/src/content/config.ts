@@ -338,6 +338,47 @@ const tilCollection = defineCollection({
   }),
 })
 
+const eventsNewCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events-new' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.string(),
+    time: z.string().optional(),
+    location: z.string(),
+    image: z.string(),
+    category: z.string().optional(),
+    isPast: z.boolean().default(false),
+    format: z.string().optional(),
+    formatDetails: z.string().optional(),
+    host: z
+      .object({
+        name: z.string(),
+        avatar: z.string(),
+        role: z.string(),
+      })
+      .optional(),
+    group: z
+      .object({
+        name: z.string(),
+        rating: z.number().optional(),
+        reviews: z.number().optional(),
+        logo: z.string().optional(),
+      })
+      .optional(),
+    attendeesCount: z.number().optional(),
+    attendees: z
+      .array(
+        z.object({
+          id: z.number(),
+          name: z.string(),
+          avatar: z.string(),
+          role: z.string(),
+        })
+      )
+      .optional(),
+  }),
+})
+
 // Export all collections
 export const collections = {
   //pages
@@ -347,6 +388,7 @@ export const collections = {
   about: aboutCollection,
   now: nowCollection,
   til: tilCollection,
+  eventsNew: eventsNewCollection,
 
   //sections
   testimonialSection: testimonialSectionCollection,
