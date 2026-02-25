@@ -44,7 +44,7 @@ export default function EventsIndexView({ upcomingEvents, pastEvents }: EventsIn
         </div>
 
         {/* Horizontal Scroll Container */}
-        <div className="relative w-full full-bleed">
+        <div className="relative w-full">
           {/* Scroll Indicator Arrow */}
           <motion.div
             style={{ opacity }}

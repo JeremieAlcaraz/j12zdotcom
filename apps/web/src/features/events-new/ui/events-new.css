@@ -39,9 +39,3 @@
     display: none;
   }
 }
-
-/* Full-bleed: makes child break out of parent max-w-7xl constraint */
-@utility full-bleed {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-}
