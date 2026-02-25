@@ -1,19 +1,27 @@
 ---
+import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/Base.astro'
+import { EventsIndexView } from '@features/events-new'
+import '@features/events-new/ui/events-new.css'
 
-const title = 'Events (nouveau)'
-const description = 'Nouvelle interface événements — en cours de migration'
+const allEvents = await getCollection('eventsNew')
+
+const upcomingEvents = allEvents
+  .filter(e => !e.data.isPast)
+  .map(e => ({ id: e.id, ...e.data }))
+
+const pastEvents = allEvents
+  .filter(e => e.data.isPast)
+  .map(e => ({ id: e.id, ...e.data }))
+
+const title = 'Événements'
+const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des communautés qui partagent votre passion.'
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="min-h-screen flex items-center justify-center p-8">
-    <div class="text-center space-y-4">
-      <p class="text-sm font-semibold uppercase tracking-widest text-warning">Migration en cours</p>
-      <h1 class="text-3xl font-bold">Events New</h1>
-      <p class="text-base-content/60">
-        La nouvelle interface événements sera disponible ici prochainement.
-      </p>
-      <a href="/events" class="btn btn-ghost btn-sm">← Voir les événements actuels</a>
-    </div>
-  </div>
+  <EventsIndexView
+    client:load
+    upcomingEvents={upcomingEvents}
+    pastEvents={pastEvents}
+  />
 </BaseLayout>

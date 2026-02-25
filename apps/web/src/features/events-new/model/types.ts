@@ -30,7 +30,7 @@ export interface EventDetail extends EventCard {
   time?: string
   format?: string
   formatDetails?: string
-  description: string
+  description?: string
   host?: EventHost
   group?: {
     name: string

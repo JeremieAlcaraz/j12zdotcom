@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '@/layouts/Base.astro'
+import { EventDetailView } from '@features/events-new'
+import '@features/events-new/ui/events-new.css'
+
+export async function getStaticPaths() {
+  const events = await getCollection('eventsNew')
+
+  return events.map(entry => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }))
+}
+
+const { entry } = Astro.props
+const { data } = entry
+
+const event = { id: entry.id, ...data }
+const body = entry.body ?? ''
+
+const title = data.title
+const description = body.substring(0, 160).trim()
+---
+
+<BaseLayout title={title} description={description} image={data.image}>
+  <EventDetailView client:load event={event} body={body} />
+</BaseLayout>
