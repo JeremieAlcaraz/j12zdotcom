@@ -24,7 +24,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
   const [currentDate, setCurrentDate] = useState(new Date(2026, 1, 1)); // Feb 2026
 
   const days = ['L', 'M', 'M', 'J', 'V']; // Lun, Mar, Mer, Jeu, Ven
-  const today = 19; // Based on metadata
+  const today = new Date().getDate();
   // const todayDate = new Date(2026, 1, 19);
 
   const filters = ['Tous', 'Bien-être', 'Art', 'Social', 'Musique', 'Atelier', 'Tech', 'Bénévolat'];
@@ -40,10 +40,12 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
         return eventDate.getDate();
       }
     }
-    // Fallback for mock strings like "18 Feb"
+    // Fallback for French/English month abbreviations in date strings
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const monthsFr = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"];
     const monthStr = months[month];
-    if (dateStr.includes(monthStr) && year === 2026) {
+    const monthStrFr = monthsFr[month];
+    if (dateStr.includes(monthStr) || dateStr.includes(monthStrFr)) {
       const match = dateStr.match(/\d+/);
       return match ? parseInt(match[0], 10) : null;
     }
@@ -61,18 +63,6 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
       eventsByDay[day] = event;
     }
   });
-
-  // Add the mock event from before if not present and in Feb 2026
-  if (currentMonth === 1 && currentYear === 2026 && !eventsByDay[18]) {
-    eventsByDay[18] = {
-      id: 'mock-boat-party',
-      title: '39e Tous à bord !',
-      image: 'https://picsum.photos/seed/aboard/100/50',
-      time: '18:00',
-      location: 'Paris',
-      description: 'Rejoignez-nous pour une soirée inoubliable sur la Seine. Au programme : musique live, cocktails et bonne humeur.'
-    };
-  }
 
   // Generate days for the current month, filtering out weekends
   const getDaysInMonth = (month: number, year: number) => {
@@ -99,7 +89,8 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
   };
 
   const handleToday = () => {
-    setCurrentDate(new Date(2026, 1, 1));
+    const now = new Date();
+    setCurrentDate(new Date(now.getFullYear(), now.getMonth(), 1));
   };
 
   const monthName = currentDate.toLocaleString('fr-FR', { month: 'long' });
@@ -215,7 +206,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
             <div className="grid grid-cols-5 gap-4">
               {calendarDays.map((day) => {
                 const event = eventsByDay[day];
-                const isToday = day === today && currentMonth === 1 && currentYear === 2026;
+                const isToday = day === today && currentMonth === new Date().getMonth() && currentYear === new Date().getFullYear();
 
                 return (
                   <div

@@ -88,7 +88,7 @@ export default function EventsIndexView({ upcomingEvents, pastEvents }: EventsIn
       </section>
 
       {/* Past Events Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 bg-white/50 rounded-[48px] my-12 backdrop-blur-sm">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 my-12">
         <div className="flex items-center gap-3 mb-8 opacity-60 hover:opacity-100 transition-opacity">
           <Calendar className="h-5 w-5 text-gray-400" />
           <h2 className="text-2xl font-bold font-display text-gray-900">Événements passés</h2>
