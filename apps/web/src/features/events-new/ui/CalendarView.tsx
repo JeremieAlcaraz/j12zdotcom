@@ -97,7 +97,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
   const capitalizedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
   const handleEventClick = (eventId: string) => {
-    window.location.href = `/events-new/${eventId}`;
+    window.location.href = `/events/${eventId}`;
   };
 
   return (

@@ -28,8 +28,9 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
       {/* Hero Section */}
       <header className="relative pt-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <a
-          href="/events-new"
-          className="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors font-medium mb-8"
+          href="/events"
+          className="inline-flex items-center gap-2 transition-colors font-medium mb-8"
+          style={{ color: 'var(--card-text-muted)' }}
         >
           <ArrowLeft className="h-5 w-5" />
           Retour aux événements
@@ -43,22 +44,23 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-gray-900 mb-8 font-display">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8 font-display" style={{ color: 'var(--var(--ds-text))' }}>
               {event.title}
             </h1>
 
             {/* Details Bar */}
             <div className="flex flex-col sm:flex-row gap-6 sm:gap-12 mb-10">
                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-purple-50 rounded-lg text-purple-600">
+                  <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}>
                     <Calendar className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">{event.date}</p>
-                    {event.time && <p className="text-sm text-gray-500">{event.time}</p>}
+                    <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.date}</p>
+                    {event.time && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.time}</p>}
                     <button
                       onClick={() => setIsCalendarModalOpen(true)}
-                      className="text-sm text-purple-600 font-medium mt-1 hover:underline"
+                      className="text-sm font-medium mt-1 hover:underline"
+                      style={{ color: 'var(--ds-primary)' }}
                     >
                       Ajouter au calendrier
                     </button>
@@ -67,12 +69,12 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
 
                {event.format && (
                  <div className="flex items-start gap-3">
-                    <div className="p-2 bg-pink-50 rounded-lg text-pink-500">
+                    <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}>
                       <Video className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900">{event.format}</p>
-                      {event.formatDetails && <p className="text-sm text-gray-500">{event.formatDetails}</p>}
+                      <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.format}</p>
+                      {event.formatDetails && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.formatDetails}</p>}
                     </div>
                  </div>
                )}
@@ -87,8 +89,8 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                   referrerPolicy="no-referrer"
                 />
                 <div>
-                  <p className="text-sm text-gray-500 font-medium uppercase tracking-wide">Organisé par</p>
-                  <p className="font-semibold text-gray-900">{event.host.name}</p>
+                  <p className="text-sm font-medium uppercase tracking-wide" style={{ color: 'var(--card-text-muted)' }}>Organisé par</p>
+                  <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.host.name}</p>
                 </div>
               </div>
             )}
@@ -101,7 +103,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="lg:col-span-5 order-1 lg:order-2"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[40px] shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-500">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[40px] shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-500" style={{ boxShadow: 'var(--event-card-glow)' }}>
               <img
                 src={event.image}
                 alt="Event Hero"
@@ -111,8 +113,8 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
 
               {/* Floating Badge */}
-              <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-lg">
-                 <span className="font-display font-bold text-purple-600">Événement gratuit</span>
+              <div className="absolute top-6 right-6 backdrop-blur-md px-4 py-2 rounded-full shadow-lg" style={{ backgroundColor: 'var(--event-card-bg)' }}>
+                 <span className="font-display font-bold" style={{ color: 'var(--ds-primary)' }}>Événement gratuit</span>
               </div>
             </div>
           </motion.div>
@@ -133,7 +135,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                 layout
                 initial={false}
                 transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                className="prose prose-lg prose-purple text-gray-600 leading-relaxed whitespace-pre-line overflow-hidden"
+                className="prose prose-lg prose-purple leading-relaxed whitespace-pre-line overflow-hidden" style={{ color: 'var(--card-text-muted)' }}
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -155,7 +157,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
               {body.length > 723 && (
                 <button
                   onClick={() => setIsExpanded(!isExpanded)}
-                  className="mt-4 text-purple-600 font-medium hover:text-purple-700 flex items-center gap-1"
+                  className="mt-4 font-medium hover:opacity-80 flex items-center gap-1" style={{ color: 'var(--ds-primary)' }}
                 >
                   {isExpanded ? "Lire moins" : "Lire plus"} <ArrowRight className={cn("h-4 w-4 transition-transform", isExpanded && "rotate-180")} />
                 </button>
@@ -167,10 +169,10 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
               <section>
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="text-2xl font-bold font-display">Participants ({event.attendeesCount ?? attendees.length})</h2>
-                  <button className="text-purple-600 font-medium hover:text-purple-700">Voir tout</button>
+                  <button className="font-medium hover:opacity-80" style={{ color: 'var(--ds-primary)' }}>Voir tout</button>
                 </div>
 
-                <div className="bg-white rounded-[32px] p-8 soft-shadow border border-gray-50">
+                <div className="rounded-[32px] p-8 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
                   <div className="flex flex-wrap gap-6">
                     {attendees.map((attendee) => (
                       <div key={attendee.id} className="flex flex-col items-center gap-2">
@@ -182,7 +184,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                             referrerPolicy="no-referrer"
                           />
                           {attendee.role === 'Hôte' && (
-                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
                               Hôte
                             </span>
                           )}
@@ -208,8 +210,8 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
             {/* Comments Placeholder */}
             <section>
                <h2 className="text-2xl font-bold mb-6 font-display">Commentaires (0)</h2>
-               <div className="flex flex-col items-center justify-center py-12 bg-gray-50 rounded-[32px] border border-dashed border-gray-200">
-                  <div className="p-4 bg-white rounded-full shadow-sm mb-4">
+               <div className="flex flex-col items-center justify-center py-12 rounded-[32px] border border-dashed" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
+                  <div className="p-4 rounded-full shadow-sm mb-4" style={{ backgroundColor: 'var(--event-card-bg)' }}>
                      <MoreHorizontal className="h-6 w-6 text-gray-400" />
                   </div>
                   <p className="text-gray-500">Pas encore de commentaires. Soyez le premier à dire bonjour !</p>
@@ -223,7 +225,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
             <div className="sticky top-24 space-y-6">
 
               {/* Action Card */}
-              <div className="bg-white rounded-[32px] p-6 soft-shadow border border-gray-50">
+              <div className="rounded-[32px] p-6 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
                 <div className="flex items-center justify-between mb-6">
                    <p className="text-sm font-medium text-gray-500">Événement gratuit</p>
                    <div className="flex gap-2">
@@ -265,7 +267,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 mb-12">
           <div className="flex items-center justify-between mb-8">
              <h2 className="text-2xl font-bold font-display">Événements similaires à proximité</h2>
-             <a href="/events-new" className="text-purple-600 font-medium hover:text-purple-700 hidden sm:block">Voir tous les événements</a>
+             <a href="/events" className="font-medium hover:opacity-80 hidden sm:block" style={{ color: 'var(--ds-primary)' }}>Voir tous les événements</a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -279,13 +281,13 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                        referrerPolicy="no-referrer"
                      />
                      {relEvent.format && (
-                       <div className="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-xs font-bold shadow-sm">
+                       <div className="absolute top-3 right-3 backdrop-blur px-2 py-1 rounded-lg text-xs font-bold shadow-sm" style={{ backgroundColor: 'var(--event-card-bg)' }}>
                          {relEvent.format}
                        </div>
                      )}
                   </div>
-                  <p className="text-xs font-bold text-purple-600 uppercase tracking-wide mb-1">{relEvent.date}</p>
-                  <h3 className="font-bold text-gray-900 text-lg leading-tight mb-2 group-hover:text-purple-600 transition-colors">
+                  <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--ds-primary)' }}>{relEvent.date}</p>
+                  <h3 className="font-bold var(--ds-text) text-lg leading-tight mb-2 group-hover:opacity-80 transition-colors">
                     {relEvent.title}
                   </h3>
                </div>
@@ -316,12 +318,12 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl lg:hidden"
           >
-            <div className="bg-white/90 backdrop-blur-xl border border-white/20 rounded-[32px] p-4 shadow-2xl flex items-center justify-between gap-4 soft-shadow">
+            <div className="backdrop-blur-xl rounded-[32px] p-4 shadow-2xl flex items-center justify-between gap-4 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
               <div className="flex flex-col min-w-0 ml-4">
                 <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider truncate">
                   {event.date}{event.time ? ` • ${event.time}` : ''}
                 </p>
-                <h3 className="text-sm md:text-base font-bold text-gray-900 truncate font-display">
+                <h3 className="text-sm md:text-base font-bold var(--ds-text) truncate font-display">
                   {event.title}
                 </h3>
               </div>
@@ -336,7 +338,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                   onClick={() => setIsLiked(!isLiked)}
                   className={cn(
                     "p-2.5 rounded-full border border-gray-100 transition-all active:scale-90",
-                    isLiked ? "bg-red-50 text-red-500 border-red-100" : "bg-white text-gray-400 hover:text-gray-600"
+                    isLiked ? "text-red-500" : "hover:opacity-80"
                   )}
                 >
                   <Heart className={cn("h-5 w-5", isLiked && "fill-current")} />
@@ -344,7 +346,8 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
 
                 <button
                   onClick={() => setIsShareModalOpen(true)}
-                  className="p-2.5 rounded-full border border-gray-100 bg-white text-gray-400 hover:text-gray-600 transition-all active:scale-90"
+                  className="p-2.5 rounded-full border transition-all active:scale-90"
+                  style={{ borderColor: 'var(--card-border)', backgroundColor: 'var(--event-card-bg)', color: 'var(--card-text-muted)' }}
                 >
                   <Share2 className="h-5 w-5" />
                 </button>

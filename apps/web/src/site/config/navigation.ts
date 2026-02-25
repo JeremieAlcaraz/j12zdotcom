@@ -30,13 +30,8 @@ export const defaultLinks: NavLink[] = [
   },
   {
     href: '/events',
-    label: 'Events',
+    label: 'Événements',
     tooltip: "Des moments pour se retrouver et grandir ensemble 🌱",
-  },
-  {
-    href: '/events-new',
-    label: 'Events New [dev]',
-    tooltip: "Nouvelle interface events — migration en cours, ne pas partager",
   },
   {
     href: '/shop',

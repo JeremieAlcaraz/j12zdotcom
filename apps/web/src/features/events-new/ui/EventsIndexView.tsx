@@ -37,7 +37,7 @@ export default function EventsIndexView({ upcomingEvents, pastEvents }: EventsIn
             </p>
           </div>
 
-          <a href="/events-new/calendar" className="hidden md:flex items-center gap-2 text-purple-600 font-medium hover:text-purple-700 transition-colors cursor-pointer group">
+          <a href="/events/calendar" className="hidden md:flex items-center gap-2 text-purple-600 font-medium hover:text-purple-700 transition-colors cursor-pointer group">
             <span>Tout voir</span>
             <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </a>
@@ -76,7 +76,7 @@ export default function EventsIndexView({ upcomingEvents, pastEvents }: EventsIn
 
             {/* "See More" Card */}
             <div className="flex-none w-[200px] snap-center flex items-center justify-center">
-              <a href="/events-new/calendar" className="group flex flex-col items-center gap-4 p-8 rounded-[32px] border-2 border-dashed border-gray-200 hover:border-purple-200 hover:bg-purple-50/50 transition-all w-full h-full justify-center">
+              <a href="/events/calendar" className="group flex flex-col items-center gap-4 p-8 rounded-[32px] border-2 border-dashed border-gray-200 hover:border-purple-200 hover:bg-purple-50/50 transition-all w-full h-full justify-center">
                 <div className="h-12 w-12 rounded-full bg-white shadow-sm flex items-center justify-center text-purple-600 group-hover:scale-110 transition-transform">
                   <ChevronRight className="h-6 w-6" />
                 </div>

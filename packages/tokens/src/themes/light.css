@@ -2,6 +2,7 @@
 [data-theme='douceurLight'] {
   color-scheme: light;
   --color-base-100: oklch(96.96% 0.01 60.5);
+  --color-base-white: oklch(100% 0 0);
   --color-base-200: oklch(94% 0.01 60.5);
   --color-base-300: oklch(91% 0.01 60.5);
   --color-base-content: oklch(40.2% 0.03 252.1);

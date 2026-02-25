@@ -22,19 +22,20 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold font-display text-gray-900 mb-2 relative inline-block"
+            className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
+            style={{ color: 'var(--ds-text)' }}
           >
             Événements à venir
-            <div className="absolute -bottom-2 left-0 w-full text-purple-300">
+            <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--ds-primary)' }}>
               <HandDrawnUnderline className="w-full h-3" />
             </div>
           </motion.h1>
-          <p className="text-gray-500 mt-4 max-w-md">
+          <p className="mt-4 max-w-md" style={{ color: 'var(--card-text-muted)' }}>
             Découvrez ce qui se passe autour de vous. Rejoignez des communautés qui partagent votre passion.
           </p>
         </div>
 
-        <a href="/events-new/calendar" className="hidden md:flex items-center gap-2 text-purple-600 font-medium hover:text-purple-700 transition-colors cursor-pointer group">
+        <a href="/events/calendar" className="hidden md:flex items-center gap-2 font-medium transition-colors cursor-pointer group" style={{ color: 'var(--ds-primary)' }}>
           <span>Tout voir</span>
           <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
         </a>
@@ -48,8 +49,8 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           className="absolute right-12 -bottom-8 z-20 pointer-events-none hidden lg:block"
         >
           <div className="relative flex flex-col items-center">
-            <HandDrawnArrow className="w-24 h-12 text-gray-400 -scale-y-100 -rotate-12" />
-            <span className="text-xs font-handwriting text-gray-400 mt-2 whitespace-nowrap">
+            <HandDrawnArrow className="w-24 h-12 -scale-y-100 -rotate-12" style={{ color: 'var(--card-text-muted)' }} />
+            <span className="text-xs font-handwriting mt-2 whitespace-nowrap" style={{ color: 'var(--card-text-muted)' }}>
               Scrollez pour explorer
             </span>
           </div>
@@ -73,11 +74,11 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
 
           {/* "See More" Card */}
           <div className="flex-none w-[200px] snap-center flex items-center justify-center">
-            <a href="/events-new/calendar" className="group flex flex-col items-center gap-4 p-8 rounded-[32px] border-2 border-dashed border-gray-200 hover:border-purple-200 hover:bg-purple-50/50 transition-all w-full h-full justify-center">
-              <div className="h-12 w-12 rounded-full bg-white shadow-sm flex items-center justify-center text-purple-600 group-hover:scale-110 transition-transform">
+            <a href="/events/calendar" className="group flex flex-col items-center gap-4 p-8 rounded-[32px] border-2 border-dashed transition-all w-full h-full justify-center" style={{ borderColor: 'var(--card-border)' }}>
+              <div className="h-12 w-12 rounded-full shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform" style={{ backgroundColor: 'var(--event-card-bg)', color: 'var(--ds-primary)' }}>
                 <ChevronRight className="h-6 w-6" />
               </div>
-              <span className="font-bold text-gray-400 group-hover:text-purple-600 transition-colors">Tout voir</span>
+              <span className="font-bold transition-colors" style={{ color: 'var(--card-text-muted)' }}>Tout voir</span>
             </a>
           </div>
         </div>

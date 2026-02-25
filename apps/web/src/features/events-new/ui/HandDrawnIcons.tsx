@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const HandDrawnArrow = ({ className }: { className?: string }) => (
+export const HandDrawnArrow = ({ className, style }: { className?: string; style?: React.CSSProperties }) => (
   <svg
     viewBox="0 0 100 50"
     fill="none"
@@ -9,6 +9,7 @@ export const HandDrawnArrow = ({ className }: { className?: string }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
+    style={style}
   >
     <path d="M10,25 Q50,5 90,25" />
     <path d="M80,15 L90,25 L80,35" />
