@@ -39,6 +39,22 @@ attendees:
     name: "Bob"
     avatar: "https://picsum.photos/seed/bob/100/100"
     role: "Membre"
+relatedEvents:
+  - id: "toxic-traits"
+    title: "Traits Toxiques : Comprendre & Surmonter les Personnalités Difficiles | Atelier en ligne gratuit"
+    date: "Mer 25 Fév · 19h00 GMT"
+    image: "https://picsum.photos/seed/toxic/600/400"
+    format: "En ligne"
+  - id: "self-acceptance"
+    title: "Du Jugement à l'Acceptation de Soi : Comprendre le Critique Intérieur"
+    date: "Dim 1 Mar · 16h00 GMT"
+    image: "https://picsum.photos/seed/acceptance/600/400"
+    format: "En ligne"
+  - id: "boost-confidence"
+    title: "Boostez Votre Confiance"
+    date: "Ven 27 Fév · 18h30 GMT"
+    image: "https://picsum.photos/seed/confidence/600/400"
+    format: "En ligne"
 ---
 
 Ceci est un événement et un groupe de rencontre réservé aux femmes !

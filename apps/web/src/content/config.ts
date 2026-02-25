@@ -376,6 +376,18 @@ const eventsNewCollection = defineCollection({
         })
       )
       .optional(),
+    relatedEvents: z
+      .array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          date: z.string(),
+          image: z.string(),
+          format: z.string().optional(),
+          location: z.string().optional(),
+        })
+      )
+      .optional(),
   }),
 })
 

@@ -7,10 +7,11 @@ export interface EventCard {
   id: string
   title: string
   date: string
-  location: string
+  location?: string
   image: string
   category?: string
   isPast?: boolean
+  format?: string
 }
 
 export interface EventHost {

@@ -278,6 +278,11 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                        referrerPolicy="no-referrer"
                      />
+                     {relEvent.format && (
+                       <div className="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg text-xs font-bold shadow-sm">
+                         {relEvent.format}
+                       </div>
+                     )}
                   </div>
                   <p className="text-xs font-bold text-purple-600 uppercase tracking-wide mb-1">{relEvent.date}</p>
                   <h3 className="font-bold text-gray-900 text-lg leading-tight mb-2 group-hover:text-purple-600 transition-colors">

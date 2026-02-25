@@ -6,7 +6,7 @@ interface EventCardProps {
   id: string;
   title: string;
   date: string;
-  location: string;
+  location?: string;
   image: string;
   category?: string;
   isPast?: boolean;
