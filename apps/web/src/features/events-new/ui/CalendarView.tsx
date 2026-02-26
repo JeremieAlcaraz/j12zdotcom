@@ -237,10 +237,12 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
                       "aspect-[3/4] relative flex flex-col p-2 rounded-[24px] border transition-all duration-200 group hover:-translate-y-1"
                     )}
                     style={{
-                      borderColor: 'var(--card-border)',
+                      borderColor: event ? 'var(--calendar-event-day-border)' : 'var(--card-border)',
                       backgroundColor: isToday
-                        ? 'color-mix(in srgb, var(--event-replay-color) 12%, var(--event-card-bg))'
-                        : 'var(--event-card-bg)',
+                        ? `color-mix(in srgb, var(--event-replay-color) 16%, ${event ? 'white' : 'var(--event-card-bg)'})`
+                        : event
+                          ? 'var(--calendar-event-day-bg)'
+                          : 'var(--event-card-bg)',
                       boxShadow: 'var(--event-card-glow)',
                     }}
                   >
@@ -250,7 +252,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
                     style={
                       isToday
                         ? { backgroundColor: 'var(--event-replay-color)', color: 'var(--ds-bg)' }
-                        : { color: 'var(--card-text-muted)' }
+                        : { color: event ? 'var(--calendar-event-day-number)' : 'var(--card-text-muted)' }
                     }>
                       {day}
                     </span>
@@ -261,7 +263,14 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
                         animate={{ opacity: 1, scale: 1 }}
                         onClick={() => handleEventClick(event.id)}
                         className="flex-1 flex flex-col w-full overflow-hidden rounded-xl shadow-sm border cursor-pointer transition-colors hover:opacity-95"
-                        style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}
+                        style={{
+                          backgroundColor: isToday
+                            ? 'color-mix(in srgb, var(--event-replay-color) 14%, white)'
+                            : 'var(--calendar-event-card-bg)',
+                          borderColor: isToday
+                            ? 'color-mix(in srgb, var(--event-replay-color) 35%, var(--calendar-event-day-border))'
+                            : 'var(--calendar-event-day-border)',
+                        }}
                       >
                         {/* Image */}
                         <div className="relative h-1/2 w-full flex-shrink-0">
@@ -276,10 +285,10 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
 
                         {/* Scrollable Content */}
                         <div className="h-1/2 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent p-2">
-                           <h4 className="text-[11px] font-bold mb-1 leading-tight" style={{ color: 'var(--ds-text)' }}>
+                           <h4 className="text-[11px] font-bold mb-1 leading-tight" style={{ color: 'var(--calendar-event-card-text)' }}>
                              {event.title}
                            </h4>
-                           <p className="text-[9px] leading-relaxed" style={{ color: 'var(--card-text-muted)' }}>
+                           <p className="text-[9px] leading-relaxed" style={{ color: 'var(--calendar-event-card-muted)' }}>
                              {event.description || "Aucune description disponible pour cet événement."}
                            </p>
                         </div>

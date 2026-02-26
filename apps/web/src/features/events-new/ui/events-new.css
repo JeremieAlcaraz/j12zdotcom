@@ -27,6 +27,12 @@
   --event-card-bg: var(--color-base-white);
   --event-replay-color: var(--ds-primary); /* pink in light */
   --event-card-glow: none;
+  --calendar-event-day-bg: color-mix(in srgb, var(--ds-secondary) 7%, white);
+  --calendar-event-day-border: color-mix(in srgb, var(--ds-secondary) 24%, var(--card-border));
+  --calendar-event-day-number: var(--card-text-muted);
+  --calendar-event-card-bg: color-mix(in srgb, var(--ds-secondary) 10%, white);
+  --calendar-event-card-text: var(--ds-text);
+  --calendar-event-card-muted: var(--card-text-muted);
 }
 
 [data-theme='douceurDark'] {
@@ -34,6 +40,12 @@
   --event-card-bg: var(--color-base-200);
   --event-replay-color: var(--ds-accent); /* green in dark */
   --event-card-glow: 0 0 20px rgba(255, 255, 255, 0.08), 0 0 40px rgba(255, 255, 255, 0.04);
+  --calendar-event-day-bg: #ffffff;
+  --calendar-event-day-border: #e5e7eb;
+  --calendar-event-day-number: #1f2937;
+  --calendar-event-card-bg: #ffffff;
+  --calendar-event-card-text: #0f172a;
+  --calendar-event-card-muted: #475569;
 }
 
 /* ── Utilitaires custom ──────────────────────────────────────────────────── */
