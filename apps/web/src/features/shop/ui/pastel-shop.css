@@ -1,7 +1,7 @@
 .shop-pastel-shell {
   /* Semantic layer for progressive DS migration (not wired yet in components). */
-  --shop-page-bg: #fdfbf7;
-  --shop-page-bg-muted: #f8f7f4;
+  --shop-page-bg: #faf8f5;
+  --shop-page-bg-muted: #faf8f5;
   --shop-surface-1: #ffffff;
   --shop-surface-2: #f9fafb;
   --shop-text-primary: #111827;
@@ -22,8 +22,8 @@
 }
 
 [data-theme='douceurDark'] .shop-pastel-shell {
-  --shop-page-bg: color-mix(in srgb, var(--ds-bg) 88%, black);
-  --shop-page-bg-muted: color-mix(in srgb, var(--ds-bg-muted) 85%, black);
+  --shop-page-bg: color-mix(in srgb, var(--color-base-100) 90%, black);
+  --shop-page-bg-muted: color-mix(in srgb, var(--color-base-100) 90%, black);
   --shop-surface-1: color-mix(in srgb, var(--ds-card-bg) 86%, black);
   --shop-surface-2: color-mix(in srgb, var(--ds-bg-muted) 82%, black);
   --shop-text-primary: var(--ds-text);
