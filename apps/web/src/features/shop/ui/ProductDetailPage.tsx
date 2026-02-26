@@ -356,14 +356,14 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           <ParticleButton
             onClick={handleBuy}
             disabled={isLoading}
-            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-[var(--ds-primary)] py-6 text-lg font-bold tracking-widest text-[var(--ds-primary-content)] uppercase shadow-[0_18px_32px_-20px_color-mix(in_srgb,var(--ds-primary)_75%,black)] transition-all hover:opacity-95 hover:shadow-[0_22px_40px_-22px_color-mix(in_srgb,var(--ds-primary)_85%,black)] disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-[var(--ds-primary)] py-6 text-lg font-semibold tracking-wide text-[var(--ds-primary-content)] shadow-[0_18px_32px_-20px_color-mix(in_srgb,var(--ds-primary)_75%,black)] transition-all hover:opacity-95 hover:shadow-[0_22px_40px_-22px_color-mix(in_srgb,var(--ds-primary)_85%,black)] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <span>
               {isLoading
                 ? 'Chargement...'
                 : product.type === 'service'
-                  ? 'Réserver en douceur'
-                  : 'Acheter'}
+                  ? 'Je réserve ma place ✨'
+                  : 'Je me lance ✨'}
             </span>
           </ParticleButton>
         </div>
