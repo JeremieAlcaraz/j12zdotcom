@@ -288,7 +288,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
               ...closeButtonStyle,
               borderColor: 'var(--shop-border-subtle)',
               backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
-              boxShadow: 'var(--shop-shadow-card)',
+              boxShadow: 'var(--shop-close-glow), var(--shop-shadow-card)',
             }}
           >
             <X

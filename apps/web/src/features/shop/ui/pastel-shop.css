@@ -13,6 +13,7 @@
   --shop-glow-strong: rgba(99, 102, 241, 0.28);
   --shop-card-glow-idle: none;
   --shop-card-glow-hover: 0 0 26px color-mix(in srgb, var(--shop-accent-main) 34%, transparent);
+  --shop-close-glow: none;
   --shop-shadow-card: 0 8px 24px -16px rgba(15, 23, 42, 0.24);
   --shop-shadow-elevated: 0 18px 44px -24px rgba(15, 23, 42, 0.3);
   --shop-motion-fast: 180ms;
@@ -34,6 +35,7 @@
   --shop-glow-strong: color-mix(in srgb, var(--ds-secondary) 32%, transparent);
   --shop-card-glow-idle: 0 0 20px rgba(255, 255, 255, 0.08), 0 0 40px rgba(255, 255, 255, 0.04);
   --shop-card-glow-hover: 0 0 26px color-mix(in srgb, var(--shop-accent-main) 40%, transparent);
+  --shop-close-glow: 0 0 14px rgba(255, 255, 255, 0.16), 0 0 28px rgba(255, 255, 255, 0.09);
   --shop-shadow-card: 0 12px 28px -18px rgba(0, 0, 0, 0.52);
   --shop-shadow-elevated: 0 22px 52px -24px rgba(0, 0, 0, 0.58);
 }

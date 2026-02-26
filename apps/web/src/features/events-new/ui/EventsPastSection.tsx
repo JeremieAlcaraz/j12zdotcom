@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Calendar, Loader2 } from 'lucide-react';
 import type { EventCard as EventCardType } from '../model/types';
 import EventCard from './EventCard';
 
@@ -9,9 +9,9 @@ interface EventsPastSectionProps {
 
 export default function EventsPastSection({ pastEvents }: EventsPastSectionProps) {
   const INITIAL_VISIBLE = 8;
-  const LOAD_STEP = 4;
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const LOAD_STEP = 8;
   const [visibleCount, setVisibleCount] = useState(() => Math.min(INITIAL_VISIBLE, pastEvents.length));
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   useEffect(() => {
     setVisibleCount(Math.min(INITIAL_VISIBLE, pastEvents.length));
@@ -21,24 +21,13 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
   const visibleEvents = useMemo(() => pastEvents.slice(0, visibleCount), [pastEvents, visibleCount]);
 
   const loadMore = useCallback(() => {
-    setVisibleCount((prev) => Math.min(prev + LOAD_STEP, pastEvents.length));
-  }, [pastEvents.length]);
-
-  useEffect(() => {
-    if (!hasMore || !sentinelRef.current) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          loadMore();
-        }
-      },
-      { rootMargin: '200px 0px' }
-    );
-
-    observer.observe(sentinelRef.current);
-    return () => observer.disconnect();
-  }, [hasMore, loadMore]);
+    if (isLoadingMore) return;
+    setIsLoadingMore(true);
+    window.setTimeout(() => {
+      setVisibleCount((prev) => Math.min(prev + LOAD_STEP, pastEvents.length));
+      setIsLoadingMore(false);
+    }, 50);
+  }, [isLoadingMore, pastEvents.length]);
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 my-12">
@@ -60,19 +49,25 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
           <button
             type="button"
             onClick={loadMore}
-            className="rounded-full px-6 py-3 font-semibold transition-all hover:opacity-90"
+            disabled={isLoadingMore}
+            className="group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
             style={{
               color: 'var(--event-replay-color)',
               backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)',
               border: '1px solid color-mix(in srgb, var(--event-replay-color) 34%, transparent)',
             }}
           >
-            Charger plus d'événements
+            {isLoadingMore ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Chargement...
+              </>
+            ) : (
+              "J'en veux plus !"
+            )}
           </button>
         </div>
       )}
-
-      <div ref={sentinelRef} aria-hidden="true" className="h-2 w-full" />
     </section>
   );
 }
