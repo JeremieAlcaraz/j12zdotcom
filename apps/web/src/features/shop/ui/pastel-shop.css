@@ -1,7 +1,7 @@
 .shop-pastel-shell {
   /* Semantic layer for progressive DS migration (not wired yet in components). */
-  --shop-page-bg: #faf8f5;
-  --shop-page-bg-muted: #faf8f5;
+  --shop-page-bg: var(--color-base-100);
+  --shop-page-bg-muted: var(--color-base-100);
   --shop-surface-1: #ffffff;
   --shop-surface-2: #f9fafb;
   --shop-text-primary: #111827;
@@ -14,6 +14,9 @@
   --shop-accent-soft: #e0e7ff;
   --shop-glow-soft: rgba(165, 180, 252, 0.35);
   --shop-glow-strong: rgba(99, 102, 241, 0.28);
+  --shop-corner-glow-a: color-mix(in srgb, var(--ds-primary) 20%, transparent);
+  --shop-corner-glow-b: color-mix(in srgb, var(--ds-secondary) 22%, transparent);
+  --shop-corner-glow-opacity: 0.42;
   --shop-card-glow-idle: none;
   --shop-card-glow-hover: 0 0 26px color-mix(in srgb, var(--shop-accent-main) 34%, transparent);
   --shop-close-glow: none;
@@ -24,9 +27,17 @@
   --shop-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+main:has(.shop-pastel-page) {
+  background-color: var(--color-base-100) !important;
+}
+
+.shop-pastel-page {
+  background-color: var(--color-base-100) !important;
+}
+
 [data-theme='douceurDark'] .shop-pastel-shell {
-  --shop-page-bg: color-mix(in srgb, var(--color-base-100) 90%, black);
-  --shop-page-bg-muted: color-mix(in srgb, var(--color-base-100) 90%, black);
+  --shop-page-bg: var(--color-base-100);
+  --shop-page-bg-muted: var(--color-base-100);
   --shop-surface-1: color-mix(in srgb, var(--ds-card-bg) 86%, black);
   --shop-surface-2: color-mix(in srgb, var(--ds-bg-muted) 82%, black);
   --shop-text-primary: var(--ds-text);
@@ -39,6 +50,9 @@
   --shop-accent-soft: color-mix(in srgb, var(--ds-secondary) 18%, transparent);
   --shop-glow-soft: color-mix(in srgb, var(--ds-secondary) 18%, transparent);
   --shop-glow-strong: color-mix(in srgb, var(--ds-secondary) 32%, transparent);
+  --shop-corner-glow-a: color-mix(in srgb, var(--ds-primary) 20%, transparent);
+  --shop-corner-glow-b: color-mix(in srgb, var(--ds-secondary) 24%, transparent);
+  --shop-corner-glow-opacity: 0.3;
   --shop-card-glow-idle: 0 0 20px rgba(255, 255, 255, 0.08), 0 0 40px rgba(255, 255, 255, 0.04);
   --shop-card-glow-hover: 0 0 26px color-mix(in srgb, var(--shop-accent-main) 40%, transparent);
   --shop-close-glow: 0 0 14px rgba(255, 255, 255, 0.16), 0 0 28px rgba(255, 255, 255, 0.09);

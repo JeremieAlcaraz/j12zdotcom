@@ -42,6 +42,7 @@ const items = sortedPosts.map((post) => {
   meta_title={postIndex.data.meta_title}
   image={postIndex.data.image}
   description={postIndex.data.description}
+  contentWidth="full"
 >
   <section class="shop-pastel-page">
     <AppShell>
@@ -53,6 +54,11 @@ const items = sortedPosts.map((post) => {
 </BaseLayout>
 
 <style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
   :global(main:has(.shop-pastel-page) > div:last-child) {
     max-width: 100% !important;
     padding-left: 0 !important;

@@ -11,7 +11,7 @@ const repos = await createRepositories()
 const products = mapDbProductsToPastelProducts(await repos.products.listPublished())
 ---
 
-<BaseLayout title="S'équiper">
+<BaseLayout title="S'équiper" contentWidth="full">
   <section class="shop-pastel-page">
     <AppShell>
       <ShopExperience client:load products={products} />
@@ -22,6 +22,11 @@ const products = mapDbProductsToPastelProducts(await repos.products.listPublishe
 </BaseLayout>
 
 <style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
   :global(main:has(.shop-pastel-page) > div:last-child) {
     max-width: 100% !important;
     padding-left: 0 !important;

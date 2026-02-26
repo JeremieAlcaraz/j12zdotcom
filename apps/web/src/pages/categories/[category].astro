@@ -40,7 +40,7 @@ const items = blogEntries.map((post) => {
 })
 ---
 
-<BaseLayout title={`Category: ${category}`}>
+<BaseLayout title={`Category: ${category}`} contentWidth="full">
   <section class="shop-pastel-page">
     <AppShell>
       <BlogExperience client:load items={items} />
@@ -51,6 +51,11 @@ const items = blogEntries.map((post) => {
 </BaseLayout>
 
 <style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
   :global(main:has(.shop-pastel-page) > div:last-child) {
     max-width: 100% !important;
     padding-left: 0 !important;

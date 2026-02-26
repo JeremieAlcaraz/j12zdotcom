@@ -53,6 +53,7 @@ export async function getStaticPaths() {
   meta_title={postIndex.data.meta_title}
   image={postIndex.data.image}
   description={postIndex.data.description}
+  contentWidth="full"
 >
   <section class="shop-pastel-page">
     <AppShell>
@@ -64,6 +65,11 @@ export async function getStaticPaths() {
 </BaseLayout>
 
 <style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
   :global(main:has(.shop-pastel-page) > div:last-child) {
     max-width: 100% !important;
     padding-left: 0 !important;

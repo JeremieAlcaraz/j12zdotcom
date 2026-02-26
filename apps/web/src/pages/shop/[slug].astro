@@ -22,7 +22,7 @@ const products = mapDbProductsToPastelProducts(dbProducts)
 const current = products.find((p) => p.slug === slug)!
 ---
 
-<BaseLayout title={current.title} description={current.description} image={current.cover} contentType="article">
+<BaseLayout title={current.title} description={current.description} image={current.cover} contentType="article" contentWidth="full">
   <section class="shop-pastel-page">
     <AppShell>
       <ShopExperience client:load products={products} initialSlug={slug} />
@@ -33,6 +33,11 @@ const current = products.find((p) => p.slug === slug)!
 </BaseLayout>
 
 <style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
   :global(main:has(.shop-pastel-page) > div:last-child) {
     max-width: 100% !important;
     padding-left: 0 !important;

@@ -16,7 +16,10 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
   const opacity = useTransform(scrollXProgress, [0, 0.1], [1, 0]);
 
   return (
-    <section className="pt-12 pb-12 relative overflow-visible">
+    <section
+      className="pt-12 pb-12 relative overflow-visible"
+      style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex items-end justify-between relative z-10">
         <div>
           <motion.h1

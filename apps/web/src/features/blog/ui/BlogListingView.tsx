@@ -58,10 +58,13 @@ export const BlogListingView = ({ items, onItemClick, setCatMessage }: BlogListi
   return (
     <div className="pb-24">
       <header className="shop-hero-reveal relative mx-auto max-w-7xl px-6 pt-24 pb-16 text-center">
-        <h1 className="mb-4 text-5xl font-semibold tracking-tight text-gray-900 md:text-7xl">
+        <h1
+          className="mb-4 text-5xl font-semibold tracking-tight md:text-7xl"
+          style={{ color: 'var(--shop-text-primary)' }}
+        >
           Essentiels choisis avec douceur 🌸
         </h1>
-        <p className="mx-auto max-w-2xl text-lg text-gray-500">
+        <p className="mx-auto max-w-2xl text-lg" style={{ color: 'var(--shop-text-muted)' }}>
           Des articles rediges en douceur rien que pour vous 💜
         </p>
       </header>
@@ -91,7 +94,12 @@ export const BlogListingView = ({ items, onItemClick, setCatMessage }: BlogListi
             <button
               onClick={loadMore}
               data-hoverable="true"
-              className="group relative flex cursor-none items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-8 py-4 font-medium text-gray-600 shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:border-indigo-200 hover:shadow-lg"
+              className="group relative flex cursor-none items-center gap-2 rounded-full border px-8 py-4 font-medium shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:shadow-lg"
+              style={{
+                borderColor: 'var(--shop-border-subtle)',
+                backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 88%, transparent)',
+                color: 'var(--shop-text-muted)',
+              }}
             >
               <span>Voir plus de douceurs</span>
               <Loader2 className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100" />
@@ -100,7 +108,7 @@ export const BlogListingView = ({ items, onItemClick, setCatMessage }: BlogListi
         )}
 
         {!hasMore && (
-          <div className="mt-20 text-center text-sm text-gray-400">
+          <div className="mt-20 text-center text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
             Tu as decouvert toute l inspiration disponible 🫶
           </div>
         )}
