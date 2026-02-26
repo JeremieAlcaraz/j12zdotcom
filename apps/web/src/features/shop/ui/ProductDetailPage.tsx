@@ -511,93 +511,150 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
       >
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-16 text-center">
-            <span className="text-sm font-bold tracking-widest uppercase" style={{ color: 'var(--shop-text-muted)' }}>
+            <span
+              className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-[0.22em] uppercase"
+              style={{
+                color: 'var(--shop-text-subtle)',
+                borderColor: 'var(--shop-border-subtle)',
+                backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 82%, transparent)',
+              }}
+            >
+              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--shop-accent-main)' }} />
               Fiche technique
             </span>
-            <h2 className="mt-2 text-3xl font-bold md:text-4xl" style={{ color: 'var(--shop-text-primary)' }}>Donnees & dimensions</h2>
+            <h2 className="mt-4 text-3xl font-bold md:text-4xl" style={{ color: 'var(--shop-text-primary)' }}>
+              Donnees & dimensions
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm md:text-base" style={{ color: 'var(--shop-text-muted)' }}>
+              Trois cartes harmonisees pour lire l essentiel d un coup d oeil.
+            </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="shop-tech-grid grid gap-8 md:grid-cols-3">
             <InteractiveCardFrameReact
               reveal={false}
               interactionPreset="soft"
-              className="rounded-2xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8 shadow-sm transition-colors"
+              className="shop-tech-card rounded-[1.75rem] border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8"
             >
-              <div
-                className="mb-6 flex h-10 w-10 items-center justify-center rounded-full"
-                style={{
-                  backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 18%, transparent)',
-                  color: 'var(--shop-accent-main)',
-                }}
-              >
-                <Layers size={20} />
-              </div>
-              <h3 className="mb-4 text-lg font-bold" style={{ color: 'var(--shop-text-primary)' }}>Materiaux</h3>
-              <ul className="space-y-3" style={{ color: 'var(--shop-text-muted)' }}>
-                <li className="flex justify-between border-b pb-2" style={{ borderColor: 'var(--shop-border-subtle)' }}>
-                  <span>Noyau</span> <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Resine durable</span>
-                </li>
-                <li className="flex justify-between border-b pb-2" style={{ borderColor: 'var(--shop-border-subtle)' }}>
-                  <span>Finition</span>{' '}
-                  <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Mat / toucher doux</span>
-                </li>
-                <li className="flex justify-between border-b pb-2" style={{ borderColor: 'var(--shop-border-subtle)' }}>
-                  <span>Poids</span> <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>450g</span>
-                </li>
-              </ul>
-            </InteractiveCardFrameReact>
-
-            <InteractiveCardFrameReact
-              reveal={false}
-              interactionPreset="soft"
-              className="rounded-2xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8 shadow-sm transition-colors"
-            >
-              <div
-                className="mb-6 flex h-10 w-10 items-center justify-center rounded-full"
-                style={{
-                  backgroundColor: 'color-mix(in srgb, var(--ds-primary) 14%, transparent)',
-                  color: 'var(--ds-primary)',
-                }}
-              >
-                <Heart size={20} />
-              </div>
-              <h3 className="mb-4 text-lg font-bold" style={{ color: 'var(--shop-text-primary)' }}>Impact doux</h3>
-              <p className="mb-4 text-sm leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>
-                Pense pour apporter clarte mentale et harmonie visuelle dans ton espace de travail.
-              </p>
-              <ul className="space-y-2">
-                {product.benefits.slice(0, 3).map((benefit, index) => (
-                  <li key={`${benefit}-${index}`} className="flex items-center gap-2 text-sm" style={{ color: 'var(--shop-text-muted)' }}>
-                    <ShieldCheck size={14} className="text-green-500" />
-                    {benefit}
-                  </li>
-                ))}
-              </ul>
-            </InteractiveCardFrameReact>
-
-            <InteractiveCardFrameReact
-              reveal={false}
-              interactionPreset="soft"
-              className="rounded-2xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8 shadow-sm transition-colors"
-            >
-              <div
-                className="mb-6 flex h-10 w-10 items-center justify-center rounded-full"
-                style={{
-                  backgroundColor: 'color-mix(in srgb, #f59e0b 22%, transparent)',
-                  color: '#d97706',
-                }}
-              >
-                <Zap size={20} />
-              </div>
-              <h3 className="mb-4 text-lg font-bold" style={{ color: 'var(--shop-text-primary)' }}>Production</h3>
-              <div className="space-y-4">
-                <div>
-                  <div className="mb-1 text-xs tracking-wide uppercase" style={{ color: 'var(--shop-text-subtle)' }}>Origine</div>
-                  <div className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Kyoto, Japon (conception)</div>
+              <div className="shop-tech-card-body">
+                <div
+                  className="mb-6 flex h-11 w-11 items-center justify-center rounded-full"
+                  style={{
+                    backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 18%, transparent)',
+                    color: 'var(--shop-accent-main)',
+                  }}
+                >
+                  <Layers size={20} />
                 </div>
-                <div>
-                  <div className="mb-1 text-xs tracking-wide uppercase" style={{ color: 'var(--shop-text-subtle)' }}>Serie</div>
-                  <div className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Serie 04 - Edition limitee</div>
+                <h3 className="mb-5 text-xl font-semibold" style={{ color: 'var(--shop-text-primary)' }}>Materiaux</h3>
+                <ul className="space-y-3.5 text-base" style={{ color: 'var(--shop-text-muted)' }}>
+                  <li className="flex justify-between border-b pb-2.5" style={{ borderColor: 'var(--shop-border-subtle)' }}>
+                    <span>Noyau</span> <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Resine durable</span>
+                  </li>
+                  <li className="flex justify-between border-b pb-2.5" style={{ borderColor: 'var(--shop-border-subtle)' }}>
+                    <span>Finition</span>{' '}
+                    <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Mat / toucher doux</span>
+                  </li>
+                  <li className="flex justify-between border-b pb-2.5" style={{ borderColor: 'var(--shop-border-subtle)' }}>
+                    <span>Poids</span> <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>450g</span>
+                  </li>
+                </ul>
+                <div className="shop-tech-card-footer">
+                  <span
+                    className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-wider"
+                    style={{
+                      color: 'var(--shop-text-subtle)',
+                      borderColor: 'var(--shop-border-subtle)',
+                      backgroundColor: 'color-mix(in srgb, var(--shop-surface-2) 80%, transparent)',
+                    }}
+                  >
+                    Choix durable
+                  </span>
+                </div>
+              </div>
+            </InteractiveCardFrameReact>
+
+            <InteractiveCardFrameReact
+              reveal={false}
+              interactionPreset="soft"
+              className="shop-tech-card rounded-[1.75rem] border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8"
+            >
+              <div className="shop-tech-card-body">
+                <div
+                  className="mb-6 flex h-11 w-11 items-center justify-center rounded-full"
+                  style={{
+                    backgroundColor: 'color-mix(in srgb, var(--ds-primary) 14%, transparent)',
+                    color: 'var(--ds-primary)',
+                  }}
+                >
+                  <Heart size={20} />
+                </div>
+                <h3 className="mb-4 text-xl font-semibold" style={{ color: 'var(--shop-text-primary)' }}>Impact doux</h3>
+                <p className="mb-5 text-base leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>
+                  Pense pour apporter clarte mentale et harmonie visuelle dans ton espace de travail.
+                </p>
+                <ul className="space-y-2.5">
+                  {product.benefits.slice(0, 3).map((benefit, index) => (
+                    <li key={`${benefit}-${index}`} className="flex items-start gap-2.5 text-sm md:text-base" style={{ color: 'var(--shop-text-muted)' }}>
+                      <ShieldCheck size={15} className="mt-0.5 shrink-0 text-green-500" />
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+                <div className="shop-tech-card-footer">
+                  <span
+                    className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-wider"
+                    style={{
+                      color: 'var(--shop-text-subtle)',
+                      borderColor: 'var(--shop-border-subtle)',
+                      backgroundColor: 'color-mix(in srgb, var(--shop-surface-2) 80%, transparent)',
+                    }}
+                  >
+                    Clarte mentale
+                  </span>
+                </div>
+              </div>
+            </InteractiveCardFrameReact>
+
+            <InteractiveCardFrameReact
+              reveal={false}
+              interactionPreset="soft"
+              className="shop-tech-card rounded-[1.75rem] border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8"
+            >
+              <div className="shop-tech-card-body">
+                <div
+                  className="mb-6 flex h-11 w-11 items-center justify-center rounded-full"
+                  style={{
+                    backgroundColor: 'color-mix(in srgb, #f59e0b 22%, transparent)',
+                    color: '#d97706',
+                  }}
+                >
+                  <Zap size={20} />
+                </div>
+                <h3 className="mb-4 text-xl font-semibold" style={{ color: 'var(--shop-text-primary)' }}>Production</h3>
+                <div className="space-y-5">
+                  <div>
+                    <div className="mb-1 text-xs tracking-[0.16em] uppercase" style={{ color: 'var(--shop-text-subtle)' }}>Origine</div>
+                    <div className="text-2xl leading-tight font-medium" style={{ color: 'var(--shop-text-primary)' }}>Kyoto, Japon</div>
+                    <div className="text-sm" style={{ color: 'var(--shop-text-muted)' }}>Conception</div>
+                  </div>
+                  <div>
+                    <div className="mb-1 text-xs tracking-[0.16em] uppercase" style={{ color: 'var(--shop-text-subtle)' }}>Serie</div>
+                    <div className="text-lg font-medium" style={{ color: 'var(--shop-text-primary)' }}>Serie 04</div>
+                    <div className="text-sm" style={{ color: 'var(--shop-text-muted)' }}>Edition limitee</div>
+                  </div>
+                </div>
+                <div className="shop-tech-card-footer">
+                  <span
+                    className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-wider"
+                    style={{
+                      color: 'var(--shop-text-subtle)',
+                      borderColor: 'var(--shop-border-subtle)',
+                      backgroundColor: 'color-mix(in srgb, var(--shop-surface-2) 80%, transparent)',
+                    }}
+                  >
+                    Atelier Kyoto
+                  </span>
                 </div>
               </div>
             </InteractiveCardFrameReact>

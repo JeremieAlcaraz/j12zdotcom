@@ -140,6 +140,56 @@
   box-shadow: var(--shop-card-glow-hover), var(--shop-shadow-elevated);
 }
 
+.shop-tech-grid {
+  align-items: stretch;
+}
+
+.shop-tech-card {
+  position: relative;
+  display: flex;
+  min-height: 25rem;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shop-card-glow-idle), var(--shop-shadow-card);
+  transition:
+    transform var(--shop-motion-fast) var(--shop-motion-ease),
+    box-shadow var(--shop-motion-base) var(--shop-motion-ease),
+    border-color var(--shop-motion-base) var(--shop-motion-ease);
+}
+
+.shop-tech-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--shop-accent-main) 70%, white),
+    color-mix(in srgb, var(--ds-primary) 72%, transparent)
+  );
+  opacity: 0.72;
+}
+
+.shop-tech-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--shop-accent-main) 46%, var(--shop-border-subtle));
+  box-shadow: var(--shop-card-glow-hover), var(--shop-shadow-elevated);
+}
+
+.shop-tech-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.shop-tech-card-footer {
+  margin-top: auto;
+  border-top: 1px dashed color-mix(in srgb, var(--shop-border-subtle) 84%, transparent);
+  padding-top: 1rem;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
