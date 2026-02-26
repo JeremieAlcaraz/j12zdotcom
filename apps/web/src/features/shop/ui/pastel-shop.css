@@ -11,6 +11,8 @@
   --shop-accent-soft: #e0e7ff;
   --shop-glow-soft: rgba(165, 180, 252, 0.35);
   --shop-glow-strong: rgba(99, 102, 241, 0.28);
+  --shop-card-glow-idle: none;
+  --shop-card-glow-hover: 0 0 26px color-mix(in srgb, var(--shop-accent-main) 34%, transparent);
   --shop-shadow-card: 0 8px 24px -16px rgba(15, 23, 42, 0.24);
   --shop-shadow-elevated: 0 18px 44px -24px rgba(15, 23, 42, 0.3);
   --shop-motion-fast: 180ms;
@@ -24,12 +26,14 @@
   --shop-surface-1: color-mix(in srgb, var(--ds-card-bg) 86%, black);
   --shop-surface-2: color-mix(in srgb, var(--ds-bg-muted) 82%, black);
   --shop-text-primary: var(--ds-text);
-  --shop-text-muted: color-mix(in srgb, var(--ds-text) 65%, transparent);
+  --shop-text-muted: color-mix(in srgb, var(--ds-text) 78%, transparent);
   --shop-border-subtle: color-mix(in srgb, var(--ds-border) 72%, transparent);
   --shop-accent-main: var(--ds-secondary);
   --shop-accent-soft: color-mix(in srgb, var(--ds-secondary) 18%, transparent);
   --shop-glow-soft: color-mix(in srgb, var(--ds-secondary) 18%, transparent);
   --shop-glow-strong: color-mix(in srgb, var(--ds-secondary) 32%, transparent);
+  --shop-card-glow-idle: 0 0 20px rgba(255, 255, 255, 0.08), 0 0 40px rgba(255, 255, 255, 0.04);
+  --shop-card-glow-hover: 0 0 26px color-mix(in srgb, var(--shop-accent-main) 40%, transparent);
   --shop-shadow-card: 0 12px 28px -18px rgba(0, 0, 0, 0.52);
   --shop-shadow-elevated: 0 22px 52px -24px rgba(0, 0, 0, 0.58);
 }
@@ -104,6 +108,17 @@
 
 .cat-bubble {
   animation: cat-bubble-in 180ms ease-out both;
+}
+
+.shop-product-card {
+  box-shadow: var(--shop-card-glow-idle), var(--shop-shadow-card);
+  transition:
+    box-shadow var(--shop-motion-base) var(--shop-motion-ease),
+    transform var(--shop-motion-fast) var(--shop-motion-ease);
+}
+
+.shop-product-card:hover {
+  box-shadow: var(--shop-card-glow-hover), var(--shop-shadow-elevated);
 }
 
 @media (prefers-reduced-motion: no-preference) {

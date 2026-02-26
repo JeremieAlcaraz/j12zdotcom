@@ -28,7 +28,7 @@ export const ProductCard = ({
       onClick={() => onClick(product)}
       onMouseEnter={() => onHoverStart(product)}
       onMouseLeave={onHoverEnd}
-      className="group relative flex h-full cursor-none flex-col overflow-visible rounded-3xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] shadow-[var(--shop-shadow-card)] hover:shadow-2xl"
+      className="shop-product-card group relative flex h-full cursor-none flex-col overflow-visible rounded-3xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)]"
     >
       <div className={`relative h-64 w-full overflow-hidden rounded-t-3xl ${product.gradient}`}>
         <div className="absolute inset-0 bg-white/10 transition-colors duration-500 group-hover:bg-transparent" />
