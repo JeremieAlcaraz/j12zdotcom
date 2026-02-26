@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PastelProduct } from '@features/shop/model/pastel.types'
-import { Heart, Layers, MoveRight, Play, ShieldCheck, X, Zap } from 'lucide-react'
+import { Heart, Layers, MoveRight, ShieldCheck, X, Zap } from 'lucide-react'
 import { ParticleButton } from '@features/shop/ui/ParticleButton'
 import { StatBar } from '@features/shop/ui/StatBar'
 import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
@@ -12,8 +12,8 @@ export type ProductDetailPageProps = {
 }
 
 type MediaSlideContent = {
-  type: 'Main' | 'Detail' | 'Context' | 'Video' | 'End'
-  bg: string
+  type: 'Main' | 'Detail' | 'Context' | 'Closeup'
+  mediaUrl: string
   text: string
 }
 
@@ -23,9 +23,10 @@ type CardItemProps = {
   content: MediaSlideContent
   onRemove: () => void
   total: number
+  title: string
 }
 
-const CardItem = ({ index, isTop, content, onRemove, total }: CardItemProps) => {
+const CardItem = ({ index, isTop, content, onRemove, total, title }: CardItemProps) => {
   const pointerIdRef = useRef<number | null>(null)
   const startXRef = useRef(0)
   const [dragX, setDragX] = useState(0)
@@ -90,29 +91,23 @@ const CardItem = ({ index, isTop, content, onRemove, total }: CardItemProps) => 
         touchAction: isTop ? 'none' : 'auto',
       }}
     >
-      <div className={`relative flex h-full w-full flex-col justify-between p-8 ${content.bg}`}>
-        {content.type === 'Video' ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-900">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 backdrop-blur-md">
-              <Play className="ml-1 h-6 w-6 text-white" fill="currentColor" />
-            </div>
-            <span className="absolute bottom-8 left-8 text-xs font-mono text-white/50">
-              {content.text}
-            </span>
+      <div className="relative flex h-full w-full flex-col justify-between bg-slate-900">
+        <img
+          src={content.mediaUrl}
+          alt={`${title} — visuel ${index + 1}`}
+          className="absolute inset-0 h-full w-full object-cover"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+        <div className="relative z-10 h-full w-full p-8">
+          <div className="absolute top-4 left-4 rounded bg-black/35 px-2 py-1 font-mono text-xs text-white/80 backdrop-blur-sm">
+            {content.text}
           </div>
-        ) : (
-          <>
-            <div className="absolute top-1/2 left-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 blur-3xl" />
-            <div className="relative z-10 h-full w-full rounded-[2rem] border border-white/20">
-              <div className="absolute top-4 left-4 rounded bg-black/5 px-2 py-1 font-mono text-xs text-white/50">
-                {content.text}
-              </div>
-              <div className="absolute right-4 bottom-4 font-mono text-xs text-white/50">
-                {index + 1} / 4
-              </div>
-            </div>
-          </>
-        )}
+          <div className="absolute right-4 bottom-4 font-mono text-xs text-white/80">
+            {index + 1} / 4
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -127,14 +122,27 @@ const MediaDeck = ({
 }) => {
   const [cards, setCards] = useState([0, 1, 2, 3])
   const resetTimerRef = useRef<number | null>(null)
+  const botanicalPlaceholderImages = [
+    'https://picsum.photos/seed/botanical-ink-1/1200/1600',
+    'https://picsum.photos/seed/botanical-ink-2/1200/1600',
+    'https://picsum.photos/seed/botanical-ink-3/1200/1600',
+    'https://picsum.photos/seed/botanical-ink-4/1200/1600',
+  ]
+
+  const mediaImages = (() => {
+    if (product.slug === 'botanical-ink-study') return botanicalPlaceholderImages
+    const fromProduct = [product.cover, ...(product.gallery ?? [])].filter(Boolean)
+    return fromProduct.length >= 4
+      ? fromProduct.slice(0, 4)
+      : [...fromProduct, ...botanicalPlaceholderImages].slice(0, 4)
+  })()
 
   const getSlideContent = (index: number): MediaSlideContent => {
-    if (index === 0) return { type: 'Main', bg: product.gradient, text: 'FIG A. Vue principale' }
-    if (index === 1) return { type: 'Detail', bg: 'bg-gray-100', text: 'FIG B. Detail de texture' }
+    if (index === 0) return { type: 'Main', mediaUrl: mediaImages[0] ?? botanicalPlaceholderImages[0], text: 'FIG A. Vue principale' }
+    if (index === 1) return { type: 'Detail', mediaUrl: mediaImages[1] ?? botanicalPlaceholderImages[1], text: 'FIG B. Detail de texture' }
     if (index === 2)
-      return { type: 'Context', bg: product.gradient, text: 'FIG C. Mise en ambiance' }
-    if (index === 3) return { type: 'Video', bg: 'bg-black', text: 'FIG D. Apercu en mouvement' }
-    return { type: 'End', bg: 'bg-white', text: 'Fin du deck' }
+      return { type: 'Context', mediaUrl: mediaImages[2] ?? botanicalPlaceholderImages[2], text: 'FIG C. Mise en ambiance' }
+    return { type: 'Closeup', mediaUrl: mediaImages[3] ?? botanicalPlaceholderImages[3], text: 'FIG D. Gros plan' }
   }
 
   const removeCard = () => {
@@ -179,6 +187,7 @@ const MediaDeck = ({
             content={content}
             onRemove={removeCard}
             total={cards.length}
+            title={product.title}
           />
         )
       })}
@@ -260,6 +269,14 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
   }
 
   const closeButtonStyle = revealStyle(120, 'translate3d(0, -10px, 0) scale(0.92)', 360)
+  const detailVideoUrl =
+    product.slug === 'botanical-ink-study'
+      ? 'https://samplelib.com/lib/preview/mp4/sample-10s.mp4'
+      : 'https://samplelib.com/lib/preview/mp4/sample-5s.mp4'
+  const detailVideoPoster =
+    product.slug === 'botanical-ink-study'
+      ? 'https://picsum.photos/seed/botanical-ink-video/1600/900'
+      : 'https://picsum.photos/seed/shop-detail-video/1600/900'
 
   return (
     <div
@@ -406,13 +423,18 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
               dataHoverable
               className="group relative cursor-none"
             >
-              <div className="relative aspect-video overflow-hidden rounded-3xl bg-gray-100 shadow-lg">
-                <div className={`absolute inset-0 opacity-30 ${product.gradient}`} />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full shadow-lg transition-transform duration-300 group-hover:scale-110" style={{ backgroundColor: 'var(--shop-surface-1)' }}>
-                    <Play className="ml-1 h-8 w-8" fill="currentColor" style={{ color: 'var(--shop-text-primary)' }} />
-                  </div>
-                </div>
+              <div className="relative aspect-video overflow-hidden rounded-3xl shadow-lg">
+                <video
+                  className="h-full w-full object-cover"
+                  src={detailVideoUrl}
+                  poster={detailVideoPoster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="metadata"
+                />
               </div>
               <div className="absolute -right-6 -bottom-6 -z-10 h-24 w-24 rounded-full" style={{ backgroundColor: 'var(--shop-accent-soft)' }} />
               <div className="absolute -top-6 -left-6 -z-10 h-32 w-32 rounded-full bg-rose-50" />
