@@ -18,12 +18,13 @@ const title = 'Calendrier des événements'
 const description = 'Vue calendrier de tous les événements à venir et passés.'
 ---
 
-<BaseLayout title={title} description={description}>
-  <div class="min-h-screen bg-pastel-bg pb-20 overflow-x-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+<BaseLayout title={title} description={description} contentWidth="full">
+  <div class="min-h-screen pb-20 overflow-x-hidden">
+    <div class="pt-12">
       <a
         href="/events"
-        class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors font-medium mb-4"
+        class="inline-flex items-center gap-2 transition-colors font-medium mb-4 hover:opacity-80"
+        style="color: var(--card-text-muted);"
       >
         ← Retour à l'accueil
       </a>

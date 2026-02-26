@@ -23,12 +23,14 @@
 /* Card background: white in light, base-200 in dark */
 :root,
 [data-theme='douceurLight'] {
+  --event-page-bg: #faf8f5;
   --event-card-bg: var(--color-base-white);
   --event-replay-color: var(--ds-primary); /* pink in light */
   --event-card-glow: none;
 }
 
 [data-theme='douceurDark'] {
+  --event-page-bg: color-mix(in srgb, var(--color-base-100) 90%, black);
   --event-card-bg: var(--color-base-200);
   --event-replay-color: var(--ds-accent); /* green in dark */
   --event-card-glow: 0 0 20px rgba(255, 255, 255, 0.08), 0 0 40px rgba(255, 255, 255, 0.04);

@@ -101,15 +101,16 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="w-full py-12" style={{ color: 'var(--ds-text)' }}>
       {/* Header Section */}
       <div className="flex flex-col gap-8 mb-8">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <h2 className="text-3xl font-bold font-display text-gray-900 tracking-tight">Calendrier</h2>
+            <h2 className="text-3xl font-bold font-display tracking-tight" style={{ color: 'var(--ds-text)' }}>Calendrier</h2>
             <button
               onClick={() => setIsICalModalOpen(true)}
-              className="p-2 rounded-full bg-white border border-gray-100 text-gray-400 hover:text-purple-600 hover:border-purple-100 transition-all soft-shadow"
+              className="p-2 rounded-full border transition-all soft-shadow hover:opacity-80"
+              style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}
               title="S'abonner à l'iCal"
             >
               <Rss className="h-5 w-5" />
@@ -117,13 +118,18 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
           </div>
 
           {/* View Toggle */}
-          <div className="flex items-center bg-white rounded-xl p-1 shadow-sm border border-gray-100">
+          <div className="flex items-center rounded-xl p-1 shadow-sm border" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
             <button
               onClick={() => setView('list')}
               className={cn(
                 "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
-                view === 'list' ? "bg-gray-100 text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                view === 'list' ? "shadow-sm" : "hover:opacity-80"
               )}
+              style={
+                view === 'list'
+                  ? { backgroundColor: 'color-mix(in srgb, var(--ds-text) 10%, transparent)', color: 'var(--ds-text)' }
+                  : { color: 'var(--card-text-muted)' }
+              }
             >
               <LayoutList className="h-4 w-4" />
               Liste
@@ -132,8 +138,13 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
               onClick={() => setView('month')}
               className={cn(
                 "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
-                view === 'month' ? "bg-pink-50 text-pink-500 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                view === 'month' ? "shadow-sm" : "hover:opacity-80"
               )}
+              style={
+                view === 'month'
+                  ? { backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)', color: 'var(--event-replay-color)' }
+                  : { color: 'var(--card-text-muted)' }
+              }
             >
               <CalendarIcon className="h-4 w-4" />
               Mois
@@ -150,9 +161,14 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
               className={cn(
                 "px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all border",
                 activeFilter === filter
-                  ? "bg-gray-900 text-white border-gray-900 shadow-md"
-                  : "bg-white text-gray-600 border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                  ? "shadow-md"
+                  : "hover:opacity-90"
               )}
+              style={
+                activeFilter === filter
+                  ? { backgroundColor: 'var(--ds-text)', color: 'var(--ds-bg)', borderColor: 'var(--ds-text)' }
+                  : { backgroundColor: 'var(--event-card-bg)', color: 'var(--card-text-muted)', borderColor: 'var(--card-border)' }
+              }
             >
               {filter}
             </button>
@@ -161,28 +177,34 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
       </div>
 
       {/* Calendar Controls (Month Navigation) */}
-      <div className="bg-white rounded-[40px] p-8 soft-shadow border border-gray-50">
+      <div
+        className="rounded-[40px] p-8 soft-shadow border"
+        style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
+      >
         <div className="flex items-center justify-between mb-8">
-          <h3 className="text-2xl font-bold font-display text-gray-900">
-            {capitalizedMonth} <span className="text-gray-400">{currentYear}</span>
+          <h3 className="text-2xl font-bold font-display" style={{ color: 'var(--ds-text)' }}>
+            {capitalizedMonth} <span style={{ color: 'var(--card-text-muted)' }}>{currentYear}</span>
           </h3>
           <div className="flex items-center gap-4">
             <button
               onClick={handleToday}
-              className="text-sm font-semibold text-pink-500 bg-pink-50 hover:bg-pink-100 px-4 py-2 rounded-full transition-colors"
+              className="text-sm font-semibold px-4 py-2 rounded-full transition-colors hover:opacity-80"
+              style={{ color: 'var(--event-replay-color)', backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)' }}
             >
               Aujourd'hui
             </button>
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrevMonth}
-                className="p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
+                className="p-2 rounded-full transition-colors hover:opacity-80"
+                style={{ color: 'var(--card-text-muted)' }}
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={handleNextMonth}
-                className="p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
+                className="p-2 rounded-full transition-colors hover:opacity-80"
+                style={{ color: 'var(--card-text-muted)' }}
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -196,7 +218,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
             {/* Days Header */}
             <div className="grid grid-cols-5 mb-4">
               {days.map((day, i) => (
-                <div key={i} className="text-center text-sm font-medium text-gray-400 py-4">
+                <div key={i} className="text-center text-sm font-medium py-4" style={{ color: 'var(--card-text-muted)' }}>
                   {day}
                 </div>
               ))}
@@ -212,15 +234,24 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
                   <div
                     key={day}
                     className={cn(
-                      "aspect-[3/4] relative flex flex-col p-2 rounded-[24px] border border-transparent transition-all duration-200 group",
-                      "hover:border-gray-100 hover:shadow-lg hover:-translate-y-1 bg-white",
-                      isToday && "bg-pink-50"
+                      "aspect-[3/4] relative flex flex-col p-2 rounded-[24px] border transition-all duration-200 group hover:-translate-y-1"
                     )}
+                    style={{
+                      borderColor: 'var(--card-border)',
+                      backgroundColor: isToday
+                        ? 'color-mix(in srgb, var(--event-replay-color) 12%, var(--event-card-bg))'
+                        : 'var(--event-card-bg)',
+                      boxShadow: 'var(--event-card-glow)',
+                    }}
                   >
                     <span className={cn(
-                      "text-xs font-medium w-6 h-6 flex items-center justify-center rounded-full mb-2 ml-auto",
-                      isToday ? "bg-pink-500 text-white shadow-md" : "text-gray-400 group-hover:text-gray-900"
-                    )}>
+                      "text-xs font-medium w-6 h-6 flex items-center justify-center rounded-full mb-2 ml-auto"
+                    )}
+                    style={
+                      isToday
+                        ? { backgroundColor: 'var(--event-replay-color)', color: 'var(--ds-bg)' }
+                        : { color: 'var(--card-text-muted)' }
+                    }>
                       {day}
                     </span>
 
@@ -229,7 +260,8 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         onClick={() => handleEventClick(event.id)}
-                        className="flex-1 flex flex-col w-full overflow-hidden rounded-xl shadow-sm bg-white border border-gray-100 cursor-pointer hover:border-purple-200 transition-colors"
+                        className="flex-1 flex flex-col w-full overflow-hidden rounded-xl shadow-sm border cursor-pointer transition-colors hover:opacity-95"
+                        style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}
                       >
                         {/* Image */}
                         <div className="relative h-1/2 w-full flex-shrink-0">
@@ -244,10 +276,10 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
 
                         {/* Scrollable Content */}
                         <div className="h-1/2 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent p-2">
-                           <h4 className="text-[11px] font-bold text-gray-900 mb-1 leading-tight">
+                           <h4 className="text-[11px] font-bold mb-1 leading-tight" style={{ color: 'var(--ds-text)' }}>
                              {event.title}
                            </h4>
-                           <p className="text-[9px] text-gray-500 leading-relaxed">
+                           <p className="text-[9px] leading-relaxed" style={{ color: 'var(--card-text-muted)' }}>
                              {event.description || "Aucune description disponible pour cet événement."}
                            </p>
                         </div>
@@ -266,13 +298,14 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
                 <div
                   key={day}
                   onClick={() => handleEventClick(event.id)}
-                  className="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100 cursor-pointer"
+                  className="flex items-center gap-4 p-4 rounded-2xl transition-colors border cursor-pointer hover:opacity-95"
+                  style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
                 >
                   <div className="h-20 w-20 rounded-2xl overflow-hidden flex-shrink-0 shadow-sm">
                     <img src={event.image} alt={event.title} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
                   </div>
                   <div className="flex-grow">
-                    <div className="flex items-center gap-2 text-sm text-pink-500 font-bold mb-1">
+                    <div className="flex items-center gap-2 text-sm font-bold mb-1" style={{ color: 'var(--event-replay-color)' }}>
                       <CalendarIcon className="h-3 w-3" />
                       <span>{day} {capitalizedMonth}</span>
                       {event.time && (
@@ -283,19 +316,22 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
                         </>
                       )}
                     </div>
-                    <h4 className="text-lg font-bold text-gray-900 mb-1">{event.title}</h4>
-                    <div className="flex items-center gap-1 text-sm text-gray-500">
+                    <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--ds-text)' }}>{event.title}</h4>
+                    <div className="flex items-center gap-1 text-sm" style={{ color: 'var(--card-text-muted)' }}>
                       <MapPin className="h-3 w-3" />
                       <span>{event.location}</span>
                     </div>
                   </div>
-                  <button className="px-5 py-2.5 rounded-full bg-gray-100 text-gray-600 font-medium text-sm hover:bg-gray-200 transition-colors">
+                  <button
+                    className="px-5 py-2.5 rounded-full font-medium text-sm transition-colors hover:opacity-80"
+                    style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)', color: 'var(--event-replay-color)' }}
+                  >
                     Détails
                   </button>
                 </div>
               ))
             ) : (
-              <div className="text-center py-12 text-gray-500">
+              <div className="text-center py-12" style={{ color: 'var(--card-text-muted)' }}>
                 Aucun événement ce mois-ci pour les filtres sélectionnés.
               </div>
             )}
