@@ -83,17 +83,20 @@ export const ShopListingView = ({ products, onProductClick, setCatMessage }: Sho
               style={{
                 borderColor: 'var(--shop-border-subtle)',
                 backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
-                color: 'var(--shop-text-muted)',
+                color: 'var(--shop-text-primary)',
               }}
             >
               <span>Voir plus de douceurs</span>
-              <Loader2 className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100" />
+              <Loader2
+                className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100"
+                style={{ color: 'var(--shop-text-subtle)' }}
+              />
             </button>
           </div>
         )}
 
         {!hasMore && (
-          <div className="mt-20 text-center text-sm" style={{ color: 'var(--shop-text-muted)' }}>
+          <div className="mt-20 text-center text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
             Tu as decouvert toute l inspiration disponible 🫶
           </div>
         )}

@@ -35,8 +35,8 @@ export const ProductCard = ({
         <div
           className="absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider shadow-sm backdrop-blur-md"
           style={{
-            backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
-            color: 'var(--shop-text-muted)',
+            backgroundColor: 'var(--shop-label-bg)',
+            color: 'var(--shop-label-text)',
           }}
         >
           {typeLabel}
@@ -62,7 +62,7 @@ export const ProductCard = ({
             className="flex h-8 w-8 translate-x-[-10px] items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
             style={{ backgroundColor: 'var(--shop-surface-2)' }}
           >
-            <ArrowRight className="h-4 w-4" style={{ color: 'var(--shop-text-muted)' }} />
+            <ArrowRight className="h-4 w-4" style={{ color: 'var(--shop-text-subtle)' }} />
           </div>
         </div>
       </div>

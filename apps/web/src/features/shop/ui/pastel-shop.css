@@ -5,7 +5,10 @@
   --shop-surface-1: #ffffff;
   --shop-surface-2: #f9fafb;
   --shop-text-primary: #111827;
-  --shop-text-muted: #6b7280;
+  --shop-text-muted: #4b5563;
+  --shop-text-subtle: #6b7280;
+  --shop-label-bg: color-mix(in srgb, var(--shop-surface-1) 86%, transparent);
+  --shop-label-text: #334155;
   --shop-border-subtle: #e5e7eb;
   --shop-accent-main: #6366f1;
   --shop-accent-soft: #e0e7ff;
@@ -27,7 +30,10 @@
   --shop-surface-1: color-mix(in srgb, var(--ds-card-bg) 86%, black);
   --shop-surface-2: color-mix(in srgb, var(--ds-bg-muted) 82%, black);
   --shop-text-primary: var(--ds-text);
-  --shop-text-muted: color-mix(in srgb, var(--ds-text) 78%, transparent);
+  --shop-text-muted: color-mix(in srgb, var(--ds-text) 88%, transparent);
+  --shop-text-subtle: color-mix(in srgb, var(--ds-text) 72%, transparent);
+  --shop-label-bg: color-mix(in srgb, var(--shop-surface-1) 64%, transparent);
+  --shop-label-text: color-mix(in srgb, var(--ds-text) 90%, transparent);
   --shop-border-subtle: color-mix(in srgb, var(--ds-border) 72%, transparent);
   --shop-accent-main: var(--ds-secondary);
   --shop-accent-soft: color-mix(in srgb, var(--ds-secondary) 18%, transparent);

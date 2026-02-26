@@ -1,6 +1,8 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
 
+const SHOP_TITLE_MAX_LENGTH = 30
+
 // Homepage collection schema
 const homepageCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/homepage' }),
@@ -28,7 +30,12 @@ const blogCollection = defineCollection({
 const shopCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/shop' }),
   schema: z.object({
-    title: z.string(),
+    title: z
+      .string()
+      .max(
+        SHOP_TITLE_MAX_LENGTH,
+        `Shop title must be <= ${SHOP_TITLE_MAX_LENGTH} characters (build-blocking rule).`
+      ),
     description: z.string(),
     summary: z.string().optional(),
     type: z.enum(['product', 'service']),

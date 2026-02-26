@@ -251,7 +251,10 @@ const MediaDeck = ({
           </div>
         ))}
 
-      <div className="absolute -bottom-12 left-0 right-0 flex justify-center gap-2 text-xs tracking-widest text-gray-400 uppercase">
+      <div
+        className="absolute -bottom-12 left-0 right-0 flex justify-center gap-2 text-xs tracking-widest uppercase"
+        style={{ color: 'var(--shop-text-subtle)' }}
+      >
         <MoveRight className="h-4 w-4 animate-pulse" />
         Glisse pour explorer la galerie
       </div>
@@ -381,7 +384,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
             >
               {typeLabel}
             </div>
-            <h1 className="mb-2 text-5xl leading-tight font-bold md:text-7xl" style={{ color: 'var(--shop-text-primary)' }}>
+            <h1 className="mb-2 text-2xl leading-tight font-bold md:text-4xl" style={{ color: 'var(--shop-text-primary)' }}>
               {product.title}
             </h1>
             <p className="text-xl font-light" style={{ color: 'var(--shop-text-muted)' }}>{product.subtitle}</p>
@@ -389,8 +392,14 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
 
           <div className="text-4xl font-medium" style={{ color: 'var(--shop-text-primary)' }}>{product.price}</div>
 
-          <div className="mt-12 hidden items-center gap-2 text-xs font-medium tracking-widest text-gray-400 uppercase md:flex animate-bounce">
-            <div className="h-8 w-1 rounded-full bg-gradient-to-b from-gray-400 to-transparent" />
+          <div
+            className="mt-12 hidden animate-bounce items-center gap-2 text-xs font-medium tracking-widest uppercase md:flex"
+            style={{ color: 'var(--shop-text-subtle)' }}
+          >
+            <div
+              className="h-8 w-1 rounded-full bg-gradient-to-b to-transparent"
+              style={{ backgroundImage: 'linear-gradient(to bottom, var(--shop-text-subtle), transparent)' }}
+            />
             Fais defiler pour les details
           </div>
         </div>
@@ -512,22 +521,28 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
             <InteractiveCardFrameReact
               reveal={false}
               interactionPreset="soft"
-              className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100"
+              className="rounded-2xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8 shadow-sm transition-colors"
             >
-              <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+              <div
+                className="mb-6 flex h-10 w-10 items-center justify-center rounded-full"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 18%, transparent)',
+                  color: 'var(--shop-accent-main)',
+                }}
+              >
                 <Layers size={20} />
               </div>
-              <h3 className="mb-4 text-lg font-bold text-gray-900">Materiaux</h3>
-              <ul className="space-y-3 text-gray-600">
-                <li className="flex justify-between border-b border-gray-50 pb-2">
-                  <span>Noyau</span> <span className="font-medium text-gray-900">Resine durable</span>
+              <h3 className="mb-4 text-lg font-bold" style={{ color: 'var(--shop-text-primary)' }}>Materiaux</h3>
+              <ul className="space-y-3" style={{ color: 'var(--shop-text-muted)' }}>
+                <li className="flex justify-between border-b pb-2" style={{ borderColor: 'var(--shop-border-subtle)' }}>
+                  <span>Noyau</span> <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Resine durable</span>
                 </li>
-                <li className="flex justify-between border-b border-gray-50 pb-2">
+                <li className="flex justify-between border-b pb-2" style={{ borderColor: 'var(--shop-border-subtle)' }}>
                   <span>Finition</span>{' '}
-                  <span className="font-medium text-gray-900">Mat / toucher doux</span>
+                  <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Mat / toucher doux</span>
                 </li>
-                <li className="flex justify-between border-b border-gray-50 pb-2">
-                  <span>Poids</span> <span className="font-medium text-gray-900">450g</span>
+                <li className="flex justify-between border-b pb-2" style={{ borderColor: 'var(--shop-border-subtle)' }}>
+                  <span>Poids</span> <span className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>450g</span>
                 </li>
               </ul>
             </InteractiveCardFrameReact>
@@ -535,18 +550,24 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
             <InteractiveCardFrameReact
               reveal={false}
               interactionPreset="soft"
-              className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100"
+              className="rounded-2xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8 shadow-sm transition-colors"
             >
-              <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+              <div
+                className="mb-6 flex h-10 w-10 items-center justify-center rounded-full"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, var(--ds-primary) 14%, transparent)',
+                  color: 'var(--ds-primary)',
+                }}
+              >
                 <Heart size={20} />
               </div>
-              <h3 className="mb-4 text-lg font-bold text-gray-900">Impact doux</h3>
-              <p className="mb-4 text-sm leading-relaxed text-gray-600">
+              <h3 className="mb-4 text-lg font-bold" style={{ color: 'var(--shop-text-primary)' }}>Impact doux</h3>
+              <p className="mb-4 text-sm leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>
                 Pense pour apporter clarte mentale et harmonie visuelle dans ton espace de travail.
               </p>
               <ul className="space-y-2">
                 {product.benefits.slice(0, 3).map((benefit, index) => (
-                  <li key={`${benefit}-${index}`} className="flex items-center gap-2 text-sm text-gray-700">
+                  <li key={`${benefit}-${index}`} className="flex items-center gap-2 text-sm" style={{ color: 'var(--shop-text-muted)' }}>
                     <ShieldCheck size={14} className="text-green-500" />
                     {benefit}
                   </li>
@@ -557,20 +578,26 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
             <InteractiveCardFrameReact
               reveal={false}
               interactionPreset="soft"
-              className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-colors hover:border-indigo-100"
+              className="rounded-2xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)] p-8 shadow-sm transition-colors"
             >
-              <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+              <div
+                className="mb-6 flex h-10 w-10 items-center justify-center rounded-full"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, #f59e0b 22%, transparent)',
+                  color: '#d97706',
+                }}
+              >
                 <Zap size={20} />
               </div>
-              <h3 className="mb-4 text-lg font-bold text-gray-900">Production</h3>
+              <h3 className="mb-4 text-lg font-bold" style={{ color: 'var(--shop-text-primary)' }}>Production</h3>
               <div className="space-y-4">
                 <div>
-                  <div className="mb-1 text-xs tracking-wide text-gray-400 uppercase">Origine</div>
-                  <div className="font-medium text-gray-900">Kyoto, Japon (conception)</div>
+                  <div className="mb-1 text-xs tracking-wide uppercase" style={{ color: 'var(--shop-text-subtle)' }}>Origine</div>
+                  <div className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Kyoto, Japon (conception)</div>
                 </div>
                 <div>
-                  <div className="mb-1 text-xs tracking-wide text-gray-400 uppercase">Serie</div>
-                  <div className="font-medium text-gray-900">Serie 04 - Edition limitee</div>
+                  <div className="mb-1 text-xs tracking-wide uppercase" style={{ color: 'var(--shop-text-subtle)' }}>Serie</div>
+                  <div className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>Serie 04 - Edition limitee</div>
                 </div>
               </div>
             </InteractiveCardFrameReact>
