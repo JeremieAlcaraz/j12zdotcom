@@ -49,10 +49,13 @@ export const ShopListingView = ({ products, onProductClick, setCatMessage }: Sho
   return (
     <div className="pb-24">
       <header className="shop-hero-reveal px-6 pt-24 pb-16 text-center relative mx-auto max-w-7xl">
-        <h1 className="mb-4 text-5xl font-semibold tracking-tight text-gray-900 md:text-7xl">
+        <h1
+          className="mb-4 text-5xl font-semibold tracking-tight md:text-7xl"
+          style={{ color: 'var(--shop-text-primary)' }}
+        >
           Essentiels choisis avec douceur 🌸
         </h1>
-        <p className="mx-auto max-w-2xl text-lg text-gray-500">
+        <p className="mx-auto max-w-2xl text-lg" style={{ color: 'var(--shop-text-muted)' }}>
           Explore un univers apaisant. Survole pour ressentir, clique pour decouvrir ✨
         </p>
       </header>
@@ -76,7 +79,12 @@ export const ShopListingView = ({ products, onProductClick, setCatMessage }: Sho
             <button
               onClick={loadMore}
               data-hoverable="true"
-              className="group relative flex cursor-none items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-8 py-4 font-medium text-gray-600 shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:border-indigo-200 hover:shadow-lg"
+              className="group relative flex cursor-none items-center gap-2 rounded-full border px-8 py-4 font-medium shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:opacity-90 hover:shadow-lg"
+              style={{
+                borderColor: 'var(--shop-border-subtle)',
+                backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
+                color: 'var(--shop-text-muted)',
+              }}
             >
               <span>Voir plus de douceurs</span>
               <Loader2 className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100" />
@@ -85,7 +93,7 @@ export const ShopListingView = ({ products, onProductClick, setCatMessage }: Sho
         )}
 
         {!hasMore && (
-          <div className="mt-20 text-center text-sm text-gray-400">
+          <div className="mt-20 text-center text-sm" style={{ color: 'var(--shop-text-muted)' }}>
             Tu as decouvert toute l inspiration disponible 🫶
           </div>
         )}

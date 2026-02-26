@@ -263,11 +263,18 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
 
   return (
     <div
-      className="no-scrollbar fixed inset-0 z-50 overflow-y-auto bg-[#FDFBF7] cursor-none"
-      style={revealStyle(0, 'translate3d(0, 10px, 0) scale(0.995)', 360)}
+      className="no-scrollbar fixed inset-0 z-50 overflow-y-auto cursor-none"
+      style={{
+        ...revealStyle(0, 'translate3d(0, 10px, 0) scale(0.995)', 360),
+        backgroundColor: 'var(--shop-page-bg)',
+        color: 'var(--shop-text-primary)',
+      }}
     >
       <div className="pointer-events-none fixed inset-0">
-        <div className="absolute top-0 left-1/2 h-full w-[1px] -translate-x-1/2 bg-gray-200/50" />
+        <div
+          className="absolute top-0 left-1/2 h-full w-[1px] -translate-x-1/2"
+          style={{ backgroundColor: 'color-mix(in srgb, var(--shop-border-subtle) 65%, transparent)' }}
+        />
       </div>
 
       <div className="pointer-events-none fixed inset-x-0 top-[6.5rem] z-[60]">
@@ -276,10 +283,18 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
             onClick={onBack}
             data-hoverable="true"
             aria-label="Fermer la fiche"
-            className="group pointer-events-auto cursor-none rounded-full border border-gray-200 bg-white/80 p-4 shadow-sm backdrop-blur-md transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md"
-            style={closeButtonStyle}
+            className="group pointer-events-auto cursor-none rounded-full border p-4 backdrop-blur-md transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-md"
+            style={{
+              ...closeButtonStyle,
+              borderColor: 'var(--shop-border-subtle)',
+              backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
+              boxShadow: 'var(--shop-shadow-card)',
+            }}
           >
-            <X className="h-6 w-6 text-gray-400 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-90 group-hover:scale-95" />
+            <X
+              className="h-6 w-6 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-90 group-hover:scale-95"
+              style={{ color: 'var(--shop-text-muted)' }}
+            />
           </button>
         </div>
       </div>
@@ -290,16 +305,19 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           style={revealStyle(140, 'translate3d(-28px, 0, 0) scale(0.98)')}
         >
           <div>
-            <div className="mb-4 inline-block rounded-full bg-gray-100 px-3 py-1 text-xs font-bold tracking-widest text-gray-500 uppercase">
+            <div
+              className="mb-4 inline-block rounded-full px-3 py-1 text-xs font-bold tracking-widest uppercase"
+              style={{ backgroundColor: 'var(--shop-surface-2)', color: 'var(--shop-text-muted)' }}
+            >
               {typeLabel}
             </div>
-            <h1 className="mb-2 text-5xl leading-tight font-bold text-gray-900 md:text-7xl">
+            <h1 className="mb-2 text-5xl leading-tight font-bold md:text-7xl" style={{ color: 'var(--shop-text-primary)' }}>
               {product.title}
             </h1>
-            <p className="text-xl font-light text-gray-400">{product.subtitle}</p>
+            <p className="text-xl font-light" style={{ color: 'var(--shop-text-muted)' }}>{product.subtitle}</p>
           </div>
 
-          <div className="text-4xl font-medium text-gray-900">{product.price}</div>
+          <div className="text-4xl font-medium" style={{ color: 'var(--shop-text-primary)' }}>{product.price}</div>
 
           <div className="mt-12 hidden items-center gap-2 text-xs font-medium tracking-widest text-gray-400 uppercase md:flex animate-bounce">
             <div className="h-8 w-1 rounded-full bg-gradient-to-b from-gray-400 to-transparent" />
@@ -321,11 +339,11 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           <InteractiveCardFrameReact
             reveal={false}
             interactionPreset="soft"
-            className="rounded-3xl border border-gray-100 bg-white/80 p-8 shadow-xl shadow-gray-100/50 backdrop-blur-sm"
+            className="rounded-3xl border border-[var(--shop-border-subtle)] bg-[color-mix(in_srgb,var(--shop-surface-1)_80%,transparent)] p-8 shadow-[var(--shop-shadow-elevated)] backdrop-blur-sm"
           >
             <div className="mb-6 flex items-center gap-2">
-              <Layers className="h-5 w-5 text-indigo-500" />
-              <span className="text-sm font-bold tracking-widest text-gray-900 uppercase">
+              <Layers className="h-5 w-5" style={{ color: 'var(--shop-accent-main)' }} />
+              <span className="text-sm font-bold tracking-widest uppercase" style={{ color: 'var(--shop-text-primary)' }}>
                 Composition
               </span>
             </div>
@@ -351,19 +369,23 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
       </section>
 
       <section
-        className="relative z-10 rounded-t-[4rem] bg-white py-24 shadow-[0_-20px_40px_rgba(0,0,0,0.02)]"
-        style={revealStyle(280, 'translate3d(0, 26px, 0) scale(0.995)', 460)}
+        className="relative z-10 rounded-t-[4rem] py-24"
+        style={{
+          ...revealStyle(280, 'translate3d(0, 26px, 0) scale(0.995)', 460),
+          backgroundColor: 'var(--shop-surface-1)',
+          boxShadow: '0 -20px 40px rgba(0,0,0,0.02)',
+        }}
       >
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid items-center gap-16 md:grid-cols-2">
             <div>
-              <span className="mb-2 block text-sm font-bold tracking-widest text-indigo-500 uppercase">
+              <span className="mb-2 block text-sm font-bold tracking-widest uppercase" style={{ color: 'var(--shop-accent-main)' }}>
                 Le concept
               </span>
-              <h2 className="mb-8 text-4xl font-bold text-gray-900 md:text-5xl">
+              <h2 className="mb-8 text-4xl font-bold md:text-5xl" style={{ color: 'var(--shop-text-primary)' }}>
                 Pense pour un refuge moderne et apaisant 🌿
               </h2>
-              <div className="space-y-6 text-lg leading-relaxed text-gray-600">
+              <div className="space-y-6 text-lg leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>
                 <p>
                   Chaque courbe et chaque nuance est pensee avec soin. Dans un monde charge,
                   cet objet devient un point d ancrage de calme et de beaute. Nous avons
@@ -386,12 +408,12 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
               <div className="relative aspect-video overflow-hidden rounded-3xl bg-gray-100 shadow-lg">
                 <div className={`absolute inset-0 opacity-30 ${product.gradient}`} />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-lg transition-transform duration-300 group-hover:scale-110">
-                    <Play className="ml-1 h-8 w-8 text-gray-900" fill="currentColor" />
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full shadow-lg transition-transform duration-300 group-hover:scale-110" style={{ backgroundColor: 'var(--shop-surface-1)' }}>
+                    <Play className="ml-1 h-8 w-8" fill="currentColor" style={{ color: 'var(--shop-text-primary)' }} />
                   </div>
                 </div>
               </div>
-              <div className="absolute -right-6 -bottom-6 -z-10 h-24 w-24 rounded-full bg-indigo-100" />
+              <div className="absolute -right-6 -bottom-6 -z-10 h-24 w-24 rounded-full" style={{ backgroundColor: 'var(--shop-accent-soft)' }} />
               <div className="absolute -top-6 -left-6 -z-10 h-32 w-32 rounded-full bg-rose-50" />
             </InteractiveCardFrameReact>
           </div>
@@ -399,15 +421,15 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
       </section>
 
       <section
-        className="relative z-10 bg-[#F8F7F4] py-24"
-        style={revealStyle(340, 'translate3d(0, 26px, 0) scale(0.995)', 460)}
+        className="relative z-10 py-24"
+        style={{ ...revealStyle(340, 'translate3d(0, 26px, 0) scale(0.995)', 460), backgroundColor: 'var(--shop-page-bg-muted)' }}
       >
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-16 text-center">
-            <span className="text-sm font-bold tracking-widest text-gray-400 uppercase">
+            <span className="text-sm font-bold tracking-widest uppercase" style={{ color: 'var(--shop-text-muted)' }}>
               Fiche technique
             </span>
-            <h2 className="mt-2 text-3xl font-bold text-gray-900 md:text-4xl">Donnees & dimensions</h2>
+            <h2 className="mt-2 text-3xl font-bold md:text-4xl" style={{ color: 'var(--shop-text-primary)' }}>Donnees & dimensions</h2>
           </div>
 
           <div className="grid gap-8 md:grid-cols-3">
@@ -481,10 +503,14 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
       </section>
 
       <footer
-        className="relative z-10 border-t border-gray-100 bg-white py-12 text-center"
-        style={revealStyle(380, 'translate3d(0, 20px, 0) scale(0.995)', 420)}
+        className="relative z-10 border-t py-12 text-center"
+        style={{
+          ...revealStyle(380, 'translate3d(0, 20px, 0) scale(0.995)', 420),
+          borderColor: 'var(--shop-border-subtle)',
+          backgroundColor: 'var(--shop-surface-1)',
+        }}
       >
-        <p className="text-sm text-gray-400">Pastel Shop (c) 2024. Compose avec douceur 🌸</p>
+        <p className="text-sm" style={{ color: 'var(--shop-text-muted)' }}>Pastel Shop (c) 2024. Compose avec douceur 🌸</p>
       </footer>
     </div>
   )
