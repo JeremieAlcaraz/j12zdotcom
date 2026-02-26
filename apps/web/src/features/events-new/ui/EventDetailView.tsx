@@ -251,7 +251,14 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                    <span>{event.date}</span>
                 </div>
 
-                <button className="w-full bg-gray-900 text-white font-bold py-4 rounded-2xl hover:bg-gray-800 transition-transform active:scale-[0.98] shadow-lg shadow-gray-900/20">
+                <button
+                  className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98]"
+                  style={{
+                    backgroundColor: 'var(--event-join-btn-bg)',
+                    color: 'var(--event-join-btn-text)',
+                    boxShadow: 'var(--event-join-btn-shadow)',
+                  }}
+                >
                   Participer en ligne
                 </button>
               </div>
@@ -352,7 +359,14 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                   <Share2 className="h-5 w-5" />
                 </button>
 
-                <button className="bg-gray-900 text-white px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base hover:bg-gray-800 transition-all active:scale-[0.98] shadow-lg shadow-gray-900/20">
+                <button
+                  className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98]"
+                  style={{
+                    backgroundColor: 'var(--event-join-btn-bg)',
+                    color: 'var(--event-join-btn-text)',
+                    boxShadow: 'var(--event-join-btn-shadow)',
+                  }}
+                >
                   Participer
                 </button>
               </div>

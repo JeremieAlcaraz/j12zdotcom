@@ -33,6 +33,9 @@
   --calendar-event-card-bg: color-mix(in srgb, var(--ds-secondary) 10%, white);
   --calendar-event-card-text: var(--ds-text);
   --calendar-event-card-muted: var(--card-text-muted);
+  --event-join-btn-bg: #111827;
+  --event-join-btn-text: #ffffff;
+  --event-join-btn-shadow: 0 10px 25px -12px rgba(17, 24, 39, 0.55);
 }
 
 [data-theme='douceurDark'] {
@@ -46,6 +49,9 @@
   --calendar-event-card-bg: #ffffff;
   --calendar-event-card-text: #0f172a;
   --calendar-event-card-muted: #475569;
+  --event-join-btn-bg: color-mix(in srgb, var(--event-replay-color) 15%, transparent);
+  --event-join-btn-text: var(--event-replay-color);
+  --event-join-btn-shadow: none;
 }
 
 /* ── Utilitaires custom ──────────────────────────────────────────────────── */
