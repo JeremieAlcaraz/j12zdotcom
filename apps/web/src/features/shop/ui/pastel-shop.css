@@ -121,6 +121,17 @@
   box-shadow: var(--shop-card-glow-hover), var(--shop-shadow-elevated);
 }
 
+.shop-feature-card {
+  box-shadow: var(--shop-card-glow-idle), var(--shop-shadow-elevated);
+  transition:
+    box-shadow var(--shop-motion-base) var(--shop-motion-ease),
+    transform var(--shop-motion-fast) var(--shop-motion-ease);
+}
+
+.shop-feature-card:hover {
+  box-shadow: var(--shop-card-glow-hover), var(--shop-shadow-elevated);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root),
   ::view-transition-new(root) {

@@ -339,7 +339,8 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           <InteractiveCardFrameReact
             reveal={false}
             interactionPreset="soft"
-            className="rounded-3xl border border-[var(--shop-border-subtle)] bg-[color-mix(in_srgb,var(--shop-surface-1)_80%,transparent)] p-8 shadow-[var(--shop-shadow-elevated)] backdrop-blur-sm"
+            dataHoverable
+            className="shop-feature-card rounded-3xl border border-[var(--shop-border-subtle)] bg-[color-mix(in_srgb,var(--shop-surface-1)_80%,transparent)] p-8 backdrop-blur-sm"
           >
             <div className="mb-6 flex items-center gap-2">
               <Layers className="h-5 w-5" style={{ color: 'var(--shop-accent-main)' }} />
@@ -355,7 +356,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           <ParticleButton
             onClick={handleBuy}
             disabled={isLoading}
-            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gray-900 py-6 text-lg font-bold tracking-widest text-white uppercase shadow-xl shadow-gray-200 hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-[var(--ds-primary)] py-6 text-lg font-bold tracking-widest text-[var(--ds-primary-content)] uppercase shadow-[0_18px_32px_-20px_color-mix(in_srgb,var(--ds-primary)_75%,black)] transition-all hover:opacity-95 hover:shadow-[0_22px_40px_-22px_color-mix(in_srgb,var(--ds-primary)_85%,black)] disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <span>
               {isLoading
