@@ -1,11 +1,11 @@
 ---
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/Base.astro'
-import { EventDetailView } from '@features/events-new'
-import '@features/events-new/ui/events-new.css'
+import { EventDetailView } from '@features/events'
+import '@features/events/ui/events.css'
 
 export async function getStaticPaths() {
-  const events = await getCollection('eventsNew')
+  const events = await getCollection('events')
 
   return events.map(entry => ({
     params: { slug: entry.id },

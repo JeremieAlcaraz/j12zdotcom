@@ -1,6 +1,6 @@
 /**
- * Types dérivés du schéma Content Collection `eventsNew`.
- * Source unique de vérité pour toute la feature events-new.
+ * Types dérivés du schéma Content Collection `events`.
+ * Source unique de vérité pour toute la feature events.
  */
 
 export interface EventCard {

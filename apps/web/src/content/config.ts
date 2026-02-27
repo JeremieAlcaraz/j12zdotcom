@@ -345,8 +345,8 @@ const tilCollection = defineCollection({
   }),
 })
 
-const eventsNewCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events-new' }),
+const eventsCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events' }),
   schema: z.object({
     title: z.string(),
     date: z.string(),
@@ -407,7 +407,7 @@ export const collections = {
   about: aboutCollection,
   now: nowCollection,
   til: tilCollection,
-  eventsNew: eventsNewCollection,
+  events: eventsCollection,
 
   //sections
   testimonialSection: testimonialSectionCollection,
