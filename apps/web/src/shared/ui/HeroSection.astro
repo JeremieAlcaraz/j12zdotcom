@@ -11,29 +11,48 @@ import catsBackground from '@/assets/img_opt/cats.webp'
   >
     <!-- COLONNE TEXTE -->
     <div class="flex flex-col items-center justify-center gap-6 p-4 pb-44 lg:gap-8 lg:pb-52">
-      <h1
-        class="m-0 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl"
-      >
-        Psst... bienvenue dans mon jardin secret !
+      <span class="inline-flex items-center gap-2 rounded-full border border-base-content/20 bg-base-content/5 px-4 py-1.5 text-sm font-medium tracking-wide text-base-content/60 backdrop-blur-sm">
+        <span class="text-primary">✦</span>
+        Formateur en Productivité Douce
+      </span>
+      <h1 class="m-0 text-4xl leading-tight md:text-5xl lg:text-6xl">
+        <span class="block font-light opacity-80">Moins d'outils.</span>
+        <span class="block font-black">
+          Plus de <span class="relative inline-block">
+            résultats.
+            <svg
+              viewBox="0 0 200 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="absolute -bottom-2 left-0 h-3 w-full text-primary"
+              aria-hidden="true"
+            >
+              <path d="M5,15 Q100,5 195,15" />
+            </svg>
+          </span>
+        </span>
       </h1>
       <p
-        class="m-0 max-w-2xl text-base leading-relaxed md:text-lg lg:text-xl"
+        class="m-0 max-w-xl text-base leading-relaxed opacity-75 md:text-lg"
       >
-        Ici, je plante des idées, je cultive la productivité et je partage mes réflexions. C'est un peu mon univers, et tu es le·a. bienvenu·e.
-      </p>
-      <p
-        class="m-0 max-w-2xl text-sm leading-relaxed md:text-base lg:text-lg"
-      >
-        <em>Site en cours de construction 🚧</em><br />
-        J'ai embauché une équipe de chatons pour m'aider à construire quelque chose d'extraordinaire !
+        Pas un paradoxe — une conviction.<br />Formations, templates et kits : tout est conçu pour alléger, pas pour ajouter de la charge mentale.
       </p>
 
-      <div class="mt-4 flex justify-center">
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         <a
-          href="/blog"
-          class="btn btn-primary btn-lg opacity-90 transition-opacity hover:opacity-100"
+          href="/shop"
+          class="btn btn-primary btn-lg"
         >
-          Accès à mon super blog !
+          S'équiper →
+        </a>
+        <a
+          href="/blog/productivite-douce"
+          class="btn btn-outline btn-lg"
+        >
+          Découvrir le concept
         </a>
       </div>
     </div>
