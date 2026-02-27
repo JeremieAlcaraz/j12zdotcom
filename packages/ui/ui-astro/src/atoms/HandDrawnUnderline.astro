@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string
+}
+
+const { class: klass = '' } = Astro.props as Props
+---
+
+<svg
+  viewBox="0 0 200 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={klass}
+>
+  <path d="M5,15 Q100,5 195,15" />
+</svg>
