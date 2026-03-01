@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import type { PastelProduct } from '@features/shop/model/pastel.types'
+import type { ShopProduct } from '@features/shop/model/types'
 import { Heart, Layers, MoveRight, ShieldCheck, X, Zap } from 'lucide-react'
 import { ParticleButton } from '@features/shop/ui/ParticleButton'
 import { StatBar } from '@features/shop/ui/StatBar'
 import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
 
 export type ProductDetailPageProps = {
-  product: PastelProduct
+  product: ShopProduct
   onBack: () => void
   setCatMessage: (msg: string | null, durationMs?: number) => void
 }
@@ -141,7 +141,7 @@ const MediaDeck = ({
   product,
   setCatMessage,
 }: {
-  product: PastelProduct
+  product: ShopProduct
   setCatMessage: (msg: string) => void
 }) => {
   // Natural stack order: top card starts at 3/3 then 2/3 then 1/3

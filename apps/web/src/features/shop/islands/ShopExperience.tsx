@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react'
-import type { PastelProduct } from '@features/shop/model/pastel.types'
+import type { ShopProduct } from '@features/shop/model/types'
 import { useShopExperienceState } from '@features/shop/presentation/useShopExperienceState'
 import { ShopListingView } from '@features/shop/ui/ShopListingView'
 
@@ -9,7 +9,7 @@ const ProductDetailPage = lazy(async () => {
 })
 
 export type ShopExperienceProps = {
-  products: PastelProduct[]
+  products: ShopProduct[]
   initialSlug?: string | null
   syncUrl?: boolean
   listingPath?: string
@@ -23,7 +23,7 @@ export const ShopExperience = ({
   listingPath = '/shop',
   detailPathBase = '/shop',
 }: ShopExperienceProps) => {
-  const { selectedProduct, setCatMessage, openProduct, backToListing } = useShopExperienceState({
+  const { selectedProduct, filteredProducts, shopTab, setShopTab, setCatMessage, openProduct, backToListing } = useShopExperienceState({
     products,
     initialSlug,
     syncUrl,
@@ -34,7 +34,7 @@ export const ShopExperience = ({
   return (
     <div className="relative z-10">
       {!selectedProduct ? (
-        <ShopListingView products={products} onProductClick={openProduct} setCatMessage={setCatMessage} />
+        <ShopListingView products={filteredProducts} shopTab={shopTab} onShopTabChange={setShopTab} onProductClick={openProduct} setCatMessage={setCatMessage} />
       ) : (
         <Suspense
           fallback={

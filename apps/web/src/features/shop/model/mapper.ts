@@ -1,16 +1,5 @@
 import type { CollectionEntry } from 'astro:content'
-import type { PastelProduct } from '@features/shop/model/pastel.types'
-
-const PASTEL_GRADIENTS = [
-  'bg-gradient-to-br from-rose-100 to-teal-100',
-  'bg-gradient-to-br from-amber-100 to-orange-50',
-  'bg-gradient-to-br from-blue-100 to-indigo-50',
-  'bg-gradient-to-br from-emerald-100 to-teal-50',
-  'bg-gradient-to-br from-violet-100 to-fuchsia-50',
-  'bg-gradient-to-br from-cyan-100 to-blue-50',
-  'bg-gradient-to-br from-fuchsia-100 to-rose-50',
-  'bg-gradient-to-br from-lime-100 to-emerald-50',
-] as const
+import type { ShopProduct } from '@features/shop/model/types'
 
 const DEFAULT_BENEFITS = [
   'Eleve instantanement ton environnement avec douceur',
@@ -64,16 +53,8 @@ type ShopCategory = keyof typeof BENEFITS_BY_CATEGORY
 type ProductSubtype = keyof typeof PRODUCT_SUBTITLE_BY_TYPE
 type ServiceSubtype = keyof typeof SERVICE_SUBTITLE_BY_TYPE
 
-const hashString = (value: string): number => {
-  let hash = 0
-  for (const char of value) {
-    hash = (hash * 31 + char.charCodeAt(0)) % 2147483647
-  }
-  return Math.abs(hash)
-}
-
-const pickGradient = (seed: string): string =>
-  PASTEL_GRADIENTS[hashString(seed) % PASTEL_GRADIENTS.length] ?? PASTEL_GRADIENTS[0]
+const pickStockCover = (seed: string): string =>
+  `https://picsum.photos/seed/${encodeURIComponent(seed)}/800/500`
 
 const formatPrice = (price: number, currency: string, priceType?: 'from'): string => {
   if (price === 0) return 'Gratuit'
@@ -110,7 +91,7 @@ const buildBenefits = (categories: string[]): string[] => {
   return uniqueBenefits
 }
 
-export const mapShopEntryToPastelProduct = (entry: CollectionEntry<'shop'>): PastelProduct => {
+export const mapShopEntryToProduct = (entry: CollectionEntry<'shop'>): ShopProduct => {
   const currency = entry.data.currency ?? 'EUR'
   const categories = [...entry.data.categories]
 
@@ -125,25 +106,24 @@ export const mapShopEntryToPastelProduct = (entry: CollectionEntry<'shop'>): Pas
     priceValue: entry.data.price,
     currency,
     categories,
-    cover: entry.data.cover,
+    cover: entry.data.cover || pickStockCover(entry.id),
     gallery: entry.data.gallery ?? [],
     ctaLabel: entry.data.ctaLabel,
     ctaUrl: entry.data.ctaUrl,
     isNew: entry.data.isNew ?? false,
-    gradient: pickGradient(entry.id),
     benefits: buildBenefits(categories),
   }
 }
 
-export const mapShopEntriesToPastelProducts = (
+export const mapShopEntriesToProducts = (
   entries: CollectionEntry<'shop'>[]
-): PastelProduct[] => entries.map(mapShopEntryToPastelProduct)
+): ShopProduct[] => entries.map(mapShopEntryToProduct)
 
-export const findPastelProductBySlug = (
+export const findProductBySlug = (
   entries: CollectionEntry<'shop'>[],
   slug: string
-): PastelProduct | null => {
+): ShopProduct | null => {
   const entry = entries.find((item) => item.id === slug)
   if (!entry) return null
-  return mapShopEntryToPastelProduct(entry)
+  return mapShopEntryToProduct(entry)
 }

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { PastelProduct } from '@features/shop/model/pastel.types'
+import type { ShopProduct, ShopProductType } from '@features/shop/model/types'
 import { clearCatMessage, dispatchCatMessage } from '@features/shop/lib/catBus'
 
 type UseShopExperienceStateParams = {
-  products: PastelProduct[]
+  products: ShopProduct[]
   initialSlug?: string | null
   syncUrl?: boolean
   listingPath?: string
@@ -18,6 +18,7 @@ export const useShopExperienceState = ({
   detailPathBase = '/shop',
 }: UseShopExperienceStateParams) => {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug)
+  const [shopTab, setShopTab] = useState<ShopProductType>('product')
 
   const runViewTransition = useCallback((update: () => void) => {
     if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -44,6 +45,11 @@ export const useShopExperienceState = ({
   const selectedProduct = useMemo(
     () => (selectedSlug ? products.find((product) => product.slug === selectedSlug) ?? null : null),
     [products, selectedSlug]
+  )
+
+  const filteredProducts = useMemo(
+    () => products.filter((p) => p.type === shopTab),
+    [products, shopTab]
   )
 
   const isKnownSlug = useCallback(
@@ -111,7 +117,7 @@ export const useShopExperienceState = ({
   }, [isKnownSlug, listingPath, parseSlugFromPath, runViewTransition, syncUrl])
 
   const openProduct = useCallback(
-    (product: PastelProduct) => {
+    (product: ShopProduct) => {
       runViewTransition(() => {
         setSelectedSlug(product.slug)
         pushUrl(`${detailPathBase}/${encodeURIComponent(product.slug)}`)
@@ -131,6 +137,9 @@ export const useShopExperienceState = ({
 
   return {
     selectedProduct,
+    filteredProducts,
+    shopTab,
+    setShopTab,
     setCatMessage,
     openProduct,
     backToListing,

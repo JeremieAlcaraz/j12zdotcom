@@ -1,9 +1,9 @@
-export type PastelProductType = 'product' | 'service'
+export type ShopProductType = 'product' | 'service'
 
-export type PastelProduct = {
+export type ShopProduct = {
   id: string
   slug: string
-  type: PastelProductType
+  type: ShopProductType
   title: string
   subtitle: string
   description: string
@@ -16,7 +16,6 @@ export type PastelProduct = {
   ctaLabel?: string
   ctaUrl?: string
   isNew: boolean
-  gradient: string
   benefits: string[]
 }
 

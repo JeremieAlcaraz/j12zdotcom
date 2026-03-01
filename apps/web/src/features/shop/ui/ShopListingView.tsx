@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react'
+import type { ShopProductType } from '@features/shop/model/types'
 import { Loader2, ShoppingBag, Sparkles } from 'lucide-react'
 import { ProductCard } from '@features/shop/ui/ProductCard'
-import type { PastelProduct } from '@features/shop/model/pastel.types'
+import type { ShopProduct } from '@features/shop/model/types'
 import { SegmentedControl } from '@jeremie/ui/molecules/SegmentedControl'
 import { HandDrawnUnderline } from '@features/events/ui/HandDrawnIcons'
 
 export type ShopListingViewProps = {
-  products: PastelProduct[]
-  onProductClick: (product: PastelProduct) => void
+  products: ShopProduct[]
+  shopTab: ShopProductType
+  onShopTabChange: (tab: ShopProductType) => void
+  onProductClick: (product: ShopProduct) => void
   setCatMessage: (msg: string | null, durationMs?: number) => void
 }
 
-export const ShopListingView = ({ products, onProductClick, setCatMessage }: ShopListingViewProps) => {
+export const ShopListingView = ({ products, shopTab, onShopTabChange, onProductClick, setCatMessage }: ShopListingViewProps) => {
   const [visibleRows, setVisibleRows] = useState(4)
-  const [shopTab, setShopTab] = useState<'products' | 'services'>('products')
   const itemsPerRow = 4
   const visibleCount = visibleRows * itemsPerRow
   const visibleProducts = products.slice(0, visibleCount)
@@ -29,7 +31,7 @@ export const ShopListingView = ({ products, onProductClick, setCatMessage }: Sho
     setCatMessage('On ouvre encore quelques merveilles 🌸', 2000)
   }
 
-  const handleHoverProduct = (product: PastelProduct) => {
+  const handleHoverProduct = (product: ShopProduct) => {
     const phrases = [
       'Oh, quel joli choix 🌷',
       'C est tres apaisant 🍃',
@@ -68,10 +70,10 @@ export const ShopListingView = ({ products, onProductClick, setCatMessage }: Sho
         </div>
         <SegmentedControl
           value={shopTab}
-          onChange={setShopTab}
+          onChange={onShopTabChange}
           options={[
-            { value: 'products', label: 'Produits', icon: <ShoppingBag className="h-4 w-4" /> },
-            { value: 'services', label: 'Services', icon: <Sparkles className="h-4 w-4" />, activeColor: 'var(--shop-accent-main)' },
+            { value: 'product', label: 'Produits', icon: <ShoppingBag className="h-4 w-4" /> },
+            { value: 'service', label: 'Services', icon: <Sparkles className="h-4 w-4" />, activeColor: 'var(--shop-accent-main)' },
           ]}
           containerStyle={{
             backgroundColor: 'var(--shop-surface-1)',
