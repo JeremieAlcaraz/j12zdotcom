@@ -5,6 +5,7 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import type { EventCard as EventCardType } from '../model/types';
 import ICalModal from './ICalModal';
+import { SegmentedControl } from '@jeremie/ui/molecules/SegmentedControl';
 
 export function cn(...inputs: (string | undefined | null | false)[]) {
   return twMerge(clsx(inputs));
@@ -118,38 +119,14 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
           </div>
 
           {/* View Toggle */}
-          <div className="flex items-center rounded-xl p-1 shadow-sm border" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
-            <button
-              onClick={() => setView('list')}
-              className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
-                view === 'list' ? "shadow-sm" : "hover:opacity-80"
-              )}
-              style={
-                view === 'list'
-                  ? { backgroundColor: 'color-mix(in srgb, var(--ds-text) 10%, transparent)', color: 'var(--ds-text)' }
-                  : { color: 'var(--card-text-muted)' }
-              }
-            >
-              <LayoutList className="h-4 w-4" />
-              Liste
-            </button>
-            <button
-              onClick={() => setView('month')}
-              className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all",
-                view === 'month' ? "shadow-sm" : "hover:opacity-80"
-              )}
-              style={
-                view === 'month'
-                  ? { backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)', color: 'var(--event-replay-color)' }
-                  : { color: 'var(--card-text-muted)' }
-              }
-            >
-              <CalendarIcon className="h-4 w-4" />
-              Mois
-            </button>
-          </div>
+          <SegmentedControl
+            value={view}
+            onChange={setView}
+            options={[
+              { value: 'list', label: 'Liste', icon: <LayoutList className="h-4 w-4" /> },
+              { value: 'month', label: 'Mois', icon: <CalendarIcon className="h-4 w-4" />, activeColor: 'var(--event-replay-color)' },
+            ]}
+          />
         </div>
 
         {/* Filters */}

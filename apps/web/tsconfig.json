@@ -28,10 +28,10 @@
         "./node_modules/astro/node_modules/vite/*"
       ],
       "@jeremie/ui": [
-        "../../packages/ui/ui-astro/src/index.ts"
+        "../../packages/ui/src/index.ts"
       ],
       "@jeremie/ui/*": [
-        "../../packages/ui/ui-astro/src/*"
+        "../../packages/ui/src/*"
       ],
       "@jeremie/db": [
         "../../packages/db/src/index.ts"

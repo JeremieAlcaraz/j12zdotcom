@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Loader2, ShoppingBag, Sparkles } from 'lucide-react'
 import { ProductCard } from '@features/shop/ui/ProductCard'
 import type { PastelProduct } from '@features/shop/model/pastel.types'
+import { SegmentedControl } from '@jeremie/ui/molecules/SegmentedControl'
+import { HandDrawnUnderline } from '@features/events/ui/HandDrawnIcons'
 
 export type ShopListingViewProps = {
   products: PastelProduct[]
@@ -11,6 +13,7 @@ export type ShopListingViewProps = {
 
 export const ShopListingView = ({ products, onProductClick, setCatMessage }: ShopListingViewProps) => {
   const [visibleRows, setVisibleRows] = useState(4)
+  const [shopTab, setShopTab] = useState<'products' | 'services'>('products')
   const itemsPerRow = 4
   const visibleCount = visibleRows * itemsPerRow
   const visibleProducts = products.slice(0, visibleCount)
@@ -48,16 +51,34 @@ export const ShopListingView = ({ products, onProductClick, setCatMessage }: Sho
 
   return (
     <div className="pb-24">
-      <header className="shop-hero-reveal px-6 pt-24 pb-16 text-center relative mx-auto max-w-7xl">
-        <h1
-          className="mb-4 text-5xl font-semibold tracking-tight md:text-7xl"
-          style={{ color: 'var(--shop-text-primary)' }}
-        >
-          Essentiels choisis avec douceur 🌸
-        </h1>
-        <p className="mx-auto max-w-2xl text-lg" style={{ color: 'var(--shop-text-muted)' }}>
-          Explore un univers apaisant. Survole pour ressentir, clique pour decouvrir ✨
-        </p>
+      <header className="shop-hero-reveal px-6 pt-16 pb-8 mx-auto max-w-7xl flex items-end justify-between">
+        <div>
+          <h1
+            className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
+            style={{ color: 'var(--shop-text-primary)' }}
+          >
+            Essentiels choisis avec douceur
+            <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--shop-accent-main)' }}>
+              <HandDrawnUnderline className="w-full h-3" />
+            </div>
+          </h1>
+          <p className="mt-4 max-w-md" style={{ color: 'var(--shop-text-muted)' }}>
+            Explore un univers apaisant. Survole pour ressentir, clique pour découvrir.
+          </p>
+        </div>
+        <SegmentedControl
+          value={shopTab}
+          onChange={setShopTab}
+          options={[
+            { value: 'products', label: 'Produits', icon: <ShoppingBag className="h-4 w-4" /> },
+            { value: 'services', label: 'Services', icon: <Sparkles className="h-4 w-4" />, activeColor: 'var(--shop-accent-main)' },
+          ]}
+          containerStyle={{
+            backgroundColor: 'var(--shop-surface-1)',
+            borderColor: 'var(--shop-border-subtle)',
+          }}
+          inactiveColor="var(--shop-text-muted)"
+        />
       </header>
 
       <main className="relative mx-auto max-w-[1600px] px-6">
