@@ -30,13 +30,11 @@ export const ProductCard = ({
       onMouseLeave={onHoverEnd}
       className="shop-product-card group relative flex h-full cursor-none flex-col overflow-visible rounded-3xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)]"
     >
-      <div className="relative h-64 w-full overflow-hidden rounded-t-3xl">
-        <img
-          src={product.cover}
-          alt={product.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-transparent" />
+      <div
+        className="relative h-64 w-full rounded-t-3xl bg-cover bg-center"
+        style={{ backgroundImage: `url(${product.cover})` }}
+      >
+        <div className="absolute inset-0 rounded-t-3xl bg-black/10 transition-colors duration-500 group-hover:bg-transparent" />
         <div
           className="absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider shadow-sm backdrop-blur-md"
           style={{

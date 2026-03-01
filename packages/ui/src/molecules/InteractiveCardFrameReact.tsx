@@ -72,6 +72,15 @@ export function InteractiveCardFrameReact({
     }
   }, [interactive, resolvedTilt])
 
+  // Pré-initialise le transform perspective au mount pour que la couche de
+  // composition 3D soit déjà active avant le premier hover — évite le flash
+  // d'un frame sans clipping (overflow:hidden + border-radius) au premier survol.
+  useEffect(() => {
+    if (tiltEnabled && ref.current) {
+      ref.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)'
+    }
+  }, [tiltEnabled])
+
   const resetTilt = () => {
     if (!ref.current) return
     ref.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)'
