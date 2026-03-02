@@ -10,6 +10,9 @@
  * Il définit des contrats que les adapters (packages/db) implémentent.
  */
 
+// Content domain (read model)
+export type { ContentRecord, ContentKind, ContentStatus, UpsertContentInput } from "./content"
+
 // User domain
 export type { User, CreateUserInput, UpdateUserInput, UserRepository } from "./user"
 export { makeUserService, type UserService, type UserServiceDeps } from "./user"
