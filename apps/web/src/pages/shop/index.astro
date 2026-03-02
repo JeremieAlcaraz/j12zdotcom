@@ -4,11 +4,11 @@ import AppShell from '@features/shop/ui/AppShell.astro'
 import ShopExperience from '@features/shop/islands/ShopExperience'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import { CustomCursor } from '@features/shop/ui/CustomCursor'
-import { mapDbProductsToShopProducts } from '@features/shop/model/db.mapper'
-import { createRepositories } from '@jeremie/db'
+import { getCollection } from 'astro:content'
+import { mapAstroOffersToShopProducts } from '@features/shop/model/astro.mapper'
 
-const repos = await createRepositories()
-const products = mapDbProductsToShopProducts(await repos.products.listPublished())
+const entries = await getCollection('offers')
+const products = mapAstroOffersToShopProducts(entries)
 ---
 
 <BaseLayout title="S'équiper" contentWidth="full">
