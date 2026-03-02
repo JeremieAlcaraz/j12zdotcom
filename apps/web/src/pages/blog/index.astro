@@ -11,7 +11,8 @@ import { getEntry } from 'astro:content'
 import config from '@site/config/siteConfig.ts'
 import { humanize, smartTruncate } from '@shared/utils/text'
 
-const BLOG_FOLDER = 'articles'
+const BLOG_FOLDER = 'articles'  // nom de la collection Astro
+const BLOG_BASE_URL = '/blog'    // URL publique — inchangée pour le SEO
 const postIndex = (await getEntry(BLOG_FOLDER, '-index')) as CollectionEntry<'articles'>
 const posts = await getSinglePage(BLOG_FOLDER)
 const sortedPosts = sortByDate(posts)
@@ -27,7 +28,7 @@ const items = sortedPosts.map((post) => {
 
   return {
     id: post.id,
-    href: `/${BLOG_FOLDER}/${post.id}`,
+    href: `${BLOG_BASE_URL}/${post.id}`,
     title: post?.data?.title ?? '',
     excerpt: post?.data?.description || smartTruncate(post?.body || '', config.settings.summaryLength || 150),
     author: post?.data?.author ? humanize(post.data.author) : 'Auteur inconnu',
