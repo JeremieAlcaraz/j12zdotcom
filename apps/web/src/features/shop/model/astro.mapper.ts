@@ -75,12 +75,9 @@ const buildBenefits = (categories: string[]): string[] => {
 }
 
 const getSubtitle = (d: CollectionEntry<'offers'>['data']): string => {
-  const type = d.type ?? d.offerKind
-  const productType = d.productType ?? d.offerType
-  const serviceType = d.serviceType ?? d.offerType
-  if (type === 'product' && productType) return PRODUCT_SUBTITLE_BY_TYPE[productType] ?? 'Produit choisi avec soin'
-  if (type === 'service' && serviceType) return SERVICE_SUBTITLE_BY_TYPE[serviceType] ?? 'Service choisi avec soin'
-  return type === 'service' ? 'Service choisi avec soin' : 'Produit choisi avec soin'
+  if (d.type === 'product' && d.offerType) return PRODUCT_SUBTITLE_BY_TYPE[d.offerType] ?? 'Produit choisi avec soin'
+  if (d.type === 'service' && d.offerType) return SERVICE_SUBTITLE_BY_TYPE[d.offerType] ?? 'Service choisi avec soin'
+  return d.type === 'service' ? 'Service choisi avec soin' : 'Produit choisi avec soin'
 }
 
 const formatPrice = (price: number, currency: string, priceType?: 'from' | null): string => {
@@ -91,15 +88,15 @@ const formatPrice = (price: number, currency: string, priceType?: 'from' | null)
 
 export function mapAstroOfferToShopProduct(entry: CollectionEntry<'offers'>): ShopProduct {
   const d = entry.data
-  const categories = Array.isArray(d.categories) ? d.categories.map(String) : d.categories ? [String(d.categories)] : []
+  const categories = [...d.themes]
 
   return {
     id: entry.id,
     slug: entry.id,
-    type: (d.type ?? d.offerKind ?? 'product') as 'product' | 'service',
+    type: d.type,
     title: d.title,
     subtitle: getSubtitle(d),
-    description: d.summary ?? d.description ?? '',
+    description: d.excerpt ?? d.description ?? '',
     price: formatPrice(d.price ?? 0, d.currency ?? '€', d.priceType as 'from' | null),
     priceValue: d.price ?? 0,
     currency: d.currency ?? '€',

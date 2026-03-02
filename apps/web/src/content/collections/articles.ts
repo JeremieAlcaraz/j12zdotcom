@@ -11,16 +11,12 @@ export const articleCollection = defineCollection({
     date: z.date(),
     image: z.string().optional(),
     author: z.string().default('Admin'),
-    // Legacy — conservés pendant la transition P1–P4
-    categories: z.array(z.string()).default(['others']),
-    tags: z.array(z.string()).default(['others']),
-    draft: z.boolean().optional(),
-    // Canonical — optionnels jusqu'à P5
+    // Canonical — obligatoires depuis T16
+    themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
+    status: z.enum(STATUSES),
     publishedAt: z.date().optional(),
-    themes: z.array(z.enum(THEMES)).optional(),
     excerpt: z.string().optional(),
     format: z.enum(FORMATS).optional(),
     level: z.enum(LEVELS).optional(),
-    status: z.enum(STATUSES).optional(),
   }),
 })

@@ -9,10 +9,6 @@
 
 import type { CollectionEntry } from 'astro:content'
 import {
-  toThemes,
-  toExcerpt,
-  draftToStatus,
-  isPastToStatus,
   type Theme,
   type Format,
   type Level,
@@ -51,17 +47,9 @@ export function normalizeArticle(
 ): ContentRecord {
   const d = entry.data
 
-  // Themes : canonical d'abord, sinon convertit les categories legacy
-  const themes =
-    d.themes && d.themes.length > 0 ? d.themes : toThemes(d.categories ?? [])
-
-  // Status : canonical d'abord, sinon derive de draft
-  const status = d.status ?? draftToStatus(d.draft)
-
-  // Excerpt : canonical d'abord, sinon tronque description
-  const excerpt =
-    d.excerpt ??
-    (d.description ? toExcerpt(d.description) : undefined)
+  const themes = d.themes ?? []
+  const status = d.status
+  const excerpt = d.excerpt ?? (d.description ? d.description.slice(0, 160) : undefined)
 
   return {
     id: entry.id,
@@ -84,15 +72,9 @@ export function normalizeOffer(
 ): ContentRecord {
   const d = entry.data
 
-  const themes =
-    d.themes && d.themes.length > 0 ? d.themes : toThemes(d.categories ?? [])
-
-  const status = d.status ?? draftToStatus(d.draft)
-
-  const excerpt =
-    d.excerpt ??
-    d.summary ??
-    (d.description ? toExcerpt(d.description) : undefined)
+  const themes = d.themes ?? []
+  const status = d.status
+  const excerpt = d.excerpt ?? (d.description ? d.description.slice(0, 160) : undefined)
 
   return {
     id: entry.id,
@@ -115,17 +97,8 @@ export function normalizeEvent(
 ): ContentRecord {
   const d = entry.data
 
-  const themes =
-    d.themes && d.themes.length > 0
-      ? d.themes
-      : toThemes(d.category ? [d.category] : [])
-
-  // Status : canonical d'abord, sinon calculé depuis eventDate, sinon isPast legacy
-  const status: Status =
-    d.status ??
-    (d.eventDate
-      ? new Date(d.eventDate) < new Date() ? 'past' : 'upcoming'
-      : isPastToStatus(d.isPast))
+  const themes = d.themes ?? []
+  const status = d.status
 
   const excerpt = d.excerpt ?? undefined
 

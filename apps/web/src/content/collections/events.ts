@@ -6,22 +6,18 @@ export const eventsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events' }),
   schema: z.object({
     title: z.string(),
-    // Legacy — conservés pendant la transition P1–P4
+    // Legacy — encore requis pour l'affichage des pages events jusqu'à T18
     date: z.string(),
     time: z.string().optional(),
     location: z.string(),
     image: z.string(),
-    category: z.string().optional(),
-    isPast: z.boolean().default(false),
-    format: z.string().optional(),
-    formatDetails: z.string().optional(),
-    // Canonical — optionnels jusqu'à P5
+    // Canonical — obligatoires depuis T16
+    themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
+    canonicalFormat: z.enum(FORMATS),
+    mode: z.enum(MODES),
+    status: z.enum(STATUSES),
     eventDate: z.string().optional(),
-    themes: z.array(z.enum(THEMES)).optional(),
     excerpt: z.string().optional(),
-    canonicalFormat: z.enum(FORMATS).optional(),
-    mode: z.enum(MODES).optional(),
-    status: z.enum(STATUSES).optional(),
     // UI display — restent dans Astro, non synchronisés en DB
     host: z
       .object({

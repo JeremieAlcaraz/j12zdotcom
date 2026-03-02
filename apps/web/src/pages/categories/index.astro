@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/Base.astro'
 import { getCollection } from 'astro:content'
 
 const blogEntries = await getCollection('articles')
-const allCategories = blogEntries.flatMap(entry => entry.data.categories)
+const allCategories = blogEntries.flatMap(entry => entry.data.themes)
 const categories = [...new Set(allCategories)]
 ---
 

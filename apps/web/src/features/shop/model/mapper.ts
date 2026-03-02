@@ -63,11 +63,11 @@ const formatPrice = (price: number, currency: string, priceType?: 'from'): strin
 }
 
 const getSubtypeSubtitle = (entry: CollectionEntry<'offers'>): string => {
-  if (entry.data.type === 'product' && entry.data.productType) {
-    return PRODUCT_SUBTITLE_BY_TYPE[entry.data.productType as ProductSubtype]
+  if (entry.data.type === 'product' && entry.data.offerType) {
+    return PRODUCT_SUBTITLE_BY_TYPE[entry.data.offerType as ProductSubtype] ?? 'Produit choisi avec soin'
   }
-  if (entry.data.type === 'service' && entry.data.serviceType) {
-    return SERVICE_SUBTITLE_BY_TYPE[entry.data.serviceType as ServiceSubtype]
+  if (entry.data.type === 'service' && entry.data.offerType) {
+    return SERVICE_SUBTITLE_BY_TYPE[entry.data.offerType as ServiceSubtype] ?? 'Service choisi avec soin'
   }
   return entry.data.type === 'service' ? 'Service choisi avec soin' : 'Produit choisi avec soin'
 }
@@ -93,7 +93,7 @@ const buildBenefits = (categories: string[]): string[] => {
 
 export const mapShopEntryToProduct = (entry: CollectionEntry<'offers'>): ShopProduct => {
   const currency = entry.data.currency ?? 'EUR'
-  const categories = [...entry.data.categories]
+  const categories = [...entry.data.themes]
 
   return {
     id: entry.id,
@@ -101,7 +101,7 @@ export const mapShopEntryToProduct = (entry: CollectionEntry<'offers'>): ShopPro
     type: entry.data.type,
     title: entry.data.title,
     subtitle: getSubtypeSubtitle(entry),
-    description: entry.data.summary ?? entry.data.description,
+    description: entry.data.excerpt ?? entry.data.description,
     price: formatPrice(entry.data.price, currency, entry.data.priceType),
     priceValue: entry.data.price,
     currency,

@@ -1,5 +1,5 @@
 ---
-title: Kit Prompts Notion AI
+title: Kit Prompts Notion
 description: Les meilleurs prompts pour exploiter Notion AI au quotidien.
 type: product
 price: 27

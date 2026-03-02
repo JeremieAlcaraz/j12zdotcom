@@ -7,11 +7,11 @@ import '@features/events/ui/events.css'
 const allEvents = await getCollection('events')
 
 const upcomingEvents = allEvents
-  .filter(e => !e.data.isPast)
+  .filter(e => e.data.status !== 'past')
   .map(e => ({ id: e.id, ...e.data }))
 
 const pastEvents = allEvents
-  .filter(e => e.data.isPast)
+  .filter(e => e.data.status === 'past')
   .map(e => ({ id: e.id, ...e.data }))
 
 const title = 'Calendrier des événements'

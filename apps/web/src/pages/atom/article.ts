@@ -5,7 +5,7 @@ import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@features/
 export const GET: APIRoute = async ({ site }) => {
   // Récupérer tous les articles de blog
   const posts = await getCollection('articles', ({ data }) => {
-    return !data.draft
+    return data.status === 'published'
   })
 
   // Trier par date (du plus récent au plus ancien)
@@ -24,7 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
     updated: post.data.date,
     author: post.data.author,
     summary: post.data.description,
-    categories: post.data.categories,
+    categories: post.data.themes,
   }))
 
   // Générer le flux Atom

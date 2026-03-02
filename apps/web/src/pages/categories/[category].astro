@@ -10,14 +10,14 @@ import config from '@site/config/siteConfig.ts'
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection('articles')
-  const categories = [...new Set(blogEntries.flatMap(entry => entry.data.categories))]
+  const categories = [...new Set(blogEntries.flatMap(entry => entry.data.themes))]
   return categories.map(category => ({
     params: { category },
   }))
 }
 
 const { category } = Astro.params
-const blogEntries = await getCollection('articles', ({ data }) => data.categories.includes(category!))
+const blogEntries = await getCollection('articles', ({ data }) => data.themes.includes(category! as any))
 
 const items = blogEntries.map((post) => {
   const imageValue = post?.data?.image
@@ -34,7 +34,7 @@ const items = blogEntries.map((post) => {
     title: post?.data?.title ?? '',
     excerpt: post?.data?.description || smartTruncate(post?.body || '', config.settings.summaryLength || 150),
     author: post?.data?.author ? humanize(post.data.author) : 'Auteur inconnu',
-    tag: post?.data?.categories?.[0] ? String(post.data.categories[0]) : 'article',
+    tag: post?.data?.themes?.[0] ? String(post.data.themes[0]) : 'article',
     cover,
   }
 })

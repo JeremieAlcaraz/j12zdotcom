@@ -7,7 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
   const allEntries: AtomEntry[] = []
 
   // 1. Récupérer les articles de blog
-  const blogPosts = await getCollection('articles', ({ data }) => !data.draft)
+  const blogPosts = await getCollection('articles', ({ data }) => data.status === 'published')
   const blogEntries: AtomEntry[] = blogPosts.map(post => ({
     id: `${siteUrl}blog/${post.id.replace(/\.(md|mdx)$/, '')}/`,
     title: `[Article] ${post.data.title}`,
@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
     updated: post.data.date,
     author: post.data.author,
     summary: post.data.description,
-    categories: ['article', ...(post.data.categories || [])],
+    categories: ['article', ...post.data.themes],
   }))
   allEntries.push(...blogEntries)
 
