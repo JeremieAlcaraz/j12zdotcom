@@ -16,6 +16,7 @@
     "img:opt": "run-p img:avif img:webp img:png",
     "verify:icons": "node scripts/verify-icons.mjs",
     "audit:content-taxonomy": "node scripts/audit-content-taxonomy.mjs",
+    "sync:content": "bun run scripts/sync-content-to-surreal.ts",
     "build": "astro check && astro build",
     "build:prod": "pnpm run clean && pnpm run build",
     "preview:static": "pnpm dlx serve dist"
