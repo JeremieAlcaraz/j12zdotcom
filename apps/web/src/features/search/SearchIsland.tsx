@@ -1,117 +1,37 @@
 /**
- * SearchIsland — React island pour la recherche full-text Orama
+ * SearchIsland — React island pour la page /search
  *
- * Charge /search-index.json au montage, crée une DB Orama client-side,
- * et affiche les résultats instantanément groupés par kind.
+ * Version pleine page : barre de recherche + résultats groupés par kind.
  */
 
-import { useState, useEffect, useRef, useCallback } from 'react'
-import { create, insertMultiple, search } from '@orama/orama'
-import type { Orama } from '@orama/orama'
-
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-type SearchDocument = {
-  id: string
-  title: string
-  excerpt: string
-  kind: string
-  themes: string[]
-  url: string
-}
-
-const SCHEMA = {
-  id: 'string',
-  title: 'string',
-  excerpt: 'string',
-  kind: 'string',
-  themes: 'string[]',
-  url: 'string',
-} as const
-
-type OramaDB = Orama<typeof SCHEMA>
+import { useOramaSearch } from './useOramaSearch'
 
 // ---------------------------------------------------------------------------
 // UI helpers
 // ---------------------------------------------------------------------------
 
-const KIND_LABEL: Record<string, string> = {
+export const KIND_LABEL: Record<string, string> = {
   article: 'Articles',
   offer: 'Ressources',
   event: 'Ateliers',
 }
 
-const KIND_BADGE: Record<string, string> = {
+export const KIND_BADGE: Record<string, string> = {
   article: 'bg-base-200 text-base-content',
   offer: 'bg-primary/10 text-primary',
   event: 'bg-secondary/10 text-secondary',
 }
 
-const KIND_ORDER = ['article', 'offer', 'event']
+export const KIND_ORDER = ['article', 'offer', 'event']
 
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
 
 export default function SearchIsland() {
-  const [query, setQuery] = useState('')
-  const [results, setResults] = useState<SearchDocument[]>([])
-  const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
-  const dbRef = useRef<OramaDB | null>(null)
+  const { query, setQuery, results, status } = useOramaSearch()
 
-  // Charge et initialise la DB Orama au montage
-  useEffect(() => {
-    let cancelled = false
-
-    async function init() {
-      setStatus('loading')
-      try {
-        const res = await fetch('/search-index.json')
-        if (!res.ok) throw new Error('Failed to load search index')
-        const documents: SearchDocument[] = await res.json()
-
-        const db = await create({ schema: SCHEMA })
-        await insertMultiple(db, documents as any)
-
-        if (!cancelled) {
-          dbRef.current = db
-          setStatus('ready')
-        }
-      } catch {
-        if (!cancelled) setStatus('error')
-      }
-    }
-
-    init()
-    return () => { cancelled = true }
-  }, [])
-
-  // Recherche à chaque changement de query
-  const runSearch = useCallback(async (term: string) => {
-    const db = dbRef.current
-    if (!db || !term.trim()) {
-      setResults([])
-      return
-    }
-
-    const result = await search(db, {
-      term,
-      properties: ['title', 'excerpt', 'themes'],
-      tolerance: 1,
-      limit: 12,
-    })
-
-    setResults(result.hits.map(h => h.document as unknown as SearchDocument))
-  }, [])
-
-  useEffect(() => {
-    runSearch(query)
-  }, [query, runSearch])
-
-  // Group results by kind
-  const grouped = KIND_ORDER.reduce<Record<string, SearchDocument[]>>((acc, kind) => {
+  const grouped = KIND_ORDER.reduce<Record<string, typeof results>>((acc, kind) => {
     const items = results.filter(r => r.kind === kind)
     if (items.length > 0) acc[kind] = items
     return acc
@@ -140,7 +60,7 @@ export default function SearchIsland() {
         />
       </div>
 
-      {/* Résultats */}
+      {/* Résultats groupés */}
       {hasResults && (
         <div className="mt-6 space-y-6">
           {Object.entries(grouped).map(([kind, items]) => (
@@ -175,14 +95,12 @@ export default function SearchIsland() {
         </div>
       )}
 
-      {/* État vide */}
       {isEmpty && (
         <p className="mt-8 text-center text-base-content/50">
           Aucun résultat pour « {query} »
         </p>
       )}
 
-      {/* Erreur */}
       {status === 'error' && (
         <p className="mt-8 text-center text-error">
           Impossible de charger l'index de recherche.
