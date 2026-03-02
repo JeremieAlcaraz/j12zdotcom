@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/Base.astro'
 import PostSingle from '@features/blog/ui/PostSingle.astro'
 import RelatedContent from '@features/blog/ui/RelatedContent.astro'
 import { getSinglePage } from '@shared/utils/contentParser'
-import { getRelatedContents } from '@/lib/surreal/content'
+import { getRelatedContents } from '@/lib/content'
 
 export async function getStaticPaths() {
   const BLOG_FOLDER = 'articles'
