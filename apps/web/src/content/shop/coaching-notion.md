@@ -1,19 +1,22 @@
 ---
-title: "Coaching Notion"
-description: "Un accompagnement pour structurer ton espace Notion."
-summary: "Sessions personnalisees pour clarifier, structurer et automatiser ton workspace."
-type: "service"
-serviceType: "coaching"
-categories:
-  - "notion"
+title: Coaching Notion
+description: Un accompagnement pour structurer ton espace Notion.
+type: service
 price: 260
-currency: "€"
+currency: €
 isNew: false
-cover: "https://picsum.photos/id/145/400/400"
+cover: 'https://picsum.photos/id/145/400/400'
 gallery:
-  - "https://picsum.photos/id/146/400/400"
-  - "https://picsum.photos/id/147/400/400"
-ctaLabel: "Demander un appel"
+  - 'https://picsum.photos/id/146/400/400'
+  - 'https://picsum.photos/id/147/400/400'
+ctaLabel: Demander un appel
+themes:
+  - notion
+offerType: coaching
+status: published
+excerpt: >-
+  Sessions personnalisees pour clarifier, structurer et automatiser ton
+  workspace.
 ---
 ## Deroulement
 - Diagnostic rapide

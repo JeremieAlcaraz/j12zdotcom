@@ -1,21 +1,23 @@
 ---
-title: "Template Second Cerveau"
-description: "Un systeme de capture et d'organisation des idees inspire du BASB dans Notion."
-summary: "Centralise notes, references, projets et ressources dans un seul espace clair et actionnable."
-type: "product"
-productType: "templates-notion"
-categories:
-  - "notion"
-  - "automatisation"
+title: Template Second Cerveau
+description: Un systeme de capture et d'organisation des idees inspire du BASB dans Notion.
+type: product
 price: 44
-currency: "€"
+currency: €
 isNew: true
-draft: false
-cover: "https://picsum.photos/id/433/400/400"
+cover: 'https://picsum.photos/id/433/400/400'
 gallery:
-  - "https://picsum.photos/id/434/400/400"
-  - "https://picsum.photos/id/435/400/400"
-ctaLabel: "Acheter le template"
+  - 'https://picsum.photos/id/434/400/400'
+  - 'https://picsum.photos/id/435/400/400'
+ctaLabel: Acheter le template
+themes:
+  - notion
+  - automatisation
+offerType: templates-notion
+status: published
+excerpt: >-
+  Centralise notes, references, projets et ressources dans un seul espace clair
+  et actionnable.
 ---
 ## Ce que tu obtiens
 - Un inbox de capture universelle

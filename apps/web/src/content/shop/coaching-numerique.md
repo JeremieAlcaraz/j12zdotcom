@@ -1,19 +1,20 @@
 ---
-title: "Coaching Numerique"
-description: "Un coaching pour clarifier tes usages et outils numeriques."
-summary: "Des sessions pour simplifier, prioriser et retrouver un rythme serein."
-type: "service"
-serviceType: "coaching"
-categories:
-  - "prendre-soin"
+title: Coaching Numerique
+description: Un coaching pour clarifier tes usages et outils numeriques.
+type: service
 price: 240
-currency: "€"
+currency: €
 isNew: false
-cover: "https://picsum.photos/id/157/400/400"
+cover: 'https://picsum.photos/id/157/400/400'
 gallery:
-  - "https://picsum.photos/id/158/400/400"
-  - "https://picsum.photos/id/159/400/400"
-ctaLabel: "Demander un appel"
+  - 'https://picsum.photos/id/158/400/400'
+  - 'https://picsum.photos/id/159/400/400'
+ctaLabel: Demander un appel
+themes:
+  - prendre-soin
+offerType: coaching
+status: published
+excerpt: 'Des sessions pour simplifier, prioriser et retrouver un rythme serein.'
 ---
 ## Deroulement
 - Etat des lieux des outils

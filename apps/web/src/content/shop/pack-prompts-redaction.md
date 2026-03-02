@@ -1,20 +1,22 @@
 ---
-title: "Pack Prompts Redaction"
-description: "Des prompts pour ecrire plus vite et mieux avec l'IA."
-summary: "40 prompts pour emails, posts LinkedIn, articles et textes de vente sans blocage."
-type: "product"
-productType: "prompts"
-categories:
-  - "ai"
+title: Pack Prompts Redaction
+description: Des prompts pour ecrire plus vite et mieux avec l'IA.
+type: product
 price: 14
-currency: "€"
+currency: €
 isNew: false
-draft: false
-cover: "https://picsum.photos/id/250/400/400"
+cover: 'https://picsum.photos/id/250/400/400'
 gallery:
-  - "https://picsum.photos/id/251/400/400"
-  - "https://picsum.photos/id/252/400/400"
-ctaLabel: "Telecharger le pack"
+  - 'https://picsum.photos/id/251/400/400'
+  - 'https://picsum.photos/id/252/400/400'
+ctaLabel: Telecharger le pack
+themes:
+  - ai
+offerType: prompts
+status: published
+excerpt: >-
+  40 prompts pour emails, posts LinkedIn, articles et textes de vente sans
+  blocage.
 ---
 ## Ce que tu obtiens
 - 40 prompts organises par format (email, article, social, vente)

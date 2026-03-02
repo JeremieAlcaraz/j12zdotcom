@@ -5,9 +5,11 @@ description: 'Un aperçu complet des nouvelles fonctionnalités de JavaScript ES
 date: 2025-06-15
 image: '/img_opt/image-placeholder.png'
 author: 'Jérémie Alcaraz'
-categories: ['JavaScript', 'Développement Web']
-tags: ['ES2025', 'Programmation']
-draft: false
+themes:
+  - numerique
+status: published
+publishedAt: 2025-06-15
+excerpt: 'Un aperçu complet des nouvelles fonctionnalités de JavaScript ES2025.'
 ---
 
 ## Introduction

@@ -1,20 +1,22 @@
 ---
-title: "Pack Prompts Creativite"
-description: "Des prompts pour debloquer ta creativite et generer des idees fraiches."
-summary: "35 prompts pour brainstormer, explorer des angles inattendus et sortir du vide blanc."
-type: "product"
-productType: "prompts"
-categories:
-  - "ai"
+title: Pack Prompts Creativite
+description: Des prompts pour debloquer ta creativite et generer des idees fraiches.
+type: product
 price: 22
-currency: "€"
+currency: €
 isNew: false
-draft: false
-cover: "https://picsum.photos/id/392/400/400"
+cover: 'https://picsum.photos/id/392/400/400'
 gallery:
-  - "https://picsum.photos/id/393/400/400"
-  - "https://picsum.photos/id/394/400/400"
-ctaLabel: "Telecharger le pack"
+  - 'https://picsum.photos/id/393/400/400'
+  - 'https://picsum.photos/id/394/400/400'
+ctaLabel: Telecharger le pack
+themes:
+  - ai
+offerType: prompts
+status: published
+excerpt: >-
+  35 prompts pour brainstormer, explorer des angles inattendus et sortir du vide
+  blanc.
 ---
 ## Ce que tu obtiens
 - 35 prompts de generation d'idees (contenu, produit, storytelling, nommage)

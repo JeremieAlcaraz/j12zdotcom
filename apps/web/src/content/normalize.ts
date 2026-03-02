@@ -120,8 +120,12 @@ export function normalizeEvent(
       ? d.themes
       : toThemes(d.category ? [d.category] : [])
 
-  // Status : canonical d'abord, sinon derive de isPast
-  const status = d.status ?? isPastToStatus(d.isPast)
+  // Status : canonical d'abord, sinon calculé depuis eventDate, sinon isPast legacy
+  const status: Status =
+    d.status ??
+    (d.eventDate
+      ? new Date(d.eventDate) < new Date() ? 'past' : 'upcoming'
+      : isPastToStatus(d.isPast))
 
   const excerpt = d.excerpt ?? undefined
 

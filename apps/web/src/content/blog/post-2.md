@@ -5,9 +5,11 @@ description: 'Techniques et astuces pour un site Astro ultra-rapide.'
 date: 2025-05-20
 image: '/img_opt/image-placeholder.png'
 author: 'Alexandre Martin'
-categories: ['Astro', 'Performance']
-tags: ['Web Vitals', 'Optimisation']
-draft: false
+themes:
+  - numerique
+status: published
+publishedAt: 2025-05-20
+excerpt: 'Techniques et astuces pour un site Astro ultra-rapide.'
 ---
 
 ## 🚀 Introduction

@@ -5,9 +5,11 @@ description: 'Découvrez des techniques avancées et des astuces simples pour re
 date: 2025-05-20
 image: '/img_opt/image-placeholder.png'
 author: 'Alexandre Martin'
-categories: ['Astro', 'Performance']
-tags: ['Web Vitals', 'Optimisation', 'Frontend']
-draft: false
+themes:
+  - numerique
+status: published
+publishedAt: 2025-05-20
+excerpt: 'Découvrez des techniques avancées et des astuces simples pour rendre votre site Astro ultra-rapide et obtenir un score parfait sur Lighthouse.'
 ---
 
 ## Introduction : La Renaissance du Web Statique

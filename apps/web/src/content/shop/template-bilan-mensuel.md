@@ -1,21 +1,23 @@
 ---
-title: "Template Bilan Mensuel"
-description: "Un espace Notion pour clore chaque mois avec recul et intention."
-summary: "Tire les lecons du mois ecoule et pose tes intentions pour le suivant en moins de 20 minutes."
-type: "product"
-productType: "templates-notion"
-categories:
-  - "notion"
-  - "prendre-soin"
+title: Template Bilan Mensuel
+description: Un espace Notion pour clore chaque mois avec recul et intention.
+type: product
 price: 19
-currency: "€"
+currency: €
 isNew: false
-draft: false
-cover: "https://picsum.photos/id/358/400/400"
+cover: 'https://picsum.photos/id/358/400/400'
 gallery:
-  - "https://picsum.photos/id/359/400/400"
-  - "https://picsum.photos/id/361/400/400"
-ctaLabel: "Acheter le template"
+  - 'https://picsum.photos/id/359/400/400'
+  - 'https://picsum.photos/id/361/400/400'
+ctaLabel: Acheter le template
+themes:
+  - notion
+  - prendre-soin
+offerType: templates-notion
+status: published
+excerpt: >-
+  Tire les lecons du mois ecoule et pose tes intentions pour le suivant en moins
+  de 20 minutes.
 ---
 ## Ce que tu obtiens
 - Un format guide avec questions de bilan

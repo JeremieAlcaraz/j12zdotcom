@@ -5,9 +5,12 @@ description: "Comment DaisyUI simplifie la création d'interfaces modernes avec 
 date: 2025-04-30
 image: '/img_opt/image-placeholder.png'
 author: 'Sophie Dubois'
-categories: ['CSS', 'Design']
-tags: ['DaisyUI', 'TailwindCSS', 'UI/UX']
-draft: false
+themes:
+  - numerique
+  - creativite
+status: published
+publishedAt: 2025-04-30
+excerpt: "Comment DaisyUI simplifie la création d'interfaces modernes avec Tailwind CSS."
 ---
 
 ## Qu'est-ce que DaisyUI ?

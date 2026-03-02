@@ -1,60 +1,61 @@
 ---
-title: "Atelier de Poterie pour Débutants"
-date: "Sam 7 Mar · 14h00"
-time: "14h00 à 17h00"
-location: "Brooklyn, NY"
-image: "https://picsum.photos/seed/pottery/600/400"
-category: "Art"
-isPast: false
-format: "Événement en présentiel"
-formatDetails: "Studio Argile & Co, 42 Broadway"
+title: Atelier de Poterie pour Débutants
+date: Sam 7 Mar · 14h00
+time: 14h00 à 17h00
+location: 'Brooklyn, NY'
+image: 'https://picsum.photos/seed/pottery/600/400'
+themes:
+  - creativite
+canonicalFormat: atelier
+mode: presentiel
+status: upcoming
 host:
-  name: "Marie"
-  avatar: "https://picsum.photos/seed/marie/100/100"
-  role: "Artiste Céramiste"
+  name: Marie
+  avatar: 'https://picsum.photos/seed/marie/100/100'
+  role: Artiste Céramiste
 group:
-  name: "Art & Création NYC"
+  name: Art & Création NYC
   rating: 4.8
   reviews: 24
-  logo: "https://picsum.photos/seed/artgroup/100/100"
+  logo: 'https://picsum.photos/seed/artgroup/100/100'
 attendeesCount: 12
 attendees:
   - id: 1
-    name: "Marie"
-    avatar: "https://picsum.photos/seed/marie/100/100"
-    role: "Hôte"
+    name: Marie
+    avatar: 'https://picsum.photos/seed/marie/100/100'
+    role: Hôte
   - id: 2
-    name: "Julia"
-    avatar: "https://picsum.photos/seed/julia/100/100"
-    role: "Membre"
+    name: Julia
+    avatar: 'https://picsum.photos/seed/julia/100/100'
+    role: Membre
   - id: 3
-    name: "Tom"
-    avatar: "https://picsum.photos/seed/tom/100/100"
-    role: "Membre"
+    name: Tom
+    avatar: 'https://picsum.photos/seed/tom/100/100'
+    role: Membre
   - id: 4
-    name: "Anna"
-    avatar: "https://picsum.photos/seed/anna/100/100"
-    role: "Membre"
+    name: Anna
+    avatar: 'https://picsum.photos/seed/anna/100/100'
+    role: Membre
   - id: 5
-    name: "Luca"
-    avatar: "https://picsum.photos/seed/luca/100/100"
-    role: "Membre"
+    name: Luca
+    avatar: 'https://picsum.photos/seed/luca/100/100'
+    role: Membre
 relatedEvents:
-  - id: "photography-walk"
-    title: "Balade Photographique Urbaine"
-    date: "15 Jan 2026"
-    image: "https://picsum.photos/seed/photo/600/400"
-    format: "En présentiel"
-  - id: "book-club"
-    title: "Club de Lecture de Mars : 'La Bibliothèque de Minuit'"
-    date: "Dim 8 Mar · 16h00"
-    image: "https://picsum.photos/seed/book/600/400"
-    format: "En ligne"
-  - id: "cooking-class"
-    title: "Cours de Cuisine Italienne Authentique"
-    date: "Ven 20 Mar · 18h30"
-    image: "https://picsum.photos/seed/cook/600/400"
-    format: "En présentiel"
+  - id: photography-walk
+    title: Balade Photographique Urbaine
+    date: 15 Jan 2026
+    image: 'https://picsum.photos/seed/photo/600/400'
+    format: En présentiel
+  - id: book-club
+    title: 'Club de Lecture de Mars : ''La Bibliothèque de Minuit'''
+    date: Dim 8 Mar · 16h00
+    image: 'https://picsum.photos/seed/book/600/400'
+    format: En ligne
+  - id: cooking-class
+    title: Cours de Cuisine Italienne Authentique
+    date: Ven 20 Mar · 18h30
+    image: 'https://picsum.photos/seed/cook/600/400'
+    format: En présentiel
 ---
 
 Découvrez l'art de la poterie dans cet atelier convivial pour débutants. Matériel fourni, repartez avec votre création.

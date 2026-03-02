@@ -1,21 +1,23 @@
 ---
-title: "Template CRM Leger"
-description: "Un CRM minimaliste dans Notion pour suivre tes clients sans te noyer."
-summary: "Gere tes prospects, clients et relances dans un seul tableau epure, sans superflu."
-type: "product"
-productType: "templates-notion"
-categories:
-  - "notion"
-  - "automatisation"
+title: Template CRM Leger
+description: Un CRM minimaliste dans Notion pour suivre tes clients sans te noyer.
+type: product
 price: 39
-currency: "€"
+currency: €
 isNew: true
-draft: false
-cover: "https://picsum.photos/id/100/400/400"
+cover: 'https://picsum.photos/id/100/400/400'
 gallery:
-  - "https://picsum.photos/id/101/400/400"
-  - "https://picsum.photos/id/103/400/400"
-ctaLabel: "Acheter le template"
+  - 'https://picsum.photos/id/101/400/400'
+  - 'https://picsum.photos/id/103/400/400'
+ctaLabel: Acheter le template
+themes:
+  - notion
+  - automatisation
+offerType: templates-notion
+status: published
+excerpt: >-
+  Gere tes prospects, clients et relances dans un seul tableau epure, sans
+  superflu.
 ---
 ## Ce que tu obtiens
 - Pipeline de vente en 4 etapes

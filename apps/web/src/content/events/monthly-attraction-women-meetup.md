@@ -1,60 +1,65 @@
 ---
-title: "Rencontre mensuelle Attraction pour Femmes Fév 2026 : Explorer nos schémas d'attraction"
-date: "Sam 28 Fév · 19h00"
-time: "19h00 à 20h30 CET"
-location: "En ligne"
-image: "https://picsum.photos/seed/event-hero/1200/600"
-category: "Bien-être"
-isPast: false
-format: "Événement en ligne"
-formatDetails: "Lien visible pour les participants"
+title: >-
+  Rencontre mensuelle Attraction pour Femmes Fév 2026 : Explorer nos schémas
+  d'attraction
+date: Sam 28 Fév · 19h00
+time: 19h00 à 20h30 CET
+location: En ligne
+image: 'https://picsum.photos/seed/event-hero/1200/600'
+themes:
+  - prendre-soin
+canonicalFormat: meetup
+mode: en-ligne
+status: upcoming
 host:
-  name: "Spandana"
-  avatar: "https://picsum.photos/seed/spandana/100/100"
-  role: "Organisatrice"
+  name: Spandana
+  avatar: 'https://picsum.photos/seed/spandana/100/100'
+  role: Organisatrice
 group:
-  name: "Groupe de Rencontre Attraction pour Femmes"
+  name: Groupe de Rencontre Attraction pour Femmes
   rating: 4.8
   reviews: 5
-  logo: "https://picsum.photos/seed/group/100/100"
+  logo: 'https://picsum.photos/seed/group/100/100'
 attendeesCount: 300
 attendees:
   - id: 1
-    name: "Spandana"
-    avatar: "https://picsum.photos/seed/spandana/100/100"
-    role: "Hôte"
+    name: Spandana
+    avatar: 'https://picsum.photos/seed/spandana/100/100'
+    role: Hôte
   - id: 2
-    name: "Heba"
-    avatar: "https://picsum.photos/seed/heba/100/100"
-    role: "Membre"
+    name: Heba
+    avatar: 'https://picsum.photos/seed/heba/100/100'
+    role: Membre
   - id: 3
-    name: "Darina"
-    avatar: "https://picsum.photos/seed/darina/100/100"
-    role: "Membre"
+    name: Darina
+    avatar: 'https://picsum.photos/seed/darina/100/100'
+    role: Membre
   - id: 4
-    name: "Alice"
-    avatar: "https://picsum.photos/seed/alice/100/100"
-    role: "Membre"
+    name: Alice
+    avatar: 'https://picsum.photos/seed/alice/100/100'
+    role: Membre
   - id: 5
-    name: "Bob"
-    avatar: "https://picsum.photos/seed/bob/100/100"
-    role: "Membre"
+    name: Bob
+    avatar: 'https://picsum.photos/seed/bob/100/100'
+    role: Membre
 relatedEvents:
-  - id: "toxic-traits"
-    title: "Traits Toxiques : Comprendre & Surmonter les Personnalités Difficiles | Atelier en ligne gratuit"
-    date: "Mer 25 Fév · 19h00 GMT"
-    image: "https://picsum.photos/seed/toxic/600/400"
-    format: "En ligne"
-  - id: "self-acceptance"
-    title: "Du Jugement à l'Acceptation de Soi : Comprendre le Critique Intérieur"
-    date: "Dim 1 Mar · 16h00 GMT"
-    image: "https://picsum.photos/seed/acceptance/600/400"
-    format: "En ligne"
-  - id: "boost-confidence"
-    title: "Boostez Votre Confiance"
-    date: "Ven 27 Fév · 18h30 GMT"
-    image: "https://picsum.photos/seed/confidence/600/400"
-    format: "En ligne"
+  - id: toxic-traits
+    title: >-
+      Traits Toxiques : Comprendre & Surmonter les Personnalités Difficiles |
+      Atelier en ligne gratuit
+    date: Mer 25 Fév · 19h00 GMT
+    image: 'https://picsum.photos/seed/toxic/600/400'
+    format: En ligne
+  - id: self-acceptance
+    title: 'Du Jugement à l''Acceptation de Soi : Comprendre le Critique Intérieur'
+    date: Dim 1 Mar · 16h00 GMT
+    image: 'https://picsum.photos/seed/acceptance/600/400'
+    format: En ligne
+  - id: boost-confidence
+    title: Boostez Votre Confiance
+    date: Ven 27 Fév · 18h30 GMT
+    image: 'https://picsum.photos/seed/confidence/600/400'
+    format: En ligne
 ---
 
 Ceci est un événement et un groupe de rencontre réservé aux femmes !

@@ -1,21 +1,23 @@
 ---
-title: "Template Suivi Projets"
-description: "Un tableau de bord Notion pour piloter tes projets sans surcharge mentale."
-summary: "Vision globale de tous tes projets en cours, avec statuts, deadlines et prochaines actions."
-type: "product"
-productType: "templates-notion"
-categories:
-  - "notion"
-  - "automatisation"
+title: Template Suivi Projets
+description: Un tableau de bord Notion pour piloter tes projets sans surcharge mentale.
+type: product
 price: 34
-currency: "€"
+currency: €
 isNew: false
-draft: false
-cover: "https://picsum.photos/id/292/400/400"
+cover: 'https://picsum.photos/id/292/400/400'
 gallery:
-  - "https://picsum.photos/id/293/400/400"
-  - "https://picsum.photos/id/294/400/400"
-ctaLabel: "Acheter le template"
+  - 'https://picsum.photos/id/293/400/400'
+  - 'https://picsum.photos/id/294/400/400'
+ctaLabel: Acheter le template
+themes:
+  - notion
+  - automatisation
+offerType: templates-notion
+status: published
+excerpt: >-
+  Vision globale de tous tes projets en cours, avec statuts, deadlines et
+  prochaines actions.
 ---
 ## Ce que tu obtiens
 - Vue Kanban + Vue Calendrier pour chaque projet

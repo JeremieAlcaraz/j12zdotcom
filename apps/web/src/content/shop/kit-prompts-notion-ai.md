@@ -1,21 +1,21 @@
 ---
-title: "Kit Prompts Notion AI"
-description: "Les meilleurs prompts pour exploiter Notion AI au quotidien."
-summary: "30 prompts testes pour resumer, reformuler, generer et organiser dans Notion."
-type: "product"
-productType: "prompts"
-categories:
-  - "ai"
-  - "notion"
+title: Kit Prompts Notion AI
+description: Les meilleurs prompts pour exploiter Notion AI au quotidien.
+type: product
 price: 27
-currency: "€"
+currency: €
 isNew: true
-draft: false
-cover: "https://picsum.photos/id/338/400/400"
+cover: 'https://picsum.photos/id/338/400/400'
 gallery:
-  - "https://picsum.photos/id/339/400/400"
-  - "https://picsum.photos/id/340/400/400"
-ctaLabel: "Telecharger le kit"
+  - 'https://picsum.photos/id/339/400/400'
+  - 'https://picsum.photos/id/340/400/400'
+ctaLabel: Telecharger le kit
+themes:
+  - ai
+  - notion
+offerType: prompts
+status: published
+excerpt: '30 prompts testes pour resumer, reformuler, generer et organiser dans Notion.'
 ---
 ## Ce que tu obtiens
 - 30 prompts classes par usage (resume, structure, generation, reformulation)
