@@ -10,10 +10,6 @@
  * Il définit des contrats que les adapters (packages/db) implémentent.
  */
 
-// Item domain
-export type { Item, CreateItemInput, UpdateItemInput, ItemRepository } from "./item"
-export { makeItemService, type ItemService, type ItemServiceDeps } from "./item"
-
 // User domain
 export type { User, CreateUserInput, UpdateUserInput, UserRepository } from "./user"
 export { makeUserService, type UserService, type UserServiceDeps } from "./user"

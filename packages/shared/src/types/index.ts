@@ -4,9 +4,6 @@ import { z } from "zod";
  * Common types shared across the monorepo
  */
 
-// Re-export Item types
-export * from "./item";
-
 // Re-export User types
 export * from "./user";
 

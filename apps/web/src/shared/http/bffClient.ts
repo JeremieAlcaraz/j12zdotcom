@@ -1,5 +1,3 @@
-import type { Item, ItemCreate } from '@jeremie/shared';
-
 type ApiEnvelope<T> = {
   success: boolean;
   data?: T;
@@ -33,27 +31,4 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   return payload as T;
 }
 
-export const bffClient = {
-  items: {
-    async create(input: ItemCreate): Promise<Item> {
-      const result = await requestJson<ApiEnvelope<Item>>('/bff/items', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(input),
-      });
-
-      if (!result.success || !result.data) {
-        throw new Error(result.error || 'Failed to create item');
-      }
-
-      return result.data;
-    },
-    async list(): Promise<Item[]> {
-      const result = await requestJson<ApiEnvelope<Item[]>>('/bff/items');
-      if (!result.success || !result.data) {
-        throw new Error(result.error || 'Failed to list items');
-      }
-      return result.data;
-    },
-  },
-};
+export const bffClient = {};
