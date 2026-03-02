@@ -1,16 +1,10 @@
 ---
 title: "Template CRM Starter"
 description: "Un CRM Notion prêt à l'emploi pour freelances et solopreneurs."
-summary: "Pipeline, relances et historique client dans un seul espace Notion épuré."
 type: "product"
-productType: "templates-notion"
-categories:
-  - "notion"
-  - "automatisation"
 price: 39
 currency: "€"
 isNew: true
-draft: false
 cover: "https://picsum.photos/seed/template-crm-notion/800/500"
 gallery:
   - "https://picsum.photos/seed/template-crm-notion-1/800/500"

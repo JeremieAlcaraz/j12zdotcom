@@ -4,10 +4,6 @@ date: "Sam 15 Mar · 18h30"
 time: "18h30 à 20h30 CET"
 location: "Montpellier"
 image: "https://picsum.photos/seed/workshop-crm-mtp/1200/600"
-category: "Notion"
-isPast: false
-format: "Atelier présentiel"
-formatDetails: "Adresse communiquée après inscription"
 eventDate: "2026-03-15T18:30:00+01:00"
 themes:
   - notion
