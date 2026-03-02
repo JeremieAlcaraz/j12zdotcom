@@ -15,6 +15,7 @@
     "img:png": "mkdir -p src/assets/img_opt src/assets/img_raw && { ls src/assets/img_raw/*.png src/assets/img_raw/*.jpg src/assets/img_raw/*.jpeg >/dev/null 2>&1 && pnpm exec sharp -i src/assets/img_raw/*.png -i src/assets/img_raw/*.jpg -i src/assets/img_raw/*.jpeg -o src/assets/img_opt/{name}.png  -f png  -q 80 resize 1500 || echo \"No raw images to convert (png)\"; }",
     "img:opt": "run-p img:avif img:webp img:png",
     "verify:icons": "node scripts/verify-icons.mjs",
+    "audit:content-taxonomy": "node scripts/audit-content-taxonomy.mjs",
     "build": "astro check && astro build",
     "build:prod": "pnpm run clean && pnpm run build",
     "preview:static": "pnpm dlx serve dist"
