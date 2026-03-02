@@ -16,6 +16,7 @@ import { join, relative } from 'node:path'
 import matter from 'gray-matter'
 import { createClient, closeClient, makeSurrealContentRepository } from '@jeremie/db'
 import type { UpsertContentInput, ContentKind, ContentStatus } from '@jeremie/db'
+import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 
 // ---------------------------------------------------------------------------
 // Args
@@ -211,6 +212,15 @@ if (DRY_RUN) {
     if (r.excerpt) console.log(`    excerpt : ${r.excerpt.slice(0, 80)}…`)
     console.log()
   }
+
+  console.log(`\n🔗 Aperçu des relations recommends (${RECOMMENDATIONS.length})\n`)
+  for (const r of RECOMMENDATIONS) {
+    console.log(`  content:${r.from} → content:${r.to}`)
+    console.log(`    weight  : ${r.weight}  curated: ${r.curated}`)
+    if (r.why) console.log(`    why     : ${r.why}`)
+    console.log()
+  }
+
   console.log(SEP)
   console.log('  Dry-run — aucune écriture en DB')
   console.log(SEP + '\n')
@@ -238,13 +248,46 @@ try {
     }
   }
 
+  // ── Seed des relations recommends ────────────────────────────────────────
+  console.log('\n🔗 Seed des relations recommends...\n')
+
+  let edgesSynced = 0
+  let edgesSkipped = 0
+  let edgesErrors = 0
+
+  for (const r of RECOMMENDATIONS) {
+    const from = `content:\`${r.from}\``
+    const to   = `content:\`${r.to}\``
+    try {
+      // Vérifie si l'edge existe déjà pour éviter les doublons
+      const existing = await db.query<any[][]>(
+        `SELECT id FROM recommends WHERE in = ${from} AND out = ${to} AND curated = true`
+      )
+      if (existing?.[0]?.length) {
+        console.log(`  ⏭  ${r.from} → ${r.to} (déjà existant)`)
+        edgesSkipped++
+        continue
+      }
+      await db.query(
+        `RELATE ${from}->recommends->${to} SET weight=$weight, curated=$curated, why=$why, created_at=time::now()`,
+        { weight: r.weight, curated: r.curated, why: r.why ?? null }
+      )
+      console.log(`  ✅ ${r.from} → ${r.to}`)
+      edgesSynced++
+    } catch (err) {
+      console.error(`  ❌ ${r.from} → ${r.to} — ${err instanceof Error ? err.message : String(err)}`)
+      edgesErrors++
+    }
+  }
+
   await closeClient()
 
   console.log('\n' + SEP)
-  console.log(`  Sync terminé : ${synced} ok, ${errors} erreurs`)
+  console.log(`  Sync terminé : ${synced} records ok, ${errors} erreurs`)
+  console.log(`  Relations    : ${edgesSynced} créées, ${edgesSkipped} ignorées, ${edgesErrors} erreurs`)
   console.log(SEP + '\n')
 
-  process.exit(errors > 0 ? 1 : 0)
+  process.exit(errors > 0 || edgesErrors > 0 ? 1 : 0)
 } catch (err) {
   console.error('\n❌ Erreur de connexion SurrealDB :', err)
   console.log('   Vérifie que la DB est démarrée : just db-start\n')
