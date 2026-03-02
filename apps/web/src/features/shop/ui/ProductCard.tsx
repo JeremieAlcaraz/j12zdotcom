@@ -1,10 +1,65 @@
 import type { ShopProduct } from '@features/shop/model/types'
-import { ArrowRight } from 'lucide-react'
-import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
+import { Eye } from 'lucide-react'
+
+function getCategoryLabel(product: ShopProduct): string {
+  const { type, categories, subtitle } = product
+  if (type === 'service') {
+    if (subtitle.includes('Formation')) return 'Formation'
+    if (subtitle.includes('Accompagnement')) return 'Coaching 1:1'
+    if (subtitle.includes('Atelier')) return 'Atelier'
+    if (categories.includes('ai')) return 'Agent IA'
+    return 'Service'
+  }
+  if (subtitle.includes('Template') || categories.includes('notion')) return 'Template Notion'
+  if (subtitle.includes('prompts') || subtitle.includes('Prompts')) return 'Pack Prompts'
+  if (subtitle.includes('sonore') || subtitle.includes('Musique')) return 'Musique'
+  if (categories.includes('automatisation')) return 'Automatisation'
+  if (categories.includes('ai')) return 'Outil IA'
+  return 'Outil Digital'
+}
+
+const CATEGORY_LABEL: Record<string, string> = {
+  notion: 'Notion',
+  automatisation: 'Automatisation',
+  ai: 'IA',
+  sante: 'Santé',
+  'prendre-soin': 'Bien-être',
+}
+
+function getTags(product: ShopProduct): string[] {
+  const { subtitle, type, categories } = product
+  let tags: string[]
+
+  if (subtitle.includes('Template') || subtitle.includes('Notion')) {
+    tags = ['Notion', 'Template', 'Productivité', 'Organisation']
+  } else if (subtitle.includes('prompts') || subtitle.includes('Prompts')) {
+    tags = ['Prompts', 'IA', 'ChatGPT', 'Claude']
+  } else if (subtitle.includes('sonore') || subtitle.includes('Musique')) {
+    tags = ['Musique', 'Focus', 'Ambiance', 'Lo-fi']
+  } else if (subtitle.includes('Boite') || subtitle.includes('outils')) {
+    tags = ['Outils', 'Productivité', 'Digital', 'No-code']
+  } else if (subtitle.includes('Formation')) {
+    tags = ['Formation', 'Vidéo', 'Pratique', 'Auto-rythme']
+  } else if (subtitle.includes('Accompagnement')) {
+    tags = ['Coaching', '1:1', 'Bienveillant', 'Async']
+  } else if (subtitle.includes('Atelier')) {
+    tags = ['Atelier', 'Live', 'Groupe', 'Pratique']
+  } else if (type === 'service') {
+    tags = ['Accompagnement', 'Personnalisé', 'Sur-mesure']
+  } else {
+    tags = ['Productivité', 'Digital', 'Douceur']
+  }
+
+  for (const cat of categories) {
+    const label = CATEGORY_LABEL[cat]
+    if (label && !tags.includes(label)) tags.push(label)
+  }
+
+  return tags.slice(0, 4)
+}
 
 export type ProductCardProps = {
   product: ShopProduct
-  index: number
   onClick: (product: ShopProduct) => void
   onHoverStart: (product: ShopProduct) => void
   onHoverEnd: () => void
@@ -12,63 +67,50 @@ export type ProductCardProps = {
 
 export const ProductCard = ({
   product,
-  index,
   onClick,
   onHoverStart,
   onHoverEnd,
 }: ProductCardProps) => {
-  const typeLabel = product.type === 'service' ? 'Service' : 'Produit'
-  const revealDelayMs = Math.min(index * 25, 300)
+  const categoryLabel = getCategoryLabel(product)
+  const tags = getTags(product)
 
   return (
-    <InteractiveCardFrameReact
-      interactionPreset="immersive"
-      revealDelayMs={revealDelayMs}
-      dataHoverable
+    <section
+      className="shop-new-card"
       onClick={() => onClick(product)}
       onMouseEnter={() => onHoverStart(product)}
       onMouseLeave={onHoverEnd}
-      className="shop-product-card group relative flex h-full cursor-none flex-col overflow-visible rounded-3xl border border-[var(--shop-border-subtle)] bg-[var(--shop-surface-1)]"
+      data-hoverable
     >
-      <div
-        className="relative h-64 w-full rounded-t-3xl bg-cover bg-center"
-        style={{ backgroundImage: `url(${product.cover})` }}
-      >
-        <div className="absolute inset-0 rounded-t-3xl bg-black/10 transition-colors duration-500 group-hover:bg-transparent" />
-        <div
-          className="absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider shadow-sm backdrop-blur-md"
-          style={{
-            backgroundColor: 'var(--shop-label-bg)',
-            color: 'var(--shop-label-text)',
-          }}
+      <div className="shop-new-card__thumbnail-stack">
+        <img
+          src={product.cover}
+          alt=""
+          width={400}
+          height={210}
+        />
+      </div>
+      <p className="shop-new-card__category">{categoryLabel}</p>
+      <h2 className="shop-new-card__heading">{product.title}</h2>
+      <p className="shop-new-card__price">{product.price}</p>
+      <p className="shop-new-card__description">{product.subtitle}</p>
+      <ul className="shop-new-card__tag-list">
+        {tags.map((tag) => (
+          <li key={tag} className="shop-new-card__tag">
+            {tag}
+          </li>
+        ))}
+      </ul>
+      <div className="shop-new-card__button-wrap">
+        <a
+          href={product.ctaUrl ?? `/shop/${product.slug}`}
+          className="shop-new-card__button"
+          onClick={(e) => e.preventDefault()}
         >
-          {typeLabel}
-        </div>
+          <Eye size={16} aria-hidden="true" />
+          {product.ctaLabel ?? (product.type === 'service' ? 'Voir le service' : 'Voir le produit')}
+        </a>
       </div>
-
-      <div className="flex flex-grow flex-col rounded-b-3xl p-6" style={{ backgroundColor: 'var(--shop-surface-1)' }}>
-        <div className="mb-2 flex items-start justify-between">
-          <h2
-            className="text-xl font-medium transition-colors"
-            style={{ color: 'var(--shop-text-primary)' }}
-          >
-            {product.title}
-          </h2>
-        </div>
-
-        <p className="mb-4 text-sm" style={{ color: 'var(--shop-text-muted)' }}>{product.subtitle}</p>
-
-        <div className="mt-auto flex items-center justify-between">
-          <span className="font-semibold" style={{ color: 'var(--shop-text-primary)' }}>{product.price}</span>
-
-          <div
-            className="flex h-8 w-8 translate-x-[-10px] items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-            style={{ backgroundColor: 'var(--shop-surface-2)' }}
-          >
-            <ArrowRight className="h-4 w-4" style={{ color: 'var(--shop-text-subtle)' }} />
-          </div>
-        </div>
-      </div>
-    </InteractiveCardFrameReact>
+    </section>
   )
 }
