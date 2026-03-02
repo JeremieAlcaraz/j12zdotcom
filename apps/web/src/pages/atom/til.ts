@@ -9,15 +9,14 @@ export const GET: APIRoute = async ({ site }) => {
 
   let tilPosts: any[] = []
 
-  try {
-    // Récupérer tous les posts TIL (Today I Learned)
-    tilPosts = await getCollection('til', ({ data }: any) => {
-      return !data.draft
-    })
-  } catch (error) {
-    // La collection n'existe pas encore, retourner un flux vide
-    console.warn('Collection "til" not found. Returning empty feed.')
-  }
+  // TIL désactivé temporairement — collection isolée dans config.ts
+  // try {
+  //   tilPosts = await getCollection('til', ({ data }: any) => {
+  //     return !data.draft
+  //   })
+  // } catch (error) {
+  //   console.warn('Collection "til" not found. Returning empty feed.')
+  // }
 
   // Trier par date (du plus récent au plus ancien)
   const sortedPosts = tilPosts.sort(

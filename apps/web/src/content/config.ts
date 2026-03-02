@@ -332,18 +332,18 @@ const nowCollection = defineCollection({
   }),
 })
 
-// TIL collection schema
-const tilCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/til' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.date(),
-    description: z.string().optional(),
-    author: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    draft: z.boolean().optional(),
-  }),
-})
+// TIL collection schema — désactivé temporairement (isolé, pas supprimé)
+// const tilCollection = defineCollection({
+//   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/til' }),
+//   schema: z.object({
+//     title: z.string(),
+//     date: z.date(),
+//     description: z.string().optional(),
+//     author: z.string().optional(),
+//     tags: z.array(z.string()).optional(),
+//     draft: z.boolean().optional(),
+//   }),
+// })
 
 const eventsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events' }),
@@ -406,7 +406,7 @@ export const collections = {
   shop: shopCollection,
   about: aboutCollection,
   now: nowCollection,
-  til: tilCollection,
+  // til: tilCollection, // désactivé temporairement
   events: eventsCollection,
 
   //sections

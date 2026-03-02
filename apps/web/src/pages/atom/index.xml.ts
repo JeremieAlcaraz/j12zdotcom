@@ -40,24 +40,23 @@ export const GET: APIRoute = async ({ site }) => {
   })
   allEntries.push(...nowEntries)
 
-  // 3. Récupérer les TIL (Today I Learned) - si la collection existe
-  try {
-    const tilPosts = await getCollection('til', ({ data }: any) => !data.draft)
-    const tilEntries: AtomEntry[] = tilPosts.map((post: any) => ({
-      id: `${siteUrl}til/${post.id.replace(/\.(md|mdx)$/, '')}/`,
-      title: `[TIL] ${post.data.title}`,
-      link: `${siteUrl}til/${post.id.replace(/\.(md|mdx)$/, '')}/`,
-      published: post.data.date,
-      updated: post.data.date,
-      author: post.data.author || 'Jérémie Alcaraz',
-      summary: post.data.description,
-      categories: ['til', ...(post.data.tags || [])],
-    }))
-    allEntries.push(...tilEntries)
-  } catch (error) {
-    // La collection TIL n'existe pas encore
-    console.warn('Collection "til" not found yet.')
-  }
+  // 3. TIL désactivé temporairement — collection isolée dans config.ts
+  // try {
+  //   const tilPosts = await getCollection('til', ({ data }: any) => !data.draft)
+  //   const tilEntries: AtomEntry[] = tilPosts.map((post: any) => ({
+  //     id: `${siteUrl}til/${post.id.replace(/\.(md|mdx)$/, '')}/`,
+  //     title: `[TIL] ${post.data.title}`,
+  //     link: `${siteUrl}til/${post.id.replace(/\.(md|mdx)$/, '')}/`,
+  //     published: post.data.date,
+  //     updated: post.data.date,
+  //     author: post.data.author || 'Jérémie Alcaraz',
+  //     summary: post.data.description,
+  //     categories: ['til', ...(post.data.tags || [])],
+  //   }))
+  //   allEntries.push(...tilEntries)
+  // } catch (error) {
+  //   console.warn('Collection "til" not found yet.')
+  // }
 
   // Trier toutes les entrées par date (du plus récent au plus ancien)
   const sortedEntries = allEntries.sort(
