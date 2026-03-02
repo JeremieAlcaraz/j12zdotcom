@@ -11,8 +11,8 @@ import type { CollectionEntry } from 'astro:content'
 import { getEntry } from 'astro:content'
 import { humanize, smartTruncate } from '@shared/utils/text'
 
-const COLLECTION = 'blog'
-const postIndex = (await getEntry(COLLECTION, '-index')) as CollectionEntry<'blog'>
+const COLLECTION = 'articles'
+const postIndex = (await getEntry(COLLECTION, '-index')) as CollectionEntry<'articles'>
 const posts = await getSinglePage(COLLECTION)
 const sortedPosts = sortByDate(posts)
 
@@ -37,7 +37,7 @@ const items = sortedPosts.map((post) => {
 })
 
 export async function getStaticPaths() {
-  const COLLECTION_FOLDER = 'blog'
+  const COLLECTION_FOLDER = 'articles'
   const posts = await getSinglePage(COLLECTION_FOLDER)
   const perPage = config.settings.pagination
   const totalPages = Math.ceil(posts.length / perPage)

@@ -4,7 +4,7 @@ import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@features/
 
 export const GET: APIRoute = async ({ site }) => {
   // Récupérer tous les articles de blog
-  const posts = await getCollection('blog', ({ data }) => {
+  const posts = await getCollection('articles', ({ data }) => {
     return !data.draft
   })
 

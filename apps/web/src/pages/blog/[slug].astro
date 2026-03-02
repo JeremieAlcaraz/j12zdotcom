@@ -4,7 +4,7 @@ import PostSingle from '@features/blog/ui/PostSingle.astro'
 import { getSinglePage } from '@shared/utils/contentParser'
 
 export async function getStaticPaths() {
-  const BLOG_FOLDER = 'blog'
+  const BLOG_FOLDER = 'articles'
   const posts = await getSinglePage(BLOG_FOLDER)
 
   const paths = posts.map(post => ({

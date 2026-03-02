@@ -9,7 +9,7 @@ import { humanize, smartTruncate } from '@shared/utils/text'
 import config from '@site/config/siteConfig.ts'
 
 export async function getStaticPaths() {
-  const blogEntries = await getCollection('blog')
+  const blogEntries = await getCollection('articles')
   const categories = [...new Set(blogEntries.flatMap(entry => entry.data.categories))]
   return categories.map(category => ({
     params: { category },
@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { category } = Astro.params
-const blogEntries = await getCollection('blog', ({ data }) => data.categories.includes(category!))
+const blogEntries = await getCollection('articles', ({ data }) => data.categories.includes(category!))
 
 const items = blogEntries.map((post) => {
   const imageValue = post?.data?.image

@@ -11,8 +11,8 @@ import { getEntry } from 'astro:content'
 import config from '@site/config/siteConfig.ts'
 import { humanize, smartTruncate } from '@shared/utils/text'
 
-const BLOG_FOLDER = 'blog'
-const postIndex = (await getEntry(BLOG_FOLDER, '-index')) as CollectionEntry<'blog'>
+const BLOG_FOLDER = 'articles'
+const postIndex = (await getEntry(BLOG_FOLDER, '-index')) as CollectionEntry<'articles'>
 const posts = await getSinglePage(BLOG_FOLDER)
 const sortedPosts = sortByDate(posts)
 

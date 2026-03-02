@@ -62,7 +62,7 @@ const formatPrice = (price: number, currency: string, priceType?: 'from'): strin
   return `${price} ${currency}`
 }
 
-const getSubtypeSubtitle = (entry: CollectionEntry<'shop'>): string => {
+const getSubtypeSubtitle = (entry: CollectionEntry<'offers'>): string => {
   if (entry.data.type === 'product' && entry.data.productType) {
     return PRODUCT_SUBTITLE_BY_TYPE[entry.data.productType as ProductSubtype]
   }
@@ -91,7 +91,7 @@ const buildBenefits = (categories: string[]): string[] => {
   return uniqueBenefits
 }
 
-export const mapShopEntryToProduct = (entry: CollectionEntry<'shop'>): ShopProduct => {
+export const mapShopEntryToProduct = (entry: CollectionEntry<'offers'>): ShopProduct => {
   const currency = entry.data.currency ?? 'EUR'
   const categories = [...entry.data.categories]
 
@@ -116,11 +116,11 @@ export const mapShopEntryToProduct = (entry: CollectionEntry<'shop'>): ShopProdu
 }
 
 export const mapShopEntriesToProducts = (
-  entries: CollectionEntry<'shop'>[]
+  entries: CollectionEntry<'offers'>[]
 ): ShopProduct[] => entries.map(mapShopEntryToProduct)
 
 export const findProductBySlug = (
-  entries: CollectionEntry<'shop'>[],
+  entries: CollectionEntry<'offers'>[],
   slug: string
 ): ShopProduct | null => {
   const entry = entries.find((item) => item.id === slug)
