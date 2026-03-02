@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
 import PostSingle from '@features/blog/ui/PostSingle.astro'
+import RelatedContent from '@features/blog/ui/RelatedContent.astro'
 import { getSinglePage } from '@shared/utils/contentParser'
+import { getRelatedContents } from '@/lib/surreal/content'
 
 export async function getStaticPaths() {
   const BLOG_FOLDER = 'articles'
@@ -22,6 +24,10 @@ const { title, meta_title, description, image, date, author } = post.data
 
 // Préparer les dates pour Open Graph
 const publishedTime = date instanceof Date ? date.toISOString() : new Date(date).toISOString()
+
+// Contenus liés — curated en priorité, fallback par thèmes, [] si DB indisponible
+const themes = (post.data.themes ?? []) as string[]
+const relatedContents = await getRelatedContents(post.id, themes)
 ---
 
 <BaseLayout
@@ -35,4 +41,5 @@ const publishedTime = date instanceof Date ? date.toISOString() : new Date(date)
   author={author}
 >
   <PostSingle post={post} />
+  <RelatedContent items={relatedContents} />
 </BaseLayout>
