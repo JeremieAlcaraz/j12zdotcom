@@ -38,14 +38,8 @@ const INSPIRATION_SLUGS = [
 
 export async function getStaticPaths() {
   const posts = await getSinglePage('articles')
-  const mdxSlugs = new Set(posts.map(p => p.id))
 
-  const mdxPaths = posts.map(post => ({
-    params: { slug: post.id },
-    props: { type: 'mdx' as const, post, slug: post.id },
-  }))
-
-  const inspoSlugs = [
+  const inspoSlugs = new Set([
     'art-douceur-numerique', 'minimalisme-chaleureux', 'design-ethique',
     'architecture-invisible', 'organisation-organique', 'ecosysteme-creatif',
     'rituels-ancrages', 'architecture-sereine', 'cartographie-systemes',
@@ -54,14 +48,21 @@ export async function getStaticPaths() {
     'outils-extra', 'ecologie-mentale', 'hygiene-vitale', 'ecologie-attention',
     'temps-suspendu', 'connexion-humaine', 'esthetique-lenteur',
     'futur-web-organique', 'magie-imparfait',
-  ]
+  ])
 
-  const inspirationPaths = inspoSlugs
-    .filter(slug => !mdxSlugs.has(slug))
-    .map(slug => ({
-      params: { slug },
-      props: { type: 'inspiration' as const, slug, post: null },
+  // MDX articles only if they don't share a slug with an inspiration article
+  const mdxPaths = posts
+    .filter(post => !inspoSlugs.has(post.id))
+    .map(post => ({
+      params: { slug: post.id },
+      props: { type: 'mdx' as const, post, slug: post.id },
     }))
+
+  // Inspiration SPA always wins for these 24 slugs
+  const inspirationPaths = [...inspoSlugs].map(slug => ({
+    params: { slug },
+    props: { type: 'inspiration' as const, slug, post: null },
+  }))
 
   return [...mdxPaths, ...inspirationPaths]
 }
