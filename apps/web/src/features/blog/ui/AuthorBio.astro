@@ -1,0 +1,61 @@
+---
+import SoftBadge from '@jeremie/ui/atoms/SoftBadge.astro'
+
+interface Link {
+  label: string
+  href: string
+}
+
+interface Props {
+  name: string
+  bio: string
+  avatar: string
+  role?: string
+  links?: Link[]
+  allArticlesHref?: string
+}
+
+const { name, bio, avatar, role, links = [], allArticlesHref } = Astro.props as Props
+---
+
+<aside class="rounded-3xl border border-base-300 bg-base-200/50 p-6 md:p-8">
+  <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+    <img
+      src={avatar}
+      alt={name}
+      width="80"
+      height="80"
+      class="rounded-full border-2 border-primary object-cover shrink-0"
+    />
+    <div class="flex-1">
+      <div class="mb-1 flex flex-wrap items-center gap-2">
+        <h3 class="font-serif text-lg font-semibold text-base-content">{name}</h3>
+        {role && <SoftBadge variant="salmon">{role}</SoftBadge>}
+      </div>
+      <p class="text-sm leading-relaxed text-base-content/70">{bio}</p>
+
+      {(links.length > 0 || allArticlesHref) && (
+        <div class="mt-3 flex flex-wrap items-center gap-3 text-xs">
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class="text-base-content/50 underline-offset-2 hover:text-primary hover:underline transition-colors"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label}
+            </a>
+          ))}
+          {allArticlesHref && (
+            <a
+              href={allArticlesHref}
+              class="text-primary hover:underline underline-offset-2 font-semibold transition-colors"
+            >
+              Tous les articles →
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</aside>

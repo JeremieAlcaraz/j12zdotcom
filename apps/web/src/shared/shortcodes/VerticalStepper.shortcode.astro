@@ -1,0 +1,16 @@
+---
+import VerticalStepper from '@jeremie/ui/molecules/VerticalStepper.astro'
+
+interface Step {
+  title: string
+  desc: string
+}
+
+interface Props {
+  steps: Step[]
+}
+
+const { steps } = Astro.props as Props
+---
+
+<VerticalStepper steps={steps} />

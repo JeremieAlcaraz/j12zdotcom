@@ -1,0 +1,13 @@
+---
+import TooltipTerm from '@jeremie/ui/atoms/TooltipTerm.astro'
+
+interface Props {
+  definition: string
+}
+
+const { definition } = Astro.props as Props
+---
+
+<TooltipTerm definition={definition}>
+  <slot />
+</TooltipTerm>

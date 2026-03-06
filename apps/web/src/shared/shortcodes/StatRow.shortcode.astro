@@ -1,0 +1,20 @@
+---
+import StatCircle from '@jeremie/ui/atoms/StatCircle.astro'
+
+interface Stat {
+  value: string
+  label: string
+}
+
+interface Props {
+  stats: Stat[]
+}
+
+const { stats } = Astro.props as Props
+---
+
+<div class="flex flex-wrap justify-center gap-8 my-10">
+  {stats.map((s) => (
+    <StatCircle value={s.value} label={s.label} />
+  ))}
+</div>

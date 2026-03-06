@@ -1,0 +1,12 @@
+---
+import QuoteCard from '@jeremie/ui/molecules/QuoteCard.astro'
+
+interface Props {
+  text: string
+  author?: string
+}
+
+const { text, author } = Astro.props as Props
+---
+
+<QuoteCard text={text} author={author} />

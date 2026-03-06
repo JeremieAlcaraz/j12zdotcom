@@ -1,15 +1,14 @@
 import { ArrowRight } from 'lucide-react'
-import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
 
 const BLOG_GRADIENTS = [
-  'bg-gradient-to-br from-rose-100 to-teal-100',
-  'bg-gradient-to-br from-amber-100 to-orange-50',
-  'bg-gradient-to-br from-blue-100 to-indigo-50',
-  'bg-gradient-to-br from-emerald-100 to-teal-50',
-  'bg-gradient-to-br from-violet-100 to-fuchsia-50',
-  'bg-gradient-to-br from-cyan-100 to-blue-50',
-  'bg-gradient-to-br from-fuchsia-100 to-rose-50',
-  'bg-gradient-to-br from-lime-100 to-emerald-50',
+  'from-rose-50 to-amber-50',
+  'from-amber-50 to-orange-50',
+  'from-sky-50 to-teal-50',
+  'from-emerald-50 to-cyan-50',
+  'from-violet-50 to-pink-50',
+  'from-pink-50 to-rose-50',
+  'from-teal-50 to-emerald-50',
+  'from-orange-50 to-yellow-50',
 ] as const
 
 const hashString = (value: string): number => {
@@ -44,64 +43,63 @@ export const BlogCardClient = ({
   author,
   tag,
   index = 0,
+  cover,
   onClick,
   onHoverStart,
   onHoverEnd,
 }: BlogCardClientProps) => {
-  const revealDelayMs = Math.min(index * 25, 300)
   const gradient = pickGradient(href)
 
   return (
-    <InteractiveCardFrameReact
-      interactionPreset="immersive"
-      revealDelayMs={revealDelayMs}
-      dataHoverable
+    <article
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-base-300 bg-base-100 transition-colors duration-300 hover:bg-base-200/50 cursor-pointer"
+      style={{ animationDelay: `${Math.min(index * 25, 300)}ms` }}
       onClick={onClick}
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
-      className="shop-product-card group relative flex h-full cursor-none flex-col overflow-visible rounded-3xl bg-[var(--shop-surface-1)]"
     >
-      <div className={`relative h-64 w-full overflow-hidden rounded-t-3xl ${gradient}`}>
-        <div className="absolute inset-0 bg-white/10 transition-colors duration-500 group-hover:bg-transparent" />
-        <div
-          className="absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wider shadow-sm backdrop-blur-md"
-          style={{
-            backgroundColor: 'var(--shop-label-bg)',
-            color: 'var(--shop-label-text)',
-          }}
-        >
-          {tag}
-        </div>
+      {/* Cover */}
+      <div className={`relative h-52 w-full overflow-hidden rounded-t-3xl bg-gradient-to-br ${gradient}`}>
+        {cover ? (
+          <img
+            src={cover}
+            alt=""
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <div className="absolute inset-0" />
+        )}
+        {/* Badge catégorie */}
+        {tag && (
+          <div className="absolute top-4 left-4">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase transition-transform hover:scale-105 bg-primary/15 text-primary">
+              {tag}
+            </span>
+          </div>
+        )}
       </div>
 
-      <div className="flex flex-grow flex-col rounded-b-3xl bg-[var(--shop-surface-1)] p-6">
-        <div className="mb-2 flex items-start justify-between">
-          <h2
-            className="line-clamp-2 text-xl font-medium transition-colors"
-            style={{ color: 'var(--shop-text-primary)' }}
-          >
-            {title}
-          </h2>
-        </div>
+      {/* Corps */}
+      <div className="flex flex-grow flex-col p-6">
+        <h2
+          className="mb-2 line-clamp-2 font-serif text-xl font-semibold leading-snug text-base-content transition-colors group-hover:text-primary"
+        >
+          {title}
+        </h2>
 
-        <p className="mb-4 line-clamp-2 text-sm" style={{ color: 'var(--shop-text-muted)' }}>
+        <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-base-content/60">
           {excerpt}
         </p>
 
         <div className="mt-auto flex items-center justify-between">
-          <span className="font-semibold" style={{ color: 'var(--shop-text-primary)' }}>
-            {author}
-          </span>
+          <span className="text-sm font-medium text-base-content/70">{author}</span>
 
-          <div
-            className="flex h-8 w-8 translate-x-[-10px] items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-            style={{ backgroundColor: 'var(--shop-surface-2)' }}
-          >
-            <ArrowRight className="h-4 w-4" style={{ color: 'var(--shop-text-muted)' }} />
+          <div className="flex h-8 w-8 translate-x-[-6px] items-center justify-center rounded-full bg-primary/10 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+            <ArrowRight className="h-4 w-4 text-primary" />
           </div>
         </div>
       </div>
-    </InteractiveCardFrameReact>
+    </article>
   )
 }
 

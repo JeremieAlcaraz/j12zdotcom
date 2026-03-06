@@ -1,0 +1,36 @@
+---
+interface Props {
+  text: string
+  author?: string
+  class?: string
+}
+
+const { text, author, class: className } = Astro.props as Props
+---
+
+<figure
+  class={`relative rounded-3xl bg-gradient-to-br from-base-100 to-base-200 p-8 shadow-sm border border-base-300${className ? ` ${className}` : ''}`}
+>
+  <!-- Icône guillemet décorative -->
+  <span
+    aria-hidden="true"
+    class="absolute -top-3 left-6 rotate-12 text-5xl leading-none text-primary/20 font-serif select-none"
+  >
+    "
+  </span>
+
+  <blockquote class="relative">
+    <p class="font-serif text-xl italic leading-relaxed text-base-content md:text-2xl">
+      {text}
+    </p>
+  </blockquote>
+
+  {author && (
+    <figcaption class="mt-6 flex items-center gap-3">
+      <span class="h-px w-8 bg-primary inline-block"></span>
+      <cite class="not-italic text-xs font-bold uppercase tracking-widest text-base-content/60">
+        {author}
+      </cite>
+    </figcaption>
+  )}
+</figure>

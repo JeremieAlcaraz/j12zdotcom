@@ -1,0 +1,51 @@
+---
+import '@/styles/index.css'
+import Seo from '@site/seo/Seo.astro'
+import { ClientRouter } from 'astro:transitions'
+
+const { title, description, image } = Astro.props
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <Seo title={title} description={description} image={image} />
+    <ClientRouter />
+    <script is:inline>
+      function initTheme() {
+        const saved = localStorage.getItem('theme')
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.setAttribute(
+          'data-theme',
+          (saved ? saved === 'douceurDark' : prefersDark) ? 'douceurDark' : 'douceurLight'
+        )
+      }
+      initTheme()
+      document.addEventListener('astro:after-swap', initTheme)
+    </script>
+  </head>
+
+  <body style="background-color: #FDFCFB; color: #4A4A4A; margin: 0; padding: 0;">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  /* Isoler blog-new de tous les styles du DS */
+  body:has(.blog-new-root) {
+    background-color: #FDFCFB !important;
+  }
+
+  /* blog-new utilise max-w-none sur ses articles — annuler la limite de prose.css */
+  .blog-new-root .prose,
+  .blog-new-root .prose * {
+    max-width: none !important;
+  }
+
+  /* scrollbar-hide utilisé par la Navbar dropdown */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+</style>

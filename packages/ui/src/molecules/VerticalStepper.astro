@@ -1,0 +1,33 @@
+---
+interface Step {
+  title: string
+  desc: string
+}
+
+interface Props {
+  steps: Step[]
+  class?: string
+}
+
+const { steps, class: className } = Astro.props as Props
+---
+
+<ol class={`relative my-8 space-y-0${className ? ` ${className}` : ''}`}>
+  {steps.map((step, i) => (
+    <li class="relative flex gap-4 pb-8 last:pb-0">
+      <!-- Ligne verticale -->
+      {i < steps.length - 1 && (
+        <div class="absolute left-4 top-8 bottom-0 w-px bg-base-300" aria-hidden="true"></div>
+      )}
+      <!-- Numéro -->
+      <div class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 border border-primary/20">
+        <span class="text-xs font-bold text-primary">{i + 1}</span>
+      </div>
+      <!-- Contenu -->
+      <div class="pt-0.5 pb-2">
+        <h4 class="font-serif font-semibold text-base-content">{step.title}</h4>
+        <p class="mt-1 text-sm text-base-content/60">{step.desc}</p>
+      </div>
+    </li>
+  ))}
+</ol>

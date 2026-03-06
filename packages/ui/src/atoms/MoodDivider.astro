@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: 'sm' | 'md' | 'lg'
+  class?: string
+}
+
+const { size = 'md', class: className } = Astro.props as Props
+
+const lineWidth = { sm: 'w-12', md: 'w-24', lg: 'w-36' }
+const symbolSize = { sm: 'text-xs', md: 'text-sm', lg: 'text-base' }
+const spacing = { sm: 'my-6', md: 'my-12', lg: 'my-16' }
+---
+
+<div
+  class={`flex items-center justify-center gap-4 opacity-50 ${spacing[size]}${className ? ` ${className}` : ''}`}
+  role="separator"
+  aria-hidden="true"
+>
+  <span class={`h-px ${lineWidth[size]} bg-gradient-to-r from-transparent to-primary/40`}></span>
+  <span class={`${symbolSize[size]} text-primary/60`}>✦</span>
+  <span class={`h-px ${lineWidth[size]} bg-gradient-to-l from-transparent to-primary/40`}></span>
+</div>

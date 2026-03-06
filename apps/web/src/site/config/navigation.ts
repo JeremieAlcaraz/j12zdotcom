@@ -25,6 +25,12 @@ export const defaultLinks: NavLink[] = [
     tooltip: "Découvre des réflexions et astuces pour avancer en douceur 📝",
   },
   {
+    href: '/blog-new',
+    label: 'Blog ✦',
+    icon: 'bookmark',
+    tooltip: "Le nouveau blog éditorial — Douceur & Code 🌸",
+  },
+  {
     href: '/events',
     label: 'Événements',
     icon: 'hand-raised',

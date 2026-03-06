@@ -1,0 +1,99 @@
+---
+import { humanize, markdownify } from '@shared/utils/text'
+import dateFormat from '@shared/utils/date'
+import Avatar from '@jeremie/ui/atoms/Avatar.astro'
+import SoftBadge from '@jeremie/ui/atoms/SoftBadge.astro'
+import Icon from '@jeremie/ui/atoms/Icon.astro'
+import ReactionButton from '@jeremie/ui/atoms/ReactionButton'
+
+interface Props {
+  title: string
+  author: string
+  date?: Date | string
+  tags?: string[]
+  image?: string
+  readingTime?: string
+}
+
+const {
+  title,
+  author,
+  date,
+  tags = [],
+  image,
+  readingTime = '4 min read',
+} = Astro.props as Props
+
+const formattedAuthor = humanize(author)
+const isoDate = date
+  ? date instanceof Date
+    ? date.toISOString()
+    : new Date(date).toISOString()
+  : undefined
+
+const primaryTag = tags[0]
+---
+
+<header class="not-prose mb-12 border-b border-base-300 pb-8">
+  <!-- Badge catégorie -->
+  {primaryTag && (
+    <div class="mb-4">
+      <SoftBadge variant="salmon">{humanize(primaryTag)}</SoftBadge>
+    </div>
+  )}
+
+  <!-- Titre en Playfair Display -->
+  <h1
+    set:html={markdownify(title)}
+    class="font-serif text-4xl font-bold leading-tight text-balance text-base-content sm:text-5xl md:text-6xl"
+  />
+
+  <!-- Auteur + méta -->
+  <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-4">
+      <Avatar src="/img_opt/avatar-sm.png" alt={formattedAuthor} size="xl" />
+      <div class="flex flex-wrap items-center gap-3 text-sm text-base-content/70">
+        <span class="font-medium text-base-content">{formattedAuthor}</span>
+        {date && (
+          <>
+            <span aria-hidden="true">·</span>
+            <time datetime={isoDate}>{dateFormat(date)}</time>
+          </>
+        )}
+        <span aria-hidden="true">·</span>
+        <span>{readingTime}</span>
+      </div>
+    </div>
+
+    <!-- Réactions + actions -->
+    <div class="flex items-center gap-2">
+      <ReactionButton initialCount={0} icon="heart" label="j'aime" client:load />
+      <button
+        type="button"
+        class="rounded-full border border-base-300 p-2 text-base-content/60 transition hover:border-base-200 hover:text-base-content"
+        aria-label="Sauvegarder"
+      >
+        <Icon name="heroicons:bookmark" class="size-5" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="rounded-full border border-base-300 p-2 text-base-content/60 transition hover:border-base-200 hover:text-base-content"
+        aria-label="Partager"
+      >
+        <Icon name="heroicons:arrow-up-tray" class="size-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Image de couverture -->
+  {image && (
+    <div class="mt-8">
+      <img
+        src={image}
+        alt=""
+        class="w-full rounded-2xl object-cover aspect-video"
+        loading="eager"
+      />
+    </div>
+  )}
+</header>
