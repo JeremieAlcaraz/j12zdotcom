@@ -34,6 +34,11 @@ const { title, description, image } = Astro.props
 </html>
 
 <style is:global>
+  /* 125% density : 18px base → tous les rem du SPA scalent (fonts, spacings, paddings) */
+  html:has(body.blog-new-page) {
+    font-size: 18px;
+  }
+
   body.blog-new-page {
     background-color: #FDFCFB !important;
   }
