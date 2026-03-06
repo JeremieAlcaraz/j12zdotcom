@@ -1,5 +1,5 @@
 ---
-// src/components/Navbar.astro
+import { footerLinks } from '@site/config/navigation'
 ---
 
 <footer class="footer footer-horizontal footer-center bg-base-300 text-base-content rounded p-10 relative">
@@ -9,6 +9,13 @@
       <a class="link link-hover" href="/style-guide">UI</a>
     </div>
   )}
+  <nav>
+    <div class="flex flex-wrap justify-center gap-6 mb-2">
+      {footerLinks.map(link => (
+        <a href={link.href} class="link link-hover text-base font-medium">{link.label}</a>
+      ))}
+    </div>
+  </nav>
   <nav>
     <div class="grid grid-flow-col gap-4">
       <a>

@@ -17,21 +17,21 @@ const { links = defaultLinks } = Astro.props
 <!-- ==========================================
      SECTION TEMPLATE (HTML + COMPOSANTS)
      ========================================== --><!-- Cette section définit la structure HTML du composant --><!-- CONTENEUR PRINCIPAL DE LA NAVBAR --><!-- Utilise les classes DaisyUI pour le styling (navbar, bg-base-100, shadow-md) -->
-<nav class="navbar bg-base-100 shadow-md">
+<nav class="navbar bg-base-100 shadow-md min-h-20">
   <!-- PARTIE GAUCHE DE LA NAVBAR (logo + nom) -->
   <div class="navbar-start">
     <!-- LIEN LOGO - Retour à l'accueil -->
     <a href="/" class="btn btn-ghost flex items-center gap-3 normal-case">
       <!-- LOGO INLINE SVG -->
-      <Logo height="3rem" />
-      <span class="font-illustration text-2xl leading-none">Jeremie Alcaraz</span>
+      <Logo height="3.5rem" />
+      <span class="font-illustration text-3xl leading-none">Jeremie Alcaraz</span>
     </a>
   </div>
 
   <!-- PARTIE CENTRALE DE LA NAVBAR (navigation principale) -->
   <div class="navbar-center hidden overflow-visible lg:flex">
     <!-- LISTE DE NAVIGATION HORIZONTALE -->
-    <ul class="menu menu-horizontal overflow-visible px-1">
+    <ul class="menu menu-horizontal overflow-visible px-1 text-base">
       {
         /* BOUCLE JAVASCRIPT pour générer les liens de navigation */
         links.map((link: NavLink) => {
@@ -71,10 +71,11 @@ const { links = defaultLinks } = Astro.props
             <li>
               <a
                 href={link.href}
-                class="hover:bg-primary hover:text-primary-content nav-link-with-tooltip rounded-lg"
+                class="nav-link-with-tooltip rounded-full px-4 py-2 font-medium transition-all hover:bg-primary/15 hover:text-primary"
                 data-tooltip={link.tooltip}
                 data-tooltip-position="bottom"
               >
+                {link.icon && <Icon name={link.icon} size={18} class="opacity-70" />}
                 {link.label}
                 {link.tooltip && (
                   <span class="tooltip-bubble" data-position="bottom">
@@ -181,10 +182,11 @@ const { links = defaultLinks } = Astro.props
               <li>
                 <a
                   href={link.href}
-                  class="nav-link-with-tooltip"
+                  class="nav-link-with-tooltip font-medium"
                   data-tooltip={link.tooltip}
                   data-tooltip-position="right"
                 >
+                  {link.icon && <Icon name={link.icon} size={16} class="opacity-75" />}
                   {link.label}
                   {link.tooltip && (
                     <span class="tooltip-bubble" data-position="right">
@@ -236,6 +238,18 @@ const { links = defaultLinks } = Astro.props
 <style>
   .nav-link-with-tooltip {
     position: relative;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+
+  /* Neutralise l'espace de ligne du wrapper <span> de l'Icon */
+  .nav-link-with-tooltip > span[role="presentation"],
+  .nav-link-with-tooltip > span[role="img"] {
+    display: flex !important;
+    align-items: center;
+    line-height: 0;
+    flex-shrink: 0;
   }
 
   .tooltip-bubble {

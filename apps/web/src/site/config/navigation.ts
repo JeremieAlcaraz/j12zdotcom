@@ -19,39 +19,36 @@ export const defaultLogoDark: string = mainLogo.src
 /** Liens par défaut – peuvent être overridés via la prop `links` */
 export const defaultLinks: NavLink[] = [
   {
-    href: '/',
-    label: 'Accueil',
-    tooltip: "Ton point de départ vers une productivité plus douce ✨",
-  },
-  {
     href: '/blog',
     label: 'Blog',
+    icon: 'bookmark',
     tooltip: "Découvre des réflexions et astuces pour avancer en douceur 📝",
   },
   {
     href: '/events',
     label: 'Événements',
+    icon: 'hand-raised',
     tooltip: "Des moments pour se retrouver et grandir ensemble 🌱",
   },
   {
     href: '/shop',
     label: "S'équiper",
+    icon: 'sliders-horizontal',
     tooltip: "Mes meilleurs outils et systèmes pour gagner du temps en douceur 🫶🌸",
   },
+] satisfies NavLink[]
+
+/** Liens du footer (À propos + Contact) */
+export const footerLinks: NavLink[] = [
   {
-    label: 'À propos',
-    children: [
-      {
-        href: '/about',
-        label: 'Qui suis-je ?',
-        tooltip: "Apprends à me connaître et découvre mon parcours 💜",
-      },
-      {
-        href: '/now',
-        label: 'Now',
-        tooltip: "Ce qui m'occupe en ce moment 🌿",
-      },
-    ],
+    href: '/about',
+    label: 'Qui suis-je ?',
+    tooltip: "Apprends à me connaître et découvre mon parcours 💜",
+  },
+  {
+    href: '/now',
+    label: 'Now',
+    tooltip: "Ce qui m'occupe en ce moment 🌿",
   },
   {
     href: '/contact',
