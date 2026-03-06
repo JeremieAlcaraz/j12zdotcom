@@ -1,59 +1,87 @@
-/* ─────────────────────────────────────────────────────────────
-   prose.css — Douceur & Code editorial prose
-   Replaces @tailwindcss/typography with custom warm rules.
-   Scope: .prose selector only.
-   ───────────────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   prose.css — Système typographique éditorial « Douceur & Code »
 
-/* ── Reset & base ─────────────────────────────────────────── */
+   Philosophie : golden ratio (φ = 1.618) pour le rythme vertical.
+   Inspiré de Tailwind Typography prose-lg/xl, sans le plugin.
+
+   Valeurs clés :
+     φ  = 1.618  → line-height, multiplicateur de base
+     φ² = 2.618  → grand espace avant les sections (h2)
+     φ½ = 0.618  → petit espace après les titres
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Tokens locaux ──────────────────────────────────────────────────────────── */
 .prose {
-  --prose-reading-width: 68ch;
-  --prose-body: oklch(40% 0.03 60);
-  --prose-heading: oklch(22% 0.02 60);
-  --prose-muted: oklch(60% 0.02 60);
-  --prose-link: #FF9AA2;
+  --prose-body:       oklch(38% 0.025 55);
+  --prose-heading:    oklch(20% 0.020 55);
+  --prose-muted:      oklch(58% 0.018 55);
+  --prose-link:       #FF9AA2;
   --prose-link-hover: #FF7D88;
-  --prose-border: #F0ECEB;
-  --prose-code-bg: #FFF8F8;
-  --prose-code-fg: #E05E6A;
-  --prose-pre-bg: #1e293b;
-  --prose-pre-fg: #e2e8f0;
+  --prose-border:     #F0ECEB;
+  --prose-code-bg:    #FFF8F8;
+  --prose-code-fg:    #E05E6A;
+  --prose-pre-bg:     #1e293b;
+  --prose-pre-fg:     #e2e8f0;
+  --prose-φ:          1.618;
+  --prose-φ2:         2.618;
+  --prose-φ½:         0.618;
 
-  max-width: var(--prose-reading-width);
+  max-width: 68ch;
   color: var(--prose-body);
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Nunito', 'Inter', sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.8;
+  line-height: var(--prose-φ);
 }
 
-/* ── Spacing helpers ──────────────────────────────────────── */
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+.prose :where(h1, h2, h3, h4, h5, h6),
+.prose :where(p, ul, ol, li, blockquote, pre, figure, hr, table) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ── Rythme vertical golden ratio ───────────────────────────────────────────── */
+
+/* Espace de base entre tous les éléments frères */
 .prose > * + * {
-  margin-top: 1.25em;
+  margin-top: calc(1em * var(--prose-φ)); /* 1.618em */
 }
 
-.prose > *:first-child { margin-top: 0; }
-.prose > *:last-child  { margin-bottom: 0; }
+/* Avant h2 — grande pause de section */
+.prose > h2 { margin-top: calc(1em * var(--prose-φ2)); } /* 2.618em */
 
-/* ── Headings ─────────────────────────────────────────────── */
+/* Avant h3 — pause moyenne */
+.prose > h3 { margin-top: 2em; }
+
+/* Avant h4 */
+.prose > h4 { margin-top: calc(1em * var(--prose-φ)); } /* 1.618em */
+
+/* Espace en bas des titres — le titre "tombe" vers son contenu */
+.prose :where(h2) { margin-bottom: 0.65em; }
+.prose :where(h3) { margin-bottom: 0.5em;  }
+.prose :where(h4) { margin-bottom: 0.4em;  }
+
+/* Paragraphes consécutifs : espace plus serré */
+.prose > p + p { margin-top: calc(1em * var(--prose-φ½)); } /* 0.618em */
+
+/* ── Headings ───────────────────────────────────────────────────────────────── */
 .prose :where(h1, h2, h3, h4) {
   font-family: 'Playfair Display', Georgia, serif;
   color: var(--prose-heading);
-  line-height: 1.2;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  margin-top: 2em;
-  margin-bottom: 0.6em;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-.prose :where(h1) { font-size: 2.25rem; }
-.prose :where(h2) { font-size: 1.75rem; }
-.prose :where(h3) { font-size: 1.375rem; }
-.prose :where(h4) { font-size: 1.125rem; letter-spacing: 0; }
+.prose :where(h1) { font-size: clamp(2rem,    5vw, 3.25rem); }
+.prose :where(h2) { font-size: clamp(1.5rem,  3vw, 1.875rem); }
+.prose :where(h3) { font-size: clamp(1.25rem, 2vw, 1.5rem);  }
+.prose :where(h4) { font-size: 1.125rem; letter-spacing: -0.01em; }
 
-/* ── Paragraphs ───────────────────────────────────────────── */
+/* ── Paragraphes ────────────────────────────────────────────────────────────── */
 .prose :where(p) {
   color: var(--prose-body);
-  margin-top: 0;
-  margin-bottom: 1.25em;
+  line-height: 1.75;
 }
 
 .prose :where(p.lead) {
@@ -64,7 +92,7 @@
   line-height: 1.65;
 }
 
-/* ── Links ────────────────────────────────────────────────── */
+/* ── Liens ──────────────────────────────────────────────────────────────────── */
 .prose :where(a) {
   color: inherit;
   text-decoration: underline;
@@ -72,48 +100,33 @@
   text-underline-offset: 3px;
   transition: color 150ms ease;
 }
+.prose :where(a:hover) { color: var(--prose-link-hover); }
 
-.prose :where(a:hover) {
-  color: var(--prose-link-hover);
-}
-
-/* ── Strong & em ──────────────────────────────────────────── */
-.prose :where(strong) {
-  color: var(--prose-heading);
-  font-weight: 700;
-}
-
+/* ── Strong & em ────────────────────────────────────────────────────────────── */
+.prose :where(strong) { color: var(--prose-heading); font-weight: 700; }
 .prose :where(em) {
   font-style: italic;
   font-family: 'Playfair Display', Georgia, serif;
 }
 
-/* ── Blockquote ───────────────────────────────────────────── */
+/* ── Blockquote ─────────────────────────────────────────────────────────────── */
 .prose :where(blockquote) {
   border-left: 3px solid var(--prose-link);
-  padding: 0.75em 1.5em;
-  margin: 1.75em 0;
-  font-style: italic;
-  font-family: 'Playfair Display', Georgia, serif;
+  padding: 0.875em 1.5em;
   background: #FFF8F8;
   border-radius: 0 0.75rem 0.75rem 0;
+  font-style: italic;
+  font-family: 'Playfair Display', Georgia, serif;
 }
-
 .prose :where(blockquote p) {
-  color: oklch(45% 0.04 20);
-  margin: 0;
+  color: oklch(42% 0.04 20);
+  line-height: 1.65;
 }
 
-/* ── Lists ────────────────────────────────────────────────── */
-.prose :where(ul, ol) {
-  padding-left: 1.5em;
-  margin: 1em 0 1.25em;
-}
-
-.prose :where(li) {
-  margin: 0.35em 0;
-  padding-left: 0.25em;
-}
+/* ── Listes ─────────────────────────────────────────────────────────────────── */
+.prose :where(ul, ol) { padding-left: 1.5em; }
+.prose :where(li)     { line-height: 1.7; padding-left: 0.25em; }
+.prose :where(li + li) { margin-top: 0.35em; }
 
 .prose :where(ul) { list-style: none; padding-left: 1.25em; }
 .prose :where(ul > li) { position: relative; }
@@ -122,19 +135,13 @@
   position: absolute;
   left: -1.25em;
   color: var(--prose-link);
-  font-size: 0.55em;
-  top: 0.6em;
+  font-size: 0.5em;
+  top: 0.65em;
 }
-
 .prose :where(ol) { list-style: decimal; }
 .prose :where(ol > li)::marker { color: var(--prose-link); font-weight: 700; }
 
-/* ── Nested lists ─────────────────────────────────────────── */
-.prose :where(ul ul, ol ol, ul ol, ol ul) {
-  margin: 0.35em 0;
-}
-
-/* ── Code inline ──────────────────────────────────────────── */
+/* ── Code inline ────────────────────────────────────────────────────────────── */
 .prose :where(code):not(pre code) {
   background-color: var(--prose-code-bg);
   color: var(--prose-code-fg);
@@ -144,14 +151,10 @@
   font-weight: 500;
   font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
 }
-
-/* Suppress default quote marks around inline code */
 .prose :where(code):not(pre code)::before,
-.prose :where(code):not(pre code)::after {
-  content: none;
-}
+.prose :where(code):not(pre code)::after { content: none; }
 
-/* ── Pre + Code block ─────────────────────────────────────── */
+/* ── Bloc de code ───────────────────────────────────────────────────────────── */
 .prose :where(pre) {
   background: var(--prose-pre-bg);
   color: var(--prose-pre-fg);
@@ -160,26 +163,19 @@
   overflow-x: auto;
   font-size: 0.875em;
   line-height: 1.7;
-  margin: 1.75em 0;
 }
-
 .prose :where(pre code) {
-  background: none;
-  color: inherit;
-  padding: 0;
-  font-size: inherit;
-  font-weight: 400;
-  border-radius: 0;
+  background: none; color: inherit; padding: 0;
+  font-size: inherit; font-weight: 400; border-radius: 0;
 }
 
-/* ── HR ───────────────────────────────────────────────────── */
+/* ── HR ─────────────────────────────────────────────────────────────────────── */
 .prose :where(hr) {
   border: none;
   border-top: 1px solid var(--prose-border);
-  margin: 2.5em 0;
 }
 
-/* ── Table ────────────────────────────────────────────────── */
+/* ── Tableau ────────────────────────────────────────────────────────────────── */
 .prose :where(table) {
   width: 100%;
   border-collapse: separate;
@@ -188,55 +184,37 @@
   overflow: hidden;
   border: 1px solid var(--prose-border);
   font-size: 0.9em;
-  margin: 1.75em 0;
 }
-
-.prose :where(thead) {
-  background: #FFF8F8;
-}
-
+.prose :where(thead) { background: #FFF8F8; }
 .prose :where(th) {
   padding: 0.875rem 1rem;
   font-weight: 700;
   color: var(--prose-heading);
   text-align: left;
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.8em;
-  letter-spacing: 0.04em;
+  font-size: 0.75em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--prose-border);
 }
-
 .prose :where(td) {
   padding: 0.875rem 1rem;
   color: var(--prose-body);
   border-bottom: 1px solid var(--prose-border);
   vertical-align: top;
 }
+.prose :where(tr:last-child td) { border-bottom: none; }
+.prose :where(tbody tr:hover) { background: #FDFCFB; }
 
-.prose :where(tr:last-child td) {
-  border-bottom: none;
-}
-
-.prose :where(tbody tr:hover) {
-  background: #FDFCFB;
-}
-
-/* ── Images & figures ─────────────────────────────────────── */
+/* ── Images ─────────────────────────────────────────────────────────────────── */
 .prose :where(img) {
   border-radius: 1.25rem;
-  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 32px -8px rgba(0,0,0,0.12);
   display: block;
   margin-left: auto;
   margin-right: auto;
   max-width: 100%;
 }
-
-.prose :where(figure) {
-  margin: 2em 0;
-  text-align: center;
-}
-
+.prose :where(figure) { text-align: center; }
 .prose :where(figcaption) {
   font-size: 0.8em;
   color: var(--prose-muted);
@@ -244,24 +222,16 @@
   font-style: italic;
 }
 
-/* ── Dark mode overrides ──────────────────────────────────── */
+/* ── Dark mode ──────────────────────────────────────────────────────────────── */
 [data-theme="douceurDark"] .prose,
 .dark .prose {
-  --prose-body: oklch(78% 0.02 60);
-  --prose-heading: oklch(93% 0.01 60);
-  --prose-muted: oklch(60% 0.02 60);
-  --prose-border: oklch(30% 0.02 60);
-  --prose-code-bg: oklch(25% 0.04 20);
-  --prose-pre-bg: oklch(18% 0.02 60);
-  --prose-pre-fg: oklch(85% 0.01 60);
+  --prose-body:    oklch(78% 0.018 55);
+  --prose-heading: oklch(93% 0.010 55);
+  --prose-muted:   oklch(60% 0.015 55);
+  --prose-border:  oklch(30% 0.015 55);
+  --prose-code-bg: oklch(25% 0.035 20);
+  --prose-pre-bg:  oklch(18% 0.015 55);
+  --prose-pre-fg:  oklch(85% 0.010 55);
 }
-
 [data-theme="douceurDark"] .prose :where(blockquote),
-.dark .prose :where(blockquote) {
-  background: oklch(22% 0.04 20);
-}
-
-[data-theme="douceurDark"] .prose :where(tbody tr:hover),
-.dark .prose :where(tbody tr:hover) {
-  background: oklch(22% 0.01 60);
-}
+.dark .prose :where(blockquote) { background: oklch(22% 0.035 20); }

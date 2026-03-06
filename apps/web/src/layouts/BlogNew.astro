@@ -44,11 +44,10 @@ const { title, description, image } = Astro.props
     max-width: none !important;
   }
 
-  /* Reset des marges prose.css sur les headings uniquement
-     pour éviter le gap entre badges et titre */
-  body.blog-new-page .prose :where(h1, h2, h3, h4, h5, h6) {
+  /* Seul h1 est resetté : il est encapsulé dans <header> après les badges,
+     la prose.css lui injecterait un margin-top: 2em non souhaité */
+  body.blog-new-page .prose h1 {
     margin-top: 0 !important;
-    margin-bottom: 0 !important;
   }
 
   /* scrollbar-hide utilisé par la Navbar dropdown */
