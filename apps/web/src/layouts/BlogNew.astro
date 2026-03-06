@@ -28,42 +28,27 @@ const { title, description, image } = Astro.props
     </script>
   </head>
 
-  <body style="background-color: #FDFCFB; color: #4A4A4A; margin: 0; padding: 0;">
+  <body class="blog-new-page" style="background-color: #FDFCFB; color: #4A4A4A; margin: 0; padding: 0;">
     <slot />
   </body>
 </html>
 
 <style is:global>
-  /* Isoler blog-new de tous les styles du DS */
-  body:has(.blog-new-root) {
+  body.blog-new-page {
     background-color: #FDFCFB !important;
   }
 
-  /* Densité 125% — base font légèrement plus grande, tout scale proportionnellement */
-  html:has(.blog-new-root) {
-    font-size: 18px;
-  }
-
-  /* blog-new utilise max-w-none sur ses articles */
-  .blog-new-root .prose,
-  .blog-new-root .prose * {
+  /* max-width none pour les articles prose du SPA */
+  body.blog-new-page .prose,
+  body.blog-new-page .prose * {
     max-width: none !important;
   }
 
-  /* Reset des marges prose.css sur les headings — la SPA gère son propre espacement */
-  .blog-new-root .prose :where(h1, h2, h3, h4, h5, h6) {
+  /* Reset des marges prose.css sur les headings uniquement
+     pour éviter le gap entre badges et titre */
+  body.blog-new-page .prose :where(h1, h2, h3, h4, h5, h6) {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
-  }
-
-  /* Reset des marges entre éléments enfants directs */
-  .blog-new-root .prose > * + * {
-    margin-top: 0 !important;
-  }
-
-  /* Réduire le padding top du main pour compenser la densité accrue */
-  .blog-new-root > div > main {
-    padding-top: 5rem !important;
   }
 
   /* scrollbar-hide utilisé par la Navbar dropdown */
