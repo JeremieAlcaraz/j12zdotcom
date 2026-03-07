@@ -69,7 +69,7 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
       `}</style>
 
       {/* ── Hero ──────────────────────────────────────────── */}
-      <section className="pt-12 pb-20 px-8 md:px-16 max-w-5xl mx-auto flex flex-col items-center text-center dc-fade-up">
+      <section className="pt-16 pb-20 px-8 md:px-16 max-w-5xl mx-auto flex flex-col items-center text-center dc-fade-up">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 backdrop-blur-md border border-white/50 text-slate-500 text-xs font-medium mb-12 shadow-sm">
           <Heart size={13} className="text-salmon-400" />
           <span>Pensé avec douceur</span>

@@ -1,6 +1,7 @@
 ---
 import '@/styles/index.css'
 import Seo from '@site/seo/Seo.astro'
+import Header from '@site/shell/Header.astro'
 import { ClientRouter } from 'astro:transitions'
 
 const { title, description, image } = Astro.props
@@ -29,6 +30,9 @@ const { title, description, image } = Astro.props
   </head>
 
   <body class="blog-new-page" style="background-color: #FDFCFB; color: #4A4A4A; margin: 0; padding: 0;">
+    <div class="sticky top-0 z-50">
+      <Header />
+    </div>
     <slot />
   </body>
 </html>
