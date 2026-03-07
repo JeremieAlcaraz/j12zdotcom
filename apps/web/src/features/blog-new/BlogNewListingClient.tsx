@@ -1,0 +1,216 @@
+import React, { useState, useEffect } from 'react'
+import { Clock, Calendar, ArrowRight, Heart } from 'lucide-react'
+
+export type ArticleItem = {
+  id: string
+  title: string
+  desc: string
+  img: string
+  date: string
+  time: string
+  category: string
+  href: string
+}
+
+const BlobBackground = () => (
+  <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+    <div
+      className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-skysoft-200/30 blur-[100px] mix-blend-multiply"
+      style={{ animation: 'dc-blob 15s infinite alternate ease-in-out' }}
+    />
+    <div
+      className="absolute top-[20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-salmon-200/25 blur-[100px] mix-blend-multiply"
+      style={{ animation: 'dc-blob 15s infinite alternate ease-in-out', animationDelay: '2s' }}
+    />
+    <div
+      className="absolute bottom-[-20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-amber-100/30 blur-[120px] mix-blend-multiply"
+      style={{ animation: 'dc-blob 15s infinite alternate ease-in-out', animationDelay: '4s' }}
+    />
+  </div>
+)
+
+export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ articles }) => {
+  const [activeFilter, setActiveFilter] = useState('Tous')
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const categories = ['Tous', ...Array.from(new Set(articles.map(a => a.category)))]
+
+  const featured = articles[0]
+  const filteredArticles = activeFilter === 'Tous'
+    ? articles.slice(1)
+    : articles.filter(a => a.category === activeFilter)
+
+  return (
+    <div className="relative min-h-screen pb-40 bg-[#FAFAFA]">
+      <BlobBackground />
+
+      <style>{`
+        @keyframes dc-blob {
+          0%   { transform: translate(0,0) scale(1); }
+          33%  { transform: translate(30px,-50px) scale(1.1); }
+          66%  { transform: translate(-20px,20px) scale(0.9); }
+          100% { transform: translate(0,0) scale(1); }
+        }
+        .dc-scrollbar-hide::-webkit-scrollbar { display: none; }
+        .dc-scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes dc-fade-up {
+          from { opacity: 0; transform: translateY(24px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .dc-fade-up {
+          animation: dc-fade-up 0.6s ease backwards;
+        }
+      `}</style>
+
+      {/* ── Hero ──────────────────────────────────────────── */}
+      <section className="pt-12 pb-20 px-8 md:px-16 max-w-5xl mx-auto flex flex-col items-center text-center dc-fade-up">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 backdrop-blur-md border border-white/50 text-slate-500 text-xs font-medium mb-12 shadow-sm">
+          <Heart size={13} className="text-salmon-400" />
+          <span>Pensé avec douceur</span>
+        </div>
+
+        <h1 className="font-serif text-6xl md:text-8xl text-slate-800 tracking-tight leading-[1.05] mb-8">
+          L'art de la <br />
+          <span className="italic font-light text-slate-400">lenteur numérique</span>
+        </h1>
+
+        <p className="text-lg text-slate-500 max-w-xl font-light leading-relaxed">
+          Une collection d'essais sur le design éthique, la pleine conscience et la création d'espaces virtuels qui respectent notre humanité.
+        </p>
+      </section>
+
+      {/* ── Article vedette ───────────────────────────────── */}
+      {activeFilter === 'Tous' && featured && (
+        <section className="max-w-7xl mx-auto px-8 md:px-16 xl:px-24 mb-28 dc-fade-up" style={{ animationDelay: '100ms' }}>
+          <a
+            href={featured.href}
+            className="group flex flex-col lg:flex-row gap-12 lg:gap-20 items-center"
+            style={{ textDecoration: 'none', color: 'inherit' }}
+          >
+            {/* Texte */}
+            <div className="flex-1 order-2 lg:order-1 space-y-7">
+              <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-skysoft-500">
+                <span>À la une</span>
+                <span className="w-8 h-px bg-skysoft-200 inline-block" />
+                <span className="text-slate-400">{featured.category}</span>
+              </div>
+              <h2 className="font-serif text-4xl md:text-5xl text-slate-800 leading-tight transition-colors duration-500 group-hover:text-skysoft-600">
+                {featured.title}
+              </h2>
+              <p className="text-xl text-slate-500 font-serif leading-relaxed">
+                {featured.desc}
+              </p>
+              <div className="flex items-center gap-6 text-sm text-slate-400">
+                <span className="flex items-center gap-2"><Calendar size={15} /> {featured.date}</span>
+                <span className="flex items-center gap-2"><Clock size={15} /> {featured.time}</span>
+              </div>
+              <div className="flex items-center gap-2 text-slate-800 font-bold transition-colors group-hover:text-salmon-500 pt-2">
+                Lire l'essai
+                <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-2" />
+              </div>
+            </div>
+
+            {/* Image */}
+            <div className="flex-1 order-1 lg:order-2 w-full">
+              <div className="relative aspect-[4/3] lg:aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-skysoft-100/40">
+                <img
+                  src={featured.img}
+                  alt={featured.title}
+                  className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/8 transition-colors duration-700" />
+              </div>
+            </div>
+          </a>
+        </section>
+      )}
+
+      {/* ── Barre de filtre sticky glassmorphique ─────────── */}
+      <div
+        className={`sticky top-24 z-30 flex justify-center mb-16 px-6 transition-all duration-500 ${
+          scrolled ? 'opacity-100 translate-y-0' : 'opacity-90 translate-y-1'
+        }`}
+      >
+        <div className="bg-white/70 backdrop-blur-xl p-1.5 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-white/50 flex gap-1 overflow-x-auto max-w-full dc-scrollbar-hide">
+          {categories.map(cat => (
+            <button
+              key={cat}
+              onClick={() => setActiveFilter(cat)}
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${
+                activeFilter === cat
+                  ? 'bg-slate-800 text-white shadow-md'
+                  : 'text-slate-500 hover:text-slate-800 hover:bg-white/60'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Grille décalée ───────────────────────────────── */}
+      <section className="max-w-5xl mx-auto px-6">
+        {filteredArticles.length === 0 ? (
+          <div className="text-center py-32 text-slate-400 font-serif italic text-xl">
+            Aucun article dans cette catégorie pour l'instant.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-20">
+            {filteredArticles.map((article, i) => (
+              <a
+                key={article.id}
+                href={article.href}
+                className={`group flex flex-col gap-5 dc-fade-up ${i % 2 === 1 ? 'md:mt-28' : ''}`}
+                style={{ textDecoration: 'none', color: 'inherit', animationDelay: `${(i % 4) * 80}ms` }}
+              >
+                {/* Image portrait */}
+                <div className="relative overflow-hidden rounded-[2rem] aspect-[4/5] bg-slate-100 shadow-sm">
+                  <img
+                    src={article.img}
+                    alt={article.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/4 transition-colors duration-500" />
+                  <div className="absolute top-5 left-5">
+                    <span className="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[0.65rem] font-bold tracking-widest uppercase text-slate-700 shadow-sm">
+                      {article.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Texte */}
+                <div className="px-1">
+                  <div className="flex items-center gap-2.5 text-xs text-slate-400 mb-2.5 font-medium uppercase tracking-wider">
+                    <span>{article.date}</span>
+                    <span className="w-1 h-1 rounded-full bg-slate-300 inline-block" />
+                    <span>{article.time}</span>
+                  </div>
+                  <h3 className="font-serif text-2xl text-slate-800 mb-2 leading-snug transition-colors duration-300 group-hover:text-skysoft-600">
+                    {article.title}
+                  </h3>
+                  <p className="text-slate-500 text-sm font-light leading-relaxed line-clamp-2">
+                    {article.desc}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* ── Footer doux ─────────────────────────────────── */}
+      <footer className="text-center mt-32 pb-8 text-xs text-slate-300 tracking-widest uppercase">
+        Fait avec soin · <span className="text-salmon-300">Jérémie Alcaraz</span>
+      </footer>
+    </div>
+  )
+}
+
+export default BlogNewListingClient
