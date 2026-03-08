@@ -272,7 +272,6 @@ import {
   Wind,
 } from 'lucide-react'
 
-
 const SLUG_TO_VIEW: Record<string, string> = {
   'art-douceur-numerique': 'article1',
   'minimalisme-chaleureux': 'article2',
@@ -364,14 +363,6 @@ const App: React.FC<AppProps> = ({ initialArticle }) => {
   return (
     <div className="selection:bg-salmon-100 selection:text-salmon-900 min-h-screen bg-white font-sans text-slate-600">
       <ReadingProgressBar />
-      <Navbar
-        onNavigate={view => {
-          setCurrentView(view)
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }}
-        currentView={currentView}
-      />
-
       <main className="mx-auto max-w-7xl px-6 pb-20 pt-32">
         <HighlightableArticle>{renderView()}</HighlightableArticle>
       </main>
@@ -383,4 +374,3 @@ const App: React.FC<AppProps> = ({ initialArticle }) => {
 }
 
 export default App
-
