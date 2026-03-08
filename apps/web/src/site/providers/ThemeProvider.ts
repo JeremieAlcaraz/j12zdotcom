@@ -9,7 +9,7 @@ const THEME_STORAGE_KEY = 'theme'
 
 // FONCTION UTILITAIRE : vérifie si le thème actuel est sombre
 // Lit l'attribut 'data-theme' sur l'élément <html>
-const isDark = () => document.documentElement.getAttribute('data-theme') === 'douceurDark'
+const isDark = () => document.documentElement.getAttribute('data-theme') === 'night'
 
 // ==========================================
 // FONCTION DE MISE À JOUR DU THÈME
@@ -18,8 +18,8 @@ const isDark = () => document.documentElement.getAttribute('data-theme') === 'do
 // APPLIQUE le thème (sombre ou clair) à la page
 const updateTheme = (isDarkValue: boolean) => {
   // CHANGE l'attribut data-theme sur <html> pour appliquer le thème
-  // 'douceurDark' ou 'douceurLight' (thèmes personnalisés)
-  document.documentElement.setAttribute('data-theme', isDarkValue ? 'douceurDark' : 'douceurLight')
+  // 'night' ou 'afternoon' (thèmes personnalisés)
+  document.documentElement.setAttribute('data-theme', isDarkValue ? 'night' : 'afternoon')
 
   // RÉCUPÈRE les éléments des icônes soleil et lune
   const sunIcon = document.getElementById('sun-icon')
@@ -87,7 +87,7 @@ export const toggleTheme = (event?: MouseEvent | KeyboardEvent) => {
     const newThemeIsDark = !isDark() // Inverse le thème actuel
     updateTheme(newThemeIsDark) // Applique le nouveau thème
     // SAUVEGARDE dans localStorage pour persistance
-    localStorage.setItem(THEME_STORAGE_KEY, newThemeIsDark ? 'douceurDark' : 'douceurLight')
+    localStorage.setItem(THEME_STORAGE_KEY, newThemeIsDark ? 'night' : 'afternoon')
     return
   }
 
@@ -124,7 +124,7 @@ export const toggleTheme = (event?: MouseEvent | KeyboardEvent) => {
     const newThemeIsDark = !isDark() // Inverse le thème
     updateTheme(newThemeIsDark) // Applique le changement
     // SAUVEGARDE le nouveau thème
-    localStorage.setItem(THEME_STORAGE_KEY, newThemeIsDark ? 'douceurDark' : 'douceurLight')
+    localStorage.setItem(THEME_STORAGE_KEY, newThemeIsDark ? 'night' : 'afternoon')
   })
 
   // ANIME la transition une fois qu'elle est prête
@@ -177,7 +177,7 @@ function initThemeButton() {
   // Force une vérification du localStorage au cas où
   const savedTheme = localStorage.getItem(THEME_STORAGE_KEY)
   if (savedTheme) {
-    const shouldBeDark = savedTheme === 'douceurDark'
+    const shouldBeDark = savedTheme === 'night'
     const currentIsDark = isDark()
 
     // Si le thème sauvegardé ne correspond pas au thème actuel, on corrige

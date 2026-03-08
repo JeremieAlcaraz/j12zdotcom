@@ -22,7 +22,7 @@
 /* ── Theme-aware tokens ─────────────────────────────────────────────────── */
 /* Card background: white in light, base-200 in dark */
 :root,
-[data-theme='douceurLight'] {
+[data-theme='afternoon'] {
   --event-page-bg: var(--color-base-100);
   --event-card-bg: var(--color-base-white);
   --event-replay-color: var(--ds-primary); /* pink in light */
@@ -38,7 +38,7 @@
   --event-join-btn-shadow: 0 10px 25px -12px rgba(17, 24, 39, 0.55);
 }
 
-[data-theme='douceurDark'] {
+[data-theme='night'] {
   --event-page-bg: var(--color-base-100);
   --event-card-bg: var(--color-base-200);
   --event-replay-color: var(--ds-accent); /* green in dark */

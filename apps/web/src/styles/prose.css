@@ -223,7 +223,7 @@
 }
 
 /* ── Dark mode ──────────────────────────────────────────────────────────────── */
-[data-theme="douceurDark"] .prose,
+[data-theme="night"] .prose,
 .dark .prose {
   --prose-body:    oklch(78% 0.018 55);
   --prose-heading: oklch(93% 0.010 55);
@@ -233,5 +233,5 @@
   --prose-pre-bg:  oklch(18% 0.015 55);
   --prose-pre-fg:  oklch(85% 0.010 55);
 }
-[data-theme="douceurDark"] .prose :where(blockquote),
+[data-theme="night"] .prose :where(blockquote),
 .dark .prose :where(blockquote) { background: oklch(22% 0.035 20); }

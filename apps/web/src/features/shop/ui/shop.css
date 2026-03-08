@@ -35,7 +35,7 @@ main:has(.shop-pastel-page) {
   background-color: var(--color-base-100) !important;
 }
 
-[data-theme='douceurDark'] .shop-pastel-shell {
+[data-theme='night'] .shop-pastel-shell {
   --shop-page-bg: var(--color-base-100);
   --shop-page-bg-muted: var(--color-base-100);
   --shop-surface-1: color-mix(in srgb, var(--ds-card-bg) 86%, black);
@@ -215,12 +215,12 @@ main:has(.shop-pastel-page) {
 /* === Product Card (new design) === */
 
 :root,
-[data-theme='douceurLight'] {
+[data-theme='afternoon'] {
   --shop-new-card-bg: var(--color-base-white);
   --shop-new-card-glow: none;
 }
 
-[data-theme='douceurDark'] {
+[data-theme='night'] {
   --shop-new-card-bg: var(--color-base-200);
   --shop-new-card-glow: 0 0 20px rgba(255, 255, 255, 0.08), 0 0 40px rgba(255, 255, 255, 0.04);
 }

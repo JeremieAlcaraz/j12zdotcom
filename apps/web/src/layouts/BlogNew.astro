@@ -21,7 +21,7 @@ const { title, description, image } = Astro.props
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.setAttribute(
           'data-theme',
-          (saved ? saved === 'douceurDark' : prefersDark) ? 'douceurDark' : 'douceurLight'
+          (saved ? saved === 'night' : prefersDark) ? 'night' : 'afternoon'
         )
       }
       initTheme()
