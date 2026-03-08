@@ -27,6 +27,9 @@
 /* Scan des composants blog-new (couleurs salmon/skysoft/cream) */
 @source '../features/blog-new/**/*.{tsx,ts}';
 
+/* Scan des articles MDX du content collection */
+@source '../content/**/*.{md,mdx}';
+
 /* Safelist for dynamic DaisyUI classes */
 @source inline('loading-{spinner,dots,ring,ball,bars,infinity}');
 @source inline('loading-{xs,sm,md,lg,xl}');

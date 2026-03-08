@@ -112,70 +112,14 @@ type BadgeColor = 'salmon' | 'sky'
     description={post?.data.description ?? post?.data.excerpt ?? ''}
     image={post?.data.image}
   >
-    <div class="article-root">
-      <!-- HEADER éditorial — fidèle au style blog-new SPA -->
-      <header class="article-header">
-
-        <!-- Badges themes -->
-        {post?.data.themes && post.data.themes.length > 0 && (
-          <div class="article-badges">
-            {post.data.themes.slice(0, 2).map((theme, i) => (
-              <span class={`article-badge article-badge--${BADGE_COLORS[i % 2]}`}>
-                {THEME_LABELS[theme] ?? theme}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <!-- Titre -->
-        <h1 class="article-title">{post?.data.title}</h1>
-
-        <!-- Byline : auteur + date + readingTime -->
-        <div class="article-byline">
-          <div class="byline-author">
-            <img
-              src={`https://picsum.photos/seed/${post?.id ?? 'author'}/100/100?grayscale`}
-              alt={post?.data.author ?? 'Auteur'}
-              class="byline-avatar"
-            />
-            <span class="byline-name">{post?.data.author ?? 'Jérémie Alcaraz'}</span>
-          </div>
-          <div class="byline-meta">
-            <time>{formatDate(post?.data.publishedAt ?? post?.data.date)}</time>
-            {post?.data.readingTime && (
-              <>
-                <span class="byline-dot">·</span>
-                <span>{post.data.readingTime} de lecture</span>
-              </>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <!-- Cover image -->
-      {post && (
-        <div class="article-cover">
-          <img src={resolvePostImage(post.id, post.data.image)} alt={post.data.title} />
-          <div class="article-cover-overlay"></div>
-        </div>
-      )}
-
-      <!-- Excerpt en lead -->
-      {post?.data.excerpt && (
-        <p class="article-lead">{post.data.excerpt}</p>
-      )}
-
-      <!-- Corps MDX -->
-      <div class="prose article-prose">
+    <main class="mx-auto max-w-7xl px-6 pb-20 pt-32">
+      <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
         {Content && <Content components={components} />}
-      </div>
-
-      <footer class="article-footer">
-        <a href="/blog-new" class="back-link">← Retour aux articles</a>
-      </footer>
-    </div>
+      </article>
+    </main>
   </BlogNewLayout>
 )}
+
 
 <style>
   /* ── Layout racine ───────────────────────────────────────────────────────── */
