@@ -226,7 +226,12 @@ main:has(.shop-pastel-page) {
 }
 
 .shop-new-card {
-  --_padding: 16px;
+  /* φ spacing scale: φ⁻² = 0.382 / φ⁻¹ = 0.618 / φ⁰ = 1 / φ¹ = 1.618 */
+  --φ:  1.618;
+  --φ½: 0.618;
+  --φ²: 0.382;
+
+  --_padding: 1rem;           /* φ⁰ */
   --_radius: 40px;
   --_inner-radius: calc(var(--_radius) - var(--_padding));
   --_category-radius: 16px;
@@ -235,8 +240,8 @@ main:has(.shop-pastel-page) {
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
-  row-gap: 0.25lh;
-  column-gap: 1rem;
+  row-gap: 0.618rem;          /* φ⁻¹ — espace uniforme entre les lignes */
+  column-gap: 1rem;           /* φ⁰ */
   padding: var(--_padding);
   border-radius: var(--_radius);
   box-shadow:
@@ -273,18 +278,18 @@ main:has(.shop-pastel-page) {
   position: relative;
   align-content: center;
   min-height: calc(var(--_category-radius) * 2);
-  padding-block: 1em;
-  padding-inline: 1.5em;
   border-end-end-radius: var(--_category-radius);
   background-color: var(--card-background);
   filter: drop-shadow(6px 6px 3px oklch(from black l c h / 15%));
   max-inline-size: calc(100% - (var(--_category-radius) + var(--_inner-radius)));
   margin: 0;
-  font-size: 0.85rem;
+  padding-block: 0.618em;     /* φ⁻¹ */
+  padding-inline: 1em;        /* φ⁰  — ratio inline/block = φ */
+  font-size: 0.764rem;        /* φ⁻¹ × 1.236 ≈ 0.764, taille harmonieuse */
   font-weight: 700;
   color: var(--ds-primary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.0618em;   /* φ⁻¹ × 0.1 */
 }
 
 .shop-new-card__category::before,
@@ -315,20 +320,21 @@ main:has(.shop-pastel-page) {
 .shop-new-card__heading {
   grid-column: 1;
   grid-row: 2;
-  align-self: center;
-  padding-block: 0.5rem;
-  font-size: clamp(1rem, 2vw, 1.5rem);
+  align-self: start;
+  padding-block: 0.382rem;    /* φ⁻² */
+  font-size: clamp(1rem, 1.618vw, 1.272rem); /* φ viewport unit, max = √φ */
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.272;         /* √φ — harmonie ligne/corps */
+  min-height: 2lh;            /* réserve 2 lignes sur toutes les cards */
 }
 
 /* Price: row 2, col 2 */
 .shop-new-card__price {
   grid-column: 2;
   grid-row: 2;
-  place-self: center end;
-  padding-block: 0.5em;
-  padding-inline: 1em;
+  place-self: start end;
+  padding-block: 0.618em;     /* φ⁻¹ */
+  padding-inline: 1em;        /* φ⁰  — ratio φ */
   border-radius: calc(infinity * 1px);
   background-color: var(--ds-primary);
   color: var(--ds-primary-content);
@@ -354,17 +360,19 @@ main:has(.shop-pastel-page) {
   grid-column: 1 / -1;
   grid-row: 4;
   list-style: none;
-  padding: 0.5rem 0;
+  padding: 0.382rem 0;        /* φ⁻² vertical */
   margin: 0;
   min-height: 2rem;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-wrap: nowrap;          /* toujours sur 1 ligne */
+  overflow: hidden;
+  mask-image: linear-gradient(to right, black 85%, transparent 100%); /* fade si débord */
+  gap: 0.382rem;              /* φ⁻² entre les tags */
 }
 
 .shop-new-card__tag {
-  padding-block: 0.35em;
-  padding-inline: 0.9em;
+  padding-block: 0.382em;     /* φ⁻² */
+  padding-inline: 0.618em;    /* φ⁻¹ — ratio φ */
   border-radius: calc(infinity * 1px);
   background-color: color-mix(in srgb, var(--ds-secondary) 15%, transparent);
   color: var(--ds-secondary-content);
@@ -384,7 +392,7 @@ main:has(.shop-pastel-page) {
   justify-content: center;
   align-items: center;
   gap: 0.5ch;
-  padding: 0.85em 1.25em;
+  padding: 0.618em 1em;       /* φ⁻¹ / φ⁰ — ratio φ */
   border: 1px solid transparent;
   border-radius: calc(infinity * 1px);
   background-color: var(--ds-primary);

@@ -55,7 +55,7 @@ function getTags(product: ShopProduct): string[] {
     if (label && !tags.includes(label)) tags.push(label)
   }
 
-  return tags.slice(0, 4)
+  return tags.slice(0, 3)
 }
 
 export type ProductCardProps = {
