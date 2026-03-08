@@ -235,3 +235,20 @@
 }
 [data-theme="night"] .prose :where(blockquote),
 .dark .prose :where(blockquote) { background: oklch(22% 0.035 20); }
+
+/* ── Morning theme ──────────────────────────────────────────────────────────── */
+[data-theme="morning"] .prose {
+  --prose-body:       oklch(35% 0.022 55);   /* brun chaud lisible sur cream */
+  --prose-heading:    oklch(22% 0.018 55);   /* brun très foncé pour contraste */
+  --prose-muted:      oklch(55% 0.016 55);   /* brun moyen pour textes secondaires */
+  --prose-link:       #FF9AA2;               /* salmon-300 — signature blog-new */
+  --prose-link-hover: #FF7D88;               /* salmon-400 au hover */
+  --prose-border:     #EFEBE9;               /* cream-200 */
+  --prose-code-bg:    #FFF0F1;               /* salmon-100 très pâle */
+  --prose-code-fg:    #E05E6A;               /* salmon-500 pour le code */
+  --prose-pre-bg:     oklch(28% 0.018 55);   /* fond sombre chaud pour pre */
+  --prose-pre-fg:     oklch(92% 0.008 68);   /* texte clair chaud */
+}
+[data-theme="morning"] .prose :where(blockquote) {
+  background: #FFF8F8;                       /* salmon-50 pour les citations */
+}
