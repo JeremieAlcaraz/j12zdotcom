@@ -103,6 +103,7 @@ type BadgeColor = 'salmon' | 'sky'
   <BlogNewLayout
     title="Douceur & Code — Article"
     description="Explorez des articles sur le numérique doux, la créativité et l'art de vivre."
+    isArticle={true}
   >
     <BlogNewApp initialArticle={slug} client:only="react" />
   </BlogNewLayout>
@@ -111,8 +112,9 @@ type BadgeColor = 'salmon' | 'sky'
     title={post?.data.title ?? ''}
     description={post?.data.description ?? post?.data.excerpt ?? ''}
     image={post?.data.image}
+    isArticle={true}
   >
-    <main class="mx-auto max-w-3xl px-6 pb-20 pt-32">
+    <main class="mx-auto max-w-3xl px-6 pb-20 pt-[2.618rem]">
       <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
         {Content && <Content components={components} />}
       </article>

@@ -363,7 +363,7 @@ const App: React.FC<AppProps> = ({ initialArticle }) => {
   return (
     <div className="selection:bg-salmon-100 selection:text-salmon-900 min-h-screen bg-white font-sans text-slate-600">
       <ReadingProgressBar />
-      <main className="mx-auto max-w-7xl px-6 pb-20 pt-32">
+      <main className="mx-auto max-w-7xl px-6 pb-20 pt-[2.618rem]">
         <HighlightableArticle>{renderView()}</HighlightableArticle>
       </main>
 

@@ -13,7 +13,7 @@
 /* ── Tokens locaux ──────────────────────────────────────────────────────────── */
 .prose {
   --prose-body:       oklch(38% 0.025 55);
-  --prose-heading:    oklch(20% 0.020 55);
+  --prose-heading:    #1e293b; /* slate-800 — correspond aux className des articles TSX */
   --prose-muted:      oklch(58% 0.018 55);
   --prose-link:       #FF9AA2;
   --prose-link-hover: #FF7D88;
@@ -23,13 +23,14 @@
   --prose-pre-bg:     #1e293b;
   --prose-pre-fg:     #e2e8f0;
   --prose-φ:          1.618;
-  --prose-φ2:         2.618;
-  --prose-φ½:         0.618;
+  --prose-φ2:         1.618; /* section break = 1 golden ratio basé sur prose-fs */
+  --prose-φ½:         0.5;   /* paragraphes consécutifs serrés */
+  --prose-fs:         1rem; /* 20px sur pages article (html=20px), 16px ailleurs */
 
   max-width: 68ch;
   color: var(--prose-body);
   font-family: 'Nunito', 'Inter', sans-serif;
-  font-size: 1.0625rem;
+  font-size: var(--prose-fs);
   line-height: var(--prose-φ);
 }
 
@@ -47,11 +48,11 @@
   margin-top: calc(1em * var(--prose-φ)); /* 1.618em */
 }
 
-/* Avant h2 — grande pause de section */
-.prose > h2 { margin-top: calc(1em * var(--prose-φ2)); } /* 2.618em */
+/* Avant h2 — pause de section ancrée sur prose-fs, pas sur h2 font-size */
+.prose > h2 { margin-top: calc(var(--prose-φ2) * var(--prose-fs)); } /* 1.618 × 1.25rem = ~32px */
 
 /* Avant h3 — pause moyenne */
-.prose > h3 { margin-top: 2em; }
+.prose > h3 { margin-top: calc(var(--prose-fs) * 1.5); }
 
 /* Avant h4 */
 .prose > h4 { margin-top: calc(1em * var(--prose-φ)); } /* 1.618em */
@@ -73,10 +74,10 @@
   line-height: 1.2;
 }
 
-.prose :where(h1) { font-size: clamp(2rem,    5vw, 3.25rem); }
-.prose :where(h2) { font-size: clamp(1.5rem,  3vw, 1.875rem); }
-.prose :where(h3) { font-size: clamp(1.25rem, 2vw, 1.5rem);  }
-.prose :where(h4) { font-size: 1.125rem; letter-spacing: -0.01em; }
+.prose :where(h1) { font-size: clamp(2em,    5vw, 3.25em); }
+.prose :where(h2) { font-size: clamp(1.5em,  3vw, 1.875em); }
+.prose :where(h3) { font-size: clamp(1.25em, 2vw, 1.5em);  }
+.prose :where(h4) { font-size: 1.125em; letter-spacing: -0.01em; }
 
 /* ── Paragraphes ────────────────────────────────────────────────────────────── */
 .prose :where(p) {

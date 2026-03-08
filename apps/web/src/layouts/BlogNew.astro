@@ -4,7 +4,7 @@ import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
 import { ClientRouter } from 'astro:transitions'
 
-const { title, description, image } = Astro.props
+const { title, description, image, isArticle = false } = Astro.props
 ---
 
 <!doctype html>
@@ -28,8 +28,8 @@ const { title, description, image } = Astro.props
     </script>
   </head>
 
-  <body class="blog-new-page" style="background-color: #FDFCFB; color: #4A4A4A; margin: 0; padding: 0;">
-    <div class="sticky top-0 z-50">
+  <body class={`blog-new-page${isArticle ? ' blog-new-article' : ''}`} style="background-color: #FDFCFB; color: #4A4A4A; margin: 0; padding: 0;">
+    <div class="sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
       <Header />
     </div>
     <slot />
@@ -37,9 +37,9 @@ const { title, description, image } = Astro.props
 </html>
 
 <style is:global>
-  /* 125% density : 18px base → tous les rem du SPA scalent (fonts, spacings, paddings) */
-  html:has(body.blog-new-page) {
-    font-size: 18px;
+  /* 125% density sur les pages article uniquement — scale tous les rem (max-w, pt, text, etc.) */
+  html:has(body.blog-new-article) {
+    font-size: 20px;
   }
 
   body.blog-new-page {
