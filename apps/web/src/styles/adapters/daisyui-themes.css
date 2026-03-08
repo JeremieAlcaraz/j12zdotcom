@@ -1,5 +1,5 @@
 @plugin "daisyui/theme" {
-  name: 'douceurLight';
+  name: 'afternoon';
   default: true;
   prefersdark: false;
   color-scheme: light;
