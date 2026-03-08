@@ -42,7 +42,8 @@ export async function getStaticPaths() {
   const posts = await getSinglePage('articles')
 
   const inspoSlugs = new Set([
-    'art-douceur-numerique', 'minimalisme-chaleureux', 'design-ethique',
+    // 'art-douceur-numerique', — migré en MDX ✅
+    'minimalisme-chaleureux', 'design-ethique',
     'architecture-invisible', 'organisation-organique', 'ecosysteme-creatif',
     'rituels-ancrages', 'architecture-sereine', 'cartographie-systemes',
     'resilience-douce', 'synesthesie-digitale', 'inertie-creative',
@@ -84,6 +85,18 @@ function resolvePostImage(slug: string, image: string | undefined) {
   if (image && image !== '/img_opt/image-placeholder.png') return image
   return `https://picsum.photos/seed/blog-new-${slug}/1600/900`
 }
+
+const THEME_LABELS: Record<string, string> = {
+  creativite: 'Créativité', numerique: 'Numérique', 'prendre-soin': 'Prendre soin',
+  productivite: 'Productivité', notion: 'Notion', automatisation: 'Automatisation',
+  ai: 'IA', organisation: 'Organisation', freelance: 'Freelance', sante: 'Santé',
+  design: 'Design', systemes: 'Systèmes', lenteur: 'Lenteur',
+  pensee: 'Pensée', rituels: 'Rituels', outils: 'Outils',
+}
+
+// Alterne salmon / sky pour les badges selon l'index
+const BADGE_COLORS = ['salmon', 'sky', 'salmon', 'sky'] as const
+type BadgeColor = 'salmon' | 'sky'
 ---
 
 {type === 'inspiration' ? (
@@ -100,28 +113,59 @@ function resolvePostImage(slug: string, image: string | undefined) {
     image={post?.data.image}
   >
     <div class="article-root">
+      <!-- HEADER éditorial — fidèle au style blog-new SPA -->
       <header class="article-header">
-        {post && (
-          <div class="article-cover">
-            <img src={resolvePostImage(post.id, post.data.image)} alt="" />
+
+        <!-- Badges themes -->
+        {post?.data.themes && post.data.themes.length > 0 && (
+          <div class="article-badges">
+            {post.data.themes.slice(0, 2).map((theme, i) => (
+              <span class={`article-badge article-badge--${BADGE_COLORS[i % 2]}`}>
+                {THEME_LABELS[theme] ?? theme}
+              </span>
+            ))}
           </div>
         )}
-        <div class="article-meta-top">
-          {post?.data.themes?.[0] && (
-            <span class="article-tag">{post.data.themes[0]}</span>
-          )}
-        </div>
+
+        <!-- Titre -->
         <h1 class="article-title">{post?.data.title}</h1>
-        {post?.data.excerpt && (
-          <p class="article-excerpt">{post.data.excerpt}</p>
-        )}
+
+        <!-- Byline : auteur + date + readingTime -->
         <div class="article-byline">
-          <span>{post?.data.author ?? 'Jérémie Alcaraz'}</span>
-          <span class="byline-dot">·</span>
-          <time>{formatDate(post?.data.publishedAt ?? post?.data.date)}</time>
+          <div class="byline-author">
+            <img
+              src={`https://picsum.photos/seed/${post?.id ?? 'author'}/100/100?grayscale`}
+              alt={post?.data.author ?? 'Auteur'}
+              class="byline-avatar"
+            />
+            <span class="byline-name">{post?.data.author ?? 'Jérémie Alcaraz'}</span>
+          </div>
+          <div class="byline-meta">
+            <time>{formatDate(post?.data.publishedAt ?? post?.data.date)}</time>
+            {post?.data.readingTime && (
+              <>
+                <span class="byline-dot">·</span>
+                <span>{post.data.readingTime} de lecture</span>
+              </>
+            )}
+          </div>
         </div>
       </header>
 
+      <!-- Cover image -->
+      {post && (
+        <div class="article-cover">
+          <img src={resolvePostImage(post.id, post.data.image)} alt={post.data.title} />
+          <div class="article-cover-overlay"></div>
+        </div>
+      )}
+
+      <!-- Excerpt en lead -->
+      {post?.data.excerpt && (
+        <p class="article-lead">{post.data.excerpt}</p>
+      )}
+
+      <!-- Corps MDX -->
       <div class="prose article-prose">
         {Content && <Content components={components} />}
       </div>
@@ -134,77 +178,144 @@ function resolvePostImage(slug: string, image: string | undefined) {
 )}
 
 <style>
+  /* ── Layout racine ───────────────────────────────────────────────────────── */
   .article-root {
-    max-width: 760px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 2.5rem 1.5rem 6rem;
+    padding: 3rem 1.5rem 6rem;
   }
 
+  /* ── Header éditorial centré ─────────────────────────────────────────────── */
+  .article-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  /* Badges */
+  .article-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .article-badge {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .article-badge--salmon {
+    background: rgba(255,154,162,0.12);
+    color: #FF9AA2;
+    border: 1px solid rgba(255,154,162,0.28);
+  }
+
+  .article-badge--sky {
+    background: rgba(149,219,196,0.12);
+    color: #75BBA8;
+    border: 1px solid rgba(149,219,196,0.28);
+  }
+
+  /* Titre */
+  .article-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: #2D2D2D;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 2rem;
+  }
+
+  /* Byline */
+  .article-byline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: #B8A9AB;
+    letter-spacing: 0.03em;
+  }
+
+  @media (min-width: 640px) {
+    .article-byline { flex-direction: row; justify-content: center; gap: 1.5rem; }
+  }
+
+  .byline-author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .byline-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    border: 1.5px solid #fff;
+    object-fit: cover;
+  }
+
+  .byline-name {
+    font-weight: 600;
+    color: #6B6068;
+  }
+
+  .byline-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .byline-dot { opacity: 0.4; }
+
+  /* ── Cover image ─────────────────────────────────────────────────────────── */
   .article-cover {
-    border-radius: 1.5rem;
+    position: relative;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    aspect-ratio: 16 / 7;
-    margin-bottom: 2.5rem;
+    border-radius: 3rem;
+    margin-bottom: 4rem;
+    box-shadow: 0 24px 60px -12px rgba(14,46,78,0.18);
   }
 
   .article-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 1.5s ease-in-out;
   }
 
-  .article-meta-top {
-    margin-bottom: 1rem;
+  .article-cover:hover img { transform: scale(1.03); }
+
+  .article-cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.15), transparent);
   }
 
-  .article-tag {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.65rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: rgba(255,154,162,0.12);
-    color: #FF9AA2;
-    border: 1px solid rgba(255,154,162,0.25);
-  }
-
-  .article-title {
+  /* ── Excerpt lead ────────────────────────────────────────────────────────── */
+  .article-lead {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    font-weight: 700;
-    color: #2D2D2D;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin: 0 0 1rem;
-  }
-
-  .article-excerpt {
-    font-size: 1.1rem;
-    color: #9CA3AF;
-    line-height: 1.65;
-    margin-bottom: 1.5rem;
-  }
-
-  .article-byline {
-    font-size: 0.8rem;
-    color: #C4B5B7;
-    letter-spacing: 0.04em;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    color: #8A8087;
+    line-height: 1.7;
+    font-style: italic;
     margin-bottom: 3rem;
-    padding-bottom: 2rem;
+    padding-bottom: 2.5rem;
     border-bottom: 1px solid #F0ECEB;
   }
 
-  .byline-dot { opacity: 0.4; }
+  /* ── Prose ───────────────────────────────────────────────────────────────── */
+  .article-prose { max-width: none; }
 
-  .article-prose {
-    max-width: none;
-  }
-
+  /* ── Footer ──────────────────────────────────────────────────────────────── */
   .article-footer {
     margin-top: 4rem;
     padding-top: 2rem;
@@ -220,7 +331,5 @@ function resolvePostImage(slug: string, image: string | undefined) {
     transition: color 150ms ease;
   }
 
-  .back-link:hover {
-    color: #FF7D88;
-  }
+  .back-link:hover { color: #FF7D88; }
 </style>
