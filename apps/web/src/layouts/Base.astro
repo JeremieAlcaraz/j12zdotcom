@@ -93,20 +93,14 @@ const contentContainerClass =
 
     <script is:inline>
       function initTheme() {
-        const THEME_STORAGE_KEY = 'theme'
-        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY)
+        const VALID_THEMES = ['morning', 'afternoon', 'night']
+        const saved = localStorage.getItem('theme')
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const initialThemeIsDark = savedTheme ? savedTheme === 'night' : prefersDark
-        document.documentElement.setAttribute(
-          'data-theme',
-          initialThemeIsDark ? 'night' : 'afternoon'
-        )
+        const theme = VALID_THEMES.includes(saved) ? saved : (prefersDark ? 'night' : 'afternoon')
+        document.documentElement.setAttribute('data-theme', theme)
       }
 
-      // Initialisation au chargement
       initTheme()
-
-      // Réinitialisation après chaque navigation ViewTransition
       document.addEventListener('astro:after-swap', initTheme)
     </script>
 
