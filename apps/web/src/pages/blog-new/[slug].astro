@@ -9,6 +9,7 @@ import Notice from '@shared/shortcodes/Notice.shortcode.astro'
 import PodcastPlayer from '@shared/shortcodes/PodcastPlayer.shortcode.astro'
 import Video from '@shared/shortcodes/Video.shortcode.astro'
 import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
+import * as BlogNewComponents from '@/features/blog-new/components/mdx-components'
 
 const INSPIRATION_SLUGS = [
   'art-douceur-numerique',
@@ -72,7 +73,7 @@ const { type, post, slug } = Astro.props
 
 const rendered = type === 'mdx' && post ? await render(post) : null
 const Content = rendered?.Content
-const components = { Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
+const components = { ...BlogNewComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
 
 function formatDate(d: Date | string | undefined) {
   if (!d) return ''
