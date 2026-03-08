@@ -98,21 +98,47 @@ const { links = defaultLinks } = Astro.props
     <!-- BOUTON RECHERCHE -->
     <SearchModal client:load />
 
-    <!-- BOUTON DE CHANGEMENT DE THÈME -->
-    <!-- btn-circle = bouton rond, id pour le ciblage JavaScript -->
-    <button id="theme-toggle" class="btn btn-ghost btn-circle">
-      <!-- ICÔNE SOLEIL (thème clair) -->
-      <Icon name="sun" id="sun-icon" size={20} class="inline-block" title="Activer le mode clair" />
+    <!-- CONTRÔLE THÈME : icône cycle + dropdown sélecteur -->
+    <div class="flex items-center">
+      <!-- Bouton cycle (morning → afternoon → night → morning) -->
+      <button id="theme-toggle" class="btn btn-ghost btn-circle">
+        <Icon name="sun" id="sun-icon" size={20} class="inline-block" title="Cycle de thème" />
+        <Icon name="moon" id="moon-icon" size={20} class="inline-block hidden" title="Cycle de thème" />
+      </button>
 
-      <!-- ICÔNE LUNE (thème sombre) -->
-      <Icon
-        name="moon"
-        id="moon-icon"
-        size={20}
-        class="inline-block hidden"
-        title="Activer le mode sombre"
-      />
-    </button>
+      <!-- Dropdown sélecteur — pattern DaisyUI identique aux nav dropdowns -->
+      <div class="dropdown dropdown-end">
+        <label tabindex="0" id="theme-picker-btn" class="btn btn-ghost btn-circle btn-sm opacity-60 hover:opacity-100" title="Choisir le thème" aria-label="Choisir le thème">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </label>
+        <ul
+          tabindex="0"
+          class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[100] mt-2 w-44 p-2 shadow-lg border border-base-300"
+        >
+          <li>
+            <button id="theme-opt-morning" class="flex items-center gap-2 w-full text-left theme-option" data-theme-value="morning">
+              <span>🌅</span>
+              <span>Morning</span>
+            </button>
+          </li>
+          <li>
+            <button id="theme-opt-afternoon" class="flex items-center gap-2 w-full text-left theme-option" data-theme-value="afternoon">
+              <span>☀️</span>
+              <span>Afternoon</span>
+            </button>
+          </li>
+          <li>
+            <button id="theme-opt-night" class="flex items-center gap-2 w-full text-left theme-option" data-theme-value="night">
+              <span>🌙</span>
+              <span>Night</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
 
     <!-- MENU MOBILE (hamburger menu) -->
     <!-- dropdown-end = alignement à droite, lg:hidden = caché sur grands écrans -->
@@ -209,6 +235,51 @@ const { links = defaultLinks } = Astro.props
 <script>
   import '@site/providers/ThemeProvider'
   import '@site/config/shortcuts'
+</script>
+
+<script>
+  import { setTheme, currentTheme } from '@site/providers/ThemeProvider'
+  import type { Theme } from '@site/providers/ThemeProvider'
+
+  function initThemeDropdown() {
+    const options = document.querySelectorAll<HTMLButtonElement>('.theme-option')
+    if (!options.length) return
+
+    // Surligne l'option active
+    function updateActiveOption() {
+      const active = currentTheme()
+      options.forEach(btn => {
+        const isActive = btn.dataset.themeValue === active
+        btn.classList.toggle('bg-base-200', isActive)
+        btn.classList.toggle('font-semibold', isActive)
+      })
+    }
+
+    options.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const theme = btn.dataset.themeValue as Theme
+        if (theme) {
+          setTheme(theme, e as MouseEvent)
+          updateActiveOption()
+          // Ferme le dropdown après sélection
+          const dropdown = btn.closest('.dropdown')
+          if (dropdown) (dropdown as HTMLElement).blur()
+          document.querySelectorAll('.dropdown').forEach(d => {
+            const label = d.querySelector('label[tabindex]') as HTMLElement | null
+            if (label) label.blur()
+          })
+        }
+      })
+    })
+
+    updateActiveOption()
+  }
+
+  // Init au chargement et après chaque navigation Astro
+  document.addEventListener('DOMContentLoaded', initThemeDropdown)
+  document.addEventListener('astro:after-swap', initThemeDropdown)
+  document.addEventListener('astro:page-load', initThemeDropdown)
+  if (document.readyState !== 'loading') initThemeDropdown()
 </script>
 
 <script>
