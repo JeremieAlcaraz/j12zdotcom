@@ -1,8 +1,8 @@
 import React from 'react'
-import { SoftBadge, MoodDivider } from '../components/AtomComponents'
-import { AuthorBio } from '../components/BlockComponents'
-import { ScrollProgressCircular } from '../components/NewInteractiveComponents'
-import { AttentionBattery, FocusBubble, DigitalSunset, ScrollOdometer, MindfulBreathing } from '../components/EcologyComponents'
+import { SoftBadge, MoodDivider } from '../../components/AtomComponents'
+import { AuthorBio } from '../../components/BlockComponents'
+import { ScrollProgressCircular } from '../../components/NewInteractiveComponents'
+import { AttentionBattery, FocusBubble, DigitalSunset, ScrollOdometer, MindfulBreathing } from '../../components/EcologyComponents'
 import { Calendar, Clock, Leaf, ArrowRight } from 'lucide-react'
 
 interface Props { onReadNext: () => void }

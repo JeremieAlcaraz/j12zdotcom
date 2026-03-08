@@ -1,5 +1,5 @@
 import React from 'react'
-import { PomodoroPetals, PerspectiveGlass, UnsubSwipe, ExpectationBalloon, EmpathyTranslator } from '../components/ExtraTools'
+import { PomodoroPetals, PerspectiveGlass, UnsubSwipe, ExpectationBalloon, EmpathyTranslator } from '../../components/ExtraTools'
 
 interface Props { onReadNext: () => void }
 

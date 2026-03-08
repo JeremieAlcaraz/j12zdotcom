@@ -1,8 +1,8 @@
 import React from 'react'
-import { SoftBadge, MoodDivider } from '../components/AtomComponents'
-import { AuthorBio } from '../components/BlockComponents'
-import { ScrollProgressCircular } from '../components/NewInteractiveComponents'
-import { DigitalComposter, SleepWave, NotificationSieve, UnfollowScale, GratitudeSky } from '../components/EvenMoreTools'
+import { SoftBadge, MoodDivider } from '../../components/AtomComponents'
+import { AuthorBio } from '../../components/BlockComponents'
+import { ScrollProgressCircular } from '../../components/NewInteractiveComponents'
+import { DigitalComposter, SleepWave, NotificationSieve, UnfollowScale, GratitudeSky } from '../../components/EvenMoreTools'
 import { Calendar, Clock, Droplets, ArrowRight } from 'lucide-react'
 
 interface Props { onReadNext: () => void }

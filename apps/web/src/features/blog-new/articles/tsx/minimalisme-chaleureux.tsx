@@ -8,7 +8,7 @@ import {
   MagneticButton,
   TiltCard,
   WaveDivider,
-} from '../components/NewInteractiveComponents'
+} from '../../components/NewInteractiveComponents'
 
 interface Props {
   onReadNext: () => void

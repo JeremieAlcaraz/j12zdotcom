@@ -1,5 +1,5 @@
 import React from 'react'
-import { WorryShredder, ParetoProgressBar, RealityCheckGrid, SilencePlayer, SocialBattery } from '../components/MoreTools'
+import { WorryShredder, ParetoProgressBar, RealityCheckGrid, SilencePlayer, SocialBattery } from '../../components/MoreTools'
 
 interface Props { onReadNext: () => void }
 

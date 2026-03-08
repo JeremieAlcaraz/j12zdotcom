@@ -1,5 +1,5 @@
 import React from 'react'
-import { SlowStartButton, RiverFlowKanban, BenefitSlider, MicroStepLadder, DecisionFunnel } from '../components/MomentumComponents'
+import { SlowStartButton, RiverFlowKanban, BenefitSlider, MicroStepLadder, DecisionFunnel } from '../../components/MomentumComponents'
 
 interface Props { onReadNext: () => void }
 

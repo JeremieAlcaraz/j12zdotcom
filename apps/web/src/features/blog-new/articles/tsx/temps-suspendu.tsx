@@ -1,8 +1,8 @@
 import React from 'react'
-import { SoftBadge, MoodDivider } from '../components/AtomComponents'
-import { AuthorBio } from '../components/BlockComponents'
-import { ScrollProgressCircular } from '../components/NewInteractiveComponents'
-import { HourglassLoader, PatienceButton, MemoryFader, SlowRevealImage, TimeCapsule } from '../components/TimeComponents'
+import { SoftBadge, MoodDivider } from '../../components/AtomComponents'
+import { AuthorBio } from '../../components/BlockComponents'
+import { ScrollProgressCircular } from '../../components/NewInteractiveComponents'
+import { HourglassLoader, PatienceButton, MemoryFader, SlowRevealImage, TimeCapsule } from '../../components/TimeComponents'
 import { Calendar, Clock, ArrowRight } from 'lucide-react'
 
 interface Props { onReadNext: () => void }

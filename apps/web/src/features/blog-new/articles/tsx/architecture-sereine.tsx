@@ -3,7 +3,7 @@ import {
   FoundationBricks, ServiceMenuCard, BlueprintMap, ToolboxTray,
   IncomeStreamFountain, ClientPathGame, ArchiveDrawer, MoodBoardCollage,
   MaintenanceLog, KeyRingAccess,
-} from '../components/ArchitectureComponents'
+} from '../../components/ArchitectureComponents'
 
 interface Props { onReadNext: () => void }
 

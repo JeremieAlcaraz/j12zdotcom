@@ -5,7 +5,7 @@ import {
   DigitalGardenPlant,
   PatternTransformer,
   TimeWellSpentGauge,
-} from '../components/EthicalComponents'
+} from '../../components/EthicalComponents'
 
 interface Props { onReadNext: () => void }
 

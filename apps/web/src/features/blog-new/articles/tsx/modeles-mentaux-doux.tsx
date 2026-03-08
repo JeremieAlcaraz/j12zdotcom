@@ -1,5 +1,5 @@
 import React from 'react'
-import { DoubleDiamondProcess, SwissCheeseModel, ImpactEffortPlot, MindsetFlipper, CommitmentStamp } from '../components/LearningComponents'
+import { DoubleDiamondProcess, SwissCheeseModel, ImpactEffortPlot, MindsetFlipper, CommitmentStamp } from '../../components/LearningComponents'
 
 interface Props { onReadNext: () => void }
 

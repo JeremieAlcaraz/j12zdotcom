@@ -2,10 +2,10 @@ import React from 'react'
 import {
   SalamiSlicer, NoGenerator, EisenhowerMatrix, Flywheel, BrainDump,
   InputOutputScale, FiveWhysExcavator, ForgettingCurve, PromiseJar, DecisionTree,
-} from '../components/ToolboxComponents'
+} from '../../components/ToolboxComponents'
 import {
   NurtureSequence, SlowSocialPost, PartnershipHandshake, EthicalSalesChecklist, GratitudeReceipt,
-} from '../components/MarketingComponents'
+} from '../../components/MarketingComponents'
 
 interface Props { onReadNext: () => void }
 

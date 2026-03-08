@@ -1,5 +1,5 @@
 import React from 'react'
-import { ConceptConstellation, SignalTuner, LogicGateFlow, ZettelkastenDrawer, EntropySlider } from '../components/StructuralComponents'
+import { ConceptConstellation, SignalTuner, LogicGateFlow, ZettelkastenDrawer, EntropySlider } from '../../components/StructuralComponents'
 
 interface Props { onReadNext: () => void }
 

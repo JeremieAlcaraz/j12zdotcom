@@ -1,5 +1,5 @@
 import React from 'react'
-import { MermaidDiagram, DecisionCompass, ComplexityReducer, FeedbackLoopCircle, LayeredContextMap } from '../components/SystemComponents'
+import { MermaidDiagram, DecisionCompass, ComplexityReducer, FeedbackLoopCircle, LayeredContextMap } from '../../components/SystemComponents'
 
 interface Props { onReadNext: () => void }
 

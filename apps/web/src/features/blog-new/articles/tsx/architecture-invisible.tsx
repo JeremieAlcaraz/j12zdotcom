@@ -1,5 +1,5 @@
 import React from 'react'
-import { NeoMondrian, BlendModeStudy, EditorialSpread, DepthStack, RhythmScale } from '../components/VisualComponents'
+import { NeoMondrian, BlendModeStudy, EditorialSpread, DepthStack, RhythmScale } from '../../components/VisualComponents'
 
 interface Props { onReadNext: () => void }
 

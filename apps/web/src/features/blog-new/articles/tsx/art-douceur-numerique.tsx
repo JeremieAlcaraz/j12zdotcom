@@ -9,7 +9,7 @@ import {
   BreathingCircle,
   TypewriterText,
   ZenCheckpoint,
-} from '../components/AtomComponents'
+} from '../../components/AtomComponents'
 import {
   QuoteCard,
   InfoAccordion,
@@ -24,7 +24,7 @@ import {
   MoodSlider,
   SentimentPoll,
   GlassCard,
-} from '../components/BlockComponents'
+} from '../../components/BlockComponents'
 import { Calendar, Clock, Feather, ArrowRight } from 'lucide-react'
 
 interface Props {

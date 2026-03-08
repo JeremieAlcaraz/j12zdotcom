@@ -1,8 +1,8 @@
 import React from 'react'
-import { SoftBadge, MoodDivider } from '../components/AtomComponents'
-import { AuthorBio } from '../components/BlockComponents'
-import { ScrollProgressCircular } from '../components/NewInteractiveComponents'
-import { WabiSabiButton, DigitalKintsugi, WatercolorTrail, DriftingThoughts, ImperfectGrid } from '../components/WabiSabiComponents'
+import { SoftBadge, MoodDivider } from '../../components/AtomComponents'
+import { AuthorBio } from '../../components/BlockComponents'
+import { ScrollProgressCircular } from '../../components/NewInteractiveComponents'
+import { WabiSabiButton, DigitalKintsugi, WatercolorTrail, DriftingThoughts, ImperfectGrid } from '../../components/WabiSabiComponents'
 import { Calendar, Clock, Wind, ArrowRight } from 'lucide-react'
 
 interface Props { onReadNext: () => void }

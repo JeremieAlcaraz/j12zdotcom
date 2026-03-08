@@ -1,6 +1,6 @@
 import React from 'react'
-import { ZenBundleCard, SerenityBooking, FocusPlaylist, KindnessWall, FreebieMagnet } from '../components/BusinessComponents'
-import { BrandArchetypeSelector, ContentCooker, VanityMetricShield, OfferLadder, IdealClientRadar } from '../components/MarketingComponents'
+import { ZenBundleCard, SerenityBooking, FocusPlaylist, KindnessWall, FreebieMagnet } from '../../components/BusinessComponents'
+import { BrandArchetypeSelector, ContentCooker, VanityMetricShield, OfferLadder, IdealClientRadar } from '../../components/MarketingComponents'
 
 interface Props { onReadNext: () => void }
 

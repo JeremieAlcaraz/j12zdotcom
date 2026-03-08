@@ -1,7 +1,7 @@
 import React from 'react'
-import { SoftBadge, InteractiveHighlight, MoodDivider } from '../components/AtomComponents'
-import { VerticalStepper, KeyTakeawayList, NewsletterBox, AuthorBio } from '../components/BlockComponents'
-import { ScrollProgressCircular, ImageReveal, AccordionGallery, TiltCard, ConfettiButton, GentleChart } from '../components/NewInteractiveComponents'
+import { SoftBadge, InteractiveHighlight, MoodDivider } from '../../components/AtomComponents'
+import { VerticalStepper, KeyTakeawayList, NewsletterBox, AuthorBio } from '../../components/BlockComponents'
+import { ScrollProgressCircular, ImageReveal, AccordionGallery, TiltCard, ConfettiButton, GentleChart } from '../../components/NewInteractiveComponents'
 import { Calendar, Clock, Sprout, ArrowRight } from 'lucide-react'
 
 interface Props { onReadNext: () => void }

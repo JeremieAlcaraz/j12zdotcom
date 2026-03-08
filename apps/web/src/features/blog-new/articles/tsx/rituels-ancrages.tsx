@@ -3,7 +3,7 @@ import {
   MoonPhaseTracker, AffirmationCard, DailyRitualStack, TeaBrewTimer,
   VisionBoardGrid, JournalPrompt, EnergyAligner, HabitWatercolor,
   WorkModeToggle, BreathingGuide,
-} from '../components/RitualComponents'
+} from '../../components/RitualComponents'
 
 interface Props { onReadNext: () => void }
 

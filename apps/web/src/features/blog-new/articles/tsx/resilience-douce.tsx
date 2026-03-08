@@ -1,5 +1,5 @@
 import React from 'react'
-import { KintsugiCard, BambooGrowthChart, ErrorReframer, ElasticMindset, PerspectiveShifter } from '../components/ResilienceComponents'
+import { KintsugiCard, BambooGrowthChart, ErrorReframer, ElasticMindset, PerspectiveShifter } from '../../components/ResilienceComponents'
 
 interface Props { onReadNext: () => void }
 

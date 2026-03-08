@@ -1,8 +1,8 @@
 import React from 'react'
-import { SoftBadge, MoodDivider } from '../components/AtomComponents'
-import { AuthorBio } from '../components/BlockComponents'
-import { ScrollProgressCircular } from '../components/NewInteractiveComponents'
-import { ActiveListening, DigitalWarmth, SharedPresence, KindnessRipple, EmpathyBridge } from '../components/ConnectionComponents'
+import { SoftBadge, MoodDivider } from '../../components/AtomComponents'
+import { AuthorBio } from '../../components/BlockComponents'
+import { ScrollProgressCircular } from '../../components/NewInteractiveComponents'
+import { ActiveListening, DigitalWarmth, SharedPresence, KindnessRipple, EmpathyBridge } from '../../components/ConnectionComponents'
 import { Calendar, Clock, Network, ArrowRight } from 'lucide-react'
 
 interface Props { onReadNext: () => void }

@@ -1,6 +1,6 @@
 import React from 'react'
-import { ColorPiano, TextureFeeler, AromaDiffuser, TasteShaper, HapticLab } from '../components/SensoryComponents'
-import { NotificationToast, ConfettiButton, AccordionGallery, TypingIndicator } from '../components/NewInteractiveComponents'
+import { ColorPiano, TextureFeeler, AromaDiffuser, TasteShaper, HapticLab } from '../../components/SensoryComponents'
+import { NotificationToast, ConfettiButton, AccordionGallery, TypingIndicator } from '../../components/NewInteractiveComponents'
 
 interface Props { onReadNext: () => void }
 

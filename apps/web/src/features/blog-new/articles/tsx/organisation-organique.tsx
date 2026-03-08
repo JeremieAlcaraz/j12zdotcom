@@ -1,6 +1,6 @@
 import React from 'react'
-import { DailyEnergyFlow, CourseModulePath, DigitalAssetShowcase, PodcastMiniPlayer, GentlePricingCard } from '../components/ProductivityComponents'
-import { SoundBoard, ImageReveal, CursorFollower } from '../components/NewInteractiveComponents'
+import { DailyEnergyFlow, CourseModulePath, DigitalAssetShowcase, PodcastMiniPlayer, GentlePricingCard } from '../../components/ProductivityComponents'
+import { SoundBoard, ImageReveal, CursorFollower } from '../../components/NewInteractiveComponents'
 
 interface Props { onReadNext: () => void }
 
