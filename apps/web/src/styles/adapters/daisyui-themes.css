@@ -5,7 +5,7 @@
   color-scheme: light;
 
   /* ── Palette morning — 100% tokens blog-new ──────────────────────────────
-     cream-50  #FDFCFB → base-100  (fond principal, très chaud)
+     #FAFAFA        → base-100  (fond principal blanc doux)
      cream-100 #F7F5F3 → base-200  (fond secondaire)
      cream-200 #EFEBE9 → base-300  (bordures douces)
      texte     warm dark oklch(32% 0.025 55) → base-content
@@ -14,7 +14,7 @@
      skysoft-300 #95DBC4 → secondary (turquoise doux)
      salmon-100 #FFF0F1 → accent   (rose très pâle)
   ──────────────────────────────────────────────────────────────────────── */
-  --color-base-100: oklch(99.1% 0.006 70);      /* cream-50  #FDFCFB */
+  --color-base-100: oklch(98.5% 0.000 0);        /* #FAFAFA — blanc doux */
   --color-base-200: oklch(97.1% 0.008 68);      /* cream-100 #F7F5F3 */
   --color-base-300: oklch(94.5% 0.010 65);      /* cream-200 #EFEBE9 */
   --color-base-content: oklch(32% 0.025 55);    /* texte brun chaud lisible */
