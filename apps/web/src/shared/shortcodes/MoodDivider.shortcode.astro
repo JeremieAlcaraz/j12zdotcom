@@ -1,5 +1,5 @@
 ---
-import MoodDivider from '@jeremie/ui/atoms/MoodDivider.astro'
+import MoodDividerUI from '@jeremie/ui/atoms/MoodDivider.astro'
 
 interface Props {
   size?: 'sm' | 'md' | 'lg'
@@ -8,4 +8,4 @@ interface Props {
 const { size } = Astro.props as Props
 ---
 
-<MoodDivider size={size} />
+<MoodDividerUI size={size} />

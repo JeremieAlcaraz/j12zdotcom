@@ -13,7 +13,7 @@ export interface Comment {
 
 export const HighlightableArticle: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [comments, setComments] = useState<Comment[]>([]);
-    const [selection, setSelection] = useState<{ text: string, x: number, y: number, range: Range } | null>(null);
+    const [selection, setSelection] = useState<{ text: string, quote: string, x: number, y: number, range: Range } | null>(null);
     const [isCommenting, setIsCommenting] = useState(false);
     const [newCommentText, setNewCommentText] = useState("");
     const articleRef = useRef<HTMLDivElement>(null);
@@ -34,6 +34,7 @@ export const HighlightableArticle: React.FC<{ children: React.ReactNode }> = ({ 
                         const containerRect = articleRef.current.getBoundingClientRect();
                         setSelection({
                             text: sel.toString().trim(),
+                            quote: sel.toString().trim(),
                             x: rect.left + rect.width / 2 - containerRect.left,
                             y: rect.top - containerRect.top - 10, // slightly above
                             range: range

@@ -1,5 +1,5 @@
 ---
-import VerticalStepper from '@jeremie/ui/molecules/VerticalStepper.astro'
+import VerticalStepperUI from '@jeremie/ui/molecules/VerticalStepper.astro'
 
 interface Step {
   title: string
@@ -13,4 +13,4 @@ interface Props {
 const { steps } = Astro.props as Props
 ---
 
-<VerticalStepper steps={steps} />
+<VerticalStepperUI steps={steps} />

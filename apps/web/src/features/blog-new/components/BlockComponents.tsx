@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Quote, ChevronDown, Check, ArrowRight, Star, ShoppingBag, Mail, Copy, CheckCheck, Smile, Meh, Frown, Layers } from 'lucide-react';
 import { SoftBadge } from './AtomComponents';
-import type { TableRow, ProductProps } from '../types';
+import type { TableRow, ProductProps } from './types';
 
 // 9. Quote Card
 export const QuoteCard: React.FC<{ text: string; author: string }> = ({ text, author }) => {

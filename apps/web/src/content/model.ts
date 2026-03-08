@@ -20,6 +20,13 @@ export const THEMES = [
   'numerique',
   'organisation',
   'freelance',
+  // blog-new themes
+  'design',
+  'systemes',
+  'lenteur',
+  'pensee',
+  'rituels',
+  'outils',
 ] as const
 
 export const FORMATS = [

@@ -18,5 +18,7 @@ export const articleCollection = defineCollection({
     excerpt: z.string().optional(),
     format: z.enum(FORMATS).optional(),
     level: z.enum(LEVELS).optional(),
+    // Temps de lecture estimé (ex: '8 min') — blog-new
+    readingTime: z.string().optional(),
   }),
 })
