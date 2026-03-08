@@ -38,7 +38,7 @@
 }
 
 @plugin "daisyui/theme" {
-  name: 'douceurDark';
+  name: 'night';
   prefersdark: true;
   color-scheme: dark;
 
