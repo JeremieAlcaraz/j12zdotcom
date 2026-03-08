@@ -1,4 +1,57 @@
 @plugin "daisyui/theme" {
+  name: 'morning';
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+
+  /* ── Palette morning — 100% tokens blog-new ──────────────────────────────
+     cream-50  #FDFCFB → base-100  (fond principal, très chaud)
+     cream-100 #F7F5F3 → base-200  (fond secondaire)
+     cream-200 #EFEBE9 → base-300  (bordures douces)
+     texte     warm dark oklch(32% 0.025 55) → base-content
+
+     salmon-300 #FF9AA2 → primary  (rose chaud signature)
+     skysoft-300 #95DBC4 → secondary (turquoise doux)
+     salmon-100 #FFF0F1 → accent   (rose très pâle)
+  ──────────────────────────────────────────────────────────────────────── */
+  --color-base-100: oklch(99.1% 0.006 70);      /* cream-50  #FDFCFB */
+  --color-base-200: oklch(97.1% 0.008 68);      /* cream-100 #F7F5F3 */
+  --color-base-300: oklch(94.5% 0.010 65);      /* cream-200 #EFEBE9 */
+  --color-base-content: oklch(32% 0.025 55);    /* texte brun chaud lisible */
+
+  --color-primary: oklch(78% 0.095 5);          /* salmon-300 #FF9AA2 */
+  --color-primary-content: oklch(22% 0.040 5);  /* texte sombre sur salmon */
+
+  --color-secondary: oklch(80% 0.075 168);      /* skysoft-300 #95DBC4 */
+  --color-secondary-content: oklch(22% 0.030 168);
+
+  --color-accent: oklch(96% 0.018 10);          /* salmon-100 #FFF0F1 */
+  --color-accent-content: oklch(45% 0.060 10);
+
+  --color-neutral: oklch(35% 0.022 55);
+  --color-neutral-content: oklch(97% 0.006 70);
+
+  --color-info: oklch(72% 0.12 232);
+  --color-info-content: oklch(20% 0.06 232);
+  --color-success: oklch(78% 0.14 150);
+  --color-success-content: oklch(22% 0.06 150);
+  --color-warning: oklch(82% 0.16 85);
+  --color-warning-content: oklch(28% 0.08 85);
+  --color-error: oklch(68% 0.18 20);
+  --color-error-content: oklch(20% 0.08 20);
+
+  /* Tokens personnalisés */
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
   name: 'afternoon';
   default: true;
   prefersdark: false;
