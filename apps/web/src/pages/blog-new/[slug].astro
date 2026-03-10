@@ -1,6 +1,5 @@
 ---
 import BlogNewLayout from '@/layouts/BlogNew.astro'
-import BlogNewApp from '@/features/blog-new/BlogNewApp'
 import { getSinglePage } from '@shared/utils/contentParser'
 import { render } from 'astro:content'
 import Accordion from '@shared/shortcodes/Accordion.shortcode.astro'
@@ -11,34 +10,17 @@ import Video from '@shared/shortcodes/Video.shortcode.astro'
 import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
 import * as BlogNewComponents from '@/features/blog-new/components/mdx-components'
 
-// Tous les articles inspiration sont maintenant migrés en MDX — liste vide
-const INSPIRATION_SLUGS: string[] = []
-
 export async function getStaticPaths() {
   const posts = await getSinglePage('articles')
-
-  const inspoSlugs = new Set<string>([])
-
-  // MDX articles only if they don't share a slug with an inspiration article
-  const mdxPaths = posts
-    .filter(post => !inspoSlugs.has(post.id))
-    .map(post => ({
-      params: { slug: post.id },
-      props: { type: 'mdx' as const, post, slug: post.id },
-    }))
-
-  // Inspiration SPA always wins for these 24 slugs
-  const inspirationPaths = [...inspoSlugs].map(slug => ({
-    params: { slug },
-    props: { type: 'inspiration' as const, slug, post: null },
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
   }))
-
-  return [...mdxPaths, ...inspirationPaths]
 }
 
-const { type, post, slug } = Astro.props
+const { post } = Astro.props
 
-const rendered = type === 'mdx' && post ? await render(post) : null
+const rendered = post ? await render(post) : null
 const Content = rendered?.Content
 const components = { ...BlogNewComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
 
@@ -65,28 +47,18 @@ const BADGE_COLORS = ['salmon', 'sky', 'salmon', 'sky'] as const
 type BadgeColor = 'salmon' | 'sky'
 ---
 
-{type === 'inspiration' ? (
-  <BlogNewLayout
-    title="Douceur & Code — Article"
-    description="Explorez des articles sur le numérique doux, la créativité et l'art de vivre."
-    isArticle={true}
-  >
-    <BlogNewApp initialArticle={slug} client:only="react" />
-  </BlogNewLayout>
-) : (
-  <BlogNewLayout
-    title={post?.data.title ?? ''}
-    description={post?.data.description ?? post?.data.excerpt ?? ''}
-    image={post?.data.image}
-    isArticle={true}
-  >
-    <main class="mx-auto max-w-3xl px-6 pb-20 pt-[2.618rem]">
-      <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
-        {Content && <Content components={components} />}
-      </article>
-    </main>
-  </BlogNewLayout>
-)}
+<BlogNewLayout
+  title={post?.data.title ?? ''}
+  description={post?.data.description ?? post?.data.excerpt ?? ''}
+  image={post?.data.image}
+  isArticle={true}
+>
+  <main class="mx-auto max-w-3xl px-6 pb-20 pt-[2.618rem]">
+    <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
+      {Content && <Content components={components} />}
+    </article>
+  </main>
+</BlogNewLayout>
 
 
 <style>
