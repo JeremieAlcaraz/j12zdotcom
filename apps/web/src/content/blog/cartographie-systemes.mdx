@@ -49,6 +49,12 @@ import { Calendar, Clock, Map, ArrowRight } from 'lucide-react'
   Visualiser la complexité pour mieux la naviguer. Le design systémique au service de la clarté.
 </p>
 
+La pensée systémique est la capacité à voir les connections plutôt que les objets isolés, les flux plutôt que les états fixes, les boucles de rétroaction plutôt que les causalités linéaires. Cette façon de regarder le monde est inconfortable au début, parce qu'elle révèle une complexité que la pensée analytique conventionnelle ignore. Mais elle est aussi libératrice : une fois qu'on comprend comment un système fonctionne, on cesse d'être surpris par ses comportements émergents et on peut commencer à l'influencer avec intention.
+
+## Visualiser les Flux
+
+Un diagramme bien construit vaut mille explications. Mermaid est un langage de markup qui permet de générer des diagrammes à partir de texte — une approche qui force à articuler clairement chaque relation avant de la représenter visuellement. Ce flux de données serein illustre un processus simple : une entrée, un filtre bienveillant, deux sorties possibles. La simplicité de ce schéma cache une question profonde : dans vos processus, qu'est-ce qui passe le filtre, et qu'est-ce qui est rejeté avec bienveillance ?
+
 <MermaidDiagram
   chart={`graph TD
     A[Entrée] --> B{Filtre}
@@ -58,10 +64,32 @@ import { Calendar, Clock, Map, ArrowRight } from 'lucide-react'
   title="Flux de Données Serein"
   client:load
 />
+
+## La Boussole de Décision
+
+Face à une décision complexe, notre instinct est souvent de chercher la "bonne réponse" — unique, universelle, définitive. La pensée systémique propose une alternative : chercher la "direction juste" pour notre contexte spécifique, en tenant compte de nos valeurs, de nos contraintes, et de l'état actuel du système dans lequel nous évoluons. Cette boussole vous aide à naviguer dans un espace de décision multidimensionnel, en maintenant le cap sur ce qui compte vraiment pour vous.
+
 <DecisionCompass client:load />
+
+## Réduire la Complexité
+
+Tous les systèmes complexes peuvent être simplifiés — mais toutes les simplifications ne sont pas équivalentes. Certaines simplifient en éliminant ce qui est superflu. D'autres simplifient en cachant ce qui est essentiel, créant une illusion de clarté qui rend le système opaque et incontrôlable. Le bon réducteur de complexité maintient l'essentiel visible tout en rendant l'accessoire recevable. C'est un art d'élagage qui demande de savoir ce qui compte.
+
 <ComplexityReducer client:load />
+
+## Les Boucles de Rétroaction
+
+La plupart d'entre nous pensons en termes de causalité linéaire : A cause B, qui cause C. Mais dans les systèmes réels, C influence souvent A en retour, créant une boucle. Ces boucles peuvent être amplificatrices (plus on a de succès, plus on attire d'opportunités, ce qui génère plus de succès) ou régulatrices (plus la température monte, plus le thermostat active le refroidissement). Comprendre quelle boucle est en jeu dans une situation donnée est la clé pour intervenir au bon endroit.
+
 <FeedbackLoopCircle client:load />
+
+## La Carte des Contextes
+
+Chaque situation existe dans plusieurs contextes simultanés : un contexte immédiat (cette conversation, ce projet), un contexte organisationnel (cette équipe, cette culture), un contexte social et culturel plus large. Ignorer les couches de contexte mène à des interventions naïves qui résolvent le problème visible sans toucher à ses racines profondes. La carte des contextes vous invite à zoomer et dézoomer, à voir votre situation dans sa pleine complexité relationnelle.
+
 <LayeredContextMap client:load />
+
+La cartographie des systèmes est une pratique qui s'affine avec l'expérience. Plus vous l'utilisez, plus vous développez un sens aigu des relations invisibles, des effets retardés, et des points de levier où une petite intervention peut créer un grand changement.
 
 <MoodDivider />
 <AuthorBio />
