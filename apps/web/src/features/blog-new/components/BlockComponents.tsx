@@ -6,14 +6,14 @@ import type { TableRow, ProductProps } from './types';
 // 9. Quote Card
 export const QuoteCard: React.FC<{ text: string; author: string }> = ({ text, author }) => {
   return (
-    <div className="relative p-8 my-10 bg-gradient-to-br from-white to-cream-50 rounded-3xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)] border border-white">
-      <Quote className="absolute top-6 left-6 text-salmon-200 w-10 h-10 opacity-50 rotate-180" />
-      <p className="relative z-10 text-xl md:text-2xl font-serif text-slate-700 italic leading-relaxed text-center px-4">
+    <div className="relative p-8 my-10 rounded-3xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.05)]" style={{ backgroundColor: 'var(--blog-card-bg)', border: '1px solid var(--blog-card-border)' }}>
+      <Quote className="absolute top-6 left-6 w-10 h-10 opacity-30 rotate-180" style={{ color: 'var(--blog-salmon)' }} />
+      <p className="relative z-10 text-xl md:text-2xl font-serif italic leading-relaxed text-center px-4" style={{ color: 'var(--blog-text)' }}>
         "{text}"
       </p>
       <div className="mt-6 text-center">
-        <span className="block w-12 h-1 bg-salmon-300 mx-auto rounded-full mb-3"></span>
-        <cite className="text-sm font-bold text-slate-400 not-italic uppercase tracking-widest">{author}</cite>
+        <span className="block w-12 h-1 mx-auto rounded-full mb-3" style={{ backgroundColor: 'var(--blog-salmon)' }}></span>
+        <cite className="text-sm font-bold not-italic uppercase tracking-widest" style={{ color: 'var(--blog-text-light)' }}>{author}</cite>
       </div>
     </div>
   );
@@ -24,16 +24,17 @@ export const InfoAccordion: React.FC<{ title: string; content: string }> = ({ ti
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="border border-slate-100 rounded-2xl bg-white mb-4 overflow-hidden transition-all duration-300 hover:shadow-sm">
-      <button 
+    <div className="rounded-2xl mb-4 overflow-hidden transition-all duration-300 hover:shadow-sm" style={{ backgroundColor: 'var(--blog-card-bg)', border: '1px solid var(--blog-card-border)' }}>
+      <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-5 text-left text-slate-700 font-semibold"
+        className="w-full flex items-center justify-between p-5 text-left font-semibold"
+        style={{ color: 'var(--blog-text)' }}
       >
         <span>{title}</span>
-        <ChevronDown className={`w-5 h-5 text-salmon-300 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} style={{ color: 'var(--blog-salmon)' }} />
       </button>
       <div className={`transition-all duration-300 ease-in-out ${isOpen ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
-        <div className="p-5 pt-0 text-slate-500 leading-relaxed text-sm">
+        <div className="p-5 pt-0 leading-relaxed text-sm" style={{ color: 'var(--blog-text-muted)' }}>
           {content}
         </div>
       </div>
@@ -95,18 +96,18 @@ export const ProductCard: React.FC<ProductProps> = ({ name, description, price, 
 // 13. Key Takeaway List
 export const KeyTakeawayList: React.FC<{ points: string[] }> = ({ points }) => {
   return (
-    <div className="bg-skysoft-100/30 p-8 rounded-3xl my-8">
-      <h3 className="flex items-center gap-2 font-serif text-xl font-bold text-slate-700 mb-6">
-        <Star className="text-skysoft-400 fill-current" size={24} />
+    <div className="p-8 rounded-3xl my-8" style={{ backgroundColor: 'var(--blog-sky-bg)' }}>
+      <h3 className="flex items-center gap-2 font-serif text-xl font-bold mb-6" style={{ color: 'var(--blog-text)' }}>
+        <Star size={24} className="fill-current" style={{ color: 'var(--blog-sky)' }} />
         L'essentiel à retenir
       </h3>
       <ul className="space-y-4">
         {points.map((point, i) => (
           <li key={i} className="flex items-start gap-3">
-            <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-white border border-skysoft-300 flex items-center justify-center">
-              <Check size={12} className="text-skysoft-500" />
+            <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--blog-card-bg)', border: '1px solid var(--blog-sky-border)' }}>
+              <Check size={12} style={{ color: 'var(--blog-sky)' }} />
             </div>
-            <span className="text-slate-600 text-sm leading-relaxed">{point}</span>
+            <span className="text-sm leading-relaxed" style={{ color: 'var(--blog-text-muted)' }}>{point}</span>
           </li>
         ))}
       </ul>
@@ -172,12 +173,12 @@ export const RelatedPostCard: React.FC<{ title: string; category: string; image:
 // 17. Author Bio
 export const AuthorBio: React.FC = () => {
     return (
-        <div className="flex items-center gap-4 p-4 bg-cream-50 rounded-2xl border border-slate-100 mt-8">
-            <img src="https://picsum.photos/100/100?grayscale" alt="Author" className="w-14 h-14 rounded-full border-2 border-white shadow-sm" />
+        <div className="flex items-center gap-4 p-4 rounded-2xl mt-8" style={{ backgroundColor: 'var(--blog-card-bg-subtle)', border: '1px solid var(--blog-card-border)' }}>
+            <img src="https://picsum.photos/100/100?grayscale" alt="Author" className="w-14 h-14 rounded-full border-2 shadow-sm" style={{ borderColor: 'var(--blog-card-bg)' }} />
             <div>
-                <p className="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Écrit par</p>
-                <h4 className="font-serif text-slate-800 font-bold">Léa Doucet</h4>
-                <p className="text-xs text-slate-500">Designer UX & Passionnée de thé vert.</p>
+                <p className="text-xs font-bold tracking-wider mb-1 uppercase" style={{ color: 'var(--blog-text-light)' }}>Écrit par</p>
+                <h4 className="font-serif font-bold" style={{ color: 'var(--blog-text)' }}>Léa Doucet</h4>
+                <p className="text-xs" style={{ color: 'var(--blog-text-muted)' }}>Designer UX & Passionnée de thé vert.</p>
             </div>
         </div>
     )
@@ -256,14 +257,14 @@ export const BeforeAfterSlider: React.FC<{ beforeImg: string; afterImg: string }
 // 26. Vertical Stepper
 export const VerticalStepper: React.FC<{ steps: {title: string, desc: string}[] }> = ({ steps }) => {
     return (
-        <div className="my-10 pl-4 border-l-2 border-slate-100">
+        <div className="my-10 pl-4 border-l-2" style={{ borderColor: 'var(--blog-card-border)' }}>
             {steps.map((step, i) => (
                 <div key={i} className="relative pl-8 pb-8 last:pb-0">
-                    <div className="absolute -left-[21px] top-0 w-10 h-10 rounded-full bg-cream-50 border-2 border-salmon-200 flex items-center justify-center text-salmon-500 font-bold text-sm z-10">
+                    <div className="absolute -left-[21px] top-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm z-10" style={{ backgroundColor: 'var(--blog-card-bg-subtle)', border: '2px solid var(--blog-salmon-border)', color: 'var(--blog-salmon)' }}>
                         {i + 1}
                     </div>
-                    <h4 className="font-bold text-slate-700 text-lg mb-2">{step.title}</h4>
-                    <p className="text-slate-500 text-sm leading-relaxed">{step.desc}</p>
+                    <h4 className="font-bold text-lg mb-2" style={{ color: 'var(--blog-text)' }}>{step.title}</h4>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--blog-text-muted)' }}>{step.desc}</p>
                 </div>
             ))}
         </div>
@@ -273,29 +274,30 @@ export const VerticalStepper: React.FC<{ steps: {title: string, desc: string}[] 
 // 27. Mood Slider
 export const MoodSlider: React.FC = () => {
     const [mood, setMood] = useState(50);
-    
-    const getBgColor = () => {
-        if (mood < 30) return 'bg-skysoft-100';
-        if (mood > 70) return 'bg-salmon-100';
-        return 'bg-cream-100';
+
+    const getBg = () => {
+        if (mood < 30) return 'var(--blog-sky-bg)';
+        if (mood > 70) return 'var(--blog-salmon-bg)';
+        return 'var(--blog-card-bg-subtle)';
     }
 
     return (
-        <div className={`p-8 rounded-3xl transition-colors duration-700 ${getBgColor()} my-10 text-center`}>
-            <h4 className="font-serif text-xl text-slate-700 mb-6">Comment vous sentez-vous face à cette interface ?</h4>
-            <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 px-2">
+        <div className="p-8 rounded-3xl transition-colors duration-700 my-10 text-center" style={{ backgroundColor: getBg() }}>
+            <h4 className="font-serif text-xl mb-6" style={{ color: 'var(--blog-text)' }}>Comment vous sentez-vous face à cette interface ?</h4>
+            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest mb-4 px-2" style={{ color: 'var(--blog-text-light)' }}>
                 <span>Calme</span>
                 <span>Énergique</span>
             </div>
-            <input 
-                type="range" 
-                min="0" 
-                max="100" 
-                value={mood} 
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value={mood}
                 onChange={(e) => setMood(Number(e.target.value))}
-                className="w-full h-2 bg-white rounded-lg appearance-none cursor-pointer accent-slate-700"
+                className="w-full h-2 rounded-lg appearance-none cursor-pointer"
+                style={{ backgroundColor: 'var(--blog-card-border)', accentColor: 'var(--blog-salmon)' } as React.CSSProperties}
             />
-            <p className="mt-4 text-slate-500 italic text-sm transition-opacity duration-300">
+            <p className="mt-4 italic text-sm transition-opacity duration-300" style={{ color: 'var(--blog-text-muted)' }}>
                 {mood < 30 ? "La sérénité avant tout." : mood > 70 ? "Un peu de peps !" : "L'équilibre parfait."}
             </p>
         </div>
@@ -305,7 +307,7 @@ export const MoodSlider: React.FC = () => {
 // 28. Sentiment Poll
 export const SentimentPoll: React.FC = () => {
     const [selected, setSelected] = useState<string | null>(null);
-    
+
     const options = [
         { id: 'happy', icon: <Smile />, label: "Inspiré(e)" },
         { id: 'neutral', icon: <Meh />, label: "Intéressé(e)" },
@@ -313,21 +315,24 @@ export const SentimentPoll: React.FC = () => {
     ];
 
     return (
-        <div className="bg-white border border-slate-100 rounded-2xl p-6 my-8">
-            <h5 className="font-bold text-slate-700 mb-4 text-center">Un avis rapide ?</h5>
+        <div className="rounded-2xl p-6 my-8" style={{ backgroundColor: 'var(--blog-card-bg)', border: '1px solid var(--blog-card-border)' }}>
+            <h5 className="font-bold mb-4 text-center" style={{ color: 'var(--blog-text)' }}>Un avis rapide ?</h5>
             <div className="flex justify-center gap-4">
                 {options.map((opt) => (
                     <button
                         key={opt.id}
                         onClick={() => setSelected(opt.id)}
-                        className={`flex flex-col items-center gap-2 p-4 rounded-xl transition-all duration-300 w-24 ${selected === opt.id ? 'bg-skysoft-100 text-skysoft-600 scale-105 shadow-sm' : 'bg-slate-50 text-slate-400 hover:bg-slate-100'}`}
+                        className="flex flex-col items-center gap-2 p-4 rounded-xl transition-all duration-300 w-24"
+                        style={selected === opt.id
+                            ? { backgroundColor: 'var(--blog-sky-bg)', color: 'var(--blog-sky)', transform: 'scale(1.05)' }
+                            : { backgroundColor: 'var(--blog-card-bg-subtle)', color: 'var(--blog-text-light)' }}
                     >
                         {opt.icon}
                         <span className="text-xs font-medium">{opt.label}</span>
                     </button>
                 ))}
             </div>
-            {selected && <p className="text-center text-xs text-skysoft-500 mt-4 animate-fade-in">Merci pour votre retour !</p>}
+            {selected && <p className="text-center text-xs mt-4 animate-fade-in" style={{ color: 'var(--blog-sky)' }}>Merci pour votre retour !</p>}
         </div>
     )
 }
@@ -335,10 +340,10 @@ export const SentimentPoll: React.FC = () => {
 // 29. Glass Card definition
 export const GlassCard: React.FC<{ word: string, def: string }> = ({ word, def }) => {
     return (
-        <div className="relative overflow-hidden rounded-2xl p-6 my-6 bg-white/40 backdrop-blur-md border border-white/50 shadow-sm">
-            <div className="absolute -top-10 -right-10 w-32 h-32 bg-salmon-200/20 rounded-full blur-2xl"></div>
-            <h4 className="font-serif text-lg text-slate-800 font-bold mb-2 relative z-10">{word}</h4>
-            <p className="text-slate-600 text-sm relative z-10 leading-relaxed">{def}</p>
+        <div className="relative overflow-hidden rounded-2xl p-6 my-6 backdrop-blur-md shadow-sm" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 70%, transparent)', border: '1px solid var(--blog-card-border)' }}>
+            <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full blur-2xl opacity-20" style={{ backgroundColor: 'var(--blog-salmon)' }}></div>
+            <h4 className="font-serif text-lg font-bold mb-2 relative z-10" style={{ color: 'var(--blog-text)' }}>{word}</h4>
+            <p className="text-sm relative z-10 leading-relaxed" style={{ color: 'var(--blog-text-muted)' }}>{def}</p>
         </div>
     )
 }

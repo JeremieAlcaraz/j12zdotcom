@@ -12,22 +12,35 @@ export type ArticleItem = {
   href: string
 }
 
-const BlobBackground = () => (
-  <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-    <div
-      className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-skysoft-200/30 blur-[100px] mix-blend-multiply"
-      style={{ animation: 'dc-blob 15s infinite alternate ease-in-out' }}
-    />
-    <div
-      className="absolute top-[20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-salmon-200/25 blur-[100px] mix-blend-multiply"
-      style={{ animation: 'dc-blob 15s infinite alternate ease-in-out', animationDelay: '2s' }}
-    />
-    <div
-      className="absolute bottom-[-20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-amber-100/30 blur-[120px] mix-blend-multiply"
-      style={{ animation: 'dc-blob 15s infinite alternate ease-in-out', animationDelay: '4s' }}
-    />
-  </div>
-)
+const BlobBackground = () => {
+  const [blendMode, setBlendMode] = React.useState<string>('multiply')
+  React.useEffect(() => {
+    const update = () => {
+      const theme = document.documentElement.getAttribute('data-theme')
+      setBlendMode(theme === 'night' ? 'screen' : 'multiply')
+    }
+    update()
+    const observer = new MutationObserver(update)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+      <div
+        className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-skysoft-200/30 blur-[100px]"
+        style={{ mixBlendMode: blendMode as React.CSSProperties['mixBlendMode'], animation: 'dc-blob 15s infinite alternate ease-in-out' }}
+      />
+      <div
+        className="absolute top-[20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-salmon-200/25 blur-[100px]"
+        style={{ mixBlendMode: blendMode as React.CSSProperties['mixBlendMode'], animation: 'dc-blob 15s infinite alternate ease-in-out', animationDelay: '2s' }}
+      />
+      <div
+        className="absolute bottom-[-20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-amber-100/30 blur-[120px]"
+        style={{ mixBlendMode: blendMode as React.CSSProperties['mixBlendMode'], animation: 'dc-blob 15s infinite alternate ease-in-out', animationDelay: '4s' }}
+      />
+    </div>
+  )
+}
 
 export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ articles }) => {
   const [activeFilter, setActiveFilter] = useState('Tous')
@@ -47,7 +60,7 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
     : articles.filter(a => a.category === activeFilter)
 
   return (
-    <div className="relative min-h-screen pb-40 bg-[#FAFAFA]">
+    <div className="relative min-h-screen pb-40">
       <BlobBackground />
 
       <style>{`
@@ -70,8 +83,8 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
 
       {/* ── Hero ──────────────────────────────────────────── */}
       <section className="pt-16 pb-20 px-8 md:px-16 max-w-5xl mx-auto flex flex-col items-center text-center dc-fade-up">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 backdrop-blur-md border border-white/50 text-slate-500 text-xs font-medium mb-12 shadow-sm">
-          <Heart size={13} className="text-salmon-400" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md text-xs font-medium mb-12 shadow-sm" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 70%, transparent)', border: '1px solid var(--blog-card-border)', color: 'var(--blog-text-muted)' }}>
+          <Heart size={13} style={{ color: 'var(--blog-salmon)' }} />
           <span>Pensé avec douceur</span>
         </div>
 
@@ -137,16 +150,15 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
           scrolled ? 'opacity-100 translate-y-0' : 'opacity-90 translate-y-1'
         }`}
       >
-        <div className="bg-white/70 backdrop-blur-xl p-1.5 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-white/50 flex gap-1 overflow-x-auto max-w-full dc-scrollbar-hide">
+        <div className="backdrop-blur-xl p-1.5 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex gap-1 overflow-x-auto max-w-full dc-scrollbar-hide" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 80%, transparent)', border: '1px solid var(--blog-card-border)' }}>
           {categories.map(cat => (
             <button
               key={cat}
               onClick={() => setActiveFilter(cat)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${
-                activeFilter === cat
-                  ? 'bg-slate-800 text-white shadow-md'
-                  : 'text-slate-500 hover:text-slate-800 hover:bg-white/60'
-              }`}
+              className="px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap"
+              style={activeFilter === cat
+                ? { backgroundColor: 'var(--blog-text)', color: 'var(--blog-card-bg)' }
+                : { color: 'var(--blog-text-muted)' }}
             >
               {cat}
             </button>
@@ -179,7 +191,7 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/4 transition-colors duration-500" />
                   <div className="absolute top-5 left-5">
-                    <span className="px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[0.65rem] font-bold tracking-widest uppercase text-slate-700 shadow-sm">
+                    <span className="px-3.5 py-1.5 rounded-full backdrop-blur-md text-[0.65rem] font-bold tracking-widest uppercase shadow-sm" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 90%, transparent)', color: 'var(--blog-text)' }}>
                       {article.category}
                     </span>
                   </div>

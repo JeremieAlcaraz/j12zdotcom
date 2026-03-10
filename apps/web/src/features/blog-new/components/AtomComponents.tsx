@@ -3,9 +3,11 @@ import { Heart, Info, Play, Pause, ExternalLink, Coffee, Wind } from 'lucide-rea
 
 // 1. Soft Badge
 export const SoftBadge: React.FC<{ children: React.ReactNode; color?: 'salmon' | 'sky' }> = ({ children, color = 'salmon' }) => {
-  const bgClass = color === 'salmon' ? 'bg-salmon-100 text-salmon-500' : 'bg-skysoft-100 text-skysoft-500';
+  const style = color === 'salmon'
+    ? { backgroundColor: 'var(--blog-salmon-bg)', color: 'var(--blog-salmon)', border: '1px solid var(--blog-salmon-border)' }
+    : { backgroundColor: 'var(--blog-sky-bg)', color: 'var(--blog-sky)', border: '1px solid var(--blog-sky-border)' };
   return (
-    <span className={`${bgClass} px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase transition-transform hover:scale-105 inline-block mx-1`}>
+    <span style={style} className="px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase transition-transform hover:scale-105 inline-block mx-1">
       {children}
     </span>
   );
@@ -36,9 +38,12 @@ export const ReactionButton: React.FC = () => {
   };
 
   return (
-    <button 
+    <button
       onClick={handleClick}
-      className={`group flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 shadow-sm border ${active ? 'bg-salmon-100 border-salmon-300 text-salmon-500' : 'bg-white border-slate-100 text-slate-500 hover:border-salmon-200'}`}
+      className="group flex items-center gap-2 px-6 py-3 rounded-full transition-all duration-300 shadow-sm"
+      style={active
+        ? { backgroundColor: 'var(--blog-salmon-bg)', border: '1px solid var(--blog-salmon-border)', color: 'var(--blog-salmon)' }
+        : { backgroundColor: 'var(--blog-card-bg)', border: '1px solid var(--blog-card-border)', color: 'var(--blog-text-muted)' }}
     >
       <Heart className={`w-5 h-5 transition-transform duration-300 ${active ? 'fill-current scale-110' : 'group-hover:scale-110'}`} />
       <span className="font-semibold">{count}</span>
@@ -82,10 +87,10 @@ export const TooltipTerm: React.FC<{ term: string; definition: string }> = ({ te
 // 6. Mood Divider
 export const MoodDivider: React.FC = () => {
   return (
-    <div className="flex items-center justify-center gap-4 my-12 opacity-50">
-      <div className="h-px w-24 bg-gradient-to-r from-transparent to-salmon-200"></div>
-      <div className="text-salmon-300">✦</div>
-      <div className="h-px w-24 bg-gradient-to-l from-transparent to-salmon-200"></div>
+    <div className="flex items-center justify-center gap-4 my-12 opacity-60">
+      <div className="h-px w-24" style={{ background: 'linear-gradient(to right, transparent, var(--blog-salmon))' }}></div>
+      <div style={{ color: 'var(--blog-salmon)' }}>✦</div>
+      <div className="h-px w-24" style={{ background: 'linear-gradient(to left, transparent, var(--blog-salmon))' }}></div>
     </div>
   );
 };
@@ -93,9 +98,9 @@ export const MoodDivider: React.FC = () => {
 // 7. Stat Circle
 export const StatCircle: React.FC<{ value: string; label: string }> = ({ value, label }) => {
     return (
-        <div className="flex flex-col items-center justify-center p-6 bg-white rounded-full w-40 h-40 shadow-sm border border-slate-50 hover:shadow-md transition-all mx-auto">
-            <span className="text-3xl font-serif text-salmon-400 font-bold">{value}</span>
-            <span className="text-xs text-slate-400 mt-2 text-center font-semibold uppercase tracking-wide">{label}</span>
+        <div className="flex flex-col items-center justify-center p-6 rounded-full w-40 h-40 shadow-sm hover:shadow-md transition-all mx-auto" style={{ backgroundColor: 'var(--blog-card-bg)', border: '1px solid var(--blog-card-border)' }}>
+            <span className="text-3xl font-serif font-bold" style={{ color: 'var(--blog-salmon)' }}>{value}</span>
+            <span className="text-xs mt-2 text-center font-semibold uppercase tracking-wide" style={{ color: 'var(--blog-text-light)' }}>{label}</span>
         </div>
     )
 }
@@ -153,21 +158,22 @@ export const ZenCheckpoint: React.FC = () => {
 
     if (taken) {
         return (
-            <div className="bg-skysoft-50 border border-skysoft-200 rounded-2xl p-6 my-8 text-center animate-fade-in">
-                <p className="text-skysoft-600 font-serif italic text-lg">"Le calme est la plus haute forme de pouvoir."</p>
-                <p className="text-xs text-skysoft-400 mt-2 uppercase tracking-wide">Merci d'avoir pris ce temps.</p>
+            <div className="rounded-2xl p-6 my-8 text-center animate-fade-in" style={{ backgroundColor: 'var(--blog-sky-bg)', border: '1px solid var(--blog-sky-border)' }}>
+                <p className="font-serif italic text-lg" style={{ color: 'var(--blog-sky)' }}>"Le calme est la plus haute forme de pouvoir."</p>
+                <p className="text-xs mt-2 uppercase tracking-wide" style={{ color: 'var(--blog-sky)' }}>Merci d'avoir pris ce temps.</p>
             </div>
         )
     }
 
     return (
-        <div className="bg-cream-100 border border-cream-200 rounded-2xl p-8 my-8 flex flex-col items-center text-center">
-            <Coffee className="text-slate-400 w-8 h-8 mb-3" />
-            <h4 className="font-bold text-slate-700 mb-2">Pause Lecture</h4>
-            <p className="text-sm text-slate-500 mb-4 max-w-sm">Vous êtes à la moitié de l'article. Prenez une grande inspiration. Tout va bien.</p>
-            <button 
+        <div className="rounded-2xl p-8 my-8 flex flex-col items-center text-center" style={{ backgroundColor: 'var(--blog-card-bg-subtle)', border: '1px solid var(--blog-card-border)' }}>
+            <Coffee className="w-8 h-8 mb-3" style={{ color: 'var(--blog-text-light)' }} />
+            <h4 className="font-bold mb-2" style={{ color: 'var(--blog-text)' }}>Pause Lecture</h4>
+            <p className="text-sm mb-4 max-w-sm" style={{ color: 'var(--blog-text-muted)' }}>Vous êtes à la moitié de l'article. Prenez une grande inspiration. Tout va bien.</p>
+            <button
                 onClick={() => setTaken(true)}
-                className="px-6 py-2 bg-white border border-slate-200 text-slate-600 text-sm font-bold rounded-full hover:bg-skysoft-100 hover:text-skysoft-600 hover:border-skysoft-200 transition-all"
+                className="px-6 py-2 text-sm font-bold rounded-full transition-all"
+                style={{ backgroundColor: 'var(--blog-card-bg)', border: '1px solid var(--blog-card-border)', color: 'var(--blog-text-muted)' }}
             >
                 Je suis prêt(e) à continuer
             </button>
