@@ -10,13 +10,42 @@ themes:
 status: published
 readingTime: "9 min"
 excerpt: "Bâtir des fondations solides pour que l'esprit puisse vagabonder sans se perdre."
+image: "https://picsum.photos/seed/architecture-sereine/1200/800"
 ---
 
+import { SoftBadge, MoodDivider } from '@/features/blog-new/components/AtomComponents'
+import { AuthorBio } from '@/features/blog-new/components/BlockComponents'
+import { ScrollProgressCircular } from '@/features/blog-new/components/NewInteractiveComponents'
 import { FoundationBricks, ServiceMenuCard, BlueprintMap, ToolboxTray, IncomeStreamFountain, ClientPathGame, ArchiveDrawer, MoodBoardCollage, MaintenanceLog, KeyRingAccess } from '@/features/blog-new/components/ArchitectureComponents'
+import { Calendar, Clock, Building2, ArrowRight } from 'lucide-react'
 
-# Architecture Sereine
+<ScrollProgressCircular client:load />
 
-<p className="lead mb-8 font-serif text-xl leading-relaxed text-slate-500">
+<header className="mb-16 text-center">
+  <div className="mb-6 flex items-center justify-center gap-3">
+    <SoftBadge color="sky">Business</SoftBadge>
+    <SoftBadge color="salmon">Systèmes</SoftBadge>
+  </div>
+  <div className="mb-4 flex justify-center text-skysoft-400"><Building2 size={48} /></div>
+  <h1 className="mb-8 font-serif text-4xl font-bold leading-tight text-slate-800 md:text-6xl">
+    Architecture <span className="from-skysoft-400 to-salmon-400 bg-gradient-to-r bg-clip-text text-transparent">Sereine</span>
+  </h1>
+  <div className="shadow-skysoft-100/50 group relative mx-auto mb-10 aspect-video max-w-3xl overflow-hidden rounded-[3rem] shadow-xl">
+    <img src="https://picsum.photos/seed/architecture-sereine/1200/800" alt="Architecture Sereine" className="h-full w-full object-cover transition-transform duration-[2s] ease-in-out group-hover:scale-105" />
+  </div>
+  <div className="flex flex-col items-center justify-center gap-6 text-sm text-slate-400 md:flex-row">
+    <div className="flex items-center gap-2">
+      <img src="https://picsum.photos/100/100?grayscale" alt="Author" className="h-8 w-8 rounded-full border border-white" />
+      <span className="font-medium text-slate-600">Léa Doucet</span>
+    </div>
+    <div className="flex items-center gap-4">
+      <span className="flex items-center gap-1"><Calendar size={14} /> 1er Avril 2024</span>
+      <span className="flex items-center gap-1"><Clock size={14} /> 9 min de lecture</span>
+    </div>
+  </div>
+</header>
+
+<p className="lead font-serif text-xl leading-relaxed text-slate-500 md:text-2xl">
   Bâtir des fondations solides pour que l'esprit puisse vagabonder sans se perdre.
 </p>
 
@@ -31,6 +60,13 @@ import { FoundationBricks, ServiceMenuCard, BlueprintMap, ToolboxTray, IncomeStr
 <MaintenanceLog client:load />
 <KeyRingAccess client:load />
 
-<a href="/blog-new/cartographie-systemes" className="text-salmon-400 mt-12 block text-center font-bold hover:underline">
-  Continuer vers Cartographie des Systèmes →
+<MoodDivider />
+<AuthorBio />
+
+<a href="/blog-new/cartographie-systemes" className="from-skysoft-100 group mt-12 flex flex-col items-center rounded-3xl border border-slate-100 bg-gradient-to-r to-white p-8 text-center no-underline">
+  <p className="text-skysoft-500 mb-2 text-xs font-bold uppercase tracking-widest">Article Suivant</p>
+  <h3 className="group-hover:text-skysoft-500 mb-4 font-serif text-2xl font-bold text-slate-700 transition-colors">Cartographie des Systèmes</h3>
+  <div className="group-hover:bg-skysoft-400 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-400 shadow-md transition-all group-hover:text-white">
+    <ArrowRight size={20} />
+  </div>
 </a>
