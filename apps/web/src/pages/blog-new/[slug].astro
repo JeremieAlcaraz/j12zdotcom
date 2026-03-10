@@ -12,7 +12,6 @@ import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
 import * as BlogNewComponents from '@/features/blog-new/components/mdx-components'
 
 const INSPIRATION_SLUGS = [
-  'art-douceur-numerique',
   'minimalisme-chaleureux',
   'design-ethique',
   'architecture-invisible',
@@ -42,7 +41,6 @@ export async function getStaticPaths() {
   const posts = await getSinglePage('articles')
 
   const inspoSlugs = new Set([
-    'art-douceur-numerique',
     'minimalisme-chaleureux', 'design-ethique',
     'architecture-invisible', 'organisation-organique', 'ecosysteme-creatif',
     'rituels-ancrages', 'architecture-sereine', 'cartographie-systemes',
