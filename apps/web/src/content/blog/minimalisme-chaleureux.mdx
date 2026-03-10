@@ -1,0 +1,39 @@
+---
+title: "Minimalisme Chaleureux"
+description: "Moins, c'est mieux. Mais moins ne veut pas dire froid. Explorez comment l'interactivité douce peut réchauffer l'expérience."
+date: 2023-11-01
+publishedAt: 2023-11-01
+author: "Léa Doucet"
+themes:
+  - design
+  - numerique
+status: published
+readingTime: "8 min"
+excerpt: "Moins, c'est mieux. Mais moins ne veut pas dire froid. Explorez comment l'interactivité douce peut réchauffer l'expérience."
+---
+
+import { SoftColorPalette, FontPlayground, SoftSwitch, GlassModal, SkeletonSoft, MagneticButton, TiltCard, WaveDivider } from '@/features/blog-new/components/NewInteractiveComponents'
+
+# Minimalisme Chaleureux
+
+<p className="lead mb-8 font-serif text-xl leading-relaxed text-slate-500">
+  Moins, c'est mieux. Mais moins ne veut pas dire froid. Explorez comment l'interactivité douce
+  peut réchauffer l'expérience.
+</p>
+
+<SoftColorPalette client:load />
+<FontPlayground client:load />
+<SoftSwitch client:load />
+<GlassModal client:load />
+<SkeletonSoft client:load />
+
+<div className="flex justify-center gap-4">
+  <MagneticButton text="Attraction" client:load />
+</div>
+
+<TiltCard client:load />
+<WaveDivider client:load />
+
+<a href="/blog-new/design-ethique" className="text-salmon-400 mt-12 block text-center font-bold hover:underline">
+  Continuer vers Design Éthique →
+</a>

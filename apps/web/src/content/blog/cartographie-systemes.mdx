@@ -1,0 +1,39 @@
+---
+title: "Cartographie des Systèmes"
+description: "Visualiser la complexité pour mieux la naviguer. Le design systémique au service de la clarté."
+date: 2024-05-01
+publishedAt: 2024-05-01
+author: "Léa Doucet"
+themes:
+  - systemes
+  - pensee
+status: published
+readingTime: "8 min"
+excerpt: "Visualiser la complexité pour mieux la naviguer. Le design systémique au service de la clarté."
+---
+
+import { MermaidDiagram, DecisionCompass, ComplexityReducer, FeedbackLoopCircle, LayeredContextMap } from '@/features/blog-new/components/SystemComponents'
+
+# Cartographie des Systèmes
+
+<p className="lead mb-8 font-serif text-xl leading-relaxed text-slate-500">
+  Visualiser la complexité pour mieux la naviguer. Le design systémique au service de la clarté.
+</p>
+
+<MermaidDiagram
+  chart={`graph TD
+    A[Entrée] --> B{Filtre}
+    B -->|Oui| C[Traitement Doux]
+    B -->|Non| D[Rejet Bienveillant]
+    C --> E[Sortie Calme]`}
+  title="Flux de Données Serein"
+  client:load
+/>
+<DecisionCompass client:load />
+<ComplexityReducer client:load />
+<FeedbackLoopCircle client:load />
+<LayeredContextMap client:load />
+
+<a href="/blog-new/resilience-douce" className="text-salmon-400 mt-12 block text-center font-bold hover:underline">
+  Continuer vers Résilience Douce →
+</a>

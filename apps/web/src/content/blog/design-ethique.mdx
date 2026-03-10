@@ -1,0 +1,31 @@
+---
+title: "Design Éthique"
+description: "Respecter l'utilisateur, c'est respecter son temps, ses données et son attention."
+date: 2023-11-15
+publishedAt: 2023-11-15
+author: "Léa Doucet"
+themes:
+  - design
+  - numerique
+status: published
+readingTime: "7 min"
+excerpt: "Respecter l'utilisateur, c'est respecter son temps, ses données et son attention."
+---
+
+import { ConsentSlider, NoiseCancelingSwitch, DigitalGardenPlant, PatternTransformer, TimeWellSpentGauge } from '@/features/blog-new/components/EthicalComponents'
+
+# Design Éthique
+
+<p className="lead mb-8 font-serif text-xl leading-relaxed text-slate-500">
+  Respecter l'utilisateur, c'est respecter son temps, ses données et son attention.
+</p>
+
+<ConsentSlider client:load />
+<NoiseCancelingSwitch client:load />
+<DigitalGardenPlant client:load />
+<PatternTransformer client:load />
+<TimeWellSpentGauge client:load />
+
+<a href="/blog-new/architecture-invisible" className="text-salmon-400 mt-12 block text-center font-bold hover:underline">
+  Continuer vers Architecture Invisible →
+</a>

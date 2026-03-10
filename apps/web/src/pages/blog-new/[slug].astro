@@ -11,45 +11,13 @@ import Video from '@shared/shortcodes/Video.shortcode.astro'
 import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
 import * as BlogNewComponents from '@/features/blog-new/components/mdx-components'
 
-const INSPIRATION_SLUGS = [
-  'minimalisme-chaleureux',
-  'design-ethique',
-  'architecture-invisible',
-  'organisation-organique',
-  'ecosysteme-creatif',
-  'rituels-ancrages',
-  'architecture-sereine',
-  'cartographie-systemes',
-  'resilience-douce',
-  'synesthesie-digitale',
-  'inertie-creative',
-  'ingenierie-clarte',
-  'modeles-mentaux-doux',
-  'boite-outils-cognitive',
-  'outils-extra',
-  'ecologie-mentale',
-  'hygiene-vitale',
-  'ecologie-attention',
-  'temps-suspendu',
-  'connexion-humaine',
-  'esthetique-lenteur',
-  'futur-web-organique',
-  'magie-imparfait',
-]
+// Tous les articles inspiration sont maintenant migrés en MDX — liste vide
+const INSPIRATION_SLUGS: string[] = []
 
 export async function getStaticPaths() {
   const posts = await getSinglePage('articles')
 
-  const inspoSlugs = new Set([
-    'minimalisme-chaleureux', 'design-ethique',
-    'architecture-invisible', 'organisation-organique', 'ecosysteme-creatif',
-    'rituels-ancrages', 'architecture-sereine', 'cartographie-systemes',
-    'resilience-douce', 'synesthesie-digitale', 'inertie-creative',
-    'ingenierie-clarte', 'modeles-mentaux-doux', 'boite-outils-cognitive',
-    'outils-extra', 'ecologie-mentale', 'hygiene-vitale', 'ecologie-attention',
-    'temps-suspendu', 'connexion-humaine', 'esthetique-lenteur',
-    'futur-web-organique', 'magie-imparfait',
-  ])
+  const inspoSlugs = new Set<string>([])
 
   // MDX articles only if they don't share a slug with an inspiration article
   const mdxPaths = posts

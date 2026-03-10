@@ -1,0 +1,40 @@
+---
+title: "Synesthésie Digitale"
+description: "Éveiller les sens à travers l'écran. Voir la musique, toucher la lumière."
+date: 2024-07-01
+publishedAt: 2024-07-01
+author: "Léa Doucet"
+themes:
+  - design
+  - numerique
+status: published
+readingTime: "8 min"
+excerpt: "Éveiller les sens à travers l'écran. Voir la musique, toucher la lumière."
+---
+
+import { ColorPiano, TextureFeeler, AromaDiffuser, TasteShaper, HapticLab } from '@/features/blog-new/components/SensoryComponents'
+import { NotificationToast, ConfettiButton, AccordionGallery, TypingIndicator } from '@/features/blog-new/components/NewInteractiveComponents'
+
+# Synesthésie Digitale
+
+<p className="lead mb-8 font-serif text-xl leading-relaxed text-slate-500">
+  Éveiller les sens à travers l'écran. Voir la musique, toucher la lumière.
+</p>
+
+<ColorPiano client:load />
+<TextureFeeler client:load />
+<AromaDiffuser client:load />
+<TasteShaper client:load />
+<HapticLab client:load />
+
+<div className="my-8 grid grid-cols-2 gap-4">
+  <NotificationToast client:load />
+  <ConfettiButton client:load />
+</div>
+
+<AccordionGallery client:load />
+<TypingIndicator client:load />
+
+<a href="/blog-new/inertie-creative" className="text-salmon-400 mt-12 block text-center font-bold hover:underline">
+  Continuer vers L'Inertie Créative →
+</a>
