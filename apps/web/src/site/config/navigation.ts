@@ -20,19 +20,19 @@ export const defaultLogoDark: string = mainLogo.src
 export const defaultLinks: NavLink[] = [
   {
     href: '/blog',
-    label: 'Blog',
+    label: 'Blog ✦',
     icon: 'bookmark',
     tooltip: "Le blog éditorial — Douceur & Code 🌸",
   },
   {
     href: '/events',
-    label: 'Événements',
+    label: 'Événements ✶',
     icon: 'hand-raised',
     tooltip: "Des moments pour se retrouver et grandir ensemble 🌱",
   },
   {
     href: '/shop',
-    label: "S'équiper",
+    label: "S'équiper ◈",
     icon: 'sliders-horizontal',
     tooltip: "Mes meilleurs outils et systèmes pour gagner du temps en douceur 🫶🌸",
   },
