@@ -3,24 +3,8 @@ import { motion, useScroll, useTransform, useSpring } from 'motion/react'
 
 const heartPath = 'M50 85 C50 85 15 65 15 35 C15 15 40 10 50 30 C60 10 85 15 85 35 C85 65 50 85 50 85 Z'
 
-function usePrimaryColor() {
-  const [color, setColor] = React.useState('#a78bfa')
-  React.useEffect(() => {
-    const read = () => {
-      const v = getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim()
-      if (v) setColor(v)
-    }
-    read()
-    const obs = new MutationObserver(read)
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    return () => obs.disconnect()
-  }, [])
-  return color
-}
-
 export const HeartScrollProgress: React.FC = () => {
   const { scrollYProgress } = useScroll()
-  const primary = usePrimaryColor()
 
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -48,21 +32,20 @@ export const HeartScrollProgress: React.FC = () => {
           {/* fond vide — adaptatif au thème */}
           <path
             d={heartPath}
-            style={{ fill: 'var(--blog-card-bg, white)', stroke: primary, strokeWidth: 2, opacity: 0.4 }}
+            style={{ fill: 'var(--blog-card-bg, white)', stroke: 'var(--color-primary)', strokeWidth: 2, opacity: 0.4 }}
           />
 
           {/* liquid */}
-          <g clipPath="url(#hsp-clip)">
+          <g clipPath="url(#hsp-clip)" style={{ fill: 'var(--color-primary)' }}>
             <motion.g style={{ y: fillY }}>
               <motion.path
                 d="M-100 0 Q-75 -12 -50 0 T0 0 T50 0 T100 0 T150 0 T200 0 V150 H-100 Z"
-                style={{ fill: primary, opacity: 0.45 }}
+                style={{ opacity: 0.45 }}
                 animate={{ x: [-100, 0] }}
                 transition={{ repeat: Infinity, duration: 2.5, ease: 'linear' }}
               />
               <motion.path
                 d="M-100 0 Q-75 12 -50 0 T0 0 T50 0 T100 0 T150 0 T200 0 V150 H-100 Z"
-                style={{ fill: primary }}
                 animate={{ x: [0, -100] }}
                 transition={{ repeat: Infinity, duration: 4, ease: 'linear' }}
               />
@@ -72,7 +55,7 @@ export const HeartScrollProgress: React.FC = () => {
           {/* contour */}
           <path
             d={heartPath}
-            style={{ fill: 'none', stroke: primary, strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' }}
+            style={{ fill: 'none', stroke: 'var(--color-primary)', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' }}
           />
         </svg>
 
@@ -80,7 +63,7 @@ export const HeartScrollProgress: React.FC = () => {
           <span
             className="text-[11px] font-bold font-mono leading-none"
             style={{
-              color: percent > 45 ? 'white' : primary,
+              color: percent > 45 ? 'white' : 'var(--color-primary)',
               textShadow: percent > 45 ? '0 1px 2px rgba(0,0,0,0.25)' : 'none',
             }}
           >
