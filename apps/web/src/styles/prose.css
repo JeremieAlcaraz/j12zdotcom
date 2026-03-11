@@ -242,7 +242,7 @@
   --prose-body:       oklch(35% 0.022 55);   /* brun chaud lisible sur cream */
   --prose-heading:    oklch(22% 0.018 55);   /* brun très foncé pour contraste */
   --prose-muted:      oklch(55% 0.016 55);   /* brun moyen pour textes secondaires */
-  --prose-link:       #FF9AA2;               /* salmon-300 — signature blog-new */
+  --prose-link:       #FF9AA2;               /* salmon-300 — signature blog */
   --prose-link-hover: #FF7D88;               /* salmon-400 au hover */
   --prose-border:     #EFEBE9;               /* cream-200 */
   --prose-code-bg:    #FFF0F1;               /* salmon-100 très pâle */

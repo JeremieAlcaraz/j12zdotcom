@@ -1,75 +1,62 @@
 ---
-import BaseLayout from '@/layouts/Base.astro'
-import AppShell from '@features/shop/ui/AppShell.astro'
-import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
-import { CustomCursor } from '@features/shop/ui/CustomCursor'
-import BlogExperience from '@features/blog/islands/BlogExperience'
-import { sortByDate } from '@shared/utils/sort'
+import BlogLayout from '@/layouts/Blog.astro'
+import BlogListingClient from '@/features/blog/BlogListingClient'
 import { getSinglePage } from '@shared/utils/contentParser'
-import type { CollectionEntry } from 'astro:content'
-import { getEntry } from 'astro:content'
-import config from '@site/config/siteConfig.ts'
-import { humanize, smartTruncate } from '@shared/utils/text'
+import type { ArticleItem } from '@/features/blog/BlogListingClient'
 
-const BLOG_FOLDER = 'articles'  // nom de la collection Astro
-const BLOG_BASE_URL = '/blog'    // URL publique — inchangée pour le SEO
-const postIndex = (await getEntry(BLOG_FOLDER, '-index')) as CollectionEntry<'articles'>
-const posts = await getSinglePage(BLOG_FOLDER)
-const sortedPosts = sortByDate(posts)
+const BLOG_FOLDER = 'articles'
 
-const items = sortedPosts.map((post) => {
-  const imageValue = post?.data?.image
-  const cover =
-    typeof imageValue === 'string'
-      ? imageValue
-      : imageValue && typeof imageValue === 'object' && 'src' in imageValue
-        ? String((imageValue as { src?: string }).src ?? '')
-        : null
+const allPosts = await getSinglePage(BLOG_FOLDER)
+const published = allPosts
+  .filter(p => p.data.status === 'published')
+  .sort((a, b) => {
+    const da = new Date(a.data.publishedAt ?? a.data.date).getTime()
+    const db = new Date(b.data.publishedAt ?? b.data.date).getTime()
+    return db - da
+  })
 
-  return {
-    id: post.id,
-    href: `${BLOG_BASE_URL}/${post.id}`,
-    title: post?.data?.title ?? '',
-    excerpt: post?.data?.description || smartTruncate(post?.body || '', config.settings.summaryLength || 150),
-    author: post?.data?.author ? humanize(post.data.author) : 'Auteur inconnu',
-    tag: post?.data?.categories?.[0] ? String(post.data.categories[0]) : 'article',
-    cover,
+function getStockCover(slug: string) {
+  return `https://picsum.photos/seed/blog-new-${slug}/800/1000`
+}
+
+function resolvePostImage(slug: string, image: string | undefined) {
+  if (image && image !== '/img_opt/image-placeholder.png') return image
+  return getStockCover(slug)
+}
+
+function themeLabel(themes: string[] | undefined) {
+  const map: Record<string, string> = {
+    creativite: 'Créativité', numerique: 'Numérique', 'prendre-soin': 'Prendre soin',
+    productivite: 'Productivité', notion: 'Notion', automatisation: 'Automatisation',
+    ai: 'IA', organisation: 'Organisation', freelance: 'Freelance', sante: 'Santé',
+    design: 'Design', systemes: 'Systèmes', lenteur: 'Lenteur',
+    pensee: 'Pensée', rituels: 'Rituels', outils: 'Outils',
   }
-})
+  return themes?.[0] ? (map[themes[0]] ?? themes[0]) : 'Article'
+}
+
+function formatDate(d: Date | string | undefined) {
+  if (!d) return ''
+  return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+const mdxArticles: ArticleItem[] = published.map(post => ({
+  id:       post.id,
+  title:    post.data.title ?? '',
+  desc:     post.data.excerpt ?? post.data.description ?? '',
+  img:      resolvePostImage(post.id, post.data.image),
+  date:     formatDate(post.data.publishedAt ?? post.data.date),
+  time:     '5 min',
+  category: themeLabel(post.data.themes),
+  href:     `/blog/${post.id}`,
+}))
+
+const articles: ArticleItem[] = mdxArticles
 ---
 
-<BaseLayout
-  title={postIndex.data.title}
-  meta_title={postIndex.data.meta_title}
-  image={postIndex.data.image}
-  description={postIndex.data.description}
-  contentWidth="full"
+<BlogLayout
+  title="Blog — Douceur & Code"
+  description="Des articles rédigés en douceur, entre numérique, créativité et prendre-soin."
 >
-  <section class="shop-pastel-page">
-    <AppShell>
-      <BlogExperience client:load items={items} />
-      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
-      <CustomCursor client:only="react" />
-    </AppShell>
-  </section>
-</BaseLayout>
-
-<style>
-  :global(body),
-  :global(main) {
-    background-color: var(--color-base-100) !important;
-  }
-
-  :global(main:has(.shop-pastel-page) > div:last-child) {
-    max-width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-
-  @media (max-width: 1024px) {
-    :global(main:has(.shop-pastel-page) > div:last-child) {
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-  }
-</style>
+  <BlogListingClient articles={articles} client:load />
+</BlogLayout>

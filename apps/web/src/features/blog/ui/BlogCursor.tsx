@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const BlogNewCursor = () => {
+export const BlogCursor = () => {
   const dotRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef<number | null>(null)
@@ -98,4 +98,4 @@ export const BlogNewCursor = () => {
   )
 }
 
-export default BlogNewCursor
+export default BlogCursor

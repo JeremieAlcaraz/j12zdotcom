@@ -1,9 +1,9 @@
 /**
  * mdx-components.ts
  *
- * Re-exporte tous les composants blog-new pour le components map MDX.
+ * Re-exporte tous les composants blog pour le components map MDX.
  * Usage dans [slug].astro :
- *   import * as BlogNewComponents from '@/features/blog-new/components/mdx-components'
+ *   import * as BlogComponents from '@/features/blog/components/mdx-components'
  *   const components = { ...BlogNewComponents, ...shortcodes }
  */
 

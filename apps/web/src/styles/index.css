@@ -1,7 +1,7 @@
 /* Imports Tailwind et DaisyUI */
 @import 'tailwindcss';
 
-/* Couleurs custom pour blog-new (inspiration Douceur & Code) */
+/* Couleurs custom pour blog (inspiration Douceur blog-new (inspiration Douceur & Code) Code) */
 @theme {
   --color-cream-50: #FDFCFB;
   --color-cream-100: #F7F5F3;
@@ -24,8 +24,8 @@
 /* Scan des composants UI dans le package workspace */
 @source '../../../../packages/ui/ui-astro/src/**/*.astro';
 
-/* Scan des composants blog-new (couleurs salmon/skysoft/cream) */
-@source '../features/blog-new/**/*.{tsx,ts}';
+/* Scan des composants blog (couleurs salmon/skysoft/cream) */
+@source '../features/blog/**/*.{tsx,ts}';
 
 /* Scan des articles MDX du content collection */
 @source '../content/**/*.{md,mdx}';

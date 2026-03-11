@@ -20,7 +20,7 @@ export const THEMES = [
   'numerique',
   'organisation',
   'freelance',
-  // blog-new themes
+  // blog themes
   'design',
   'systemes',
   'lenteur',

@@ -59,7 +59,7 @@ const BlobBackground = () => {
   )
 }
 
-export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ articles }) => {
+export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ articles }) => {
   const [activeFilter, setActiveFilter] = useState('Tous')
   const [scrolled, setScrolled] = useState(false)
 
@@ -294,4 +294,4 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
   )
 }
 
-export default BlogNewListingClient
+export default BlogListingClient

@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   Blog-New Design System — Tokens + Theme Overrides
-   Scoped to body.blog-new-page to avoid affecting other pages
+   Blog Design System — Tokens + Theme Overrides
+   Scoped to body.blog-page to avoid affecting other pages
 ═══════════════════════════════════════════════════════════════ */
 
 /* ── Tokens: afternoon (default) ───────────────────────────── */
@@ -62,16 +62,16 @@
    Cursor & Chat cat
 ═══════════════════════════════════════════════════════════════ */
 
-body.blog-new-page,
-body.blog-new-page a,
-body.blog-new-page button {
+body.blog-page,
+body.blog-page a,
+body.blog-page button {
   cursor: none;
 }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  body.blog-new-page,
-  body.blog-new-page a,
-  body.blog-new-page button {
+  body.blog-page,
+  body.blog-page a,
+  body.blog-page button {
     cursor: auto;
   }
 }
@@ -96,11 +96,11 @@ body.blog-new-page button {
 }
 
 /* ── Night mode : bulle du chat ───────────────────────────────── */
-[data-theme='night'] body.blog-new-page .cat-bubble {
+[data-theme='night'] body.blog-page .cat-bubble {
   background-color: var(--blog-card-bg) !important;
   border-color: var(--blog-card-border) !important;
 }
-[data-theme='night'] body.blog-new-page .cat-bubble p {
+[data-theme='night'] body.blog-page .cat-bubble p {
   color: var(--blog-text) !important;
 }
 
@@ -125,109 +125,109 @@ body.blog-new-page button {
 
 /* ═══════════════════════════════════════════════════════════════
    Night mode: Comprehensive Tailwind utility class overrides
-   All scoped to [data-theme='night'] body.blog-new-page
+   All scoped to [data-theme='night'] body.blog-page
 ═══════════════════════════════════════════════════════════════ */
 
 /* ── Backgrounds ──────────────────────────────────────────────── */
-[data-theme='night'] body.blog-new-page .bg-white {
+[data-theme='night'] body.blog-page .bg-white {
   background-color: var(--blog-card-bg) !important;
 }
-[data-theme='night'] body.blog-new-page .bg-cream-50,
-[data-theme='night'] body.blog-new-page .bg-cream-100,
-[data-theme='night'] body.blog-new-page .bg-cream-200 {
+[data-theme='night'] body.blog-page .bg-cream-50,
+[data-theme='night'] body.blog-page .bg-cream-100,
+[data-theme='night'] body.blog-page .bg-cream-200 {
   background-color: var(--blog-card-bg-subtle) !important;
 }
-[data-theme='night'] body.blog-new-page .bg-slate-50 {
+[data-theme='night'] body.blog-page .bg-slate-50 {
   background-color: var(--blog-card-bg-subtle) !important;
 }
-[data-theme='night'] body.blog-new-page .bg-slate-100 {
+[data-theme='night'] body.blog-page .bg-slate-100 {
   background-color: oklch(33% 0.016 252) !important;
 }
-[data-theme='night'] body.blog-new-page .bg-slate-700 {
+[data-theme='night'] body.blog-page .bg-slate-700 {
   background-color: oklch(32% 0.016 252) !important;
 }
 
 /* ── Gradient stops ───────────────────────────────────────────── */
-[data-theme='night'] body.blog-new-page .from-white {
+[data-theme='night'] body.blog-page .from-white {
   --tw-gradient-from: var(--blog-card-bg) !important;
 }
-[data-theme='night'] body.blog-new-page .to-white {
+[data-theme='night'] body.blog-page .to-white {
   --tw-gradient-to: var(--blog-card-bg) !important;
 }
-[data-theme='night'] body.blog-new-page .to-cream-50 {
+[data-theme='night'] body.blog-page .to-cream-50 {
   --tw-gradient-to: var(--blog-card-bg-subtle) !important;
 }
-[data-theme='night'] body.blog-new-page .bg-gradient-to-br.from-white,
-[data-theme='night'] body.blog-new-page .bg-gradient-to-r.from-white {
+[data-theme='night'] body.blog-page .bg-gradient-to-br.from-white,
+[data-theme='night'] body.blog-page .bg-gradient-to-r.from-white {
   background: var(--blog-card-bg) !important;
 }
 
 /* Salmon/sky subtle bg in night stays but with lower opacity */
-[data-theme='night'] body.blog-new-page .bg-salmon-100\/20 {
+[data-theme='night'] body.blog-page .bg-salmon-100\/20 {
   background-color: rgba(255, 154, 162, 0.05) !important;
 }
-[data-theme='night'] body.blog-new-page .bg-skysoft-100\/30 {
+[data-theme='night'] body.blog-page .bg-skysoft-100\/30 {
   background-color: oklch(28% 0.022 190) !important;
 }
-[data-theme='night'] body.blog-new-page .bg-skysoft-50 {
+[data-theme='night'] body.blog-page .bg-skysoft-50 {
   background-color: oklch(28% 0.022 190) !important;
 }
 
 /* ── Text ─────────────────────────────────────────────────────── */
-[data-theme='night'] body.blog-new-page .text-slate-800 {
+[data-theme='night'] body.blog-page .text-slate-800 {
   color: var(--blog-text) !important;
 }
-[data-theme='night'] body.blog-new-page .text-slate-700 {
+[data-theme='night'] body.blog-page .text-slate-700 {
   color: var(--blog-text) !important;
 }
-[data-theme='night'] body.blog-new-page .text-slate-600 {
+[data-theme='night'] body.blog-page .text-slate-600 {
   color: var(--blog-text-muted) !important;
 }
-[data-theme='night'] body.blog-new-page .text-slate-500 {
+[data-theme='night'] body.blog-page .text-slate-500 {
   color: var(--blog-text-muted) !important;
 }
-[data-theme='night'] body.blog-new-page .text-slate-400 {
+[data-theme='night'] body.blog-page .text-slate-400 {
   color: var(--blog-text-light) !important;
 }
 
 /* ── Borders ──────────────────────────────────────────────────── */
-[data-theme='night'] body.blog-new-page .border-white {
+[data-theme='night'] body.blog-page .border-white {
   border-color: var(--blog-card-border) !important;
 }
-[data-theme='night'] body.blog-new-page .border-white\/50 {
+[data-theme='night'] body.blog-page .border-white\/50 {
   border-color: oklch(42% 0.015 252) !important;
 }
-[data-theme='night'] body.blog-new-page .border-slate-50,
-[data-theme='night'] body.blog-new-page .border-slate-100 {
+[data-theme='night'] body.blog-page .border-slate-50,
+[data-theme='night'] body.blog-page .border-slate-100 {
   border-color: var(--blog-card-border) !important;
 }
-[data-theme='night'] body.blog-new-page .border-slate-200,
-[data-theme='night'] body.blog-new-page .border-cream-200 {
+[data-theme='night'] body.blog-page .border-slate-200,
+[data-theme='night'] body.blog-page .border-cream-200 {
   border-color: oklch(42% 0.015 252) !important;
 }
 
 /* ── Hover states ─────────────────────────────────────────────── */
-[data-theme='night'] body.blog-new-page .hover\:bg-slate-100:hover {
+[data-theme='night'] body.blog-page .hover\:bg-slate-100:hover {
   background-color: oklch(34% 0.016 252) !important;
 }
-[data-theme='night'] body.blog-new-page .hover\:bg-cream-50:hover {
+[data-theme='night'] body.blog-page .hover\:bg-cream-50:hover {
   background-color: oklch(32% 0.018 252) !important;
 }
 
 /* ── Inputs & form elements ───────────────────────────────────── */
-[data-theme='night'] body.blog-new-page input[type='text'],
-[data-theme='night'] body.blog-new-page input[type='email'],
-[data-theme='night'] body.blog-new-page textarea {
+[data-theme='night'] body.blog-page input[type='text'],
+[data-theme='night'] body.blog-page input[type='email'],
+[data-theme='night'] body.blog-page textarea {
   background-color: var(--blog-input-bg) !important;
   border-color: var(--blog-input-border) !important;
   color: var(--blog-text) !important;
 }
-[data-theme='night'] body.blog-new-page input::placeholder {
+[data-theme='night'] body.blog-page input::placeholder {
   color: var(--blog-text-light) !important;
 }
 
 /* ── Accent selection states in night ─────────────────────────── */
-[data-theme='night'] body.blog-new-page .bg-skysoft-100 {
+[data-theme='night'] body.blog-page .bg-skysoft-100 {
   background-color: oklch(28% 0.025 190) !important;
   color: var(--blog-sky) !important;
 }
@@ -236,21 +236,21 @@ body.blog-new-page button {
    Morning mode: subtle warm overrides
 ═══════════════════════════════════════════════════════════════ */
 
-[data-theme='morning'] body.blog-new-page .bg-white {
+[data-theme='morning'] body.blog-page .bg-white {
   background-color: var(--blog-card-bg) !important;
 }
-[data-theme='morning'] body.blog-new-page .border-slate-100 {
+[data-theme='morning'] body.blog-page .border-slate-100 {
   border-color: var(--blog-card-border) !important;
 }
-[data-theme='morning'] body.blog-new-page .text-slate-800 {
+[data-theme='morning'] body.blog-page .text-slate-800 {
   color: var(--blog-text) !important;
 }
-[data-theme='morning'] body.blog-new-page .text-slate-700 {
+[data-theme='morning'] body.blog-page .text-slate-700 {
   color: var(--blog-text) !important;
 }
-[data-theme='morning'] body.blog-new-page .text-slate-500 {
+[data-theme='morning'] body.blog-page .text-slate-500 {
   color: var(--blog-text-muted) !important;
 }
-[data-theme='morning'] body.blog-new-page .text-slate-400 {
+[data-theme='morning'] body.blog-page .text-slate-400 {
   color: var(--blog-text-light) !important;
 }

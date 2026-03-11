@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { CuratorCat, type CuratorCatHandle } from '@features/shop/ui/CuratorCat'
 import { subscribeCatMessage } from '@features/shop/lib/catBus'
 
-export const BlogNewCatIsland = () => {
+export const BlogCatIsland = () => {
   const catRef = useRef<CuratorCatHandle>(null)
 
   useEffect(() => {
@@ -15,4 +15,4 @@ export const BlogNewCatIsland = () => {
   return <CuratorCat ref={catRef} />
 }
 
-export default BlogNewCatIsland
+export default BlogCatIsland

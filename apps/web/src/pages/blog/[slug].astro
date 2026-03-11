@@ -1,45 +1,374 @@
 ---
-import BaseLayout from '@/layouts/Base.astro'
-import PostSingle from '@features/blog/ui/PostSingle.astro'
-import RelatedContent from '@features/blog/ui/RelatedContent.astro'
+import BlogLayout from '@/layouts/Blog.astro'
 import { getSinglePage } from '@shared/utils/contentParser'
-import { getRelatedContents } from '@/lib/content'
+import { render } from 'astro:content'
+import Accordion from '@shared/shortcodes/Accordion.shortcode.astro'
+import Button from '@shared/shortcodes/Button.shortcode.astro'
+import Notice from '@shared/shortcodes/Notice.shortcode.astro'
+import PodcastPlayer from '@shared/shortcodes/PodcastPlayer.shortcode.astro'
+import Video from '@shared/shortcodes/Video.shortcode.astro'
+import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
+import * as BlogComponents from '@/features/blog/components/mdx-components'
+import FabSpeedDial from '@jeremie/ui/molecules/FabSpeedDial.astro'
+import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
+import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 
 export async function getStaticPaths() {
-  const BLOG_FOLDER = 'articles'
-  const posts = await getSinglePage(BLOG_FOLDER)
-
-  const paths = posts.map(post => ({
-    params: {
-      slug: post.id,
-    },
+  const posts = await getSinglePage('articles')
+  return posts.map(post => ({
+    params: { slug: post.id },
     props: { post },
   }))
-
-  return paths
 }
 
 const { post } = Astro.props
-const { title, meta_title, description, image, date, author } = post.data
 
-// Préparer les dates pour Open Graph
-const publishedTime = date instanceof Date ? date.toISOString() : new Date(date).toISOString()
-
-// Contenus liés — curated en priorité, fallback par thèmes, [] si DB indisponible
-const themes = (post.data.themes ?? []) as string[]
-const relatedContents = await getRelatedContents(post.id, themes)
+const rendered = post ? await render(post) : null
+const Content = rendered?.Content
+const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
 ---
 
-<BaseLayout
-  title={title}
-  meta_title={meta_title}
-  description={description}
-  image={image}
-  contentType="article"
-  publishedTime={publishedTime}
-  modifiedTime={publishedTime}
-  author={author}
+<BlogLayout
+  title={post?.data.title ?? ''}
+  description={post?.data.description ?? post?.data.excerpt ?? ''}
+  image={post?.data.image}
+  isArticle={true}
 >
-  <PostSingle post={post} />
-  <RelatedContent items={relatedContents} />
-</BaseLayout>
+  <main class="mx-auto max-w-3xl px-6 pb-20 pt-[2.618rem]">
+    <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
+      {Content && <Content components={components} />}
+    </article>
+  </main>
+
+  <FabSpeedDial class="!bottom-[5.5rem]" />
+  <FocusEscapeHint />
+
+  <!-- Bouton scroll-to-top indépendant, toujours visible -->
+  <button
+    id="blog-scroll-top"
+    type="button"
+    aria-label="Haut de page"
+    data-fab-action="scroll-top"
+    class="fixed bottom-6 right-6 z-50 hidden lg:flex btn btn-lg btn-circle btn-neutral"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true" class="size-5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />
+    </svg>
+  </button>
+
+  <aside id="music-dock" class="music-dock" aria-hidden="true">
+    <MusicPlayer />
+  </aside>
+
+  <style>
+    #music-dock.music-dock {
+      position: fixed;
+      inset-inline-end: 0.5rem;
+      bottom: 12rem;
+      width: min(calc(360px - 5rem), calc(92vw - 5rem));
+      z-index: 45;
+      opacity: var(--dock-o, 0);
+      transform: translate(18px, 14px) scale(0.985);
+      transform-origin: 100% 100%;
+      will-change: transform, opacity;
+      pointer-events: none;
+      transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #music-dock.music-dock.open {
+      transform: translate(0, 0) scale(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #music-dock.music-dock { transition: none; transform: none; }
+      #music-dock.music-dock.open { opacity: 1; }
+    }
+  </style>
+
+  <!-- Music dock controller (repris de PostSingle) -->
+  <script is:inline>
+    ;(() => {
+      const state = (window.__musicDockState = window.__musicDockState || { controller: null })
+      if (state.boot) { state.boot(); return }
+
+      function setupController(dock) {
+        if (!dock) return null
+        let isOpen = false, inGutter = false, target = 0, current = 0
+        let lastPointerX = null, rafId = 0, autoHideTimer = 0
+        let isJustOpened = false, justOpenedTimer = 0, lastTs = performance.now()
+        const RISE_MS = 800, FALL_MS_BASE = 2200
+        let effectiveFallMs = FALL_MS_BASE
+        let lastScrollY = window.scrollY, lastScrollT = performance.now(), lastSpeed = 0
+        const SPEED_DECAY = 0.92
+
+        function gutterWidth() { return Math.max(120, Math.min(260, Math.round(window.innerWidth * 0.12))) }
+        function setPointerEvents() { const pe = current > 0.05 && isOpen ? 'auto' : 'none'; if (dock.style.pointerEvents !== pe) dock.style.pointerEvents = pe }
+        function setOpacity(val) { current = Math.max(0, Math.min(1, val)); dock.style.setProperty('--dock-o', String(current)); setPointerEvents() }
+        function setTarget(val) { target = Math.max(0, Math.min(1, val)); if (!rafId) rafId = requestAnimationFrame(tick) }
+        function clearAutoHide() { if (autoHideTimer) { clearTimeout(autoHideTimer); autoHideTimer = 0 } }
+        function scheduleAutoHide(delay = 0) {
+          clearAutoHide()
+          if (!isOpen || inGutter) return
+          autoHideTimer = window.setTimeout(() => { autoHideTimer = 0; if (!isOpen || inGutter) return; setTarget(0) }, Math.max(0, delay))
+        }
+        function computeFallMs() { effectiveFallMs = Math.max(300, Math.round(FALL_MS_BASE / (1 + 0.003 * lastSpeed))) }
+        function tick(ts) {
+          const dt = Math.max(0, (ts || performance.now()) - lastTs); lastTs = ts || performance.now()
+          lastSpeed *= SPEED_DECAY; computeFallMs()
+          const duration = target > current ? RISE_MS : effectiveFallMs
+          const next = current + (target - current) * Math.min(1, dt / (duration || 1))
+          setOpacity(next)
+          if (Math.abs(target - current) > 0.003) rafId = requestAnimationFrame(tick)
+          else { rafId = 0; setOpacity(target) }
+        }
+        function computeInGutter(x) { return typeof x === 'number' && !Number.isNaN(x) && x >= window.innerWidth - gutterWidth() }
+        function syncInGutter(x = lastPointerX) { const next = computeInGutter(x); const changed = next !== inGutter; inGutter = next; return changed }
+        function updateInGutterFromPointer(e) {
+          if (typeof e?.clientX !== 'number') return
+          lastPointerX = e.clientX; const changed = syncInGutter(lastPointerX)
+          if (!isOpen || isJustOpened) return
+          if (inGutter) { clearAutoHide(); setTarget(1) } else { if (changed) setTarget(0); scheduleAutoHide() }
+        }
+        function handleScroll() {
+          const now = performance.now(); const dy = Math.abs(window.scrollY - lastScrollY); const dt2 = Math.max(16, now - lastScrollT)
+          lastScrollY = window.scrollY; lastScrollT = now; lastSpeed = (dy / dt2) * 1000
+          if (isOpen && !inGutter) { setTarget(0); scheduleAutoHide() }
+        }
+        const setOpen = (v, opts = {}) => {
+          const { immediate = false, forceReveal = false } = opts; isOpen = !!v
+          dock.classList.toggle('open', isOpen); dock.setAttribute('aria-hidden', isOpen ? 'false' : 'true')
+          if (isOpen) {
+            syncInGutter(); setTarget(forceReveal ? 1 : inGutter ? 1 : 0)
+            if (inGutter) clearAutoHide(); else scheduleAutoHide(forceReveal ? 600 : 0)
+            isJustOpened = true; if (justOpenedTimer) clearTimeout(justOpenedTimer)
+            justOpenedTimer = setTimeout(() => { isJustOpened = false }, 400)
+          } else {
+            isJustOpened = false; if (justOpenedTimer) { clearTimeout(justOpenedTimer); justOpenedTimer = 0 }
+            if (immediate) { if (rafId) { cancelAnimationFrame(rafId); rafId = 0 }; setOpacity(0) } else setTarget(0)
+            clearAutoHide()
+          }
+        }
+        const onFabAction = e => { const action = e?.detail?.action; if (action === 'music') isOpen ? setOpen(false, { immediate: true }) : setOpen(true, { forceReveal: true }) }
+        document.addEventListener('fab:action', onFabAction)
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen) setOpen(false) })
+        document.addEventListener('mousemove', updateInGutterFromPointer)
+        document.addEventListener('scroll', handleScroll, { passive: true })
+        window.addEventListener('resize', () => { syncInGutter(); if (isOpen) setTarget(inGutter ? 1 : 0); if (!inGutter) scheduleAutoHide() })
+        setOpacity(0)
+        return { destroy() {
+          document.removeEventListener('fab:action', onFabAction)
+          clearAutoHide(); if (justOpenedTimer) clearTimeout(justOpenedTimer)
+          if (rafId) cancelAnimationFrame(rafId)
+          isOpen = false; dock.classList.remove('open'); dock.setAttribute('aria-hidden', 'true')
+          dock.style.pointerEvents = 'none'; dock.style.setProperty('--dock-o', '0')
+        }}
+      }
+
+      function init() { const dock = document.getElementById('music-dock'); if (!dock) return; if (state.controller?.dock === dock) return; state.controller?.destroy(); const c = setupController(dock); if (c) state.controller = { ...c, dock } }
+      const boot = () => requestAnimationFrame(init)
+      state.boot = boot; state.destroy = () => { state.controller?.destroy(); state.controller = null }
+      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot, { once: true }) : boot()
+      document.addEventListener('astro:page-load', boot)
+      document.addEventListener('astro:after-swap', boot)
+      document.addEventListener('astro:before-swap', () => { state.controller?.destroy(); state.controller = null })
+    })()
+  </script>
+
+  <!-- Handlers : share, comment, scroll-top -->
+  <script is:inline>
+    ;(() => {
+      function attachScrollTop() {
+        const btn = document.getElementById('blog-scroll-top')
+        if (btn && !btn.__scrollTopBound) {
+          btn.__scrollTopBound = true
+          btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+        }
+      }
+      document.readyState === 'loading'
+        ? document.addEventListener('DOMContentLoaded', attachScrollTop, { once: true })
+        : attachScrollTop()
+      document.addEventListener('astro:page-load', attachScrollTop)
+      document.addEventListener('astro:after-swap', attachScrollTop)
+
+      function handleNewActions(e) {
+        const action = e?.detail?.action
+        if (action === 'scroll-top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        } else if (action === 'share') {
+          const url = window.location.href
+          const title = document.title
+          if (navigator.share) {
+            navigator.share({ title, url }).catch(() => {})
+          } else {
+            navigator.clipboard?.writeText(url).then(() => {
+              const btn = document.querySelector('[data-fab-action="share"]')
+              if (btn) { const orig = btn.getAttribute('aria-label'); btn.setAttribute('aria-label', 'Lien copié !'); setTimeout(() => btn.setAttribute('aria-label', orig), 1800) }
+            }).catch(() => {})
+          }
+        } else if (action === 'comment') {
+          const target = document.querySelector('[id*="comment"], [id*="reaction"], .AuthorBio, .author-bio')
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          else window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+        }
+      }
+      document.addEventListener('fab:action', handleNewActions)
+      document.addEventListener('astro:before-swap', () => document.removeEventListener('fab:action', handleNewActions))
+    })()
+  </script>
+</BlogLayout>
+
+
+<style>
+  /* ── Layout racine ───────────────────────────────────────────────────────── */
+  .article-root {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  /* ── Header éditorial centré ─────────────────────────────────────────────── */
+  .article-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  /* Badges */
+  .article-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .article-badge {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .article-badge--salmon {
+    background: rgba(255,154,162,0.12);
+    color: #FF9AA2;
+    border: 1px solid rgba(255,154,162,0.28);
+  }
+
+  .article-badge--sky {
+    background: rgba(149,219,196,0.12);
+    color: #75BBA8;
+    border: 1px solid rgba(149,219,196,0.28);
+  }
+
+  /* Titre */
+  .article-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: #2D2D2D;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 2rem;
+  }
+
+  /* Byline */
+  .article-byline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: #B8A9AB;
+    letter-spacing: 0.03em;
+  }
+
+  @media (min-width: 640px) {
+    .article-byline { flex-direction: row; justify-content: center; gap: 1.5rem; }
+  }
+
+  .byline-author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .byline-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    border: 1.5px solid #fff;
+    object-fit: cover;
+  }
+
+  .byline-name {
+    font-weight: 600;
+    color: #6B6068;
+  }
+
+  .byline-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .byline-dot { opacity: 0.4; }
+
+  /* ── Cover image ─────────────────────────────────────────────────────────── */
+  .article-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 3rem;
+    margin-bottom: 4rem;
+    box-shadow: 0 24px 60px -12px rgba(14,46,78,0.18);
+  }
+
+  .article-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s ease-in-out;
+  }
+
+  .article-cover:hover img { transform: scale(1.03); }
+
+  .article-cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.15), transparent);
+  }
+
+  /* ── Excerpt lead ────────────────────────────────────────────────────────── */
+  .article-lead {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    color: #8A8087;
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid #F0ECEB;
+  }
+
+  /* ── Prose ───────────────────────────────────────────────────────────────── */
+  .article-prose { max-width: none; }
+
+  /* ── Footer ──────────────────────────────────────────────────────────────── */
+  .article-footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid #F0ECEB;
+  }
+
+  .back-link {
+    font-size: 0.875rem;
+    color: #FF9AA2;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: color 150ms ease;
+  }
+
+  .back-link:hover { color: #FF7D88; }
+</style>

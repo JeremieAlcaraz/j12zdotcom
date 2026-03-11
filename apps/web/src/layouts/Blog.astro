@@ -1,11 +1,11 @@
 ---
 import '@/styles/index.css'
-import '@/features/blog-new/ui/blog-new-theme.css'
+import '@/features/blog/ui/blog-theme.css'
 import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
 import { ClientRouter } from 'astro:transitions'
-import BlogNewCursor from '@/features/blog-new/ui/BlogNewCursor'
-import BlogNewCatIsland from '@/features/blog-new/ui/BlogNewCatIsland'
+import BlogCursor from '@/features/blog/ui/BlogCursor'
+import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
 
 const { title, description, image, isArticle = false } = Astro.props
@@ -32,13 +32,13 @@ const { title, description, image, isArticle = false } = Astro.props
     </script>
   </head>
 
-  <body class={`blog-new-page${isArticle ? ' blog-new-article' : ''}`}>
+  <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
     <div class="sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
       <Header />
     </div>
     <slot />
-    <BlogNewCursor client:only="react" />
-    {!isArticle && <BlogNewCatIsland client:idle />}
+    <BlogCursor client:only="react" />
+    {!isArticle && <BlogCatIsland client:idle />}
     {isArticle && <FocusModeController />}
     {isArticle && (
       <script is:inline>
@@ -80,12 +80,12 @@ const { title, description, image, isArticle = false } = Astro.props
 
 <style is:global>
   /* 125% density sur les pages article uniquement */
-  html:has(body.blog-new-article) {
+  html:has(body.blog-article) {
     font-size: 20px;
   }
 
-  /* ── Shell blog-new : fond et texte depuis les tokens DaisyUI ── */
-  body.blog-new-page {
+  /* ── Shell blog : fond et texte depuis les tokens DaisyUI ── */
+  body.blog-page {
     background-color: var(--color-base-100);
     color: var(--color-base-content);
     margin: 0;
@@ -94,60 +94,60 @@ const { title, description, image, isArticle = false } = Astro.props
   }
 
   /* max-width none pour les articles prose */
-  body.blog-new-page .prose,
-  body.blog-new-page .prose * {
+  body.blog-page .prose,
+  body.blog-page .prose * {
     max-width: none !important;
   }
 
   /* h1 dans <header> : pas de margin-top prose */
-  body.blog-new-page .prose h1 {
+  body.blog-page .prose h1 {
     margin-top: 0 !important;
   }
 
   /* ── Night : override des classes Tailwind slate hardcodées dans les headers MDX ── */
-  [data-theme="night"] .blog-new-article .prose header h1,
-  [data-theme="night"] .blog-new-article .prose header h1 .text-slate-800 {
+  [data-theme="night"] .blog-article .prose header h1,
+  [data-theme="night"] .blog-article .prose header h1 .text-slate-800 {
     color: var(--prose-heading) !important;
   }
-  [data-theme="night"] .blog-new-article .prose .lead {
+  [data-theme="night"] .blog-article .prose .lead {
     color: var(--prose-muted) !important;
   }
-  [data-theme="night"] .blog-new-article .prose header .text-slate-400,
-  [data-theme="night"] .blog-new-article .prose header .text-slate-500 {
+  [data-theme="night"] .blog-article .prose header .text-slate-400,
+  [data-theme="night"] .blog-article .prose header .text-slate-500 {
     color: var(--prose-muted) !important;
   }
-  [data-theme="night"] .blog-new-article .prose header .text-slate-600,
-  [data-theme="night"] .blog-new-article .prose header .font-medium {
+  [data-theme="night"] .blog-article .prose header .text-slate-600,
+  [data-theme="night"] .blog-article .prose header .font-medium {
     color: var(--prose-body) !important;
   }
-  [data-theme="night"] .blog-new-article .prose header .text-slate-800 {
+  [data-theme="night"] .blog-article .prose header .text-slate-800 {
     color: var(--prose-heading) !important;
   }
   /* Badges et bordures en night */
-  [data-theme="night"] .blog-new-article .prose header .border-slate-100 {
+  [data-theme="night"] .blog-article .prose header .border-slate-100 {
     border-color: oklch(35% 0.015 55) !important;
   }
 
   /* ── Morning : override pour la palette cream ── */
-  [data-theme="morning"] .blog-new-article .prose header h1,
-  [data-theme="morning"] .blog-new-article .prose header .text-slate-800 {
+  [data-theme="morning"] .blog-article .prose header h1,
+  [data-theme="morning"] .blog-article .prose header .text-slate-800 {
     color: var(--prose-heading) !important;
   }
-  [data-theme="morning"] .blog-new-article .prose .lead,
-  [data-theme="morning"] .blog-new-article .prose header .text-slate-500 {
+  [data-theme="morning"] .blog-article .prose .lead,
+  [data-theme="morning"] .blog-article .prose header .text-slate-500 {
     color: var(--prose-muted) !important;
   }
-  [data-theme="morning"] .blog-new-article .prose header .text-slate-400,
-  [data-theme="morning"] .blog-new-article .prose header .text-slate-600 {
+  [data-theme="morning"] .blog-article .prose header .text-slate-400,
+  [data-theme="morning"] .blog-article .prose header .text-slate-600 {
     color: var(--prose-muted) !important;
   }
 
   /* ── Next article card : fond adaptatif ── */
-  [data-theme="night"] .blog-new-article .prose a.group.rounded-3xl {
+  [data-theme="night"] .blog-article .prose a.group.rounded-3xl {
     background: linear-gradient(to right, oklch(28% 0.018 55), oklch(25% 0.015 55)) !important;
     border-color: oklch(35% 0.015 55) !important;
   }
-  [data-theme="night"] .blog-new-article .prose a.group.rounded-3xl h3 {
+  [data-theme="night"] .blog-article .prose a.group.rounded-3xl h3 {
     color: var(--prose-heading) !important;
   }
 
