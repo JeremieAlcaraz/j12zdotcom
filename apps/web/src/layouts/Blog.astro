@@ -7,6 +7,7 @@ import { ClientRouter } from 'astro:transitions'
 import BlogCursor from '@/features/blog/ui/BlogCursor'
 import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
+import HeartScrollProgress from '@/features/blog/ui/HeartScrollProgress'
 
 const { title, description, image, isArticle = false } = Astro.props
 ---
@@ -40,6 +41,7 @@ const { title, description, image, isArticle = false } = Astro.props
     <BlogCursor client:only="react" />
     {!isArticle && <BlogCatIsland client:idle />}
     {isArticle && <FocusModeController />}
+    {isArticle && <HeartScrollProgress client:load />}
     {isArticle && (
       <script is:inline>
         (() => {
