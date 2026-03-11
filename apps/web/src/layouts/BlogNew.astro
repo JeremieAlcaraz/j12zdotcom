@@ -6,6 +6,7 @@ import Header from '@site/shell/Header.astro'
 import { ClientRouter } from 'astro:transitions'
 import BlogNewCursor from '@/features/blog-new/ui/BlogNewCursor'
 import BlogNewCatIsland from '@/features/blog-new/ui/BlogNewCatIsland'
+import FocusModeController from '@site/shell/FocusModeController.astro'
 
 const { title, description, image, isArticle = false } = Astro.props
 ---
@@ -37,7 +38,43 @@ const { title, description, image, isArticle = false } = Astro.props
     </div>
     <slot />
     <BlogNewCursor client:only="react" />
-    <BlogNewCatIsland client:idle />
+    {!isArticle && <BlogNewCatIsland client:idle />}
+    {isArticle && <FocusModeController />}
+    {isArticle && (
+      <script is:inline>
+        (() => {
+          function initFab(root) {
+            if (!root || root.__fabInited) return
+            root.__fabInited = true
+            const main = root.querySelector('[data-fab-main]')
+            const items = root.querySelectorAll('[data-fab-item]')
+            const setExpanded = (val) => { if (main) main.setAttribute('aria-expanded', val ? 'true' : 'false') }
+            const close = () => {
+              setExpanded(false)
+              const active = document.activeElement
+              if (active && root.contains(active) && active.blur) active.blur()
+              else if (main && main.blur) main.blur()
+            }
+            if (main) {
+              main.addEventListener('click', () => { main.focus(); setExpanded(true) })
+              main.addEventListener('keydown', (e) => { if (e.key === 'Escape') close() })
+            }
+            items.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const action = btn.getAttribute('data-fab-action')
+                if (action) btn.dispatchEvent(new CustomEvent('fab:action', { detail: { action }, bubbles: true, composed: true }))
+                close()
+              })
+            })
+          }
+          function scanFabs() { document.querySelectorAll('.fab').forEach((el) => initFab(el)) }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scanFabs)
+          else scanFabs()
+          document.addEventListener('astro:page-load', scanFabs)
+          document.addEventListener('astro:after-swap', scanFabs)
+        })()
+      </script>
+    )}
   </body>
 </html>
 
