@@ -29,22 +29,24 @@ export const HeartScrollProgress: React.FC = () => {
             </clipPath>
           </defs>
 
-          {/* fond vide */}
-          <path d={heartPath} fill="white" stroke="var(--blog-salmon-border, #ffd6d9)" strokeWidth="2" />
+          {/* fond vide — adaptatif au thème */}
+          <path
+            d={heartPath}
+            style={{ fill: 'var(--blog-card-bg, white)', stroke: 'var(--blog-salmon-border, #ffd6d9)', strokeWidth: 2 }}
+          />
 
           {/* liquid */}
           <g clipPath="url(#hsp-clip)">
             <motion.g style={{ y: fillY }}>
               <motion.path
                 d="M-100 0 Q-75 -12 -50 0 T0 0 T50 0 T100 0 T150 0 T200 0 V150 H-100 Z"
-                fill="var(--blog-salmon, #FF9AA2)"
+                style={{ fill: 'var(--blog-salmon, #FF9AA2)', opacity: 0.45 }}
                 animate={{ x: [-100, 0] }}
                 transition={{ repeat: Infinity, duration: 2.5, ease: 'linear' }}
-                style={{ opacity: 0.45 }}
               />
               <motion.path
                 d="M-100 0 Q-75 12 -50 0 T0 0 T50 0 T100 0 T150 0 T200 0 V150 H-100 Z"
-                fill="var(--blog-salmon, #FF9AA2)"
+                style={{ fill: 'var(--blog-salmon, #FF9AA2)' }}
                 animate={{ x: [0, -100] }}
                 transition={{ repeat: Infinity, duration: 4, ease: 'linear' }}
               />
@@ -54,12 +56,7 @@ export const HeartScrollProgress: React.FC = () => {
           {/* contour */}
           <path
             d={heartPath}
-            fill="none"
-            stroke="var(--blog-salmon, #FF9AA2)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ opacity: 0.7 }}
+            style={{ fill: 'none', stroke: 'var(--blog-salmon, #FF9AA2)', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round', opacity: 0.7 }}
           />
         </svg>
 
@@ -67,7 +64,7 @@ export const HeartScrollProgress: React.FC = () => {
           <span
             className="text-[11px] font-bold font-mono leading-none"
             style={{
-              color: percent > 45 ? 'white' : 'var(--blog-salmon, #FF9AA2)',
+              color: percent > 45 ? 'var(--blog-card-bg, white)' : 'var(--blog-salmon, #FF9AA2)',
               textShadow: percent > 45 ? '0 1px 2px rgba(0,0,0,0.15)' : 'none',
             }}
           >
