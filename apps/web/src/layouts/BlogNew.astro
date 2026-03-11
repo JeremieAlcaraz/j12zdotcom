@@ -4,6 +4,8 @@ import '@/features/blog-new/ui/blog-new-theme.css'
 import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
 import { ClientRouter } from 'astro:transitions'
+import BlogNewCursor from '@/features/blog-new/ui/BlogNewCursor'
+import BlogNewCatIsland from '@/features/blog-new/ui/BlogNewCatIsland'
 
 const { title, description, image, isArticle = false } = Astro.props
 ---
@@ -34,6 +36,8 @@ const { title, description, image, isArticle = false } = Astro.props
       <Header />
     </div>
     <slot />
+    <BlogNewCursor client:only="react" />
+    <BlogNewCatIsland client:idle />
   </body>
 </html>
 

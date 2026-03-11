@@ -59,6 +59,71 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   Cursor & Chat cat
+═══════════════════════════════════════════════════════════════ */
+
+body.blog-new-page,
+body.blog-new-page a,
+body.blog-new-page button {
+  cursor: none;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  body.blog-new-page,
+  body.blog-new-page a,
+  body.blog-new-page button {
+    cursor: auto;
+  }
+}
+
+@keyframes cat-float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes cat-bubble-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cat-float {
+  animation: cat-float 4s ease-in-out infinite;
+}
+
+.cat-bubble {
+  animation: cat-bubble-in 180ms ease-out both;
+}
+
+/* ── Night mode : bulle du chat ───────────────────────────────── */
+[data-theme='night'] body.blog-new-page .cat-bubble {
+  background-color: var(--blog-card-bg) !important;
+  border-color: var(--blog-card-border) !important;
+}
+[data-theme='night'] body.blog-new-page .cat-bubble p {
+  color: var(--blog-text) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Card hover effects (listing)
+═══════════════════════════════════════════════════════════════ */
+
+.blog-listing-card:hover .blog-listing-title {
+  color: var(--blog-salmon);
+}
+
+.blog-listing-arrow {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.blog-listing-card:hover .blog-listing-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════
    Night mode: Comprehensive Tailwind utility class overrides
    All scoped to [data-theme='night'] body.blog-new-page
 ═══════════════════════════════════════════════════════════════ */

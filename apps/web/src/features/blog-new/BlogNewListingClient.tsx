@@ -1,5 +1,20 @@
 import React, { useState, useEffect } from 'react'
 import { Clock, Calendar, ArrowRight, Heart } from 'lucide-react'
+import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus'
+
+const CAT_MESSAGES = [
+  "Un bel article à découvrir ✨",
+  "Celui-là est particulièrement doux...",
+  "J'adore cet essai !",
+  "Une lecture parfaite pour ce soir 🌙",
+  "Psst... tu vas adorer ça",
+  "Très inspirant, celui-ci 📖",
+  "Un de mes préférés !",
+  "Prends le temps de le lire 🍵",
+]
+
+const pickCatMessage = (seed: string) =>
+  CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % CAT_MESSAGES.length, 0)]
 
 export type ArticleItem = {
   id: string
@@ -103,29 +118,32 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
         <section className="max-w-7xl mx-auto px-8 md:px-16 xl:px-24 mb-28 dc-fade-up" style={{ animationDelay: '100ms' }}>
           <a
             href={featured.href}
-            className="group flex flex-col lg:flex-row gap-12 lg:gap-20 items-center"
+            className="group blog-listing-card flex flex-col lg:flex-row gap-12 lg:gap-20 items-center"
             style={{ textDecoration: 'none', color: 'inherit' }}
+            data-hoverable="true"
+            onMouseEnter={() => dispatchCatMessage(pickCatMessage(featured.id), 4000)}
+            onMouseLeave={() => clearCatMessage()}
           >
             {/* Texte */}
             <div className="flex-1 order-2 lg:order-1 space-y-7">
-              <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-skysoft-500">
+              <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--blog-sky)' }}>
                 <span>À la une</span>
-                <span className="w-8 h-px bg-skysoft-200 inline-block" />
-                <span className="text-slate-400">{featured.category}</span>
+                <span className="w-8 h-px inline-block" style={{ backgroundColor: 'var(--blog-sky-border)' }} />
+                <span style={{ color: 'var(--blog-text-light)' }}>{featured.category}</span>
               </div>
-              <h2 className="font-serif text-4xl md:text-5xl text-slate-800 leading-tight transition-colors duration-500 group-hover:text-skysoft-600">
+              <h2 className="blog-listing-title font-serif text-4xl md:text-5xl leading-tight transition-colors duration-500" style={{ color: 'var(--blog-text)' }}>
                 {featured.title}
               </h2>
-              <p className="text-xl text-slate-500 font-serif leading-relaxed">
+              <p className="text-xl font-serif leading-relaxed" style={{ color: 'var(--blog-text-muted)' }}>
                 {featured.desc}
               </p>
-              <div className="flex items-center gap-6 text-sm text-slate-400">
+              <div className="flex items-center gap-6 text-sm" style={{ color: 'var(--blog-text-light)' }}>
                 <span className="flex items-center gap-2"><Calendar size={15} /> {featured.date}</span>
                 <span className="flex items-center gap-2"><Clock size={15} /> {featured.time}</span>
               </div>
-              <div className="flex items-center gap-2 text-slate-800 font-bold transition-colors group-hover:text-salmon-500 pt-2">
+              <div className="flex items-center gap-2 font-bold pt-2 transition-colors" style={{ color: 'var(--blog-text)' }}>
                 Lire l'essai
-                <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-2" />
+                <ArrowRight size={17} className="blog-listing-arrow" />
               </div>
             </div>
 
@@ -178,11 +196,14 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
               <a
                 key={article.id}
                 href={article.href}
-                className={`group flex flex-col gap-5 dc-fade-up ${i % 2 === 1 ? 'md:mt-28' : ''}`}
+                className={`blog-listing-card group flex flex-col gap-5 dc-fade-up ${i % 2 === 1 ? 'md:mt-28' : ''}`}
                 style={{ textDecoration: 'none', color: 'inherit', animationDelay: `${(i % 4) * 80}ms` }}
+                data-hoverable="true"
+                onMouseEnter={() => dispatchCatMessage(pickCatMessage(article.id), 4000)}
+                onMouseLeave={() => clearCatMessage()}
               >
                 {/* Image portrait */}
-                <div className="relative overflow-hidden rounded-[2rem] aspect-[4/5] bg-slate-100 shadow-sm">
+                <div className="relative overflow-hidden rounded-[2rem] aspect-[4/5] shadow-sm" style={{ backgroundColor: 'var(--blog-card-bg-subtle)' }}>
                   <img
                     src={article.img}
                     alt={article.title}
@@ -199,15 +220,20 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
 
                 {/* Texte */}
                 <div className="px-1">
-                  <div className="flex items-center gap-2.5 text-xs text-slate-400 mb-2.5 font-medium uppercase tracking-wider">
+                  <div className="flex items-center gap-2.5 text-xs mb-2.5 font-medium uppercase tracking-wider" style={{ color: 'var(--blog-text-light)' }}>
                     <span>{article.date}</span>
-                    <span className="w-1 h-1 rounded-full bg-slate-300 inline-block" />
+                    <span className="w-1 h-1 rounded-full inline-block" style={{ backgroundColor: 'var(--blog-card-border)' }} />
                     <span>{article.time}</span>
                   </div>
-                  <h3 className="font-serif text-2xl text-slate-800 mb-2 leading-snug transition-colors duration-300 group-hover:text-skysoft-600">
-                    {article.title}
-                  </h3>
-                  <p className="text-slate-500 text-sm font-light leading-relaxed line-clamp-2">
+                  <div className="flex items-end justify-between gap-2 mb-2">
+                    <h3 className="blog-listing-title font-serif text-2xl leading-snug transition-colors duration-300" style={{ color: 'var(--blog-text)' }}>
+                      {article.title}
+                    </h3>
+                    <div className="blog-listing-arrow flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full mb-1" style={{ backgroundColor: 'var(--blog-salmon-bg)' }}>
+                      <ArrowRight size={15} style={{ color: 'var(--blog-salmon)' }} />
+                    </div>
+                  </div>
+                  <p className="text-sm font-light leading-relaxed line-clamp-2" style={{ color: 'var(--blog-text-muted)' }}>
                     {article.desc}
                   </p>
                 </div>
