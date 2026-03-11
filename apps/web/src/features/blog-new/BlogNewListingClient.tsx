@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { Clock, Calendar, ArrowRight, Heart } from 'lucide-react'
+import { Clock, Calendar, ArrowRight, Heart, Loader2 } from 'lucide-react'
+
+const CARDS_PER_PAGE = 4
 import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus'
 
 const CAT_MESSAGES = [
@@ -67,12 +69,26 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const [visibleCount, setVisibleCount] = useState(CARDS_PER_PAGE)
+
   const categories = ['Tous', ...Array.from(new Set(articles.map(a => a.category)))]
 
   const featured = articles[0]
-  const filteredArticles = activeFilter === 'Tous'
+  const allFiltered = activeFilter === 'Tous'
     ? articles.slice(1)
     : articles.filter(a => a.category === activeFilter)
+  const filteredArticles = allFiltered.slice(0, visibleCount)
+  const hasMore = visibleCount < allFiltered.length
+
+  const handleFilter = (cat: string) => {
+    setActiveFilter(cat)
+    setVisibleCount(CARDS_PER_PAGE)
+  }
+
+  const loadMore = () => {
+    setVisibleCount(prev => prev + CARDS_PER_PAGE)
+    dispatchCatMessage('On ouvre encore quelques douceurs 🌸', 2500)
+  }
 
   return (
     <div className="relative min-h-screen pb-40">
@@ -172,7 +188,7 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
           {categories.map(cat => (
             <button
               key={cat}
-              onClick={() => setActiveFilter(cat)}
+              onClick={() => handleFilter(cat)}
               className="px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap"
               style={activeFilter === cat
                 ? { backgroundColor: 'var(--blog-text)', color: 'var(--blog-card-bg)' }
@@ -243,9 +259,36 @@ export const BlogNewListingClient: React.FC<{ articles: ArticleItem[] }> = ({ ar
         )}
       </section>
 
+      {/* ── Plus de douceurs ─────────────────────────────── */}
+      <div className="mt-20 flex justify-center">
+        {hasMore ? (
+          <button
+            onClick={loadMore}
+            data-hoverable="true"
+            className="group relative flex items-center gap-3 rounded-full px-8 py-4 text-sm font-medium shadow-sm backdrop-blur-sm transition-all duration-300 active:scale-95 hover:shadow-md"
+            style={{
+              backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 85%, transparent)',
+              border: '1px solid var(--blog-card-border)',
+              color: 'var(--blog-text-muted)',
+            }}
+          >
+            <span>Plus de douceurs</span>
+            <Loader2
+              size={15}
+              className="opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:animate-spin"
+              style={{ color: 'var(--blog-salmon)' }}
+            />
+          </button>
+        ) : (
+          <p className="text-sm italic" style={{ color: 'var(--blog-text-light)' }}>
+            Tu as tout découvert 🫶
+          </p>
+        )}
+      </div>
+
       {/* ── Footer doux ─────────────────────────────────── */}
-      <footer className="text-center mt-32 pb-8 text-xs text-slate-300 tracking-widest uppercase">
-        Fait avec soin · <span className="text-salmon-300">Jérémie Alcaraz</span>
+      <footer className="text-center mt-16 pb-8 text-xs tracking-widest uppercase" style={{ color: 'var(--blog-text-light)' }}>
+        Fait avec soin · <span style={{ color: 'var(--blog-salmon)' }}>Jérémie Alcaraz</span>
       </footer>
     </div>
   )
