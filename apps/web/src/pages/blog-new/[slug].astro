@@ -40,8 +40,21 @@ const components = { ...BlogNewComponents, Accordion, Button, Notice, PodcastPla
     </article>
   </main>
 
-  <FabSpeedDial />
+  <FabSpeedDial class="!bottom-[5.5rem]" />
   <FocusEscapeHint />
+
+  <!-- Bouton scroll-to-top indépendant, toujours visible -->
+  <button
+    id="blog-scroll-top"
+    type="button"
+    aria-label="Haut de page"
+    data-fab-action="scroll-top"
+    class="fixed bottom-6 right-6 z-50 hidden lg:flex btn btn-lg btn-circle btn-neutral"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true" class="size-5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />
+    </svg>
+  </button>
 
   <aside id="music-dock" class="music-dock" aria-hidden="true">
     <MusicPlayer />
@@ -162,6 +175,19 @@ const components = { ...BlogNewComponents, Accordion, Button, Notice, PodcastPla
   <!-- Handlers : share, comment, scroll-top -->
   <script is:inline>
     ;(() => {
+      function attachScrollTop() {
+        const btn = document.getElementById('blog-scroll-top')
+        if (btn && !btn.__scrollTopBound) {
+          btn.__scrollTopBound = true
+          btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+        }
+      }
+      document.readyState === 'loading'
+        ? document.addEventListener('DOMContentLoaded', attachScrollTop, { once: true })
+        : attachScrollTop()
+      document.addEventListener('astro:page-load', attachScrollTop)
+      document.addEventListener('astro:after-swap', attachScrollTop)
+
       function handleNewActions(e) {
         const action = e?.detail?.action
         if (action === 'scroll-top') {
