@@ -1,0 +1,128 @@
+import { useEffect, useState } from 'react'
+import type { ShopProductType } from '@features/shop/model/types'
+import { Loader2, ShoppingBag, Sparkles } from 'lucide-react'
+import { ProductCard } from '@features/shop/ui/ProductCard'
+import type { ShopProduct } from '@features/shop/model/types'
+import { SegmentedControl } from '@jeremie/ui/molecules/SegmentedControl'
+import { HandDrawnUnderline } from '@features/events/ui/HandDrawnIcons'
+
+export type ShopListingViewProps = {
+  products: ShopProduct[]
+  shopTab: ShopProductType
+  onShopTabChange: (tab: ShopProductType) => void
+  onProductClick: (product: ShopProduct) => void
+  setCatMessage: (msg: string | null, durationMs?: number) => void
+}
+
+export const ShopListingView = ({ products, shopTab, onShopTabChange, onProductClick, setCatMessage }: ShopListingViewProps) => {
+  const [visibleRows, setVisibleRows] = useState(4)
+  const itemsPerRow = 4
+  const visibleCount = visibleRows * itemsPerRow
+  const visibleProducts = products.slice(0, visibleCount)
+  const hasMore = visibleCount < products.length
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setCatMessage(null), 4000)
+    return () => window.clearTimeout(timer)
+  }, [setCatMessage])
+
+  const loadMore = () => {
+    setVisibleRows((prev) => prev + 2)
+    setCatMessage('On ouvre encore quelques merveilles 🌸', 2000)
+  }
+
+  const handleHoverProduct = (product: ShopProduct) => {
+    const phrases = [
+      'Oh, quel joli choix 🌷',
+      'C est tres apaisant 🍃',
+      'Un de mes petits favoris ✨',
+      'Ca irait merveilleusement bien ici 💫',
+      'Pure douceur visuelle 🌸',
+      'Miaou, superbe selection 🐾',
+      'Un grand classique tout doux 🤍',
+      'Quelle belle palette pastel 🎨',
+    ]
+    const phraseIndex = product.id.length % phrases.length
+    const phrase = phrases[phraseIndex] ?? phrases[0]
+    setCatMessage(phrase)
+  }
+
+  const handleHoverEnd = () => {
+    setCatMessage(null)
+  }
+
+  return (
+    <div className="pb-24">
+      <header className="shop-hero-reveal px-6 pt-16 pb-8 mx-auto max-w-7xl flex items-end justify-between">
+        <div>
+          <h1
+            className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
+            style={{ color: 'var(--shop-text-primary)' }}
+          >
+            Essentiels choisis avec douceur
+            <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--shop-accent-main)' }}>
+              <HandDrawnUnderline className="w-full h-3" />
+            </div>
+          </h1>
+          <p className="mt-4 max-w-md" style={{ color: 'var(--shop-text-muted)' }}>
+            Explore un univers apaisant. Survole pour ressentir, clique pour découvrir.
+          </p>
+        </div>
+        <SegmentedControl
+          value={shopTab}
+          onChange={onShopTabChange}
+          options={[
+            { value: 'product', label: 'Produits', icon: <ShoppingBag className="h-4 w-4" /> },
+            { value: 'service', label: 'Services', icon: <Sparkles className="h-4 w-4" />, activeColor: 'var(--shop-accent-main)' },
+          ]}
+          containerStyle={{
+            backgroundColor: 'var(--shop-surface-1)',
+            borderColor: 'var(--shop-border-subtle)',
+          }}
+          inactiveColor="var(--shop-text-muted)"
+        />
+      </header>
+
+      <main className="relative mx-auto max-w-[1600px] px-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {visibleProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onClick={onProductClick}
+              onHoverStart={handleHoverProduct}
+              onHoverEnd={handleHoverEnd}
+            />
+          ))}
+        </div>
+
+        {hasMore && (
+          <div className="mt-24 flex justify-center">
+            <button
+              onClick={loadMore}
+              data-hoverable="true"
+              className="group relative flex cursor-none items-center gap-2 rounded-full border px-8 py-4 font-medium shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:opacity-90 hover:shadow-lg"
+              style={{
+                borderColor: 'var(--shop-border-subtle)',
+                backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
+                color: 'var(--shop-text-primary)',
+              }}
+            >
+              <span>Voir plus de douceurs</span>
+              <Loader2
+                className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100"
+                style={{ color: 'var(--shop-text-subtle)' }}
+              />
+            </button>
+          </div>
+        )}
+
+        {!hasMore && (
+          <div className="mt-20 text-center text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
+            Tu as decouvert toute l inspiration disponible 🫶
+          </div>
+        )}
+      </main>
+    </div>
+  )
+}

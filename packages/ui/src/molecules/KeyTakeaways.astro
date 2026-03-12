@@ -1,0 +1,26 @@
+---
+interface Props {
+  title?: string
+  items: string[]
+  class?: string
+}
+
+const { title = 'Points clés', items, class: className } = Astro.props as Props
+---
+
+<aside
+  class={`rounded-3xl bg-secondary/10 border border-secondary/20 p-6 md:p-8${className ? ` ${className}` : ''}`}
+>
+  <div class="mb-4 flex items-center gap-2">
+    <span class="text-secondary text-lg" aria-hidden="true">★</span>
+    <h3 class="font-bold text-base-content text-sm uppercase tracking-wider">{title}</h3>
+  </div>
+  <ul class="space-y-2">
+    {items.map((item) => (
+      <li class="flex items-start gap-2 text-sm text-base-content/80">
+        <span class="mt-0.5 text-secondary shrink-0" aria-hidden="true">✓</span>
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+</aside>

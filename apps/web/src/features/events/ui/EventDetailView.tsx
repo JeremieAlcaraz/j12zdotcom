@@ -1,0 +1,386 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Calendar, MapPin, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, MoreHorizontal } from 'lucide-react';
+import type { EventDetail } from '../model/types';
+import ShareModal from './ShareModal';
+import CalendarModal from './CalendarModal';
+import { dispatchCatMessage } from '@features/shop/lib/catBus';
+
+interface EventDetailViewProps {
+  event: EventDetail;
+  body: string;
+}
+
+export default function EventDetailView({ event, body }: EventDetailViewProps) {
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
+  const [isLiked, setIsLiked] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    dispatchCatMessage("Cet événement a l'air super ! 🎉", 4000)
+  }, []);
+
+  const relatedEvents = event.relatedEvents ?? [];
+  const attendees = event.attendees ?? [];
+
+  return (
+    <div className="min-h-screen pb-20 bg-pastel-bg">
+      {/* Hero Section */}
+      <header className="relative pt-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <a
+          href="/events"
+          className="inline-flex items-center gap-2 transition-colors font-medium mb-8"
+          style={{ color: 'var(--card-text-muted)' }}
+        >
+          <ArrowLeft className="h-5 w-5" />
+          Retour aux événements
+        </a>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+
+          {/* Left Column: Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1"
+          >
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8 font-display" style={{ color: 'var(--var(--ds-text))' }}>
+              {event.title}
+            </h1>
+
+            {/* Details Bar */}
+            <div className="flex flex-col sm:flex-row gap-6 sm:gap-12 mb-10">
+               <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}>
+                    <Calendar className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.date}</p>
+                    {event.time && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.time}</p>}
+                    <button
+                      onClick={() => { setIsCalendarModalOpen(true); dispatchCatMessage("Note bien la date ! 📅", 2500) }}
+                      className="text-sm font-medium mt-1 hover:underline"
+                      style={{ color: 'var(--ds-primary)' }}
+                    >
+                      Ajouter au calendrier
+                    </button>
+                  </div>
+               </div>
+
+               {event.format && (
+                 <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}>
+                      <Video className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.format}</p>
+                      {event.formatDetails && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.formatDetails}</p>}
+                    </div>
+                 </div>
+               )}
+            </div>
+
+            {event.host && (
+              <div className="flex items-center gap-4 mb-8">
+                <img
+                  src={event.host.avatar}
+                  alt={event.host.name}
+                  className="h-12 w-12 rounded-full border-2 border-white shadow-sm"
+                  referrerPolicy="no-referrer"
+                />
+                <div>
+                  <p className="text-sm font-medium uppercase tracking-wide" style={{ color: 'var(--card-text-muted)' }}>Organisé par</p>
+                  <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.host.name}</p>
+                </div>
+              </div>
+            )}
+          </motion.div>
+
+          {/* Right Column: Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="lg:col-span-5 order-1 lg:order-2"
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[40px] shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-500" style={{ boxShadow: 'var(--event-card-glow)' }}>
+              <img
+                src={event.image}
+                alt="Event Hero"
+                className="h-full w-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+
+              {/* Floating Badge */}
+              <div className="absolute top-6 right-6 backdrop-blur-md px-4 py-2 rounded-full shadow-lg" style={{ backgroundColor: 'var(--event-card-bg)' }}>
+                 <span className="font-display font-bold" style={{ color: 'var(--ds-primary)' }}>Événement gratuit</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </header>
+
+      {/* Main Content Grid */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 lg:mt-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+          {/* Left Column: Details & Description */}
+          <div className="lg:col-span-8 space-y-12">
+
+            {/* Description */}
+            <section>
+              <h2 className="text-2xl font-bold mb-3 font-display">Détails</h2>
+              <motion.div
+                layout
+                initial={false}
+                transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+                className="prose prose-lg prose-purple leading-relaxed whitespace-pre-line overflow-hidden" style={{ color: 'var(--card-text-muted)' }}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={isExpanded ? 'expanded' : 'collapsed'}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    {isExpanded
+                      ? body
+                      : body.length > 723
+                        ? body.substring(0, 723) + "..."
+                        : body
+                    }
+                  </motion.div>
+                </AnimatePresence>
+              </motion.div>
+              {body.length > 723 && (
+                <button
+                  onClick={() => { const next = !isExpanded; setIsExpanded(next); if (next) dispatchCatMessage("Encore plus de détails... 📖", 2000) }}
+                  className="mt-4 font-medium hover:opacity-80 flex items-center gap-1" style={{ color: 'var(--ds-primary)' }}
+                >
+                  {isExpanded ? "Lire moins" : "Lire plus"} <ArrowRight className={cn("h-4 w-4 transition-transform", isExpanded && "rotate-180")} />
+                </button>
+              )}
+            </section>
+
+            {/* Attendees */}
+            {attendees.length > 0 && (
+              <section>
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-2xl font-bold font-display">Participants ({event.attendeesCount ?? attendees.length})</h2>
+                  <button className="font-medium hover:opacity-80" style={{ color: 'var(--ds-primary)' }}>Voir tout</button>
+                </div>
+
+                <div className="rounded-[32px] p-8 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
+                  <div className="flex flex-wrap gap-6">
+                    {attendees.map((attendee) => (
+                      <div key={attendee.id} className="flex flex-col items-center gap-2">
+                        <div className="relative">
+                          <img
+                            src={attendee.avatar}
+                            alt={attendee.name}
+                            className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
+                            referrerPolicy="no-referrer"
+                          />
+                          {attendee.role === 'Hôte' && (
+                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
+                              Hôte
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-sm font-medium text-gray-700">{attendee.name}</span>
+                      </div>
+                    ))}
+
+                    {/* More Bubble */}
+                    {event.attendeesCount && event.attendeesCount > attendees.length && (
+                      <div className="flex flex-col items-center gap-2">
+                         <div className="h-16 w-16 rounded-full bg-pink-50 flex items-center justify-center border-2 border-white shadow-md text-pink-500 font-bold">
+                            +{event.attendeesCount - attendees.length}
+                         </div>
+                         <span className="text-sm font-medium text-gray-400">plus</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* Comments Placeholder */}
+            <section>
+               <h2 className="text-2xl font-bold mb-6 font-display">Commentaires (0)</h2>
+               <div className="flex flex-col items-center justify-center py-12 rounded-[32px] border border-dashed" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
+                  <div className="p-4 rounded-full shadow-sm mb-4" style={{ backgroundColor: 'var(--event-card-bg)' }}>
+                     <MoreHorizontal className="h-6 w-6 text-gray-400" />
+                  </div>
+                  <p className="text-gray-500">Pas encore de commentaires. Soyez le premier à dire bonjour !</p>
+               </div>
+            </section>
+
+          </div>
+
+          {/* Right Column: Sticky Action Card */}
+          <div className="lg:col-span-4 relative">
+            <div className="sticky top-24 space-y-6">
+
+              {/* Action Card */}
+              <div className="rounded-[32px] p-6 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
+                <div className="flex items-center justify-between mb-6">
+                   <p className="text-sm font-medium text-gray-500">Événement gratuit</p>
+                   <div className="flex gap-2">
+                      <button
+                        onClick={() => { setIsShareModalOpen(true); dispatchCatMessage("Partage la bonne nouvelle ! ✨", 2500) }}
+                        className="p-2 rounded-full hover:bg-gray-50 text-gray-500 transition-colors"
+                      >
+                        <Share2 className="h-5 w-5" />
+                      </button>
+                      <button
+                        onClick={() => { const next = !isLiked; setIsLiked(next); dispatchCatMessage(next ? "Oh, tu as adoré ça ! ❤️" : "Tu changes d'avis... 😅", 2500) }}
+                        className={`p-2 rounded-full hover:bg-gray-50 transition-colors ${isLiked ? 'text-red-500 fill-current' : 'text-gray-500'}`}
+                      >
+                        <Heart className={`h-5 w-5 ${isLiked ? 'fill-red-500' : ''}`} />
+                      </button>
+                   </div>
+                </div>
+
+                <h3 className="text-xl font-bold font-display mb-2">{event.title}</h3>
+
+                <div className="flex items-center gap-2 mb-8 text-gray-500 text-sm">
+                   <Clock className="h-4 w-4" />
+                   <span>{event.date}</span>
+                </div>
+
+                <button
+                  onClick={() => dispatchCatMessage("Quelle bonne idée de rejoindre ! 🙌", 3000)}
+                  className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98]"
+                  style={{
+                    backgroundColor: 'var(--event-join-btn-bg)',
+                    color: 'var(--event-join-btn-text)',
+                    boxShadow: 'var(--event-join-btn-shadow)',
+                  }}
+                >
+                  Participer en ligne
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      {/* Related Events */}
+      {relatedEvents.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 mb-12">
+          <div className="flex items-center justify-between mb-8">
+             <h2 className="text-2xl font-bold font-display">Événements similaires à proximité</h2>
+             <a href="/events" className="font-medium hover:opacity-80 hidden sm:block" style={{ color: 'var(--ds-primary)' }}>Voir tous les événements</a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+             {relatedEvents.map((relEvent) => (
+               <div key={relEvent.id} className="group cursor-pointer">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-2xl mb-4">
+                     <img
+                       src={relEvent.image}
+                       alt={relEvent.title}
+                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                       referrerPolicy="no-referrer"
+                     />
+                     {relEvent.format && (
+                       <div className="absolute top-3 right-3 backdrop-blur px-2 py-1 rounded-lg text-xs font-bold shadow-sm" style={{ backgroundColor: 'var(--event-card-bg)' }}>
+                         {relEvent.format}
+                       </div>
+                     )}
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--ds-primary)' }}>{relEvent.date}</p>
+                  <h3 className="font-bold var(--ds-text) text-lg leading-tight mb-2 group-hover:opacity-80 transition-colors">
+                    {relEvent.title}
+                  </h3>
+               </div>
+             ))}
+          </div>
+        </section>
+      )}
+
+      {/* Modals */}
+      <ShareModal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        event={event}
+      />
+      <CalendarModal
+        isOpen={isCalendarModalOpen}
+        onClose={() => setIsCalendarModalOpen(false)}
+        event={event}
+      />
+
+      {/* Floating Sticky Action Bar */}
+      <AnimatePresence>
+        {!(isShareModalOpen || isCalendarModalOpen) && (
+          <motion.div
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 100, opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl lg:hidden"
+          >
+            <div className="backdrop-blur-xl rounded-[32px] p-4 shadow-2xl flex items-center justify-between gap-4 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
+              <div className="flex flex-col min-w-0 ml-4">
+                <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider truncate">
+                  {event.date}{event.time ? ` • ${event.time}` : ''}
+                </p>
+                <h3 className="text-sm md:text-base font-bold var(--ds-text) truncate font-display">
+                  {event.title}
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mr-2">
+                <div className="hidden sm:flex items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-gray-100 text-[10px] font-bold text-gray-600 uppercase">Gratuit</span>
+                  <span className="px-3 py-1 rounded-full bg-orange-50 text-[10px] font-bold text-orange-600 uppercase">38 places restantes</span>
+                </div>
+
+                <button
+                  onClick={() => setIsLiked(!isLiked)}
+                  className={cn(
+                    "p-2.5 rounded-full border border-gray-100 transition-all active:scale-90",
+                    isLiked ? "text-red-500" : "hover:opacity-80"
+                  )}
+                >
+                  <Heart className={cn("h-5 w-5", isLiked && "fill-current")} />
+                </button>
+
+                <button
+                  onClick={() => setIsShareModalOpen(true)}
+                  className="p-2.5 rounded-full border transition-all active:scale-90"
+                  style={{ borderColor: 'var(--card-border)', backgroundColor: 'var(--event-card-bg)', color: 'var(--card-text-muted)' }}
+                >
+                  <Share2 className="h-5 w-5" />
+                </button>
+
+                <button
+                  className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98]"
+                  style={{
+                    backgroundColor: 'var(--event-join-btn-bg)',
+                    color: 'var(--event-join-btn-text)',
+                    boxShadow: 'var(--event-join-btn-shadow)',
+                  }}
+                >
+                  Participer
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function cn(...inputs: (string | undefined | null | false)[]) {
+  return inputs.filter(Boolean).join(' ');
+}

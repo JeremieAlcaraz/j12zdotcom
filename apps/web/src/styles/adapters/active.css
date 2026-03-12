@@ -1,0 +1,13 @@
+/*
+ * Active framework adapter entrypoint.
+ * Change only this file when switching UI framework.
+ */
+
+/* Current adapter: DaisyUI */
+@import './daisyui-themes.css';
+
+/* Future options:
+ * @import './unocss-theme.css';
+ * @import './custom-ds-theme.css';
+ */
+

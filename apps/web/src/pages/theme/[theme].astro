@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+import ContentGrid from '@features/content/ui/ContentGrid.astro'
+import { getContentByTheme } from '@/lib/content'
+import { THEMES } from '@/content/model'
+
+export async function getStaticPaths() {
+  return THEMES.map(theme => ({ params: { theme } }))
+}
+
+const { theme } = Astro.params
+
+const THEME_LABEL: Record<string, string> = {
+  notion: 'Notion',
+  automatisation: 'Automatisation',
+  ai: 'Intelligence artificielle',
+  sante: 'Santé',
+  'prendre-soin': 'Prendre soin',
+  productivite: 'Productivité',
+  creativite: 'Créativité',
+  numerique: 'Numérique',
+  organisation: 'Organisation',
+  freelance: 'Freelance',
+}
+
+const label = THEME_LABEL[theme] ?? theme
+const items = await getContentByTheme(theme)
+
+const counts = {
+  article: items.filter(i => i.kind === 'article').length,
+  offer: items.filter(i => i.kind === 'offer').length,
+  event: items.filter(i => i.kind === 'event').length,
+}
+---
+
+<BaseLayout
+  title={label}
+  meta_title={`${label} — Jérémie Alcaraz`}
+  description={`Tous les articles, ressources et ateliers sur le thème ${label}.`}
+>
+  <section class="section-sm">
+    <div class="container">
+
+      {/* En-tête */}
+      <div class="mx-auto max-w-2xl mb-10">
+        <p class="text-sm text-base-content/50 mb-2">Thème</p>
+        <h1 class="text-4xl font-bold mb-4">{label}</h1>
+
+        {/* Compteurs par kind */}
+        <div class="flex flex-wrap gap-2">
+          {counts.article > 0 && (
+            <span class="badge badge-ghost">{counts.article} article{counts.article > 1 ? 's' : ''}</span>
+          )}
+          {counts.offer > 0 && (
+            <span class="badge badge-primary badge-outline">{counts.offer} ressource{counts.offer > 1 ? 's' : ''}</span>
+          )}
+          {counts.event > 0 && (
+            <span class="badge badge-secondary badge-outline">{counts.event} atelier{counts.event > 1 ? 's' : ''}</span>
+          )}
+          {items.length === 0 && (
+            <span class="text-base-content/50 text-sm">Aucun contenu pour ce thème pour le moment.</span>
+          )}
+        </div>
+      </div>
+
+      {/* Grille */}
+      {items.length > 0 && <ContentGrid items={items} />}
+
+    </div>
+  </section>
+</BaseLayout>

@@ -3,6 +3,7 @@ dist/
 
 # generated types
 .astro/
+*.tsbuildinfo
 
 # dependencies
 node_modules/
@@ -25,19 +26,24 @@ pnpm-debug.log*
 # mais on ignore les versions déchiffrées
 secrets/*.env
 !secrets/*.enc.env
+!secrets/*.example.env
+
+# Claude Code local settings
+.claude/settings.local.json
 
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
-public/musics/jeremie-theme.mp3
+apps/web/public/musics/
 
 # Docker & Infrastructure
 logs/
 cloudflared/*.pem
 cloudflared/cert.pem
 *.log
+infra/local/backups/
 
 # Caddy data (si jamais bindé en local)
 caddy_data/
@@ -55,3 +61,9 @@ inspiration/
 /run/secrets/
 secrets.yaml
 secrets.yml
+
+
+/legacy/*
+
+
+/inspiration/

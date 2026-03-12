@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/layouts/Base.astro";
+import { SignInView } from "@features/auth";
+import { siteConfig } from "@site/config/siteConfig";
+
+export const prerender = false;
+
+const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
+---
+
+<BaseLayout
+  title="Connexion"
+  meta_title={`Connexion | ${siteConfig.site.title}`}
+  description="Se connecter pour accéder aux fonctionnalités privées."
+  image={siteConfig.metadata.image}
+>
+  <section class="mx-auto max-w-xl py-12">
+    <SignInView client:load redirectTo={redirectTo} />
+  </section>
+</BaseLayout>

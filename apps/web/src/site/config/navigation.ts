@@ -1,0 +1,58 @@
+/* -------------------------------------------------------------------
+   Config navigation : logo & liens par défaut
+   -------------------------------------------------------------------
+   - On importe le type NavLink pour typer le tableau (auto-complétion)
+   - On expose deux exports :
+       1) defaultLogo   → chaîne (URL) utilisée si Navbar ne reçoit rien
+       2) defaultLinks  → tableau de liens réutilisable
+-------------------------------------------------------------------- */
+
+import type { NavLink } from '@site/config/types'
+import mainLogo from '@assets/logos/logo.svg'
+
+/** Logo par défaut pour le thème clair */
+export const defaultLogo: string = mainLogo.src
+
+/** Variante utilisée automatiquement en mode sombre */
+export const defaultLogoDark: string = mainLogo.src
+
+/** Liens par défaut – peuvent être overridés via la prop `links` */
+export const defaultLinks: NavLink[] = [
+  {
+    href: '/blog',
+    label: 'Blog ✦',
+    icon: 'bookmark',
+    tooltip: "Le blog éditorial — Douceur & Code 🌸",
+  },
+  {
+    href: '/events',
+    label: 'Événements ✶',
+    icon: 'hand-raised',
+    tooltip: "Des moments pour se retrouver et grandir ensemble 🌱",
+  },
+  {
+    href: '/shop',
+    label: "S'équiper ◈",
+    icon: 'sliders-horizontal',
+    tooltip: "Mes meilleurs outils et systèmes pour gagner du temps en douceur 🫶🌸",
+  },
+] satisfies NavLink[]
+
+/** Liens du footer (À propos + Contact) */
+export const footerLinks: NavLink[] = [
+  {
+    href: '/about',
+    label: 'Qui suis-je ?',
+    tooltip: "Apprends à me connaître et découvre mon parcours 💜",
+  },
+  {
+    href: '/now',
+    label: 'Now',
+    tooltip: "Ce qui m'occupe en ce moment 🌿",
+  },
+  {
+    href: '/contact',
+    label: 'Contact',
+    tooltip: "Envie d'échanger ? Je serais ravi de te lire 💌",
+  },
+] satisfies NavLink[]

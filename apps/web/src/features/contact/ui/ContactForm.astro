@@ -1,0 +1,269 @@
+---
+// src/components/contact/ContactForm.astro
+// ------------------------------------------------------------------
+// Ce composant affiche un formulaire de contact modernisé :
+//  • Layout split (animation + form)
+//  • Glassmorphism & styling premium
+//  • Animation Lottie pour le côté "fun"
+// ------------------------------------------------------------------
+
+import siteConfig from '@site/config/siteConfig.ts'
+import AnimatedCat from '@jeremie/ui/atoms/AnimatedCat.astro'
+
+// Type Script : les pages peuvent importer ce type si besoin.
+export interface ContactFormProps {
+  /** Titre H2 au-dessus du formulaire. */
+  title?: string
+  /** Court texte d’intro / call-to-action. */
+  description?: string
+}
+
+const { contactFormAction } = siteConfig.params
+
+const {
+  title = 'Fais-moi signe !',
+  description = 'Besoin d\'un coup de patte ? Écris-moi tout ici, mon cha-cteur me l\'apportera en toute douceur ! Et je reviens vers toi aussi rapidement que possible !',
+} = Astro.props as ContactFormProps
+---
+
+<section id="contact" class="relative overflow-hidden py-16 md:py-24">
+  <!-- Background Elements for "Fancy" effect -->
+  <div class="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
+  <div class="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-secondary/20 blur-3xl"></div>
+
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+      
+      <!-- Left Column: Fun & Animation -->
+      <div class="text-center lg:text-left space-y-6">
+        <div class="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+          👋 Discutons ensemble !
+        </div>
+        <h2 class="text-4xl font-extrabold tracking-tight sm:text-5xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          {title}
+        </h2>
+        <p class="text-lg md:text-xl font-medium text-base-content/90 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+          {description}
+        </p>
+        
+        <!-- Animated Cat -->
+        <div class="relative mx-auto lg:mx-0 w-full max-w-[400px] h-[300px]">
+           <AnimatedCat />
+        </div>
+      </div>
+
+      <!-- Right Column: Glassmorphism Form -->
+      <div class="card bg-base-100/70 backdrop-blur-md border border-base-content/5 shadow-2xl p-6 md:p-8">
+        <form id="contact-form" class="grid gap-5" data-webhook-url={contactFormAction}>
+          <!-- Anti-spam -->
+          <input type="hidden" name="_subject" value={`Nouveau message de ${title}`} />
+          <input type="text" name="_gotcha" class="hidden" />
+
+          <div class="grid gap-5 md:grid-cols-2">
+            <!-- Champ : Prénom -->
+            <div class="form-control w-full">
+              <label class="label" for="firstname">
+                <span class="label-text font-medium">Votre prénom</span>
+              </label>
+              <input
+                id="firstname"
+                name="firstname"
+                type="text"
+                placeholder="John"
+                class="input input-bordered w-full bg-base-200/50 focus:bg-base-100 transition-colors"
+                required
+                autocomplete="given-name"
+              />
+            </div>
+
+            <!-- Champ : Nom -->
+            <div class="form-control w-full">
+              <label class="label" for="lastname">
+                <span class="label-text font-medium">Votre nom</span>
+              </label>
+              <input
+                id="lastname"
+                name="lastname"
+                type="text"
+                placeholder="Doe"
+                class="input input-bordered w-full bg-base-200/50 focus:bg-base-100 transition-colors"
+                required
+                autocomplete="family-name"
+              />
+            </div>
+          </div>
+
+          <!-- Champ : Email (pleine largeur) -->
+          <div class="form-control w-full">
+            <label class="label" for="email">
+              <span class="label-text font-medium">Votre e-mail</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="john.doe@example.com"
+              class="input input-bordered w-full bg-base-200/50 focus:bg-base-100 transition-colors"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <!-- Champ : Message -->
+          <div class="form-control">
+            <label class="label" for="message">
+              <span class="label-text font-medium">Votre message</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Dites-moi tout..."
+              class="textarea textarea-bordered w-full bg-base-200/50 focus:bg-base-100 transition-colors resize-none"
+              required></textarea>
+          </div>
+
+          <!-- Bouton -->
+          <div class="mt-4">
+            <button
+              type="submit"
+              class="btn btn-primary w-full text-lg font-bold shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1 transition-all duration-300"
+            >
+              Envoyer le message 🚀
+            </button>
+          </div>
+          
+          <p class="text-xs text-center text-base-content/50 mt-2">
+            Promis, pas de spam. Juste de l'amour. 💜
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Fonction d'initialisation du formulaire
+  function initContactForm() {
+    const form = document.getElementById('contact-form')
+    if (!form) {
+      console.error('Formulaire non trouvé')
+      return
+    }
+
+    // Éviter de réattacher les listeners si déjà initialisé
+    if (form.dataset.initialized === 'true') {
+      console.log('Form already initialized, skipping')
+      return
+    }
+    form.dataset.initialized = 'true'
+
+    const firstname = form.querySelector('#firstname')
+    const lastname = form.querySelector('#lastname')
+    const email = form.querySelector('#email')
+    const message = form.querySelector('#message')
+    const submitButton = form.querySelector('button[type="submit"]')
+
+    if (!submitButton) {
+      console.error('Bouton submit non trouvé')
+      return
+    }
+
+    console.log('Form handler initialized')
+
+    // Prénom
+    if (firstname) {
+      firstname.addEventListener('invalid', () => {
+        firstname.setCustomValidity('Veuillez renseigner votre prénom.')
+      })
+      firstname.addEventListener('input', () => {
+        firstname.setCustomValidity('')
+      })
+    }
+
+    // Nom
+    if (lastname) {
+      lastname.addEventListener('invalid', () => {
+        lastname.setCustomValidity('Veuillez renseigner votre nom.')
+      })
+      lastname.addEventListener('input', () => {
+        lastname.setCustomValidity('')
+      })
+    }
+
+    // Email
+    if (email) {
+      email.addEventListener('invalid', () => {
+        if (email.validity.valueMissing) {
+          email.setCustomValidity('Veuillez renseigner votre e-mail.')
+        } else if (email.validity.typeMismatch) {
+          email.setCustomValidity('Veuillez entrer une adresse e-mail valide.')
+        }
+      })
+      email.addEventListener('input', () => {
+        email.setCustomValidity('')
+      })
+    }
+
+    // Message
+    if (message) {
+      message.addEventListener('invalid', () => {
+        message.setCustomValidity('Veuillez écrire votre message.')
+      })
+      message.addEventListener('input', () => {
+        message.setCustomValidity('')
+      })
+    }
+
+    // Interception de la soumission du formulaire
+    form.addEventListener('submit', async (e) => {
+      console.log('Submit event triggered')
+      e.preventDefault()
+      console.log('Default prevented')
+
+      // Vérifier si le formulaire est valide
+      if (!form.checkValidity()) {
+        form.reportValidity()
+        return
+      }
+
+      // Désactiver le bouton pendant l'envoi
+      submitButton.disabled = true
+      submitButton.textContent = 'Envoi en cours...'
+
+      try {
+        // Récupérer les données du formulaire
+        const formData = new FormData(form)
+
+        console.log('Envoi au webhook...')
+        // Envoyer au webhook n8n
+        const webhookUrl = form.dataset.webhookUrl
+        const response = await fetch(webhookUrl, {
+          method: 'POST',
+          body: formData,
+        })
+        console.log('Réponse reçue:', response.status)
+
+        // Rediriger vers la page de succès quoi qu'il arrive
+        // (même en cas d'erreur, pour ne pas exposer l'URL du webhook)
+        console.log('Redirection vers /contact/success/')
+        window.location.href = '/contact/success/'
+      } catch (error) {
+        // En cas d'erreur réseau, rediriger quand même vers la page de succès
+        console.error('Erreur lors de l\'envoi:', error)
+        window.location.href = '/contact/success/'
+      }
+    })
+  }
+
+  // Initialisation au chargement initial
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initContactForm)
+  } else {
+    initContactForm()
+  }
+
+  // Réinitialisation après chaque navigation ViewTransition
+  document.addEventListener('astro:page-load', initContactForm)
+  document.addEventListener('astro:after-swap', initContactForm)
+</script>

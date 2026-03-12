@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+import AppShell from '@features/shop/ui/AppShell.astro'
+import ShopExperience from '@features/shop/islands/ShopExperience'
+import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
+import { CustomCursor } from '@features/shop/ui/CustomCursor'
+import { getCollection } from 'astro:content'
+import { mapAstroOffersToShopProducts } from '@features/shop/model/astro.mapper'
+
+const entries = await getCollection('offers')
+const products = mapAstroOffersToShopProducts(entries)
+---
+
+<BaseLayout title="S'équiper" contentWidth="full">
+  <section class="shop-pastel-page">
+    <AppShell>
+      <ShopExperience client:load products={products} />
+      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+      <CustomCursor client:only="react" />
+    </AppShell>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
+  :global(main:has(.shop-pastel-page) > div:last-child) {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  @media (max-width: 1024px) {
+    :global(main:has(.shop-pastel-page) > div:last-child) {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+</style>

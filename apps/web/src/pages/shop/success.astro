@@ -1,0 +1,86 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+
+const sessionId = Astro.url.searchParams.get('session_id')
+---
+
+<BaseLayout title="Commande confirmée — Jérémie Alcaraz">
+  <style>
+    @keyframes check-draw {
+      from { stroke-dashoffset: 100; }
+      to   { stroke-dashoffset: 0; }
+    }
+    @keyframes circle-pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    @keyframes fade-up {
+      from { transform: translateY(16px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .animate-circle { animation: circle-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .animate-check  { stroke-dasharray: 100; animation: check-draw 0.4s 0.4s ease-out both; }
+    .animate-fade-1 { animation: fade-up 0.5s 0.6s ease-out both; }
+    .animate-fade-2 { animation: fade-up 0.5s 0.75s ease-out both; }
+    .animate-fade-3 { animation: fade-up 0.5s 0.9s ease-out both; }
+  </style>
+
+  <main class="min-h-screen bg-[#fdfbf7] font-[Outfit,sans-serif] flex flex-col items-center justify-center px-6 text-center">
+
+    <!-- Background blobs -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute -top-32 -left-32 w-96 h-96 bg-rose-100 rounded-full blur-3xl opacity-40"></div>
+      <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-teal-100 rounded-full blur-3xl opacity-40"></div>
+    </div>
+
+    <div class="relative z-10 flex flex-col items-center max-w-lg mx-auto">
+
+      <!-- Checkmark animé -->
+      <div class="animate-circle w-24 h-24 rounded-full bg-gradient-to-br from-emerald-100 to-teal-100 flex items-center justify-center mb-8 shadow-lg shadow-emerald-100">
+        <svg viewBox="0 0 52 52" class="w-12 h-12" fill="none">
+          <polyline
+            class="animate-check"
+            points="14,27 22,35 38,19"
+            stroke="#10b981"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <h1 class="animate-fade-1 text-4xl md:text-5xl font-semibold text-gray-900 tracking-tight mb-3">
+        Merci ✦
+      </h1>
+
+      <p class="animate-fade-2 text-lg text-gray-500 leading-relaxed mb-2">
+        Votre commande est confirmée.
+      </p>
+      <p class="animate-fade-2 text-sm text-gray-400 mb-10">
+        Un email de confirmation vous a été envoyé.
+      </p>
+
+      {sessionId && (
+        <p class="animate-fade-2 text-xs text-gray-300 font-mono mb-8">
+          réf : {sessionId.slice(-12)}
+        </p>
+      )}
+
+      <div class="animate-fade-3 flex flex-col sm:flex-row gap-3">
+        <a
+          href="/shop"
+          class="px-8 py-4 rounded-full bg-gray-900 text-white font-medium tracking-wide hover:bg-gray-700 transition-colors"
+        >
+          Retour à la boutique
+        </a>
+      </div>
+
+    </div>
+
+    <footer class="absolute bottom-6 text-xs text-gray-300">
+      Jérémie Alcaraz · Produits numériques
+    </footer>
+
+  </main>
+</BaseLayout>

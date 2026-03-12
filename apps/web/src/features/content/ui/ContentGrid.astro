@@ -1,0 +1,67 @@
+---
+import type { ContentRecord } from '@/content/normalize'
+
+interface Props {
+  items: ContentRecord[]
+}
+
+const { items } = Astro.props
+
+const KIND_LABEL: Record<string, string> = {
+  article: 'Article',
+  offer: 'Ressource',
+  event: 'Atelier',
+}
+
+const KIND_ICON: Record<string, string> = {
+  article: '📝',
+  offer: '✨',
+  event: '🗓️',
+}
+
+const KIND_BADGE: Record<string, string> = {
+  article: 'badge-ghost',
+  offer: 'badge-primary badge-outline',
+  event: 'badge-secondary badge-outline',
+}
+---
+
+<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {items.map((item) => (
+    <li>
+      <a
+        href={item.url}
+        class="group flex h-full flex-col gap-3 rounded-xl border border-base-300 bg-base-100 p-4 transition hover:border-primary hover:shadow-md"
+      >
+        {item.image
+          ? (
+            <img
+              src={item.image}
+              alt=""
+              class="aspect-video w-full rounded-lg object-cover"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+          )
+          : (
+            <div class="flex aspect-video w-full items-center justify-center rounded-lg bg-base-200 text-4xl">
+              {KIND_ICON[item.kind] ?? '📄'}
+            </div>
+          )
+        }
+
+        <div class="flex flex-1 flex-col gap-2">
+          <span class={`badge badge-sm w-fit ${KIND_BADGE[item.kind] ?? 'badge-ghost'}`}>
+            {KIND_LABEL[item.kind] ?? item.kind}
+          </span>
+          <p class="font-semibold leading-snug text-base-content line-clamp-2 group-hover:text-primary">
+            {item.title}
+          </p>
+          {item.excerpt && (
+            <p class="text-sm text-base-content/60 line-clamp-2">{item.excerpt}</p>
+          )}
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>

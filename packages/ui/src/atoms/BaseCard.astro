@@ -1,0 +1,171 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+const SHADOWS = ['none', 'sm', 'md', 'lg', 'xl', '2xl'] as const
+const BORDERS = [
+  'none',
+  'default',
+  'primary',
+  'secondary',
+  'accent',
+  'neutral',
+  'warning',
+  'subtle',
+  'strong',
+] as const
+const RADII = ['none', 'sm', 'md', 'lg', 'xl', '2xl', 'full'] as const
+const SURFACES = ['default', 'muted', 'elevated', 'inverted'] as const
+const LEGACY_BACKGROUNDS = [
+  'base-100',
+  'base-200',
+  'base-300',
+  'primary',
+  'secondary',
+  'accent',
+  'neutral',
+] as const
+
+export type Shadow = (typeof SHADOWS)[number]
+export type Border = (typeof BORDERS)[number]
+export type Radius = (typeof RADII)[number]
+export type Surface = (typeof SURFACES)[number]
+export type LegacyBackground = (typeof LEGACY_BACKGROUNDS)[number]
+
+interface Props extends HTMLAttributes<'div'> {
+  class?: string
+  shadow?: Shadow
+  border?: Border
+  radius?: Radius
+  surface?: Surface
+  interactive?: boolean
+  hover?: boolean
+  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl'
+  disabled?: boolean
+  rounding?: Radius
+  background?: LegacyBackground
+  glass?: boolean
+}
+
+const {
+  shadow = 'md',
+  border = 'none',
+  radius,
+  surface,
+  interactive,
+  hover,
+  padding = 'md',
+  disabled = false,
+  rounding,
+  background,
+  glass = false,
+  class: className,
+  style: inlineStyle,
+  ...rest
+} = Astro.props as Props
+
+const resolvedInteractive = interactive ?? hover ?? false
+const resolvedRadius = radius ?? rounding ?? 'lg'
+
+const legacyBackgroundToSurface: Record<LegacyBackground, Surface> = {
+  'base-100': 'default',
+  'base-200': 'muted',
+  'base-300': 'elevated',
+  primary: 'inverted',
+  secondary: 'inverted',
+  accent: 'inverted',
+  neutral: 'inverted',
+}
+
+const resolvedSurface = surface ?? (background ? legacyBackgroundToSurface[background] : 'default')
+
+const borderClasses: Record<Border, string> = {
+  none: '',
+  default: 'border',
+  subtle: 'border',
+  strong: 'border-2',
+  primary: 'border',
+  secondary: 'border',
+  accent: 'border',
+  neutral: 'border',
+  warning: 'border',
+}
+
+const radiusClasses: Record<Radius, string> = {
+  none: 'rounded-none',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+  '2xl': 'rounded-2xl',
+  full: 'rounded-full',
+}
+
+const paddingClasses = {
+  none: '',
+  sm: 'p-3',
+  md: 'p-4',
+  lg: 'p-6',
+  xl: 'p-8',
+}
+
+const surfaceStyles: Record<Surface, string> = {
+  default: 'background-color: var(--card-bg); color: var(--card-text);',
+  muted: 'background-color: var(--card-bg-muted); color: var(--card-text);',
+  elevated: 'background-color: var(--card-bg); color: var(--card-text);',
+  inverted: 'background-color: var(--ds-primary); color: var(--ds-primary-content);',
+}
+
+const borderColorStyles: Record<Border, string> = {
+  none: '',
+  default: 'border-color: var(--card-border);',
+  subtle: 'border-color: color-mix(in srgb, var(--card-border) 65%, transparent);',
+  strong: 'border-color: var(--card-border);',
+  primary: 'border-color: var(--ds-primary);',
+  secondary: 'border-color: var(--ds-secondary);',
+  accent: 'border-color: var(--ds-accent);',
+  neutral: 'border-color: var(--card-text-muted);',
+  warning: 'border-color: var(--ds-warning);',
+}
+
+const shadowStyles: Record<Shadow, string> = {
+  none: '',
+  sm: 'box-shadow: var(--card-shadow-sm);',
+  md: 'box-shadow: var(--card-shadow-md);',
+  lg: 'box-shadow: var(--card-shadow-lg);',
+  xl: 'box-shadow: var(--card-shadow-xl);',
+  '2xl': 'box-shadow: var(--card-shadow-xl);',
+}
+
+const hoverClass =
+  resolvedInteractive && !disabled
+    ? 'transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2'
+    : ''
+
+const styleParts = [
+  surfaceStyles[resolvedSurface],
+  borderColorStyles[border],
+  shadowStyles[shadow],
+  glass
+    ? 'backdrop-filter: blur(12px); background-color: color-mix(in srgb, var(--card-bg) 82%, transparent);'
+    : '',
+  resolvedInteractive && !disabled ? 'cursor: pointer;' : '',
+  resolvedInteractive && !disabled ? 'outline-color: var(--card-focus-ring);' : '',
+  inlineStyle ?? '',
+]
+
+const classes = [
+  'overflow-hidden bg-transparent',
+  borderClasses[border],
+  radiusClasses[resolvedRadius],
+  paddingClasses[padding],
+  hoverClass,
+  disabled ? 'pointer-events-none opacity-60' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ')
+---
+
+<div class={classes} style={styleParts.join(' ')} {...rest}>
+  <slot />
+</div>

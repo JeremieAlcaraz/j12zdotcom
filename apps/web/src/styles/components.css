@@ -1,0 +1,208 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* section style */
+  .section { @apply py-24 xl:py-28; }
+  .section-sm { @apply py-16 xl:py-20; }
+
+  /* container */
+  .container { @apply mx-auto xl:!max-w-[1320px] px-4; }
+
+  /* social icons */
+  .social-icons { @apply space-x-4; }
+  .social-icons li { @apply inline-block; }
+  .social-icons li a {
+    @apply flex h-9 w-9 items-center justify-center rounded-sm
+           bg-primary text-primary-content text-center leading-9;
+  }
+  .social-icons li a svg { @apply h-5 w-5; }
+
+  /* notice */
+  .notice { @apply mb-6 rounded-lg border border-base-300 px-8 py-6 bg-base-100; }
+  .notice-head { @apply flex items-center; }
+  .notice-head svg { @apply mr-3; }
+  .notice-head p { @apply font-serif text-xl; }
+  .notice-body { @apply mt-3; }
+  .notice-body p { @apply my-0; }
+
+  /* variantes avec palette du thème */
+  .notice.note    { @apply text-info border-current; }
+  .notice.tip     { @apply text-success border-current; }
+  .notice.info    { @apply text-warning border-current; }
+  .notice.warning { @apply text-error border-current; }
+
+  /* tabs */
+  .tab { @apply overflow-hidden rounded-lg border border-base-300; }
+  .tab-nav { @apply flex border-b border-base-300 bg-base-200 !m-0 !list-none; }
+  .tab-nav-item {
+    @apply cursor-pointer border-b-[3px] border-base-300 py-2 text-lg text-neutral opacity-80 !my-0 !px-8;
+  }
+  .tab-nav-item.active { @apply border-b-[3px] border-primary opacity-100; }
+  .tab-content { @apply px-5; }
+  .tab-content-panel { @apply p-8; }
+  .tab-content-panel p { @apply mb-0; }
+  .tab-content-panel.active { @apply block; }
+
+  /* accordion */
+  .accordion { @apply mb-6 overflow-hidden rounded-lg border border-base-300 bg-base-200; }
+  .accordion-header { @apply flex w-full cursor-pointer items-center justify-between px-8 py-4 text-lg text-neutral; }
+  .accordion-icon { @apply h-[.8em] w-[.8em] -rotate-90 transition-transform duration-200; }
+  .accordion-content { @apply max-h-0 overflow-hidden px-8 py-0; }
+  .accordion.active .accordion-icon { @apply rotate-0; }
+  .accordion.active .accordion-content { @apply max-h-screen; }
+
+  /* modal */
+  .modal { @apply fixed inset-0 z-40 hidden h-full w-full overflow-auto; }
+  .modal-overlay { @apply fixed inset-0 z-40 hidden h-full w-full bg-black/40; }
+  .modal-content { @apply relative top-1/2 z-50 mx-auto max-w-[90%] -translate-y-1/2 rounded-lg bg-base-100 p-8; }
+  .modal-close { @apply absolute right-3 top-3 h-8 w-8 rounded-full bg-base-200 text-center leading-8 text-neutral; }
+
+  /* content */
+  .content {
+    @apply prose max-w-none;
+  }
+  .content :where(h1, h2, h3, h4, h5, h6) {
+    @apply text-neutral;
+    margin-top: .6em;
+    margin-bottom: .3em;
+  }
+  .content :where(h1) { @apply text-4xl md:text-5xl; }
+  .content :where(h2) { @apply text-3xl md:text-4xl; }
+  .content :where(h3) { @apply text-2xl md:text-3xl; }
+  .content :where(p)  { @apply text-base text-neutral; }
+  .content :where(a)  { @apply text-neutral; }
+  .content :where(a.btn) { text-decoration: none; }
+  .content :where(img)   { @apply max-w-full rounded; }
+  .content :where(strong) { @apply text-neutral; }
+  .content :where(hr) { @apply border-base-300; }
+  .content :where(pre)  { @apply rounded-lg bg-base-200; }
+  .content :where(code) { @apply text-neutral; }
+  .content :where(li)   { @apply text-neutral; }
+  .content :where(blockquote) {
+    @apply rounded-lg border border-l-[10px] border-primary bg-base-200 px-8 py-10 font-serif text-2xl not-italic text-neutral;
+  }
+  .content :where(table) {
+    @apply relative overflow-hidden rounded-lg;
+  }
+  .content :where(table)::before {
+    @apply absolute left-0 top-0 h-full w-full rounded-[inherit] border border-base-300;
+    content: "";
+  }
+  .content :where(thead) { @apply border-base-300 bg-base-200; }
+  .content :where(th) { @apply relative z-10 px-4 py-[18px] text-neutral; }
+  .content :where(tr) { @apply border-base-300; }
+  .content :where(td) { @apply relative z-10 px-3 py-[18px]; }
+
+  /* Blog article rhythm: golden ratio spacing & compact sections */
+  .prose {
+    --article-leading: 1.618;
+    --article-block-gap: calc(1em * var(--article-leading));
+    --article-heading-gap: calc(var(--article-block-gap) * 1.618);
+    line-height: var(--article-leading);
+  }
+
+  .prose :where(p, ul, ol, blockquote, pre, figure) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .prose :where(h2, h3, h4, h5, h6) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .prose > :where(* + *) {
+    margin-top: var(--article-block-gap);
+  }
+
+  .prose > :where(h2, h3, h4, h5, h6) {
+    margin-top: var(--article-heading-gap);
+    margin-bottom: calc(var(--article-block-gap) / var(--article-leading));
+  }
+
+  .prose > :where(h2, h3, h4, h5, h6) + :where(p, ul, ol, blockquote, pre, figure) {
+    margin-top: calc(var(--article-block-gap) / var(--article-leading));
+  }
+
+  .prose hr {
+    margin-top: var(--article-heading-gap);
+    margin-bottom: var(--article-heading-gap);
+  }
+
+  .prose :where(ul, ol) {
+    padding-left: 1.2em;
+  }
+
+  .prose :where(li + li) {
+    margin-top: calc(var(--article-block-gap) / 2.618);
+  }
+
+  .prose :where(section.section) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .prose :where(section.section > h2:first-child) {
+    margin-bottom: calc(var(--article-block-gap) / var(--article-leading));
+  }
+}
+
+/* Focus (lecture épurée) – domain behavior styles */
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Masquer l'habillage en mode focus */
+body.focus-mode header,
+body.focus-mode nav,
+body.focus-mode footer,
+body.focus-mode .navbar,
+body.focus-mode .site-aside {
+  display: none !important;
+}
+
+/* Supprimer l'offset du header fixe en mode focus */
+body.focus-mode main {
+  padding-top: 0 !important;
+}
+
+/* Centre et améliore la lisibilité du contenu textuel */
+body.focus-mode .prose {
+  max-width: 75ch !important;
+  font-size: 1.5rem;
+  line-height: 1.85;
+}
+
+body.focus-mode .prose p,
+body.focus-mode .prose li {
+  font-size: 1.5rem;
+}
+
+/* Images plus contenues en mode lecture */
+body.focus-mode .prose img {
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+/* Conserver la pillule FAB visible en mode focus uniquement sur desktop */
+@media (min-width: 1024px) {
+  body.focus-mode .fab {
+    display: flex; /* preserve layout (stack) in focus mode */
+  }
+}
+
+/* Simple Speed Dial behavior: hide items until expanded */
+.fab [data-fab-item] {
+  opacity: 0;
+  transform: translateY(6px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.fab [data-fab-main][aria-expanded="true"] ~ [data-fab-item] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}

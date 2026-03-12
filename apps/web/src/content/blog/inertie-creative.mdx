@@ -1,0 +1,93 @@
+---
+title: "L'Inertie Créative"
+description: "Le plus dur est de commencer. Voici des outils pour lancer la machine sans forcer."
+date: 2024-08-01
+publishedAt: 2024-08-01
+author: "Léa Doucet"
+themes:
+  - creativite
+  - productivite
+status: published
+readingTime: "7 min"
+excerpt: "Le plus dur est de commencer. Voici des outils pour lancer la machine sans forcer."
+image: "https://picsum.photos/seed/inertie-creative/1200/800"
+---
+
+import { SoftBadge, MoodDivider } from '@/features/blog/components/AtomComponents'
+import { AuthorBio } from '@/features/blog/components/BlockComponents'
+import { SlowStartButton, RiverFlowKanban, BenefitSlider, MicroStepLadder, DecisionFunnel } from '@/features/blog/components/MomentumComponents'
+import { Calendar, Clock, Play, ArrowRight } from 'lucide-react'
+
+
+<header className="mb-16 text-center">
+  <div className="mb-6 flex items-center justify-center gap-3">
+    <SoftBadge color="salmon">Créativité</SoftBadge>
+    <SoftBadge color="sky">Élan</SoftBadge>
+  </div>
+  <div className="mb-4 flex justify-center text-salmon-300"><Play size={48} /></div>
+  <h1 className="mb-8 font-serif text-4xl font-bold leading-tight text-slate-800 md:text-6xl">
+    L'Inertie <span className="from-salmon-300 to-salmon-400 bg-gradient-to-r bg-clip-text text-transparent">Créative</span>
+  </h1>
+  <div className="shadow-salmon-100/50 group relative mx-auto mb-10 aspect-video max-w-3xl overflow-hidden rounded-[3rem] shadow-xl">
+    <img src="https://picsum.photos/seed/inertie-creative/1200/800" alt="L'Inertie Créative" className="h-full w-full object-cover transition-transform duration-[2s] ease-in-out group-hover:scale-105" />
+  </div>
+  <div className="flex flex-col items-center justify-center gap-6 text-sm text-slate-400 md:flex-row">
+    <div className="flex items-center gap-2">
+      <img src="https://picsum.photos/100/100?grayscale" alt="Author" className="h-8 w-8 rounded-full border border-white" />
+      <span className="font-medium text-slate-600">Léa Doucet</span>
+    </div>
+    <div className="flex items-center gap-4">
+      <span className="flex items-center gap-1"><Calendar size={14} /> 1er Août 2024</span>
+      <span className="flex items-center gap-1"><Clock size={14} /> 7 min de lecture</span>
+    </div>
+  </div>
+</header>
+
+<p className="lead font-serif text-xl leading-relaxed text-slate-500 md:text-2xl">
+  Le plus dur est de commencer. Voici des outils pour lancer la machine sans forcer.
+</p>
+
+En physique, l'inertie désigne la résistance d'un corps au changement d'état. Un objet immobile résiste au mouvement ; un objet en mouvement résiste à l'arrêt. La créativité fonctionne de la même façon. Quand on ne crée pas, commencer est vertigineux. Mais une fois qu'on a commencé, s'arrêter est tout aussi difficile — on entre dans ce que Mihaly Csikszentmihalyi appelle le "flow", cet état de concentration absorbée où le temps s'efface. Le problème n'est donc pas de créer : c'est de surmonter la résistance du démarrage.
+
+## Démarrer en Douceur
+
+La procrastination créative n'est pas de la paresse. C'est souvent de la peur déguisée : peur du jugement, peur de ne pas être à la hauteur, peur de commencer quelque chose qu'on devra ensuite terminer. Le bouton de démarrage lent propose un contre-remède : commencer si petit que la peur n'a pas d'objet. Écrire une phrase. Poser une couleur sur la toile. Jouer une note. L'inertie de l'immobilité se brise avec le plus petit des mouvements.
+
+<SlowStartButton label="Démarrer en douceur" client:load />
+
+## Le Kanban Rivière
+
+La métaphore de la rivière transforme la gestion de tâches d'une liste anxiogène en un flux naturel. Les projets entrent dans le cours d'eau, avancent à leur rythme, contournent les obstacles, et finissent par rejoindre la mer. Cette visualisation fluide s'oppose à la rigidité du tableau kanban conventionnel — elle permet à plusieurs courants de coexister, elle accepte les méandres, elle reconnaît que le chemin le plus court n'est pas toujours le plus fertile.
+
+<RiverFlowKanban client:load />
+
+## La Balance des Bénéfices
+
+Avant de commencer un projet créatif important, un exercice puissant consiste à articuler explicitement les bénéfices attendus. Non pas pour se convaincre rationnellement — la motivation créative n'est pas rationnelle — mais pour connecter le projet à ce qui compte profondément pour soi. Quand les premiers obstacles arrivent (et ils arriveront), cette liste de bénéfices devient une ancre. Elle rappelle pourquoi on a commencé.
+
+<BenefitSlider client:load />
+
+## L'Escalier des Micro-Étapes
+
+Un grand projet vu depuis le bas semble une montagne infranchissable. Mais toute montagne se compose d'une succession de petits pas, chacun légèrement plus élevé que le précédent. L'escalier des micro-étapes décompose un objectif ambitieux en une séquence de gestes minuscules, chacun réalisable en quelques minutes. Le secret : ne voir que la prochaine marche, jamais le sommet. L'élan s'accumule naturellement.
+
+<MicroStepLadder client:load />
+
+## L'Entonnoir de Décision
+
+L'un des plus grands freins à la créativité est la paralysie du choix. Trop d'options, trop de directions possibles, trop d'incertitude sur la "bonne" direction. L'entonnoir de décision structure ce processus de clarification : on part d'un large espace d'options, et on filtre progressivement selon des critères de valeur, de faisabilité, et d'alignement avec ses objectifs. À la sortie de l'entonnoir, il ne reste plus qu'une ou deux options concrètes — et la décision devient facile.
+
+<DecisionFunnel client:load />
+
+L'inertie créative se vainc non pas par la discipline brutale, mais par la douceur de l'initiation. Commencez plus petit que ce qui vous semble raisonnable. Soyez là pour vous-même au moment du démarrage. Et faites confiance à la physique : une fois en mouvement, vous resterez en mouvement.
+
+<MoodDivider />
+<AuthorBio />
+
+<a href="/blog/ingenierie-clarte" className="from-skysoft-100 group mt-12 flex flex-col items-center rounded-3xl border border-slate-100 bg-gradient-to-r to-white p-8 text-center no-underline">
+  <p className="text-skysoft-500 mb-2 text-xs font-bold uppercase tracking-widest">Article Suivant</p>
+  <h3 className="group-hover:text-skysoft-500 mb-4 font-serif text-2xl font-bold text-slate-700 transition-colors">Ingénierie de la Clarté</h3>
+  <div className="group-hover:bg-skysoft-400 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-400 shadow-md transition-all group-hover:text-white">
+    <ArrowRight size={20} />
+  </div>
+</a>

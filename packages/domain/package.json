@@ -1,0 +1,20 @@
+{
+  "name": "@jeremie/domain",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Domain layer - business logic and contracts (DB-agnostic)",
+  "exports": {
+    ".": "./src/index.ts",
+    "./item": "./src/item/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "dev": "tsc --noEmit --watch"
+  },
+  "dependencies": {
+    "@jeremie/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

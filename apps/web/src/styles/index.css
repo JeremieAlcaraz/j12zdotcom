@@ -1,0 +1,88 @@
+/* Imports Tailwind et DaisyUI */
+@import 'tailwindcss';
+
+/* Couleurs custom pour blog (inspiration Douceur blog-new (inspiration Douceur & Code) Code) */
+@theme {
+  --color-cream-50: #FDFCFB;
+  --color-cream-100: #F7F5F3;
+  --color-cream-200: #EFEBE9;
+  --color-salmon-100: #FFF0F1;
+  --color-salmon-200: #FFD1D5;
+  --color-salmon-300: #FF9AA2;
+  --color-salmon-400: #FF7D88;
+  --color-salmon-500: #E05E6A;
+  --color-salmon-50: #FFF8F8;
+  --color-skysoft-100: #E6F7FF;
+  --color-skysoft-200: #B5EAD7;
+  --color-skysoft-300: #95DBC4;
+  --color-skysoft-400: #75BBA8;
+  --color-skysoft-500: #559B88;
+}
+/* Better Auth UI preset styles (Tailwind v4) */
+@import '@daveyplate/better-auth-ui/css';
+
+/* Scan des composants UI dans le package workspace */
+@source '../../../../packages/ui/ui-astro/src/**/*.astro';
+
+/* Scan des composants blog (couleurs salmon/skysoft/cream) */
+@source '../features/blog/**/*.{tsx,ts}';
+
+/* Scan des articles MDX du content collection */
+@source '../content/**/*.{md,mdx}';
+
+/* Safelist for dynamic DaisyUI classes */
+@source inline('loading-{spinner,dots,ring,ball,bars,infinity}');
+@source inline('loading-{xs,sm,md,lg,xl}');
+@source inline('text-{primary,secondary,accent,neutral,info,success,warning,error}');
+@source inline('checkbox-{xs,sm,md,lg,xl}');
+@source inline('checkbox-{primary,secondary,accent,neutral,success,warning,error}');
+
+@plugin "@tailwindcss/forms";
+@plugin "daisyui";
+
+/* Tokens agnostiques + adapter Daisy local */
+@import '@jeremie/tokens/css';
+@import '@jeremie/tokens/themes/light.css';
+@import '@jeremie/tokens/themes/dark.css';
+@import './adapters/bridges.css';
+@import './tokens/card.css';
+@import './adapters/active.css';
+
+@layer base {
+  @import "./base.css";
+  @import '@jeremie/tokens/typography.css';
+}
+
+@layer components {
+  @import "./components.css";
+  @import "./prose.css";
+  /* @import "./navigation.css"; */
+  /* @import "./buttons.css"; */
+  /* @import "./search.css"; */
+
+  /* Highlight styles – héritent de la couleur .prose */
+  .prose :where(.hl, mark) {
+    @apply bg-primary/10 rounded px-1;
+    color: inherit;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Soulignage façon surligneur (utilise les variables DaisyUI) */
+  .prose :where(.hl-underline) {
+    @apply bg-transparent rounded;
+    box-shadow: inset 0 -0.5em 0 rgb(var(--p) / 0.1);   /* --p = primary */
+    padding: 0 0.05em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .prose :where(.hl, mark) {
+      @apply bg-primary-content/10; /* plus lisible en dark */
+    }
+    .prose :where(.hl-underline) {
+      box-shadow: inset 0 -0.5em 0 rgb(var(--pc) / 0.1); /* --pc = primary-content */
+    }
+  }
+}

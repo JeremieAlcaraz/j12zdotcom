@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+import AppShell from '@features/shop/ui/AppShell.astro'
+import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
+import { CustomCursor } from '@features/shop/ui/CustomCursor'
+import BlogExperience from '@features/blog/islands/BlogExperience'
+import { getCollection } from 'astro:content'
+import { humanize, smartTruncate } from '@shared/utils/text'
+import config from '@site/config/siteConfig.ts'
+
+export async function getStaticPaths() {
+  const blogEntries = await getCollection('articles')
+  const categories = [...new Set(blogEntries.flatMap(entry => entry.data.themes))]
+  return categories.map(category => ({
+    params: { category },
+  }))
+}
+
+const { category } = Astro.params
+const blogEntries = await getCollection('articles', ({ data }) => data.themes.includes(category! as any))
+
+const items = blogEntries.map((post) => {
+  const imageValue = post?.data?.image
+  const cover =
+    typeof imageValue === 'string'
+      ? imageValue
+      : imageValue && typeof imageValue === 'object' && 'src' in imageValue
+        ? String((imageValue as { src?: string }).src ?? '')
+        : null
+
+  return {
+    id: post.id,
+    href: `/blog/${post.id}`,
+    title: post?.data?.title ?? '',
+    excerpt: post?.data?.description || smartTruncate(post?.body || '', config.settings.summaryLength || 150),
+    author: post?.data?.author ? humanize(post.data.author) : 'Auteur inconnu',
+    tag: post?.data?.themes?.[0] ? String(post.data.themes[0]) : 'article',
+    cover,
+  }
+})
+---
+
+<BaseLayout title={`Category: ${category}`} contentWidth="full">
+  <section class="shop-pastel-page">
+    <AppShell>
+      <BlogExperience client:load items={items} />
+      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+      <CustomCursor client:only="react" />
+    </AppShell>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
+  :global(main:has(.shop-pastel-page) > div:last-child) {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  @media (max-width: 1024px) {
+    :global(main:has(.shop-pastel-page) > div:last-child) {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+</style>

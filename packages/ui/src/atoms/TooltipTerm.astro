@@ -1,0 +1,31 @@
+---
+interface Props {
+  definition: string
+}
+
+const { definition } = Astro.props as Props
+---
+
+<span class="relative inline-block group">
+  <span
+    class="underline decoration-dotted decoration-secondary cursor-help"
+    role="term"
+    aria-describedby="tooltip-def"
+  >
+    <slot />
+  </span>
+  <span
+    id="tooltip-def"
+    role="definition"
+    class="
+      pointer-events-none absolute bottom-full left-1/2 z-50 mb-2
+      w-max max-w-[220px] -translate-x-1/2
+      rounded-lg border border-base-300 bg-base-100 px-3 py-2
+      text-xs leading-snug text-base-content shadow-xl
+      opacity-0 transition-opacity duration-150
+      group-hover:opacity-100 group-focus-within:opacity-100
+    "
+  >
+    {definition}
+  </span>
+</span>

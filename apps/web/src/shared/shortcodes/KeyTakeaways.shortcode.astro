@@ -1,0 +1,12 @@
+---
+import KeyTakeawaysUI from '@jeremie/ui/molecules/KeyTakeaways.astro'
+
+interface Props {
+  title?: string
+  items: string[]
+}
+
+const { title, items } = Astro.props as Props
+---
+
+<KeyTakeawaysUI title={title} items={items} />

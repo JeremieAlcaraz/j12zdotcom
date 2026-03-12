@@ -1,0 +1,68 @@
+---
+/**
+ * Icon.astro - Version simplifiée (SVG custom uniquement)
+ * Charge les SVG depuis src/assets/icons/*.svg
+ */
+
+// Custom locaux (glob au build, zéro JS côté client)
+const modules = import.meta.glob('@/assets/icons/*.svg', { eager: true }) as Record<string, any>
+const customRegistry = Object.fromEntries(
+  Object.entries(modules).map(([path, mod]) => [path.split('/').pop()!.replace('.svg', ''), mod.default]),
+)
+
+interface Props {
+  name: string
+  size?: number | string
+  title?: string
+  class?: string
+  id?: string
+  hidden?: boolean
+}
+
+const { name, size = 24, title, class: klass = '', id, ...rest } = Astro.props as Props & Record<string, unknown>
+
+// Extrait le nom d'icône (ignore les préfixes comme "lucide:", "heroicons:", etc.)
+const iconName = name.includes(':') ? name.split(':')[1] : name
+
+// Résolution dans le registre custom
+const IconComponent = customRegistry[iconName]
+
+// Warning si icône non trouvée (en dev uniquement)
+if (!IconComponent && import.meta.env.DEV) {
+  console.warn(`[Icon] Icône custom non trouvée: ${iconName} (cherché dans src/assets/icons/)`)
+}
+
+// 1) Si l'appelant fournit size-*/w-*/h-*, on laisse Tailwind piloter la taille
+const hasSizeClass = /\b(size-|w-|h-)/.test(klass)
+
+// 2) Inline style seulement si aucune classe de taille n'est donnée
+const style = hasSizeClass
+  ? undefined
+  : (typeof size === 'number'
+      ? `width:${size}px;height:${size}px;`
+      : `width:${size};height:${size};`)
+
+// 3) L'SVG interne occupe toute la place du conteneur quand on utilise des classes de taille
+const svgSizingClass = hasSizeClass ? 'block w-full h-full' : 'block'
+---
+
+{IconComponent ? (
+  <span
+    class:list={['inline-block align-middle', klass]}
+    style={style}
+    role={title ? 'img' : 'presentation'}
+    aria-label={title || undefined}
+    {...(id && { id })}
+    {...rest}
+  >
+    <IconComponent class={svgSizingClass} />
+  </span>
+) : (
+  <span
+    class:list={['inline-block align-middle', klass]}
+    style={style}
+    role="presentation"
+    {...(id && { id })}
+    {...rest}
+  />
+)}

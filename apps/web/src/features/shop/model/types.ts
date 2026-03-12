@@ -1,0 +1,22 @@
+export type ShopProductType = 'product' | 'service'
+
+export type ShopProduct = {
+  id: string
+  slug: string
+  type: ShopProductType
+  title: string
+  subtitle: string
+  description: string
+  price: string
+  priceValue: number
+  currency: string
+  categories: string[]
+  cover: string
+  gallery: string[]
+  ctaLabel?: string
+  ctaUrl?: string
+  isNew: boolean
+  benefits: string[]
+}
+
+export type ShopExperienceView = 'listing' | 'detail'

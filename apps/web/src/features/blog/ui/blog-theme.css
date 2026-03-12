@@ -1,0 +1,256 @@
+/* ═══════════════════════════════════════════════════════════════
+   Blog Design System — Tokens + Theme Overrides
+   Scoped to body.blog-page to avoid affecting other pages
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Tokens: afternoon (default) ───────────────────────────── */
+:root,
+[data-theme='afternoon'] {
+  --blog-card-bg: #ffffff;
+  --blog-card-bg-subtle: #FAF9F7;
+  --blog-card-border: #F0ECEB;
+  --blog-text: oklch(32% 0.025 55);
+  --blog-text-muted: oklch(52% 0.018 55);
+  --blog-text-light: oklch(65% 0.012 55);
+  --blog-salmon: #FF9AA2;
+  --blog-salmon-bg: rgba(255, 154, 162, 0.14);
+  --blog-salmon-border: rgba(255, 154, 162, 0.30);
+  --blog-sky: #5DAD9A;
+  --blog-sky-bg: rgba(93, 173, 154, 0.13);
+  --blog-sky-border: rgba(93, 173, 154, 0.28);
+  --blog-input-bg: #ffffff;
+  --blog-input-border: #E2E8F0;
+}
+
+/* ── Tokens: morning ─────────────────────────────────────────── */
+[data-theme='morning'] {
+  --blog-card-bg: oklch(98.5% 0.006 60);
+  --blog-card-bg-subtle: oklch(96% 0.012 60);
+  --blog-card-border: oklch(90% 0.010 60);
+  --blog-text: oklch(28% 0.022 55);
+  --blog-text-muted: oklch(45% 0.018 55);
+  --blog-text-light: oklch(58% 0.014 55);
+  --blog-salmon: #FF8A94;
+  --blog-salmon-bg: rgba(255, 138, 148, 0.16);
+  --blog-salmon-border: rgba(255, 138, 148, 0.32);
+  --blog-sky: #4EA593;
+  --blog-sky-bg: rgba(78, 165, 147, 0.14);
+  --blog-sky-border: rgba(78, 165, 147, 0.30);
+  --blog-input-bg: oklch(97% 0.010 60);
+  --blog-input-border: oklch(85% 0.014 60);
+}
+
+/* ── Tokens: night ───────────────────────────────────────────── */
+[data-theme='night'] {
+  --blog-card-bg: oklch(30% 0.018 252);
+  --blog-card-bg-subtle: oklch(27% 0.016 252);
+  --blog-card-border: oklch(37% 0.015 252);
+  --blog-text: oklch(90% 0.010 55);
+  --blog-text-muted: oklch(72% 0.014 55);
+  --blog-text-light: oklch(58% 0.012 55);
+  --blog-salmon: #FF9AA2;
+  --blog-salmon-bg: rgba(255, 154, 162, 0.14);
+  --blog-salmon-border: rgba(255, 154, 162, 0.28);
+  --blog-sky: #75BBA8;
+  --blog-sky-bg: rgba(117, 187, 168, 0.14);
+  --blog-sky-border: rgba(117, 187, 168, 0.28);
+  --blog-input-bg: oklch(28% 0.016 252);
+  --blog-input-border: oklch(40% 0.014 252);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Cursor & Chat cat
+═══════════════════════════════════════════════════════════════ */
+
+body.blog-page,
+body.blog-page a,
+body.blog-page button {
+  cursor: none;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  body.blog-page,
+  body.blog-page a,
+  body.blog-page button {
+    cursor: auto;
+  }
+}
+
+@keyframes cat-float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes cat-bubble-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cat-float {
+  animation: cat-float 4s ease-in-out infinite;
+}
+
+.cat-bubble {
+  animation: cat-bubble-in 180ms ease-out both;
+}
+
+/* ── Night mode : bulle du chat ───────────────────────────────── */
+[data-theme='night'] body.blog-page .cat-bubble {
+  background-color: var(--blog-card-bg) !important;
+  border-color: var(--blog-card-border) !important;
+}
+[data-theme='night'] body.blog-page .cat-bubble p {
+  color: var(--blog-text) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Card hover effects (listing)
+═══════════════════════════════════════════════════════════════ */
+
+.blog-listing-card:hover .blog-listing-title {
+  color: var(--blog-salmon);
+}
+
+.blog-listing-arrow {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.blog-listing-card:hover .blog-listing-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Night mode: Comprehensive Tailwind utility class overrides
+   All scoped to [data-theme='night'] body.blog-page
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Backgrounds ──────────────────────────────────────────────── */
+[data-theme='night'] body.blog-page .bg-white {
+  background-color: var(--blog-card-bg) !important;
+}
+[data-theme='night'] body.blog-page .bg-cream-50,
+[data-theme='night'] body.blog-page .bg-cream-100,
+[data-theme='night'] body.blog-page .bg-cream-200 {
+  background-color: var(--blog-card-bg-subtle) !important;
+}
+[data-theme='night'] body.blog-page .bg-slate-50 {
+  background-color: var(--blog-card-bg-subtle) !important;
+}
+[data-theme='night'] body.blog-page .bg-slate-100 {
+  background-color: oklch(33% 0.016 252) !important;
+}
+[data-theme='night'] body.blog-page .bg-slate-700 {
+  background-color: oklch(32% 0.016 252) !important;
+}
+
+/* ── Gradient stops ───────────────────────────────────────────── */
+[data-theme='night'] body.blog-page .from-white {
+  --tw-gradient-from: var(--blog-card-bg) !important;
+}
+[data-theme='night'] body.blog-page .to-white {
+  --tw-gradient-to: var(--blog-card-bg) !important;
+}
+[data-theme='night'] body.blog-page .to-cream-50 {
+  --tw-gradient-to: var(--blog-card-bg-subtle) !important;
+}
+[data-theme='night'] body.blog-page .bg-gradient-to-br.from-white,
+[data-theme='night'] body.blog-page .bg-gradient-to-r.from-white {
+  background: var(--blog-card-bg) !important;
+}
+
+/* Salmon/sky subtle bg in night stays but with lower opacity */
+[data-theme='night'] body.blog-page .bg-salmon-100\/20 {
+  background-color: rgba(255, 154, 162, 0.05) !important;
+}
+[data-theme='night'] body.blog-page .bg-skysoft-100\/30 {
+  background-color: oklch(28% 0.022 190) !important;
+}
+[data-theme='night'] body.blog-page .bg-skysoft-50 {
+  background-color: oklch(28% 0.022 190) !important;
+}
+
+/* ── Text ─────────────────────────────────────────────────────── */
+[data-theme='night'] body.blog-page .text-slate-800 {
+  color: var(--blog-text) !important;
+}
+[data-theme='night'] body.blog-page .text-slate-700 {
+  color: var(--blog-text) !important;
+}
+[data-theme='night'] body.blog-page .text-slate-600 {
+  color: var(--blog-text-muted) !important;
+}
+[data-theme='night'] body.blog-page .text-slate-500 {
+  color: var(--blog-text-muted) !important;
+}
+[data-theme='night'] body.blog-page .text-slate-400 {
+  color: var(--blog-text-light) !important;
+}
+
+/* ── Borders ──────────────────────────────────────────────────── */
+[data-theme='night'] body.blog-page .border-white {
+  border-color: var(--blog-card-border) !important;
+}
+[data-theme='night'] body.blog-page .border-white\/50 {
+  border-color: oklch(42% 0.015 252) !important;
+}
+[data-theme='night'] body.blog-page .border-slate-50,
+[data-theme='night'] body.blog-page .border-slate-100 {
+  border-color: var(--blog-card-border) !important;
+}
+[data-theme='night'] body.blog-page .border-slate-200,
+[data-theme='night'] body.blog-page .border-cream-200 {
+  border-color: oklch(42% 0.015 252) !important;
+}
+
+/* ── Hover states ─────────────────────────────────────────────── */
+[data-theme='night'] body.blog-page .hover\:bg-slate-100:hover {
+  background-color: oklch(34% 0.016 252) !important;
+}
+[data-theme='night'] body.blog-page .hover\:bg-cream-50:hover {
+  background-color: oklch(32% 0.018 252) !important;
+}
+
+/* ── Inputs & form elements ───────────────────────────────────── */
+[data-theme='night'] body.blog-page input[type='text'],
+[data-theme='night'] body.blog-page input[type='email'],
+[data-theme='night'] body.blog-page textarea {
+  background-color: var(--blog-input-bg) !important;
+  border-color: var(--blog-input-border) !important;
+  color: var(--blog-text) !important;
+}
+[data-theme='night'] body.blog-page input::placeholder {
+  color: var(--blog-text-light) !important;
+}
+
+/* ── Accent selection states in night ─────────────────────────── */
+[data-theme='night'] body.blog-page .bg-skysoft-100 {
+  background-color: oklch(28% 0.025 190) !important;
+  color: var(--blog-sky) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Morning mode: subtle warm overrides
+═══════════════════════════════════════════════════════════════ */
+
+[data-theme='morning'] body.blog-page .bg-white {
+  background-color: var(--blog-card-bg) !important;
+}
+[data-theme='morning'] body.blog-page .border-slate-100 {
+  border-color: var(--blog-card-border) !important;
+}
+[data-theme='morning'] body.blog-page .text-slate-800 {
+  color: var(--blog-text) !important;
+}
+[data-theme='morning'] body.blog-page .text-slate-700 {
+  color: var(--blog-text) !important;
+}
+[data-theme='morning'] body.blog-page .text-slate-500 {
+  color: var(--blog-text-muted) !important;
+}
+[data-theme='morning'] body.blog-page .text-slate-400 {
+  color: var(--blog-text-light) !important;
+}

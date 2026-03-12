@@ -1,0 +1,45 @@
+/**
+ * Types dérivés du schéma Content Collection `events`.
+ * Source unique de vérité pour toute la feature events.
+ */
+
+export interface EventCard {
+  id: string
+  title: string
+  date: string
+  location?: string
+  image: string
+  category?: string
+  isPast?: boolean
+  format?: string
+}
+
+export interface EventHost {
+  name: string
+  avatar: string
+  role: string
+}
+
+export interface EventAttendee {
+  id: number
+  name: string
+  avatar: string
+  role: string
+}
+
+export interface EventDetail extends EventCard {
+  time?: string
+  format?: string
+  formatDetails?: string
+  description?: string
+  host?: EventHost
+  group?: {
+    name: string
+    rating?: number
+    reviews?: number
+    logo?: string
+  }
+  attendeesCount?: number
+  attendees?: EventAttendee[]
+  relatedEvents?: EventCard[]
+}

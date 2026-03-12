@@ -1,0 +1,92 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { MapPin, Calendar, ArrowRight, PlayCircle } from 'lucide-react';
+
+interface EventCardProps {
+  id: string;
+  title: string;
+  date: string;
+  location?: string;
+  image: string;
+  category?: string;
+  isPast?: boolean;
+}
+
+export default function EventCard({ id, title, date, location, image, category, isPast = false }: EventCardProps) {
+  return (
+    <a href={`/events/${id}`} className="block h-full">
+      <motion.div
+        whileHover={{ scale: 1.02, y: -5 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+        className="group relative h-full flex flex-col overflow-hidden rounded-[32px] border border-[var(--card-border)] soft-shadow hover:shadow-[var(--card-shadow-xl)] transition-all duration-300"
+        style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
+      >
+        <div className={`relative overflow-hidden ${isPast ? 'aspect-[16/10]' : 'aspect-[4/3]'}`}>
+          <img
+            src={image}
+            alt={title}
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            referrerPolicy="no-referrer"
+          />
+          {category && !isPast && (
+            <div
+              className="absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm"
+              style={{ backgroundColor: 'var(--event-card-bg)', color: 'var(--ds-text)' }}
+            >
+              {category}
+            </div>
+          )}
+
+          {!isPast && (
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
+          )}
+        </div>
+
+        <div className="flex flex-1 flex-col p-6">
+          <div
+            className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider"
+            style={{ color: 'var(--ds-primary)' }}
+          >
+            <Calendar className="h-3 w-3" />
+            <span>{date}</span>
+          </div>
+
+          <h3
+            className="mb-2 text-xl font-bold leading-tight font-display transition-colors line-clamp-2"
+            style={{ color: 'var(--ds-text)' }}
+          >
+            {title}
+          </h3>
+
+          <div className="mt-auto pt-4">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-1.5 text-sm font-medium" style={{ color: 'var(--card-text-muted)' }}>
+                <MapPin className="h-4 w-4" />
+                <span className="line-clamp-1">{location}</span>
+              </div>
+
+              {!isPast && (
+                <div
+                  className="flex h-8 w-8 items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:opacity-100"
+                  style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary)' }}
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </div>
+              )}
+            </div>
+
+            {isPast && (
+              <div
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm transition-colors"
+                style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}
+              >
+                <PlayCircle className="h-4 w-4" />
+                <span>Voir le replay</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    </a>
+  );
+}

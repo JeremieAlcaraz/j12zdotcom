@@ -1,0 +1,15 @@
+{
+  "name": "@jeremie/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build:tokens": "node ./scripts/build-tokens.mjs"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./css": "./src/tokens.css",
+    "./typography.css": "./src/typography.css",
+    "./themes/light.css": "./src/themes/light.css",
+    "./themes/dark.css": "./src/themes/dark.css"
+  }
+}

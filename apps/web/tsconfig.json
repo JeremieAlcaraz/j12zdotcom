@@ -1,0 +1,87 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@assets/*": [
+        "src/assets/*"
+      ],
+      "@site/*": [
+        "src/site/*"
+      ],
+      "@features/*": [
+        "src/features/*"
+      ],
+      "@shared/*": [
+        "src/shared/*"
+      ],
+      "@styles/*": [
+        "src/styles/*"
+      ],
+      "@/*": [
+        "./src/*"
+      ],
+      "vite": [
+        "./node_modules/astro/node_modules/vite"
+      ],
+      "vite/*": [
+        "./node_modules/astro/node_modules/vite/*"
+      ],
+      "@jeremie/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@jeremie/ui/*": [
+        "../../packages/ui/src/*"
+      ],
+      "@jeremie/db": [
+        "../../packages/db/src/index.ts"
+      ],
+      "@jeremie/db/*": [
+        "../../packages/db/src/*"
+      ],
+      "@jeremie/domain": [
+        "../../packages/domain/src/index.ts"
+      ],
+      "@jeremie/domain/*": [
+        "../../packages/domain/src/*"
+      ],
+      "@jeremie/shared": [
+        "../../packages/shared/src/index.ts"
+      ],
+      "@jeremie/shared/*": [
+        "../../packages/shared/src/*"
+      ],
+      "@jeremie/sdk": [
+        "../../packages/sdk/src/index.ts"
+      ],
+      "@jeremie/sdk/*": [
+        "../../packages/sdk/src/*"
+      ],
+      "@jeremie/notion": [
+        "../../packages/notion/src/index.ts"
+      ],
+      "@jeremie/notion/*": [
+        "../../packages/notion/src/*"
+      ],
+      "@jeremie/core/routes": [
+        "../../apps/core/src/routes/index.ts"
+      ],
+      "@jeremie/core/*": [
+        "../../apps/core/src/*"
+      ]
+    },
+    "types": [
+      "astro/client"
+    ]
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.astro"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

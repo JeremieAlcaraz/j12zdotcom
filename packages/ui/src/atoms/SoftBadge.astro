@@ -1,0 +1,22 @@
+---
+interface Props {
+  variant?: 'salmon' | 'skysoft' | 'cream' | 'neutral'
+  class?: string
+}
+
+const { variant = 'neutral', class: className } = Astro.props as Props
+
+const base =
+  'inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase transition-transform hover:scale-105'
+
+const variants = {
+  salmon: 'bg-primary/15 text-primary',
+  skysoft: 'bg-secondary/20 text-secondary-content',
+  cream: 'bg-base-200 text-base-content/70',
+  neutral: 'bg-base-300 text-base-content/60',
+}
+---
+
+<span class={`${base} ${variants[variant]}${className ? ` ${className}` : ''}`}>
+  <slot />
+</span>

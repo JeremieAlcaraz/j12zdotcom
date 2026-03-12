@@ -1,0 +1,76 @@
+---
+interface Props {
+  label: string
+  link: string
+  style?: 'outline' | 'solid'
+  rel?: string
+  target?: '_blank' | '_self' | '_parent' | '_top'
+}
+
+const { label, link, style, rel, target } = Astro.props as Props
+const relValue = target === '_blank' ? `noopener noreferrer ${rel ? (rel === 'follow' ? '' : rel) : 'nofollow'}` : rel
+const variant = style === 'outline' ? 'outline' : 'solid'
+---
+
+<a
+  href={link}
+  target={target}
+  rel={relValue}
+  class={`ui-btn ui-btn--${variant}`}
+>
+  {label}
+</a>
+
+<style>
+  .ui-btn {
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ds-radius-md);
+    border: 1px solid transparent;
+    padding: 0.625rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .ui-btn:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .ui-btn:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--ds-primary) 65%, white);
+    outline-offset: 2px;
+  }
+
+  .ui-btn--solid {
+    border-color: var(--ds-primary);
+    background: var(--ds-primary);
+    color: var(--ds-primary-content);
+    box-shadow: 0 8px 20px color-mix(in oklab, var(--ds-primary) 24%, transparent);
+  }
+
+  .ui-btn--solid:hover {
+    background: color-mix(in oklab, var(--ds-primary) 88%, black);
+  }
+
+  .ui-btn--outline {
+    border-color: color-mix(in oklab, var(--ds-primary) 60%, transparent);
+    background: transparent;
+    color: var(--ds-primary);
+  }
+
+  .ui-btn--outline:hover {
+    background: color-mix(in oklab, var(--ds-primary) 10%, transparent);
+  }
+</style>

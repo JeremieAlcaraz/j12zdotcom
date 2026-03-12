@@ -1,0 +1,150 @@
+---
+title: "Boîte à Outils Cognitive"
+description: "Des utilitaires pour l'esprit et le cœur."
+date: 2024-11-01
+publishedAt: 2024-11-01
+author: "Léa Doucet"
+themes:
+  - outils
+  - pensee
+status: published
+readingTime: "12 min"
+excerpt: "Des utilitaires pour l'esprit et le cœur."
+image: "https://picsum.photos/seed/boite-outils-cognitive/1200/800"
+---
+
+import { SoftBadge, MoodDivider } from '@/features/blog/components/AtomComponents'
+import { AuthorBio } from '@/features/blog/components/BlockComponents'
+import { SalamiSlicer, NoGenerator, EisenhowerMatrix, Flywheel, BrainDump, InputOutputScale, FiveWhysExcavator, ForgettingCurve, PromiseJar, DecisionTree } from '@/features/blog/components/ToolboxComponents'
+import { NurtureSequence, SlowSocialPost, PartnershipHandshake, EthicalSalesChecklist, GratitudeReceipt } from '@/features/blog/components/MarketingComponents'
+import { Calendar, Clock, Wrench, ArrowRight } from 'lucide-react'
+
+
+<header className="mb-16 text-center">
+  <div className="mb-6 flex items-center justify-center gap-3">
+    <SoftBadge color="salmon">Outils</SoftBadge>
+    <SoftBadge color="sky">Cognition</SoftBadge>
+  </div>
+  <div className="mb-4 flex justify-center text-salmon-400"><Wrench size={48} /></div>
+  <h1 className="mb-8 font-serif text-4xl font-bold leading-tight text-slate-800 md:text-6xl">
+    Boîte à Outils <span className="from-salmon-400 to-skysoft-400 bg-gradient-to-r bg-clip-text text-transparent">Cognitive</span>
+  </h1>
+  <div className="shadow-salmon-100/50 group relative mx-auto mb-10 aspect-video max-w-3xl overflow-hidden rounded-[3rem] shadow-xl">
+    <img src="https://picsum.photos/seed/boite-outils-cognitive/1200/800" alt="Boîte à Outils Cognitive" className="h-full w-full object-cover transition-transform duration-[2s] ease-in-out group-hover:scale-105" />
+  </div>
+  <div className="flex flex-col items-center justify-center gap-6 text-sm text-slate-400 md:flex-row">
+    <div className="flex items-center gap-2">
+      <img src="https://picsum.photos/100/100?grayscale" alt="Author" className="h-8 w-8 rounded-full border border-white" />
+      <span className="font-medium text-slate-600">Léa Doucet</span>
+    </div>
+    <div className="flex items-center gap-4">
+      <span className="flex items-center gap-1"><Calendar size={14} /> 1er Novembre 2024</span>
+      <span className="flex items-center gap-1"><Clock size={14} /> 12 min de lecture</span>
+    </div>
+  </div>
+</header>
+
+<p className="lead font-serif text-xl leading-relaxed text-slate-500 md:text-2xl">
+  Des utilitaires pour l'esprit et le cœur. Une collection complète d'outils pour organiser, décider, apprendre et cultiver des relations authentiques.
+</p>
+
+## 1. Le Découpeur de Salami
+
+Un grand projet paralyse. La même quantité de travail, découpée en tranches minces, devient gérable. Cet outil vous aide à transformer l'impossible en une série de petits possibles que vous pouvez accomplir l'un après l'autre, sans pression.
+
+<SalamiSlicer client:load />
+
+## 2. Le Générateur de "Non"
+
+Dire non est un muscle. Il se fatigue quand il n'est jamais utilisé, et s'étire quand on le pratique avec douceur. Ce générateur vous propose des formulations bienveillantes pour refuser sans blesser ni trahir vos valeurs.
+
+<NoGenerator client:load />
+
+## 3. La Matrice d'Eisenhower
+
+Urgent et important ne sont pas synonymes. Cette matrice classique, revisitée avec douceur, vous aide à distinguer ce qui mérite votre attention immédiate de ce qui peut attendre, être délégué, ou simplement abandonné.
+
+<EisenhowerMatrix client:load />
+
+## 4. L'Effet Volant
+
+Une roue qui tourne se met en mouvement lentement, puis devient difficile à arrêter. Vos habitudes et projets fonctionnent de la même manière : les premiers tours demandent le plus d'effort, mais l'élan construit s'entretient tout seul.
+
+<Flywheel client:load />
+
+## 5. Le Vide-Cerveau
+
+Parfois, le meilleur outil est une feuille blanche. Le Brain Dump consiste à extraire tout ce qui occupe votre espace mental — tâches, inquiétudes, idées — pour libérer de la bande passante cognitive. Écrivez tout, jugez ensuite.
+
+<BrainDump client:load />
+
+## 6. La Balance Entrées/Sorties
+
+Votre énergie n'est pas infinie. Cet outil vous invite à visualiser l'équilibre entre ce que vous consommez (informations, sollicitations, engagements) et ce que vous produisez (créations, connexions, valeur). Un déséquilibre prolongé mène à l'épuisement.
+
+<InputOutputScale client:load />
+
+## 7. L'Excavateur des 5 Pourquoi
+
+Derrière chaque problème de surface se cache une cause racine. En posant "pourquoi ?" cinq fois de suite avec curiosité et sans jugement, on traverse les symptômes pour atteindre le vrai levier de changement.
+
+<FiveWhysExcavator client:load />
+
+## 8. La Courbe de l'Oubli
+
+Hermann Ebbinghaus l'a démontré au XIXe siècle : sans révision, nous oublions 70% d'une information en 24 heures. La répétition espacée n'est pas une contrainte — c'est le chemin le plus doux vers la mémorisation durable.
+
+<ForgettingCurve client:load />
+
+## 9. Le Bocal à Promesses
+
+Une promesse faite à soi-même mérite autant de soin qu'une promesse faite à quelqu'un d'autre. Ce bocal symbolique recueille vos engagements et vous rappelle, avec douceur, ce que vous avez choisi de cultiver.
+
+<PromiseJar client:load />
+
+## 10. L'Arbre de Décision
+
+Face à un choix complexe, notre cerveau émotionnel peut court-circuiter notre raison. Cartographier les embranchements possibles — leurs conséquences, leurs risques, leurs opportunités — permet de décider avec la tête et le cœur alignés.
+
+<DecisionTree client:load />
+
+## 11. La Séquence Nourrissante
+
+En marketing doux, chaque point de contact est une occasion de donner avant de demander. Cette séquence vous guide pour construire une relation de confiance progressive, où la vente devient naturelle car elle s'inscrit dans un parcours d'accompagnement sincère.
+
+<NurtureSequence client:load />
+
+## 12. La Publication Lente
+
+Poster sur les réseaux n'a pas à ressembler à un sprint permanent. Prendre le temps de formuler un message, de laisser reposer une idée, et de publier avec intention produit souvent plus d'impact qu'un flot de contenus précipités.
+
+<SlowSocialPost client:load />
+
+## 13. La Poignée de Main du Partenariat
+
+Une collaboration saine commence par des attentes claires et un accord mutuel. Cet outil vous aide à formaliser les bases d'un partenariat en douceur, sans contrat intimidant mais avec clarté et respect.
+
+<PartnershipHandshake client:load />
+
+## 14. La Checklist de Vente Éthique
+
+Vendre peut être un acte de service. Cette checklist vous invite à vous poser les bonnes questions avant chaque proposition : est-ce que je vends quelque chose qui correspond vraiment au besoin de l'autre ? Suis-je en intégrité ?
+
+<EthicalSalesChecklist client:load />
+
+## 15. Le Reçu de Gratitude
+
+Remercier n'est pas une faiblesse, c'est une forme de comptabilité émotionnelle. Ce reçu symbolique vous invite à reconnaître explicitement ce que vous avez reçu, à ancrer la gratitude dans le concret et à la partager quand c'est possible.
+
+<GratitudeReceipt client:load />
+
+<MoodDivider />
+<AuthorBio />
+
+<a href="/blog/outils-extra" className="from-skysoft-100 group mt-12 flex flex-col items-center rounded-3xl border border-slate-100 bg-gradient-to-r to-white p-8 text-center no-underline">
+  <p className="text-skysoft-500 mb-2 text-xs font-bold uppercase tracking-widest">Article Suivant</p>
+  <h3 className="group-hover:text-skysoft-500 mb-4 font-serif text-2xl font-bold text-slate-700 transition-colors">5 Outils Extra : Aller Plus Loin</h3>
+  <div className="group-hover:bg-skysoft-400 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-400 shadow-md transition-all group-hover:text-white">
+    <ArrowRight size={20} />
+  </div>
+</a>

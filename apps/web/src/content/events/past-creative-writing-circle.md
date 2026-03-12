@@ -1,0 +1,14 @@
+---
+title: Cercle d'Écriture Créative
+date: 12 Jan 2026
+time: 19h00 à 21h00
+location: 'Paris, FR'
+image: 'https://picsum.photos/seed/write-circle/600/400'
+themes:
+  - organisation
+canonicalFormat: atelier
+mode: presentiel
+status: past
+---
+
+Un atelier intimiste pour débloquer sa créativité et repartir avec des textes vivants.

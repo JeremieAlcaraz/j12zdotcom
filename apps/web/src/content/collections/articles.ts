@@ -1,0 +1,24 @@
+import { glob } from 'astro/loaders'
+import { defineCollection, z } from 'astro:content'
+import { THEMES, FORMATS, LEVELS, STATUSES } from '../model'
+
+export const articleCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    meta_title: z.string().optional(),
+    description: z.string().optional(),
+    date: z.date(),
+    image: z.string().optional(),
+    author: z.string().default('Admin'),
+    // Canonical — obligatoires depuis T16
+    themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
+    status: z.enum(STATUSES),
+    publishedAt: z.date().optional(),
+    excerpt: z.string().optional(),
+    format: z.enum(FORMATS).optional(),
+    level: z.enum(LEVELS).optional(),
+    // Temps de lecture estimé (ex: '8 min') — blog
+    readingTime: z.string().optional(),
+  }),
+})

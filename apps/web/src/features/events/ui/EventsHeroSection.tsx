@@ -1,0 +1,111 @@
+import React, { useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { ChevronRight } from 'lucide-react';
+import type { EventCard as EventCardType } from '../model/types';
+import EventCard from './EventCard';
+import { HandDrawnArrow, HandDrawnUnderline } from './HandDrawnIcons';
+import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus';
+
+const HERO_CAT_MESSAGES = [
+  "Cet événement a l'air génial ! 🎉",
+  "Oh, ça donne envie d'y aller !",
+  "Je note la date dans mon agenda 📅",
+  "Une belle communauté t'attend 🌸",
+  "On y va ensemble ? 🐾",
+  "Ça a l'air trop chouette !",
+  "Un événement à ne pas manquer ✨",
+]
+
+const pickCatMessage = (seed: string) =>
+  HERO_CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % HERO_CAT_MESSAGES.length, 0)]
+
+interface EventsHeroSectionProps {
+  upcomingEvents: EventCardType[];
+}
+
+export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionProps) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const { scrollXProgress } = useScroll({ container: scrollRef });
+
+  useEffect(() => {
+    dispatchCatMessage("Des événements à ne pas manquer ! 🎉", 4000)
+  }, []);
+
+  const opacity = useTransform(scrollXProgress, [0, 0.1], [1, 0]);
+
+  return (
+    <section
+      className="pt-12 pb-12 relative overflow-visible"
+      style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex items-end justify-between relative z-10">
+        <div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
+            style={{ color: 'var(--ds-text)' }}
+          >
+            Autres Événements à venir
+            <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--ds-primary)' }}>
+              <HandDrawnUnderline className="w-full h-3" />
+            </div>
+          </motion.h1>
+          <p className="mt-4 max-w-md" style={{ color: 'var(--card-text-muted)' }}>
+            Découvrez ce qui se passe autour de vous. Rejoignez des communautés qui partagent votre passion.
+          </p>
+        </div>
+
+        <a href="/events/calendar" className="hidden md:flex items-center gap-2 font-medium transition-colors cursor-pointer group" style={{ color: 'var(--ds-primary)' }}>
+          <span>Tout voir</span>
+          <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+
+      {/* Horizontal Scroll Container - Full viewport width */}
+      <div className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw]">
+        {/* Scroll Indicator Arrow */}
+        <motion.div
+          style={{ opacity }}
+          className="absolute right-12 -bottom-8 z-20 pointer-events-none hidden lg:block"
+        >
+          <div className="relative flex flex-col items-center">
+            <HandDrawnArrow className="w-24 h-12 -scale-y-100 -rotate-12" style={{ color: 'var(--card-text-muted)' }} />
+            <span className="text-xs font-handwriting mt-2 whitespace-nowrap" style={{ color: 'var(--card-text-muted)' }}>
+              Scrollez pour explorer
+            </span>
+          </div>
+        </motion.div>
+
+        <div
+          ref={scrollRef}
+          className="flex overflow-x-auto gap-6 px-4 sm:px-6 lg:px-8 pb-12 pt-4 snap-x snap-mandatory no-scrollbar"
+        >
+          {upcomingEvents.map((event, index) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: index * 0.1 }}
+              className="flex-none w-[85vw] sm:w-[400px] snap-center first:pl-4 last:pr-4"
+              onMouseEnter={() => dispatchCatMessage(pickCatMessage(event.id), 4000)}
+              onMouseLeave={() => clearCatMessage()}
+            >
+              <EventCard {...event} />
+            </motion.div>
+          ))}
+
+          {/* "See More" Card */}
+          <div className="flex-none w-[200px] snap-center flex items-center justify-center">
+            <a href="/events/calendar" className="group flex flex-col items-center gap-4 p-8 rounded-[32px] border-2 border-dashed transition-all w-full h-full justify-center" style={{ borderColor: 'var(--card-border)' }}>
+              <div className="h-12 w-12 rounded-full shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform" style={{ backgroundColor: 'var(--event-card-bg)', color: 'var(--ds-primary)' }}>
+                <ChevronRight className="h-6 w-6" />
+              </div>
+              <span className="font-bold transition-colors" style={{ color: 'var(--card-text-muted)' }}>Tout voir</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

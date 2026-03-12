@@ -1,0 +1,98 @@
+// astro.config.ts
+import { defineConfig } from 'astro/config'
+import react from '@astrojs/react'
+import svelte from '@astrojs/svelte'
+import mdx from '@astrojs/mdx'
+import sitemap from '@astrojs/sitemap'
+import tailwindcss from '@tailwindcss/vite'
+import tsconfigPaths from 'vite-tsconfig-paths'
+import AutoImport from 'astro-auto-import'
+import remarkCollapse from 'remark-collapse'
+import remarkToc from 'remark-toc'
+import remarkDirective from 'remark-directive'
+import remarkHighlight from './src/features/blog/rss/remarkHighlight.ts'
+import node from '@astrojs/node'
+
+export default defineConfig({
+  // Configuration Astro - Site statique
+  site: 'https://jeremiealcaraz.com',
+
+  // Redirections pour les URLs communes de flux RSS/Atom
+  redirects: {
+    '/atom': '/atom/index.xml',
+    '/rss': '/atom/index.xml',
+    '/rss.xml': '/atom/index.xml',
+    '/feed': '/atom/index.xml',
+    '/feed.xml': '/atom/index.xml',
+    '/atom.xml': '/atom/index.xml',
+  },
+
+  integrations: [
+    react(),
+    svelte(),
+    sitemap(),
+    AutoImport({
+      // export default requis (ou map explicite, cf. ci-dessous)
+      imports: [
+        {
+          '@shared/shortcodes/Accordion.shortcode.astro': [['default', 'Accordion']],
+          '@shared/shortcodes/Button.shortcode.astro': [['default', 'Button']],
+          '@shared/shortcodes/Notice.shortcode.astro': [['default', 'Notice']],
+          '@shared/shortcodes/Video.shortcode.astro': [['default', 'Video']],
+          '@shared/shortcodes/Youtube.shortcode.astro': [['default', 'Youtube']],
+        },
+      ],
+    }),
+    mdx(),
+  ],
+
+  // 2) Vite
+  vite: {
+    server: {
+      allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test', 'dev.jeremiealcaraz.com'],
+      // Désactiver le HMR pour les fichiers CSS (évite les reloads intempestifs)
+      hmr: {
+        overlay: true,
+      },
+    },
+    // Configuration CSS pour éviter les problèmes avec Tailwind v4 et View Transitions
+    css: {
+      devSourcemap: true,
+    },
+    // Optimisation : ne pas pré-bundler Tailwind en dev
+    optimizeDeps: {
+      exclude: ['@tailwindcss/vite'],
+    },
+    plugins: [
+      // Tailwind en premier pour éviter les conflits de traitement CSS
+      tailwindcss(),
+      tsconfigPaths(),
+    ],
+  },
+
+  // Sortie statique (SSR ponctuel via prerender = false)
+  output: 'static',
+  adapter: node({ mode: 'standalone' }),
+  server: { host: '127.0.0.1', port: 4321 },
+
+  // Service d'images : Sharp (optimisation au build)
+  image: {
+    endpoint: {
+      route: '/_image',
+      entrypoint: 'astro/assets/endpoint/node',
+    },
+    service: {
+      entrypoint: 'astro/assets/services/sharp',
+      // config: { ... } // (optionnel) réglages Sharp si besoin
+    },
+  },
+  // Markdown (TOC + sections repliables)
+  markdown: {
+    remarkPlugins: [
+      remarkDirective,
+      remarkHighlight,
+      remarkToc,
+      [remarkCollapse, { test: 'Table of contents' }],
+    ],
+  },
+})

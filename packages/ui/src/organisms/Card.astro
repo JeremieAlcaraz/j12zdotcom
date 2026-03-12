@@ -1,0 +1,198 @@
+---
+import BaseCard from '../atoms/BaseCard.astro'
+
+const VARIANTS = [
+  'default',
+  'bordered',
+  'compact',
+  'side',
+  'glass',
+  'image-full',
+  'outlined',
+  'elevated',
+  'soft',
+] as const
+
+export type Variant = (typeof VARIANTS)[number]
+
+interface Props {
+  variant?: Variant
+  base?: 100 | 200 | 300
+  shadow?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  hover?: boolean
+  interactive?: boolean
+  size?: 'sm' | 'md' | 'lg'
+  orientation?: 'vertical' | 'horizontal'
+  actionsAlign?: 'start' | 'end' | 'between'
+  bodyClass?: string
+  class?: string
+}
+
+const {
+  variant = 'default',
+  base = 100,
+  shadow = 'md',
+  hover = false,
+  interactive,
+  size = 'md',
+  orientation = 'vertical',
+  actionsAlign = 'end',
+  bodyClass,
+  class: className,
+} = Astro.props as Props
+
+const hasMedia = Astro.slots.has('media') || Astro.slots.has('image')
+const hasTitle = Astro.slots.has('title')
+const hasEyebrow = Astro.slots.has('eyebrow')
+const hasBadge = Astro.slots.has('badge')
+const hasMeta = Astro.slots.has('meta')
+const hasActions = Astro.slots.has('actions')
+
+const baseToSurface = {
+  100: 'default' as const,
+  200: 'muted' as const,
+  300: 'elevated' as const,
+}
+
+const variantToBaseProps = {
+  default: {
+    border: 'none' as const,
+    surface: baseToSurface[base],
+    shadow,
+    glass: false,
+  },
+  bordered: {
+    border: 'default' as const,
+    surface: baseToSurface[base],
+    shadow,
+    glass: false,
+  },
+  outlined: {
+    border: 'default' as const,
+    surface: baseToSurface[base],
+    shadow,
+    glass: false,
+  },
+  compact: {
+    border: 'none' as const,
+    surface: baseToSurface[base],
+    shadow: shadow === '2xl' ? 'xl' : shadow,
+    glass: false,
+  },
+  side: {
+    border: 'none' as const,
+    surface: baseToSurface[base],
+    shadow,
+    glass: false,
+  },
+  glass: {
+    border: 'subtle' as const,
+    surface: baseToSurface[base],
+    shadow: 'lg' as const,
+    glass: true,
+  },
+  'image-full': {
+    border: 'none' as const,
+    surface: baseToSurface[base],
+    shadow,
+    glass: false,
+  },
+  elevated: {
+    border: 'none' as const,
+    surface: 'elevated' as const,
+    shadow: 'lg' as const,
+    glass: false,
+  },
+  soft: {
+    border: 'none' as const,
+    surface: 'muted' as const,
+    shadow: 'sm' as const,
+    glass: false,
+  },
+} satisfies Record<Variant, { border: 'none' | 'default' | 'subtle'; surface: 'default' | 'muted' | 'elevated' | 'inverted'; shadow: 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'; glass: boolean }>
+
+const baseCardProps = variantToBaseProps[variant]
+
+const isHorizontal = orientation === 'horizontal' || variant === 'side'
+const isImageFull = variant === 'image-full'
+
+const rootClasses = [
+  'relative flex h-full min-w-0 flex-col',
+  isHorizontal ? 'md:flex-row' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ')
+
+const mediaClasses = [
+  'w-full overflow-hidden',
+  isHorizontal ? 'md:w-2/5 md:shrink-0' : '',
+  isImageFull ? 'absolute inset-0 h-full' : '',
+].filter(Boolean).join(' ')
+
+const bodyPaddingBySize = {
+  sm: 'p-3',
+  md: 'p-5',
+  lg: 'p-6',
+}
+
+const bodyClasses = [
+  'relative flex min-w-0 flex-1 flex-col',
+  bodyPaddingBySize[size],
+  isImageFull ? 'z-10 mt-auto bg-gradient-to-t from-black/70 via-black/35 to-transparent text-white' : '',
+  bodyClass,
+]
+  .filter(Boolean)
+  .join(' ')
+
+const titleClasses = [
+  'mb-2 text-lg font-semibold leading-tight',
+  isImageFull ? 'text-white' : 'text-inherit',
+].join(' ')
+
+const actionsAlignClasses = {
+  start: 'justify-start',
+  end: 'justify-end',
+  between: 'justify-between',
+}
+---
+
+<BaseCard
+  {...baseCardProps}
+  interactive={interactive ?? hover}
+  padding="none"
+  class={rootClasses}
+>
+  {
+    hasMedia && (
+      <figure class={mediaClasses}>
+        {Astro.slots.has('media') ? <slot name="media" /> : <slot name="image" />}
+      </figure>
+    )
+  }
+
+  <div class={bodyClasses}>
+    {hasBadge && <slot name="badge" />}
+    {hasEyebrow && <slot name="eyebrow" />}
+
+    {
+      hasTitle && (
+        <h2 class={titleClasses}>
+          <slot name="title" />
+        </h2>
+      )
+    }
+
+    <slot />
+
+    {hasMeta && <div class="mt-3"><slot name="meta" /></div>}
+
+    {
+      hasActions && (
+        <div class={`mt-auto pt-4 flex items-center gap-2 ${actionsAlignClasses[actionsAlign]}`}>
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+</BaseCard>

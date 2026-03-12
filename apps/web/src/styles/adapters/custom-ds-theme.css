@@ -1,0 +1,18 @@
+/*
+ * Custom Design System adapter placeholder.
+ * Use this file to define framework-independent component tokens
+ * when you remove DaisyUI and don't use UnoCSS.
+ */
+
+:root {
+  --component-card-bg: var(--card-bg, var(--ds-card-bg));
+  --component-card-border: var(--card-border, var(--ds-card-border));
+  --component-card-text: var(--card-text, var(--ds-card-text));
+  --component-card-radius: var(--card-radius-lg, var(--ds-radius-lg));
+  --component-card-shadow: var(--card-shadow-md);
+  --component-card-focus-ring: var(--card-focus-ring);
+
+  --component-button-bg: var(--ds-primary);
+  --component-button-text: var(--ds-primary-content);
+  --component-button-radius: var(--ds-radius-md);
+}

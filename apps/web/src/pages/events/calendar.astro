@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '@/layouts/Base.astro'
+import { CalendarView } from '@features/events'
+import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
+import '@features/events/ui/events.css'
+
+const allEvents = await getCollection('events')
+
+const upcomingEvents = allEvents
+  .filter(e => e.data.status !== 'past')
+  .map(e => ({ id: e.id, ...e.data }))
+
+const pastEvents = allEvents
+  .filter(e => e.data.status === 'past')
+  .map(e => ({ id: e.id, ...e.data }))
+
+const title = 'Calendrier des événements'
+const description = 'Vue calendrier de tous les événements à venir et passés.'
+---
+
+<BaseLayout title={title} description={description} contentWidth="full">
+  <div class="min-h-screen pb-20 overflow-x-hidden">
+    <div class="pt-12">
+      <a
+        href="/events"
+        class="inline-flex items-center gap-2 transition-colors font-medium mb-4 hover:opacity-80"
+        style="color: var(--card-text-muted);"
+      >
+        ← Retour à l'accueil
+      </a>
+      <CalendarView
+        client:load
+        upcomingEvents={upcomingEvents}
+        pastEvents={pastEvents}
+      />
+    </div>
+  </div>
+  <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+</BaseLayout>

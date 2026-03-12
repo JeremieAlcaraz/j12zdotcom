@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/layouts/Base.astro";
+import { SignOutView } from "@features/auth";
+import { siteConfig } from "@site/config/siteConfig";
+
+export const prerender = false;
+
+const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
+---
+
+<BaseLayout
+  title="Déconnexion"
+  meta_title={`Déconnexion | ${siteConfig.site.title}`}
+  description="Deconnexion en cours."
+  image={siteConfig.metadata.image}
+>
+  <section class="mx-auto max-w-xl py-12">
+    <SignOutView client:load redirectTo={redirectTo} />
+  </section>
+</BaseLayout>

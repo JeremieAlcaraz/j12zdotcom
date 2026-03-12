@@ -1,0 +1,51 @@
+---
+interface Props {
+  title?: string
+  subtitle?: string
+  variant?: 'full' | 'compact'
+  class?: string
+}
+
+const {
+  title = 'Ne ratez rien',
+  subtitle = 'Nouveaux articles, ressources et explorations douces.',
+  variant = 'full',
+  class: className,
+} = Astro.props as Props
+
+const isCompact = variant === 'compact'
+---
+
+<div
+  class={`rounded-3xl border border-base-300 bg-gradient-to-br from-base-100 to-base-200 ${isCompact ? 'p-5' : 'p-8 md:p-12'} ${isCompact ? '' : 'text-center'}${className ? ` ${className}` : ''}`}
+>
+  {!isCompact && (
+    <p class="mb-2 text-2xl font-serif text-base-content md:text-3xl">{title}</p>
+  )}
+  {isCompact ? (
+    <p class="mb-3 text-sm font-semibold text-base-content">{title}</p>
+  ) : null}
+  <p class={`text-base-content/60 ${isCompact ? 'mb-4 text-xs' : 'mb-6 text-sm'}`}>{subtitle}</p>
+
+  <form
+    class={`flex gap-2 ${isCompact ? 'flex-col sm:flex-row' : 'mx-auto max-w-sm flex-col sm:flex-row'}`}
+    onsubmit="return false"
+  >
+    <label for="newsletter-email" class="sr-only">Adresse email</label>
+    <input
+      id="newsletter-email"
+      type="email"
+      name="email"
+      autocomplete="email"
+      required
+      placeholder="votre@email.com"
+      class="flex-1 rounded-full border border-base-300 bg-base-100 px-4 py-2 text-sm text-base-content placeholder:text-base-content/40 focus:outline-none focus:ring-2 focus:ring-primary/30"
+    />
+    <button
+      type="submit"
+      class="rounded-full bg-primary px-5 py-2 text-sm font-bold text-primary-content transition-opacity hover:opacity-90"
+    >
+      S'abonner
+    </button>
+  </form>
+</div>
