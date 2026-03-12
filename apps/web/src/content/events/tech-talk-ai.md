@@ -1,5 +1,5 @@
 ---
-title: 'L''avenir de l''IA dans le Design : Table Ronde'
+title: 'IA & Design'
 date: Mar 3 Mar · 18h00
 time: 18h00 à 20h00
 location: 'San Francisco, CA'
@@ -7,6 +7,7 @@ image: 'https://picsum.photos/seed/tech/600/400'
 themes:
   - ai
   - numerique
+excerpt: "Table ronde sur l'impact de l'IA dans les pratiques créatives et le design."
 canonicalFormat: conference
 mode: presentiel
 status: upcoming

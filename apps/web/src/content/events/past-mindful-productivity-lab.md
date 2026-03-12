@@ -7,6 +7,7 @@ image: 'https://picsum.photos/seed/mindful-lab/600/400'
 themes:
   - productivite
   - prendre-soin
+excerpt: "Organiser ses semaines avec moins de friction et plus de clarté."
 canonicalFormat: atelier
 mode: en-ligne
 status: past

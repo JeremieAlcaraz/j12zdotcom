@@ -1,11 +1,12 @@
 ---
-title: Cours de Cuisine Italienne Authentique
+title: Cuisine Italienne Authentique
 date: Ven 20 Mar · 18h30
 time: 18h30 à 21h00
 location: 'Paris, FR'
 image: 'https://picsum.photos/seed/cook/600/400'
 themes:
   - prendre-soin
+excerpt: "Pâtes fraîches et sauces maison avec un chef passionné."
 canonicalFormat: atelier
 mode: presentiel
 status: upcoming

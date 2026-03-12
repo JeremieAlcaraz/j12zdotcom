@@ -6,6 +6,7 @@ location: 'Paris, France'
 image: 'https://picsum.photos/seed/apero-today/600/400'
 themes:
   - prendre-soin
+excerpt: "Un apéro communauté pour se retrouver et créer des liens."
 canonicalFormat: meetup
 mode: presentiel
 status: upcoming

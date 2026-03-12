@@ -6,6 +6,7 @@ location: En ligne
 image: 'https://picsum.photos/seed/code/600/400'
 themes:
   - numerique
+excerpt: "Atelier pratique pour découvrir React : composants, state et props."
 canonicalFormat: atelier
 mode: en-ligne
 status: past

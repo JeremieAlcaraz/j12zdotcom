@@ -1,13 +1,12 @@
 ---
-title: >-
-  Rencontre mensuelle Attraction pour Femmes Fév 2026 : Explorer nos schémas
-  d'attraction
+title: "Attraction entre Femmes"
 date: Sam 28 Fév · 19h00
 time: 19h00 à 20h30 CET
 location: En ligne
 image: 'https://picsum.photos/seed/event-hero/1200/600'
 themes:
   - prendre-soin
+excerpt: "Explorer nos schémas d'attraction dans un espace bienveillant entre femmes."
 canonicalFormat: meetup
 mode: en-ligne
 status: upcoming

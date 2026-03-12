@@ -1,11 +1,12 @@
 ---
-title: Session Breathwork d'Hiver
+title: Breathwork d'Hiver
 date: 8 Jan 2026
 time: 07h30 à 08h30
 location: 'Lyon, FR'
 image: 'https://picsum.photos/seed/breathwork/600/400'
 themes:
   - prendre-soin
+excerpt: "Respiration guidée pour démarrer la journée avec un esprit clair."
 canonicalFormat: atelier
 mode: presentiel
 status: past

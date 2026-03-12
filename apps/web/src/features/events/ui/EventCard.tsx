@@ -10,9 +10,12 @@ interface EventCardProps {
   image: string;
   category?: string;
   isPast?: boolean;
+  excerpt?: string;
 }
 
-export default function EventCard({ id, title, date, location, image, category, isPast = false }: EventCardProps) {
+export default function EventCard({ id, title, date, location, image, category, isPast = false, excerpt }: EventCardProps) {
+  const truncatedTitle = title.split(/\s+/).slice(0, 4).join(' ') + (title.split(/\s+/).length > 4 ? '…' : '');
+
   return (
     <a href={`/events/${id}`} className="block h-full">
       <motion.div
@@ -21,7 +24,7 @@ export default function EventCard({ id, title, date, location, image, category, 
         className="group relative h-full flex flex-col overflow-hidden rounded-[32px] border border-[var(--card-border)] soft-shadow hover:shadow-[var(--card-shadow-xl)] transition-all duration-300"
         style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
       >
-        <div className={`relative overflow-hidden ${isPast ? 'aspect-[16/10]' : 'aspect-[4/3]'}`}>
+        <div className="relative overflow-hidden aspect-[4/3]">
           <img
             src={image}
             alt={title}
@@ -55,8 +58,17 @@ export default function EventCard({ id, title, date, location, image, category, 
             className="mb-2 text-xl font-bold leading-tight font-display transition-colors line-clamp-2"
             style={{ color: 'var(--ds-text)' }}
           >
-            {title}
+            {truncatedTitle}
           </h3>
+
+          {excerpt && (
+            <p
+              className="text-sm leading-relaxed line-clamp-2"
+              style={{ color: 'var(--card-text-muted)' }}
+            >
+              {excerpt}
+            </p>
+          )}
 
           <div className="mt-auto pt-4">
             <div className="flex items-center justify-between mb-4">

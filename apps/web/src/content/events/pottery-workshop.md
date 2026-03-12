@@ -1,11 +1,12 @@
 ---
-title: Atelier de Poterie pour Débutants
+title: Atelier Poterie Débutants
 date: Sam 7 Mar · 14h00
 time: 14h00 à 17h00
 location: 'Brooklyn, NY'
 image: 'https://picsum.photos/seed/pottery/600/400'
 themes:
   - creativite
+excerpt: "Découvrez la poterie dans un atelier convivial, repartez avec votre création."
 canonicalFormat: atelier
 mode: presentiel
 status: upcoming

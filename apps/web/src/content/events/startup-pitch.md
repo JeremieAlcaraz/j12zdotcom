@@ -6,6 +6,7 @@ location: 'Station F, Paris'
 image: 'https://picsum.photos/seed/startup/600/400'
 themes:
   - freelance
+excerpt: "10 startups pitchent devant un jury d'investisseurs, networking inclus."
 canonicalFormat: conference
 mode: presentiel
 status: upcoming

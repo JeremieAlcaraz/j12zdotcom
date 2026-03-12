@@ -46,7 +46,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
             className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
             style={{ color: 'var(--ds-text)' }}
           >
-            Autres Événements à venir
+            Événements à venir
             <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--ds-primary)' }}>
               <HandDrawnUnderline className="w-full h-3" />
             </div>
@@ -79,7 +79,8 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
 
         <div
           ref={scrollRef}
-          className="flex overflow-x-auto gap-6 px-4 sm:px-6 lg:px-8 pb-12 pt-4 snap-x snap-mandatory no-scrollbar"
+          className="flex overflow-x-auto gap-6 pb-12 pt-4 snap-x snap-mandatory no-scrollbar"
+          style={{ paddingLeft: 'max(1rem, calc((100vw - 80rem) / 2 + 2rem))', paddingRight: '1rem' }}
         >
           {upcomingEvents.map((event, index) => (
             <motion.div

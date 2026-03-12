@@ -1,7 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Calendar, Loader2 } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { Calendar, ChevronLeft } from 'lucide-react';
 import type { EventCard as EventCardType } from '../model/types';
 import EventCard from './EventCard';
+import { HandDrawnArrow, HandDrawnUnderline } from './HandDrawnIcons';
 import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus';
 
 const PAST_CAT_MESSAGES = [
@@ -21,71 +23,79 @@ interface EventsPastSectionProps {
 }
 
 export default function EventsPastSection({ pastEvents }: EventsPastSectionProps) {
-  const INITIAL_VISIBLE = 8;
-  const LOAD_STEP = 8;
-  const [visibleCount, setVisibleCount] = useState(() => Math.min(INITIAL_VISIBLE, pastEvents.length));
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const { scrollXProgress } = useScroll({ container: scrollRef });
 
+  // Scroll to the right end on mount (most recent = rightmost)
   useEffect(() => {
-    setVisibleCount(Math.min(INITIAL_VISIBLE, pastEvents.length));
-  }, [pastEvents.length]);
+    const el = scrollRef.current;
+    if (el) {
+      el.scrollLeft = el.scrollWidth - el.clientWidth;
+    }
+  }, []);
 
-  const hasMore = visibleCount < pastEvents.length;
-  const visibleEvents = useMemo(() => pastEvents.slice(0, visibleCount), [pastEvents, visibleCount]);
-
-  const loadMore = useCallback(() => {
-    if (isLoadingMore) return;
-    setIsLoadingMore(true);
-    dispatchCatMessage("On replonge dans les souvenirs 🎞️", 2500)
-    window.setTimeout(() => {
-      setVisibleCount((prev) => Math.min(prev + LOAD_STEP, pastEvents.length));
-      setIsLoadingMore(false);
-    }, 50);
-  }, [isLoadingMore, pastEvents.length]);
+  // Arrow fades as user scrolls left
+  const opacity = useTransform(scrollXProgress, [0.9, 1], [0, 1]);
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 my-12">
-      <div className="flex items-center gap-3 mb-8">
-        <Calendar className="h-5 w-5" style={{ color: 'var(--ds-text)' }} />
-        <h2 className="text-2xl font-bold font-display" style={{ color: 'var(--ds-text)' }}>Événements passés</h2>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {visibleEvents.map((event) => (
-          <div
-            key={event.id}
-            onMouseEnter={() => dispatchCatMessage(pickPastMessage(event.id), 4000)}
-            onMouseLeave={() => clearCatMessage()}
-          >
-            <EventCard {...event} isPast={true} />
+    <section
+      className="pt-12 pb-12 relative overflow-visible"
+      style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
+          style={{ color: 'var(--ds-text)' }}
+        >
+          Événements passés
+          <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--event-replay-color, var(--ds-primary))' }}>
+            <HandDrawnUnderline className="w-full h-3" />
           </div>
-        ))}
+        </motion.h2>
+        <p className="mt-4 max-w-md" style={{ color: 'var(--card-text-muted)' }}>
+          Remontez le temps et retrouvez les événements qui ont marqué la communauté.
+        </p>
       </div>
 
-      {hasMore && (
-        <div className="mt-10 flex justify-center">
-          <button
-            type="button"
-            onClick={loadMore}
-            disabled={isLoadingMore}
-            className="group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
-            style={{
-              color: 'var(--event-replay-color)',
-              backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)',
-              border: '1px solid color-mix(in srgb, var(--event-replay-color) 34%, transparent)',
-            }}
-          >
-            {isLoadingMore ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Chargement...
-              </>
-            ) : (
-              "J'en veux plus !"
-            )}
-          </button>
+      {/* Horizontal Scroll Container - Full viewport width */}
+      <div className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw]">
+        {/* Scroll Indicator Arrow - points left */}
+        <motion.div
+          style={{ opacity }}
+          className="absolute left-12 -bottom-8 z-20 pointer-events-none hidden lg:block"
+        >
+          <div className="relative flex flex-col items-center">
+            <HandDrawnArrow className="w-24 h-12 -scale-y-100 rotate-[192deg]" style={{ color: 'var(--card-text-muted)' }} />
+            <span className="text-xs font-handwriting mt-2 whitespace-nowrap" style={{ color: 'var(--card-text-muted)' }}>
+              Remontez dans le temps
+            </span>
+          </div>
+        </motion.div>
+
+        <div
+          ref={scrollRef}
+          className="flex overflow-x-auto gap-6 pb-12 pt-4 snap-x snap-mandatory no-scrollbar"
+          style={{ paddingLeft: 'max(1rem, calc((100vw - 80rem) / 2 + 2rem))', paddingRight: '1rem' }}
+        >
+          {pastEvents.map((event, index) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05 }}
+              className="flex-none w-[85vw] sm:w-[400px] snap-center first:pl-4 last:pr-4"
+              onMouseEnter={() => dispatchCatMessage(pickPastMessage(event.id), 4000)}
+              onMouseLeave={() => clearCatMessage()}
+            >
+              <EventCard {...event} isPast={true} />
+            </motion.div>
+          ))}
         </div>
-      )}
+      </div>
     </section>
   );
 }

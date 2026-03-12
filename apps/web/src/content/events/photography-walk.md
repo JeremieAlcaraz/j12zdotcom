@@ -6,6 +6,7 @@ location: 'Lyon, FR'
 image: 'https://picsum.photos/seed/photo/600/400'
 themes:
   - creativite
+excerpt: "Exploration photo du Vieux-Lyon avec un pro : lumière, composition, regard."
 canonicalFormat: atelier
 mode: presentiel
 status: past

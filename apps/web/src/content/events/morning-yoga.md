@@ -1,5 +1,5 @@
 ---
-title: Yoga & Méditation au Lever du Soleil
+title: Yoga au Lever
 date: Mer 4 Mar · 07h00
 time: 07h00 à 08h30
 location: 'Central Park, NY'
@@ -7,6 +7,7 @@ image: 'https://picsum.photos/seed/yoga/600/400'
 themes:
   - sante
   - prendre-soin
+excerpt: "Séance de yoga et méditation au lever du soleil dans Central Park."
 canonicalFormat: atelier
 mode: presentiel
 status: upcoming

@@ -33,13 +33,11 @@ const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des co
     )}
   </div>
 
-  <!-- Past events section in normal container -->
-  <div class="pb-20" style="background-color: var(--event-page-bg, var(--color-base-100));">
-    <EventsPastSection
-      client:load
-      pastEvents={pastEvents}
-    />
-  </div>
+  <!-- Past events section — horizontal scroll -->
+  <EventsPastSection
+    client:load
+    pastEvents={pastEvents}
+  />
 
   <CuratorCatIsland client:idle={{ timeout: 2000 }} />
 </BaseLayout>

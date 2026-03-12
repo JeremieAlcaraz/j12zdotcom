@@ -6,6 +6,7 @@ location: 'Yosemite, CA'
 image: 'https://picsum.photos/seed/hike/600/400'
 themes:
   - prendre-soin
+excerpt: "Randonnée guidée dans les paysages exceptionnels de Yosemite."
 canonicalFormat: atelier
 mode: presentiel
 status: upcoming

@@ -6,6 +6,7 @@ location: 'Paris, FR'
 image: 'https://picsum.photos/seed/write-circle/600/400'
 themes:
   - organisation
+excerpt: "Atelier intimiste pour débloquer sa créativité et écrire des textes vivants."
 canonicalFormat: atelier
 mode: presentiel
 status: past

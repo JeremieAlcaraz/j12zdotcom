@@ -1,11 +1,12 @@
 ---
-title: Soirée Jazz au Blue Note
+title: Jazz au Blue Note
 date: 28 Jan 2026
 time: 21h00 à 01h00
 location: 'New York, NY'
 image: 'https://picsum.photos/seed/jazz/600/400'
 themes:
   - creativite
+excerpt: "Standards et compositions originales dans la salle légendaire du Blue Note."
 canonicalFormat: meetup
 mode: presentiel
 status: past
