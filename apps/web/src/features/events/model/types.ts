@@ -12,6 +12,7 @@ export interface EventCard {
   category?: string
   isPast?: boolean
   format?: string
+  excerpt?: string
 }
 
 export interface EventHost {

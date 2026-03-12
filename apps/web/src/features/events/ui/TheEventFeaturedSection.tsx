@@ -18,10 +18,10 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
 
   return (
     <section
-      className="pb-14"
-      style={{ paddingTop: '5rem', backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
+      className="min-h-[calc(100vh-4rem)] flex flex-col justify-center py-12"
+      style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[38fr_62fr] gap-8 lg:gap-12 items-center relative">
 
           {/* ── Petits cœurs décoratifs dans le gap ─────────── */}
@@ -92,24 +92,33 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
               </span>
             </div>
 
-            {/* Séparateur doux */}
-            <div
-              className="w-12 h-0.5 rounded-full"
-              style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 35%, transparent)' }}
-            />
-
             {/* Titre de l'event */}
-            <h2
-              className="font-display font-semibold leading-snug"
-              style={{
-                fontSize: 'clamp(1.15rem, 1.8vw, 1.5rem)',
-                color: 'var(--ds-text)',
-                opacity: 0.75,
-                maxWidth: '36ch',
-              }}
-            >
-              {event.title}
-            </h2>
+            <div className="flex flex-col gap-2">
+              <h2
+                className="font-display font-bold leading-snug relative w-fit"
+                style={{
+                  fontSize: 'clamp(1.5rem, 2.4vw, 2rem)',
+                  color: 'var(--ds-text)',
+                  maxWidth: '28ch',
+                  borderBottom: '2px solid color-mix(in srgb, var(--ds-primary) 25%, transparent)',
+                  paddingBottom: '6px',
+                }}
+              >
+                {event.title}
+              </h2>
+              {event.excerpt && (
+                <p
+                  className="font-sans leading-relaxed"
+                  style={{
+                    fontSize: 'clamp(0.85rem, 1.1vw, 0.95rem)',
+                    color: 'var(--card-text-muted)',
+                    maxWidth: '40ch',
+                  }}
+                >
+                  {event.excerpt}
+                </p>
+              )}
+            </div>
 
             {/* Meta */}
             <div className="flex flex-wrap gap-2">
@@ -142,7 +151,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
               href={`/events/${event.id}`}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 self-start px-8 py-4 rounded-2xl font-bold text-base"
+              className="inline-flex items-center gap-3 self-start w-fit px-10 py-5 rounded-2xl font-bold text-lg"
               style={{
                 backgroundColor: 'var(--event-join-btn-bg, var(--ds-primary))',
                 color: 'var(--event-join-btn-text, white)',
@@ -150,7 +159,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
               }}
               onMouseEnter={() => dispatchCatMessage("Oh là là, ça a l'air incroyable ! 🤩", 3000)}
             >
-              Je participe !
+              Je veux en savoir plus !
               <ArrowRight className="h-4 w-4" />
             </motion.a>
           </motion.div>
@@ -161,7 +170,8 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
             animate={{ opacity: 1, scale: 1, y: 0, rotate: 2 }}
             transition={{ delay: 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ rotate: 0, scale: 1.01 }}
-            className="relative overflow-hidden"
+            onMouseEnter={() => dispatchCatMessage(`Waouh… ${event.title} 😻 ça a l'air trop bien !`, 3500)}
+            className="relative overflow-hidden cursor-pointer"
             style={{
               borderRadius: '2.5rem',
               aspectRatio: '4 / 3',
