@@ -1,14 +1,18 @@
 ---
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/Base.astro'
-import { EventsHeroSection, EventsPastSection } from '@features/events'
+import { EventsHeroSection, EventsPastSection, TheEventFeaturedSection } from '@features/events'
+import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import '@features/events/ui/events.css'
 
 const allEvents = await getCollection('events')
 
-const upcomingEvents = allEvents
+const allUpcoming = allEvents
   .filter(e => e.data.status !== 'past')
   .map(e => ({ id: e.id, ...e.data }))
+
+const featuredEvent = allUpcoming[0]
+const upcomingEvents = allUpcoming.slice(1)
 
 const pastEvents = allEvents
   .filter(e => e.data.status === 'past')
@@ -19,12 +23,15 @@ const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des co
 ---
 
 <BaseLayout title={title} description={description}>
-  <!-- Hero section with full-width horizontal scroll -->
-  <EventsHeroSection
-    slot="hero"
-    client:load
-    upcomingEvents={upcomingEvents}
-  />
+  <!-- Full-width hero zone: featured event + horizontal scroll -->
+  <div slot="hero">
+    {featuredEvent && (
+      <TheEventFeaturedSection client:load event={featuredEvent} />
+    )}
+    {upcomingEvents.length > 0 && (
+      <EventsHeroSection client:load upcomingEvents={upcomingEvents} />
+    )}
+  </div>
 
   <!-- Past events section in normal container -->
   <div class="pb-20" style="background-color: var(--event-page-bg, var(--color-base-100));">
@@ -33,4 +40,6 @@ const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des co
       pastEvents={pastEvents}
     />
   </div>
+
+  <CuratorCatIsland client:idle={{ timeout: 2000 }} />
 </BaseLayout>

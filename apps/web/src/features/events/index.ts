@@ -7,6 +7,7 @@
 export { default as EventCard } from './ui/EventCard'
 export { default as EventsIndexView } from './ui/EventsIndexView'
 export { default as EventsHeroSection } from './ui/EventsHeroSection'
+export { default as TheEventFeaturedSection } from './ui/TheEventFeaturedSection'
 export { default as EventsPastSection } from './ui/EventsPastSection'
 export { default as EventDetailView } from './ui/EventDetailView'
 export { default as CalendarView } from './ui/CalendarView'

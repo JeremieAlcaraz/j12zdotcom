@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/Base.astro'
 import { CalendarView } from '@features/events'
+import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import '@features/events/ui/events.css'
 
 const allEvents = await getCollection('events')
@@ -35,4 +36,5 @@ const description = 'Vue calendrier de tous les événements à venir et passés
       />
     </div>
   </div>
+  <CuratorCatIsland client:idle={{ timeout: 2000 }} />
 </BaseLayout>

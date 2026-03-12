@@ -4,6 +4,7 @@ import { Calendar, MapPin, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, M
 import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
+import { dispatchCatMessage } from '@features/shop/lib/catBus';
 
 interface EventDetailViewProps {
   event: EventDetail;
@@ -18,6 +19,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    dispatchCatMessage("Cet événement a l'air super ! 🎉", 4000)
   }, []);
 
   const relatedEvents = event.relatedEvents ?? [];
@@ -58,7 +60,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                     <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.date}</p>
                     {event.time && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.time}</p>}
                     <button
-                      onClick={() => setIsCalendarModalOpen(true)}
+                      onClick={() => { setIsCalendarModalOpen(true); dispatchCatMessage("Note bien la date ! 📅", 2500) }}
                       className="text-sm font-medium mt-1 hover:underline"
                       style={{ color: 'var(--ds-primary)' }}
                     >
@@ -156,7 +158,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
               </motion.div>
               {body.length > 723 && (
                 <button
-                  onClick={() => setIsExpanded(!isExpanded)}
+                  onClick={() => { const next = !isExpanded; setIsExpanded(next); if (next) dispatchCatMessage("Encore plus de détails... 📖", 2000) }}
                   className="mt-4 font-medium hover:opacity-80 flex items-center gap-1" style={{ color: 'var(--ds-primary)' }}
                 >
                   {isExpanded ? "Lire moins" : "Lire plus"} <ArrowRight className={cn("h-4 w-4 transition-transform", isExpanded && "rotate-180")} />
@@ -230,13 +232,13 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                    <p className="text-sm font-medium text-gray-500">Événement gratuit</p>
                    <div className="flex gap-2">
                       <button
-                        onClick={() => setIsShareModalOpen(true)}
+                        onClick={() => { setIsShareModalOpen(true); dispatchCatMessage("Partage la bonne nouvelle ! ✨", 2500) }}
                         className="p-2 rounded-full hover:bg-gray-50 text-gray-500 transition-colors"
                       >
                         <Share2 className="h-5 w-5" />
                       </button>
                       <button
-                        onClick={() => setIsLiked(!isLiked)}
+                        onClick={() => { const next = !isLiked; setIsLiked(next); dispatchCatMessage(next ? "Oh, tu as adoré ça ! ❤️" : "Tu changes d'avis... 😅", 2500) }}
                         className={`p-2 rounded-full hover:bg-gray-50 transition-colors ${isLiked ? 'text-red-500 fill-current' : 'text-gray-500'}`}
                       >
                         <Heart className={`h-5 w-5 ${isLiked ? 'fill-red-500' : ''}`} />
@@ -252,6 +254,7 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                 </div>
 
                 <button
+                  onClick={() => dispatchCatMessage("Quelle bonne idée de rejoindre ! 🙌", 3000)}
                   className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98]"
                   style={{
                     backgroundColor: 'var(--event-join-btn-bg)',

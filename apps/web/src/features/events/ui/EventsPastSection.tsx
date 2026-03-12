@@ -2,6 +2,19 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Calendar, Loader2 } from 'lucide-react';
 import type { EventCard as EventCardType } from '../model/types';
 import EventCard from './EventCard';
+import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus';
+
+const PAST_CAT_MESSAGES = [
+  "Un beau souvenir celui-là... 🎞️",
+  "J'aurais adoré y être !",
+  "Ah, les bons moments 🌸",
+  "Ça devait être super !",
+  "Une belle aventure passée ✨",
+  "Dommage de l'avoir raté...",
+]
+
+const pickPastMessage = (seed: string) =>
+  PAST_CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % PAST_CAT_MESSAGES.length, 0)]
 
 interface EventsPastSectionProps {
   pastEvents: EventCardType[];
@@ -23,6 +36,7 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
   const loadMore = useCallback(() => {
     if (isLoadingMore) return;
     setIsLoadingMore(true);
+    dispatchCatMessage("On replonge dans les souvenirs 🎞️", 2500)
     window.setTimeout(() => {
       setVisibleCount((prev) => Math.min(prev + LOAD_STEP, pastEvents.length));
       setIsLoadingMore(false);
@@ -38,7 +52,11 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {visibleEvents.map((event) => (
-          <div key={event.id}>
+          <div
+            key={event.id}
+            onMouseEnter={() => dispatchCatMessage(pickPastMessage(event.id), 4000)}
+            onMouseLeave={() => clearCatMessage()}
+          >
             <EventCard {...event} isPast={true} />
           </div>
         ))}

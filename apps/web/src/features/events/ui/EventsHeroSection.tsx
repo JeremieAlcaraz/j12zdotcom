@@ -1,9 +1,23 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import type { EventCard as EventCardType } from '../model/types';
 import EventCard from './EventCard';
 import { HandDrawnArrow, HandDrawnUnderline } from './HandDrawnIcons';
+import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus';
+
+const HERO_CAT_MESSAGES = [
+  "Cet événement a l'air génial ! 🎉",
+  "Oh, ça donne envie d'y aller !",
+  "Je note la date dans mon agenda 📅",
+  "Une belle communauté t'attend 🌸",
+  "On y va ensemble ? 🐾",
+  "Ça a l'air trop chouette !",
+  "Un événement à ne pas manquer ✨",
+]
+
+const pickCatMessage = (seed: string) =>
+  HERO_CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % HERO_CAT_MESSAGES.length, 0)]
 
 interface EventsHeroSectionProps {
   upcomingEvents: EventCardType[];
@@ -12,6 +26,10 @@ interface EventsHeroSectionProps {
 export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const { scrollXProgress } = useScroll({ container: scrollRef });
+
+  useEffect(() => {
+    dispatchCatMessage("Des événements à ne pas manquer ! 🎉", 4000)
+  }, []);
 
   const opacity = useTransform(scrollXProgress, [0, 0.1], [1, 0]);
 
@@ -28,7 +46,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
             className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
             style={{ color: 'var(--ds-text)' }}
           >
-            Événements à venir
+            Autres Événements à venir
             <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--ds-primary)' }}>
               <HandDrawnUnderline className="w-full h-3" />
             </div>
@@ -70,6 +88,8 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.1 }}
               className="flex-none w-[85vw] sm:w-[400px] snap-center first:pl-4 last:pr-4"
+              onMouseEnter={() => dispatchCatMessage(pickCatMessage(event.id), 4000)}
+              onMouseLeave={() => clearCatMessage()}
             >
               <EventCard {...event} />
             </motion.div>
