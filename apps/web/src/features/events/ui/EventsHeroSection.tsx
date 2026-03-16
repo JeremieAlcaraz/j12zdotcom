@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-react';
 import type { EventCard as EventCardType } from '../model/types';
 import EventCard from './EventCard';
 import { HandDrawnArrow, HandDrawnUnderline } from './HandDrawnIcons';
+import GodzillaLazyMode from '@assets/img_opt/godzilla-todoux-lazy-mode.svg?url';
 import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus';
 
 const HERO_CAT_MESSAGES = [
@@ -38,7 +39,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
       className="pt-12 pb-12 relative overflow-visible"
       style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex items-end justify-between relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex items-end justify-between relative z-10 gap-8">
         <div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -54,6 +55,10 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           <p className="mt-4 max-w-md" style={{ color: 'var(--card-text-muted)' }}>
             Découvrez ce qui se passe autour de vous. Rejoignez des communautés qui partagent votre passion.
           </p>
+        </div>
+
+        <div className="hidden md:flex flex-1 justify-center">
+          <img src={GodzillaLazyMode} alt="Godzilla lazy mode" className="h-48 w-auto" style={{ transform: 'translateY(20%) translateX(-55%) scale(1.3)' }} />
         </div>
 
         <a href="/events/calendar" className="hidden md:flex items-center gap-2 font-medium transition-colors cursor-pointer group" style={{ color: 'var(--ds-primary)' }}>
