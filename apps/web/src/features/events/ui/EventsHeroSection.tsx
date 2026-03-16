@@ -58,7 +58,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
         </div>
 
         <div className="hidden md:flex flex-1 justify-center">
-          <img src={GodzillaLazyMode} alt="Godzilla lazy mode" className="h-48 w-auto" style={{ transform: 'translateY(20%) translateX(-55%) scale(1.3)' }} />
+          <img src={GodzillaLazyMode} alt="Godzilla lazy mode" className="h-48 w-auto godzilla-themed" style={{ transform: 'translateY(20%) translateX(-55%) scale(1.3)' }} />
         </div>
 
         <a href="/events/calendar" className="hidden md:flex items-center gap-2 font-medium transition-colors cursor-pointer group" style={{ color: 'var(--ds-primary)' }}>

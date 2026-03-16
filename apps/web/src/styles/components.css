@@ -206,3 +206,20 @@ body.focus-mode .prose img {
   transform: translateY(0) scale(1);
   pointer-events: auto;
 }
+
+/* Godzilla illustration — themed filters per design system */
+.godzilla-themed {
+  /* afternoon (default): couleurs naturelles, légère saturation */
+  filter: saturate(1.1) brightness(1.0);
+  transition: filter 0.4s ease;
+}
+
+[data-theme='morning'] .godzilla-themed {
+  /* morning: teinte chaude saumon, plus lumineux */
+  filter: saturate(1.2) brightness(1.05) hue-rotate(-10deg) sepia(0.15);
+}
+
+[data-theme='night'] .godzilla-themed {
+  /* night: fond sombre — on booste le contraste et on glisse vers le violet */
+  filter: saturate(0.85) brightness(0.88) hue-rotate(200deg) contrast(1.1);
+}
