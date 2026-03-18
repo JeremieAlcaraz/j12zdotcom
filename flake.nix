@@ -99,70 +99,12 @@
           };
         };
 
-        # Build de l'app docs (Fumadocs)
-        docs = pkgs.stdenv.mkDerivation {
-          pname = "j12zdotcom-docs";
-          version = "1.0.0";
-          src = ./.;
-
-          # Expose pnpmDeps au hook
-          inherit pnpmDeps;
-
-          # Le hook configure PNPM pour utiliser pnpmDeps en offline
-          nativeBuildInputs = buildInputs ++ [ pkgs.pnpm_9.configHook ];
-
-          # Env
-          SHARP_IGNORE_GLOBAL_LIBVIPS = "0";
-
-          buildPhase = ''
-            set -ex
-            export HOME=$TMPDIR
-            export PNPM_HOME=$TMPDIR/.pnpm-home
-
-            # Installer AVEC devDependencies
-            unset NODE_ENV
-            pnpm install --offline --frozen-lockfile
-
-            # Build en mode production (uniquement apps/docs)
-            export NODE_ENV=production
-            pnpm --filter example-astro build
-          '';
-
-          installPhase = ''
-            set -ex
-            mkdir -p "$out"
-
-            # Copier le build de apps/docs
-            if [ -d "apps/docs/dist" ]; then
-              cp -r apps/docs/dist/* "$out/"
-            else
-              echo "Error: apps/docs/dist directory not found"
-              exit 1
-            fi
-
-            # Supprimer les devDependencies
-            export NODE_ENV=production
-            pnpm prune --prod
-
-            # Copier node_modules
-            cp -rL apps/docs/node_modules "$out/"
-          '';
-
-          meta = with pkgs.lib; {
-            description = "Documentation technique avec Fumadocs";
-            homepage = "https://jeremiealcaraz.com/docs";
-            license = licenses.mit;
-            platforms = platforms.linux ++ platforms.darwin;
-          };
-        };
-
       in
       {
         # Paquets
         packages = {
           default = site;
           site = site;
-          docs = docs;
           deps = pnpmDeps;   # expose uniquement pour recalculer le hash rapidement
         };
 
