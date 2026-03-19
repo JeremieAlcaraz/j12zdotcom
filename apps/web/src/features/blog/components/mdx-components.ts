@@ -5,31 +5,17 @@
  * Usage dans [slug].astro :
  *   import * as BlogComponents from '@/features/blog/components/mdx-components'
  *   const components = { ...BlogNewComponents, ...shortcodes }
+ *
+ * Palette active (~40 composants) — voir docs/plans/refactor-components-blog/selection.md
+ * Composants archivés dans ./_archive/ (récupérables si besoin)
  */
 
 export * from './AtomComponents'
 export * from './BlockComponents'
 export * from './NewInteractiveComponents'
-export * from './EthicalComponents'
-export * from './VisualComponents'
-export * from './ProductivityComponents'
-export * from './BusinessComponents'
-export * from './RitualComponents'
-export * from './ArchitectureComponents'
 export * from './SystemComponents'
 export * from './ResilienceComponents'
-export * from './SensoryComponents'
 export * from './MomentumComponents'
-export * from './StructuralComponents'
-export * from './LearningComponents'
-export * from './MarketingComponents'
 export * from './ToolboxComponents'
-export * from './ExtraTools'
-export * from './MoreTools'
-export * from './EvenMoreTools'
-export * from './EcologyComponents'
-export * from './TimeComponents'
-export * from './ConnectionComponents'
 export * from './WabiSabiComponents'
 export * from './Layout'
-export * from './HighlightCommentSystem'

@@ -3,7 +3,7 @@ import {
   GitMerge, CheckCircle, Target, RefreshCw, 
   PenTool, MousePointer2, Layers, AlertCircle
 } from 'lucide-react';
-import { MermaidDiagram } from './SystemComponents';
+import { MermaidDiagram } from '../SystemComponents';
 
 // 1. Double Diamond Process (Mermaid - Complex & Colored)
 export const DoubleDiamondProcess: React.FC = () => {
