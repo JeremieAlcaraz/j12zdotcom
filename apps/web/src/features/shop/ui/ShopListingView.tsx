@@ -67,10 +67,10 @@ export const ShopListingView = ({ products, allProducts, shopTab, onShopTabChang
         <FeaturedScrollSection products={featuredProducts} onProductClick={onProductClick} />
       )}
 
-      <header className="shop-hero-reveal px-6 pt-12 pb-8 mx-auto max-w-7xl flex items-end justify-between">
-        <div>
+      <header className="shop-hero-reveal px-6 pt-12 pb-8 mx-auto max-w-7xl flex flex-wrap items-end justify-between gap-4 md:gap-6">
+        <div className="min-w-0 flex-1">
           <h1
-            className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
+            className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block max-w-full"
             style={{ color: 'var(--shop-text-primary)' }}
           >
             Essentiels choisis avec douceur
@@ -82,22 +82,24 @@ export const ShopListingView = ({ products, allProducts, shopTab, onShopTabChang
             Explore un univers apaisant. Survole pour ressentir, clique pour découvrir.
           </p>
         </div>
-        <SegmentedControl
-          value={shopTab}
-          onChange={onShopTabChange}
-          options={[
-            { value: 'product', label: 'Produits', icon: <ShoppingBag className="h-4 w-4" /> },
-            { value: 'service', label: 'Services', icon: <Sparkles className="h-4 w-4" />, activeColor: 'var(--shop-accent-main)' },
-          ]}
-          containerStyle={{
-            backgroundColor: 'var(--shop-surface-1)',
-            borderColor: 'var(--shop-border-subtle)',
-          }}
-          inactiveColor="var(--shop-text-muted)"
-        />
+        <div className="shrink-0">
+          <SegmentedControl
+            value={shopTab}
+            onChange={onShopTabChange}
+            options={[
+              { value: 'product', label: 'Produits', icon: <ShoppingBag className="h-4 w-4" /> },
+              { value: 'service', label: 'Services', icon: <Sparkles className="h-4 w-4" />, activeColor: 'var(--shop-accent-main)' },
+            ]}
+            containerStyle={{
+              backgroundColor: 'var(--shop-surface-1)',
+              borderColor: 'var(--shop-border-subtle)',
+            }}
+            inactiveColor="var(--shop-text-muted)"
+          />
+        </div>
       </header>
 
-      <main className="relative mx-auto max-w-[1400px] px-6">
+      <main className="relative mx-auto max-w-7xl px-6 overflow-visible">
         <AnimatePresence mode="wait">
           <motion.div
             key={shopTab}
@@ -109,7 +111,7 @@ export const ShopListingView = ({ products, allProducts, shopTab, onShopTabChang
               visible: { transition: { staggerChildren: 0.06 } },
             }}
           >
-            <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 [column-fill:balance]">
+            <div className="columns-1 md:columns-2 xl:columns-3 gap-6 [column-fill:balance] overflow-visible">
               {visibleProducts.map((product) => (
                 <motion.div
                   key={product.id}

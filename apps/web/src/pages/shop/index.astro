@@ -12,7 +12,7 @@ const products = mapAstroOffersToShopProducts(entries)
 ---
 
 <BaseLayout title="S'équiper" contentWidth="full">
-  <section class="shop-pastel-page">
+  <section class="shop-pastel-page overflow-x-hidden">
     <AppShell>
       <ShopExperience client:load products={products} />
       <CuratorCatIsland client:idle={{ timeout: 2000 }} />

@@ -31,8 +31,15 @@ main:has(.shop-pastel-page) {
   background-color: var(--color-base-100) !important;
 }
 
+html:has(.shop-pastel-page),
+body:has(.shop-pastel-page) {
+  overflow-x: hidden;
+}
+
 .shop-pastel-page {
   background-color: var(--color-base-100) !important;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 [data-theme='night'] .shop-pastel-shell {
@@ -439,4 +446,3 @@ main:has(.shop-pastel-page) {
 .shop-featured-card-wrap .shop-new-card__thumbnail-stack > img {
   aspect-ratio: 4 / 3;
 }
-

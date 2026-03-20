@@ -75,10 +75,10 @@ export const CustomCursor = () => {
   if (!enabled) return null
 
   return (
-    <>
+    <div className="fixed inset-0 pointer-events-none z-[9998] overflow-hidden">
       <div
         ref={dotTrackRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] will-change-transform"
+        className="absolute top-0 left-0 will-change-transform z-[9999]"
         style={{ transform: 'translate3d(-100px, -100px, 0)' }}
       >
         <div
@@ -89,7 +89,7 @@ export const CustomCursor = () => {
 
       <div
         ref={ringTrackRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9998] will-change-transform"
+        className="absolute top-0 left-0 will-change-transform"
         style={{ transform: 'translate3d(-100px, -100px, 0)' }}
       >
         <div
@@ -100,6 +100,6 @@ export const CustomCursor = () => {
           }}
         />
       </div>
-    </>
+    </div>
   )
 }

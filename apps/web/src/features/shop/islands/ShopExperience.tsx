@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import type { ShopProduct } from '@features/shop/model/types'
 import { useShopExperienceState } from '@features/shop/presentation/useShopExperienceState'
 import { ShopListingView } from '@features/shop/ui/ShopListingView'
@@ -23,6 +23,13 @@ export const ShopExperience = ({
   listingPath = '/shop',
   detailPathBase = '/shop',
 }: ShopExperienceProps) => {
+  useEffect(() => {
+    // Defensive reset: prevents persisted horizontal offset from making the page look off-center.
+    window.scrollTo({ left: 0, top: window.scrollY, behavior: 'auto' })
+    document.documentElement.scrollLeft = 0
+    document.body.scrollLeft = 0
+  }, [])
+
   const { selectedProduct, filteredProducts, shopTab, setShopTab, setCatMessage, openProduct, backToListing } = useShopExperienceState({
     products,
     initialSlug,
