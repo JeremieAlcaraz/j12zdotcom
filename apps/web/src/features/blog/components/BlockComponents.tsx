@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Quote, ChevronDown, Check, ArrowRight, Star, ShoppingBag, Mail, Copy, CheckCheck, Smile, Meh, Frown, Layers } from 'lucide-react';
+import { Quote, ChevronDown, Check, ArrowRight, Star, ShoppingBag, Mail, Copy, CheckCheck, Smile, Meh, Frown, Layers, Calendar, MapPin, Clock } from 'lucide-react';
 import { SoftBadge } from './AtomComponents';
 import type { TableRow, ProductProps } from './types';
 
@@ -336,6 +336,52 @@ export const SentimentPoll: React.FC = () => {
         </div>
     )
 }
+
+// CTA aliases (consistent Cta suffix)
+export const NewsletterBoxCta = NewsletterBox;
+export const ProductCardCta = ProductCard;
+
+// EventCardCta
+interface EventCardCtaProps {
+  title: string;
+  date: string;
+  location: string;
+  duration?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+export const EventCardCta: React.FC<EventCardCtaProps> = ({
+  title,
+  date,
+  location,
+  duration,
+  ctaLabel = 'Je m\'inscris',
+  ctaHref = '#',
+}) => {
+  return (
+    <div className="flex flex-col md:flex-row items-center gap-6 p-6 rounded-3xl border-2 border-dashed my-10 max-w-2xl mx-auto transition-colors"
+      style={{ backgroundColor: 'var(--blog-sky-bg)', borderColor: 'var(--blog-sky-border)' }}>
+      <div className="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm"
+        style={{ backgroundColor: 'var(--blog-card-bg)' }}>
+        <Calendar className="w-8 h-8" style={{ color: 'var(--blog-sky)' }} />
+      </div>
+      <div className="flex-1 text-center md:text-left">
+        <h4 className="font-serif text-lg font-bold mb-2" style={{ color: 'var(--blog-text)' }}>{title}</h4>
+        <div className="flex flex-wrap justify-center md:justify-start gap-3 text-xs mb-4" style={{ color: 'var(--blog-text-muted)' }}>
+          <span className="flex items-center gap-1"><Clock size={12} />{date}</span>
+          <span className="flex items-center gap-1"><MapPin size={12} />{location}</span>
+          {duration && <span className="flex items-center gap-1"><ArrowRight size={12} />{duration}</span>}
+        </div>
+        <a href={ctaHref}
+          className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold uppercase transition-all hover:gap-3"
+          style={{ backgroundColor: 'var(--blog-sky)', color: 'white' }}>
+          {ctaLabel} <ArrowRight size={14} />
+        </a>
+      </div>
+    </div>
+  );
+};
 
 // 29. Glass Card definition
 export const GlassCard: React.FC<{ word: string, def: string }> = ({ word, def }) => {
