@@ -83,16 +83,17 @@ export const ShopListingView = ({ products, shopTab, onShopTabChange, onProductC
         />
       </header>
 
-      <main className="relative mx-auto max-w-[1600px] px-6">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <main className="relative mx-auto max-w-[1400px] px-6">
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 [column-fill:balance]">
           {visibleProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onClick={onProductClick}
-              onHoverStart={handleHoverProduct}
-              onHoverEnd={handleHoverEnd}
-            />
+            <div key={product.id} className="break-inside-avoid mb-6">
+              <ProductCard
+                product={product}
+                onClick={onProductClick}
+                onHoverStart={handleHoverProduct}
+                onHoverEnd={handleHoverEnd}
+              />
+            </div>
           ))}
         </div>
 

@@ -255,6 +255,7 @@ main:has(.shop-pastel-page) {
   --card-foreground: var(--ds-text);
 
   position: relative;
+  overflow: visible;
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   row-gap: 0.618rem;          /* φ⁻¹ — espace uniforme entre les lignes */
@@ -269,17 +270,12 @@ main:has(.shop-pastel-page) {
   color: var(--card-foreground);
 }
 
-/* Border handrawn en light mode uniquement via pseudo-element + SVG filter */
-:root .shop-new-card::before,
-[data-theme='afternoon'] .shop-new-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  border: 1.5px solid color-mix(in srgb, black 11%, transparent);
-  filter: url(#shop-handrawn);
-  pointer-events: none;
-  z-index: 2;
+/* Border en light mode — outline évite les problèmes de stacking context columns */
+:root .shop-new-card,
+[data-theme='afternoon'] .shop-new-card,
+[data-theme='morning'] .shop-new-card {
+  outline: 1.5px solid color-mix(in srgb, black 11%, transparent);
+  outline-offset: -1px;
 }
 
 /* All children full width by default */
@@ -291,13 +287,14 @@ main:has(.shop-pastel-page) {
 .shop-new-card__thumbnail-stack {
   grid-column: 1 / -1;
   grid-row: 1;
+  border-radius: var(--_inner-radius);
+  overflow: hidden;
 }
 
 .shop-new-card__thumbnail-stack > img {
   width: 100%;
-  aspect-ratio: 1;
-  border-radius: var(--_inner-radius);
   display: block;
+  object-fit: cover;
 }
 
 /* Category label: row 1, overlapping thumbnail */
