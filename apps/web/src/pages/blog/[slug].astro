@@ -16,7 +16,7 @@ import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 export async function getStaticPaths() {
   const posts = await getSinglePage('articles')
   return posts.map(post => ({
-    params: { slug: post.id },
+    params: { slug: post.id.replace(/^_demos\//, '') },
     props: { post },
   }))
 }

@@ -40,16 +40,19 @@ function formatDate(d: Date | string | undefined) {
   return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
-const mdxArticles: ArticleItem[] = published.map(post => ({
-  id:       post.id,
-  title:    post.data.title ?? '',
-  desc:     post.data.excerpt ?? post.data.description ?? '',
-  img:      resolvePostImage(post.id, post.data.image),
-  date:     formatDate(post.data.publishedAt ?? post.data.date),
-  time:     '5 min',
-  category: themeLabel(post.data.themes),
-  href:     `/blog/${post.id}`,
-}))
+const mdxArticles: ArticleItem[] = published.map(post => {
+  const slug = post.id.replace(/^_demos\//, '')
+  return {
+    id:       slug,
+    title:    post.data.title ?? '',
+    desc:     post.data.excerpt ?? post.data.description ?? '',
+    img:      resolvePostImage(slug, post.data.image),
+    date:     formatDate(post.data.publishedAt ?? post.data.date),
+    time:     '5 min',
+    category: themeLabel(post.data.themes),
+    href:     `/blog/${slug}`,
+  }
+})
 
 const articles: ArticleItem[] = mdxArticles
 ---
