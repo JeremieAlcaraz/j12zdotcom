@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { Heart, Eye } from 'lucide-react'
+import { Heart } from 'lucide-react'
 import type { ShopProduct } from '@features/shop/model/types'
+import { ProductCard } from '@features/shop/ui/ProductCard'
 import { HandDrawnArrow, HandDrawnUnderline } from '@features/events/ui/HandDrawnIcons'
 
 type FeaturedScrollSectionProps = {
@@ -21,25 +22,24 @@ export const FeaturedScrollSection = ({ products, onProductClick }: FeaturedScro
       <div className="max-w-7xl mx-auto px-6 mb-6 flex items-end justify-between relative z-10">
         <div>
           <h2
-            className="text-2xl md:text-3xl font-bold font-display mb-2 relative inline-block"
+            className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
             style={{ color: 'var(--shop-text-primary)' }}
           >
-            <span className="flex items-center gap-2">
-              <Heart size={22} className="opacity-70" style={{ color: 'var(--shop-accent-main)' }} />
+            <span className="flex items-center gap-3">
+              <Heart size={32} className="opacity-70 shrink-0" style={{ color: 'var(--shop-accent-main)' }} />
               Coups de cœur du moment
             </span>
             <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--shop-accent-main)' }}>
-              <HandDrawnUnderline className="w-full h-2.5" />
+              <HandDrawnUnderline className="w-full h-3" />
             </div>
           </h2>
-          <p className="mt-4 text-sm" style={{ color: 'var(--shop-text-muted)' }}>
+          <p className="mt-4 max-w-md" style={{ color: 'var(--shop-text-muted)' }}>
             Une petite sélection choisie avec douceur, juste pour toi.
           </p>
         </div>
       </div>
 
       <div className="relative w-full">
-        {/* Scroll indicator */}
         <motion.div
           style={{ opacity: arrowOpacity }}
           className="absolute right-12 -bottom-6 z-20 pointer-events-none hidden lg:block"
@@ -62,35 +62,14 @@ export const FeaturedScrollSection = ({ products, onProductClick }: FeaturedScro
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.08 }}
-              className="flex-none w-[78vw] sm:w-[320px] snap-center"
+              className="flex-none w-[80vw] sm:w-[30vw] snap-center shop-featured-card-wrap"
             >
-              <button
-                className="shop-featured-card w-full text-left"
-                onClick={() => onProductClick(product)}
-                data-hoverable
-              >
-                <div className="shop-featured-card__img-wrap">
-                  <img
-                    src={product.cover}
-                    alt=""
-                    width={400}
-                    height={240}
-                    className="w-full h-full object-cover"
-                  />
-                  {product.isNew && (
-                    <span className="shop-featured-card__badge">Nouveau</span>
-                  )}
-                </div>
-                <div className="shop-featured-card__body">
-                  <p className="shop-featured-card__category">{product.type === 'service' ? 'Service' : 'Produit'}</p>
-                  <h3 className="shop-featured-card__title">{product.title}</h3>
-                  <p className="shop-featured-card__price">{product.price}</p>
-                  <div className="shop-featured-card__cta">
-                    <Eye size={14} aria-hidden="true" />
-                    <span>{product.ctaLabel ?? (product.type === 'service' ? 'Voir le service' : 'Voir le produit')}</span>
-                  </div>
-                </div>
-              </button>
+              <ProductCard
+                product={product}
+                onClick={onProductClick}
+                onHoverStart={() => {}}
+                onHoverEnd={() => {}}
+              />
             </motion.div>
           ))}
         </div>
