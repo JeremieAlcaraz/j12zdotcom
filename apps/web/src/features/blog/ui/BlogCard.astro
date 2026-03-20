@@ -1,0 +1,26 @@
+---
+interface Props {
+  data: {
+    id: string
+    href?: string
+    title: string
+    excerpt?: string
+    cover?: string | null
+    tag?: string
+  }
+  index?: number
+}
+
+const { data } = Astro.props
+---
+
+<article class="blog-card">
+  {data.cover && <img src={data.cover} alt={data.title} class="blog-card__cover" />}
+  <div class="blog-card__body">
+    {data.tag && <span class="blog-card__tag">{data.tag}</span>}
+    <h2 class="blog-card__title">
+      <a href={data.href ?? '#'}>{data.title}</a>
+    </h2>
+    {data.excerpt && <p class="blog-card__excerpt">{data.excerpt}</p>}
+  </div>
+</article>
