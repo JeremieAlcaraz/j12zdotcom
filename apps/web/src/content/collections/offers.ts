@@ -20,6 +20,7 @@ export const offerCollection = defineCollection({
     priceType: z.enum(['from']).optional(),
     currency: z.string().default('€'),
     isNew: z.boolean().default(false),
+    featured: z.boolean().default(false),
     cover: z.string(),
     gallery: z.array(z.string()).default([]),
     ctaLabel: z.string().optional(),

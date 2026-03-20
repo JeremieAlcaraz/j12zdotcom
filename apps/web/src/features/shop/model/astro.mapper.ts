@@ -106,6 +106,7 @@ export function mapAstroOfferToShopProduct(entry: CollectionEntry<'offers'>): Sh
     ctaLabel: d.ctaLabel,
     ctaUrl: d.ctaUrl,
     isNew: d.isNew ?? false,
+    featured: d.featured ?? false,
     benefits: buildBenefits(categories),
   }
 }

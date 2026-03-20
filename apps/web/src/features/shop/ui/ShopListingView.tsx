@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ShopProductType } from '@features/shop/model/types'
 import { Loader2, ShoppingBag, Sparkles } from 'lucide-react'
 import { ProductCard } from '@features/shop/ui/ProductCard'
+import { FeaturedScrollSection } from '@features/shop/ui/FeaturedScrollSection'
 import type { ShopProduct } from '@features/shop/model/types'
 import { SegmentedControl } from '@jeremie/ui/molecules/SegmentedControl'
 import { HandDrawnUnderline } from '@features/events/ui/HandDrawnIcons'
@@ -15,11 +16,14 @@ export type ShopListingViewProps = {
 }
 
 export const ShopListingView = ({ products, shopTab, onShopTabChange, onProductClick, setCatMessage }: ShopListingViewProps) => {
+  const featuredProducts = products.filter((p) => p.featured)
+  const regularProducts = products.filter((p) => !p.featured)
+
   const [visibleRows, setVisibleRows] = useState(4)
-  const itemsPerRow = 4
+  const itemsPerRow = 3
   const visibleCount = visibleRows * itemsPerRow
-  const visibleProducts = products.slice(0, visibleCount)
-  const hasMore = visibleCount < products.length
+  const visibleProducts = regularProducts.slice(0, visibleCount)
+  const hasMore = visibleCount < regularProducts.length
 
   useEffect(() => {
     const timer = window.setTimeout(() => setCatMessage(null), 4000)
@@ -53,7 +57,11 @@ export const ShopListingView = ({ products, shopTab, onShopTabChange, onProductC
 
   return (
     <div className="pb-24">
-      <header className="shop-hero-reveal px-6 pt-16 pb-8 mx-auto max-w-7xl flex items-end justify-between">
+      {featuredProducts.length > 0 && (
+        <FeaturedScrollSection products={featuredProducts} onProductClick={onProductClick} />
+      )}
+
+      <header className="shop-hero-reveal px-6 pt-12 pb-8 mx-auto max-w-7xl flex items-end justify-between">
         <div>
           <h1
             className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"

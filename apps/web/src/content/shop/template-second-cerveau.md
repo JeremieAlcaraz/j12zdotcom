@@ -5,6 +5,7 @@ type: product
 price: 44
 currency: €
 isNew: true
+featured: true
 cover: 'https://picsum.photos/id/433/400/400'
 gallery:
   - 'https://picsum.photos/id/434/400/400'

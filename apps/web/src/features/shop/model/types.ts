@@ -16,6 +16,7 @@ export type ShopProduct = {
   ctaLabel?: string
   ctaUrl?: string
   isNew: boolean
+  featured: boolean
   benefits: string[]
 }
 
