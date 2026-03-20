@@ -34,7 +34,7 @@ export const ShopExperience = ({
   return (
     <div className="relative z-10">
       {!selectedProduct ? (
-        <ShopListingView products={filteredProducts} shopTab={shopTab} onShopTabChange={setShopTab} onProductClick={openProduct} setCatMessage={setCatMessage} />
+        <ShopListingView products={filteredProducts} allProducts={products} shopTab={shopTab} onShopTabChange={setShopTab} onProductClick={openProduct} setCatMessage={setCatMessage} />
       ) : (
         <Suspense
           fallback={

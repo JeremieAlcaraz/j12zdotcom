@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import type { ShopProductType } from '@features/shop/model/types'
 import { Loader2, ShoppingBag, Sparkles } from 'lucide-react'
 import { ProductCard } from '@features/shop/ui/ProductCard'
@@ -9,14 +10,15 @@ import { HandDrawnUnderline } from '@features/events/ui/HandDrawnIcons'
 
 export type ShopListingViewProps = {
   products: ShopProduct[]
+  allProducts: ShopProduct[]
   shopTab: ShopProductType
   onShopTabChange: (tab: ShopProductType) => void
   onProductClick: (product: ShopProduct) => void
   setCatMessage: (msg: string | null, durationMs?: number) => void
 }
 
-export const ShopListingView = ({ products, shopTab, onShopTabChange, onProductClick, setCatMessage }: ShopListingViewProps) => {
-  const featuredProducts = products.filter((p) => p.featured)
+export const ShopListingView = ({ products, allProducts, shopTab, onShopTabChange, onProductClick, setCatMessage }: ShopListingViewProps) => {
+  const featuredProducts = allProducts.filter((p) => p.featured)
   const regularProducts = products.filter((p) => !p.featured)
 
   const [visibleRows, setVisibleRows] = useState(4)
@@ -24,6 +26,10 @@ export const ShopListingView = ({ products, shopTab, onShopTabChange, onProductC
   const visibleCount = visibleRows * itemsPerRow
   const visibleProducts = regularProducts.slice(0, visibleCount)
   const hasMore = visibleCount < regularProducts.length
+
+  useEffect(() => {
+    setVisibleRows(4)
+  }, [shopTab])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setCatMessage(null), 4000)
@@ -92,45 +98,55 @@ export const ShopListingView = ({ products, shopTab, onShopTabChange, onProductC
       </header>
 
       <main className="relative mx-auto max-w-[1400px] px-6">
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 [column-fill:balance]">
-          {visibleProducts.map((product) => (
-            <div key={product.id} className="break-inside-avoid mb-6">
-              <ProductCard
-                product={product}
-                onClick={onProductClick}
-                onHoverStart={handleHoverProduct}
-                onHoverEnd={handleHoverEnd}
-              />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={shopTab}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 [column-fill:balance]">
+              {visibleProducts.map((product) => (
+                <div key={product.id} className="break-inside-avoid mb-6">
+                  <ProductCard
+                    product={product}
+                    onClick={onProductClick}
+                    onHoverStart={handleHoverProduct}
+                    onHoverEnd={handleHoverEnd}
+                  />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
 
-        {hasMore && (
-          <div className="mt-24 flex justify-center">
-            <button
-              onClick={loadMore}
-              data-hoverable="true"
-              className="group relative flex cursor-none items-center gap-2 rounded-full border px-8 py-4 font-medium shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:opacity-90 hover:shadow-lg"
-              style={{
-                borderColor: 'var(--shop-border-subtle)',
-                backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
-                color: 'var(--shop-text-primary)',
-              }}
-            >
-              <span>Voir plus de douceurs</span>
-              <Loader2
-                className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100"
-                style={{ color: 'var(--shop-text-subtle)' }}
-              />
-            </button>
-          </div>
-        )}
+            {hasMore && (
+              <div className="mt-24 flex justify-center">
+                <button
+                  onClick={loadMore}
+                  data-hoverable="true"
+                  className="group relative flex cursor-none items-center gap-2 rounded-full border px-8 py-4 font-medium shadow-sm backdrop-blur-sm transition-all active:scale-95 hover:opacity-90 hover:shadow-lg"
+                  style={{
+                    borderColor: 'var(--shop-border-subtle)',
+                    backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
+                    color: 'var(--shop-text-primary)',
+                  }}
+                >
+                  <span>Voir plus de douceurs</span>
+                  <Loader2
+                    className="absolute right-3 h-4 w-4 animate-spin opacity-0 transition-opacity group-hover:opacity-100"
+                    style={{ color: 'var(--shop-text-subtle)' }}
+                  />
+                </button>
+              </div>
+            )}
 
-        {!hasMore && (
-          <div className="mt-20 text-center text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
-            Tu as decouvert toute l inspiration disponible 🫶
-          </div>
-        )}
+            {!hasMore && (
+              <div className="mt-20 text-center text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
+                Tu as decouvert toute l inspiration disponible 🫶
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
     </div>
   )
