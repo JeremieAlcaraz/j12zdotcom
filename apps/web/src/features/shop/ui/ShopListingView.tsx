@@ -101,21 +101,31 @@ export const ShopListingView = ({ products, allProducts, shopTab, onShopTabChang
         <AnimatePresence mode="wait">
           <motion.div
             key={shopTab}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            initial="hidden"
+            animate="visible"
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.06 } },
+            }}
           >
             <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 [column-fill:balance]">
               {visibleProducts.map((product) => (
-                <div key={product.id} className="break-inside-avoid mb-6">
+                <motion.div
+                  key={product.id}
+                  className="break-inside-avoid mb-6"
+                  variants={{
+                    hidden: { opacity: 0, y: 22 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } },
+                  }}
+                >
                   <ProductCard
                     product={product}
                     onClick={onProductClick}
                     onHoverStart={handleHoverProduct}
                     onHoverEnd={handleHoverEnd}
                   />
-                </div>
+                </motion.div>
               ))}
             </div>
 
