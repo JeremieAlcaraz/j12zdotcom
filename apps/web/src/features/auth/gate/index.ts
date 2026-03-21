@@ -1,3 +1,6 @@
+export { default as AuthGateProvider } from './AuthGateProvider'
+export { useAuthGate } from './useAuthGate'
+
 export type {
   AuthGateAction,
   AuthGateApi,
