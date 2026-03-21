@@ -109,21 +109,19 @@ export default function AuthGateProvider({ children, onEvent }: AuthGateProvider
 
       {loginPrompt.isOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-base-content/55 p-4">
-          <div className="relative w-full max-w-2xl rounded-2xl border border-base-300 bg-base-100 p-4 shadow-2xl">
+          <div className="relative w-full max-w-2xl rounded-3xl bg-base-100 p-6 shadow-2xl">
             <button
               type="button"
               onClick={() => setLoginPrompt(prev => ({ ...prev, isOpen: false }))}
-              className="btn btn-ghost btn-sm absolute right-2 top-2"
+              className="btn btn-circle btn-sm btn-ghost absolute -right-3 -top-3 bg-base-100 shadow-md"
               aria-label="Fermer la connexion"
             >
-              Fermer
+              ✕
             </button>
 
-            <div className="pt-6">
-              <AuthProviderBridge redirectTo={loginPrompt.redirectTo}>
-                <SignInView withProvider={false} redirectTo={loginPrompt.redirectTo} />
-              </AuthProviderBridge>
-            </div>
+            <AuthProviderBridge redirectTo={loginPrompt.redirectTo}>
+              <SignInView withProvider={false} redirectTo={loginPrompt.redirectTo} />
+            </AuthProviderBridge>
           </div>
         </div>
       )}
