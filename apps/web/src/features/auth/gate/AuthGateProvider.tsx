@@ -4,7 +4,13 @@ import { authClient } from '@/lib/auth-client'
 
 import AuthProviderBridge from '../ui/AuthProviderBridge'
 import SignInView from '../ui/SignInView'
-import type { AuthGateApi, AuthGateContext, AuthGateOptions, AuthGateRunResult } from './types'
+import type {
+  AuthGateApi,
+  AuthGateContext,
+  AuthGateEvent,
+  AuthGateOptions,
+  AuthGateRunResult,
+} from './types'
 
 const AuthGateContextReact = createContext<AuthGateApi | null>(null)
 
@@ -15,6 +21,7 @@ interface LoginPromptState {
 
 interface AuthGateProviderProps {
   children: ReactNode
+  onEvent?: (event: AuthGateEvent) => void
 }
 
 const defaultRedirectTo = () => {
@@ -27,7 +34,7 @@ const redirectToSignIn = (redirectTo: string) => {
   window.location.href = `/auth/signin?redirect=${encodeURIComponent(redirectTo)}`
 }
 
-export default function AuthGateProvider({ children }: AuthGateProviderProps) {
+export default function AuthGateProvider({ children, onEvent }: AuthGateProviderProps) {
   const session = authClient.useSession()
   const isAuthenticated = Boolean(session.data?.session)
 
@@ -42,6 +49,24 @@ export default function AuthGateProvider({ children }: AuthGateProviderProps) {
     setLoginPrompt(prev => ({ ...prev, isOpen: false }))
   }, [isAuthenticated, loginPrompt.isOpen])
 
+  const emitEvent = useCallback(
+    (context: AuthGateContext, outcome: AuthGateEvent['outcome']) => {
+      const event: AuthGateEvent = {
+        reason: context.reason,
+        mode: context.mode,
+        outcome,
+        timestamp: Date.now(),
+      }
+
+      if (import.meta.env.DEV) {
+        console.debug('[auth-gate]', event)
+      }
+
+      onEvent?.(event)
+    },
+    [onEvent]
+  )
+
   const run = useCallback(
     async <T,>(action: () => T | Promise<T>, options: AuthGateOptions): Promise<AuthGateRunResult<T>> => {
       const mode = options.onUnauthenticated ?? 'modal'
@@ -54,10 +79,12 @@ export default function AuthGateProvider({ children }: AuthGateProviderProps) {
 
       if (isAuthenticated) {
         const value = await action()
+        emitEvent(context, 'allowed')
         options.onAllowed?.(context)
         return { status: 'allowed', value }
       }
 
+      emitEvent(context, 'blocked')
       options.onBlocked?.(context)
 
       if (mode === 'redirect') {
@@ -71,7 +98,7 @@ export default function AuthGateProvider({ children }: AuthGateProviderProps) {
 
       return { status: 'blocked' }
     },
-    [isAuthenticated]
+    [emitEvent, isAuthenticated]
   )
 
   const contextValue = useMemo<AuthGateApi>(() => ({ run }), [run])

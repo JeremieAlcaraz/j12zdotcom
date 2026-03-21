@@ -17,6 +17,13 @@ export interface AuthGateContext {
   redirectTo?: string
 }
 
+export interface AuthGateEvent {
+  reason: AuthGateReason
+  mode: UnauthenticatedMode
+  outcome: 'allowed' | 'blocked'
+  timestamp: number
+}
+
 export interface AuthGateOptions {
   reason: AuthGateReason
   onUnauthenticated?: UnauthenticatedMode
