@@ -4,6 +4,7 @@ import { Heart, Layers, MoveRight, ShieldCheck, X, Zap } from 'lucide-react'
 import { ParticleButton } from '@features/shop/ui/ParticleButton'
 import { StatBar } from '@features/shop/ui/StatBar'
 import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
+import { AuthGateProvider, AuthRequiredAction } from '@features/auth'
 
 export type ProductDetailPageProps = {
   product: ShopProduct
@@ -335,7 +336,8 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
       : 'https://picsum.photos/seed/shop-detail-video/1600/900'
 
   return (
-    <div
+    <AuthGateProvider>
+      <div
       className="no-scrollbar fixed inset-0 z-50 overflow-y-auto cursor-none"
       style={{
         ...revealStyle(0, 'translate3d(0, 10px, 0) scale(0.995)', 360),
@@ -432,19 +434,29 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
             <StatBar label="Singularite" value={stat3} color="bg-amber-400" delay={0.6} />
           </InteractiveCardFrameReact>
 
-          <ParticleButton
-            onClick={handleBuy}
-            disabled={isLoading}
-            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-[var(--ds-primary)] py-6 text-lg font-semibold tracking-wide text-[var(--ds-primary-content)] shadow-[0_18px_32px_-20px_color-mix(in_srgb,var(--ds-primary)_75%,black)] transition-all hover:opacity-95 hover:shadow-[0_22px_40px_-22px_color-mix(in_srgb,var(--ds-primary)_85%,black)] disabled:opacity-60 disabled:cursor-not-allowed"
+          <AuthRequiredAction
+            reason="product_buy"
+            onUnauthenticated="modal"
+            onAllowed={handleBuy}
           >
-            <span>
-              {isLoading
-                ? 'Chargement...'
-                : product.type === 'service'
-                  ? 'Je réserve ma place ✨'
-                  : 'Je me lance ✨'}
-            </span>
-          </ParticleButton>
+            {({ onClick, isPending }) => (
+              <ParticleButton
+                onClick={() => void onClick()}
+                disabled={isLoading || isPending}
+                className="flex w-full items-center justify-center gap-3 rounded-2xl bg-[var(--ds-primary)] py-6 text-lg font-semibold tracking-wide text-[var(--ds-primary-content)] shadow-[0_18px_32px_-20px_color-mix(in_srgb,var(--ds-primary)_75%,black)] transition-all hover:opacity-95 hover:shadow-[0_22px_40px_-22px_color-mix(in_srgb,var(--ds-primary)_85%,black)] disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                <span>
+                  {isPending
+                    ? 'Connexion...'
+                    : isLoading
+                      ? 'Chargement...'
+                      : product.type === 'service'
+                        ? 'Je réserve ma place ✨'
+                        : 'Je me lance ✨'}
+                </span>
+              </ParticleButton>
+            )}
+          </AuthRequiredAction>
         </div>
       </section>
 
@@ -672,6 +684,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
       >
         <p className="text-sm" style={{ color: 'var(--shop-text-muted)' }}>Pastel Shop (c) 2024. Compose avec douceur 🌸</p>
       </footer>
-    </div>
+      </div>
+    </AuthGateProvider>
   )
 }
