@@ -18,6 +18,11 @@ const AuthGateContextReact = createContext<AuthGateApi | null>(null)
 const embeddedSignInClassNames = {
   ...authViewClassNames,
   base: 'w-full max-w-[44rem] overflow-hidden rounded-[1.75rem] border-0 bg-base-100 shadow-none',
+  form: {
+    ...authViewClassNames.form,
+    providerButton:
+      'btn h-11 w-auto grow justify-center rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
+  },
 } as const
 
 interface LoginPromptState {
