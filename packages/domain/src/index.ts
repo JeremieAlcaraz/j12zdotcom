@@ -15,15 +15,15 @@ export type { ContentRecord, ContentKind, ContentStatus, UpsertContentInput } fr
 
 // User domain
 export type { User, CreateUserInput, UpdateUserInput, UserRepository } from "./user"
-export { makeUserService, type UserService, type UserServiceDeps } from "./user"
+export { makeUserService, type UserService, type UserServiceDeps, UserCreateSchema, UserUpdateSchema } from "./user"
 
 // Product domain
 export type { Product, ProductKind, UpsertProductInput, CreateProductInput, UpdateProductInput, ProductRepository } from "./product"
-export { makeProductService, type ProductService, type ProductServiceDeps } from "./product"
+export { makeProductService, type ProductService, type ProductServiceDeps, ProductCreateSchema, ProductUpdateSchema } from "./product"
 
 // Article domain
 export type { Article, CreateArticleInput, UpdateArticleInput, ArticleRepository } from "./article"
-export { makeArticleService, type ArticleService, type ArticleServiceDeps } from "./article"
+export { makeArticleService, type ArticleService, type ArticleServiceDeps, ArticleCreateSchema, ArticleUpdateSchema } from "./article"
 
 // Order domain
 export type { Order, CreateOrderInput, OrderPaymentStatus, OrderRepository } from "./order"

@@ -2,16 +2,8 @@ import { z } from "zod";
 
 /**
  * Common types shared across the monorepo
+ * Entity-specific Zod schemas (User, Product, Article) live in @jeremie/domain
  */
-
-// Re-export User types
-export * from "./user";
-
-// Re-export Product types
-export * from "./product";
-
-// Re-export Article types
-export * from "./article";
 
 // Re-export User Profile UI types (separate from auth/domain User)
 export {
