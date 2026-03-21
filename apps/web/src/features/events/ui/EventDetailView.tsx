@@ -5,6 +5,7 @@ import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
 import { dispatchCatMessage } from '@features/shop/lib/catBus';
+import { AuthGateProvider, AuthRequiredAction } from '@features/auth';
 
 interface EventDetailViewProps {
   event: EventDetail;
@@ -12,6 +13,14 @@ interface EventDetailViewProps {
 }
 
 export default function EventDetailView({ event, body }: EventDetailViewProps) {
+  return (
+    <AuthGateProvider>
+      <EventDetailViewContent event={event} body={body} />
+    </AuthGateProvider>
+  )
+}
+
+function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
@@ -253,17 +262,26 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                    <span>{event.date}</span>
                 </div>
 
-                <button
-                  onClick={() => dispatchCatMessage("Quelle bonne idée de rejoindre ! 🙌", 3000)}
-                  className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98]"
-                  style={{
-                    backgroundColor: 'var(--event-join-btn-bg)',
-                    color: 'var(--event-join-btn-text)',
-                    boxShadow: 'var(--event-join-btn-shadow)',
-                  }}
+                <AuthRequiredAction
+                  reason="event_join"
+                  onUnauthenticated="modal"
+                  onAllowed={() => dispatchCatMessage("Quelle bonne idée de rejoindre ! 🙌", 3000)}
                 >
-                  Participer en ligne
-                </button>
+                  {({ onClick, isPending }) => (
+                    <button
+                      onClick={event => void onClick(event)}
+                      disabled={isPending}
+                      className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                      style={{
+                        backgroundColor: 'var(--event-join-btn-bg)',
+                        color: 'var(--event-join-btn-text)',
+                        boxShadow: 'var(--event-join-btn-shadow)',
+                      }}
+                    >
+                      {isPending ? 'Connexion...' : 'Participer en ligne'}
+                    </button>
+                  )}
+                </AuthRequiredAction>
               </div>
 
             </div>
@@ -362,16 +380,26 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
                   <Share2 className="h-5 w-5" />
                 </button>
 
-                <button
-                  className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98]"
-                  style={{
-                    backgroundColor: 'var(--event-join-btn-bg)',
-                    color: 'var(--event-join-btn-text)',
-                    boxShadow: 'var(--event-join-btn-shadow)',
-                  }}
+                <AuthRequiredAction
+                  reason="event_join"
+                  onUnauthenticated="modal"
+                  onAllowed={() => dispatchCatMessage("Quelle bonne idée de rejoindre ! 🙌", 3000)}
                 >
-                  Participer
-                </button>
+                  {({ onClick, isPending }) => (
+                    <button
+                      onClick={event => void onClick(event)}
+                      disabled={isPending}
+                      className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                      style={{
+                        backgroundColor: 'var(--event-join-btn-bg)',
+                        color: 'var(--event-join-btn-text)',
+                        boxShadow: 'var(--event-join-btn-shadow)',
+                      }}
+                    >
+                      {isPending ? 'Connexion...' : 'Participer'}
+                    </button>
+                  )}
+                </AuthRequiredAction>
               </div>
             </div>
           </motion.div>
