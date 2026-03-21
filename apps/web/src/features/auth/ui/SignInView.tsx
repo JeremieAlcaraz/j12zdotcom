@@ -17,11 +17,21 @@ const signInAuthViewClassNames = {
 } as const
 
 export default function SignInView({
+  authViewClassNames,
   className,
   redirectTo = '/',
   fallback,
   withProvider = true,
 }: AuthEntryViewProps) {
+  const resolvedClassNames = {
+    ...signInAuthViewClassNames,
+    ...authViewClassNames,
+    form: {
+      ...signInAuthViewClassNames.form,
+      ...authViewClassNames?.form,
+    },
+  } as const
+
   const content = (
     <AuthUiErrorBoundary
       fallback={
@@ -39,7 +49,7 @@ export default function SignInView({
     >
       <AuthView
         className={className ?? 'mx-auto w-full max-w-[44rem]'}
-        classNames={signInAuthViewClassNames}
+        classNames={resolvedClassNames}
         localization={authViewLocalization}
         view="SIGN_IN"
         redirectTo={redirectTo}

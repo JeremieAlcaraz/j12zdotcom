@@ -4,6 +4,7 @@ import { authClient } from '@/lib/auth-client'
 
 import AuthProviderBridge from '../ui/AuthProviderBridge'
 import SignInView from '../ui/SignInView'
+import { authViewClassNames } from '../ui/auth-ui.theme'
 import type {
   AuthGateApi,
   AuthGateContext,
@@ -13,6 +14,11 @@ import type {
 } from './types'
 
 const AuthGateContextReact = createContext<AuthGateApi | null>(null)
+
+const embeddedSignInClassNames = {
+  ...authViewClassNames,
+  base: 'w-full max-w-[44rem] overflow-hidden rounded-[1.75rem] border-0 bg-base-100 shadow-none',
+} as const
 
 interface LoginPromptState {
   isOpen: boolean
@@ -120,7 +126,11 @@ export default function AuthGateProvider({ children, onEvent }: AuthGateProvider
             </button>
 
             <AuthProviderBridge redirectTo={loginPrompt.redirectTo}>
-              <SignInView withProvider={false} redirectTo={loginPrompt.redirectTo} />
+              <SignInView
+                withProvider={false}
+                redirectTo={loginPrompt.redirectTo}
+                authViewClassNames={embeddedSignInClassNames}
+              />
             </AuthProviderBridge>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { AuthViewClassNames } from '@daveyplate/better-auth-ui'
 
 export interface AuthUiSharedProps {
   fallback?: ReactNode
@@ -6,6 +7,7 @@ export interface AuthUiSharedProps {
 }
 
 export interface AuthEntryViewProps extends AuthUiSharedProps {
+  authViewClassNames?: AuthViewClassNames
   className?: string
   redirectTo?: string
 }
