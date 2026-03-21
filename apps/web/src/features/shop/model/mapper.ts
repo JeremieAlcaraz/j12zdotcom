@@ -111,6 +111,7 @@ export const mapShopEntryToProduct = (entry: CollectionEntry<'offers'>): ShopPro
     ctaLabel: entry.data.ctaLabel,
     ctaUrl: entry.data.ctaUrl,
     isNew: entry.data.isNew ?? false,
+    featured: entry.data.featured ?? false,
     benefits: buildBenefits(categories),
   }
 }
