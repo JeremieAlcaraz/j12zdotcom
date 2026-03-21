@@ -8,6 +8,7 @@
     "pnpm": ">=8.0.0"
   },
   "scripts": {
+    "preinstall": "bash ./scripts/enforce-package-manager.sh",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx,.astro,.svelte",
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx,.astro,.svelte --fix",
     "format": "prettier --write .",
