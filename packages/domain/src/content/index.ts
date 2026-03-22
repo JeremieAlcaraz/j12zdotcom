@@ -2,17 +2,21 @@
  * Content domain types — read model cross-content
  *
  * Ces types reflètent la table `content` SurrealDB (read model).
- * Ils ne contiennent pas les champs métier spécifiques (prix, date event, etc.)
- * qui restent dans les tables spécialisées et les frontmatters Astro.
+ * Ils contiennent les champs communs et les champs spécifiques typés v2
+ * (article_*, offer_*, event_*) en option.
  */
 
 export type ContentKind = 'article' | 'offer' | 'event'
 
 export type ContentStatus = 'draft' | 'published' | 'archived' | 'upcoming' | 'past'
 
+export type ContentSource = 'astro' | 'notion' | 'admin' | string
+
 export type ContentRecord = {
   /** Slug stable — identifiant unique dans la table content */
   id: string
+  /** Redondant avec id dans la plupart des cas, utile pour migration/backfill */
+  slug: string | undefined
   kind: ContentKind
   title: string
   excerpt: string | undefined
@@ -24,8 +28,35 @@ export type ContentRecord = {
   url: string
   image: string | undefined
   publishedAt: Date | undefined
+
+  // Champs spécifiques typés (v2)
+  articleLevel: string | undefined
+  articleReadingTimeMin: number | undefined
+  offerPriceCents: number | undefined
+  offerCurrency: string | undefined
+  offerCtaUrl: string | undefined
+  offerCtaLabel: string | undefined
+  eventStartAt: Date | undefined
+  eventEndAt: Date | undefined
+  eventLocation: string | undefined
+  eventCapacity: number | undefined
+
+  // Métadonnées techniques
+  createdAt: Date | undefined
+  updatedAt: Date | undefined
+  source: ContentSource | undefined
+  version: number | undefined
+  meta: Record<string, unknown> | undefined
+
   views: number
   syncedAt: Date
 }
 
 export type UpsertContentInput = Omit<ContentRecord, 'views' | 'syncedAt'>
+
+export {
+  ContentUpsertSchema,
+  ArticleContentSchema,
+  OfferContentSchema,
+  EventContentSchema,
+} from "./content.schemas"

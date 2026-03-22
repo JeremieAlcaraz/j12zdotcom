@@ -16,6 +16,7 @@ import { join, relative } from 'node:path'
 import matter from 'gray-matter'
 import { createClient, closeClient, makeSurrealContentRepository } from '@jeremie/db'
 import type { UpsertContentInput, ContentKind, ContentStatus } from '@jeremie/db'
+import { ContentUpsertSchema } from '@jeremie/domain'
 import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 
 // ---------------------------------------------------------------------------
@@ -64,6 +65,30 @@ function toThemes(raws: string[]): string[] {
 function toExcerpt(text: string, max = 160): string {
   const clean = text.replace(/\s+/g, ' ').trim()
   return clean.length <= max ? clean : clean.slice(0, max - 1) + '…'
+}
+
+function toDate(value: unknown): Date | undefined {
+  if (!value) return undefined
+  const d = value instanceof Date ? value : new Date(String(value))
+  return Number.isNaN(d.getTime()) ? undefined : d
+}
+
+function toInt(value: unknown): number | undefined {
+  if (typeof value === 'number' && Number.isFinite(value)) return Math.trunc(value)
+  if (typeof value === 'string') {
+    const n = Number.parseInt(value, 10)
+    return Number.isNaN(n) ? undefined : n
+  }
+  return undefined
+}
+
+function parseReadingTimeMin(value: unknown): number | undefined {
+  if (typeof value === 'number' && Number.isFinite(value)) return Math.max(0, Math.trunc(value))
+  if (typeof value !== 'string') return undefined
+  const match = value.match(/(\d+)/)
+  if (!match) return undefined
+  const n = Number.parseInt(match[1]!, 10)
+  return Number.isNaN(n) ? undefined : Math.max(0, n)
 }
 
 function draftToStatus(draft?: boolean): ContentStatus {
@@ -120,6 +145,16 @@ function normalizeRecord(
   let format: string | undefined
   let level: string | undefined
   let mode: string | undefined
+  let articleLevel: string | undefined
+  let articleReadingTimeMin: number | undefined
+  let offerPriceCents: number | undefined
+  let offerCurrency: string | undefined
+  let offerCtaUrl: string | undefined
+  let offerCtaLabel: string | undefined
+  let eventStartAt: Date | undefined
+  let eventEndAt: Date | undefined
+  let eventLocation: string | undefined
+  let eventCapacity: number | undefined
 
   if (kind === 'article') {
     themes = data.themes?.length ? data.themes : toThemes(
@@ -132,6 +167,8 @@ function normalizeRecord(
     image = typeof data.image === 'string' ? data.image : data.image?.src
     format = data.format
     level = data.level
+    articleLevel = data.level
+    articleReadingTimeMin = parseReadingTimeMin(data.readingTime)
   }
 
   if (kind === 'offer') {
@@ -141,6 +178,13 @@ function normalizeRecord(
     status = data.status ?? draftToStatus(data.draft)
     excerpt = data.excerpt ?? data.summary ?? (data.description ? toExcerpt(data.description) : undefined)
     image = data.cover
+    if (typeof data.price === 'number' && Number.isFinite(data.price)) {
+      // Legacy `price` est saisi en unité monétaire (ex: EUR), on le normalise en cents.
+      offerPriceCents = Math.max(0, Math.round(data.price * 100))
+    }
+    offerCurrency = typeof data.currency === 'string' ? data.currency : undefined
+    offerCtaUrl = typeof data.ctaUrl === 'string' ? data.ctaUrl : undefined
+    offerCtaLabel = typeof data.ctaLabel === 'string' ? data.ctaLabel : undefined
   }
 
   if (kind === 'event') {
@@ -151,10 +195,15 @@ function normalizeRecord(
     excerpt = data.excerpt
     format = data.canonicalFormat ?? data.format
     mode = data.mode
+    eventStartAt = toDate(data.eventDate ?? data.date)
+    eventEndAt = undefined
+    eventLocation = typeof data.location === 'string' ? data.location : undefined
+    eventCapacity = toInt(data.attendeesCount)
   }
 
-  return {
+  const raw: UpsertContentInput = {
     id: slug,
+    slug,
     kind,
     title,
     excerpt,
@@ -166,7 +215,28 @@ function normalizeRecord(
     url: `${urlBase}/${slug}`,
     image,
     publishedAt,
+    articleLevel,
+    articleReadingTimeMin,
+    offerPriceCents,
+    offerCurrency,
+    offerCtaUrl,
+    offerCtaLabel,
+    eventStartAt,
+    eventEndAt,
+    eventLocation,
+    eventCapacity,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+    source: 'astro',
+    version: 2,
+    meta: {
+      source_path: relative(ROOT, file),
+      sync_kind: kind,
+    },
   }
+
+  const parsed = ContentUpsertSchema.parse(raw) as UpsertContentInput
+  return parsed
 }
 
 // ---------------------------------------------------------------------------
@@ -185,11 +255,16 @@ const skipped: string[] = []
 for (const [name, { dir, kind, urlBase }] of Object.entries(COLLECTIONS)) {
   const files = collectFiles(dir)
   for (const file of files) {
-    const record = normalizeRecord(file, kind, urlBase)
-    if (record) {
-      records.push(record)
-    } else {
+    try {
+      const record = normalizeRecord(file, kind, urlBase)
+      if (record) {
+        records.push(record)
+      } else {
+        skipped.push(relative(ROOT, file))
+      }
+    } catch (err) {
       skipped.push(relative(ROOT, file))
+      console.warn(`  ⚠️  invalide: ${relative(ROOT, file)} — ${err instanceof Error ? err.message : String(err)}`)
     }
   }
   console.log(`  ${name.padEnd(10)} ${files.length} fichiers`)
