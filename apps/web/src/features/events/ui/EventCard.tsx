@@ -20,17 +20,28 @@ export default function EventCard({ id, title, date, location, image, category, 
   return (
     <a href={`/events/${id}`} className="block h-full">
       <motion.div
-        whileHover={{ scale: 1.02, y: -5 }}
+        whileHover={{ scale: 1.018, y: -6 }}
+        whileTap={{ scale: 0.995 }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
         className="group relative h-full flex flex-col overflow-hidden rounded-[32px] border border-[var(--card-border)] soft-shadow hover:shadow-[var(--card-shadow-xl)] transition-all duration-300"
         style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
       >
         <div className="relative overflow-hidden aspect-[4/3]">
-          <img
+          <motion.img
             src={imageSrc}
             alt={title}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
             referrerPolicy="no-referrer"
+            animate={{ y: [0, -4, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2"
+            style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent)' }}
+            initial={{ x: '-140%' }}
+            whileHover={{ x: '340%' }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           />
           {category && !isPast && (
             <div

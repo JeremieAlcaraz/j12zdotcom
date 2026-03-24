@@ -58,7 +58,14 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
         </div>
 
         <div className="hidden md:flex flex-1 justify-center">
-          <img src={GodzillaLazyMode} alt="Godzilla lazy mode" className="h-48 w-auto godzilla-themed" style={{ transform: 'translateY(20%) translateX(-55%) scale(1.3)' }} />
+          <motion.img
+            src={GodzillaLazyMode}
+            alt="Godzilla lazy mode"
+            className="h-48 w-auto godzilla-themed"
+            style={{ transform: 'translateY(20%) translateX(-55%) scale(1.3)' }}
+            animate={{ y: [0, -8, 0], rotate: [0, -1, 0, 1, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          />
         </div>
 
         <a href="/events/calendar" className="hidden md:flex items-center gap-2 font-medium transition-colors cursor-pointer group" style={{ color: 'var(--ds-primary)' }}>
@@ -91,8 +98,9 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
             <motion.div
               key={event.id}
               initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.1 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ delay: index * 0.07, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="flex-none w-[85vw] sm:w-[400px] snap-center first:pl-4 last:pr-4"
               onMouseEnter={() => dispatchCatMessage(pickCatMessage(event.id), 4000)}
               onMouseLeave={() => clearCatMessage()}

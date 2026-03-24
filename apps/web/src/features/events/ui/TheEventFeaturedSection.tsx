@@ -171,20 +171,22 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
             initial={{ opacity: 0, scale: 0.97, y: 12, rotate: 0 }}
             animate={{ opacity: 1, scale: 1, y: 0, rotate: 2 }}
             transition={{ delay: 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ rotate: 0, scale: 1.01 }}
+            whileHover={{ rotate: 0, scale: 1.015, y: -2 }}
             onMouseEnter={() => dispatchCatMessage(`Waouh… ${event.title} 😻 ça a l'air trop bien !`, 3500)}
-            className="relative overflow-hidden cursor-pointer"
+            className="group relative overflow-hidden cursor-pointer"
             style={{
               borderRadius: '2.5rem',
               aspectRatio: '4 / 3',
               boxShadow: '0 12px 48px color-mix(in srgb, var(--ds-text) 10%, transparent)',
             }}
           >
-            <img
+            <motion.img
               src={imageSrc}
               alt={event.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               referrerPolicy="no-referrer"
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
             />
 
             {/* Brouillard doux — bords qui respirent */}
