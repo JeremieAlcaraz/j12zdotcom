@@ -50,7 +50,7 @@ export default defineConfig({
   vite: {
     resolve: {
       // Prevent invalid hook calls caused by multiple React instances in monorepo dev.
-      dedupe: ['react', 'react-dom'],
+      dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
     server: {
       allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test', 'dev.jeremiealcaraz.com'],
