@@ -30,6 +30,7 @@ export type CoverEventPayload = {
   mascot: { posture: MascotPosture }
 }
 
+const MASCOT_POSTURES: MascotPosture[] = ['pointing', 'waving', 'neutral']
 const MONTHS = ['JAN', 'FEV', 'MAR', 'AVR', 'MAI', 'JUN', 'JUL', 'AOU', 'SEP', 'OCT', 'NOV', 'DEC'] as const
 
 const MONTH_TOKEN_MAP: Record<string, number> = {
@@ -165,6 +166,14 @@ function modeToFormat(mode?: string): string | undefined {
   return toTitleCase(mode)
 }
 
+function deterministicMascotPosture(slug: string): MascotPosture {
+  let hash = 0
+  for (let i = 0; i < slug.length; i += 1) {
+    hash = (hash * 31 + slug.charCodeAt(i)) >>> 0
+  }
+  return MASCOT_POSTURES[hash % MASCOT_POSTURES.length]
+}
+
 export function mapEventToCoverPayload(slug: string, data: AstroEventFrontmatter): CoverEventPayload {
   const isoParts = parseIsoDateParts(data.eventDate)
   const labelParts = parseDateLabel(data.date)
@@ -187,7 +196,7 @@ export function mapEventToCoverPayload(slug: string, data: AstroEventFrontmatter
       format: modeToFormat(data.mode),
     },
     mascot: {
-      posture: data.mascotPosture ?? 'pointing',
+      posture: data.mascotPosture ?? deterministicMascotPosture(slug),
     },
   }
 
@@ -219,6 +228,7 @@ function runSelfTest(): void {
   assertEqual(mapped.meta.time, '18h30', 'time')
   assertEqual(mapped.meta.format, 'Présentiel', 'format')
   assertEqual(mapped.type, 'Atelier', 'type')
+  assertEqual(mapped.mascot.posture, deterministicMascotPosture('atelier-crm-notion-montpellier'), 'deterministic mascot')
 
   console.log('[event-cover-mapper] self-test passed')
 }
