@@ -6,17 +6,18 @@ import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import '@features/events/ui/events.css'
 
 const allEvents = await getCollection('events')
+const EVENT_IMAGE_FALLBACK = '/og-image.png'
 
 const allUpcoming = allEvents
   .filter(e => e.data.status !== 'past')
-  .map(e => ({ id: e.id, ...e.data }))
+  .map(e => ({ id: e.id, ...e.data, image: e.data.image?.trim() || EVENT_IMAGE_FALLBACK }))
 
 const featuredEvent = allUpcoming[0]
 const upcomingEvents = allUpcoming.slice(1)
 
 const pastEvents = allEvents
   .filter(e => e.data.status === 'past')
-  .map(e => ({ id: e.id, ...e.data }))
+  .map(e => ({ id: e.id, ...e.data, image: e.data.image?.trim() || EVENT_IMAGE_FALLBACK }))
 
 const title = 'Événements'
 const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des communautés qui partagent votre passion.'

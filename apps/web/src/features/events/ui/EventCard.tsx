@@ -15,6 +15,7 @@ interface EventCardProps {
 
 export default function EventCard({ id, title, date, location, image, category, isPast = false, excerpt }: EventCardProps) {
   const truncatedTitle = title.split(/\s+/).slice(0, 4).join(' ') + (title.split(/\s+/).length > 4 ? '…' : '');
+  const imageSrc = image?.trim() || '/og-image.png'
 
   return (
     <a href={`/events/${id}`} className="block h-full">
@@ -26,7 +27,7 @@ export default function EventCard({ id, title, date, location, image, category, 
       >
         <div className="relative overflow-hidden aspect-[4/3]">
           <img
-            src={image}
+            src={imageSrc}
             alt={title}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
             referrerPolicy="no-referrer"

@@ -17,14 +17,14 @@ export async function getStaticPaths() {
 const { entry } = Astro.props
 const { data } = entry
 
-const event = { id: entry.id, ...data }
+const event = { id: entry.id, ...data, image: data.image?.trim() || '/og-image.png' }
 const body = entry.body ?? ''
 
 const title = data.title
 const description = body.substring(0, 160).trim()
 ---
 
-<BaseLayout title={title} description={description} image={data.image}>
+<BaseLayout title={title} description={description} image={event.image}>
   <EventDetailView client:load event={event} body={body} />
   <CuratorCatIsland client:idle={{ timeout: 2000 }} />
 </BaseLayout>

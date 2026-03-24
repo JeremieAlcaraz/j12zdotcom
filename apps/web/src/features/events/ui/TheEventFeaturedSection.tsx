@@ -9,6 +9,8 @@ interface TheEventFeaturedSectionProps {
 }
 
 export default function TheEventFeaturedSection({ event }: TheEventFeaturedSectionProps) {
+  const imageSrc = event.image?.trim() || '/og-image.png'
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
       dispatchCatMessage("L'événement du moment est là ! 🌟", 4000)
@@ -179,7 +181,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
             }}
           >
             <img
-              src={event.image}
+              src={imageSrc}
               alt={event.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               referrerPolicy="no-referrer"
