@@ -16,6 +16,10 @@ export const eventsCollection = defineCollection({
     canonicalFormat: z.enum(FORMATS),
     mode: z.enum(MODES),
     status: z.enum(STATUSES),
+    // Cover metadata — pipeline générateur SVG
+    mascotPosture: z.enum(['pointing', 'waving', 'neutral']).optional(),
+    coverStyle: z.literal('event-hero-v1').optional(),
+    coverGenerated: z.boolean().optional(),
     eventDate: z.string().optional(),
     excerpt: z.string().optional(),
     // UI display — restent dans Astro, non synchronisés en DB
