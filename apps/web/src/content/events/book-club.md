@@ -3,12 +3,13 @@ title: 'Club Lecture Mars'
 date: Dim 8 Mar · 16h00
 time: 16h00 à 18h00
 location: En ligne
-image: 'https://picsum.photos/seed/book/600/400'
+image: "/covers/events/book-club.svg"
 themes:
   - creativite
 excerpt: "Échanges passionnés autour de La Bibliothèque de Minuit de Matt Haig."
 canonicalFormat: meetup
 mode: en-ligne
+mascotPosture: waving
 status: upcoming
 host:
   name: Sophie

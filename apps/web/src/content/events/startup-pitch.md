@@ -3,12 +3,13 @@ title: Soirée Pitch Startup
 date: Jeu 26 Mar · 19h00
 time: 19h00 à 22h00
 location: 'Station F, Paris'
-image: 'https://picsum.photos/seed/startup/600/400'
+image: "/covers/events/startup-pitch.svg"
 themes:
   - freelance
 excerpt: "10 startups pitchent devant un jury d'investisseurs, networking inclus."
 canonicalFormat: conference
 mode: presentiel
+mascotPosture: pointing
 status: upcoming
 host:
   name: Thomas

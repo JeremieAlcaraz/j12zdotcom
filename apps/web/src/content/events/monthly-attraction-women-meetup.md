@@ -3,12 +3,13 @@ title: "Attraction entre Femmes"
 date: Sam 28 Fév · 19h00
 time: 19h00 à 20h30 CET
 location: En ligne
-image: 'https://picsum.photos/seed/event-hero/1200/600'
+image: "/covers/events/monthly-attraction-women-meetup.svg"
 themes:
   - prendre-soin
 excerpt: "Explorer nos schémas d'attraction dans un espace bienveillant entre femmes."
 canonicalFormat: meetup
 mode: en-ligne
+mascotPosture: pointing
 status: upcoming
 host:
   name: Spandana

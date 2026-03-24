@@ -3,12 +3,13 @@ title: Jazz au Blue Note
 date: 28 Jan 2026
 time: 21h00 à 01h00
 location: 'New York, NY'
-image: 'https://picsum.photos/seed/jazz/600/400'
+image: "/covers/events/jazz-night.svg"
 themes:
   - creativite
 excerpt: "Standards et compositions originales dans la salle légendaire du Blue Note."
 canonicalFormat: meetup
 mode: presentiel
+mascotPosture: waving
 status: past
 host:
   name: Louis

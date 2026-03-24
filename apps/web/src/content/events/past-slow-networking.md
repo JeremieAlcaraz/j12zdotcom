@@ -3,12 +3,13 @@ title: Slow Networking
 date: 17 Jan 2026
 time: 17h30 à 19h30
 location: 'Bordeaux, FR'
-image: 'https://picsum.photos/seed/slow-networking/600/400'
+image: "/covers/events/past-slow-networking.svg"
 themes:
   - prendre-soin
 excerpt: "Rencontres humaines autour d'un thé chaud, sans pression ni pitch."
 canonicalFormat: meetup
 mode: presentiel
+mascotPosture: waving
 status: past
 ---
 

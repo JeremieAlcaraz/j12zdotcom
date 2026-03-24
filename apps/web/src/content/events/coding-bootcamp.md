@@ -3,12 +3,13 @@ title: Atelier Intro à React
 date: 10 Fév 2026
 time: 14h00 à 18h00
 location: En ligne
-image: 'https://picsum.photos/seed/code/600/400'
+image: "/covers/events/coding-bootcamp.svg"
 themes:
   - numerique
 excerpt: "Atelier pratique pour découvrir React : composants, state et props."
 canonicalFormat: atelier
 mode: en-ligne
+mascotPosture: pointing
 status: past
 host:
   name: David

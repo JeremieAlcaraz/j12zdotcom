@@ -3,12 +3,13 @@ title: Apéro Communauté du Jour
 date: Jeu 26 Fév · 19h00
 time: 19h00 à 21h00
 location: 'Paris, France'
-image: 'https://picsum.photos/seed/apero-today/600/400'
+image: "/covers/events/today-community-apero.svg"
 themes:
   - prendre-soin
 excerpt: "Un apéro communauté pour se retrouver et créer des liens."
 canonicalFormat: meetup
 mode: presentiel
+mascotPosture: neutral
 status: upcoming
 host:
   name: Jérémie

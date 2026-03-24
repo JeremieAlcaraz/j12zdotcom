@@ -3,7 +3,7 @@ title: "Workshop CRM Notion"
 date: "Sam 15 Mar · 18h30"
 time: "18h30 à 20h30 CET"
 location: "Montpellier"
-image: "https://picsum.photos/seed/workshop-crm-mtp/1200/600"
+image: "/covers/events/atelier-crm-notion-montpellier.svg"
 eventDate: "2026-03-15T18:30:00+01:00"
 themes:
   - notion
@@ -11,6 +11,7 @@ themes:
 excerpt: "Atelier pratique débutant : créer ton CRM Notion + premières automatisations en 2h."
 canonicalFormat: atelier
 mode: presentiel
+mascotPosture: neutral
 status: upcoming
 host:
   name: "Jérémie Alcaraz"

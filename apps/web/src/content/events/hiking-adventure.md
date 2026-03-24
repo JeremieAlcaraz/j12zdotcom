@@ -3,12 +3,13 @@ title: Aventure Randonnée du Week-end
 date: Sam 14 Mar · 09h00
 time: 09h00 à 17h00
 location: 'Yosemite, CA'
-image: 'https://picsum.photos/seed/hike/600/400'
+image: "/covers/events/hiking-adventure.svg"
 themes:
   - prendre-soin
 excerpt: "Randonnée guidée dans les paysages exceptionnels de Yosemite."
 canonicalFormat: atelier
 mode: presentiel
+mascotPosture: pointing
 status: upcoming
 host:
   name: Alex

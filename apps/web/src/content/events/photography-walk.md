@@ -3,12 +3,13 @@ title: Balade Photographique Urbaine
 date: 15 Jan 2026
 time: 10h00 à 14h00
 location: 'Lyon, FR'
-image: 'https://picsum.photos/seed/photo/600/400'
+image: "/covers/events/photography-walk.svg"
 themes:
   - creativite
 excerpt: "Exploration photo du Vieux-Lyon avec un pro : lumière, composition, regard."
 canonicalFormat: atelier
 mode: presentiel
+mascotPosture: neutral
 status: past
 host:
   name: Léa
