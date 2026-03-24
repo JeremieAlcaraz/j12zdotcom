@@ -15,7 +15,7 @@
     "img:png": "mkdir -p src/assets/img_opt src/assets/img_raw && { ls src/assets/img_raw/*.png src/assets/img_raw/*.jpg src/assets/img_raw/*.jpeg >/dev/null 2>&1 && pnpm exec sharp -i src/assets/img_raw/*.png -i src/assets/img_raw/*.jpg -i src/assets/img_raw/*.jpeg -o src/assets/img_opt/{name}.png  -f png  -q 80 resize 1500 || echo \"No raw images to convert (png)\"; }",
     "img:opt": "run-p img:avif img:webp img:png",
     "verify:icons": "node scripts/verify-icons.mjs",
-    "covers:sync": "pnpm --dir ~/Development/_programmation/tries/2026-03-21-event-cover-generator run covers:generate -- --source ~/code/j12zdotcom/dev/apps/web/src/content/events --out ~/code/j12zdotcom/dev/apps/web/public/covers/events",
+    "covers:sync": "rm -rf ~/code/j12zdotcom/dev/apps/web/public/covers/events && pnpm --dir ~/Development/_programmation/tries/2026-03-21-event-cover-generator run covers:generate -- --source ~/code/j12zdotcom/dev/apps/web/src/content/events --out ~/code/j12zdotcom/dev/apps/web/public/covers/events --formats og,card",
     "audit:content-taxonomy": "node scripts/audit-content-taxonomy.mjs",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
     "build": "astro check && astro build",

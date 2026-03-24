@@ -48,6 +48,10 @@ export default defineConfig({
 
   // 2) Vite
   vite: {
+    resolve: {
+      // Prevent invalid hook calls caused by multiple React instances in monorepo dev.
+      dedupe: ['react', 'react-dom'],
+    },
     server: {
       allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test', 'dev.jeremiealcaraz.com'],
       // Désactiver le HMR pour les fichiers CSS (évite les reloads intempestifs)
@@ -62,6 +66,7 @@ export default defineConfig({
     // Optimisation : ne pas pré-bundler Tailwind en dev
     optimizeDeps: {
       exclude: ['@tailwindcss/vite'],
+      include: ['react', 'react-dom'],
     },
     plugins: [
       // Tailwind en premier pour éviter les conflits de traitement CSS

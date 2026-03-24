@@ -42,6 +42,8 @@
     "typescript-eslint": "^8.38.0"
   },
   "overrides": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
     "sharp": "0.34.5",
     "lucide-react": "^0.563.0"
   },
