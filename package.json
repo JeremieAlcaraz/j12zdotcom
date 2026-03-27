@@ -17,8 +17,7 @@
     "typecheck:workspace": "NODE_OPTIONS='--max-old-space-size=8192' tsc -b tsconfig.build.json"
   },
   "dependencies": {
-    "@jeremie/db": "workspace:*",
-    "@jeremie/notion": "workspace:*"
+    "@jeremie/db": "workspace:*"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",

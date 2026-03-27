@@ -57,12 +57,6 @@
       "@jeremie/sdk/*": [
         "../../packages/sdk/src/*"
       ],
-      "@jeremie/notion": [
-        "../../packages/notion/src/index.ts"
-      ],
-      "@jeremie/notion/*": [
-        "../../packages/notion/src/*"
-      ],
       "@jeremie/core/routes": [
         "../../apps/core/src/routes/index.ts"
       ],
