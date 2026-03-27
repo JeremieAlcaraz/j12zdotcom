@@ -28,11 +28,6 @@ export interface NavigationButton {
   link: string
 }
 
-export interface GoogleTagManager {
-  enable: boolean
-  gtmId: string
-}
-
 export interface Disqus {
   enable: boolean
   shortname: string
@@ -50,7 +45,6 @@ export interface SiteConfig {
   settings: Settings
   params: Params
   navigationButton: NavigationButton
-  googleTagManager: GoogleTagManager
   disqus: Disqus
   metadata: Metadata
 }
@@ -81,10 +75,6 @@ export const siteConfig: SiteConfig = {
     enable: true,
     label: 'Get Started',
     link: 'https://github.com/zeon-studio/astroplate',
-  },
-  googleTagManager: {
-    enable: false,
-    gtmId: 'GTM-XXXXXX',
   },
   disqus: {
     enable: true,

@@ -121,9 +121,6 @@ importers:
       '@daveyplate/better-auth-ui':
         specifier: ^3.3.15
         version: 3.3.15(3952e644cf3a39d8e1c4ec1bc4bc8465)
-      '@digi4care/astro-google-tagmanager':
-        specifier: 1.4.0
-        version: 1.4.0(astro@5.7.8(@types/node@24.5.2)(jiti@2.6.1)(lightningcss@1.30.2)(rollup@4.52.0)(sass@1.93.0)(typescript@5.9.2)(yaml@2.8.1))
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.2.2(react-hook-form@7.71.1(react@19.1.0))
@@ -866,11 +863,6 @@ packages:
       tailwind-merge: '>=2.6.0'
       tailwindcss: '>=3.0.0'
       zod: '>=3.0.0'
-
-  '@digi4care/astro-google-tagmanager@1.4.0':
-    resolution: {integrity: sha512-z+G54j9CHf33xh1E1zNYMUlcajMy4C0HS7QrZloXN/cfEwFJayQEnoRmji+u3KfxlaHLPXvv6z6v7yfLXcCPXQ==}
-    peerDependencies:
-      astro: ^1.2.1 || ^2.0.0 || ^3.0.0-beta.0 || ^3.0.0 || ^4.0.0
 
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
@@ -7958,10 +7950,6 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
-
-  '@digi4care/astro-google-tagmanager@1.4.0(astro@5.7.8(@types/node@24.5.2)(jiti@2.6.1)(lightningcss@1.30.2)(rollup@4.52.0)(sass@1.93.0)(typescript@5.9.2)(yaml@2.8.1))':
-    dependencies:
-      astro: 5.7.8(@types/node@24.5.2)(jiti@2.6.1)(lightningcss@1.30.2)(rollup@4.52.0)(sass@1.93.0)(typescript@5.9.2)(yaml@2.8.1)
 
   '@emmetio/abbreviation@2.3.3':
     dependencies:

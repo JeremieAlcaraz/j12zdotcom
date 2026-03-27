@@ -30,7 +30,6 @@
     "@astrojs/svelte": "^7.1.0",
     "@aws-sdk/client-ses": "^3.995.0",
     "@daveyplate/better-auth-ui": "^3.3.15",
-    "@digi4care/astro-google-tagmanager": "1.4.0",
     "@hookform/resolvers": "^5.2.2",
     "@jeremie/core": "workspace:*",
     "@jeremie/db": "workspace:*",
