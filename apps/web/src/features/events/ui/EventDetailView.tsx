@@ -198,7 +198,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1"
+            className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1"
           >
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8 font-display" style={{ color: 'var(--var(--ds-text))' }}>
               {event.title}
@@ -257,11 +257,11 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="lg:col-span-5 order-1 lg:order-2"
+            className="lg:col-span-7 order-1 lg:order-2"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[40px] shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-500" style={{ boxShadow: 'var(--event-card-glow)' }}>
               <img
-                src={event.image}
+                src={event.image.replace('.svg', '.4x3.svg')}
                 alt="Event Hero"
                 className="h-full w-full object-cover"
                 referrerPolicy="no-referrer"
@@ -269,7 +269,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
 
               {/* Floating Badge */}
-              <div className="absolute top-6 right-6 backdrop-blur-md px-4 py-2 rounded-full shadow-lg" style={{ backgroundColor: 'var(--event-card-bg)' }}>
+              <div className="absolute bottom-6 left-6 backdrop-blur-md px-4 py-2 rounded-full shadow-lg" style={{ backgroundColor: 'var(--event-card-bg)' }}>
                  <span className="font-display font-bold" style={{ color: 'var(--ds-primary)' }}>Événement gratuit</span>
               </div>
             </div>
