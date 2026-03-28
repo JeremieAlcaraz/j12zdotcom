@@ -42,10 +42,23 @@ interface RegistrationsData {
   count: number
   isAlreadyRegistered: boolean
   participantsLabel: string | null
+  urgencyLabel: string | null
+}
+
+function computeLabels(count: number, capacity?: number): { participantsLabel: string | null, urgencyLabel: string | null } {
+  if (count < 5) return { participantsLabel: null, urgencyLabel: null }
+  const remaining = capacity ? capacity - count : null
+  const showUrgency = remaining !== null && capacity ? remaining / capacity <= 0.2 : false
+  return {
+    participantsLabel: `${count} personnes participent`,
+    urgencyLabel: showUrgency && remaining !== null
+      ? `🔥 Plus que ${remaining} place${remaining > 1 ? 's' : ''} !`
+      : null,
+  }
 }
 
 function useEventRegistrations(eventSlug: string, capacity?: number): RegistrationsData & { isLoading: boolean } {
-  const [data, setData] = useState<RegistrationsData>({ count: 0, isAlreadyRegistered: false, participantsLabel: null })
+  const [data, setData] = useState<RegistrationsData>({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null })
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -55,17 +68,8 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
 
     if (debugCount !== null) {
       const count = parseInt(debugCount, 10)
-      let participantsLabel: string | null = null
-      if (count >= 5 && count <= 20) {
-        participantsLabel = `${count} personnes participent`
-      } else if (count > 20) {
-        const remaining = capacity ? capacity - count : null
-        const showUrgency = remaining !== null && capacity ? remaining / capacity <= 0.2 : false
-        participantsLabel = showUrgency && remaining !== null
-          ? `${count} personnes participent · ${remaining} places restantes`
-          : `${count} personnes participent`
-      }
-      setData({ count, isAlreadyRegistered: false, participantsLabel })
+      const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
+      setData({ count, isAlreadyRegistered: false, participantsLabel, urgencyLabel })
       setIsLoading(false)
       return
     }
@@ -83,21 +87,11 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
             const userId = session?.user?.id
             const isAlreadyRegistered = userId ? registrations.some(r => r.userId === userId) : false
 
-            let participantsLabel: string | null = null
-            if (count >= 5 && count <= 20) {
-              participantsLabel = `${count} personnes participent`
-            } else if (count > 20) {
-              const remaining = capacity ? capacity - count : null
-              const showUrgency = remaining !== null && capacity ? remaining / capacity <= 0.2 : false
-              participantsLabel = showUrgency && remaining !== null
-                ? `${count} personnes participent · ${remaining} places restantes`
-                : `${count} personnes participent`
-            }
-
-            setData({ count, isAlreadyRegistered, participantsLabel })
+            const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
+            setData({ count, isAlreadyRegistered, participantsLabel, urgencyLabel })
           })
           .catch(() => {
-            setData({ count, isAlreadyRegistered: false, participantsLabel: null })
+            setData({ count, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null })
           })
       })
       .catch(() => {})
@@ -174,7 +168,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { count, isAlreadyRegistered, participantsLabel } = useEventRegistrations(event.id, event.capacity);
+  const { count, isAlreadyRegistered, participantsLabel, urgencyLabel } = useEventRegistrations(event.id, event.capacity);
   const { status: joinStatus, join, unregister } = useJoinEvent(event.id, isAlreadyRegistered ? 'already_registered' : 'idle');
 
   useEffect(() => {
@@ -414,10 +408,16 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 </div>
 
                 {participantsLabel && (
-                  <div className="mb-6 px-4 py-3 rounded-2xl bg-orange-50 text-orange-700 text-sm font-medium text-center">
+                  <div className="mb-2 px-4 py-3 rounded-2xl bg-orange-50 text-orange-700 text-sm font-medium text-center">
                     {participantsLabel}
                   </div>
                 )}
+                {urgencyLabel && (
+                  <div className="mb-6 px-4 py-2 rounded-2xl bg-red-50 text-red-600 text-sm font-bold text-center">
+                    {urgencyLabel}
+                  </div>
+                )}
+                {!participantsLabel && !urgencyLabel && <div className="mb-6" />}
 
                 <AuthRequiredAction
                   reason="event_join"
