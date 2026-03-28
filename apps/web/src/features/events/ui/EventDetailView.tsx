@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, MapPin, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, MoreHorizontal } from 'lucide-react';
+import { Calendar, MapPin, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, MoreHorizontal, Check } from 'lucide-react';
 import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
@@ -20,11 +20,44 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
   )
 }
 
+type JoinStatus = 'idle' | 'loading' | 'registered' | 'already_registered'
+
+function useJoinEvent(eventSlug: string) {
+  const [status, setStatus] = useState<JoinStatus>('idle')
+
+  const join = useCallback(async () => {
+    if (status !== 'idle') return
+    setStatus('loading')
+    try {
+      const res = await fetch(`/api/events/${eventSlug}/join`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+      if (res.status === 201) {
+        setStatus('registered')
+        dispatchCatMessage("Yesss ! Tu es inscrit(e) ! 🎉", 4000)
+      } else if (res.status === 409) {
+        setStatus('already_registered')
+        dispatchCatMessage("Tu es déjà inscrit(e) à cet événement ! 😄", 3000)
+      } else {
+        setStatus('idle')
+        dispatchCatMessage("Oups, une erreur s'est produite... 😬", 3000)
+      }
+    } catch {
+      setStatus('idle')
+      dispatchCatMessage("Problème de connexion... réessaie ! 🐾", 3000)
+    }
+  }, [eventSlug, status])
+
+  return { status, join }
+}
+
 function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const { status: joinStatus, join } = useJoinEvent(event.id);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -265,20 +298,25 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 <AuthRequiredAction
                   reason="event_join"
                   onUnauthenticated="modal"
-                  onAllowed={() => dispatchCatMessage("Quelle bonne idée de rejoindre ! 🙌", 3000)}
+                  onAllowed={join}
                 >
                   {({ onClick, isPending }) => (
                     <button
                       onClick={event => void onClick(event)}
-                      disabled={isPending}
-                      className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                      disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
+                      className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
                       style={{
-                        backgroundColor: 'var(--event-join-btn-bg)',
+                        backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? 'var(--ds-success, #22c55e)' : 'var(--event-join-btn-bg)',
                         color: 'var(--event-join-btn-text)',
                         boxShadow: 'var(--event-join-btn-shadow)',
                       }}
                     >
-                      {isPending ? 'Connexion...' : 'Participer en ligne'}
+                      {joinStatus === 'registered' || joinStatus === 'already_registered'
+                        ? <><Check className="h-5 w-5" /> Inscrit(e) !</>
+                        : joinStatus === 'loading' || isPending
+                          ? 'Inscription...'
+                          : 'Participer en ligne'
+                      }
                     </button>
                   )}
                 </AuthRequiredAction>
@@ -383,20 +421,25 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 <AuthRequiredAction
                   reason="event_join"
                   onUnauthenticated="modal"
-                  onAllowed={() => dispatchCatMessage("Quelle bonne idée de rejoindre ! 🙌", 3000)}
+                  onAllowed={join}
                 >
                   {({ onClick, isPending }) => (
                     <button
                       onClick={event => void onClick(event)}
-                      disabled={isPending}
-                      className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+                      disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
+                      className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
                       style={{
-                        backgroundColor: 'var(--event-join-btn-bg)',
+                        backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? 'var(--ds-success, #22c55e)' : 'var(--event-join-btn-bg)',
                         color: 'var(--event-join-btn-text)',
                         boxShadow: 'var(--event-join-btn-shadow)',
                       }}
                     >
-                      {isPending ? 'Connexion...' : 'Participer'}
+                      {joinStatus === 'registered' || joinStatus === 'already_registered'
+                        ? <><Check className="h-4 w-4" /> Inscrit(e)</>
+                        : joinStatus === 'loading' || isPending
+                          ? 'Inscription...'
+                          : 'Participer'
+                      }
                     </button>
                   )}
                 </AuthRequiredAction>
