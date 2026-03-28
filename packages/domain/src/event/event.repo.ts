@@ -2,12 +2,18 @@
  * EventRegistrationRepository interface
  */
 
-import type { EventRegistration, CreateEventRegistrationInput } from "./event.types"
+import type { EventRegistration, CreateEventRegistrationInput, UserEventLog, AppendUserEventLogInput } from "./event.types"
 
 export interface EventRegistrationRepository {
-  register(input: CreateEventRegistrationInput): Promise<EventRegistration>
+  register(input: CreateEventRegistrationInput): Promise<{ registration: EventRegistration; reinstated: boolean }>
   getByEvent(eventSlug: string): Promise<EventRegistration[]>
   getByUser(userId: string): Promise<EventRegistration[]>
   count(eventSlug: string): Promise<number>
-  unregister(userId: string, eventSlug: string): Promise<void>
+  unregister(userId: string, eventSlug: string): Promise<{ registrationId: string | null }>
+}
+
+export interface UserEventLogRepository {
+  append(input: AppendUserEventLogInput): Promise<UserEventLog>
+  getByUser(userId: string): Promise<UserEventLog[]>
+  getByEntity(entityType: string, entityId: string): Promise<UserEventLog[]>
 }
