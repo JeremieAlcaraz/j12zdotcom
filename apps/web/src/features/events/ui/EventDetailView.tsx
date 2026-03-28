@@ -4,8 +4,24 @@ import { Calendar, MapPin, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, M
 import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
-import { dispatchCatMessage } from '@features/shop/lib/catBus';
-import { AuthGateProvider, AuthRequiredAction } from '@features/auth';
+import { dispatchCatMessage } from '@features/shop/lib/catBus'
+
+const JOIN_HOVER_MESSAGES = [
+  "Psst... clique, je te juge pas si tu hésites 🐾",
+  "Oh oh, quelqu'un s'intéresse... 👀",
+  "T'as l'air intéressé(e)... vas-y ! 😏",
+  "C'est gratuit en plus ! Qu'est-ce que t'attends ? 🐱",
+  "Je sens que tu vas adorer ça... 🔮",
+  "Mon instinct de chat dit : fonce ! 🚀",
+  "Allez, un petit clic ça coûte rien 😺",
+  "Tu survoles depuis un moment là... 🙈",
+]
+
+function randomJoinHoverMessage() {
+  return JOIN_HOVER_MESSAGES[Math.floor(Math.random() * JOIN_HOVER_MESSAGES.length)]
+};
+import { AuthGateProvider, AuthRequiredAction } from '@features/auth'
+import confetti from 'canvas-confetti';
 
 interface EventDetailViewProps {
   event: EventDetail;
@@ -33,6 +49,27 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
+    const debugCount = typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('_debug_count')
+      : null
+
+    if (debugCount !== null) {
+      const count = parseInt(debugCount, 10)
+      let participantsLabel: string | null = null
+      if (count >= 5 && count <= 20) {
+        participantsLabel = `${count} personnes participent`
+      } else if (count > 20) {
+        const remaining = capacity ? capacity - count : null
+        const showUrgency = remaining !== null && capacity ? remaining / capacity <= 0.2 : false
+        participantsLabel = showUrgency && remaining !== null
+          ? `${count} personnes participent · ${remaining} places restantes`
+          : `${count} personnes participent`
+      }
+      setData({ count, isAlreadyRegistered: false, participantsLabel })
+      setIsLoading(false)
+      return
+    }
+
     fetch(`/api/events/${eventSlug}/registrations`, { credentials: 'include' })
       .then(res => res.ok ? res.json() : null)
       .then(json => {
@@ -40,17 +77,12 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
         const count: number = json.data.count
         const registrations: Array<{ userId: string }> = json.data.registrations
 
-        // Detect current user from session cookie — compare against registrations
-        // We check if the current user's ID appears in the list by calling /api/auth/session
-        // For simplicity, we return the registrations list and let the join status handle it
-        // isAlreadyRegistered is set when join returns 409 — but we also check on load
         fetch('/api/auth/get-session', { credentials: 'include' })
           .then(r => r.ok ? r.json() : null)
           .then(session => {
             const userId = session?.user?.id
             const isAlreadyRegistered = userId ? registrations.some(r => r.userId === userId) : false
 
-            // Social proof label logic
             let participantsLabel: string | null = null
             if (count >= 5 && count <= 20) {
               participantsLabel = `${count} personnes participent`
@@ -60,8 +92,6 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
               participantsLabel = showUrgency && remaining !== null
                 ? `${count} personnes participent · ${remaining} places restantes`
                 : `${count} personnes participent`
-            } else if (count > 0 && count < 5) {
-              participantsLabel = 'Sois parmi les premiers !'
             }
 
             setData({ count, isAlreadyRegistered, participantsLabel })
@@ -99,6 +129,9 @@ function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle') {
       })
       if (res.status === 201) {
         setStatus('registered')
+        setTimeout(() => {
+          confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#a855f7', '#ec4899', '#f97316', '#22c55e', '#3b82f6'] })
+        }, 150)
         dispatchCatMessage("Yesss ! Tu es inscrit(e) ! 🎉", 4000)
       } else if (res.status === 409) {
         setStatus('already_registered')
@@ -355,10 +388,16 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
                 <h3 className="text-xl font-bold font-display mb-2">{event.title}</h3>
 
-                <div className="flex items-center gap-2 mb-8 text-gray-500 text-sm">
+                <div className="flex items-center gap-2 mb-4 text-gray-500 text-sm">
                    <Clock className="h-4 w-4" />
                    <span>{event.date}</span>
                 </div>
+
+                {participantsLabel && (
+                  <div className="mb-6 px-4 py-3 rounded-2xl bg-orange-50 text-orange-700 text-sm font-medium text-center">
+                    {participantsLabel}
+                  </div>
+                )}
 
                 <AuthRequiredAction
                   reason="event_join"
@@ -368,8 +407,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   {({ onClick, isPending }) => (
                     <button
                       onClick={event => void onClick(event)}
+                      onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
                       disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
-                      className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
+                      className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
                       style={{
                         backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
                         color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
@@ -493,6 +533,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   {({ onClick, isPending }) => (
                     <button
                       onClick={event => void onClick(event)}
+                      onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
                       disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
                       className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
                       style={{
