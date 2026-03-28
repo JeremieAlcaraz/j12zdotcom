@@ -124,6 +124,9 @@ importers:
       '@hookform/resolvers':
         specifier: ^5.2.2
         version: 5.2.2(react-hook-form@7.71.1(react@19.1.0))
+      '@jeremie/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
       '@jeremie/core':
         specifier: workspace:*
         version: link:../core
