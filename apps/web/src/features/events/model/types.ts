@@ -22,7 +22,7 @@ export interface EventHost {
 }
 
 export interface EventAttendee {
-  id: number
+  id: string
   name: string
   avatar: string
   role: string
