@@ -306,8 +306,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                       disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
                       className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
                       style={{
-                        backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? 'var(--ds-success, #22c55e)' : 'var(--event-join-btn-bg)',
-                        color: 'var(--event-join-btn-text)',
+                        backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
+                        color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
                         boxShadow: 'var(--event-join-btn-shadow)',
                       }}
                     >
@@ -429,8 +429,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                       disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
                       className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
                       style={{
-                        backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? 'var(--ds-success, #22c55e)' : 'var(--event-join-btn-bg)',
-                        color: 'var(--event-join-btn-text)',
+                        backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
+                        color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
                         boxShadow: 'var(--event-join-btn-shadow)',
                       }}
                     >
