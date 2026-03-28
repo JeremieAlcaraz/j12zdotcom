@@ -30,5 +30,8 @@ export { makeArticleService, type ArticleService, type ArticleServiceDeps, Artic
 export type { Order, CreateOrderInput, OrderPaymentStatus, OrderRepository } from "./order"
 export { makeOrderService, type OrderService, type OrderServiceDeps } from "./order"
 
+// Event domain
+export type { EventRegistration, CreateEventRegistrationInput, EventRegistrationStatus } from "./event"
+
 // Auth (RBAC)
 export * from "./auth"
