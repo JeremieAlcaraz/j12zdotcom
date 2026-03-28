@@ -146,7 +146,27 @@ function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle') {
     }
   }, [eventSlug, status])
 
-  return { status, join }
+  const unregister = useCallback(async () => {
+    setStatus('loading')
+    try {
+      const res = await fetch(`/api/events/${eventSlug}/join`, {
+        method: 'DELETE',
+        credentials: 'include',
+      })
+      if (res.ok) {
+        setStatus('idle')
+        dispatchCatMessage("Tu t'es désinscrit(e)... dommage ! 😿", 3000)
+      } else {
+        setStatus('already_registered')
+        dispatchCatMessage("Oups, erreur lors de la désinscription... 😬", 3000)
+      }
+    } catch {
+      setStatus('already_registered')
+      dispatchCatMessage("Problème de connexion... réessaie ! 🐾", 3000)
+    }
+  }, [eventSlug])
+
+  return { status, join, unregister }
 }
 
 function EventDetailViewContent({ event, body }: EventDetailViewProps) {
@@ -155,7 +175,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isLiked, setIsLiked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const { count, isAlreadyRegistered, participantsLabel } = useEventRegistrations(event.id, event.capacity);
-  const { status: joinStatus, join } = useJoinEvent(event.id, isAlreadyRegistered ? 'already_registered' : 'idle');
+  const { status: joinStatus, join, unregister } = useJoinEvent(event.id, isAlreadyRegistered ? 'already_registered' : 'idle');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -425,6 +445,15 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     </button>
                   )}
                 </AuthRequiredAction>
+
+                {(joinStatus === 'registered' || joinStatus === 'already_registered') && (
+                  <button
+                    onClick={unregister}
+                    className="w-full mt-3 text-sm text-red-400 hover:text-red-600 transition-colors"
+                  >
+                    Se désinscrire
+                  </button>
+                )}
               </div>
 
             </div>
