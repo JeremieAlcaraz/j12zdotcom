@@ -16,6 +16,7 @@ import type { NamedEntity } from "@jeremie/shared/base"
 export type User = NamedEntity & {
   email: string
   role: "user" | "admin"
+  image?: string | null
 }
 
 /**

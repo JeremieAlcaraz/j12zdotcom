@@ -30,6 +30,13 @@ export interface UserRepository {
   getById(id: string): Promise<User | null>
 
   /**
+   * Récupère plusieurs users par leurs IDs en une seule query
+   * @param ids - Liste d'IDs domaine (ex: ["abc", "def"])
+   * @returns Les users trouvés (peut être < ids.length si certains n'existent pas)
+   */
+  getByIds(ids: string[]): Promise<User[]>
+
+  /**
    * Récupère un user par son email
    * @param email - Email du user
    * @returns Le user trouvé, ou null si inexistant
