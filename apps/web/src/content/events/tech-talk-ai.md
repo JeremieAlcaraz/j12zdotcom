@@ -21,6 +21,7 @@ group:
   rating: 4.8
   reviews: 63
   logo: 'https://picsum.photos/seed/techgroup/100/100'
+capacity: 200
 attendeesCount: 150
 attendees:
   - id: 1

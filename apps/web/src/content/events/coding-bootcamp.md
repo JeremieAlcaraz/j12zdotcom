@@ -20,6 +20,7 @@ group:
   rating: 4.7
   reviews: 44
   logo: 'https://picsum.photos/seed/codegroup/100/100'
+capacity: 40
 attendeesCount: 35
 attendees:
   - id: 1

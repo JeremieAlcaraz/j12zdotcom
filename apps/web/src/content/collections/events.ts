@@ -38,6 +38,7 @@ export const eventsCollection = defineCollection({
         logo: z.string().optional(),
       })
       .optional(),
+    capacity: z.number().optional(),
     attendeesCount: z.number().optional(),
     attendees: z
       .array(

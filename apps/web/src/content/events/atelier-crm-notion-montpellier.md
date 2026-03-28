@@ -17,6 +17,7 @@ host:
   name: "Jérémie Alcaraz"
   avatar: "https://picsum.photos/seed/jeremie/100/100"
   role: "Organisateur"
+capacity: 12
 attendeesCount: 12
 ---
 
