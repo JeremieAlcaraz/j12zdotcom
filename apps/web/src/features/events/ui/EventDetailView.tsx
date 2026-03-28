@@ -22,8 +22,72 @@ export default function EventDetailView({ event, body }: EventDetailViewProps) {
 
 type JoinStatus = 'idle' | 'loading' | 'registered' | 'already_registered'
 
-function useJoinEvent(eventSlug: string) {
+interface RegistrationsData {
+  count: number
+  isAlreadyRegistered: boolean
+  participantsLabel: string | null
+}
+
+function useEventRegistrations(eventSlug: string, capacity?: number): RegistrationsData & { isLoading: boolean } {
+  const [data, setData] = useState<RegistrationsData>({ count: 0, isAlreadyRegistered: false, participantsLabel: null })
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    fetch(`/api/events/${eventSlug}/registrations`, { credentials: 'include' })
+      .then(res => res.ok ? res.json() : null)
+      .then(json => {
+        if (!json?.success) return
+        const count: number = json.data.count
+        const registrations: Array<{ userId: string }> = json.data.registrations
+
+        // Detect current user from session cookie — compare against registrations
+        // We check if the current user's ID appears in the list by calling /api/auth/session
+        // For simplicity, we return the registrations list and let the join status handle it
+        // isAlreadyRegistered is set when join returns 409 — but we also check on load
+        fetch('/api/auth/get-session', { credentials: 'include' })
+          .then(r => r.ok ? r.json() : null)
+          .then(session => {
+            const userId = session?.user?.id
+            const isAlreadyRegistered = userId ? registrations.some(r => r.userId === userId) : false
+
+            // Social proof label logic
+            let participantsLabel: string | null = null
+            if (count >= 5 && count <= 20) {
+              participantsLabel = `${count} personnes participent`
+            } else if (count > 20) {
+              const remaining = capacity ? capacity - count : null
+              const showUrgency = remaining !== null && capacity ? remaining / capacity <= 0.2 : false
+              participantsLabel = showUrgency && remaining !== null
+                ? `${count} personnes participent · ${remaining} places restantes`
+                : `${count} personnes participent`
+            } else if (count > 0 && count < 5) {
+              participantsLabel = 'Sois parmi les premiers !'
+            }
+
+            setData({ count, isAlreadyRegistered, participantsLabel })
+          })
+          .catch(() => {
+            setData({ count, isAlreadyRegistered: false, participantsLabel: null })
+          })
+      })
+      .catch(() => {})
+      .finally(() => setIsLoading(false))
+  }, [eventSlug, capacity])
+
+  return { ...data, isLoading }
+}
+
+function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle') {
   const [status, setStatus] = useState<JoinStatus>('idle')
+  const initialized = React.useRef(false)
+
+  // Initialize once from live data — but never downgrade an active join
+  useEffect(() => {
+    if (!initialized.current && initialStatus !== 'idle') {
+      initialized.current = true
+      setStatus(initialStatus)
+    }
+  }, [initialStatus])
 
   const join = useCallback(async () => {
     if (status !== 'idle') return
@@ -57,7 +121,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { status: joinStatus, join } = useJoinEvent(event.id);
+  const { count, isAlreadyRegistered, participantsLabel } = useEventRegistrations(event.id, event.capacity);
+  const { status: joinStatus, join } = useJoinEvent(event.id, isAlreadyRegistered ? 'already_registered' : 'idle');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -397,7 +462,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mr-2">
                 <div className="hidden sm:flex items-center gap-2">
                   <span className="px-3 py-1 rounded-full bg-gray-100 text-[10px] font-bold text-gray-600 uppercase">Gratuit</span>
-                  <span className="px-3 py-1 rounded-full bg-orange-50 text-[10px] font-bold text-orange-600 uppercase">38 places restantes</span>
+                  {participantsLabel && (
+                    <span className="px-3 py-1 rounded-full bg-orange-50 text-[10px] font-bold text-orange-600 uppercase">{participantsLabel}</span>
+                  )}
                 </div>
 
                 <button

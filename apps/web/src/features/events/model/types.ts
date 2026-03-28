@@ -41,6 +41,7 @@ export interface EventDetail extends EventCard {
     logo?: string
   }
   attendeesCount?: number
+  capacity?: number
   attendees?: EventAttendee[]
   relatedEvents?: EventCard[]
 }
