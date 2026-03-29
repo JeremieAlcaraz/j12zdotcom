@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, MapPin, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, MoreHorizontal, Check } from 'lucide-react';
+import { Calendar, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, MoreHorizontal, Check } from 'lucide-react';
 import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
@@ -258,7 +258,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   referrerPolicy="no-referrer"
                 />
                 <div>
-                  <p className="text-sm font-medium uppercase tracking-wide" style={{ color: 'var(--card-text-muted)' }}>Organisé par</p>
+                  <p className="text-base font-medium uppercase tracking-wide" style={{ color: 'var(--card-text-muted)' }}>Organisé par</p>
                   <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.host.name}</p>
                 </div>
               </div>
@@ -338,7 +338,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               <section>
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="text-2xl font-bold font-display">Participants ({count})</h2>
-                  <button className="font-medium hover:opacity-80" style={{ color: 'var(--ds-primary)' }}>Voir tout</button>
+                  <button className="text-base font-medium hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2 rounded-md" style={{ color: 'var(--ds-primary)' }}>Voir tout</button>
                 </div>
 
                 <div className="rounded-[32px] p-8 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
@@ -353,11 +353,11 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                               className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
                               referrerPolicy="no-referrer"
                             />
-                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
+                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
                               Hôte
                             </span>
                           </div>
-                          <span className="text-sm font-medium text-gray-700">{event.host.name}</span>
+                          <span className="text-base font-medium" style={{ color: 'var(--var(--ds-text))' }}>{event.host.name}</span>
                         </div>
                       )}
 
@@ -373,11 +373,11 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                               className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
                               referrerPolicy="no-referrer"
                             />
-                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
+                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
                               Hôte
                             </span>
                           </div>
-                          <span className="text-sm font-medium text-gray-700">{event.host.name}</span>
+                          <span className="text-base font-medium" style={{ color: 'var(--var(--ds-text))' }}>{event.host.name}</span>
                         </div>
                       )}
                       {liveParticipants.map((p) => (
@@ -396,7 +396,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                               </div>
                             )}
                           </div>
-                          <span className="text-sm font-medium text-gray-700">{p.userName ?? 'Anonyme'}</span>
+                          <span className="text-base font-medium" style={{ color: 'var(--var(--ds-text))' }}>{p.userName ?? 'Anonyme'}</span>
                         </div>
                       ))}
 
@@ -421,7 +421,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   <div className="p-4 rounded-full shadow-sm mb-4" style={{ backgroundColor: 'var(--event-card-bg)' }}>
                      <MoreHorizontal className="h-6 w-6 text-gray-400" />
                   </div>
-                  <p className="text-gray-500">Pas encore de commentaires. Soyez le premier à dire bonjour !</p>
+                  <p className="text-base" style={{ color: 'var(--card-text-muted)' }}>Pas encore de commentaires. Soyez le premier à dire bonjour !</p>
                </div>
             </section>
 
@@ -434,17 +434,19 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               {/* Action Card */}
               <div className="rounded-[32px] p-6 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
                 <div className="flex items-center justify-between mb-6">
-                   <p className="text-sm font-medium text-gray-500">Événement gratuit</p>
+                   <p className="text-base font-medium" style={{ color: 'var(--card-text-muted)' }}>Événement gratuit</p>
                    <div className="flex gap-2">
                       <button
                         onClick={() => { setIsShareModalOpen(true); dispatchCatMessage("Partage la bonne nouvelle ! ✨", 2500) }}
-                        className="p-2 rounded-full hover:bg-gray-50 text-gray-500 transition-colors"
+                        aria-label="Partager l'événement"
+                        className="p-2.5 rounded-full hover:bg-gray-50 text-gray-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
                       >
                         <Share2 className="h-5 w-5" />
                       </button>
                       <button
                         onClick={() => { const next = !isLiked; setIsLiked(next); dispatchCatMessage(next ? "Oh, tu as adoré ça ! ❤️" : "Tu changes d'avis... 😅", 2500) }}
-                        className={`p-2 rounded-full hover:bg-gray-50 transition-colors ${isLiked ? 'text-red-500 fill-current' : 'text-gray-500'}`}
+                        aria-label={isLiked ? "Retirer des favoris" : "Ajouter aux favoris"}
+                        className={`p-2.5 rounded-full hover:bg-gray-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2 ${isLiked ? 'text-red-500 fill-current' : 'text-gray-500'}`}
                       >
                         <Heart className={`h-5 w-5 ${isLiked ? 'fill-red-500' : ''}`} />
                       </button>
@@ -453,7 +455,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
                 <h3 className="text-xl font-bold font-display mb-2">{event.title}</h3>
 
-                <div className="flex items-center gap-2 mb-4 text-gray-500 text-sm">
+                <div className="flex items-center gap-2 mb-4 text-base" style={{ color: 'var(--card-text-muted)' }}>
                    <Clock className="h-4 w-4" />
                    <span>{event.date}</span>
                 </div>
@@ -576,7 +578,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
           >
             <div className="backdrop-blur-xl rounded-[32px] p-4 shadow-2xl flex items-center justify-between gap-4 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
               <div className="flex flex-col min-w-0 ml-4">
-                <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider truncate">
+                <p className="text-xs font-medium uppercase tracking-wider truncate" style={{ color: 'var(--card-text-muted)' }}>
                   {event.date}{event.time ? ` • ${event.time}` : ''}
                 </p>
                 <h3 className="text-sm md:text-base font-bold var(--ds-text) truncate font-display">
@@ -586,16 +588,17 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
               <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mr-2">
                 <div className="hidden sm:flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-gray-100 text-[10px] font-bold text-gray-600 uppercase">Gratuit</span>
+                  <span className="px-3 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700 uppercase">Gratuit</span>
                   {participantsLabel && (
-                    <span className="px-3 py-1 rounded-full bg-orange-50 text-[10px] font-bold text-orange-600 uppercase">{participantsLabel}</span>
+                    <span className="px-3 py-1 rounded-full bg-orange-50 text-xs font-bold text-orange-600 uppercase">{participantsLabel}</span>
                   )}
                 </div>
 
                 <button
                   onClick={() => setIsLiked(!isLiked)}
+                  aria-label={isLiked ? "Retirer des favoris" : "Ajouter aux favoris"}
                   className={cn(
-                    "p-2.5 rounded-full border border-gray-100 transition-all active:scale-90",
+                    "p-2.5 rounded-full border border-gray-100 transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2",
                     isLiked ? "text-red-500" : "hover:opacity-80"
                   )}
                 >
@@ -604,7 +607,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
                 <button
                   onClick={() => setIsShareModalOpen(true)}
-                  className="p-2.5 rounded-full border transition-all active:scale-90"
+                  aria-label="Partager l'événement"
+                  className="p-2.5 rounded-full border transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
                   style={{ borderColor: 'var(--card-border)', backgroundColor: 'var(--event-card-bg)', color: 'var(--card-text-muted)' }}
                 >
                   <Share2 className="h-5 w-5" />
