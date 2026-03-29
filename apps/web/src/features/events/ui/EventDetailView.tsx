@@ -65,11 +65,15 @@ function computeLabels(count: number, capacity?: number): { participantsLabel: s
   }
 }
 
-function useEventRegistrations(eventSlug: string, capacity?: number): RegistrationsData & { isLoading: boolean } {
+function useEventRegistrations(eventSlug: string, capacity?: number): RegistrationsData & { isLoading: boolean, refetch: (opts?: { silent?: boolean }) => Promise<void>, optimisticJoin: () => void, optimisticUnregister: () => void } {
   const [data, setData] = useState<RegistrationsData>({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [] })
   const [isLoading, setIsLoading] = useState(true)
+  const [currentUser, setCurrentUser] = useState<{ id: string, name?: string | null, image?: string | null } | null>(null)
 
-  useEffect(() => {
+  const refetch = useCallback(async (opts?: { silent?: boolean }) => {
+    const silent = opts?.silent ?? false
+    if (!silent) setIsLoading(true)
+
     const debugCount = typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search).get('_debug_count')
       : null
@@ -78,44 +82,85 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
       const count = parseInt(debugCount, 10)
       const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
       setData({ count, isAlreadyRegistered: false, participantsLabel, urgencyLabel, participants: [] })
-      setIsLoading(false)
+      if (!silent) setIsLoading(false)
       return
     }
 
-    fetch(`/api/events/${eventSlug}/registrations`, { credentials: 'include' })
-      .then(res => res.ok ? res.json() : null)
-      .then(json => {
-        if (!json?.success) return
-        const count: number = json.data.count
-        const registrations: Array<{ userId: string; userName: string | null; userImage: string | null; registeredAt: string }> = json.data.registrations
+    try {
+      const registrationsRes = await fetch(`/api/events/${eventSlug}/registrations`, { credentials: 'include' })
+      const registrationsJson = registrationsRes.ok ? await registrationsRes.json() : null
+      if (!registrationsJson?.success) {
+        setData({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [] })
+        return
+      }
 
-        fetch('/api/auth/get-session', { credentials: 'include' })
-          .then(r => r.ok ? r.json() : null)
-          .then(session => {
-            const userId = session?.user?.id
-            const isAlreadyRegistered = userId ? registrations.some(r => r.userId === userId) : false
+      const count: number = registrationsJson.data.count
+      const registrations: Array<{ userId: string; userName: string | null; userImage: string | null; registeredAt: string }> = registrationsJson.data.registrations
 
-            const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
-            const participants = registrations.map(r => ({
-              userId: r.userId,
-              userName: r.userName,
-              userImage: r.userImage,
-              registeredAt: r.registeredAt,
-            }))
-            setData({ count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants })
-          })
-          .catch(() => {
-            setData({ count, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [] })
-          })
-      })
-      .catch(() => {})
-      .finally(() => setIsLoading(false))
+      let session: any = null
+      try {
+        const sessionRes = await fetch('/api/auth/get-session', { credentials: 'include' })
+        session = sessionRes.ok ? await sessionRes.json() : null
+      } catch {
+        session = null
+      }
+
+      const userId = session?.user?.id
+      setCurrentUser(userId ? { id: userId, name: session?.user?.name ?? null, image: session?.user?.image ?? null } : null)
+      const isAlreadyRegistered = userId ? registrations.some(r => r.userId === userId) : false
+
+      const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
+      const participants = registrations.map(r => ({
+        userId: r.userId,
+        userName: r.userName,
+        userImage: r.userImage,
+        registeredAt: r.registeredAt,
+      }))
+
+      setData({ count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants })
+    } catch {
+      setData({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [] })
+    } finally {
+      if (!silent) setIsLoading(false)
+    }
   }, [eventSlug, capacity])
 
-  return { ...data, isLoading }
+  const optimisticJoin = useCallback(() => {
+    if (!currentUser) return
+    setData(prev => {
+      if (prev.participants.some(p => p.userId === currentUser.id)) {
+        return { ...prev, isAlreadyRegistered: true }
+      }
+      const count = prev.count + 1
+      const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
+      const participants = [...prev.participants, {
+        userId: currentUser.id,
+        userName: currentUser.name ?? 'Moi',
+        userImage: currentUser.image ?? null,
+        registeredAt: new Date().toISOString(),
+      }]
+      return { count, isAlreadyRegistered: true, participantsLabel, urgencyLabel, participants }
+    })
+  }, [currentUser, capacity])
+
+  const optimisticUnregister = useCallback(() => {
+    if (!currentUser) return
+    setData(prev => {
+      const participants = prev.participants.filter(p => p.userId !== currentUser.id)
+      const count = Math.max(0, prev.count - (participants.length < prev.participants.length ? 1 : 0))
+      const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
+      return { count, isAlreadyRegistered: false, participantsLabel, urgencyLabel, participants }
+    })
+  }, [currentUser, capacity])
+
+  useEffect(() => {
+    void refetch()
+  }, [refetch])
+
+  return { ...data, isLoading, refetch, optimisticJoin, optimisticUnregister }
 }
 
-function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle') {
+function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle', onJoinSuccess?: () => void, onUnregisterSuccess?: () => void) {
   const [status, setStatus] = useState<JoinStatus>('idle')
   const initialized = React.useRef(false)
 
@@ -141,9 +186,11 @@ function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle') {
           confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#a855f7', '#ec4899', '#f97316', '#22c55e', '#3b82f6'] })
         }, 150)
         dispatchCatMessage("Yesss ! Tu es inscrit(e) ! 🎉", 4000)
+        onJoinSuccess?.()
       } else if (res.status === 409) {
         setStatus('already_registered')
         dispatchCatMessage("Tu es déjà inscrit(e) à cet événement ! 😄", 3000)
+        onJoinSuccess?.()
       } else {
         setStatus('idle')
         dispatchCatMessage("Oups, une erreur s'est produite... 😬", 3000)
@@ -152,7 +199,7 @@ function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle') {
       setStatus('idle')
       dispatchCatMessage("Problème de connexion... réessaie ! 🐾", 3000)
     }
-  }, [eventSlug, status])
+  }, [eventSlug, status, onJoinSuccess])
 
   const unregister = useCallback(async () => {
     setStatus('loading')
@@ -164,6 +211,7 @@ function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle') {
       if (res.ok) {
         setStatus('idle')
         dispatchCatMessage("Tu t'es désinscrit(e)... dommage ! 😿", 3000)
+        onUnregisterSuccess?.()
       } else {
         setStatus('already_registered')
         dispatchCatMessage("Oups, erreur lors de la désinscription... 😬", 3000)
@@ -172,7 +220,7 @@ function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle') {
       setStatus('already_registered')
       dispatchCatMessage("Problème de connexion... réessaie ! 🐾", 3000)
     }
-  }, [eventSlug])
+  }, [eventSlug, onUnregisterSuccess])
 
   return { status, join, unregister }
 }
@@ -182,8 +230,19 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, isLoading: registrationsLoading } = useEventRegistrations(event.id, event.capacity);
-  const { status: joinStatus, join, unregister } = useJoinEvent(event.id, isAlreadyRegistered ? 'already_registered' : 'idle');
+  const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
+  const { status: joinStatus, join, unregister } = useJoinEvent(
+    event.id,
+    isAlreadyRegistered ? 'already_registered' : 'idle',
+    () => {
+      optimisticJoin()
+      setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
+    },
+    () => {
+      optimisticUnregister()
+      setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
+    }
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
