@@ -182,7 +182,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants } = useEventRegistrations(event.id, event.capacity);
+  const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, isLoading: registrationsLoading } = useEventRegistrations(event.id, event.capacity);
   const { status: joinStatus, join, unregister } = useJoinEvent(event.id, isAlreadyRegistered ? 'already_registered' : 'idle');
 
   useEffect(() => {
@@ -191,9 +191,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   }, []);
 
   const relatedEvents = event.relatedEvents ?? [];
-  const attendees = event.attendees ?? [];
-  const hasLiveParticipants = liveParticipants.length > 0;
-  const participantsToShow = hasLiveParticipants ? liveParticipants : attendees;
 
   return (
     <div className="min-h-screen pb-20 bg-pastel-bg">
@@ -337,95 +334,82 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             </section>
 
             {/* Participants */}
-            {participantsToShow.length > 0 && (
+            {!registrationsLoading && (
               <section>
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-2xl font-bold font-display">Participants ({hasLiveParticipants ? count : (event.attendeesCount ?? attendees.length)})</h2>
+                  <h2 className="text-2xl font-bold font-display">Participants ({count})</h2>
                   <button className="font-medium hover:opacity-80" style={{ color: 'var(--ds-primary)' }}>Voir tout</button>
                 </div>
 
                 <div className="rounded-[32px] p-8 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
-                  <div className="flex flex-wrap gap-6">
-                    {hasLiveParticipants ? (
-                      <>
-                        {/* Host from frontmatter */}
-                        {event.host && (
-                          <div className="flex flex-col items-center gap-2">
-                            <div className="relative">
-                              <img
-                                src={event.host.avatar}
-                                alt={event.host.name}
-                                className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
-                                referrerPolicy="no-referrer"
-                              />
-                              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
-                                Hôte
-                              </span>
-                            </div>
-                            <span className="text-sm font-medium text-gray-700">{event.host.name}</span>
+                  {liveParticipants.length === 0 ? (
+                    <div className="flex flex-wrap items-center gap-6">
+                      {event.host && (
+                        <div className="flex flex-col items-center gap-2">
+                          <div className="relative">
+                            <img
+                              src={event.host.avatar}
+                              alt={event.host.name}
+                              className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
+                              referrerPolicy="no-referrer"
+                            />
+                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
+                              Hôte
+                            </span>
                           </div>
-                        )}
-                        {liveParticipants.map((p) => (
-                          <div key={p.userId} className="flex flex-col items-center gap-2">
-                            <div className="relative">
-                              {p.userImage ? (
-                                <img
-                                  src={p.userImage}
-                                  alt={p.userName ?? ''}
-                                  className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
-                                  referrerPolicy="no-referrer"
-                                />
-                              ) : (
-                                <div className="h-16 w-16 rounded-full border-2 border-white shadow-md flex items-center justify-center text-lg font-bold" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}>
-                                  {(p.userName ?? '?').charAt(0).toUpperCase()}
-                                </div>
-                              )}
-                            </div>
-                            <span className="text-sm font-medium text-gray-700">{p.userName ?? 'Anonyme'}</span>
-                          </div>
-                        ))}
-                      </>
-                    ) : (
-                      <>
-                        {attendees.map((attendee) => (
-                          <div key={attendee.id} className="flex flex-col items-center gap-2">
-                            <div className="relative">
-                              <img
-                                src={attendee.avatar}
-                                alt={attendee.name}
-                                className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
-                                referrerPolicy="no-referrer"
-                              />
-                              {attendee.role === 'Hôte' && (
-                                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
-                                  Hôte
-                                </span>
-                              )}
-                            </div>
-                            <span className="text-sm font-medium text-gray-700">{attendee.name}</span>
-                          </div>
-                        ))}
-                      </>
-                    )}
+                          <span className="text-sm font-medium text-gray-700">{event.host.name}</span>
+                        </div>
+                      )}
 
-                    {/* More Bubble */}
-                    {hasLiveParticipants && count > liveParticipants.length && (
-                      <div className="flex flex-col items-center gap-2">
-                         <div className="h-16 w-16 rounded-full bg-pink-50 flex items-center justify-center border-2 border-white shadow-md text-pink-500 font-bold">
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap gap-6">
+                      {event.host && (
+                        <div className="flex flex-col items-center gap-2">
+                          <div className="relative">
+                            <img
+                              src={event.host.avatar}
+                              alt={event.host.name}
+                              className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
+                              referrerPolicy="no-referrer"
+                            />
+                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
+                              Hôte
+                            </span>
+                          </div>
+                          <span className="text-sm font-medium text-gray-700">{event.host.name}</span>
+                        </div>
+                      )}
+                      {liveParticipants.map((p) => (
+                        <div key={p.userId} className="flex flex-col items-center gap-2">
+                          <div className="relative">
+                            {p.userImage ? (
+                              <img
+                                src={p.userImage}
+                                alt={p.userName ?? ''}
+                                className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
+                                referrerPolicy="no-referrer"
+                              />
+                            ) : (
+                              <div className="h-16 w-16 rounded-full border-2 border-white shadow-md flex items-center justify-center text-lg font-bold" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}>
+                                {(p.userName ?? '?').charAt(0).toUpperCase()}
+                              </div>
+                            )}
+                          </div>
+                          <span className="text-sm font-medium text-gray-700">{p.userName ?? 'Anonyme'}</span>
+                        </div>
+                      ))}
+
+                      {count > liveParticipants.length && (
+                        <div className="flex flex-col items-center gap-2">
+                          <div className="h-16 w-16 rounded-full bg-pink-50 flex items-center justify-center border-2 border-white shadow-md text-pink-500 font-bold">
                             +{count - liveParticipants.length}
-                         </div>
-                         <span className="text-sm font-medium text-gray-400">plus</span>
-                      </div>
-                    )}
-                    {!hasLiveParticipants && event.attendeesCount && event.attendeesCount > attendees.length && (
-                      <div className="flex flex-col items-center gap-2">
-                         <div className="h-16 w-16 rounded-full bg-pink-50 flex items-center justify-center border-2 border-white shadow-md text-pink-500 font-bold">
-                            +{event.attendeesCount - attendees.length}
-                         </div>
-                         <span className="text-sm font-medium text-gray-400">plus</span>
-                      </div>
-                    )}
-                  </div>
+                          </div>
+                          <span className="text-sm font-medium text-gray-400">plus</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </section>
             )}
