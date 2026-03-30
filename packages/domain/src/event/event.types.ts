@@ -6,6 +6,20 @@ import type { BaseEntity } from "@jeremie/shared/base"
 
 export type EventRegistrationStatus = "confirmed" | "cancelled" | "waitlisted"
 
+export type ScheduledReminderKind = "confirmation" | "reminder_d1" | "reminder_h1" | "post_event_h1"
+
+export type ScheduledReminderStatus = "pending" | "sent" | "cancelled" | "failed"
+
+export type ScheduledReminder = {
+  kind: ScheduledReminderKind
+  scheduledAt: string
+  status: ScheduledReminderStatus
+  sentAt?: string | null
+  cancelledAt?: string | null
+  failedAt?: string | null
+  error?: string | null
+}
+
 /**
  * EventRegistration - Inscription d'un utilisateur à un événement
  */
@@ -14,6 +28,7 @@ export type EventRegistration = BaseEntity & {
   eventSlug: string
   registeredAt: string
   status: EventRegistrationStatus
+  scheduledReminders: ScheduledReminder[]
 }
 
 /**
@@ -23,6 +38,7 @@ export type CreateEventRegistrationInput = {
   userId: string
   eventSlug: string
   status?: EventRegistrationStatus
+  scheduledReminders?: ScheduledReminder[]
 }
 
 /**

@@ -31,7 +31,7 @@ export type { Order, CreateOrderInput, OrderPaymentStatus, OrderRepository } fro
 export { makeOrderService, type OrderService, type OrderServiceDeps } from "./order"
 
 // Event domain
-export type { EventRegistration, CreateEventRegistrationInput, EventRegistrationStatus, EventRegistrationRepository, UserEventLog, UserEventAction, AppendUserEventLogInput, UserEventLogRepository } from "./event"
+export type { EventRegistration, CreateEventRegistrationInput, EventRegistrationStatus, ScheduledReminder, ScheduledReminderKind, ScheduledReminderStatus, EventRegistrationRepository, UserEventLog, UserEventAction, AppendUserEventLogInput, UserEventLogRepository } from "./event"
 
 // Auth (RBAC)
 export * from "./auth"
