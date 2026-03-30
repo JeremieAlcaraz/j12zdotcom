@@ -44,7 +44,7 @@ export type CreateEventRegistrationInput = {
 /**
  * UserEventAction - Actions possibles dans le log d'audit
  */
-export type UserEventAction = "registered" | "cancelled" | "reinstated"
+export type UserEventAction = "registered" | "cancelled" | "reinstated" | "email_confirmation_sent"
 
 /**
  * UserEventLog - Entrée immuable dans la table d'audit
