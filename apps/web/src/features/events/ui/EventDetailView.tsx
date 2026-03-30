@@ -531,45 +531,57 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 )}
                 {!participantsLabel && !urgencyLabel && <div className="mb-6" />}
 
-                <AuthRequiredAction
-                  reason="event_join"
-                  onUnauthenticated="modal"
-                  onAllowed={join}
-                >
-                  {({ onClick, isPending }) => (
-                    <button
-                      onClick={event => void onClick(event)}
-                      onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
-                      disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
-                      className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
-                      style={{
-                        backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
-                        color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
-                        boxShadow: 'var(--event-join-btn-shadow)',
-                      }}
-                    >
-                      {joinStatus === 'registered' || joinStatus === 'already_registered'
-                        ? <><Check className="h-5 w-5" /> Inscrit(e) !</>
-                        : joinStatus === 'loading' || isPending
-                          ? 'Inscription...'
-                          : 'Participer en ligne'
-                      }
-                    </button>
-                  )}
-                </AuthRequiredAction>
-
-                {(joinStatus === 'registered' || joinStatus === 'already_registered') && (
+                {event.isPast ? (
                   <button
-                    onClick={unregister}
-                    disabled={joinStatus === 'loading'}
-                    className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
-                    style={{
-                      backgroundColor: 'color-mix(in srgb, var(--color-error) 15%, transparent)',
-                      color: 'var(--color-error)',
-                    }}
+                    disabled
+                    className="w-full font-bold py-4 rounded-2xl disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-2"
+                    style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
                   >
-                    Se désinscrire
+                    Événement terminé
                   </button>
+                ) : (
+                  <>
+                    <AuthRequiredAction
+                      reason="event_join"
+                      onUnauthenticated="modal"
+                      onAllowed={join}
+                    >
+                      {({ onClick, isPending }) => (
+                        <button
+                          onClick={event => void onClick(event)}
+                          onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
+                          disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
+                          className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
+                          style={{
+                            backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
+                            color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
+                            boxShadow: 'var(--event-join-btn-shadow)',
+                          }}
+                        >
+                          {joinStatus === 'registered' || joinStatus === 'already_registered'
+                            ? <><Check className="h-5 w-5" /> Inscrit(e) !</>
+                            : joinStatus === 'loading' || isPending
+                              ? 'Inscription...'
+                              : 'Participer en ligne'
+                          }
+                        </button>
+                      )}
+                    </AuthRequiredAction>
+
+                    {(joinStatus === 'registered' || joinStatus === 'already_registered') && (
+                      <button
+                        onClick={unregister}
+                        disabled={joinStatus === 'registered' || joinStatus === 'already_registered'}
+                        className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+                        style={{
+                          backgroundColor: 'color-mix(in srgb, var(--color-error) 15%, transparent)',
+                          color: 'var(--color-error)',
+                        }}
+                      >
+                        Se désinscrire
+                      </button>
+                    )}
+                  </>
                 )}
               </div>
 
@@ -673,32 +685,42 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   <Share2 className="h-5 w-5" />
                 </button>
 
-                <AuthRequiredAction
-                  reason="event_join"
-                  onUnauthenticated="modal"
-                  onAllowed={join}
-                >
-                  {({ onClick, isPending }) => (
-                    <button
-                      onClick={event => void onClick(event)}
-                      onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
-                      disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
-                      className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
-                      style={{
-                        backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
-                        color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
-                        boxShadow: 'var(--event-join-btn-shadow)',
-                      }}
-                    >
-                      {joinStatus === 'registered' || joinStatus === 'already_registered'
-                        ? <><Check className="h-4 w-4" /> Inscrit(e)</>
-                        : joinStatus === 'loading' || isPending
-                          ? 'Inscription...'
-                          : 'Participer'
-                      }
-                    </button>
-                  )}
-                </AuthRequiredAction>
+                {event.isPast ? (
+                  <button
+                    disabled
+                    className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base disabled:cursor-not-allowed disabled:opacity-60 flex items-center gap-2"
+                    style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
+                  >
+                    Événement terminé
+                  </button>
+                ) : (
+                  <AuthRequiredAction
+                    reason="event_join"
+                    onUnauthenticated="modal"
+                    onAllowed={join}
+                  >
+                    {({ onClick, isPending }) => (
+                      <button
+                        onClick={event => void onClick(event)}
+                        onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
+                        disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
+                        className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
+                        style={{
+                          backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
+                          color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
+                          boxShadow: 'var(--event-join-btn-shadow)',
+                        }}
+                      >
+                        {joinStatus === 'registered' || joinStatus === 'already_registered'
+                          ? <><Check className="h-4 w-4" /> Inscrit(e)</>
+                          : joinStatus === 'loading' || isPending
+                            ? 'Inscription...'
+                            : 'Participer'
+                        }
+                      </button>
+                    )}
+                  </AuthRequiredAction>
+                )}
               </div>
             </div>
           </motion.div>

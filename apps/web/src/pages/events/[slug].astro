@@ -17,7 +17,17 @@ export async function getStaticPaths() {
 const { entry } = Astro.props
 const { data } = entry
 
-const event = { id: entry.id, ...data, image: data.image?.trim() || '/og-image.png' }
+const now = new Date()
+const eventDateParsed = data.eventDate ? new Date(data.eventDate) : null
+const isPast = eventDateParsed ? eventDateParsed < now : false
+
+const event = {
+  id: entry.id,
+  ...data,
+  image: data.image?.trim() || '/og-image.png',
+  isPast,
+  attendees: data.attendees?.map(a => ({ ...a, id: String(a.id) })),
+} as import('@features/events').EventDetail
 const body = entry.body ?? ''
 
 const title = data.title
