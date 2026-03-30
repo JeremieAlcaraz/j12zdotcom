@@ -60,6 +60,8 @@ relatedEvents:
     date: Ven 27 Fév · 18h30 GMT
     image: 'https://picsum.photos/seed/confidence/600/400'
     format: En ligne
+eventDate: "2026-04-25T19:00:00+02:00"
+eventEndDate: "2026-04-25T20:30:00+02:00"
 ---
 
 Ceci est un événement et un groupe de rencontre réservé aux femmes !

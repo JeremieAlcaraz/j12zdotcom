@@ -58,6 +58,8 @@ relatedEvents:
     date: Sam 7 Mar · 14h00
     image: 'https://picsum.photos/seed/pottery/600/400'
     format: En présentiel
+eventDate: "2026-04-18T09:00:00+02:00"
+eventEndDate: "2026-04-18T17:00:00+02:00"
 ---
 
 Une randonnée guidée dans les paysages exceptionnels de Yosemite. Niveau intermédiaire, prévoir de bonnes chaussures et de l'eau.

@@ -60,6 +60,8 @@ relatedEvents:
     date: Dim 8 Mar · 16h00
     image: 'https://picsum.photos/seed/book/600/400'
     format: En ligne
+eventDate: "2026-04-14T18:00:00+02:00"
+eventEndDate: "2026-04-14T20:00:00+02:00"
 ---
 
 Une table ronde réunissant designers, ingénieurs et chercheurs pour explorer comment l'intelligence artificielle transforme les pratiques créatives et les outils de design.

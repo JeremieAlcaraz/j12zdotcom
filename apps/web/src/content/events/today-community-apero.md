@@ -58,6 +58,8 @@ relatedEvents:
     date: Mar 3 Mar · 18h00
     image: 'https://picsum.photos/seed/tech/600/400'
     format: En présentiel
+eventDate: "2026-04-03T19:00:00+02:00"
+eventEndDate: "2026-04-03T21:00:00+02:00"
 ---
 
 Un apéro communauté organisé aujourd’hui pour tester le rendu visuel de la case du jour dans le calendrier.

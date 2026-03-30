@@ -59,6 +59,8 @@ relatedEvents:
     date: Dim 8 Mar · 16h00
     image: 'https://picsum.photos/seed/book/600/400'
     format: En ligne
+eventDate: "2026-04-05T07:00:00+02:00"
+eventEndDate: "2026-04-05T08:30:00+02:00"
 ---
 
 Commencez votre journée en douceur avec une séance de yoga et méditation au lever du soleil dans Central Park. Tous niveaux bienvenus.

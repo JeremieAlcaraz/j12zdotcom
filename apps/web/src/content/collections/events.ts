@@ -21,6 +21,7 @@ export const eventsCollection = defineCollection({
     coverStyle: z.literal('event-hero-v1').optional(),
     coverGenerated: z.boolean().optional(),
     eventDate: z.string().optional(),
+    eventEndDate: z.string().optional(),
     excerpt: z.string().optional(),
     // UI display — restent dans Astro, non synchronisés en DB
     host: z

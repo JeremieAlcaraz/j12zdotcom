@@ -58,6 +58,8 @@ relatedEvents:
     date: Ven 20 Mar · 18h30
     image: 'https://picsum.photos/seed/cook/600/400'
     format: En présentiel
+eventDate: "2026-04-12T14:00:00+02:00"
+eventEndDate: "2026-04-12T17:00:00+02:00"
 ---
 
 Découvrez l'art de la poterie dans cet atelier convivial pour débutants. Matériel fourni, repartez avec votre création.

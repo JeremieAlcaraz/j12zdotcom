@@ -4,7 +4,8 @@ date: "Sam 15 Mar · 18h30"
 time: "18h30 à 20h30 CET"
 location: "Montpellier"
 image: "/covers/events/atelier-crm-notion-montpellier.svg"
-eventDate: "2026-03-15T18:30:00+01:00"
+eventDate: "2026-05-10T18:30:00+02:00"
+eventEndDate: "2026-05-10T20:30:00+02:00"
 themes:
   - notion
   - automatisation
