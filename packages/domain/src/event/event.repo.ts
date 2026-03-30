@@ -10,6 +10,12 @@ export interface EventRegistrationRepository {
   getByUser(userId: string): Promise<EventRegistration[]>
   count(eventSlug: string): Promise<number>
   unregister(userId: string, eventSlug: string): Promise<{ registrationId: string | null }>
+  markReminderSent(
+    userId: string,
+    eventSlug: string,
+    kind: "confirmation" | "reminder_d1" | "reminder_h1" | "post_event_h1",
+    sentAt?: Date
+  ): Promise<void>
 }
 
 export interface UserEventLogRepository {
