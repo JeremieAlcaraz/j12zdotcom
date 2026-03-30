@@ -84,6 +84,9 @@ importers:
       '@jeremie/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@jeremie/mailing':
+        specifier: workspace:*
+        version: link:../../packages/mailing
       '@jeremie/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -136,6 +139,9 @@ importers:
       '@jeremie/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@jeremie/mailing':
+        specifier: workspace:*
+        version: link:../../packages/mailing
       '@jeremie/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
@@ -419,6 +425,25 @@ importers:
         specifier: ^4.3.6
         version: 4.3.6
     devDependencies:
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.2
+
+  packages/mailing:
+    dependencies:
+      '@aws-sdk/client-ses':
+        specifier: ^3.995.0
+        version: 3.995.0
+      nodemailer:
+        specifier: ^8.0.1
+        version: 8.0.1
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.10
+        version: 24.5.2
+      '@types/nodemailer':
+        specifier: ^7.0.11
+        version: 7.0.11
       typescript:
         specifier: ^5.8.3
         version: 5.9.2
