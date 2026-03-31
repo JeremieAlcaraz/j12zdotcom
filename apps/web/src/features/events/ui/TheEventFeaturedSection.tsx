@@ -28,17 +28,29 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
 
           {/* ── Petits cœurs décoratifs dans le gap ─────────── */}
           {[
-            { size: 22, top: '18%', left: '36.5%', rotate: -15, opacity: 0.55, delay: 0.5  },
-            { size: 14, top: '38%', left: '37.8%', rotate: 12,  opacity: 0.35, delay: 0.65 },
-            { size: 18, top: '58%', left: '36.2%', rotate: -8,  opacity: 0.45, delay: 0.75 },
-            { size: 10, top: '72%', left: '37.5%', rotate: 20,  opacity: 0.3,  delay: 0.85 },
-            { size: 16, top: '48%', left: '38.6%', rotate: -22, opacity: 0.4,  delay: 0.7  },
+            { size: 22, top: '18%', left: '36.5%', rotate: -15, opacity: 0.6,  delay: 0,    duration: 3.2, repeatDelay: 0.4 },
+            { size: 14, top: '38%', left: '37.8%', rotate: 12,  opacity: 0.4,  delay: 0.9,  duration: 2.7, repeatDelay: 0.6 },
+            { size: 18, top: '58%', left: '36.2%', rotate: -8,  opacity: 0.5,  delay: 1.8,  duration: 3.6, repeatDelay: 0.3 },
+            { size: 10, top: '72%', left: '37.5%', rotate: 20,  opacity: 0.35, delay: 0.4,  duration: 2.4, repeatDelay: 0.8 },
+            { size: 16, top: '48%', left: '38.6%', rotate: -22, opacity: 0.45, delay: 1.3,  duration: 3.0, repeatDelay: 0.5 },
           ].map((h, i) => (
             <motion.svg
               key={i}
-              initial={{ opacity: 0, scale: 0.3, rotate: h.rotate - 10 }}
-              animate={{ opacity: h.opacity, scale: 1, rotate: h.rotate }}
-              transition={{ delay: h.delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 18, scale: 0.15 }}
+              animate={{
+                opacity: [0, h.opacity, h.opacity, 0],
+                y:       [18, 6, -10, -26],
+                scale:   [0.15, 1, 0.88, 0.25],
+                rotate:  [h.rotate - 8, h.rotate, h.rotate + 4, h.rotate + 10],
+              }}
+              transition={{
+                delay: h.delay,
+                duration: h.duration,
+                repeat: Infinity,
+                repeatDelay: h.repeatDelay,
+                ease: 'easeInOut',
+                times: [0, 0.22, 0.72, 1],
+              }}
               width={h.size}
               height={h.size}
               viewBox="0 0 24 24"
