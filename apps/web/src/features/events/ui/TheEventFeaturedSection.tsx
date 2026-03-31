@@ -28,32 +28,23 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
 
           {/* ── Petits cœurs décoratifs dans le gap ─────────── */}
           {[
-            { size: 22, top: '18%', left: '36.5%', rotate: -15, opacity: 0.55, delay: 0,    duration: 5.5 },
-            { size: 14, top: '38%', left: '37.8%', rotate: 12,  opacity: 0.35, delay: 1.1,  duration: 6.8 },
-            { size: 18, top: '58%', left: '36.2%', rotate: -8,  opacity: 0.45, delay: 2.4,  duration: 7.2 },
-            { size: 10, top: '72%', left: '37.5%', rotate: 20,  opacity: 0.3,  delay: 0.6,  duration: 5.0 },
-            { size: 16, top: '48%', left: '38.6%', rotate: -22, opacity: 0.4,  delay: 1.8,  duration: 6.2 },
+            { size: 22, top: '18%', left: '36.5%', rotate: -15, opacity: 0.55, delay: 0.5  },
+            { size: 14, top: '38%', left: '37.8%', rotate: 12,  opacity: 0.35, delay: 0.65 },
+            { size: 18, top: '58%', left: '36.2%', rotate: -8,  opacity: 0.45, delay: 0.75 },
+            { size: 10, top: '72%', left: '37.5%', rotate: 20,  opacity: 0.3,  delay: 0.85 },
+            { size: 16, top: '48%', left: '38.6%', rotate: -22, opacity: 0.4,  delay: 0.7  },
           ].map((h, i) => (
             <motion.svg
               key={i}
-              initial={{ opacity: h.opacity, y: 0, scale: 1 }}
-              animate={{
-                y:     [0, -3, -1, -4, 0],
-                scale: [1, 1.03, 0.98, 1.02, 1],
-              }}
-              transition={{
-                delay: h.delay,
-                duration: h.duration,
-                repeat: Infinity,
-                repeatType: 'loop',
-                ease: 'easeInOut',
-              }}
+              initial={{ opacity: 0, scale: 0.3, rotate: h.rotate - 10 }}
+              animate={{ opacity: h.opacity, scale: 1, rotate: h.rotate }}
+              transition={{ delay: h.delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               width={h.size}
               height={h.size}
               viewBox="0 0 24 24"
               fill="var(--ds-primary)"
               className="absolute hidden lg:block pointer-events-none select-none z-10"
-              style={{ top: h.top, left: h.left, opacity: h.opacity, rotate: `${h.rotate}deg` }}
+              style={{ top: h.top, left: h.left }}
             >
               <path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
             </motion.svg>
