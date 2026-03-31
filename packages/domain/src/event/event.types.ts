@@ -50,6 +50,7 @@ export type UserEventAction =
   | "reinstated"
   | "email_confirmation_sent"
   | "email_reminder_d1_sent"
+  | "email_reminder_h1_sent"
 
 /**
  * UserEventLog - Entrée immuable dans la table d'audit
