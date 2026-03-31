@@ -5,7 +5,6 @@
 // UI Components
 export { default as AppShell } from './ui/AppShell.astro'
 export { CuratorCat } from './ui/CuratorCat'
-export { CustomCursor } from './ui/CustomCursor'
 export { ParticleButton } from './ui/ParticleButton'
 export { ProductCard } from './ui/ProductCard'
 export { ProductDetailPage } from './ui/ProductDetailPage'

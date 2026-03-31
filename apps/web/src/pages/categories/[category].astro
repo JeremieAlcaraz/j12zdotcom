@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/Base.astro'
 import AppShell from '@features/shop/ui/AppShell.astro'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
-import { CustomCursor } from '@features/shop/ui/CustomCursor'
 import BlogExperience from '@features/blog/islands/BlogExperience'
 import { getCollection } from 'astro:content'
 import { humanize, smartTruncate } from '@shared/utils/text'
@@ -45,7 +44,6 @@ const items = blogEntries.map((post) => {
     <AppShell>
       <BlogExperience client:load items={items} />
       <CuratorCatIsland client:idle={{ timeout: 2000 }} />
-      <CustomCursor client:only="react" />
     </AppShell>
   </section>
 </BaseLayout>

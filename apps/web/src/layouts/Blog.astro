@@ -4,10 +4,10 @@ import '@/features/blog/ui/blog-theme.css'
 import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
 import { ClientRouter } from 'astro:transitions'
-import BlogCursor from '@/features/blog/ui/BlogCursor'
 import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
 import HeartScrollProgress from '@/features/blog/ui/HeartScrollProgress'
+import CustomCursor from '@/features/blog/ui/CustomCursor'
 
 const { title, description, image, isArticle = false } = Astro.props
 ---
@@ -38,7 +38,7 @@ const { title, description, image, isArticle = false } = Astro.props
       <Header />
     </div>
     <slot />
-    <BlogCursor client:only="react" />
+    <CustomCursor client:only="react" />
     {!isArticle && <BlogCatIsland client:idle />}
     {isArticle && <FocusModeController />}
     {isArticle && <HeartScrollProgress client:load />}

@@ -5,7 +5,6 @@ import BaseLayout from '@/layouts/Base.astro'
 import AppShell from '@features/shop/ui/AppShell.astro'
 import ShopExperience from '@features/shop/islands/ShopExperience'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
-import { CustomCursor } from '@features/shop/ui/CustomCursor'
 import { getCollection } from 'astro:content'
 import { mapAstroOffersToShopProducts } from '@features/shop/model/astro.mapper'
 
@@ -25,7 +24,6 @@ if (!current) {
     <AppShell>
       <ShopExperience client:load products={products} initialSlug={slug} />
       <CuratorCatIsland client:idle={{ timeout: 2000 }} />
-      <CustomCursor client:only="react" />
     </AppShell>
   </section>
 </BaseLayout>

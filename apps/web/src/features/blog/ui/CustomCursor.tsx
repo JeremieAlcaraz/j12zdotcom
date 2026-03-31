@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const BlogCursor = () => {
+export const CustomCursor = () => {
   const dotRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
   const rafRef = useRef<number | null>(null)
@@ -74,7 +74,7 @@ export const BlogCursor = () => {
         <div
           className="w-4 h-4 rounded-full transition-transform duration-150"
           style={{
-            backgroundColor: 'var(--blog-salmon)',
+            backgroundColor: 'var(--blog-salmon, var(--color-salmon-300, #FF9AA2))',
             mixBlendMode: 'multiply',
             transform: `scale(${clicked ? 0.7 : hovering ? 2.2 : 1})`,
           }}
@@ -88,7 +88,7 @@ export const BlogCursor = () => {
         <div
           className="w-4 h-4 rounded-full transition-[transform,opacity] duration-150"
           style={{
-            border: '1px solid var(--blog-salmon)',
+            border: '1px solid var(--blog-salmon, var(--color-salmon-300, #FF9AA2))',
             transform: `scale(${clicked ? 1.5 : hovering ? 3.5 : 1.5})`,
             opacity: hovering ? 0.6 : 0.25,
           }}
@@ -98,4 +98,4 @@ export const BlogCursor = () => {
   )
 }
 
-export default BlogCursor
+export default CustomCursor

@@ -62,19 +62,7 @@
    Cursor & Chat cat
 ═══════════════════════════════════════════════════════════════ */
 
-body.blog-page,
-body.blog-page a,
-body.blog-page button {
-  cursor: none;
-}
-
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  body.blog-page,
-  body.blog-page a,
-  body.blog-page button {
-    cursor: auto;
-  }
-}
+/* cursor: none géré globalement dans index.css */
 
 @keyframes cat-float {
   0%   { transform: translateY(0); }

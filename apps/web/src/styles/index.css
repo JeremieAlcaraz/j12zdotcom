@@ -51,6 +51,14 @@
 @layer base {
   @import "./base.css";
   @import '@jeremie/tokens/typography.css';
+
+  /* Custom cursor global — masque le curseur natif sur desktop uniquement */
+  @media (pointer: fine) and (hover: hover) {
+    *,
+    *:hover {
+      cursor: none !important;
+    }
+  }
 }
 
 @layer components {
