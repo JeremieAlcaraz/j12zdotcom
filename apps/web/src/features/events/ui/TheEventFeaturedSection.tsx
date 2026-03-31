@@ -38,8 +38,8 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
               key={i}
               initial={{ opacity: h.opacity, y: 0, scale: 1 }}
               animate={{
-                y:     [0, -6, -2, -8, 0],
-                scale: [1, 1.06, 0.97, 1.04, 1],
+                y:     [0, -3, -1, -4, 0],
+                scale: [1, 1.03, 0.98, 1.02, 1],
               }}
               transition={{
                 delay: h.delay,
