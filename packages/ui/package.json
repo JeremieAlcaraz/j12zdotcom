@@ -2,6 +2,13 @@
   "name": "@jeremie/ui",
   "version": "0.1.0",
   "type": "module",
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "react": "19.1.0"
+  },
   "dependencies": {
     "@jeremie/tokens": "workspace:^0.1.0",
     "@justinribeiro/lite-youtube": "^1.8.0",
