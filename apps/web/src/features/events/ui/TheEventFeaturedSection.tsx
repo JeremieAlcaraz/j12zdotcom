@@ -167,6 +167,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
           </motion.div>
 
           {/* ── Colonne droite : image ──────────────────────────── */}
+          <a href={`/events/${event.id}`} className="block">
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: 12, rotate: 0 }}
             animate={{ opacity: 1, scale: 1, y: 0, rotate: 2 }}
@@ -205,6 +206,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
                 color-mix(in srgb, var(--event-page-bg) 22%, transparent) 100%)`
             }} />
           </motion.div>
+          </a>
 
         </div>
       </div>

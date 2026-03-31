@@ -43,7 +43,7 @@ export const CustomCursor = () => {
     const up = () => setClicked(false)
     const over = (e: MouseEvent) => {
       const t = e.target as HTMLElement
-      const next = t.tagName === 'BUTTON' || t.tagName === 'A' || t.closest('[data-hoverable="true"]') !== null
+      const next = t.tagName === 'BUTTON' || t.tagName === 'A' || t.closest('a') !== null || t.closest('button') !== null || t.closest('[data-hoverable="true"]') !== null
       setHovering(prev => prev === next ? prev : next)
     }
 
