@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { MapPin, Calendar, ArrowRight, PlayCircle } from 'lucide-react';
+import { resolveDisplayDate } from '../lib/formatDate';
 
 interface EventCardProps {
   id: string;
   title: string;
   date: string;
+  eventDate?: string;
   location?: string;
   image: string;
   category?: string;
@@ -13,7 +15,7 @@ interface EventCardProps {
   excerpt?: string;
 }
 
-export default function EventCard({ id, title, date, location, image, category, isPast = false, excerpt }: EventCardProps) {
+export default function EventCard({ id, title, date, eventDate, location, image, category, isPast = false, excerpt }: EventCardProps) {
   const truncatedTitle = title.split(/\s+/).slice(0, 4).join(' ') + (title.split(/\s+/).length > 4 ? '…' : '');
   const imageSrc = image?.trim() || '/og-image.png'
 
@@ -63,7 +65,7 @@ export default function EventCard({ id, title, date, location, image, category, 
             style={{ color: 'var(--ds-primary)' }}
           >
             <Calendar className="h-3 w-3" />
-            <span>{date}</span>
+            <span>{resolveDisplayDate(eventDate, date)}</span>
           </div>
 
           <h3

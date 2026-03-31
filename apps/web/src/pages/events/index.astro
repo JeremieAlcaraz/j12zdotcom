@@ -8,15 +8,30 @@ import '@features/events/ui/events.css'
 const allEvents = await getCollection('events')
 const cardCoverPath = (slug: string) => `/covers/events/${slug}.4x3.svg?v=2`
 
+const now = new Date()
+const isPastEvent = (e: (typeof allEvents)[number]) =>
+  e.data.status === 'past' ||
+  (e.data.eventDate != null && new Date(e.data.eventDate) < now)
+
 const allUpcoming = allEvents
-  .filter(e => e.data.status !== 'past')
+  .filter(e => !isPastEvent(e))
+  .sort((a, b) => {
+    const da = a.data.eventDate ? new Date(a.data.eventDate).getTime() : Infinity
+    const db = b.data.eventDate ? new Date(b.data.eventDate).getTime() : Infinity
+    return da - db
+  })
   .map(e => ({ id: e.id, ...e.data, image: cardCoverPath(e.id) }))
 
 const featuredEvent = allUpcoming[0]
 const upcomingEvents = allUpcoming.slice(1)
 
 const pastEvents = allEvents
-  .filter(e => e.data.status === 'past')
+  .filter(e => isPastEvent(e))
+  .sort((a, b) => {
+    const da = a.data.eventDate ? new Date(a.data.eventDate).getTime() : 0
+    const db = b.data.eventDate ? new Date(b.data.eventDate).getTime() : 0
+    return db - da
+  })
   .map(e => ({ id: e.id, ...e.data, image: cardCoverPath(e.id) }))
 
 const title = 'Événements'
