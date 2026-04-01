@@ -87,6 +87,9 @@ importers:
       '@jeremie/mailing':
         specifier: workspace:*
         version: link:../../packages/mailing
+      '@jeremie/ntfy':
+        specifier: workspace:*
+        version: link:../../packages/ntfy
       '@jeremie/shared':
         specifier: workspace:*
         version: link:../../packages/shared
