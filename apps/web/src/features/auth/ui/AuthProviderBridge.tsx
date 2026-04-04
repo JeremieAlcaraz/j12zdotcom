@@ -12,12 +12,7 @@ const webAuthViewPaths = {
   SIGN_UP: 'signup',
 }
 
-const defaultSocialProviders: SocialProvider[] = [
-  'github',
-  'google',
-  'facebook',
-  'apple',
-]
+const defaultSocialProviders: SocialProvider[] = ['google']
 
 export default function AuthProviderBridge({
   children,
