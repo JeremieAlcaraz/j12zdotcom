@@ -569,17 +569,30 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     </AuthRequiredAction>
 
                     {(joinStatus === 'registered' || joinStatus === 'already_registered') && (
-                      <button
-                        onClick={unregister}
-                        disabled={joinStatus === 'loading'}
-                        className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
-                        style={{
-                          backgroundColor: 'color-mix(in srgb, var(--color-error) 15%, transparent)',
-                          color: 'var(--color-error)',
-                        }}
-                      >
-                        Se désinscrire
-                      </button>
+                      <>
+                        {event.meetingUrl && (
+                          <a
+                            href={event.meetingUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] flex items-center justify-center gap-2 text-white"
+                            style={{ backgroundColor: '#1a73e8' }}
+                          >
+                            <span>📹</span> Rejoindre Google Meet
+                          </a>
+                        )}
+                        <button
+                          onClick={unregister}
+                          disabled={joinStatus === 'loading'}
+                          className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+                          style={{
+                            backgroundColor: 'color-mix(in srgb, var(--color-error) 15%, transparent)',
+                            color: 'var(--color-error)',
+                          }}
+                        >
+                          Se désinscrire
+                        </button>
+                      </>
                     )}
                   </>
                 )}

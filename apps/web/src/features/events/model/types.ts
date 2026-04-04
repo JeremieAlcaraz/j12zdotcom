@@ -34,6 +34,7 @@ export interface EventDetail extends EventCard {
   format?: string
   formatDetails?: string
   description?: string
+  meetingUrl?: string | null
   host?: EventHost
   group?: {
     name: string
