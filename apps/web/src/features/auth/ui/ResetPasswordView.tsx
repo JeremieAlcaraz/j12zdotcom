@@ -1,0 +1,33 @@
+import { AuthView } from '@daveyplate/better-auth-ui'
+import AuthProviderBridge from './AuthProviderBridge'
+import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
+import AuthUiFallback from './AuthUiFallback'
+import { authViewLocalization } from './auth-ui.localization'
+import { authViewClassNames } from './auth-ui.theme'
+
+export default function ResetPasswordView() {
+  return (
+    <AuthUiErrorBoundary
+      fallback={
+        <AuthUiFallback
+          title="Réinitialisation indisponible"
+          action={
+            <a className="btn btn-primary btn-sm" href="/auth/signin">
+              Retour à la connexion
+            </a>
+          }
+        />
+      }
+    >
+      <AuthProviderBridge>
+        <AuthView
+          className="mx-auto w-full max-w-[44rem]"
+          classNames={authViewClassNames}
+          localization={authViewLocalization}
+          view="RESET_PASSWORD"
+          redirectTo="/"
+        />
+      </AuthProviderBridge>
+    </AuthUiErrorBoundary>
+  )
+}
