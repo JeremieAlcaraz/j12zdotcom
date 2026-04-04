@@ -18,6 +18,7 @@
     "covers:sync": "rm -rf ~/code/j12zdotcom/dev/apps/web/public/covers/events && pnpm --dir ~/Development/_programmation/tries/2026-03-21-event-cover-generator run covers:generate -- --source ~/code/j12zdotcom/dev/apps/web/src/content/events --out ~/code/j12zdotcom/dev/apps/web/public/covers/events --formats og,card",
     "audit:content-taxonomy": "node scripts/audit-content-taxonomy.mjs",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
+    "watch:content": "bun run scripts/content-watcher.ts",
     "build": "astro check && astro build",
     "build:prod": "pnpm run clean && pnpm run build",
     "preview:static": "pnpm dlx serve dist"
@@ -62,6 +63,7 @@
     "astro-font": "1.1.0",
     "better-auth": "^1.4.18",
     "canvas-confetti": "^1.9.4",
+    "chokidar": "^5.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "daisyui": "^5.1.8",
