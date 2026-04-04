@@ -312,11 +312,49 @@ try {
   let synced = 0
   let errors = 0
 
+  // ── Meet auto-generation config ──────────────────────────────────────────
+  const CALENDAR_ENABLED = process.env.CALENDAR_ENABLED === 'true' || process.env.CALENDAR_ENABLED === '1'
+  const CALENDAR_SYNC_SECRET = process.env.CALENDAR_SYNC_SECRET?.trim()
+  const CORE_INTERNAL_URL = (process.env.CORE_INTERNAL_BASE_URL ?? 'http://127.0.0.1:3000').replace(/\/+$/, '')
+  const canAutoMeet = CALENDAR_ENABLED && !!CALENDAR_SYNC_SECRET && !DRY_RUN
+
+  if (canAutoMeet) {
+    console.log('  📅 Meet auto-generation enabled')
+  }
+
   for (const record of records) {
     try {
-      await repo.upsert(record)
+      // 1. Upsert du record en DB
+      const upserted = await repo.upsert(record)
       console.log(`  ✅ ${record.kind}:${record.id}`)
       synced++
+
+      // 2. Auto-generate Meet link pour les events visio sans Meet existant
+      if (
+        canAutoMeet &&
+        record.kind === 'event' &&
+        record.mode === 'en-ligne' &&
+        record.eventStartAt &&
+        !upserted.eventMeetingUrl
+      ) {
+        try {
+          const res = await fetch(`${CORE_INTERNAL_URL}/api/events/${record.id}/meet`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-calendar-sync-secret': CALENDAR_SYNC_SECRET!,
+            },
+          })
+          const json = await res.json() as { success: boolean; data?: { meetingUrl?: string }; error?: string }
+          if (json.success && json.data?.meetingUrl) {
+            console.log(`  📹 Meet generated for ${record.id}: ${json.data.meetingUrl}`)
+          } else {
+            console.warn(`  ⚠️  Meet generation skipped for ${record.id}: ${json.error ?? 'unknown error'}`)
+          }
+        } catch (meetErr) {
+          console.warn(`  ⚠️  Meet generation failed for ${record.id}: ${meetErr instanceof Error ? meetErr.message : String(meetErr)}`)
+        }
+      }
     } catch (err) {
       console.error(`  ❌ ${record.kind}:${record.id} — ${err instanceof Error ? err.message : String(err)}`)
       errors++
