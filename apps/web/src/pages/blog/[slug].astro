@@ -1,10 +1,4 @@
 ---
-// Feature flag
-const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
-if (!blogEnabled) {
-  return Astro.redirect('/blog/coming-soon', 302)
-}
-
 import BlogLayout from '@/layouts/Blog.astro'
 import { getSinglePage } from '@shared/utils/contentParser'
 import { render } from 'astro:content'
@@ -20,7 +14,13 @@ import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 
 export async function getStaticPaths() {
-  const posts = await getSinglePage('articles')
+  // Feature flag
+const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+if (!blogEnabled) {
+  return Astro.redirect('/blog/coming-soon', 302)
+}
+
+const posts = await getSinglePage('articles')
   return posts.map(post => ({
     params: { slug: post.id.replace(/^_demos\//, '') },
     props: { post },
