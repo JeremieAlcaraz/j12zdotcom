@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/Base.astro'
 import { siteConfig } from '@site/config/siteConfig'
 
 // Si le blog est activé, rediriger vers le vrai blog
-const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+const blogEnabled = process.env.BLOG_ENABLED !== 'false'
 if (blogEnabled) {
   return Astro.redirect('/blog', 302)
 }

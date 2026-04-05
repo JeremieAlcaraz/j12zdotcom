@@ -4,8 +4,8 @@ import BlogListingClient from '@/features/blog/BlogListingClient'
 import { getSinglePage } from '@shared/utils/contentParser'
 import type { ArticleItem } from '@/features/blog/BlogListingClient'
 
-// Feature flag : imports d'abord, logique ensuite (règle Astro)
-const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+// Feature flag — process.env fonctionne en frontmatter server-side
+const blogEnabled = process.env.BLOG_ENABLED !== 'false'
 if (!blogEnabled) {
   return Astro.redirect('/blog/coming-soon', 302)
 }

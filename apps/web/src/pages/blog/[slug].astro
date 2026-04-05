@@ -15,7 +15,7 @@ import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 
 export async function getStaticPaths() {
   // Feature flag
-const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+const blogEnabled = process.env.BLOG_ENABLED !== 'false'
 if (!blogEnabled) {
   return Astro.redirect('/blog/coming-soon', 302)
 }

@@ -17,7 +17,8 @@ export const defaultLogo: string = mainLogo.src
 export const defaultLogoDark: string = mainLogo.src
 
 /** Blog enabled flag — false en prod jusqu'au lancement */
-export const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+// process.env fonctionne en server-side Astro (import.meta.env ne lit pas les vars custom sans PUBLIC_)
+export const blogEnabled = process.env.BLOG_ENABLED !== 'false'
 
 /** Liens par défaut – peuvent être overridés via la prop `links` */
 export const defaultLinks: NavLink[] = [
