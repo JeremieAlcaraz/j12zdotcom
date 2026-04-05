@@ -71,12 +71,19 @@ const { links = defaultLinks } = Astro.props
             <li>
               <a
                 href={link.href}
-                class="nav-link-with-tooltip rounded-full px-4 py-2 font-medium transition-all hover:bg-primary/15 hover:text-primary"
+                class="nav-link-with-tooltip rounded-full px-4 py-2 font-medium transition-all hover:bg-primary/15 hover:text-primary relative flex flex-col items-center gap-0"
                 data-tooltip={link.tooltip}
                 data-tooltip-position="bottom"
               >
-                {link.icon && <Icon name={link.icon} size={18} class="opacity-70" />}
-                {link.label}
+                <span class="flex items-center gap-1">
+                  {link.icon && <Icon name={link.icon} size={18} class="opacity-70" />}
+                  {link.label}
+                </span>
+                {link.disabled && (
+                  <span class="text-[9px] font-semibold tracking-wide leading-none px-1.5 py-0.5 rounded-full" style="background: color-mix(in oklch, var(--color-primary) 15%, transparent); color: var(--color-primary); opacity: 0.8">
+                    bientôt
+                  </span>
+                )}
                 {link.tooltip && (
                   <span class="tooltip-bubble" data-position="bottom">
                     {link.tooltip}
