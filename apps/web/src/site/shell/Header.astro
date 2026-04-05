@@ -68,7 +68,7 @@ const { links = defaultLinks } = Astro.props
           }
           // Sinon, créer un lien simple
           return (
-            <li>
+            <li class="overflow-visible">
               <a
                 href={link.href}
                 class="nav-link-with-tooltip rounded-full px-4 py-2 font-medium transition-all hover:bg-primary/15 hover:text-primary relative"
@@ -78,7 +78,7 @@ const { links = defaultLinks } = Astro.props
                 {link.icon && <Icon name={link.icon} size={18} class="opacity-70" />}
                 {link.label}
                 {link.disabled && (
-                  <span class="absolute -bottom-3.5 left-1/2 -translate-x-1/2 text-[9px] font-semibold tracking-wide leading-none px-1.5 py-0.5 rounded-full pointer-events-none" style="background: color-mix(in oklch, var(--color-primary) 12%, transparent); color: var(--color-primary); opacity: 0.85;">
+                  <span class="absolute -bottom-4 left-2 text-[9px] font-semibold tracking-wide leading-none px-1.5 py-0.5 rounded-full pointer-events-none" style="background: color-mix(in oklch, var(--color-primary) 12%, transparent); color: var(--color-primary); opacity: 0.85;">
                     bientôt
                   </span>
                 )}
