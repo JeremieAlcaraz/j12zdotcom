@@ -4,4 +4,5 @@ export type NavLink = {
   icon?: string
   children?: NavLink[]
   tooltip?: string
+  disabled?: boolean
 }

@@ -16,13 +16,19 @@ export const defaultLogo: string = mainLogo.src
 /** Variante utilisée automatiquement en mode sombre */
 export const defaultLogoDark: string = mainLogo.src
 
+/** Blog enabled flag — false en prod jusqu'au lancement */
+export const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+
 /** Liens par défaut – peuvent être overridés via la prop `links` */
 export const defaultLinks: NavLink[] = [
   {
-    href: '/blog',
+    href: blogEnabled ? '/blog' : '/blog/coming-soon',
     label: 'Blog ✦',
     icon: 'bookmark',
-    tooltip: "Le blog éditorial — Douceur & Code 🌸",
+    tooltip: blogEnabled
+      ? "Le blog éditorial — Douceur & Code 🌸"
+      : "Blog bientôt disponible 🌸",
+    disabled: !blogEnabled,
   },
   {
     href: '/events',

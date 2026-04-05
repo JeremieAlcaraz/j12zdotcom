@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+import { siteConfig } from '@site/config/siteConfig'
+
+// Si le blog est activé, rediriger vers le vrai blog
+const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+if (blogEnabled) {
+  return Astro.redirect('/blog', 302)
+}
+
+export const prerender = false
+---
+
+<BaseLayout
+  title="Blog — Bientôt disponible"
+  meta_title={`Blog | ${siteConfig.site.title}`}
+  description="Le blog arrive bientôt. Des articles sur la productivité douce, le numérique et la créativité."
+  noindex={true}
+>
+  <section class="min-h-[60vh] flex items-center justify-center px-4">
+    <div class="text-center max-w-lg mx-auto space-y-6">
+
+      <div class="text-6xl">📖</div>
+
+      <h1 class="text-3xl font-bold font-display">
+        Le blog arrive bientôt
+      </h1>
+
+      <p class="text-base-content/70 text-lg leading-relaxed">
+        J'y prépare des articles sur la productivité douce,
+        le numérique apaisé et la créativité du quotidien.
+      </p>
+
+      <p class="text-base-content/50 text-sm">
+        En attendant, tu peux explorer les événements ou les outils ✨
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+        <a href="/events" class="btn btn-primary rounded-2xl">
+          Voir les événements ✶
+        </a>
+        <a href="/shop" class="btn btn-outline rounded-2xl">
+          S'équiper ◈
+        </a>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

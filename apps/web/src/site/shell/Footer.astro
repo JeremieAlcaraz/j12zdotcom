@@ -5,8 +5,17 @@ import { footerLinks } from '@site/config/navigation'
 <footer class="footer footer-horizontal footer-center bg-base-300 text-base-content rounded p-10 relative">
   {import.meta.env.DEV && (
     <div class="absolute bottom-4 left-4 flex items-center gap-2 text-xs opacity-50 hover:opacity-100 transition-opacity">
-      <span class="font-mono font-bold">DEV MODE:</span>
-      <a class="link link-hover" href="/style-guide">UI</a>
+      <span class="font-mono font-bold">
+        {import.meta.env.PREVIEW_PROD_MODE === 'true' ? '⚠️ PREVIEW PROD:' : 'DEV MODE:'}
+      </span>
+      {import.meta.env.PREVIEW_PROD_MODE === 'true' ? (
+        <span class="text-warning font-mono">flags prod activés</span>
+      ) : (
+        <a class="link link-hover" href="/style-guide">UI</a>
+      )}
+      {import.meta.env.BLOG_ENABLED === 'false' && (
+        <span class="badge badge-xs badge-warning">blog off</span>
+      )}
     </div>
   )}
   <nav>

@@ -1,4 +1,10 @@
 ---
+// Feature flag
+const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+if (!blogEnabled) {
+  return Astro.redirect('/blog/coming-soon', 302)
+}
+
 import BlogLayout from '@/layouts/Blog.astro'
 import { getSinglePage } from '@shared/utils/contentParser'
 import { render } from 'astro:content'

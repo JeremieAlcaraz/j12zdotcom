@@ -1,4 +1,10 @@
 ---
+// Feature flag : blog désactivé en prod jusqu'au lancement
+const blogEnabled = import.meta.env.BLOG_ENABLED !== 'false'
+if (!blogEnabled) {
+  return Astro.redirect('/blog/coming-soon', 302)
+}
+
 import BlogLayout from '@/layouts/Blog.astro'
 import BlogListingClient from '@/features/blog/BlogListingClient'
 import { getSinglePage } from '@shared/utils/contentParser'
