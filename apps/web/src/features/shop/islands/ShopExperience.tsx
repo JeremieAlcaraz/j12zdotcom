@@ -4,8 +4,8 @@ import { useShopExperienceState } from '@features/shop/presentation/useShopExper
 import { ShopListingView } from '@features/shop/ui/ShopListingView'
 
 const ProductDetailPage = lazy(async () => {
-  const module = await import('@features/shop/ui/ProductDetailPage')
-  return { default: module.ProductDetailPage }
+  const module = await import('@features/shop/ui/ProductDetailSwitch')
+  return { default: module.ProductDetailSwitch }
 })
 
 export type ShopExperienceProps = {

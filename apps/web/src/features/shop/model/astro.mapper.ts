@@ -94,6 +94,7 @@ export function mapAstroOfferToShopProduct(entry: CollectionEntry<'offers'>): Sh
     id: entry.id,
     slug: entry.id,
     type: d.type,
+    offerType: d.offerType,
     title: d.title,
     subtitle: getSubtitle(d),
     description: d.excerpt ?? d.description ?? '',

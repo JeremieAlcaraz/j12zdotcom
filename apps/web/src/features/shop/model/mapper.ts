@@ -99,6 +99,7 @@ export const mapShopEntryToProduct = (entry: CollectionEntry<'offers'>): ShopPro
     id: entry.id,
     slug: entry.id,
     type: entry.data.type,
+    offerType: entry.data.offerType,
     title: entry.data.title,
     subtitle: getSubtypeSubtitle(entry),
     description: entry.data.excerpt ?? entry.data.description,

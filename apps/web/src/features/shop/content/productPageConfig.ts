@@ -1,0 +1,121 @@
+import { z } from 'zod'
+import type { ShopProduct } from '@features/shop/model/types'
+import { coachingPageConfig } from './pages/coaching.page'
+import { formationPageConfig } from './pages/formation.page'
+
+const ctaSchema = z.object({
+  label: z.string().min(1),
+  action: z.enum(['booking', 'anchor', 'url']),
+  target: z.string().optional(),
+  href: z.string().optional(),
+})
+
+const mediaSchema = z.object({
+  assetKey: z.string().min(1),
+  alt: z.string().min(1),
+  placeholder: z.boolean().default(true),
+})
+
+const heroSectionSchema = z.object({
+  id: z.string().min(1),
+  type: z.literal('hero'),
+  enabled: z.boolean().default(true),
+  content: z.object({
+    eyebrow: z.string().optional(),
+    title: z.string().min(1),
+    subtitle: z.string().min(1),
+    microCopy: z.string().optional(),
+    ctaPrimary: ctaSchema.optional(),
+    ctaSecondary: ctaSchema.optional(),
+  }),
+  media: mediaSchema.optional(),
+})
+
+const bulletListSectionSchema = z.object({
+  id: z.string().min(1),
+  type: z.literal('bulletList'),
+  enabled: z.boolean().default(true),
+  content: z.object({
+    title: z.string().min(1),
+    items: z.array(z.string().min(1)).min(1),
+  }),
+})
+
+const beforeAfterSectionSchema = z.object({
+  id: z.string().min(1),
+  type: z.literal('beforeAfter'),
+  enabled: z.boolean().default(true),
+  content: z.object({
+    title: z.string().min(1),
+    items: z.array(z.object({ before: z.string().min(1), after: z.string().min(1) })).min(1),
+  }),
+})
+
+const modulesSectionSchema = z.object({
+  id: z.string().min(1),
+  type: z.literal('modules'),
+  enabled: z.boolean().default(true),
+  content: z.object({
+    title: z.string().min(1),
+    items: z.array(z.object({ title: z.string().min(1), description: z.string().min(1) })).min(1),
+    ctaInline: ctaSchema.optional(),
+  }),
+})
+
+const faqSectionSchema = z.object({
+  id: z.string().min(1),
+  type: z.literal('faq'),
+  enabled: z.boolean().default(true),
+  content: z.object({
+    title: z.string().min(1),
+    items: z.array(z.object({ q: z.string().min(1), a: z.string().min(1) })).min(1),
+  }),
+})
+
+const ctaBlockSectionSchema = z.object({
+  id: z.string().min(1),
+  type: z.enum(['booking', 'finalCta']),
+  enabled: z.boolean().default(true),
+  content: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    ctaPrimary: ctaSchema,
+  }),
+})
+
+export const productPageConfigSchema = z.object({
+  pageId: z.string().min(1),
+  offerType: z.enum(['formation', 'coaching']),
+  sections: z
+    .array(
+      z.discriminatedUnion('type', [
+        heroSectionSchema,
+        bulletListSectionSchema,
+        beforeAfterSectionSchema,
+        modulesSectionSchema,
+        faqSectionSchema,
+        ctaBlockSectionSchema,
+      ])
+    )
+    .min(1),
+})
+
+export type ProductPageConfig = z.input<typeof productPageConfigSchema>
+export type ParsedProductPageConfig = z.output<typeof productPageConfigSchema>
+export type ProductPageSection = ParsedProductPageConfig['sections'][number]
+export type ProductPageCta = z.output<typeof ctaSchema>
+
+const parsedPageConfigs: Record<'formation' | 'coaching', ParsedProductPageConfig> = {
+  formation: productPageConfigSchema.parse(formationPageConfig),
+  coaching: productPageConfigSchema.parse(coachingPageConfig),
+}
+
+export const hasDeclarativeConfigForProduct = (product: ShopProduct): boolean => {
+  return product.offerType === 'formation' || product.offerType === 'coaching'
+}
+
+export const getProductPageConfig = (product: ShopProduct): ParsedProductPageConfig | null => {
+  if (product.offerType === 'formation') return parsedPageConfigs.formation
+  if (product.offerType === 'coaching') return parsedPageConfigs.coaching
+  return null
+}

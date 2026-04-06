@@ -4,6 +4,7 @@ export type ShopProduct = {
   id: string
   slug: string
   type: ShopProductType
+  offerType?: string
   title: string
   subtitle: string
   description: string
