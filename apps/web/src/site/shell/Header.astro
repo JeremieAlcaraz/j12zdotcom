@@ -105,7 +105,7 @@ const { links = defaultLinks } = Astro.props
 
     <!-- CONTRÔLE THÈME : icône cycle + dropdown sélecteur -->
     <div class="flex items-center">
-      <!-- Bouton cycle (morning → afternoon → night → morning) -->
+      <!-- Bouton cycle (morning → night → morning) -->
       <button id="theme-toggle" class="btn btn-ghost btn-circle">
         <Icon name="sun" id="sun-icon" size={20} class="inline-block" title="Cycle de thème" />
         <Icon name="moon" id="moon-icon" size={20} class="inline-block hidden" title="Cycle de thème" />
@@ -127,12 +127,6 @@ const { links = defaultLinks } = Astro.props
             <button id="theme-opt-morning" class="flex items-center gap-2 w-full text-left theme-option" data-theme-value="morning">
               <span>🌅</span>
               <span>Morning</span>
-            </button>
-          </li>
-          <li>
-            <button id="theme-opt-afternoon" class="flex items-center gap-2 w-full text-left theme-option" data-theme-value="afternoon">
-              <span>☀️</span>
-              <span>Afternoon</span>
             </button>
           </li>
           <li>

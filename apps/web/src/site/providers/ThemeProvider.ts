@@ -6,21 +6,20 @@ import { keyboardShortcuts } from '@shared/utils/keyboardShortcuts'
 
 const THEME_STORAGE_KEY = 'theme'
 
-export type Theme = 'morning' | 'afternoon' | 'night'
+export type Theme = 'morning' | 'night'
 
-const THEMES: Theme[] = ['morning', 'afternoon', 'night']
+const THEMES: Theme[] = ['morning', 'night']
 
 // Icône à afficher selon le thème
 const THEME_ICON: Record<Theme, 'sun' | 'moon'> = {
-  morning:   'sun',
-  afternoon: 'sun',
-  night:     'moon',
+  morning: 'sun',
+  night:   'moon',
 }
 
 // RETOURNE le thème actif (depuis data-theme sur <html>)
 export const currentTheme = (): Theme => {
   const t = document.documentElement.getAttribute('data-theme') as Theme
-  return THEMES.includes(t) ? t : 'afternoon'
+  return THEMES.includes(t) ? t : 'morning'
 }
 
 // ==========================================
@@ -105,7 +104,7 @@ export const setTheme = (theme: Theme, event?: MouseEvent) => {
 }
 
 // ==========================================
-// TOGGLE — cycle morning → afternoon → night → morning
+// TOGGLE — cycle morning → night → morning
 // ==========================================
 
 export const toggleTheme = (event?: MouseEvent | KeyboardEvent) => {
@@ -154,5 +153,5 @@ keyboardShortcuts.register({
   shift: true,
   context: 'global',
   handler: () => toggleTheme(),
-  description: 'Cycle themes: morning → afternoon → night',
+  description: 'Cycle themes: morning → night',
 })
