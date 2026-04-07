@@ -12,10 +12,10 @@ export default function AuthNavControls() {
         </AuthSignedIn>
 
         <AuthSignedOut withProvider={false}>
-          <a href="/auth/signin" className="btn btn-sm btn-primary">
+          <a href="/auth/signin" className="btn btn-sm btn-primary hidden sm:inline-flex">
             Connexion
           </a>
-          <a href="/auth/signup" className="btn btn-sm btn-outline">
+          <a href="/auth/signup" className="btn btn-sm btn-outline hidden sm:inline-flex">
             Inscription
           </a>
         </AuthSignedOut>

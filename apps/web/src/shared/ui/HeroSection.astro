@@ -10,7 +10,7 @@ import catsBackground from '@/assets/img_opt/cat-banner.webp'
     class="grid w-full max-w-4xl grid-cols-1 items-center gap-8 text-center"
   >
     <!-- COLONNE TEXTE -->
-    <div class="flex flex-col items-center justify-center gap-6 p-4 pb-44 lg:gap-8 lg:pb-52">
+    <div class="flex flex-col items-center justify-center gap-6 p-4 pb-[28vw] sm:gap-6 sm:pb-44 lg:gap-8 lg:pb-52">
       <span class="inline-flex items-center gap-2 rounded-full border border-base-content/20 bg-base-content/5 px-4 py-1.5 text-sm font-medium tracking-wide text-base-content/60 backdrop-blur-sm">
         <span class="text-primary">✦</span>
         Formateur en Productivité Douce
@@ -46,8 +46,7 @@ import catsBackground from '@/assets/img_opt/cat-banner.webp'
         <!-- CTA principal : Événements -->
         <a
           href="/events"
-          class="btn btn-primary inline-flex items-center gap-3 px-10 py-6 text-lg font-bold shadow-lg shadow-primary/25 transition-transform hover:scale-[1.03] active:scale-[0.98] md:text-xl"
-          style="min-width: 18rem;"
+          class="btn btn-primary inline-flex w-full items-center justify-center gap-3 whitespace-nowrap px-6 py-6 text-lg font-bold shadow-lg shadow-primary/25 transition-transform hover:scale-[1.03] active:scale-[0.98] sm:w-auto sm:min-w-[18rem] sm:px-10 md:text-xl"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
@@ -102,7 +101,7 @@ import catsBackground from '@/assets/img_opt/cat-banner.webp'
     </div>
   </div>
   <div
-    class="pointer-events-none absolute inset-x-0 -bottom-[2.4rem] mx-auto h-[12.4rem] w-full max-w-7xl bg-contain bg-bottom bg-no-repeat md:h-[14.3rem] lg:h-[16.25rem] origin-bottom-right -rotate-[0.5deg]"
+    class="pointer-events-none absolute inset-x-0 -bottom-[0.65rem] sm:-bottom-[2.4rem] mx-auto translate-y-[0.65rem] sm:translate-y-0 h-[24vw] w-full max-w-7xl bg-contain bg-bottom bg-no-repeat sm:h-[12.4rem] md:h-[14.3rem] lg:h-[16.25rem] origin-center -rotate-[0.3deg] sm:origin-bottom-right sm:-rotate-[0.5deg]"
     style={`background-image: url(${catsBackground.src});`}
   ></div>
 </section>

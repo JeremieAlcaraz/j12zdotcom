@@ -21,10 +21,10 @@ const { links = defaultLinks } = Astro.props
   <!-- PARTIE GAUCHE DE LA NAVBAR (logo + nom) -->
   <div class="navbar-start">
     <!-- LIEN LOGO - Retour à l'accueil -->
-    <a href="/" class="btn btn-ghost flex items-center gap-3 normal-case">
+    <a href="/" class="btn btn-ghost flex items-center gap-1.5 px-1 normal-case sm:gap-3 sm:px-3">
       <!-- LOGO INLINE SVG -->
-      <Logo height="3.5rem" />
-      <span class="font-illustration text-3xl leading-none">Jeremie Alcaraz</span>
+      <Logo height="1.6rem" class="sm:!h-[3.5rem]" />
+      <span class="font-illustration text-sm leading-none sm:text-3xl">Jeremie Alcaraz</span>
     </a>
   </div>
 
@@ -140,6 +140,12 @@ const { links = defaultLinks } = Astro.props
         tabindex="0"
         class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
       >
+        <li class="sm:hidden">
+          <a href="/auth/signin" class="font-medium">Connexion</a>
+        </li>
+        <li class="sm:hidden">
+          <a href="/auth/signup" class="font-medium">Inscription</a>
+        </li>
         {
           /* MÊME BOUCLE que pour le menu desktop mais adapté pour mobile */
           links.map((link: NavLink) => {
