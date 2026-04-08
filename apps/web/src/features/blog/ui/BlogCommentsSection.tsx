@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { toast } from 'sonner'
 
 import { AuthGateProvider, AuthRequiredAction } from '@features/auth'
 import TurnstileField from '@features/comments/ui/TurnstileField'
@@ -101,7 +102,9 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
     }
 
     if (turnstileSiteKey && !captchaToken) {
-      setSubmitMessage('Valide le captcha avant d’envoyer ton commentaire.')
+      const msg = 'Valide le captcha avant d’envoyer ton commentaire.'
+      setSubmitMessage(msg)
+      toast.error(msg)
       return
     }
 
@@ -140,14 +143,18 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
       }
 
       if (res.status === 403) {
+        const msg = 'Captcha invalide ou expiré. Revalide le captcha puis réessaie.'
         setCaptchaResetSignal(value => value + 1)
-        setSubmitMessage('Captcha invalide ou expiré. Revalide le captcha puis réessaie.')
+        setSubmitMessage(msg)
+        toast.error(msg)
         return
       }
 
       if (res.status === 400 && body.error?.includes('captchaToken')) {
+        const msg = 'Captcha requis. Merci de valider Turnstile avant envoi.'
         setCaptchaResetSignal(value => value + 1)
-        setSubmitMessage('Captcha requis. Merci de valider Turnstile avant envoi.')
+        setSubmitMessage(msg)
+        toast.error(msg)
         return
       }
 
