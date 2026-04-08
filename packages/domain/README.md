@@ -14,22 +14,21 @@ Il définit des **contrats** que les adapters DB implémentent.
 
 ## Domaines disponibles
 
-| Domaine   | Types                  | Règles métier                           |
-|-----------|------------------------|-----------------------------------------|
-| `item`    | Item, CreateItemInput  | Name required, trimmed                  |
-| `user`    | User, CreateUserInput  | Email unique, format validation         |
-| `product` | Product, CreateProductInput | Price >= 0, SKU unique             |
-| `article` | Article, CreateArticleInput | Slug auto-generated, unique        |
+| Domaine             | Types principaux                                      | Règles métier                              |
+|---------------------|-------------------------------------------------------|--------------------------------------------|
+| `user`              | User, CreateUserInput, UpdateUserInput                | Email unique, format validation            |
+| `product`           | Product, ProductKind, UpsertProductInput              | Price >= 0, branché sur content(kind=offer)|
+| `article`           | Article, CreateArticleInput, UpdateArticleInput       | Slug auto-generated, unique                |
+| `order`             | Order, CreateOrderInput, OrderPaymentStatus           | Statut paiement strict                     |
+| `event`             | EventRegistration, ScheduledReminder, UserEventLog    | Capacité, inscriptions, reminders          |
+| `comment`           | CommentRecord, CommentStatus, CommentTargetType       | Modération manuelle (pending/approved)     |
+| `content`           | ContentRecord, ContentKind, ContentStatus             | Read model unifié article/offer/event      |
+| `auth`              | Rôles RBAC                                            | Contrôle d'accès                           |
 
 ## Structure
 
 ```
 src/
-  item/
-    item.types.ts      # Types Item, CreateItemInput
-    item.repo.ts       # interface ItemRepository (contrat)
-    item.service.ts    # Règles métier
-    index.ts           # Exports publics
   user/
     user.types.ts      # User + email + role
     user.repo.ts       # UserRepository + getByEmail()
@@ -45,53 +44,70 @@ src/
     article.repo.ts    # ArticleRepository + getBySlug()
     article.service.ts # Auto-slug, validation
     index.ts
+  order/
+    order.types.ts     # Order + OrderPaymentStatus
+    order.repo.ts      # OrderRepository
+    order.service.ts   # Règles statut paiement
+    index.ts
+  event/
+    event.types.ts     # EventRegistration, UserEventLog, ScheduledReminder
+    event.repo.ts      # EventRegistrationRepository, UserEventLogRepository
+    index.ts
+  comment/
+    comment.types.ts   # CommentRecord, CommentStatus, CommentTargetType
+    comment.repo.ts    # CommentRepository
+    index.ts
+  content/
+    content.types.ts   # ContentRecord (read model unifié)
+    content.repo.ts    # ContentRepository
+    index.ts
+  auth/
+    index.ts           # Rôles RBAC
 ```
 
-## Exemple : Item
+## Exemple : User
 
-### Types (item.types.ts)
+### Types (user.types.ts)
 
 ```ts
-// Forme domaine propre
-export type Item = {
+export type User = {
   id: string
+  email: string
   name: string
-  description?: string
-  quantity: number
+  role: "user" | "admin"
   createdAt: string
   updatedAt: string
 }
 
-// Ce qu'on reçoit pour créer
-export type CreateItemInput = {
+export type CreateUserInput = {
+  email: string
   name: string
-  description?: string
-  quantity?: number
+  role?: "user" | "admin"
 }
 ```
 
-### Interface Repository (item.repo.ts)
+### Interface Repository (user.repo.ts)
 
 ```ts
-// Contrat stable (ne change jamais)
-export interface ItemRepository {
-  list(): Promise<Item[]>
-  getById(id: string): Promise<Item | null>
-  create(input: CreateItemInput): Promise<Item>
-  update(id: string, patch: Partial<CreateItemInput>): Promise<Item>
+export interface UserRepository {
+  list(): Promise<User[]>
+  getById(id: string): Promise<User | null>
+  getByEmail(email: string): Promise<User | null>
+  create(input: CreateUserInput): Promise<User>
+  update(id: string, patch: UpdateUserInput): Promise<User>
   remove(id: string): Promise<void>
 }
 ```
 
-### Service (item.service.ts)
+### Service (user.service.ts)
 
 ```ts
-// Règles métier
-export function makeItemService(deps: { items: ItemRepository }) {
+export function makeUserService(deps: { users: UserRepository }) {
   return {
-    async create(input: CreateItemInput) {
-      if (!input.name?.trim()) throw new Error("name required")
-      return deps.items.create({ ...input, name: input.name.trim() })
+    async create(input: CreateUserInput) {
+      const existing = await deps.users.getByEmail(input.email)
+      if (existing) throw new Error("email already in use")
+      return deps.users.create(input)
     }
   }
 }
@@ -100,13 +116,13 @@ export function makeItemService(deps: { items: ItemRepository }) {
 ## Usage
 
 ```ts
-import { makeItemService, type ItemRepository } from "@jeremie/domain/item"
+import { makeUserService, type UserRepository } from "@jeremie/domain"
 
 // Injecte l'implémentation DB (définie ailleurs)
-const service = makeItemService({ items: surrealItemRepo })
+const service = makeUserService({ users: surrealUserRepo })
 
 // Utilise le service
-const item = await service.create({ name: "test" })
+const user = await service.create({ email: "test@example.com", name: "Test" })
 ```
 
 ## Pourquoi c'est DB-agnostic ?
