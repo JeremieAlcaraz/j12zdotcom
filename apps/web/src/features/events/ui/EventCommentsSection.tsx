@@ -16,6 +16,7 @@ type CommentsResponse = {
 
 const COMMENTS_API_BASE = '/bff'
 const DRAFT_STORAGE_PREFIX = 'comments:draft:'
+const RETURN_FOCUS_PREFIX = 'comments:return-focus:'
 
 function formatDate(value: string) {
   const date = new Date(value)
@@ -29,9 +30,10 @@ function formatDate(value: string) {
 export default function EventCommentsSection({ eventSlug }: { eventSlug: string }) {
   const targetRef = useMemo(() => `events/${eventSlug}`, [eventSlug])
   const draftStorageKey = useMemo(() => `${DRAFT_STORAGE_PREFIX}${targetRef}`, [targetRef])
+  const returnFocusKey = useMemo(() => `${RETURN_FOCUS_PREFIX}${targetRef}`, [targetRef])
   const redirectTo = useMemo(() => {
     if (typeof window === 'undefined') return '/'
-    return `${window.location.pathname}${window.location.search}#comments-section`
+    return `${window.location.pathname}${window.location.search}`
   }, [])
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
@@ -153,12 +155,18 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
     const stored = window.sessionStorage.getItem(draftStorageKey)
     if (stored) setContent(stored)
 
-    if (window.location.hash === '#comments-section') {
+    const shouldFocus =
+      window.location.hash === '#comments-section' ||
+      window.sessionStorage.getItem(returnFocusKey) === '1'
+
+    if (shouldFocus) {
+      window.sessionStorage.removeItem(returnFocusKey)
       window.setTimeout(() => {
+        document.getElementById('comments-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
         textareaRef.current?.focus()
       }, 120)
     }
-  }, [draftStorageKey])
+  }, [draftStorageKey, returnFocusKey])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -233,6 +241,11 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
             reason="comment_create"
             onUnauthenticated="modal"
             redirectTo={redirectTo}
+            onBlocked={() => {
+              if (typeof window !== 'undefined') {
+                window.sessionStorage.setItem(returnFocusKey, '1')
+              }
+            }}
             onAllowed={submitComment}
           >
             {({ isPending, onClick }) => (
