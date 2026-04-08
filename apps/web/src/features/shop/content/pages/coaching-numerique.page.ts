@@ -1,6 +1,6 @@
 import type { ProductPageConfig } from '../productPageConfig'
 
-export const coachingPageConfig: ProductPageConfig = {
+export const coachingNumeriqueConfig: ProductPageConfig = {
   pageId: 'coaching-v1',
   offerType: 'coaching',
   sections: [

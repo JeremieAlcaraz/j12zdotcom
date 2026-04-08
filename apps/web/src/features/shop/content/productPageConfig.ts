@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { ShopProduct } from '@features/shop/model/types'
-import { coachingPageConfig } from './pages/coaching.page'
-import { formationPageConfig } from './pages/formation.page'
+import { coachingNumeriqueConfig } from './pages/coaching-numerique.page'
+import { formationAutomationDouceConfig } from './pages/formation-automatisation-douce.page'
 
 const ctaSchema = z.object({
   label: z.string().min(1),
@@ -105,17 +105,17 @@ export type ParsedProductPageConfig = z.output<typeof productPageConfigSchema>
 export type ProductPageSection = ParsedProductPageConfig['sections'][number]
 export type ProductPageCta = z.output<typeof ctaSchema>
 
-const parsedPageConfigs: Record<'formation' | 'coaching', ParsedProductPageConfig> = {
-  formation: productPageConfigSchema.parse(formationPageConfig),
-  coaching: productPageConfigSchema.parse(coachingPageConfig),
+// Registry keyed by product slug — add a new entry for each product that has its own page config.
+// Products without an entry fall back to the default product detail view.
+const pageConfigRegistry: Record<string, ParsedProductPageConfig> = {
+  'formation-automatisation-douce': productPageConfigSchema.parse(formationAutomationDouceConfig),
+  'coaching-numerique': productPageConfigSchema.parse(coachingNumeriqueConfig),
 }
 
 export const hasDeclarativeConfigForProduct = (product: ShopProduct): boolean => {
-  return product.offerType === 'formation' || product.offerType === 'coaching'
+  return product.slug in pageConfigRegistry
 }
 
 export const getProductPageConfig = (product: ShopProduct): ParsedProductPageConfig | null => {
-  if (product.offerType === 'formation') return parsedPageConfigs.formation
-  if (product.offerType === 'coaching') return parsedPageConfigs.coaching
-  return null
+  return pageConfigRegistry[product.slug] ?? null
 }
