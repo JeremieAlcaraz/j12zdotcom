@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { AuthRequiredAction } from '@features/auth'
+import TurnstileField from '@features/comments/ui/TurnstileField'
 
 type EventComment = {
   id: string
@@ -43,10 +44,12 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
   const [error, setError] = useState<string | null>(null)
 
   const [content, setContent] = useState('')
-  const [captchaToken, setCaptchaToken] = useState('')
-  const [requiresCaptchaToken, setRequiresCaptchaToken] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const [captchaResetSignal, setCaptchaResetSignal] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [submitMessage, setSubmitMessage] = useState<string | null>(null)
+
+  const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined)?.trim()
 
   const fetchComments = useCallback(async () => {
     setLoading(true)
@@ -83,6 +86,11 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
       return
     }
 
+    if (turnstileSiteKey && !captchaToken) {
+      setSubmitMessage('Valide le captcha avant d’envoyer ton commentaire.')
+      return
+    }
+
     setSubmitting(true)
     setSubmitMessage(null)
 
@@ -97,7 +105,7 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
           targetType: 'event',
           targetRef,
           content: trimmed,
-          captchaToken: captchaToken.trim() || undefined,
+          captchaToken: captchaToken || undefined,
         }),
       })
 
@@ -117,14 +125,14 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
       }
 
       if (res.status === 403) {
-        setRequiresCaptchaToken(true)
-        setSubmitMessage('Captcha invalide. Vérifie le token puis réessaie.')
+        setCaptchaResetSignal(value => value + 1)
+        setSubmitMessage('Captcha invalide ou expiré. Revalide le captcha puis réessaie.')
         return
       }
 
       if (res.status === 400 && body.error?.includes('captchaToken')) {
-        setRequiresCaptchaToken(true)
-        setSubmitMessage('Le captcha est requis. Colle un token valide puis renvoie.')
+        setCaptchaResetSignal(value => value + 1)
+        setSubmitMessage('Captcha requis. Merci de valider Turnstile avant envoi.')
         return
       }
 
@@ -134,7 +142,8 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
       }
 
       setContent('')
-      setCaptchaToken('')
+      setCaptchaToken(null)
+      setCaptchaResetSignal(value => value + 1)
       setSubmitMessage('Commentaire envoyé ✅ Il est en attente de modération.')
       if (typeof window !== 'undefined') window.sessionStorage.removeItem(draftStorageKey)
       await fetchComments()
@@ -143,7 +152,7 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
     } finally {
       setSubmitting(false)
     }
-  }, [captchaToken, content, draftStorageKey, fetchComments, submitting, targetRef])
+  }, [captchaToken, content, draftStorageKey, fetchComments, submitting, targetRef, turnstileSiteKey])
 
   useEffect(() => {
     void fetchComments()
@@ -179,14 +188,25 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
   }, [content, draftStorageKey])
 
   return (
-    <section id="comments-section" className="rounded-[32px] p-8 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
+    <section
+      id="comments-section"
+      className="rounded-[32px] p-8 soft-shadow"
+      style={{
+        backgroundColor: 'var(--event-card-bg)',
+        borderColor: 'var(--card-border)',
+        boxShadow: 'var(--event-card-glow)',
+      }}
+    >
       <h2 className="text-2xl font-bold mb-6 font-display">Commentaires ({comments.length})</h2>
 
       <div className="space-y-4">
         {loading && <p style={{ color: 'var(--card-text-muted)' }}>Chargement des commentaires…</p>}
 
         {!loading && error && (
-          <p className="rounded-xl border px-3 py-2 text-sm" style={{ borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}>
+          <p
+            className="rounded-xl border px-3 py-2 text-sm"
+            style={{ borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}
+          >
             {error}
           </p>
         )}
@@ -223,18 +243,12 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
           className="textarea textarea-bordered min-h-28 w-full"
         />
 
-        {requiresCaptchaToken && (
-          <div className="mt-3">
-            <label className="mb-1 block text-xs font-medium">Token captcha (Turnstile)</label>
-            <input
-              type="text"
-              value={captchaToken}
-              onChange={event => setCaptchaToken(event.target.value)}
-              placeholder="Colle le token captcha"
-              className="input input-bordered w-full"
-            />
-          </div>
-        )}
+        <TurnstileField
+          className="mt-3"
+          siteKey={turnstileSiteKey}
+          onTokenChange={setCaptchaToken}
+          resetSignal={captchaResetSignal}
+        />
 
         <div className="mt-3 flex items-center justify-end">
           <AuthRequiredAction
@@ -263,7 +277,10 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
         </div>
 
         {submitMessage && (
-          <p className="mt-3 rounded-xl border px-3 py-2 text-sm" style={{ borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}>
+          <p
+            className="mt-3 rounded-xl border px-3 py-2 text-sm"
+            style={{ borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}
+          >
             {submitMessage}
           </p>
         )}

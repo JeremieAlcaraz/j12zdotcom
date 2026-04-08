@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { AuthGateProvider, AuthRequiredAction } from '@features/auth'
+import TurnstileField from '@features/comments/ui/TurnstileField'
 
 type BlogComment = {
   id: string
@@ -59,10 +60,12 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
   const [userId, setUserId] = useState<string | null>(null)
 
   const [content, setContent] = useState('')
-  const [captchaToken, setCaptchaToken] = useState('')
-  const [requiresCaptchaToken, setRequiresCaptchaToken] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const [captchaResetSignal, setCaptchaResetSignal] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [submitMessage, setSubmitMessage] = useState<string | null>(null)
+
+  const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined)?.trim()
 
   const fetchApprovedComments = useCallback(async () => {
     setLoading(true)
@@ -97,6 +100,11 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
       return
     }
 
+    if (turnstileSiteKey && !captchaToken) {
+      setSubmitMessage('Valide le captcha avant d’envoyer ton commentaire.')
+      return
+    }
+
     setSubmitting(true)
     setSubmitMessage(null)
 
@@ -111,7 +119,7 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
           targetType: 'blog',
           targetRef,
           content: trimmed,
-          captchaToken: captchaToken.trim() || undefined,
+          captchaToken: captchaToken || undefined,
         }),
       })
 
@@ -132,14 +140,14 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
       }
 
       if (res.status === 403) {
-        setRequiresCaptchaToken(true)
-        setSubmitMessage('Captcha invalide. Vérifie le token puis réessaie.')
+        setCaptchaResetSignal(value => value + 1)
+        setSubmitMessage('Captcha invalide ou expiré. Revalide le captcha puis réessaie.')
         return
       }
 
       if (res.status === 400 && body.error?.includes('captchaToken')) {
-        setRequiresCaptchaToken(true)
-        setSubmitMessage('Le captcha est requis. Colle un token valide puis renvoie.')
+        setCaptchaResetSignal(value => value + 1)
+        setSubmitMessage('Captcha requis. Merci de valider Turnstile avant envoi.')
         return
       }
 
@@ -149,7 +157,8 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
       }
 
       setContent('')
-      setCaptchaToken('')
+      setCaptchaToken(null)
+      setCaptchaResetSignal(value => value + 1)
       setSubmitMessage('Commentaire envoyé ✅ Il est en attente de modération.')
       if (typeof window !== 'undefined') window.sessionStorage.removeItem(draftStorageKey)
       await fetchApprovedComments()
@@ -158,7 +167,7 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
     } finally {
       setSubmitting(false)
     }
-  }, [captchaToken, content, draftStorageKey, fetchApprovedComments, submitting, targetRef])
+  }, [captchaToken, content, draftStorageKey, fetchApprovedComments, submitting, targetRef, turnstileSiteKey])
 
   useEffect(() => {
     void fetchApprovedComments()
@@ -242,18 +251,12 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
           />
           <p className="mt-1 text-xs text-base-content/60">{content.trim().length}/2000 caractères</p>
 
-          {requiresCaptchaToken && (
-            <div className="mt-3">
-              <label className="mb-1 block text-xs font-medium text-base-content/80">Token captcha (Turnstile)</label>
-              <input
-                type="text"
-                value={captchaToken}
-                onChange={event => setCaptchaToken(event.target.value)}
-                placeholder="Colle le token captcha"
-                className="input input-bordered w-full"
-              />
-            </div>
-          )}
+          <TurnstileField
+            className="mt-3"
+            siteKey={turnstileSiteKey}
+            onTokenChange={setCaptchaToken}
+            resetSignal={captchaResetSignal}
+          />
 
           <div className="mt-3 flex items-center justify-between gap-3">
             <p className="text-xs text-base-content/60">
