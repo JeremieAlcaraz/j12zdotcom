@@ -12,6 +12,7 @@ import * as BlogComponents from '@/features/blog/components/mdx-components'
 import FabSpeedDial from '@jeremie/ui/molecules/FabSpeedDial.astro'
 import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
+import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
 
 export async function getStaticPaths() {
   // Feature flag
@@ -44,6 +45,8 @@ const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer
     <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
       {Content && <Content components={components} />}
     </article>
+
+    <BlogCommentsSection client:load slug={post?.id?.replace(/^_demos\//, '') ?? ''} />
   </main>
 
   <FabSpeedDial class="!bottom-[5.5rem]" />

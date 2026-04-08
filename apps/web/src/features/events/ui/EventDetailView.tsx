@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, MoreHorizontal, Check } from 'lucide-react';
+import { Calendar, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, Check } from 'lucide-react';
 import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
+import EventCommentsSection from './EventCommentsSection';
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
 
 const JOIN_HOVER_MESSAGES = [
@@ -473,16 +474,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               </section>
             )}
 
-            {/* Comments Placeholder */}
-            <section>
-               <h2 className="text-2xl font-bold mb-6 font-display">Commentaires (0)</h2>
-               <div className="flex flex-col items-center justify-center py-12 rounded-[32px] border border-dashed" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
-                  <div className="p-4 rounded-full shadow-sm mb-4" style={{ backgroundColor: 'var(--event-card-bg)' }}>
-                     <MoreHorizontal className="h-6 w-6 text-gray-400" />
-                  </div>
-                  <p className="text-base" style={{ color: 'var(--card-text-muted)' }}>Pas encore de commentaires. Soyez le premier à dire bonjour !</p>
-               </div>
-            </section>
+            <EventCommentsSection eventSlug={event.id} />
 
           </div>
 
