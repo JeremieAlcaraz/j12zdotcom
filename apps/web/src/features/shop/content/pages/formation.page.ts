@@ -1,24 +1,24 @@
 import type { ProductPageConfig } from '../productPageConfig'
 
 export const formationPageConfig: ProductPageConfig = {
-  pageId: 'formation-v1',
+  pageId: 'formation-automatisation-douce-v1',
   offerType: 'formation',
   sections: [
     {
       id: 'hero_main',
       type: 'hero',
       content: {
-        eyebrow: 'Formation',
-        title: 'Passe d un systeme numerique subi a une organisation claire, stable et legere.',
+        eyebrow: 'Formation · Automatisation',
+        title: 'Automatise ce qui te freine — sans te perdre dans la technique.',
         subtitle:
-          'Une formation pratique pour trier tes outils, structurer ton quotidien et gagner en autonomie — sans complexite inutile.',
-        microCopy: 'Pensee pour independants, createurs et petites equipes.',
-        ctaPrimary: { label: 'Reserver un appel decouverte', action: 'booking' },
+          'Une formation pas-à-pas pour connecter tes outils, construire des flux fiables et récupérer du temps — sans complexité inutile.',
+        microCopy: 'Pour indépendants et petites équipes qui veulent que ça tourne, même quand ils ne sont pas là.',
+        ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
         ctaSecondary: { label: 'Voir le programme', action: 'anchor', target: 'programme_modules' },
       },
       media: {
         assetKey: 'formation.hero.main',
-        alt: 'Illustration de clarification numerique',
+        alt: 'Illustration automatisation douce',
         placeholder: true,
       },
     },
@@ -28,11 +28,11 @@ export const formationPageConfig: ProductPageConfig = {
       content: {
         title: 'Cette formation est faite pour toi si :',
         items: [
-          'Tu changes souvent d outils sans stabiliser ton systeme.',
-          'Tu perds du temps a retrouver les bonnes infos.',
-          'Ton organisation depend trop de ta memoire.',
-          'Tu veux un cadre clair sans usine a gaz.',
-          'Tu cherches une methode reutilisable en autonomie.',
+          'Tu passes des heures sur des tâches répétitives que tu pourrais déléguer à un système.',
+          'Tu veux connecter tes outils mais tu ne sais pas par où commencer.',
+          "Tu as testé Zapier ou Make mais tu t'es retrouvé bloqué en route.",
+          'Tu cherches une méthode progressive, pas une formation ultra-technique.',
+          "Tu veux que ton système tienne dans le temps, pas juste la première semaine.",
         ],
       },
     },
@@ -40,11 +40,11 @@ export const formationPageConfig: ProductPageConfig = {
       id: 'results_before_after',
       type: 'beforeAfter',
       content: {
-        title: 'Resultats concrets',
+        title: 'Ce que ça change concrètement',
         items: [
-          { before: 'Dispersion', after: 'Priorites claires' },
-          { before: 'Charge mentale elevee', after: 'Systeme lisible et durable' },
-          { before: 'Decision lente', after: 'Execution plus fluide' },
+          { before: 'Tâches manuelles répétitives', after: 'Flux automatiques fiables' },
+          { before: 'Outils déconnectés', after: 'Système intégré qui tourne seul' },
+          { before: 'Temps perdu en suivi', after: 'Énergie libérée pour l\'essentiel' },
         ],
       },
     },
@@ -52,12 +52,24 @@ export const formationPageConfig: ProductPageConfig = {
       id: 'programme_modules',
       type: 'modules',
       content: {
-        title: 'Programme',
+        title: 'Le programme en 4 modules',
         items: [
-          { title: 'Module 1 — Clarifier', description: 'Diagnostic des frictions et des priorites reelles.' },
-          { title: 'Module 2 — Simplifier', description: 'Nettoyage des outils et decisions structurantes.' },
-          { title: 'Module 3 — Structurer', description: 'Mise en place d un systeme actionnable au quotidien.' },
-          { title: 'Module 4 — Stabiliser', description: 'Rituels et ajustements pour tenir dans le temps.' },
+          {
+            title: 'Module 1 — Cartographier',
+            description: 'Identifier tes flux existants et cibler les automatisations à fort impact. On part de ce que tu fais déjà.',
+          },
+          {
+            title: 'Module 2 — Choisir',
+            description: 'Sélectionner les bons outils selon ton contexte : Zapier, Make, n8n. Critères clairs, décision rapide.',
+          },
+          {
+            title: 'Module 3 — Construire',
+            description: 'Créer tes premiers flux de A à Z avec une méthode de test fiable. Tu repars avec des automatisations qui fonctionnent.',
+          },
+          {
+            title: 'Module 4 — Stabiliser',
+            description: 'Monitoring léger, maintenance simple et évolution de ton système. Pour que ça tienne dans le temps.',
+          },
         ],
         ctaInline: { label: 'Je veux ce programme', action: 'booking' },
       },
@@ -66,12 +78,12 @@ export const formationPageConfig: ProductPageConfig = {
       id: 'method_pedagogique',
       type: 'bulletList',
       content: {
-        title: 'Methode pedagogique',
+        title: 'Comment ça se passe',
         items: [
-          'Parcours guide, pas a pas.',
-          'Exercices directement appliques a ton contexte.',
-          'Supports reutilisables (templates + checklists).',
-          'Approche moins mais mieux : chaque element doit etre utile.',
+          'Exercices directement sur tes outils et cas réels — pas sur des exemples génériques.',
+          'Chaque flux construit pendant la formation est prêt à être utilisé immédiatement.',
+          'Templates de départ pour aller vite sans repartir de zéro.',
+          'Approche "moins mais mieux" : on automatise ce qui compte vraiment, pas tout ce qui est possible.',
         ],
       },
     },
@@ -79,11 +91,11 @@ export const formationPageConfig: ProductPageConfig = {
       id: 'proofs',
       type: 'bulletList',
       content: {
-        title: 'Preuves et credibilite',
+        title: 'Pourquoi ça marche',
         items: [
-          'Methode testee sur des cas reels solo et petites equipes.',
-          'Livrables actionnables des la premiere semaine.',
-          'Approche orientee impact concret (temps gagne, clarte, continuite).',
+          'Méthode testée avec des indépendants et freelances en activité réelle.',
+          'Heures économisées mesurables dès les premières semaines.',
+          'Zéro jargon technique inutile : on se concentre sur les résultats concrets.',
         ],
       },
     },
@@ -91,19 +103,23 @@ export const formationPageConfig: ProductPageConfig = {
       id: 'faq_main',
       type: 'faq',
       content: {
-        title: 'FAQ',
+        title: 'Questions fréquentes',
         items: [
           {
-            q: 'Faut-il deja etre bon en outils ?',
-            a: 'Non. La formation est progressive et accessible.',
+            q: 'Faut-il savoir coder ?',
+            a: 'Non. Tous les outils utilisés dans la formation sont no-code ou low-code. Aucune compétence technique préalable requise.',
           },
           {
-            q: 'Combien de temps faut-il prevoir ?',
-            a: 'Compter 2 a 3 heures par semaine pour bien appliquer.',
+            q: "Quel outil d'automatisation utilise-t-on ?",
+            a: "Ça dépend de ton contexte. On t'aide à choisir le bon outil dès le module 2 — Zapier, Make ou n8n selon ta situation.",
+          },
+          {
+            q: 'Combien de temps faut-il prévoir ?',
+            a: '2 à 3 heures par semaine. Les premiers résultats sont visibles dès la fin du module 1.',
           },
           {
             q: 'Formation ou coaching : comment choisir ?',
-            a: 'Formation si tu veux une methode replicable. Coaching si tu veux du sur-mesure sur des enjeux specifiques.',
+            a: 'Formation si tu veux une méthode à appliquer en autonomie. Coaching si tu veux un accompagnement sur mesure sur tes enjeux spécifiques.',
           },
         ],
       },
@@ -112,18 +128,18 @@ export const formationPageConfig: ProductPageConfig = {
       id: 'booking_block',
       type: 'booking',
       content: {
-        title: 'On verifie ensemble si la formation est le bon format pour toi.',
-        description: 'Appel decouverte sans engagement.',
-        ctaPrimary: { label: 'Reserver un appel decouverte', action: 'booking' },
+        title: 'On vérifie ensemble si la formation correspond à ta situation.',
+        description: 'Appel découverte sans engagement. 20 minutes pour clarifier le bon format pour toi.',
+        ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
       },
     },
     {
       id: 'final_cta',
       type: 'finalCta',
       content: {
-        title: 'Tu veux une organisation plus simple, plus claire, plus durable ?',
-        description: 'Reserve un appel decouverte et repars deja avec une direction nette.',
-        ctaPrimary: { label: 'Reserver un appel decouverte', action: 'booking' },
+        title: 'Tu veux récupérer du temps sans te perdre dans la technique ?',
+        description: 'Réserve un appel découverte et repars avec une direction claire.',
+        ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
       },
     },
   ],

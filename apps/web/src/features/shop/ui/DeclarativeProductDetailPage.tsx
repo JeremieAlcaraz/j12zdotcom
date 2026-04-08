@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
-import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
 import { AuthGateProvider } from '@features/auth'
-import { X, CheckCircle2, ArrowRight, ChevronDown } from 'lucide-react'
+import { X, CheckCircle2, ArrowRight, ChevronDown, Star } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
@@ -17,13 +16,25 @@ const resolveCtaHref = (cta: ProductPageCta, product: ShopProduct): string => {
   return product.ctaUrl ?? '#booking'
 }
 
-const CtaButton = ({ cta, product, variant = 'primary' }: { cta: ProductPageCta; product: ShopProduct; variant?: 'primary' | 'secondary' | 'inline' }) => {
+const CtaButton = ({
+  cta,
+  product,
+  variant = 'primary',
+  size = 'md',
+}: {
+  cta: ProductPageCta
+  product: ShopProduct
+  variant?: 'primary' | 'secondary' | 'inline'
+  size?: 'md' | 'lg'
+}) => {
   const href = resolveCtaHref(cta, product)
+  const isLg = size === 'lg'
+
   if (variant === 'secondary') {
     return (
       <a
         href={href}
-        className="rounded-2xl border px-5 py-3 text-sm font-semibold tracking-wide transition-all duration-300"
+        className={`rounded-2xl border ${isLg ? 'px-7 py-4 text-base' : 'px-5 py-3 text-sm'} font-semibold tracking-wide transition-all duration-300`}
         style={{
           borderColor: 'var(--shop-border-subtle)',
           color: 'var(--shop-text-primary)',
@@ -38,7 +49,7 @@ const CtaButton = ({ cta, product, variant = 'primary' }: { cta: ProductPageCta;
     return (
       <a
         href={href}
-        className="mt-6 inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold tracking-wide text-white transition-all duration-300"
+        className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold tracking-wide text-white transition-all duration-300"
         style={{
           backgroundColor: 'var(--shop-accent-main)',
           boxShadow: 'var(--shop-shadow-card)',
@@ -52,7 +63,7 @@ const CtaButton = ({ cta, product, variant = 'primary' }: { cta: ProductPageCta;
   return (
     <a
       href={href}
-      className="rounded-2xl px-6 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-300"
+      className={`inline-flex items-center gap-2 rounded-2xl ${isLg ? 'px-8 py-4 text-base' : 'px-6 py-3.5 text-sm'} font-semibold tracking-wide transition-all duration-300`}
       style={{
         backgroundColor: 'var(--ds-primary)',
         color: 'var(--ds-primary-content)',
@@ -60,15 +71,10 @@ const CtaButton = ({ cta, product, variant = 'primary' }: { cta: ProductPageCta;
       }}
     >
       {cta.label}
+      <ArrowRight className="h-4 w-4" />
     </a>
   )
 }
-
-const SectionWrapper = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <section className={`rounded-[2rem] border p-8 ${className}`} style={{ borderColor: 'var(--shop-border-subtle)', backgroundColor: 'var(--shop-surface-1)' }}>
-    {children}
-  </section>
-)
 
 const RevealWrapper = ({ children, delay = 0 }: { children: ReactNode; delay?: number }) => {
   const [visible, setVisible] = useState(false)
@@ -89,64 +95,87 @@ const RevealWrapper = ({ children, delay = 0 }: { children: ReactNode; delay?: n
   )
 }
 
+const SectionHeading = ({ title, centered = false }: { title: string; centered?: boolean }) => (
+  <h2
+    className={`text-2xl font-bold md:text-3xl ${centered ? 'text-center' : ''}`}
+    style={{ color: 'var(--shop-text-primary)' }}
+  >
+    {title}
+  </h2>
+)
+
+// Bleeds background to full container width by cancelling parent padding
+const BleedBand = ({ children, className = '', style = {} }: { children: ReactNode; className?: string; style?: CSSProperties }) => (
+  <div className={`-mx-6 px-6 md:-mx-12 md:px-12 ${className}`} style={style}>
+    {children}
+  </div>
+)
+
 const renderSection = (section: ProductPageSection, product: ShopProduct, index: number) => {
   if (section.enabled === false) return null
   const delay = index * 80
 
+  // ─── HERO ────────────────────────────────────────────────────────────────
   if (section.type === 'hero') {
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section id={section.id}>
-          {/* Back button */}
-          <div className="flex items-center gap-4 mb-8">
+        <section id={section.id} className="pt-6 pb-20 md:pb-28">
+          <div className="mb-10 flex items-center gap-3">
             <a
               href="/shop"
-              className="rounded-full border p-3 backdrop-blur-md transition-shadow duration-500"
+              className="rounded-full border p-2.5 transition-opacity hover:opacity-60"
               style={{
                 borderColor: 'var(--shop-border-subtle)',
                 backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
                 color: 'var(--shop-text-muted)',
               }}
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </a>
-            <span className="text-sm font-medium" style={{ color: 'var(--shop-text-muted)' }}>Retour</span>
+            <span className="text-sm" style={{ color: 'var(--shop-text-subtle)' }}>Retour au shop</span>
           </div>
 
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div className="md:max-w-[60%]">
-              {section.content.eyebrow && (
-                <p className="mb-3 text-xs font-bold tracking-[0.2em] uppercase" style={{ color: 'var(--shop-accent-main)' }}>
-                  {section.content.eyebrow}
-                </p>
-              )}
-              <h1 className="text-3xl font-bold leading-tight md:text-4xl lg:text-5xl" style={{ color: 'var(--shop-text-primary)' }}>
-                {section.content.title}
-              </h1>
-              <p className="mt-4 text-lg leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>
-                {section.content.subtitle}
+          <div className="max-w-2xl">
+            {section.content.eyebrow && (
+              <span
+                className="mb-6 inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-[0.18em] uppercase"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 12%, transparent)',
+                  color: 'var(--shop-accent-main)',
+                  border: '1px solid color-mix(in srgb, var(--shop-accent-main) 25%, transparent)',
+                }}
+              >
+                {section.content.eyebrow}
+              </span>
+            )}
+
+            <h1
+              className="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl"
+              style={{ color: 'var(--shop-text-primary)' }}
+            >
+              {section.content.title}
+            </h1>
+
+            <p
+              className="mt-6 text-lg leading-relaxed md:text-xl"
+              style={{ color: 'var(--shop-text-muted)' }}
+            >
+              {section.content.subtitle}
+            </p>
+
+            {section.content.microCopy && (
+              <p className="mt-3 text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
+                {section.content.microCopy}
               </p>
-              {section.content.microCopy && (
-                <p className="mt-2 text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
-                  {section.content.microCopy}
-                </p>
+            )}
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              {section.content.ctaPrimary && (
+                <CtaButton cta={section.content.ctaPrimary} product={product} variant="primary" size="lg" />
               )}
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {section.content.ctaPrimary && (
-                  <CtaButton cta={section.content.ctaPrimary} product={product} variant="primary" />
-                )}
-                {section.content.ctaSecondary && (
-                  <CtaButton cta={section.content.ctaSecondary} product={product} variant="secondary" />
-                )}
-              </div>
-            </div>
-
-            <div className="flex-shrink-0 rounded-2xl border p-6 text-center" style={{ borderColor: 'var(--shop-border-subtle)', backgroundColor: 'var(--shop-surface-2)' }}>
-              <div className="text-3xl font-medium" style={{ color: 'var(--shop-text-primary)' }}>{product.price}</div>
-              <div className="mt-1 text-xs tracking-widest uppercase" style={{ color: 'var(--shop-text-subtle)' }}>
-                {product.type === 'service' ? 'Service' : 'Produit'}
-              </div>
+              {section.content.ctaSecondary && (
+                <CtaButton cta={section.content.ctaSecondary} product={product} variant="secondary" size="lg" />
+              )}
             </div>
           </div>
         </section>
@@ -154,160 +183,226 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     )
   }
 
+  // ─── BULLET LIST ─────────────────────────────────────────────────────────
   if (section.type === 'bulletList') {
+    const isTinted = section.id === 'for_whom' || section.id === 'proofs'
+    const Icon = section.id === 'proofs' ? Star : CheckCircle2
+
+    const content = (
+      <section id={section.id} className="py-14 md:py-20">
+        <SectionHeading title={section.content.title} />
+        <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          {section.content.items.map((item) => (
+            <li key={item} className="flex items-start gap-3 text-base" style={{ color: 'var(--shop-text-muted)' }}>
+              <Icon className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--shop-accent-main)' }} />
+              <span className="leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <InteractiveCardFrameReact
-          reveal={false}
-          interactionPreset="soft"
-          dataHoverable
-          className="shop-feature-card"
-        >
-          <SectionWrapper>
-            <h2 className="text-xl font-semibold" style={{ color: 'var(--shop-text-primary)' }}>
-              {section.content.title}
-            </h2>
-            <ul className="mt-5 space-y-3">
-              {section.content.items.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base" style={{ color: 'var(--shop-text-muted)' }}>
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--shop-accent-main)' }} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </SectionWrapper>
-        </InteractiveCardFrameReact>
+        {isTinted ? (
+          <BleedBand style={{ backgroundColor: 'var(--shop-surface-2)' }}>
+            {content}
+          </BleedBand>
+        ) : content}
       </RevealWrapper>
     )
   }
 
+  // ─── BEFORE / AFTER ──────────────────────────────────────────────────────
   if (section.type === 'beforeAfter') {
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <InteractiveCardFrameReact
-          reveal={false}
-          interactionPreset="soft"
-          dataHoverable
-          className="shop-feature-card"
-        >
-          <SectionWrapper>
-            <h2 className="text-xl font-semibold" style={{ color: 'var(--shop-text-primary)' }}>
-              {section.content.title}
-            </h2>
-            <div className="mt-5 grid gap-4 md:grid-cols-3">
-              {section.content.items.map((item) => (
-                <div key={`${item.before}-${item.after}`} className="rounded-2xl border p-5" style={{ borderColor: 'var(--shop-border-subtle)', backgroundColor: 'var(--shop-surface-2)' }}>
-                  <div className="text-sm font-medium line-through" style={{ color: 'var(--shop-text-subtle)' }}>{item.before}</div>
-                  <div className="mt-2 flex items-center gap-2">
-                    <ArrowRight className="h-4 w-4" style={{ color: 'var(--shop-accent-main)' }} />
-                    <span className="font-semibold" style={{ color: 'var(--shop-text-primary)' }}>{item.after}</span>
+        <section id={section.id} className="py-14 md:py-20">
+          <SectionHeading title={section.content.title} centered />
+          <div className="mt-10 grid gap-3 md:grid-cols-3">
+            {section.content.items.map((item) => (
+              <div
+                key={`${item.before}-${item.after}`}
+                className="overflow-hidden rounded-3xl"
+                style={{
+                  backgroundColor: 'var(--shop-surface-2)',
+                  border: '1px solid var(--shop-border-subtle)',
+                }}
+              >
+                <div className="px-5 pt-5 pb-4">
+                  <div
+                    className="mb-1 text-xs font-bold uppercase tracking-widest"
+                    style={{ color: 'var(--shop-text-subtle)' }}
+                  >
+                    Avant
+                  </div>
+                  <div
+                    className="text-base font-medium line-through opacity-60"
+                    style={{ color: 'var(--shop-text-muted)' }}
+                  >
+                    {item.before}
                   </div>
                 </div>
-              ))}
-            </div>
-          </SectionWrapper>
-        </InteractiveCardFrameReact>
+                <div
+                  className="px-5 pt-4 pb-5"
+                  style={{
+                    backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 8%, transparent)',
+                    borderTop: '1px solid color-mix(in srgb, var(--shop-accent-main) 15%, transparent)',
+                  }}
+                >
+                  <div
+                    className="mb-1 text-xs font-bold uppercase tracking-widest"
+                    style={{ color: 'var(--shop-accent-main)' }}
+                  >
+                    Après
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <ArrowRight className="h-4 w-4 shrink-0" style={{ color: 'var(--shop-accent-main)' }} />
+                    <span className="font-semibold" style={{ color: 'var(--shop-text-primary)' }}>
+                      {item.after}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </RevealWrapper>
     )
   }
 
+  // ─── MODULES ─────────────────────────────────────────────────────────────
   if (section.type === 'modules') {
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <InteractiveCardFrameReact
-          reveal={false}
-          interactionPreset="soft"
-          dataHoverable
-          className="shop-feature-card"
+        <BleedBand
+          className="py-16 md:py-24"
+          style={{ backgroundColor: 'var(--shop-surface-2)' }}
         >
-          <SectionWrapper>
-            <h2 className="text-xl font-semibold" style={{ color: 'var(--shop-text-primary)' }}>
-              {section.content.title}
-            </h2>
-            <div className="mt-5 space-y-4">
+          <section id={section.id}>
+            <SectionHeading title={section.content.title} centered />
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
               {section.content.items.map((item, i) => (
-                <div key={item.title} className="rounded-2xl border p-5" style={{ borderColor: 'var(--shop-border-subtle)', backgroundColor: 'var(--shop-surface-2)' }}>
-                  <div className="flex items-center gap-3">
+                <div
+                  key={item.title}
+                  className="rounded-3xl p-6"
+                  style={{
+                    backgroundColor: 'var(--shop-surface-1)',
+                    border: '1px solid var(--shop-border-subtle)',
+                    boxShadow: 'var(--shop-shadow-card)',
+                  }}
+                >
+                  <div className="flex items-start gap-4">
                     <span
-                      className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold"
                       style={{
-                        backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 18%, transparent)',
+                        backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 15%, transparent)',
                         color: 'var(--shop-accent-main)',
                       }}
                     >
                       {i + 1}
                     </span>
-                    <h3 className="font-semibold" style={{ color: 'var(--shop-text-primary)' }}>{item.title}</h3>
+                    <div>
+                      <h3 className="font-bold" style={{ color: 'var(--shop-text-primary)' }}>
+                        {item.title}
+                      </h3>
+                      <p
+                        className="mt-1.5 text-sm leading-relaxed"
+                        style={{ color: 'var(--shop-text-muted)' }}
+                      >
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>{item.description}</p>
                 </div>
               ))}
             </div>
             {section.content.ctaInline && (
-              <CtaButton cta={section.content.ctaInline} product={product} variant="inline" />
+              <div className="mt-10 text-center">
+                <CtaButton cta={section.content.ctaInline} product={product} variant="primary" size="lg" />
+              </div>
             )}
-          </SectionWrapper>
-        </InteractiveCardFrameReact>
+          </section>
+        </BleedBand>
       </RevealWrapper>
     )
   }
 
+  // ─── FAQ ─────────────────────────────────────────────────────────────────
   if (section.type === 'faq') {
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <InteractiveCardFrameReact
-          reveal={false}
-          interactionPreset="soft"
-          dataHoverable
-          className="shop-feature-card"
-        >
-          <SectionWrapper>
-            <h2 className="text-xl font-semibold" style={{ color: 'var(--shop-text-primary)' }}>
-              {section.content.title}
-            </h2>
-            <div className="mt-5 space-y-3">
-              {section.content.items.map((item) => (
-                <details
-                  key={item.q}
-                  className="group rounded-2xl border p-5"
-                  style={{ borderColor: 'var(--shop-border-subtle)', backgroundColor: 'var(--shop-surface-2)' }}
+        <section id={section.id} className="py-14 md:py-20">
+          <SectionHeading title={section.content.title} />
+          <div className="mt-8 space-y-2">
+            {section.content.items.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl border px-6 py-4"
+                style={{
+                  borderColor: 'var(--shop-border-subtle)',
+                  backgroundColor: 'var(--shop-surface-1)',
+                }}
+              >
+                <summary
+                  className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"
+                  style={{ color: 'var(--shop-text-primary)' }}
                 >
-                  <summary className="flex cursor-pointer items-center justify-between font-medium" style={{ color: 'var(--shop-text-primary)' }}>
-                    {item.q}
-                    <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" style={{ color: 'var(--shop-text-subtle)' }} />
-                  </summary>
-                  <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>{item.a}</p>
-                </details>
-              ))}
-            </div>
-          </SectionWrapper>
-        </InteractiveCardFrameReact>
+                  {item.q}
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                    style={{ color: 'var(--shop-text-subtle)' }}
+                  />
+                </summary>
+                <p
+                  className="mt-4 text-sm leading-relaxed"
+                  style={{ color: 'var(--shop-text-muted)' }}
+                >
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
       </RevealWrapper>
     )
   }
 
+  // ─── BOOKING / FINAL CTA ─────────────────────────────────────────────────
   if (section.type === 'booking' || section.type === 'finalCta') {
+    const isFinal = section.type === 'finalCta'
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section
-          id={section.id === 'booking_block' ? 'booking' : section.id}
-          className="rounded-[2rem] border p-8"
+        <BleedBand
+          className="py-16 md:py-24 text-center"
           style={{
-            borderColor: 'color-mix(in srgb, var(--shop-accent-main) 30%, var(--shop-border-subtle))',
-            backgroundColor: 'color-mix(in srgb, var(--shop-accent-soft) 40%, var(--shop-surface-1))',
-            boxShadow: 'var(--shop-shadow-elevated)',
+            backgroundColor: isFinal
+              ? 'color-mix(in srgb, var(--shop-accent-main) 8%, var(--shop-surface-1))'
+              : 'color-mix(in srgb, var(--shop-accent-soft) 50%, var(--shop-surface-2))',
+            borderTop: '1px solid color-mix(in srgb, var(--shop-accent-main) 18%, var(--shop-border-subtle))',
+            borderBottom: isFinal
+              ? 'none'
+              : '1px solid color-mix(in srgb, var(--shop-accent-main) 18%, var(--shop-border-subtle))',
           }}
         >
-          <h2 className="text-xl font-semibold" style={{ color: 'var(--shop-text-primary)' }}>
-            {section.content.title}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>
-            {section.content.description}
-          </p>
-          <div className="mt-6">
-            <CtaButton cta={section.content.ctaPrimary} product={product} variant="primary" />
-          </div>
-        </section>
+          <section id={section.id === 'booking_block' ? 'booking' : section.id}>
+            <h2
+              className="mx-auto max-w-xl text-2xl font-bold md:text-3xl"
+              style={{ color: 'var(--shop-text-primary)' }}
+            >
+              {section.content.title}
+            </h2>
+            <p
+              className="mx-auto mt-4 max-w-md text-base leading-relaxed"
+              style={{ color: 'var(--shop-text-muted)' }}
+            >
+              {section.content.description}
+            </p>
+            <div className="mt-8">
+              <CtaButton cta={section.content.ctaPrimary} product={product} variant="primary" size="lg" />
+            </div>
+          </section>
+        </BleedBand>
       </RevealWrapper>
     )
   }
@@ -329,17 +424,8 @@ export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativePro
           cursor: 'none',
         }}
       >
-        <div className="pointer-events-none fixed inset-0">
-          <div
-            className="absolute top-0 left-1/2 h-full w-[1px] -translate-x-1/2"
-            style={{ backgroundColor: 'color-mix(in srgb, var(--shop-border-subtle) 65%, transparent)' }}
-          />
-        </div>
-
-        <div className="relative mx-auto max-w-4xl px-6 py-12 md:px-8 md:py-20">
-          <div className="space-y-6">
-            {config.sections.map((section, i) => renderSection(section, product, i))}
-          </div>
+        <div className="relative mx-auto max-w-5xl px-6 md:px-12">
+          {config.sections.map((section, i) => renderSection(section, product, i))}
         </div>
       </div>
     </AuthGateProvider>
