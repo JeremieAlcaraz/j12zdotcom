@@ -1,38 +1,50 @@
 import type { ProductPageConfig } from '../productPageConfig'
 
 export const coachingNumeriqueConfig: ProductPageConfig = {
-  pageId: 'coaching-v1',
+  pageId: 'coaching-numerique-v1',
   offerType: 'coaching',
   sections: [
     {
       id: 'hero_main',
       type: 'hero',
       content: {
-        eyebrow: 'Coaching',
-        title: 'Quand tout est prioritaire, on remet du cap, des choix clairs et de l execution.',
+        eyebrow: 'Coaching · Numérique',
+        title: 'Trop d\'outils, trop de bruit — retrouve un environnement numérique qui te ressemble.',
         subtitle:
-          'Un accompagnement personnalise pour debloquer rapidement ta situation, decider sereinement et avancer avec un plan realiste.',
-        microCopy: 'Ideal si tu as deja essaye plusieurs approches sans reussir a tenir.',
-        ctaPrimary: { label: 'Reserver une session diagnostic', action: 'booking' },
-        ctaSecondary: { label: 'Voir la methode d accompagnement', action: 'anchor', target: 'coaching_method' },
+          'Un accompagnement personnalisé pour simplifier tes usages, clarifier tes priorités et retrouver un rythme serein avec le numérique.',
+        microCopy: 'Pour indépendants et créateurs qui veulent reprendre le contrôle sans tout réinventer.',
+        ctaPrimary: { label: 'Réserver une session diagnostic', action: 'booking' },
+        ctaSecondary: { label: 'Voir la méthode', action: 'anchor', target: 'coaching_method' },
       },
       media: {
-        assetKey: 'coaching.hero.main',
-        alt: 'Illustration accompagnement coaching',
+        assetKey: 'coaching-numerique.hero.main',
+        alt: 'Illustration coaching numérique',
         placeholder: true,
       },
     },
     {
-      id: 'situations',
+      id: 'for_whom',
       type: 'bulletList',
       content: {
-        title: 'Le coaching est utile si :',
+        title: 'Ce coaching est fait pour toi si :',
         items: [
-          'Tu te sens en surcharge permanente.',
-          'Tes priorites changent chaque semaine.',
-          'Tu bloques sur des decisions structurantes.',
-          'Ton systeme existe mais ne te soutient plus.',
-          'Tu as besoin d un regard externe pour trancher.',
+          'Tu utilises trop d\'outils et tu ne sais plus lequel fait quoi.',
+          'Tu passes du temps à gérer ton système plutôt qu\'à travailler dedans.',
+          'Les notifications, les onglets, les apps s\'accumulent et tu perds le fil.',
+          'Tu as déjà essayé de t\'organiser mais rien n\'a tenu dans le temps.',
+          'Tu veux une organisation numérique simple, apaisante, qui te corresponde vraiment.',
+        ],
+      },
+    },
+    {
+      id: 'results_before_after',
+      type: 'beforeAfter',
+      content: {
+        title: 'Ce que ça change concrètement',
+        items: [
+          { before: 'Surcharge d\'outils et de notifications', after: 'Environnement léger et maîtrisé' },
+          { before: 'Outils éparpillés, usages flous', after: 'Système lisible centré sur l\'essentiel' },
+          { before: 'Décisions floues, priorités mouvantes', after: 'Cap clair, énergie libérée' },
         ],
       },
     },
@@ -40,37 +52,58 @@ export const coachingNumeriqueConfig: ProductPageConfig = {
       id: 'coaching_method',
       type: 'modules',
       content: {
-        title: 'Ce qu on fait ensemble',
+        title: 'Ce qu\'on fait ensemble',
         items: [
-          { title: 'Etape 1 — Diagnostic cible', description: 'Identifier les vrais points de blocage.' },
-          { title: 'Etape 2 — Priorisation', description: 'Choisir ce qui cree le plus d impact maintenant.' },
-          { title: 'Etape 3 — Execution accompagnee', description: 'Mettre en place, ajuster, consolider.' },
+          {
+            title: 'Étape 1 — Diagnostic ciblé',
+            description:
+              'On fait le tour de tes outils, tes habitudes et tes points de friction réels. Pas de jugement — juste une lecture honnête de ce qui fonctionne et ce qui te coûte.',
+          },
+          {
+            title: 'Étape 2 — Simplification et choix',
+            description:
+              'On décide ensemble ce qu\'on garde, ce qu\'on retire et ce qu\'on restructure. Chaque décision est ancrée dans ton contexte, pas dans une méthode toute faite.',
+          },
+          {
+            title: 'Étape 3 — Mise en place et ancrage',
+            description:
+              'On installe les changements progressivement pour qu\'ils tiennent. Entre les sessions, un suivi léger pour garder l\'élan sans surcharge.',
+          },
         ],
+        ctaInline: { label: 'Réserver une session diagnostic', action: 'booking' },
       },
     },
     {
       id: 'short_term_outcomes',
       type: 'bulletList',
       content: {
-        title: 'Resultats attendus a court terme',
+        title: 'Ce que tu repars avec',
         items: [
-          'Des decisions prises sur tes sujets cles.',
-          'Un plan d action realiste sur 2 a 6 semaines.',
-          'Une structure plus lisible pour ton activite.',
-          'Des routines adaptees a ton energie.',
+          'Un inventaire clair de tes outils — ce qui reste, ce qui part.',
+          'Un système numérique allégé, adapté à ton rythme de travail.',
+          'Des décisions prises sur tes sujets bloquants.',
+          'Des habitudes légères pour maintenir la clarté dans la durée.',
         ],
       },
     },
     {
       id: 'offer_format',
-      type: 'bulletList',
+      type: 'modules',
       content: {
-        title: 'Offre et format',
+        title: 'Format et tarif',
         items: [
-          'Session diagnostic initiale.',
-          'Pack d accompagnement (3 a 6 sessions).',
-          'Support intermediaire asynchrone selon formule.',
-          'Tarif communique clairement avant engagement.',
+          {
+            title: 'Session diagnostic (1h)',
+            description: 'Point de départ : on cartographie ta situation et on définit les priorités. Peut suffire à débloquer l\'essentiel.',
+          },
+          {
+            title: 'Pack accompagnement (3 sessions)',
+            description: 'Pour aller plus loin : simplification, mise en place et ancrage dans la durée. Support asynchrone léger entre les sessions.',
+          },
+          {
+            title: 'Tarif transparent',
+            description: 'Communiqué clairement avant tout engagement. Pas de surprise, pas de vente forcée — on part de ce dont tu as besoin.',
+          },
         ],
       },
     },
@@ -78,10 +111,11 @@ export const coachingNumeriqueConfig: ProductPageConfig = {
       id: 'proofs',
       type: 'bulletList',
       content: {
-        title: 'Preuves et retours',
+        title: 'Pourquoi ça marche',
         items: [
-          'Retours axes transformation : clarte, charge mentale reduite, execution continue.',
-          'Approche pragmatique : resultats observables plutot que bonnes intentions.',
+          'Approche pragmatique : on vise des résultats observables, pas des bonnes intentions.',
+          'Méthode adaptée à ton contexte réel — pas un framework générique appliqué à la lettre.',
+          'Retours concrets : clarté retrouvée, charge mentale réduite, meilleure continuité dans l\'exécution.',
         ],
       },
     },
@@ -89,19 +123,23 @@ export const coachingNumeriqueConfig: ProductPageConfig = {
       id: 'faq_main',
       type: 'faq',
       content: {
-        title: 'FAQ',
+        title: 'Questions fréquentes',
         items: [
           {
+            q: 'C\'est quoi exactement le "coaching numérique" ?',
+            a: 'On travaille sur ton environnement numérique au sens large : outils, apps, organisation, habitudes. L\'objectif est de simplifier ce qui te complique la vie et de consolider ce qui te soutient.',
+          },
+          {
             q: 'Formation ou coaching : lequel me faut-il ?',
-            a: 'Coaching si ta situation demande des decisions contextualisees et un accompagnement direct.',
+            a: 'La formation si tu veux apprendre une méthode applicable en autonomie. Le coaching si tu veux un regard externe sur ta situation spécifique et un accompagnement direct pour débloquer vite.',
           },
           {
-            q: 'Et si je manque deja de temps ?',
-            a: 'On construit un cadre proportionne a ta realite, pas une charge en plus.',
+            q: 'Et si je manque déjà de temps ?',
+            a: 'C\'est souvent le signe qu\'une simplification s\'impose. On construit un cadre proportionné à ta réalité — l\'objectif est de te faire gagner du temps, pas d\'en ajouter.',
           },
           {
-            q: 'Peut-on adapter le format ?',
-            a: 'Oui, selon ton niveau d avancement et tes enjeux.',
+            q: 'Une seule session peut-elle suffire ?',
+            a: 'Oui, selon ta situation. La session diagnostic peut déjà débloquer l\'essentiel. On fait le point ensemble et on décide de la suite sans engagement.',
           },
         ],
       },
@@ -110,18 +148,18 @@ export const coachingNumeriqueConfig: ProductPageConfig = {
       id: 'booking_block',
       type: 'booking',
       content: {
-        title: 'Reserve une session diagnostic pour clarifier ta situation.',
-        description: 'Objectif : definir le meilleur plan d action avant engagement.',
-        ctaPrimary: { label: 'Reserver une session diagnostic', action: 'booking' },
+        title: 'On fait le point sur ta situation numérique.',
+        description: 'Session diagnostic sans engagement. 1 heure pour clarifier ce qui bloque et repartir avec une direction.',
+        ctaPrimary: { label: 'Réserver une session diagnostic', action: 'booking' },
       },
     },
     {
       id: 'final_cta',
       type: 'finalCta',
       content: {
-        title: 'Tu veux avancer avec plus de clarte et moins de friction ?',
-        description: 'On demarre par une session diagnostic.',
-        ctaPrimary: { label: 'Reserver une session diagnostic', action: 'booking' },
+        title: 'Tu veux un environnement numérique plus simple, plus clair, plus toi ?',
+        description: 'On commence par une session diagnostic — et tu repars déjà avec quelque chose.',
+        ctaPrimary: { label: 'Réserver une session diagnostic', action: 'booking' },
       },
     },
   ],

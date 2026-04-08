@@ -34,11 +34,11 @@ const CtaButton = ({
     return (
       <a
         href={href}
-        className={`rounded-2xl border ${isLg ? 'px-7 py-4 text-base' : 'px-5 py-3 text-sm'} font-semibold tracking-wide transition-all duration-300`}
+        className={`rounded-2xl border-2 ${isLg ? 'px-7 py-4 text-base' : 'px-5 py-3 text-sm'} font-semibold tracking-wide transition-all duration-300`}
         style={{
-          borderColor: 'var(--shop-border-subtle)',
+          borderColor: 'var(--shop-text-muted)',
           color: 'var(--shop-text-primary)',
-          backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
+          backgroundColor: 'transparent',
         }}
       >
         {cta.label}
@@ -119,7 +119,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
   if (section.type === 'hero') {
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section id={section.id} className="pt-6 pb-20 md:pb-28">
+        <section id={section.id} className="pt-20 pb-20 md:pt-28 md:pb-28">
           <div className="mb-10 flex items-center gap-3">
             <a
               href="/shop"
