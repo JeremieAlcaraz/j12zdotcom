@@ -33,5 +33,15 @@ export { makeOrderService, type OrderService, type OrderServiceDeps } from "./or
 // Event domain
 export type { EventRegistration, CreateEventRegistrationInput, EventRegistrationStatus, ScheduledReminder, ScheduledReminderKind, ScheduledReminderStatus, EventRegistrationRepository, UserEventLog, UserEventAction, AppendUserEventLogInput, UserEventLogRepository } from "./event"
 
+// Comment domain
+export type {
+  CommentRecord,
+  CommentStatus,
+  CommentTargetType,
+  CreateCommentInput,
+  ModerateCommentInput,
+  CommentRepository,
+} from "./comment"
+
 // Auth (RBAC)
 export * from "./auth"
