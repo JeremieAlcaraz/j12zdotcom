@@ -7,6 +7,8 @@ import TurnstileField from '@features/comments/ui/TurnstileField'
 type BlogComment = {
   id: string
   authorId: string
+  authorName: string | null
+  authorAvatar: string | null
   content: string
   createdAt: string
   status: 'pending' | 'approved' | 'rejected'
@@ -237,6 +239,14 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
             <ul className="space-y-3">
               {comments.map(comment => (
                 <li key={comment.id} className="rounded-2xl border border-base-300 bg-base-200/30 p-4">
+                  <div className="mb-3 flex items-center gap-3">
+                    <img
+                      src={comment.authorAvatar ?? '/cat-public-avatar.jpeg'}
+                      alt={comment.authorName ?? 'Anonyme'}
+                      className="h-8 w-8 rounded-full object-cover"
+                    />
+                    <span className="text-sm font-medium text-base-content">{comment.authorName ?? 'Anonyme'}</span>
+                  </div>
                   <p className="whitespace-pre-wrap text-sm leading-relaxed text-base-content">{comment.content}</p>
                   <p className="mt-2 text-xs text-base-content/50">Publié le {formatDate(comment.createdAt)}</p>
                 </li>

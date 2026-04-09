@@ -8,6 +8,8 @@ export type CommentRecord = BaseEntity & {
   targetType: CommentTargetType
   targetRef: string
   authorId: string
+  authorName: string | null
+  authorAvatar: string | null
   content: string
   status: CommentStatus
   moderationReason?: string | null

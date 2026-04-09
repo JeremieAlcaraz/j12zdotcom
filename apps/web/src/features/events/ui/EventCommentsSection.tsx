@@ -6,6 +6,8 @@ import TurnstileField from '@features/comments/ui/TurnstileField'
 
 type EventComment = {
   id: string
+  authorName: string | null
+  authorAvatar: string | null
   content: string
   createdAt: string
 }
@@ -228,6 +230,14 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
           <ul className="space-y-3">
             {comments.map(comment => (
               <li key={comment.id} className="rounded-2xl border p-4" style={{ borderColor: 'var(--card-border)' }}>
+                <div className="mb-3 flex items-center gap-3">
+                  <img
+                    src={comment.authorAvatar ?? '/cat-public-avatar.jpeg'}
+                    alt={comment.authorName ?? 'Anonyme'}
+                    className="h-8 w-8 rounded-full object-cover"
+                  />
+                  <span className="text-sm font-medium">{comment.authorName ?? 'Anonyme'}</span>
+                </div>
                 <p className="whitespace-pre-wrap text-sm leading-relaxed">{comment.content}</p>
                 <p className="mt-2 text-xs" style={{ color: 'var(--card-text-muted)' }}>
                   Publié le {formatDate(comment.createdAt)}
