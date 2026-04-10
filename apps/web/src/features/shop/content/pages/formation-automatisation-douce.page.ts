@@ -123,8 +123,9 @@ export const formationAutomationDouceConfig: ProductPageConfig = {
           'Objectif : savoir si la formation est adaptée à ton contexte',
           'Tu repars avec une recommandation claire (formation, coaching ou autre)',
         ],
-        calEmbedUrl: 'https://cal.com/jeremiealcaraz/appel-decouverte',
-        ctaFallback: { label: 'Ouvrir l’agenda dans un nouvel onglet', action: 'url', href: 'https://cal.com/jeremiealcaraz/appel-decouverte' },
+        calLink: 'jeremiealcaraz/rdv-decouverte',
+        calNamespace: 'rdv-decouverte',
+        ctaFallback: { label: 'Ouvrir l’agenda dans un nouvel onglet', action: 'url', href: 'https://cal.com/jeremiealcaraz/rdv-decouverte' },
       },
     },
     {

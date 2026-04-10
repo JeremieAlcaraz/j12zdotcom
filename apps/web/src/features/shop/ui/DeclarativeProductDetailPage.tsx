@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
@@ -111,6 +111,71 @@ const BleedBand = ({ children, className = '', style = {} }: { children: ReactNo
     {children}
   </div>
 )
+
+const CalInlineEmbed = ({
+  calLink,
+  namespace,
+  minHeight,
+}: {
+  calLink: string
+  namespace: string
+  minHeight: number
+}) => {
+  const reactId = useId()
+  const elementId = `cal-inline-${reactId.replace(/[:]/g, '')}`
+
+  useEffect(() => {
+    const w = window as Window & { Cal?: any }
+
+    const initCal = () => {
+      if (!w.Cal) return
+      w.Cal('init', namespace, { origin: 'https://app.cal.com' })
+      w.Cal.ns?.[namespace]?.('inline', {
+        elementOrSelector: `#${elementId}`,
+        config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
+        calLink,
+      })
+      w.Cal.ns?.[namespace]?.('ui', {
+        cssVarsPerTheme: {
+          light: { 'cal-brand': '#ff55c8' },
+          dark: { 'cal-brand': '#a95bff' },
+        },
+        hideEventTypeDetails: false,
+        layout: 'month_view',
+      })
+    }
+
+    if (w.Cal?.loaded) {
+      initCal()
+      return
+    }
+
+    let poll: ReturnType<typeof setInterval> | null = null
+    const existingScript = document.querySelector<HTMLScriptElement>('script[data-cal-embed="1"]')
+
+    if (!existingScript) {
+      const script = document.createElement('script')
+      script.src = 'https://app.cal.com/embed/embed.js'
+      script.async = true
+      script.dataset.calEmbed = '1'
+      script.onload = initCal
+      document.head.appendChild(script)
+    } else {
+      poll = setInterval(() => {
+        if (w.Cal?.loaded) {
+          initCal()
+          if (poll) clearInterval(poll)
+        }
+      }, 120)
+    }
+
+    return () => {
+      if (poll) clearInterval(poll)
+    }
+  }, [calLink, namespace, elementId])
+
+  return <div id={elementId} style={{ width: '100%', height: minHeight, overflow: 'scroll' }} />
+}
 
 const renderSection = (section: ProductPageSection, product: ShopProduct, index: number) => {
   if (section.enabled === false) return null
@@ -453,6 +518,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
   // ─── CALENDAR CTB ────────────────────────────────────────────────────────
   if (section.type === 'calendarCtb') {
     const hasEmbed = !!section.content.calEmbedUrl?.trim()
+    const hasCalLink = !!section.content.calLink?.trim()
     const embedSrc = hasEmbed
       ? section.content.calEmbedUrl!.includes('?')
         ? `${section.content.calEmbedUrl}&embed=1`
@@ -508,7 +574,13 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
                 boxShadow: 'var(--shop-shadow-card)',
               }}
             >
-              {embedSrc ? (
+              {hasCalLink ? (
+                <CalInlineEmbed
+                  calLink={section.content.calLink!}
+                  namespace={section.content.calNamespace}
+                  minHeight={section.content.embedMinHeight}
+                />
+              ) : embedSrc ? (
                 <iframe
                   src={embedSrc}
                   title={section.content.embedTitle}

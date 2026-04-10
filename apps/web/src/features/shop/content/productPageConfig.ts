@@ -93,6 +93,8 @@ const calendarCtbSectionSchema = z
       description: z.string().min(1),
       bullets: z.array(z.string().min(1)).max(6).optional(),
       calEmbedUrl: z.string().min(1).optional(),
+      calLink: z.string().min(1).optional(),
+      calNamespace: z.string().min(1).default('rdv-decouverte'),
       embedTitle: z.string().min(1).default('Prendre rendez-vous'),
       embedMinHeight: z.number().int().min(420).max(1200).default(720),
       ctaFallback: ctaSchema.optional(),
@@ -101,6 +103,8 @@ const calendarCtbSectionSchema = z
   })
   .superRefine((section, ctx) => {
     const hasEmbed = !!section.content.calEmbedUrl?.trim()
+    const hasCalLink = !!section.content.calLink?.trim()
+
     if (hasEmbed) {
       try {
         // eslint-disable-next-line no-new
@@ -114,11 +118,11 @@ const calendarCtbSectionSchema = z
       }
     }
 
-    if (!hasEmbed && !section.content.ctaFallback) {
+    if (!hasEmbed && !hasCalLink && !section.content.ctaFallback) {
       ctx.addIssue({
         code: 'custom',
-        message: 'calendarCtb requires content.calEmbedUrl or content.ctaFallback',
-        path: ['content', 'calEmbedUrl'],
+        message: 'calendarCtb requires content.calLink or content.calEmbedUrl or content.ctaFallback',
+        path: ['content', 'calLink'],
       })
     }
   })
