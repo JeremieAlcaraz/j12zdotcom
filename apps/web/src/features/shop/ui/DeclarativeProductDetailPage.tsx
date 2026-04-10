@@ -421,7 +421,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
                     <footer className="flex items-center gap-4">
                       <div className="absolute -right-2 -bottom-2 opacity-0 transition-opacity group-hover:opacity-100">
-                        <Sparkles size={24} style={{ color: '#F6C65B' }} fill="currentColor" />
+                        <Sparkles size={24} className="text-amber-300" />
                       </div>
                       <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-sm">
                         <img
