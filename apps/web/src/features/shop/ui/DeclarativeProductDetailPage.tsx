@@ -488,10 +488,9 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
         <BleedBand className="py-12 md:py-16">
           <section
             id={section.id}
-            className="rounded-[2rem] border px-6 py-10 md:px-10"
+            className="rounded-[2rem] px-6 py-10 md:px-10"
             style={{
               backgroundColor: 'var(--shop-page-bg-muted)',
-              borderColor: 'var(--shop-border-subtle)',
             }}
           >
             <div className="mx-auto max-w-6xl overflow-hidden">
