@@ -575,7 +575,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                         )}
                         <button
                           onClick={unregister}
-                          disabled={joinStatus === 'loading'}
                           className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
                           style={{
                             backgroundColor: 'color-mix(in srgb, var(--color-error) 15%, transparent)',

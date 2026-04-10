@@ -2,6 +2,7 @@
 import BlogLayout from '@/layouts/Blog.astro'
 import { getSinglePage } from '@shared/utils/contentParser'
 import { render } from 'astro:content'
+import type { GetStaticPaths } from 'astro'
 import Accordion from '@shared/shortcodes/Accordion.shortcode.astro'
 import Button from '@shared/shortcodes/Button.shortcode.astro'
 import Notice from '@shared/shortcodes/Notice.shortcode.astro'
@@ -14,21 +15,23 @@ import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
 
-export async function getStaticPaths() {
-  // Feature flag
-const blogEnabled = process.env.BLOG_ENABLED !== 'false'
-if (!blogEnabled) {
-  return Astro.redirect('/blog/coming-soon', 302)
-}
+type BlogPost = Awaited<ReturnType<typeof getSinglePage<'articles'>>>[number]
 
-const posts = await getSinglePage('articles')
+export const getStaticPaths: GetStaticPaths = async () => {
+  // Feature flag
+  const blogEnabled = process.env.BLOG_ENABLED !== 'false'
+  if (!blogEnabled) {
+    return []
+  }
+
+  const posts = await getSinglePage('articles')
   return posts.map(post => ({
     params: { slug: post.id.replace(/^_demos\//, '') },
     props: { post },
   }))
 }
 
-const { post } = Astro.props
+const { post } = Astro.props as { post: BlogPost }
 
 const rendered = post ? await render(post) : null
 const Content = rendered?.Content

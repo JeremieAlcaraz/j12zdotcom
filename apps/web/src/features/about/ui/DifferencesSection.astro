@@ -2,7 +2,6 @@
 import ImageMod from '@jeremie/ui/atoms/ImageMod.astro'
 import Badge from '@jeremie/ui/atoms/Badge.astro'
 import Checkbox from '@jeremie/ui/atoms/Checkbox.astro'
-import TestimonialCardV2 from '@jeremie/ui/molecules/TestimonialCardV2.astro'
 import { markdownify } from '@shared/utils/text'
 import { getEntry } from 'astro:content'
 
@@ -96,13 +95,17 @@ const { differences } = aboutEntry.data
           </div>
         </div>
 
-        <!-- Témoignage subtil (Déplacé ici) -->
-        <div class="relative w-full max-w-md">
-          <TestimonialCardV2
-            rating={differences.testimonial.stars}
-            content={differences.testimonial.quote}
-            author={differences.testimonial.author}
-          />
+        <!-- Témoignage subtil (fallback sans composant legacy) -->
+        <div class="relative w-full max-w-md rounded-2xl border border-base-300/60 bg-base-200/50 p-6 backdrop-blur-sm">
+          <div class="mb-3 flex items-center justify-end gap-1 text-yellow-400">
+            {Array.from({ length: differences.testimonial.stars }).map(() => <span>⭐</span>)}
+          </div>
+          <p class="mb-3 text-base italic leading-relaxed text-base-content/80">
+            "{differences.testimonial.quote}"
+          </p>
+          <footer class="text-sm text-base-content/60">
+            — {differences.testimonial.author}
+          </footer>
         </div>
       </div>
     </div>

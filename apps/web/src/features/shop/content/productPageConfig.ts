@@ -83,6 +83,50 @@ const ctaBlockSectionSchema = z.object({
   }),
 })
 
+const testimonialItemSchema = z.object({
+  quote: z.string().min(1),
+  author: z.string().min(1),
+  role: z.string().optional(),
+  rating: z.number().int().min(1).max(5).default(5),
+  photo: z.string().optional(),
+  offerTypes: z.array(z.enum(['formation', 'coaching', 'ateliers'])).min(1),
+  offerSlugs: z.array(z.string().min(1)).optional(),
+})
+
+const testimonialsSourceSchema = z.discriminatedUnion('mode', [
+  z.object({
+    mode: z.literal('autoByProduct'),
+    limit: z.number().int().min(1).max(24).optional(),
+    fallbackToOfferType: z.boolean().default(true),
+  }),
+  z.object({
+    mode: z.literal('manual'),
+  }),
+])
+
+const testimonialsSectionSchema = z
+  .object({
+    id: z.string().min(1),
+    type: z.literal('testimonials'),
+    enabled: z.boolean().default(true),
+    content: z.object({
+      title: z.string().min(1),
+      source: testimonialsSourceSchema,
+      items: z.array(testimonialItemSchema).optional(),
+    }),
+  })
+  .superRefine((section, ctx) => {
+    if (section.content.source.mode === 'manual') {
+      if (!section.content.items || section.content.items.length === 0) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'testimonials.content.items is required when source.mode = "manual"',
+          path: ['content', 'items'],
+        })
+      }
+    }
+  })
+
 export const productPageConfigSchema = z.object({
   pageId: z.string().min(1),
   offerType: z.enum(['formation', 'coaching']),
@@ -95,6 +139,7 @@ export const productPageConfigSchema = z.object({
         modulesSectionSchema,
         faqSectionSchema,
         ctaBlockSectionSchema,
+        testimonialsSectionSchema,
       ])
     )
     .min(1),

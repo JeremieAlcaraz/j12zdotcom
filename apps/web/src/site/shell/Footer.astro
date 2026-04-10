@@ -6,7 +6,7 @@ import { footerLinks } from '@site/config/navigation'
   {import.meta.env.DEV && (
     <div class="absolute bottom-4 left-4 flex items-center gap-2 text-xs opacity-50 hover:opacity-100 transition-opacity">
       <span class="font-mono font-bold">
-        {process.env.PREVIEW_PROD_MODE === 'true' ? '⚠️ PREVIEW PROD:' : 'DEV MODE:'
+        {process.env.PREVIEW_PROD_MODE === 'true' ? '⚠️ PREVIEW PROD:' : 'DEV MODE:'}
       </span>
       {process.env.PREVIEW_PROD_MODE === 'true' ? (
         <span class="text-warning font-mono">flags prod activés</span>

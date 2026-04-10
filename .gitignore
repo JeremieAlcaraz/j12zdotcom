@@ -66,4 +66,5 @@ secrets.yml
 /legacy/*
 
 
-/inspiration/
+/_inspiration/
+

@@ -100,6 +100,18 @@ export const formationAutomationDouceConfig: ProductPageConfig = {
       },
     },
     {
+      id: 'testimonials_main',
+      type: 'testimonials',
+      content: {
+        title: 'Ils sont passés à l’action (sans complexité)',
+        source: {
+          mode: 'autoByProduct',
+          limit: 6,
+          fallbackToOfferType: true,
+        },
+      },
+    },
+    {
       id: 'faq_main',
       type: 'faq',
       content: {
