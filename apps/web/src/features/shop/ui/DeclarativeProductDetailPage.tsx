@@ -377,7 +377,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     const fallbackAvatar = (author: string) =>
       `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(author)}`
 
-    const cardColors = ['bg-rose-50', 'bg-amber-50', 'bg-purple-50', 'bg-blue-50', 'bg-emerald-50', 'bg-stone-50']
+    const cardColors = ['#FFF1F2', '#FFFBEB', '#FAF5FF', '#EFF6FF', '#ECFDF5', '#FAFAF9']
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
@@ -397,9 +397,10 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
                   return (
                     <article
                       key={item.id}
-                      className={`${cardColor} group relative mb-8 break-inside-avoid rounded-[2rem] border border-white/50 p-8 shadow-sm transition-all duration-200 hover:-translate-y-1`}
+                      className="group relative mb-8 break-inside-avoid rounded-[2rem] border border-white/50 p-8 shadow-sm transition-all duration-200 hover:-translate-y-1"
+                      style={{ backgroundColor: cardColor }}
                     >
-                      <div className="absolute top-6 right-8 text-stone-200 transition-colors group-hover:text-stone-300">
+                      <div className="absolute top-6 right-8" style={{ color: '#E7E5E4' }}>
                         <Quote size={40} fill="currentColor" />
                       </div>
 
@@ -408,7 +409,11 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
                           <Star
                             key={`${item.id}-${i}`}
                             size={16}
-                            className={i < item.rating ? 'text-amber-400 fill-amber-400' : 'text-stone-200'}
+                            style={
+                              i < item.rating
+                                ? { color: '#FBBF24', fill: '#FBBF24' }
+                                : { color: '#E7E5E4', fill: 'transparent' }
+                            }
                           />
                         ))}
                       </div>
@@ -419,7 +424,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
                       <footer className="flex items-center gap-4">
                         <div className="absolute -right-2 -bottom-2 opacity-0 transition-opacity group-hover:opacity-100">
-                          <Sparkles size={24} className="text-amber-300" />
+                          <Sparkles size={24} style={{ color: '#FCD34D' }} />
                         </div>
                         <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-sm">
                           <img
