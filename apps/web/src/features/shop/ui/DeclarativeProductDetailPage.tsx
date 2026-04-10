@@ -4,7 +4,7 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { resolveTestimonialsForSection } from '@features/shop/content/testimonials.resolver'
 import { AuthGateProvider } from '@features/auth'
-import { X, CheckCircle2, ArrowRight, ChevronDown, Star, Quote } from 'lucide-react'
+import { X, CheckCircle2, ArrowRight, ChevronDown, Star, Quote, Sparkles } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
@@ -420,6 +420,9 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
                     </blockquote>
 
                     <footer className="flex items-center gap-4">
+                      <div className="absolute -right-2 -bottom-2 opacity-0 transition-opacity group-hover:opacity-100">
+                        <Sparkles size={24} style={{ color: '#F6C65B' }} fill="currentColor" />
+                      </div>
                       <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-sm">
                         <img
                           src={avatar}
