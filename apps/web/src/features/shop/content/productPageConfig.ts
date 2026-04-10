@@ -2,6 +2,10 @@ import { z } from 'zod'
 import type { ShopProduct } from '@features/shop/model/types'
 import { coachingNumeriqueConfig } from './pages/coaching-numerique.page'
 import { formationAutomationDouceConfig } from './pages/formation-automatisation-douce.page'
+import { formationClarteNumeriqueConfig } from './pages/formation-clarte-numerique.page'
+import { formationMakeConfig } from './pages/formation-make.page'
+import { formationN8nConfig } from './pages/formation-n8n.page'
+import { formationNotionConfig } from './pages/formation-notion.page'
 
 const ctaSchema = z.object({
   label: z.string().min(1),
@@ -199,6 +203,10 @@ export type ProductPageCta = z.output<typeof ctaSchema>
 // Products without an entry fall back to the default product detail view.
 const pageConfigRegistry: Record<string, ParsedProductPageConfig> = {
   'formation-automatisation-douce': productPageConfigSchema.parse(formationAutomationDouceConfig),
+  'formation-clarte-numerique': productPageConfigSchema.parse(formationClarteNumeriqueConfig),
+  'formation-make': productPageConfigSchema.parse(formationMakeConfig),
+  'formation-n8n': productPageConfigSchema.parse(formationN8nConfig),
+  'formation-notion': productPageConfigSchema.parse(formationNotionConfig),
   'coaching-numerique': productPageConfigSchema.parse(coachingNumeriqueConfig),
 }
 

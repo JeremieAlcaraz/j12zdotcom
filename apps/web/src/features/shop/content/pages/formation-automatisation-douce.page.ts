@@ -154,15 +154,6 @@ export const formationAutomationDouceConfig: ProductPageConfig = {
       },
     },
     {
-      id: 'booking_block',
-      type: 'booking',
-      content: {
-        title: 'On vérifie ensemble si la formation correspond à ta situation.',
-        description: 'Appel découverte sans engagement. 20 minutes pour clarifier le bon format pour toi.',
-        ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
-      },
-    },
-    {
       id: 'final_cta',
       type: 'finalCta',
       content: {
