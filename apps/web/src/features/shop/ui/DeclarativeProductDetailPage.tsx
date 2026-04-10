@@ -377,68 +377,67 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     const fallbackAvatar = (author: string) =>
       `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(author)}`
 
-    const cardColors = ['#F4EBEC', '#F7F5E4', '#F2EEF8', '#E6EEF8', '#E6F3ED', '#F3F4F6']
+    const cardColors = ['bg-rose-50', 'bg-amber-50', 'bg-purple-50', 'bg-blue-50', 'bg-emerald-50', 'bg-stone-50']
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <BleedBand className="py-20 px-6" style={{ backgroundColor: '#FFFBF7' }}>
-          <section id={section.id} className="mx-auto max-w-6xl overflow-hidden">
-            <div className="mb-12 text-center">
-              <h2 className="text-4xl font-serif font-medium text-stone-800 md:text-5xl">
-                {section.content.title}
-              </h2>
-            </div>
+        <BleedBand className="py-20" style={{ backgroundColor: '#FFFBF7' }}>
+          <section id={section.id} className="relative left-1/2 w-screen -translate-x-1/2 px-6 md:px-10 lg:px-12">
+            <div className="mx-auto max-w-6xl overflow-hidden">
+              <div className="mb-12 text-center">
+                <h2 className="text-4xl font-serif font-medium text-stone-800 md:text-5xl">
+                  {section.content.title}
+                </h2>
+              </div>
 
-            <div className="columns-1 gap-8 space-y-8 md:columns-2 lg:columns-3">
-              {testimonials.map((item, index) => {
-                const avatar = item.photo?.trim() || fallbackAvatar(item.author)
-                const cardColor = cardColors[index % cardColors.length]
-                return (
-                  <article
-                    key={item.id}
-                    className="group relative mb-8 break-inside-avoid rounded-[2rem] border border-white/50 p-8 shadow-sm transition-all duration-200 hover:-translate-y-1"
-                    style={{ backgroundColor: cardColor }}
-                  >
-                    <Quote size={40} className="absolute top-6 right-8" style={{ color: '#D6D8DE' }} fill="currentColor" />
-
-                    <div className="mb-6 flex gap-1">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star
-                          key={`${item.id}-${i}`}
-                          size={16}
-                          style={
-                            i < item.rating
-                              ? { color: '#F2B31A', fill: '#F2B31A' }
-                              : { color: '#D9DCE3', fill: 'transparent' }
-                          }
-                        />
-                      ))}
-                    </div>
-
-                    <blockquote className="mb-8 text-[22px] leading-relaxed italic text-stone-700">
-                      “{item.quote}”
-                    </blockquote>
-
-                    <footer className="flex items-center gap-4">
-                      <div className="absolute -right-2 -bottom-2 opacity-0 transition-opacity group-hover:opacity-100">
-                        <Sparkles size={24} className="text-amber-300" />
+              <div className="columns-1 gap-8 space-y-8 md:columns-2 lg:columns-3">
+                {testimonials.map((item, index) => {
+                  const avatar = item.photo?.trim() || fallbackAvatar(item.author)
+                  const cardColor = cardColors[index % cardColors.length]
+                  return (
+                    <article
+                      key={item.id}
+                      className={`${cardColor} group relative mb-8 break-inside-avoid rounded-[2rem] border border-white/50 p-8 shadow-sm transition-all duration-200 hover:-translate-y-1`}
+                    >
+                      <div className="absolute top-6 right-8 text-stone-200 transition-colors group-hover:text-stone-300">
+                        <Quote size={40} fill="currentColor" />
                       </div>
-                      <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-sm">
-                        <img
-                          src={avatar}
-                          alt={item.author}
-                          className="h-full w-full object-cover"
-                          referrerPolicy="no-referrer"
-                        />
+
+                      <div className="mb-6 flex gap-1">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={`${item.id}-${i}`}
+                            size={16}
+                            className={i < item.rating ? 'text-amber-400 fill-amber-400' : 'text-stone-200'}
+                          />
+                        ))}
                       </div>
-                      <div>
-                        <h4 className="font-medium text-stone-800">{item.author}</h4>
-                        {item.role && <p className="text-sm text-stone-500">{item.role}</p>}
-                      </div>
-                    </footer>
-                  </article>
-                )
-              })}
+
+                      <blockquote className="mb-8 text-lg leading-relaxed italic text-stone-700">
+                        “{item.quote}”
+                      </blockquote>
+
+                      <footer className="flex items-center gap-4">
+                        <div className="absolute -right-2 -bottom-2 opacity-0 transition-opacity group-hover:opacity-100">
+                          <Sparkles size={24} className="text-amber-300" />
+                        </div>
+                        <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-sm">
+                          <img
+                            src={avatar}
+                            alt={item.author}
+                            className="h-full w-full object-cover"
+                            referrerPolicy="no-referrer"
+                          />
+                        </div>
+                        <div>
+                          <h4 className="font-medium text-stone-800">{item.author}</h4>
+                          {item.role && <p className="text-sm text-stone-500">{item.role}</p>}
+                        </div>
+                      </footer>
+                    </article>
+                  )
+                })}
+              </div>
             </div>
           </section>
         </BleedBand>
