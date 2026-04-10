@@ -173,6 +173,10 @@ const CalInlineEmbed = ({
 
     if (!w.Cal) return
 
+    const css = getComputedStyle(document.documentElement)
+    const brandLight = css.getPropertyValue('--ds-primary').trim() || '#6366f1'
+    const brandDark = css.getPropertyValue('--ds-secondary').trim() || brandLight
+
     w.Cal('init', namespace, { origin: 'https://app.cal.com' })
     w.Cal.ns?.[namespace]?.('inline', {
       elementOrSelector: `#${elementId}`,
@@ -181,8 +185,8 @@ const CalInlineEmbed = ({
     })
     w.Cal.ns?.[namespace]?.('ui', {
       cssVarsPerTheme: {
-        light: { 'cal-brand': '#ff55c8' },
-        dark: { 'cal-brand': '#a95bff' },
+        light: { 'cal-brand': brandLight },
+        dark: { 'cal-brand': brandDark },
       },
       hideEventTypeDetails: false,
       layout: 'month_view',
@@ -457,15 +461,29 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     const fallbackAvatar = (author: string) =>
       `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(author)}`
 
-    const cardColors = ['#FFF1F2', '#FFFBEB', '#FAF5FF', '#EFF6FF', '#ECFDF5', '#FAFAF9']
+    const cardColors = [
+      'color-mix(in srgb, var(--ds-primary) 12%, var(--shop-surface-1))',
+      'color-mix(in srgb, var(--ds-secondary) 14%, var(--shop-surface-1))',
+      'color-mix(in srgb, var(--ds-accent) 60%, var(--shop-surface-1))',
+      'color-mix(in srgb, var(--ds-warning) 16%, var(--shop-surface-1))',
+      'color-mix(in srgb, var(--ds-success) 14%, var(--shop-surface-1))',
+      'color-mix(in srgb, var(--ds-bg-muted) 72%, var(--shop-surface-1))',
+    ]
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <BleedBand className="py-20" style={{ backgroundColor: '#FFFBF7' }}>
+        <BleedBand
+          className="py-20"
+          style={{
+            backgroundColor: 'var(--shop-page-bg-muted)',
+            borderTop: '1px solid var(--shop-border-subtle)',
+            borderBottom: '1px solid var(--shop-border-subtle)',
+          }}
+        >
           <section id={section.id} className="relative left-1/2 w-screen -translate-x-1/2 px-6 md:px-10 lg:px-12">
             <div className="mx-auto max-w-6xl overflow-hidden">
               <div className="mb-12 text-center">
-                <h2 className="text-4xl font-serif font-medium text-stone-800 md:text-5xl">
+                <h2 className="text-4xl font-serif font-medium md:text-5xl" style={{ color: 'var(--shop-text-primary)' }}>
                   {section.content.title}
                 </h2>
               </div>
@@ -477,10 +495,14 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
                   return (
                     <article
                       key={item.id}
-                      className="group relative mb-8 break-inside-avoid rounded-[2rem] border border-white/50 p-8 shadow-sm transition-all duration-200 hover:-translate-y-1"
-                      style={{ backgroundColor: cardColor }}
+                      className="group relative mb-8 break-inside-avoid rounded-[2rem] p-8 transition-all duration-200 hover:-translate-y-1"
+                      style={{
+                        backgroundColor: cardColor,
+                        border: '1px solid var(--shop-border-subtle)',
+                        boxShadow: 'var(--shop-shadow-card)',
+                      }}
                     >
-                      <div className="absolute top-6 right-8" style={{ color: '#E7E5E4' }}>
+                      <div className="absolute top-6 right-8" style={{ color: 'color-mix(in srgb, var(--shop-text-subtle) 32%, transparent)' }}>
                         <Quote size={40} fill="currentColor" />
                       </div>
 
@@ -491,22 +513,28 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
                             size={16}
                             style={
                               i < item.rating
-                                ? { color: '#FBBF24', fill: '#FBBF24' }
-                                : { color: '#E7E5E4', fill: 'transparent' }
+                                ? { color: 'var(--ds-warning)', fill: 'var(--ds-warning)' }
+                                : { color: 'color-mix(in srgb, var(--shop-border-subtle) 90%, transparent)', fill: 'transparent' }
                             }
                           />
                         ))}
                       </div>
 
-                      <blockquote className="mb-8 text-lg leading-relaxed italic text-stone-700">
+                      <blockquote className="mb-8 text-lg leading-relaxed italic" style={{ color: 'var(--shop-text-muted)' }}>
                         “{item.quote}”
                       </blockquote>
 
                       <footer className="flex items-center gap-4">
                         <div className="absolute -right-2 -bottom-2 opacity-0 transition-opacity group-hover:opacity-100">
-                          <Sparkles size={24} style={{ color: '#FCD34D' }} />
+                          <Sparkles size={24} style={{ color: 'var(--ds-warning)' }} />
                         </div>
-                        <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-white shadow-sm">
+                        <div
+                          className="h-12 w-12 overflow-hidden rounded-full"
+                          style={{
+                            border: '2px solid var(--shop-surface-1)',
+                            boxShadow: 'var(--shop-shadow-card)',
+                          }}
+                        >
                           <img
                             src={avatar}
                             alt={item.author}
@@ -515,8 +543,8 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
                           />
                         </div>
                         <div>
-                          <h4 className="font-medium text-stone-800">{item.author}</h4>
-                          {item.role && <p className="text-sm text-stone-500">{item.role}</p>}
+                          <h4 className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>{item.author}</h4>
+                          {item.role && <p className="text-sm" style={{ color: 'var(--shop-text-subtle)' }}>{item.role}</p>}
                         </div>
                       </footer>
                     </article>
