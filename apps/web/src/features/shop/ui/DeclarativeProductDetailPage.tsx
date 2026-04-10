@@ -290,8 +290,16 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     return (
       <RevealWrapper key={section.id} delay={delay}>
         {isTinted ? (
-          <BleedBand style={{ backgroundColor: 'var(--shop-surface-2)' }}>
-            {content}
+          <BleedBand className="py-4 md:py-6">
+            <div
+              className="overflow-hidden rounded-[2rem] border"
+              style={{
+                backgroundColor: 'var(--shop-surface-2)',
+                borderColor: 'var(--shop-border-subtle)',
+              }}
+            >
+              {content}
+            </div>
           </BleedBand>
         ) : content}
       </RevealWrapper>
@@ -360,54 +368,59 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
   if (section.type === 'modules') {
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <BleedBand
-          className="py-16 md:py-24"
-          style={{ backgroundColor: 'var(--shop-surface-2)' }}
-        >
-          <section id={section.id}>
-            <SectionHeading title={section.content.title} centered />
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
-              {section.content.items.map((item, i) => (
-                <div
-                  key={item.title}
-                  className="rounded-3xl p-6"
-                  style={{
-                    backgroundColor: 'var(--shop-surface-1)',
-                    border: '1px solid var(--shop-border-subtle)',
-                    boxShadow: 'var(--shop-shadow-card)',
-                  }}
-                >
-                  <div className="flex items-start gap-4">
-                    <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold"
-                      style={{
-                        backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 15%, transparent)',
-                        color: 'var(--shop-accent-main)',
-                      }}
-                    >
-                      {i + 1}
-                    </span>
-                    <div>
-                      <h3 className="font-bold" style={{ color: 'var(--shop-text-primary)' }}>
-                        {item.title}
-                      </h3>
-                      <p
-                        className="mt-1.5 text-sm leading-relaxed"
-                        style={{ color: 'var(--shop-text-muted)' }}
+        <BleedBand className="py-12 md:py-16">
+          <div
+            className="rounded-[2rem] border p-6 md:p-10"
+            style={{
+              backgroundColor: 'var(--shop-surface-2)',
+              borderColor: 'var(--shop-border-subtle)',
+            }}
+          >
+            <section id={section.id}>
+              <SectionHeading title={section.content.title} centered />
+              <div className="mt-10 grid gap-4 md:grid-cols-2">
+                {section.content.items.map((item, i) => (
+                  <div
+                    key={item.title}
+                    className="rounded-3xl p-6"
+                    style={{
+                      backgroundColor: 'var(--shop-surface-1)',
+                      border: '1px solid var(--shop-border-subtle)',
+                      boxShadow: 'var(--shop-shadow-card)',
+                    }}
+                  >
+                    <div className="flex items-start gap-4">
+                      <span
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold"
+                        style={{
+                          backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 15%, transparent)',
+                          color: 'var(--shop-accent-main)',
+                        }}
                       >
-                        {item.description}
-                      </p>
+                        {i + 1}
+                      </span>
+                      <div>
+                        <h3 className="font-bold" style={{ color: 'var(--shop-text-primary)' }}>
+                          {item.title}
+                        </h3>
+                        <p
+                          className="mt-1.5 text-sm leading-relaxed"
+                          style={{ color: 'var(--shop-text-muted)' }}
+                        >
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-            {section.content.ctaInline && (
-              <div className="mt-10 text-center">
-                <CtaButton cta={section.content.ctaInline} product={product} variant="primary" size="lg" />
+                ))}
               </div>
-            )}
-          </section>
+              {section.content.ctaInline && (
+                <div className="mt-10 text-center">
+                  <CtaButton cta={section.content.ctaInline} product={product} variant="primary" size="lg" />
+                </div>
+              )}
+            </section>
+          </div>
         </BleedBand>
       </RevealWrapper>
     )
@@ -472,15 +485,15 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <BleedBand
-          className="py-20"
-          style={{
-            backgroundColor: 'var(--shop-page-bg-muted)',
-            borderTop: '1px solid var(--shop-border-subtle)',
-            borderBottom: '1px solid var(--shop-border-subtle)',
-          }}
-        >
-          <section id={section.id} className="relative left-1/2 w-screen -translate-x-1/2 px-6 md:px-10 lg:px-12">
+        <BleedBand className="py-12 md:py-16">
+          <section
+            id={section.id}
+            className="rounded-[2rem] border px-6 py-10 md:px-10"
+            style={{
+              backgroundColor: 'var(--shop-page-bg-muted)',
+              borderColor: 'var(--shop-border-subtle)',
+            }}
+          >
             <div className="mx-auto max-w-6xl overflow-hidden">
               <div className="mb-12 text-center">
                 <h2 className="text-4xl font-serif font-medium md:text-5xl" style={{ color: 'var(--shop-text-primary)' }}>
@@ -570,15 +583,15 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <BleedBand
-          className="py-16 md:py-24"
-          style={{
-            backgroundColor: 'var(--shop-surface-2)',
-            borderTop: '1px solid var(--shop-border-subtle)',
-            borderBottom: '1px solid var(--shop-border-subtle)',
-          }}
-        >
-          <section id={section.id} className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-start">
+        <BleedBand className="py-12 md:py-16">
+          <section
+            id={section.id}
+            className="grid gap-8 rounded-[2rem] border p-6 md:grid-cols-[1fr_1.2fr] md:items-start md:p-10"
+            style={{
+              backgroundColor: 'var(--shop-surface-2)',
+              borderColor: 'var(--shop-border-subtle)',
+            }}
+          >
             <div>
               <SectionHeading title={section.content.title} />
               <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>
@@ -655,19 +668,17 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     const isFinal = section.type === 'finalCta'
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <BleedBand
-          className="py-16 md:py-24 text-center"
-          style={{
-            backgroundColor: isFinal
-              ? 'color-mix(in srgb, var(--shop-accent-main) 8%, var(--shop-surface-1))'
-              : 'color-mix(in srgb, var(--shop-accent-soft) 50%, var(--shop-surface-2))',
-            borderTop: '1px solid color-mix(in srgb, var(--shop-accent-main) 18%, var(--shop-border-subtle))',
-            borderBottom: isFinal
-              ? 'none'
-              : '1px solid color-mix(in srgb, var(--shop-accent-main) 18%, var(--shop-border-subtle))',
-          }}
-        >
-          <section id={section.id === 'booking_block' ? 'booking' : section.id}>
+        <BleedBand className="py-12 md:py-16 text-center">
+          <section
+            id={section.id === 'booking_block' ? 'booking' : section.id}
+            className="rounded-[2rem] border px-6 py-12 md:px-10 md:py-14"
+            style={{
+              backgroundColor: isFinal
+                ? 'color-mix(in srgb, var(--shop-accent-main) 8%, var(--shop-surface-1))'
+                : 'color-mix(in srgb, var(--shop-accent-soft) 50%, var(--shop-surface-2))',
+              borderColor: 'color-mix(in srgb, var(--shop-accent-main) 18%, var(--shop-border-subtle))',
+            }}
+          >
             <h2
               className="mx-auto max-w-xl text-2xl font-bold md:text-3xl"
               style={{ color: 'var(--shop-text-primary)' }}
