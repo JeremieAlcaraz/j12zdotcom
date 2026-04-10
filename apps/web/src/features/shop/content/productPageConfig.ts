@@ -83,6 +83,46 @@ const ctaBlockSectionSchema = z.object({
   }),
 })
 
+const calendarCtbSectionSchema = z
+  .object({
+    id: z.string().min(1),
+    type: z.literal('calendarCtb'),
+    enabled: z.boolean().default(true),
+    content: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      bullets: z.array(z.string().min(1)).max(6).optional(),
+      calEmbedUrl: z.string().min(1).optional(),
+      embedTitle: z.string().min(1).default('Prendre rendez-vous'),
+      embedMinHeight: z.number().int().min(420).max(1200).default(720),
+      ctaFallback: ctaSchema.optional(),
+      note: z.string().optional(),
+    }),
+  })
+  .superRefine((section, ctx) => {
+    const hasEmbed = !!section.content.calEmbedUrl?.trim()
+    if (hasEmbed) {
+      try {
+        // eslint-disable-next-line no-new
+        new URL(section.content.calEmbedUrl!)
+      } catch {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'calendarCtb.content.calEmbedUrl must be a valid absolute URL',
+          path: ['content', 'calEmbedUrl'],
+        })
+      }
+    }
+
+    if (!hasEmbed && !section.content.ctaFallback) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'calendarCtb requires content.calEmbedUrl or content.ctaFallback',
+        path: ['content', 'calEmbedUrl'],
+      })
+    }
+  })
+
 const testimonialItemSchema = z.object({
   quote: z.string().min(1),
   author: z.string().min(1),
@@ -140,6 +180,7 @@ export const productPageConfigSchema = z.object({
         faqSectionSchema,
         ctaBlockSectionSchema,
         testimonialsSectionSchema,
+        calendarCtbSectionSchema,
       ])
     )
     .min(1),

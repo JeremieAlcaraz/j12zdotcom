@@ -112,6 +112,22 @@ export const formationAutomationDouceConfig: ProductPageConfig = {
       },
     },
     {
+      id: 'calendar_ctb_main',
+      type: 'calendarCtb',
+      content: {
+        title: 'Réserve un créneau pour clarifier ton plan d’action',
+        description:
+          'Choisis un créneau directement dans mon agenda Cal.com. En 20 minutes, on valide si cette formation est le bon format pour ta situation.',
+        bullets: [
+          'Appel découverte de 20 min, sans engagement',
+          'Objectif : savoir si la formation est adaptée à ton contexte',
+          'Tu repars avec une recommandation claire (formation, coaching ou autre)',
+        ],
+        calEmbedUrl: 'https://cal.com/jeremiealcaraz/appel-decouverte',
+        ctaFallback: { label: 'Ouvrir l’agenda dans un nouvel onglet', action: 'url', href: 'https://cal.com/jeremiealcaraz/appel-decouverte' },
+      },
+    },
+    {
       id: 'faq_main',
       type: 'faq',
       content: {

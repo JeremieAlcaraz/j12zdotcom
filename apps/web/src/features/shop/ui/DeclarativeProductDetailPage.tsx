@@ -450,6 +450,91 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     )
   }
 
+  // ─── CALENDAR CTB ────────────────────────────────────────────────────────
+  if (section.type === 'calendarCtb') {
+    const hasEmbed = !!section.content.calEmbedUrl?.trim()
+    const embedSrc = hasEmbed
+      ? section.content.calEmbedUrl!.includes('?')
+        ? `${section.content.calEmbedUrl}&embed=1`
+        : `${section.content.calEmbedUrl}?embed=1`
+      : null
+
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <BleedBand
+          className="py-16 md:py-24"
+          style={{
+            backgroundColor: 'var(--shop-surface-2)',
+            borderTop: '1px solid var(--shop-border-subtle)',
+            borderBottom: '1px solid var(--shop-border-subtle)',
+          }}
+        >
+          <section id={section.id} className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-start">
+            <div>
+              <SectionHeading title={section.content.title} />
+              <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--shop-text-muted)' }}>
+                {section.content.description}
+              </p>
+
+              {section.content.bullets && section.content.bullets.length > 0 && (
+                <ul className="mt-6 space-y-2">
+                  {section.content.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2 text-sm" style={{ color: 'var(--shop-text-muted)' }}>
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--shop-accent-main)' }} />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {section.content.note && (
+                <p className="mt-5 text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
+                  {section.content.note}
+                </p>
+              )}
+
+              {section.content.ctaFallback && (
+                <div className="mt-7">
+                  <CtaButton cta={section.content.ctaFallback} product={product} variant="inline" />
+                </div>
+              )}
+            </div>
+
+            <div
+              className="overflow-hidden rounded-3xl"
+              style={{
+                backgroundColor: 'var(--shop-surface-1)',
+                border: '1px solid var(--shop-border-subtle)',
+                boxShadow: 'var(--shop-shadow-card)',
+              }}
+            >
+              {embedSrc ? (
+                <iframe
+                  src={embedSrc}
+                  title={section.content.embedTitle}
+                  className="w-full"
+                  style={{ minHeight: section.content.embedMinHeight, border: 0 }}
+                  loading="lazy"
+                />
+              ) : (
+                <div className="flex min-h-[420px] flex-col items-center justify-center px-6 text-center">
+                  <p className="text-sm" style={{ color: 'var(--shop-text-muted)' }}>
+                    L’agenda ne peut pas s’afficher ici pour le moment.
+                  </p>
+                  {section.content.ctaFallback && (
+                    <div className="mt-5">
+                      <CtaButton cta={section.content.ctaFallback} product={product} variant="primary" />
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </section>
+        </BleedBand>
+      </RevealWrapper>
+    )
+  }
+
   // ─── BOOKING / FINAL CTA ─────────────────────────────────────────────────
   if (section.type === 'booking' || section.type === 'finalCta') {
     const isFinal = section.type === 'finalCta'
