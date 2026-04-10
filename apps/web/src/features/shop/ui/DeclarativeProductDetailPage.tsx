@@ -274,7 +274,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     const Icon = section.id === 'proofs' ? Star : CheckCircle2
 
     const content = (
-      <section id={section.id} className="py-14 md:py-20">
+      <section id={section.id} className={isTinted ? 'px-6 py-8 md:px-8 md:py-10' : 'py-14 md:py-20'}>
         <SectionHeading title={section.content.title} />
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {section.content.items.map((item) => (
@@ -290,7 +290,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
     return (
       <RevealWrapper key={section.id} delay={delay}>
         {isTinted ? (
-          <BleedBand className="py-4 md:py-6">
+          <BleedBand className="py-2 md:py-3">
             <div
               className="overflow-hidden rounded-[2rem] border"
               style={{
