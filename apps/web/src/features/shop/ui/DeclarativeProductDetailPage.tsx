@@ -127,51 +127,66 @@ const CalInlineEmbed = ({
   useEffect(() => {
     const w = window as Window & { Cal?: any }
 
-    const initCal = () => {
-      if (!w.Cal) return
-      w.Cal('init', namespace, { origin: 'https://app.cal.com' })
-      w.Cal.ns?.[namespace]?.('inline', {
-        elementOrSelector: `#${elementId}`,
-        config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
-        calLink,
-      })
-      w.Cal.ns?.[namespace]?.('ui', {
-        cssVarsPerTheme: {
-          light: { 'cal-brand': '#ff55c8' },
-          dark: { 'cal-brand': '#a95bff' },
-        },
-        hideEventTypeDetails: false,
-        layout: 'month_view',
-      })
-    }
+    ;((C: any, A: string, L: string) => {
+      const push = (target: any, args: any[]) => {
+        target.q.push(args)
+      }
+      const d = C.document
 
-    if (w.Cal?.loaded) {
-      initCal()
-      return
-    }
+      C.Cal =
+        C.Cal ||
+        ((...calArgs: any[]) => {
+          const cal = C.Cal
+          const ar = calArgs
 
-    let poll: ReturnType<typeof setInterval> | null = null
-    const existingScript = document.querySelector<HTMLScriptElement>('script[data-cal-embed="1"]')
+          if (!cal.loaded) {
+            cal.ns = {}
+            cal.q = cal.q || []
+            const script = d.createElement('script')
+            script.src = A
+            script.async = true
+            script.dataset.calEmbed = '1'
+            d.head.appendChild(script)
+            cal.loaded = true
+          }
 
-    if (!existingScript) {
-      const script = document.createElement('script')
-      script.src = 'https://app.cal.com/embed/embed.js'
-      script.async = true
-      script.dataset.calEmbed = '1'
-      script.onload = initCal
-      document.head.appendChild(script)
-    } else {
-      poll = setInterval(() => {
-        if (w.Cal?.loaded) {
-          initCal()
-          if (poll) clearInterval(poll)
-        }
-      }, 120)
-    }
+          if (ar[0] === L) {
+            const api: any = (...apiArgs: any[]) => {
+              push(api, apiArgs)
+            }
+            const namespaceArg = ar[1]
+            api.q = api.q || []
 
-    return () => {
-      if (poll) clearInterval(poll)
-    }
+            if (typeof namespaceArg === 'string') {
+              cal.ns[namespaceArg] = cal.ns[namespaceArg] || api
+              push(cal.ns[namespaceArg], ar)
+              push(cal, ['initNamespace', namespaceArg])
+            } else {
+              push(cal, ar)
+            }
+            return
+          }
+
+          push(cal, ar)
+        })
+    })(window, 'https://app.cal.com/embed/embed.js', 'init')
+
+    if (!w.Cal) return
+
+    w.Cal('init', namespace, { origin: 'https://app.cal.com' })
+    w.Cal.ns?.[namespace]?.('inline', {
+      elementOrSelector: `#${elementId}`,
+      config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
+      calLink,
+    })
+    w.Cal.ns?.[namespace]?.('ui', {
+      cssVarsPerTheme: {
+        light: { 'cal-brand': '#ff55c8' },
+        dark: { 'cal-brand': '#a95bff' },
+      },
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+    })
   }, [calLink, namespace, elementId])
 
   return <div id={elementId} style={{ width: '100%', height: minHeight, overflow: 'scroll' }} />
