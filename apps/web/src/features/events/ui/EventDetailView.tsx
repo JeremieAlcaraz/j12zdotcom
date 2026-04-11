@@ -4,6 +4,8 @@ import { Calendar, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, Check } f
 import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
+import NoTicketModal from './NoTicketModal';
+import TicketChoiceModal from './TicketChoiceModal';
 import EventCommentsSection from './EventCommentsSection';
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
 import { formatEventDate } from '../lib/formatDate'
@@ -252,6 +254,8 @@ function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle', onJ
 function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
+  const [isNoTicketModalOpen, setIsNoTicketModalOpen] = useState(false);
+  const [isTicketChoiceModalOpen, setIsTicketChoiceModalOpen] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
@@ -566,6 +570,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     {wallet !== null && !hasTicket && joinStatus === 'idle' ? (
                       <button
                         disabled={walletLoading}
+                        onClick={() => setIsNoTicketModalOpen(true)}
                         className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
                         style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}
                       >
@@ -680,10 +685,19 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
         onClose={() => setIsCalendarModalOpen(false)}
         event={event}
       />
+      <NoTicketModal
+        isOpen={isNoTicketModalOpen}
+        onClose={() => setIsNoTicketModalOpen(false)}
+        onConfirm={() => { setIsNoTicketModalOpen(false); setIsTicketChoiceModalOpen(true) }}
+      />
+      <TicketChoiceModal
+        isOpen={isTicketChoiceModalOpen}
+        onClose={() => setIsTicketChoiceModalOpen(false)}
+      />
 
       {/* Floating Sticky Action Bar */}
       <AnimatePresence>
-        {!(isShareModalOpen || isCalendarModalOpen) && (
+        {!(isShareModalOpen || isCalendarModalOpen || isNoTicketModalOpen || isTicketChoiceModalOpen) && (
           <motion.div
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -740,6 +754,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 ) : wallet !== null && !hasTicket && joinStatus === 'idle' ? (
                   <button
                     disabled={walletLoading}
+                    onClick={() => setIsNoTicketModalOpen(true)}
                     className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
                     style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}
                   >
