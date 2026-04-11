@@ -28,4 +28,6 @@ export interface TicketWalletRepository {
   /** Idempotent monthly grant: SET freeBalance=1, update lastFreeTicketAt. */
   creditFree(userId: string): Promise<TicketWallet>
   creditPaid(userId: string, amount?: number): Promise<TicketWallet>
+  /** Bulk monthly grant: SET freeBalance=1 for all wallets not yet credited this month. Returns count of updated wallets. */
+  creditFreeAll(): Promise<number>
 }
