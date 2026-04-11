@@ -5,6 +5,8 @@
  */
 
 :root {
+  --color-base-white: oklch(100% 0 0);
+
   --ds-bg: var(--color-base-100);
   --ds-bg-muted: var(--color-base-200);
   --ds-border: var(--color-base-300);
