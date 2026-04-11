@@ -31,10 +31,16 @@ export default function TicketChoiceModal({ isOpen, onClose }: TicketChoiceModal
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.97 }}
             transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-            className="w-full max-w-md rounded-[32px] p-8 shadow-2xl"
+            className="relative w-full max-w-md rounded-[32px] p-8 shadow-2xl overflow-hidden"
             style={{ backgroundColor: 'var(--event-card-bg)' }}
             onClick={e => e.stopPropagation()}
           >
+            <img
+              src="/covers/mascots/godzilla-todoux-pointing.svg"
+              alt=""
+              aria-hidden="true"
+              className="absolute -bottom-2 -right-2 w-28 opacity-80 pointer-events-none select-none"
+            />
             <h2 className="text-2xl font-bold font-display text-center mb-2">
               Comment tu veux ton ticket ?
             </h2>
