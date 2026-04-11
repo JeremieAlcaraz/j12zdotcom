@@ -162,6 +162,28 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
   return { ...data, isLoading, refetch, optimisticJoin, optimisticUnregister }
 }
 
+interface WalletData {
+  freeBalance: number
+  paidBalance: number
+}
+
+function useWallet(): { wallet: WalletData | null; isLoading: boolean } {
+  const [wallet, setWallet] = useState<WalletData | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    fetch('/api/me/wallet', { credentials: 'include' })
+      .then(res => res.ok ? res.json() : null)
+      .then(json => {
+        if (json?.success) setWallet(json.data)
+      })
+      .catch(() => {})
+      .finally(() => setIsLoading(false))
+  }, [])
+
+  return { wallet, isLoading }
+}
+
 function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle', onJoinSuccess?: () => void, onUnregisterSuccess?: () => void) {
   const [status, setStatus] = useState<JoinStatus>('idle')
   const initialized = React.useRef(false)
@@ -250,6 +272,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     window.scrollTo(0, 0);
     dispatchCatMessage("Cet événement a l'air super ! 🎉", 4000)
   }, []);
+
+  const { wallet, isLoading: walletLoading } = useWallet()
+  const hasTicket = wallet !== null && (wallet.freeBalance + wallet.paidBalance) > 0
 
   const isEventPast = event.eventDate
     ? Date.now() > new Date(event.eventDate).getTime() + 2 * 60 * 60 * 1000
@@ -538,32 +563,42 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   </button>
                 ) : (
                   <>
-                    <AuthRequiredAction
-                      reason="event_join"
-                      onUnauthenticated="modal"
-                      onAllowed={join}
-                    >
-                      {({ onClick, isPending }) => (
-                        <button
-                          onClick={event => void onClick(event)}
-                          onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
-                          disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
-                          className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
-                          style={{
-                            backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
-                            color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
-                            boxShadow: 'var(--event-join-btn-shadow)',
-                          }}
-                        >
-                          {joinStatus === 'registered' || joinStatus === 'already_registered'
-                            ? <><Check className="h-5 w-5" /> Inscrit(e) !</>
-                            : joinStatus === 'loading' || isPending
-                              ? 'Inscription...'
-                              : 'Participer en ligne'
-                          }
-                        </button>
-                      )}
-                    </AuthRequiredAction>
+                    {wallet !== null && !hasTicket && joinStatus === 'idle' ? (
+                      <button
+                        disabled={walletLoading}
+                        className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
+                        style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}
+                      >
+                        🎟️ Obtenir un ticket pour participer
+                      </button>
+                    ) : (
+                      <AuthRequiredAction
+                        reason="event_join"
+                        onUnauthenticated="modal"
+                        onAllowed={join}
+                      >
+                        {({ onClick, isPending }) => (
+                          <button
+                            onClick={event => void onClick(event)}
+                            onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
+                            disabled={isPending || walletLoading || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
+                            className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
+                            style={{
+                              backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
+                              color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
+                              boxShadow: 'var(--event-join-btn-shadow)',
+                            }}
+                          >
+                            {joinStatus === 'registered' || joinStatus === 'already_registered'
+                              ? <><Check className="h-5 w-5" /> Inscrit(e) !</>
+                              : joinStatus === 'loading' || isPending
+                                ? 'Inscription...'
+                                : 'Participer en ligne'
+                            }
+                          </button>
+                        )}
+                      </AuthRequiredAction>
+                    )}
 
                     {(joinStatus === 'registered' || joinStatus === 'already_registered') && (
                       <>
@@ -702,6 +737,14 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   >
                     Événement terminé
                   </button>
+                ) : wallet !== null && !hasTicket && joinStatus === 'idle' ? (
+                  <button
+                    disabled={walletLoading}
+                    className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
+                    style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}
+                  >
+                    🎟️ Ticket
+                  </button>
                 ) : (
                   <AuthRequiredAction
                     reason="event_join"
@@ -712,7 +755,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                       <button
                         onClick={event => void onClick(event)}
                         onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
-                        disabled={isPending || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
+                        disabled={isPending || walletLoading || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
                         className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
                         style={{
                           backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
