@@ -43,5 +43,8 @@ export type {
   CommentRepository,
 } from "./comment"
 
+// Ticket domain
+export type { TicketWallet, CreateTicketWalletInput, TicketWalletRepository, ConsumeTicketSource, ConsumeTicketResult } from "./ticket"
+
 // Auth (RBAC)
 export * from "./auth"
