@@ -1,6 +1,5 @@
 ---
 title: "Workshop CRM Notion"
-date: "Sam 15 Mar · 18h30"
 time: "18h30 à 20h30 CET"
 location: "Montpellier"
 image: "/covers/events/atelier-crm-notion-montpellier.svg"

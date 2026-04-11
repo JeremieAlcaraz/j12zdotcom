@@ -1,6 +1,5 @@
 ---
 title: 'IA & Design'
-date: Mar 3 Mar · 18h00
 time: 18h00 à 20h00
 location: 'San Francisco, CA'
 image: "/covers/events/tech-talk-ai.svg"

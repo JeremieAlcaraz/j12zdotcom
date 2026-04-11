@@ -1,6 +1,6 @@
 ---
 title: Dégustation Vins Bio
-date: 5 Fév 2026
+eventDate: '2026-02-05T19:00:00'
 time: 19h00 à 22h00
 location: 'Bordeaux, FR'
 image: "/covers/events/wine-tasting.svg"

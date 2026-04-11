@@ -1,6 +1,5 @@
 ---
 title: Soirée Pitch Startup
-date: Jeu 26 Mar · 19h00
 time: 19h00 à 22h00
 location: 'Station F, Paris'
 image: "/covers/events/startup-pitch.svg"

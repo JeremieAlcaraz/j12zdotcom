@@ -1,6 +1,6 @@
 ---
 title: Urban Sketch Walk
-date: 6 Jan 2026
+eventDate: '2026-01-06T09:00:00'
 time: 09h00 à 11h00
 location: 'Marseille, FR'
 image: "/covers/events/past-urban-sketch-walk.svg"

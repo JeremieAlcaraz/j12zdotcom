@@ -195,7 +195,7 @@ function normalizeRecord(
     excerpt = data.excerpt
     format = data.canonicalFormat ?? data.format
     mode = data.mode
-    eventStartAt = toDate(data.eventDate ?? data.date)
+    eventStartAt = toDate(data.eventDate)
     eventEndAt = undefined
     eventLocation = typeof data.location === 'string' ? data.location : undefined
     eventCapacity = toInt(data.attendeesCount)

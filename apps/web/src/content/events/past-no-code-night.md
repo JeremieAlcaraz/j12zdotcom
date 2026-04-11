@@ -1,6 +1,6 @@
 ---
 title: 'No-Code Night'
-date: 20 Jan 2026
+eventDate: '2026-01-20T18:30:00'
 time: 18h30 à 20h30
 location: 'Nantes, FR'
 image: "/covers/events/past-no-code-night.svg"

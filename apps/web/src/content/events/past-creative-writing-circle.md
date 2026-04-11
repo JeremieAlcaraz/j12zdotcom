@@ -1,6 +1,6 @@
 ---
 title: Cercle d'Écriture Créative
-date: 12 Jan 2026
+eventDate: '2026-01-12T19:00:00'
 time: 19h00 à 21h00
 location: 'Paris, FR'
 image: "/covers/events/past-creative-writing-circle.svg"

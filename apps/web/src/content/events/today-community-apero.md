@@ -1,6 +1,5 @@
 ---
 title: Apéro Communauté du Jour
-date: Jeu 26 Fév · 19h00
 time: 19h00 à 21h00
 location: 'Paris, France'
 image: "/covers/events/today-community-apero.svg"

@@ -1,6 +1,5 @@
 ---
 title: Aventure Randonnée du Week-end
-date: Sam 14 Mar · 09h00
 time: 09h00 à 17h00
 location: 'Yosemite, CA'
 image: "/covers/events/hiking-adventure.svg"

@@ -1,6 +1,6 @@
 ---
 title: Breathwork d'Hiver
-date: 8 Jan 2026
+eventDate: '2026-01-08T07:30:00'
 time: 07h30 à 08h30
 location: 'Lyon, FR'
 image: "/covers/events/past-winter-breathwork.svg"

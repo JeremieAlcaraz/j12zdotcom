@@ -6,8 +6,6 @@ export const eventsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events' }),
   schema: z.object({
     title: z.string(),
-    // Legacy — encore requis pour l'affichage des pages events jusqu'à T18
-    date: z.string(),
     time: z.string().optional(),
     location: z.string(),
     image: z.string(),
@@ -20,7 +18,7 @@ export const eventsCollection = defineCollection({
     mascotPosture: z.enum(['pointing', 'waving', 'neutral']).optional(),
     coverStyle: z.literal('event-hero-v1').optional(),
     coverGenerated: z.boolean().optional(),
-    eventDate: z.string().optional(),
+    eventDate: z.string(),
     eventEndDate: z.string().optional(),
     excerpt: z.string().optional(),
     // UI display — restent dans Astro, non synchronisés en DB

@@ -59,7 +59,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
   // Map events to days
   const eventsByDay: Record<number, any> = {};
   allEvents.forEach(event => {
-    const day = getEventDay(event.date, currentMonth, currentYear);
+    const day = getEventDay(event.eventDate, currentMonth, currentYear);
     if (day) {
       eventsByDay[day] = event;
     }

@@ -1,6 +1,5 @@
 ---
 title: "Attraction entre Femmes"
-date: Sam 28 Fév · 19h00
 time: 19h00 à 20h30 CET
 location: En ligne
 image: "/covers/events/monthly-attraction-women-meetup.svg"

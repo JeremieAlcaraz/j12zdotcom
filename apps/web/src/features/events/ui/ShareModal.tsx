@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatEventDate } from '../lib/formatDate';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Link2, Facebook, Linkedin, Twitter, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -73,7 +74,7 @@ export default function ShareModal({ isOpen, onClose, event }: ShareModalProps) 
               <img src={event.image} alt="Flyer" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-6 flex flex-col justify-end">
                 <h3 className="text-white font-bold text-lg leading-tight mb-2">{event.title}</h3>
-                <p className="text-white/80 text-sm">{event.date}</p>
+                <p className="text-white/80 text-sm">{formatEventDate(event.eventDate)}</p>
               </div>
             </div>
 

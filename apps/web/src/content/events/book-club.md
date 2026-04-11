@@ -1,6 +1,5 @@
 ---
 title: 'Club Lecture Mars'
-date: Dim 8 Mar · 16h00
 time: 16h00 à 18h00
 location: En ligne
 image: "/covers/events/book-club.svg"

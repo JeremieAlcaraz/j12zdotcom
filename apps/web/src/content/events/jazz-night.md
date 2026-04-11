@@ -1,6 +1,6 @@
 ---
 title: Jazz au Blue Note
-date: 28 Jan 2026
+eventDate: '2026-01-28T21:00:00'
 time: 21h00 à 01h00
 location: 'New York, NY'
 image: "/covers/events/jazz-night.svg"

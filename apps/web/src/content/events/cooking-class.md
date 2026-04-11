@@ -1,6 +1,5 @@
 ---
 title: Cuisine Italienne Authentique
-date: Ven 20 Mar · 18h30
 time: 18h30 à 21h00
 location: 'Paris, FR'
 image: "/covers/events/cooking-class.svg"

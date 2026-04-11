@@ -19,7 +19,7 @@ const { data } = entry
 
 const now = new Date()
 const eventDateParsed = data.eventDate ? new Date(data.eventDate) : null
-const isPast = eventDateParsed ? eventDateParsed < now : false
+const isPast = data.status === 'past' || (eventDateParsed ? eventDateParsed.getTime() + 2 * 60 * 60 * 1000 < now.getTime() : false)
 
 const event = {
   id: entry.id,

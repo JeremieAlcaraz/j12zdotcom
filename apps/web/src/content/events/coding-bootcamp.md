@@ -1,6 +1,6 @@
 ---
 title: Atelier Intro à React
-date: 10 Fév 2026
+eventDate: '2026-02-10T14:00:00'
 time: 14h00 à 18h00
 location: En ligne
 image: "/covers/events/coding-bootcamp.svg"

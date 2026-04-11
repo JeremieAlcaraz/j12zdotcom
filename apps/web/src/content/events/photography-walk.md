@@ -1,6 +1,6 @@
 ---
 title: Balade Photographique Urbaine
-date: 15 Jan 2026
+eventDate: '2026-01-15T10:00:00'
 time: 10h00 à 14h00
 location: 'Lyon, FR'
 image: "/covers/events/photography-walk.svg"

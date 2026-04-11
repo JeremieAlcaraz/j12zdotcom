@@ -1,6 +1,6 @@
 ---
 title: Slow Networking
-date: 17 Jan 2026
+eventDate: '2026-01-17T17:30:00'
 time: 17h30 à 19h30
 location: 'Bordeaux, FR'
 image: "/covers/events/past-slow-networking.svg"

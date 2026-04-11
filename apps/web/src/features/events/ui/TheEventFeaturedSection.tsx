@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { Calendar, MapPin, ArrowRight, Sparkles } from 'lucide-react'
 import type { EventCard as EventCardType } from '../model/types'
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
-import { resolveDisplayDate } from '../lib/formatDate'
+import { formatEventDate } from '../lib/formatDate'
 
 interface TheEventFeaturedSectionProps {
   event: EventCardType
@@ -133,7 +133,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
                 }}
               >
                 <Calendar className="h-3 w-3 shrink-0" />
-                {resolveDisplayDate(event.eventDate, event.date)}
+                {formatEventDate(event.eventDate)}
               </span>
               {event.location && (
                 <span

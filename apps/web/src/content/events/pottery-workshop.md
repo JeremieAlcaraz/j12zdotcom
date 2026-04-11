@@ -1,6 +1,5 @@
 ---
 title: Atelier Poterie Débutants
-date: Sam 7 Mar · 14h00
 time: 14h00 à 17h00
 location: 'Brooklyn, NY'
 image: "/covers/events/pottery-workshop.svg"

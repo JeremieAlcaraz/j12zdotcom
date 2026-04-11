@@ -6,6 +6,7 @@ import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
 import EventCommentsSection from './EventCommentsSection';
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
+import { formatEventDate } from '../lib/formatDate'
 
 const JOIN_HOVER_MESSAGES = [
   "Psst... clique, je te juge pas si tu hésites 🐾",
@@ -250,6 +251,10 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     dispatchCatMessage("Cet événement a l'air super ! 🎉", 4000)
   }, []);
 
+  const isEventPast = event.eventDate
+    ? Date.now() > new Date(event.eventDate).getTime() + 2 * 60 * 60 * 1000
+    : (event.isPast ?? false)
+
   const relatedEvents = event.relatedEvents ?? [];
 
   return (
@@ -284,7 +289,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     <Calendar className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.date}</p>
+                    <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{formatEventDate(event.eventDate)}</p>
                     {event.time && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.time}</p>}
                     <button
                       onClick={() => { setIsCalendarModalOpen(true); dispatchCatMessage("Note bien la date ! 📅", 2500) }}
@@ -508,7 +513,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
                 <div className="flex items-center gap-2 mb-4 text-base" style={{ color: 'var(--card-text-muted)' }}>
                    <Clock className="h-4 w-4" />
-                   <span>{event.date}</span>
+                   <span>{formatEventDate(event.eventDate)}</span>
                 </div>
 
                 {participantsLabel && (
@@ -523,7 +528,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 )}
                 {!participantsLabel && !urgencyLabel && <div className="mb-6" />}
 
-                {event.isPast ? (
+                {isEventPast ? (
                   <button
                     disabled
                     className="w-full font-bold py-4 rounded-2xl disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-2"
@@ -654,7 +659,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             <div className="backdrop-blur-xl rounded-[32px] p-4 shadow-2xl flex items-center justify-between gap-4 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
               <div className="flex flex-col min-w-0 ml-4">
                 <p className="text-xs font-medium uppercase tracking-wider truncate" style={{ color: 'var(--card-text-muted)' }}>
-                  {event.date}{event.time ? ` • ${event.time}` : ''}
+                  {formatEventDate(event.eventDate)}{event.time ? ` • ${event.time}` : ''}
                 </p>
                 <h3 className="text-sm md:text-base font-bold var(--ds-text) truncate font-display">
                   {event.title}
@@ -689,7 +694,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   <Share2 className="h-5 w-5" />
                 </button>
 
-                {event.isPast ? (
+                {isEventPast ? (
                   <button
                     disabled
                     className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base disabled:cursor-not-allowed disabled:opacity-60 flex items-center gap-2"

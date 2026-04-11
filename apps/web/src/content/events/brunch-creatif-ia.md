@@ -1,6 +1,5 @@
 ---
 title: "Brunch Créatif & IA"
-date: "Dim 19 Avr · 10h00"
 time: "10h00 à 13h00 CET"
 location: "Montpellier"
 image: "/covers/events/brunch-creatif-ia.svg"

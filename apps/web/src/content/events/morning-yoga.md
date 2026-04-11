@@ -1,6 +1,5 @@
 ---
 title: Yoga au Lever
-date: Mer 4 Mar · 07h00
 time: 07h00 à 08h30
 location: 'Central Park, NY'
 image: "/covers/events/morning-yoga.svg"

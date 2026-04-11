@@ -6,14 +6,22 @@
 export interface EventCard {
   id: string
   title: string
-  date: string
+  eventDate: string
   location?: string
   image: string
   category?: string
   isPast?: boolean
   format?: string
   excerpt?: string
-  eventDate?: string
+}
+
+export interface RelatedEvent {
+  id: string
+  title: string
+  date: string
+  image: string
+  format?: string
+  location?: string
 }
 
 export interface EventHost {
@@ -45,5 +53,5 @@ export interface EventDetail extends EventCard {
   attendeesCount?: number
   capacity?: number
   attendees?: EventAttendee[]
-  relatedEvents?: EventCard[]
+  relatedEvents?: RelatedEvent[]
 }
