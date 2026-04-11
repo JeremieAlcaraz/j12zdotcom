@@ -31,7 +31,7 @@ export default function NoTicketModal({ isOpen, onClose, onConfirm }: NoTicketMo
           />
 
           {/* Modal container — above the overlay */}
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+          <div className="fixed inset-0 z-[51] flex items-center justify-center p-4 pointer-events-none">
             <motion.div
               initial={{ opacity: 0, y: 40, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -59,7 +59,7 @@ export default function NoTicketModal({ isOpen, onClose, onConfirm }: NoTicketMo
                 <button
                   onClick={onConfirm}
                   className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98]"
-                  style={{ backgroundColor: 'var(--event-join-btn-bg)', color: 'var(--event-join-btn-text)', boxShadow: 'var(--event-join-btn-shadow)' }}
+                  style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}
                 >
                   Oui je veux mon ticket !
                 </button>
