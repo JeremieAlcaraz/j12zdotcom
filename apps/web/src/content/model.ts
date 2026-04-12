@@ -55,6 +55,7 @@ export const OFFER_TYPES = [
   'formation',
   'coaching',
   'ateliers',
+  'ticket',
 ] as const
 
 export const STATUSES = ['draft', 'published', 'archived', 'upcoming', 'past'] as const
