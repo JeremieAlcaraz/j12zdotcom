@@ -30,7 +30,7 @@ export default function TicketChoiceModal({ isOpen, onClose }: TicketChoiceModal
           />
 
           {/* Modal container — above the overlay */}
-          <div className="fixed inset-0 z-[51] flex items-center justify-center p-4 pointer-events-none">
+          <div className="fixed inset-0 flex items-center justify-center p-4 pointer-events-none" style={{ zIndex: 51 }}>
             <motion.div
               initial={{ opacity: 0, y: 40, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}

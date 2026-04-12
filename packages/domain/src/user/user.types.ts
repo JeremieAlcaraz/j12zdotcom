@@ -15,7 +15,7 @@ import type { NamedEntity } from "@jeremie/shared/base"
  */
 export type User = NamedEntity & {
   email: string
-  role: "user" | "admin"
+  role: "user" | "moderator" | "admin"
   image?: string | null
 }
 
@@ -29,7 +29,7 @@ export type User = NamedEntity & {
 export type CreateUserInput = {
   name: string
   email: string
-  role?: "user" | "admin"
+  role?: "user" | "moderator" | "admin"
 }
 
 /**
@@ -41,5 +41,5 @@ export type CreateUserInput = {
 export type UpdateUserInput = {
   name?: string
   email?: string
-  role?: "user" | "admin"
+  role?: "user" | "moderator" | "admin"
 }
