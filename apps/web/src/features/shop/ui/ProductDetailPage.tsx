@@ -33,7 +33,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
     setCatMessage('Ouverture du paiement sécurisé... 🔒')
 
     try {
-      const res = await fetch('/api/checkout', {
+      const res = await fetch('/bff/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ slug: product.slug }),

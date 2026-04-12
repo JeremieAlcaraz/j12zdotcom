@@ -1,13 +1,18 @@
 // =============================================================================
-// POST /api/checkout
+// POST /bff/checkout
 // =============================================================================
-// Reçoit un { slug } de produit, crée une session Stripe Checkout
-// avec price_data dynamique (prix issu des collections Astro) et renvoie l'URL.
+// Reçoit un { slug } de produit, crée une session Stripe Checkout et renvoie l'URL.
+//
+// Deux modes de pricing :
+// - price_id fixe  : si l'offre a un `stripePriceId` dans son frontmatter
+//                    (ex: ticket-rose) — rapports Stripe propres, coupons possibles
+// - price_data     : prix calculé à la volée depuis la DB (produits one-shot)
 // =============================================================================
 
 export const prerender = false
 
 import type { APIRoute } from "astro"
+import { getEntry } from "astro:content"
 import { createRepositories } from "@jeremie/db"
 import { stripe } from "@features/shop/lib/stripe"
 
@@ -39,25 +44,36 @@ export const POST: APIRoute = async ({ request }) => {
     })
   }
 
-  const currency = product.currency.toLowerCase()
-  const priceInCents = product.priceCents
   const origin = new URL(request.url).origin
+
+  // Récupère stripePriceId depuis le frontmatter de la collection Astro si disponible
+  const offer = await getEntry("offers", slug)
+  const stripePriceIdTemplate = offer?.data.stripePriceId
+
+  // Résout le price_id depuis les variables d'environnement si c'est un placeholder
+  const stripePriceId = stripePriceIdTemplate?.startsWith("STRIPE_")
+    ? (import.meta.env[stripePriceIdTemplate] as string | undefined)
+    : stripePriceIdTemplate
 
   try {
     const session = await stripe.checkout.sessions.create({
       line_items: [
-        {
-          price_data: {
-            currency,
-            product_data: {
-              name: product.name,
-              description: product.description ?? product.name,
-              ...(product.cover ? { images: [product.cover.startsWith('http') ? product.cover : `${origin}${product.cover}`] } : {}),
+        stripePriceId
+          // Mode price_id fixe — produit persisté sur Stripe (rapports propres, coupons possibles)
+          ? { price: stripePriceId, quantity: 1 }
+          // Mode price_data dynamique — prix calculé à la volée depuis la DB
+          : {
+              price_data: {
+                currency: product.currency.toLowerCase(),
+                product_data: {
+                  name: product.name,
+                  description: product.description ?? product.name,
+                  ...(product.cover ? { images: [product.cover.startsWith('http') ? product.cover : `${origin}${product.cover}`] } : {}),
+                },
+                unit_amount: product.priceCents,
+              },
+              quantity: 1,
             },
-            unit_amount: priceInCents,
-          },
-          quantity: 1,
-        },
       ],
       mode: "payment",
       success_url: `${origin}/shop/success?session_id={CHECKOUT_SESSION_ID}`,
