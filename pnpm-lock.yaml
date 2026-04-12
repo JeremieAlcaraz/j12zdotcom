@@ -11,6 +11,9 @@ importers:
       '@jeremie/db':
         specifier: workspace:*
         version: link:packages/db
+      stripe:
+        specifier: ^20.3.1
+        version: 20.3.1(@types/node@24.5.2)
     devDependencies:
       '@eslint/js':
         specifier: ^9.30.1
