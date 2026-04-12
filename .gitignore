@@ -30,6 +30,8 @@ secrets/*.env
 # Session cookies agents (ne jamais versionner)
 secrets/.cookie-agent
 secrets/.session-*
+_secrets/.cookie-agent
+_secrets/.session-*
 
 # Claude Code local settings
 .claude/settings.local.json
