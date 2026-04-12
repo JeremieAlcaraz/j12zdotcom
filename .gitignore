@@ -27,6 +27,9 @@ pnpm-debug.log*
 secrets/*.env
 !secrets/*.enc.env
 !secrets/*.example.env
+# Session cookies agents (ne jamais versionner)
+secrets/.cookie-agent
+secrets/.session-*
 
 # Claude Code local settings
 .claude/settings.local.json
