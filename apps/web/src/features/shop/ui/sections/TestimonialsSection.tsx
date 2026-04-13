@@ -38,7 +38,7 @@ export function TestimonialsSection({
   title,
   offerSlugs,
   offerTypes,
-  limit = 6,
+  limit = 12,
 }: TestimonialsSectionProps) {
   const [testimonials, setTestimonials] = useState<TestimonialDto[]>([])
   const [loading, setLoading] = useState(true)

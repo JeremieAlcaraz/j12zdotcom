@@ -80,7 +80,7 @@ export const formationClarteNumeriqueConfig: ProductPageConfig = {
         title: 'Ils ont retrouvé de la clarté dans leurs usages',
         source: {
           mode: 'autoByProduct',
-          limit: 6,
+          limit: 12,
           fallbackToOfferType: true,
         },
       },
