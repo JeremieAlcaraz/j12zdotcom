@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.1.8",
-    "react": "19.1.0"
+    "react": "19.2.4"
   },
   "dependencies": {
     "@jeremie/tokens": "workspace:^0.1.0",
@@ -15,7 +15,8 @@
     "@lottiefiles/dotlottie-web": "^0.50.2",
     "astro-icon": "^1.1.5",
     "gsap": "^3.13.0",
-    "lottie-web": "^5.13.0"
+    "lottie-web": "^5.13.0",
+    "react-dom": "19.2.4"
   },
   "exports": {
     ".": "./src/index.ts",
