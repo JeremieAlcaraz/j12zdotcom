@@ -43,6 +43,7 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
 
   const [comments, setComments] = useState<EventComment[]>([])
+  const [displayCount, setDisplayCount] = useState(5)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -228,7 +229,7 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
 
         {!loading && !error && comments.length > 0 && (
           <ul className="space-y-3">
-            {comments.map(comment => (
+            {comments.slice(0, displayCount).map(comment => (
               <li key={comment.id} className="rounded-2xl border p-4" style={{ borderColor: 'var(--card-border)' }}>
                 <div className="mb-3 flex items-center gap-3">
                   <img
@@ -245,6 +246,17 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
               </li>
             ))}
           </ul>
+        )}
+
+        {displayCount < comments.length && (
+          <button
+            type="button"
+            onClick={() => setDisplayCount(d => d + 5)}
+            className="btn btn-outline btn-sm mt-2"
+            style={{ borderColor: 'var(--card-border)', color: 'var(--card-text)' }}
+          >
+            Voir plus ({comments.length - displayCount})
+          </button>
         )}
       </div>
 
