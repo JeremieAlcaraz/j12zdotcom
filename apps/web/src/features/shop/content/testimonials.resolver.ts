@@ -1,6 +1,6 @@
+// Resolver for testimonials - reads from DB via BFF
 import type { ShopProduct } from '@features/shop/model/types'
 import type { ProductPageSection } from '@features/shop/content/productPageConfig'
-import { SHOP_TESTIMONIALS, type ShopTestimonial } from '@features/shop/content/testimonials.data'
 
 export type ResolvedTestimonial = {
   id: string
@@ -11,25 +11,59 @@ export type ResolvedTestimonial = {
   photo?: string
 }
 
-const asResolved = (t: { id: string; quote: string; author: string; role?: string; rating: number; photo?: string }): ResolvedTestimonial => ({
+const asResolved = (t: {
+  id: string
+  quote: string
+  author: string
+  role?: string | null
+  rating: number
+  photo?: string | null
+}): ResolvedTestimonial => ({
   id: t.id,
   quote: t.quote,
   author: t.author,
-  role: t.role,
+  role: t.role ?? undefined,
   rating: t.rating,
-  photo: t.photo,
+  photo: t.photo ?? undefined,
 })
 
-export const resolveTestimonialsForSection = (
+// In-memory cache for SSR/prerender
+const cache = new Map<string, { data: ResolvedTestimonial[]; timestamp: number }>()
+const CACHE_TTL = 60 * 1000 // 1 minute
+
+async function fetchTestimonials(options?: {
+  limit?: number
+  offerSlugs?: string[]
+  offerTypes?: string[]
+}): Promise<ResolvedTestimonial[]> {
+  const params = new URLSearchParams()
+  if (options?.limit) params.set('limit', String(options.limit))
+  options?.offerSlugs?.forEach(slug => params.append('offerSlugs', slug))
+  options?.offerTypes?.forEach(type => params.append('offerTypes', type))
+
+  const url = `/bff/testimonials${params.toString() ? `?${params}` : ''}`
+
+  try {
+    const res = await fetch(url, { credentials: 'include' })
+    if (!res.ok) return []
+    const body = await res.json()
+    return (body.data ?? []).map((t: ResolvedTestimonial) => asResolved(t as any))
+  } catch {
+    return []
+  }
+}
+
+export async function resolveTestimonialsForSection(
   section: ProductPageSection,
   product: ShopProduct
-): ResolvedTestimonial[] => {
+): Promise<ResolvedTestimonial[]> {
   if (section.type !== 'testimonials') return []
 
   const source = section.content.source
   const limit = source.mode === 'autoByProduct' ? (source.limit ?? 6) : 24
 
   if (source.mode === 'manual') {
+    // Manual items - no DB needed
     return (section.content.items ?? [])
       .map((item, index) =>
         asResolved({
@@ -44,27 +78,21 @@ export const resolveTestimonialsForSection = (
       .slice(0, limit)
   }
 
-  const selected: ShopTestimonial[] = []
-  const pushedIds = new Set<string>()
+  // Auto mode - fetch from DB with caching
+  const cacheKey = `testimonials:${product.slug}:${product.offerType}`
+  const cached = cache.get(cacheKey)
 
-  const bySlug = SHOP_TESTIMONIALS.filter(t => t.offerSlugs?.includes(product.slug))
-  for (const t of bySlug) {
-    if (pushedIds.has(t.id)) continue
-    selected.push(t)
-    pushedIds.add(t.id)
-    if (selected.length >= limit) return selected.map(asResolved)
+  if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
+    return cached.data.slice(0, limit)
   }
 
-  const fallbackToOfferType = source.fallbackToOfferType !== false
-  if (fallbackToOfferType && product.offerType) {
-    const byType = SHOP_TESTIMONIALS.filter(t => t.offerTypes.includes(product.offerType as 'formation' | 'coaching' | 'ateliers'))
-    for (const t of byType) {
-      if (pushedIds.has(t.id)) continue
-      selected.push(t)
-      pushedIds.add(t.id)
-      if (selected.length >= limit) break
-    }
-  }
+  const results = await fetchTestimonials({
+    limit: 24,
+    offerSlugs: [product.slug],
+    offerTypes: product.offerType ? [product.offerType as string] : undefined,
+  })
 
-  return selected.map(asResolved)
+  cache.set(cacheKey, { data: results, timestamp: Date.now() })
+
+  return results.slice(0, limit)
 }

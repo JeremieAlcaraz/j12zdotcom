@@ -48,3 +48,13 @@ export type { TicketWallet, CreateTicketWalletInput, TicketWalletRepository, Con
 
 // Auth (RBAC)
 export * from "./auth"
+
+// Testimonial domain
+export type {
+  Testimonial,
+  TestimonialOfferType,
+  TestimonialStatus,
+  TestimonialRepository,
+  CreateTestimonialInput,
+  ModerateTestimonialInput,
+} from "./testimonial"

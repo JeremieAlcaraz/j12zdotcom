@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
-import { resolveTestimonialsForSection } from '@features/shop/content/testimonials.resolver'
+import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { AuthGateProvider } from '@features/auth'
 import { X, CheckCircle2, ArrowRight, ChevronDown, Star, Quote, Sparkles } from 'lucide-react'
 
@@ -468,104 +468,15 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
   // ─── TESTIMONIALS ────────────────────────────────────────────────────────
   if (section.type === 'testimonials') {
-    const testimonials = resolveTestimonialsForSection(section, product)
-    if (testimonials.length === 0) return null
-
-    const fallbackAvatar = (author: string) =>
-      `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(author)}`
-
-    const cardColors = [
-      'color-mix(in srgb, var(--ds-primary) 12%, var(--shop-surface-1))',
-      'color-mix(in srgb, var(--ds-secondary) 14%, var(--shop-surface-1))',
-      'color-mix(in srgb, var(--ds-accent) 60%, var(--shop-surface-1))',
-      'color-mix(in srgb, var(--ds-warning) 16%, var(--shop-surface-1))',
-      'color-mix(in srgb, var(--ds-success) 14%, var(--shop-surface-1))',
-      'color-mix(in srgb, var(--ds-bg-muted) 72%, var(--shop-surface-1))',
-    ]
-
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <BleedBand className="py-12 md:py-16">
-          <section
-            id={section.id}
-            className="rounded-[2rem] px-6 py-10 md:px-10"
-            style={{
-              backgroundColor: 'var(--shop-page-bg-muted)',
-            }}
-          >
-            <div className="mx-auto max-w-6xl overflow-hidden">
-              <div className="mb-12 text-center">
-                <h2 className="text-4xl font-serif font-medium md:text-5xl" style={{ color: 'var(--shop-text-primary)' }}>
-                  {section.content.title}
-                </h2>
-              </div>
-
-              <div className="columns-1 gap-8 space-y-8 md:columns-2 lg:columns-3">
-                {testimonials.map((item, index) => {
-                  const avatar = item.photo?.trim() || fallbackAvatar(item.author)
-                  const cardColor = cardColors[index % cardColors.length]
-                  return (
-                    <article
-                      key={item.id}
-                      className="group relative mb-8 break-inside-avoid rounded-[2rem] p-8 transition-all duration-200 hover:-translate-y-1"
-                      style={{
-                        backgroundColor: cardColor,
-                        border: '1px solid var(--shop-border-subtle)',
-                        boxShadow: 'var(--shop-shadow-card)',
-                      }}
-                    >
-                      <div className="absolute top-6 right-8" style={{ color: 'color-mix(in srgb, var(--shop-text-subtle) 32%, transparent)' }}>
-                        <Quote size={40} fill="currentColor" />
-                      </div>
-
-                      <div className="mb-6 flex gap-1">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star
-                            key={`${item.id}-${i}`}
-                            size={16}
-                            style={
-                              i < item.rating
-                                ? { color: 'var(--ds-warning)', fill: 'var(--ds-warning)' }
-                                : { color: 'color-mix(in srgb, var(--shop-border-subtle) 90%, transparent)', fill: 'transparent' }
-                            }
-                          />
-                        ))}
-                      </div>
-
-                      <blockquote className="mb-8 text-lg leading-relaxed italic" style={{ color: 'var(--shop-text-muted)' }}>
-                        “{item.quote}”
-                      </blockquote>
-
-                      <footer className="flex items-center gap-4">
-                        <div className="absolute -right-2 -bottom-2 opacity-0 transition-opacity group-hover:opacity-100">
-                          <Sparkles size={24} style={{ color: 'var(--ds-warning)' }} />
-                        </div>
-                        <div
-                          className="h-12 w-12 overflow-hidden rounded-full"
-                          style={{
-                            border: '2px solid var(--shop-surface-1)',
-                            boxShadow: 'var(--shop-shadow-card)',
-                          }}
-                        >
-                          <img
-                            src={avatar}
-                            alt={item.author}
-                            className="h-full w-full object-cover"
-                            referrerPolicy="no-referrer"
-                          />
-                        </div>
-                        <div>
-                          <h4 className="font-medium" style={{ color: 'var(--shop-text-primary)' }}>{item.author}</h4>
-                          {item.role && <p className="text-sm" style={{ color: 'var(--shop-text-subtle)' }}>{item.role}</p>}
-                        </div>
-                      </footer>
-                    </article>
-                  )
-                })}
-              </div>
-            </div>
-          </section>
-        </BleedBand>
+        <TestimonialsSection
+          sectionId={section.id}
+          title={section.content.title}
+          offerSlugs={product.slug ? [product.slug] : []}
+          offerTypes={product.offerType ? [product.offerType as string] : []}
+          limit={((section.content.source as any).limit ?? 6)}
+        />
       </RevealWrapper>
     )
   }
