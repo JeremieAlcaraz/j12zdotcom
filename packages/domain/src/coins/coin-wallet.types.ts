@@ -1,0 +1,54 @@
+export type CoinTransactionType = "credit" | "debit"
+
+export interface CoinWallet {
+  id: string
+  userId: string
+  balance: number
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface LoveCoinLedgerEntry {
+  id: string
+  userId: string
+  type: CoinTransactionType
+  amount: number
+  reason: string
+  /** Deterministic key supplied by the caller to prevent double-crediting on retry. */
+  idempotencyKey: string | null
+  /** Balance snapshot at the time of this transaction. */
+  balanceAfter: number
+  createdAt: Date
+}
+
+export interface CreditCoinsInput {
+  userId: string
+  amount: number
+  reason: string
+  /** Optional idempotency key. If a ledger entry with this key already exists for this user, the operation is a no-op. */
+  idempotencyKey?: string
+}
+
+export interface DebitCoinsInput {
+  userId: string
+  amount: number
+  reason: string
+}
+
+export interface CoinWalletRepository {
+  /** Returns the wallet, creating it with balance=0 if it doesn't exist. */
+  getOrCreate(userId: string): Promise<CoinWallet>
+  getBalance(userId: string): Promise<number>
+  /**
+   * Credits coins to the wallet and appends a ledger entry.
+   * If idempotencyKey is provided and already exists for this user, returns the existing wallet unchanged.
+   */
+  credit(input: CreditCoinsInput): Promise<CoinWallet>
+  /**
+   * Debits coins from the wallet and appends a ledger entry.
+   * Throws if the current balance is insufficient.
+   */
+  debit(input: DebitCoinsInput): Promise<CoinWallet>
+  /** Returns all ledger entries for a user in ascending chronological order. */
+  getLedger(userId: string): Promise<LoveCoinLedgerEntry[]>
+}

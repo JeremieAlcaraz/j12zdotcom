@@ -58,3 +58,7 @@ export type {
   CreateTestimonialInput,
   ModerateTestimonialInput,
 } from "./testimonial"
+
+
+// Coins domain (Love Coins wallet + ledger)
+export type { CoinWallet, LoveCoinLedgerEntry, CoinTransactionType, CreditCoinsInput, DebitCoinsInput, CoinWalletRepository } from "./coins"
