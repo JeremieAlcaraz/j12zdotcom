@@ -52,6 +52,7 @@ export type UserEventAction =
   | "email_reminder_d1_sent"
   | "email_reminder_h1_sent"
   | "email_post_event_h1_sent"
+  | "coin_event_attended"
 
 /**
  * UserEventLog - Entrée immuable dans la table d'audit

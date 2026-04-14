@@ -15,7 +15,8 @@
  */
 
 import { useState, useRef, useEffect } from 'react'
-import { ChevronDown, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
+import { ChevronDown, Coins, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
+import { toast } from 'sonner'
 import type { UserProfile, MenuItem } from '@jeremie/shared'
 
 interface UserMenuProps {
@@ -25,6 +26,8 @@ interface UserMenuProps {
   onMenuItemClick?: (item: MenuItem) => void
   subtitle?: string
   className?: string
+  coinBalance?: number | null
+  onRedeem?: (newBalance: number) => void
 }
 
 // Composant interne : DropdownMenuItem
@@ -75,6 +78,8 @@ export default function UserMenu({
   onMenuItemClick,
   subtitle = 'Pro Member',
   className = '',
+  coinBalance,
+  onRedeem,
 }: UserMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -172,6 +177,13 @@ export default function UserMenu({
             <span className="text-base-content/50 text-[10px] font-medium">{subtitle}</span>
           </div>
 
+          {coinBalance !== null && coinBalance !== undefined && (
+            <span className="ml-1 flex items-center gap-px rounded-full bg-amber-100 px-1.5 py-px text-[8px] font-bold text-amber-700">
+              <Coins size={8} />
+              {coinBalance}
+            </span>
+          )}
+
           <ChevronDown
             size={12}
             className={`text-base-content/50 ml-2 transition-transform duration-[1500ms] ease-in-out ${isOpen ? 'text-primary rotate-180' : ''} `}
@@ -212,6 +224,36 @@ export default function UserMenu({
               highlight={item.highlight}
             />
           ))}
+
+          {onRedeem && coinBalance !== null && coinBalance !== undefined && coinBalance >= 100 && (
+            <>
+              <div className="bg-base-300 mx-1.5 my-0.5 h-px" />
+              <DropdownMenuItem
+                icon={<Coins size={14} />}
+                label="Échanger 100 coins → 1 ticket"
+                onClick={async () => {
+                  setIsOpen(false)
+                  try {
+                    const res = await fetch('/api/me/coins/redeem', {
+                      method: 'POST',
+                      credentials: 'include',
+                    })
+                    const data = (await res.json()) as { success: boolean; data?: { coinBalance?: number }; error?: string }
+                    if (data.success && data.data?.coinBalance !== undefined) {
+                      toast.success('✨ 1 ticket gagné ! Tu as échangé 100 Love Coins.')
+                      onRedeem(data.data.coinBalance)
+                    } else {
+                      toast.error(data.error ?? 'Échec de l\'échange')
+                    }
+                  } catch {
+                    toast.error('Erreur lors de l\'échange')
+                  }
+                }}
+                variant="default"
+                highlight={false}
+              />
+            </>
+          )}
 
           <div className="bg-base-300 mx-1.5 my-0.5 h-px" />
 

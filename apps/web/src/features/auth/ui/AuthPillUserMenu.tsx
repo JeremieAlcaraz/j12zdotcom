@@ -31,15 +31,17 @@ function mapSessionUserToProfile(sessionUser: Record<string, unknown>): UserProf
 export default function AuthPillUserMenu() {
   const [user, setUser] = useState<UserProfile | null>(null)
   const [role, setRole] = useState<Role>('user')
+  const [coinBalance, setCoinBalance] = useState<number | null>(null)
 
   useEffect(() => {
     let mounted = true
 
     async function loadUserState() {
       try {
-        const [sessionResult, meResponse] = await Promise.all([
+        const [sessionResult, meResponse, walletResponse] = await Promise.all([
           authClient.getSession(),
           fetch('/api/me', { credentials: 'include' }).catch(() => null),
+          fetch('/api/me/wallet', { credentials: 'include' }).catch(() => null),
         ])
 
         const payload =
@@ -55,10 +57,17 @@ export default function AuthPillUserMenu() {
 
         setUser(mapSessionUserToProfile(sessionUser))
 
-        if (meResponse && meResponse.ok) {
+        if (meResponse?.ok) {
           const mePayload = (await meResponse.json()) as { user?: { role?: string } }
           if (mounted) {
             setRole(mePayload?.user?.role ?? 'user')
+          }
+        }
+
+        if (walletResponse?.ok) {
+          const walletData = (await walletResponse.json()) as { data?: { coinBalance?: number } }
+          if (mounted) {
+            setCoinBalance(walletData?.data?.coinBalance ?? null)
           }
         }
       } catch {
@@ -89,8 +98,9 @@ export default function AuthPillUserMenu() {
   return (
     <UserMenu
       user={user}
+      coinBalance={coinBalance}
       menuItems={menuItems}
-      subtitle={roleLabel(role)}
+      subtitle={user.email}
       onMenuItemClick={item => {
         if (item.icon === 'settings' || item.icon === 'user') {
           window.location.href = '/auth/settings'
@@ -101,6 +111,7 @@ export default function AuthPillUserMenu() {
         if (result?.error) return
         window.location.reload()
       }}
+      onRedeem={newBalance => setCoinBalance(newBalance)}
     />
   )
 }
