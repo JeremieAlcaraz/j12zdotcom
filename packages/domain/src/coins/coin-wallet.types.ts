@@ -51,4 +51,9 @@ export interface CoinWalletRepository {
   debit(input: DebitCoinsInput): Promise<CoinWallet>
   /** Returns all ledger entries for a user in ascending chronological order. */
   getLedger(userId: string): Promise<LoveCoinLedgerEntry[]>
+  /**
+   * Counts ledger entries of type 'credit' for a user with a specific reason
+   * created after `since`. Used for rate/cap enforcement (e.g. weekly caps).
+   */
+  countRecentCredits(userId: string, reason: string, since: Date): Promise<number>
 }
