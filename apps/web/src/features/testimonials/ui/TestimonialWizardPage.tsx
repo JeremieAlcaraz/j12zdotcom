@@ -1,5 +1,5 @@
 /**
- * TestimonialWizardPage — client-side entry point for /temoignage
+ * TestimonialWizardPage — client-side entry point for /testimonial
  *
  * Fetches the current session, redirects to sign-in if unauthenticated,
  * then mounts the wizard with the user's name and avatar pre-filled.

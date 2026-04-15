@@ -106,7 +106,7 @@ export default function AuthPillUserMenu() {
         if (item.icon === 'settings' || item.icon === 'user') {
           window.location.href = '/auth/settings'
         } else if (item.icon === 'heart') {
-          window.location.href = '/temoignage'
+          window.location.href = '/testimonial'
         }
       }}
       onLogout={async () => {
