@@ -15,6 +15,9 @@ export interface Testimonial {
   photo?: string
   offerTypes: TestimonialOfferType[]
   offerSlugs?: string[]
+  videoUrl?: string
+  videoDuration?: number
+  avatar?: string
   status: TestimonialStatus
   moderatedBy?: string
   moderatedAt?: Date
@@ -45,6 +48,9 @@ export interface CreateTestimonialInput {
   photo?: string
   offerTypes: TestimonialOfferType[]
   offerSlugs?: string[]
+  videoUrl?: string
+  videoDuration?: number
+  avatar?: string
 }
 
 export interface ModerateTestimonialInput {

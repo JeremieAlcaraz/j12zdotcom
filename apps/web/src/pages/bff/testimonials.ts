@@ -1,6 +1,7 @@
 // BFF endpoint for testimonials
 import type { APIRoute } from 'astro'
 import { createRepositories } from '@jeremie/db'
+import { proxyToCore } from '@shared/http/bffProxy'
 import type { TestimonialOfferType } from '@jeremie/domain'
 
 export const prerender = false
@@ -45,3 +46,5 @@ export const GET: APIRoute = async context => {
     )
   }
 }
+
+export const POST: APIRoute = async context => proxyToCore(context, '/api/testimonials')

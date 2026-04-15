@@ -88,6 +88,7 @@ export default function AuthPillUserMenu() {
     () => [
       { label: 'Mon profil', icon: 'user', variant: 'default', highlight: false },
       { label: roleLabel(role), icon: 'sparkles', variant: 'default', highlight: role !== 'user' },
+      { label: 'Partager un témoignage', icon: 'heart', variant: 'default', highlight: false },
       { label: 'Parametres', icon: 'settings', variant: 'default', highlight: false },
     ],
     [role],
@@ -104,6 +105,8 @@ export default function AuthPillUserMenu() {
       onMenuItemClick={item => {
         if (item.icon === 'settings' || item.icon === 'user') {
           window.location.href = '/auth/settings'
+        } else if (item.icon === 'heart') {
+          window.location.href = '/temoignage'
         }
       }}
       onLogout={async () => {

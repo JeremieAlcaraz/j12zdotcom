@@ -15,7 +15,7 @@
  */
 
 import { useState, useRef, useEffect } from 'react'
-import { ChevronDown, Coins, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
+import { ChevronDown, Coins, Heart, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import type { UserProfile, MenuItem } from '@jeremie/shared'
 
@@ -128,6 +128,7 @@ export default function UserMenu({
     user: <UserIcon size={14} />,
     sparkles: <Sparkles size={14} />,
     settings: <Settings size={14} />,
+    heart: <Heart size={14} />,
     logout: <LogOut size={14} />,
   }
 
