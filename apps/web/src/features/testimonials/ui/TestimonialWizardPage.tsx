@@ -55,7 +55,7 @@ export default function TestimonialWizardPage() {
   // Redirect to sign-in if unauthenticated
   useEffect(() => {
     if (session.status === 'unauthenticated') {
-      window.location.href = '/auth/signin?redirect=/temoignage'
+      window.location.href = `/auth/signin?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`
     }
   }, [session.status])
 
