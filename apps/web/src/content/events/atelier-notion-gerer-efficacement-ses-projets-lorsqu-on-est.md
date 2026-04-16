@@ -4,7 +4,7 @@ eventDate: "2024-12-17T14:00:00+01:00"
 eventEndDate: "2024-12-17T15:00:00+01:00"
 time: "14h à 15h CET"
 location: "Google Meet"
-image: "/covers/events/luma-k74bwg11.svg"
+image: "/covers/events/atelier-notion-gerer-efficacement-ses-projets-lorsqu-on-est.svg"
 themes:
   - organisation
 canonicalFormat: atelier

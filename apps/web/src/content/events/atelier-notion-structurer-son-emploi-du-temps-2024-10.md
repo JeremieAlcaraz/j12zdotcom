@@ -4,7 +4,7 @@ eventDate: "2024-10-15T14:00:00+02:00"
 eventEndDate: "2024-10-15T15:00:00+02:00"
 time: "14h à 15h CEST"
 location: "Zoom"
-image: "/covers/events/luma-4x385w96.svg"
+image: "/covers/events/atelier-notion-structurer-son-emploi-du-temps-2024-10.svg"
 themes:
   - organisation
 canonicalFormat: atelier

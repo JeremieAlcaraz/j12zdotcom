@@ -1,10 +1,10 @@
 ---
 title: "Atelier Notion - Suivi des objectifs"
-eventDate: "2024-10-08T14:00:00+02:00"
-eventEndDate: "2024-10-08T15:00:00+02:00"
-time: "14h à 15h CEST"
+eventDate: "2024-11-12T14:00:00+01:00"
+eventEndDate: "2024-11-12T15:00:00+01:00"
+time: "14h à 15h CET"
 location: "Zoom"
-image: "/covers/events/luma-ggz6dlfg.svg"
+image: "/covers/events/atelier-notion-suivi-des-objectifs-2024-11.svg"
 themes:
   - organisation
 canonicalFormat: atelier

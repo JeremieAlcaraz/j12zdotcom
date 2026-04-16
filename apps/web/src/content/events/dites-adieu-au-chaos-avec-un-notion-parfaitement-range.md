@@ -4,7 +4,7 @@ eventDate: "2025-01-28T14:00:00+01:00"
 eventEndDate: "2025-01-28T14:30:00+01:00"
 time: "14h à 14h30 CET"
 location: ""
-image: "/covers/events/luma-xkts508p.svg"
+image: "/covers/events/dites-adieu-au-chaos-avec-un-notion-parfaitement-range.svg"
 themes:
   - notion
   - organisation

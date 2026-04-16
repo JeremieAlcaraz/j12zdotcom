@@ -4,7 +4,7 @@ eventDate: "2025-01-21T14:00:00+01:00"
 eventEndDate: "2025-01-21T15:00:00+01:00"
 time: "14h à 15h CET"
 location: "Google Meet"
-image: "/covers/events/luma-6ylt5rli.svg"
+image: "/covers/events/atelier-mini-crm.svg"
 themes:
   - notion
   - organisation

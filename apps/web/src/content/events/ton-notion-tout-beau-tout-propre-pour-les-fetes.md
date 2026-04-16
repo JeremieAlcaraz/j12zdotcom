@@ -4,7 +4,7 @@ eventDate: "2024-12-10T14:00:00+01:00"
 eventEndDate: "2024-12-10T14:30:00+01:00"
 time: "14h à 14h30 CET"
 location: "Google Meet"
-image: "/covers/events/luma-asdhe7hh.svg"
+image: "/covers/events/ton-notion-tout-beau-tout-propre-pour-les-fetes.svg"
 themes:
   - notion
   - organisation

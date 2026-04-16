@@ -4,7 +4,7 @@ eventDate: "2024-12-04T09:00:00+01:00"
 eventEndDate: "2024-12-04T12:30:00+01:00"
 time: "9h à 12h30 CET"
 location: "Zoom"
-image: "/covers/events/luma-k76ko51u.svg"
+image: "/covers/events/gigatelier-cree-e-ton-template-second-cerveau-sur-notion.svg"
 themes:
   - notion
 canonicalFormat: atelier

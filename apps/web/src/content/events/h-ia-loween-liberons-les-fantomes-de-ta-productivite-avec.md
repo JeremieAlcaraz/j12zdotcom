@@ -4,7 +4,7 @@ eventDate: "2024-10-29T14:00:00+01:00"
 eventEndDate: "2024-10-29T15:00:00+01:00"
 time: "14h à 15h CET"
 location: "Zoom"
-image: "/covers/events/luma-tacghae0.svg"
+image: "/covers/events/h-ia-loween-liberons-les-fantomes-de-ta-productivite-avec.svg"
 themes:
   - organisation
   - ai

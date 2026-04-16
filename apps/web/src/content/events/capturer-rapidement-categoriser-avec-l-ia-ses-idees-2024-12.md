@@ -4,7 +4,7 @@ eventDate: "2024-12-14T11:00:00+01:00"
 eventEndDate: "2024-12-14T12:00:00+01:00"
 time: "11h à 12h CET"
 location: "Google Meet"
-image: "/covers/events/luma-jsq2g619.svg"
+image: "/covers/events/capturer-rapidement-categoriser-avec-l-ia-ses-idees-2024-12.svg"
 themes:
   - automatisation
   - ai

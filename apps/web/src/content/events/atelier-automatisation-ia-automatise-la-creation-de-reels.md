@@ -4,7 +4,7 @@ eventDate: "2024-11-23T11:00:00+01:00"
 eventEndDate: "2024-11-23T12:00:00+01:00"
 time: "11h à 12h CET"
 location: "Zoom"
-image: "/covers/events/luma-dtjmtuu5.svg"
+image: "/covers/events/atelier-automatisation-ia-automatise-la-creation-de-reels.svg"
 themes:
   - automatisation
   - ai

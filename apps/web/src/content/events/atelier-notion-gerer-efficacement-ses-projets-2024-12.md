@@ -1,12 +1,13 @@
 ---
 title: "🗓️ Atelier Notion - Gérer efficacement ses projets"
-eventDate: "2024-10-01T13:00:00+02:00"
-eventEndDate: "2024-10-01T14:00:00+02:00"
-time: "13h à 14h CEST"
+eventDate: "2024-12-03T14:00:00+01:00"
+eventEndDate: "2024-12-03T15:00:00+01:00"
+time: "14h à 15h CET"
 location: "Zoom"
-image: "/covers/events/luma-aik58ph3.svg"
+image: "/covers/events/atelier-notion-gerer-efficacement-ses-projets-2024-12.svg"
 themes:
   - organisation
+  - notion
 canonicalFormat: atelier
 mode: en-ligne
 status: past

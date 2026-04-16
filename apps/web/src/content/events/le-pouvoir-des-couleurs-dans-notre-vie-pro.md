@@ -4,7 +4,7 @@ eventDate: "2025-01-17T12:00:00+01:00"
 eventEndDate: "2025-01-17T13:00:00+01:00"
 time: "12h à 13h CET"
 location: "Google Meet"
-image: "/covers/events/luma-e21cbvza.svg"
+image: "/covers/events/le-pouvoir-des-couleurs-dans-notre-vie-pro.svg"
 themes:
   - freelance
 canonicalFormat: atelier

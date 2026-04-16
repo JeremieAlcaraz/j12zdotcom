@@ -4,7 +4,7 @@ eventDate: "2024-11-26T14:00:00+01:00"
 eventEndDate: "2024-11-26T15:00:00+01:00"
 time: "14h à 15h CET"
 location: "Zoom"
-image: "/covers/events/luma-jx664ys8.svg"
+image: "/covers/events/atelier-notion-structurer-son-emploi-du-temps-2024-11.svg"
 themes:
   - organisation
 canonicalFormat: atelier

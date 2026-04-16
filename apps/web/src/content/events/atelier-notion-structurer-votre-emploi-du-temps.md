@@ -4,7 +4,7 @@ eventDate: "2024-09-24T14:00:00+02:00"
 eventEndDate: "2024-09-24T15:00:00+02:00"
 time: "14h à 15h CEST"
 location: "Zoom"
-image: "/covers/events/luma-yw91v3ik.svg"
+image: "/covers/events/atelier-notion-structurer-votre-emploi-du-temps.svg"
 themes:
   - notion
 canonicalFormat: atelier

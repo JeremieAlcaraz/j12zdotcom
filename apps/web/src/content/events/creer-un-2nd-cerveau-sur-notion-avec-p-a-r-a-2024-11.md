@@ -1,12 +1,11 @@
 ---
 title: "🧠 Créer un 2nd Cerveau sur Notion avec P.A.R.A."
-eventDate: "2025-02-04T14:00:00+01:00"
-eventEndDate: "2025-02-04T15:00:00+01:00"
+eventDate: "2024-11-19T14:00:00+01:00"
+eventEndDate: "2024-11-19T15:00:00+01:00"
 time: "14h à 15h CET"
-location: "Google Meet"
-image: "/covers/events/luma-x9bbgsu5.svg"
+location: "Zoom"
+image: "/covers/events/creer-un-2nd-cerveau-sur-notion-avec-p-a-r-a-2024-11.svg"
 themes:
-  - notion
   - organisation
 canonicalFormat: atelier
 mode: en-ligne

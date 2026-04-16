@@ -4,7 +4,7 @@ eventDate: "2025-01-14T14:00:00+01:00"
 eventEndDate: "2025-01-14T15:00:00+01:00"
 time: "14h à 15h CET"
 location: "Google Meet"
-image: "/covers/events/luma-2er83qt6.svg"
+image: "/covers/events/atelier-notion-structurer-son-emploi-du-temps-2025-01.svg"
 themes:
   - organisation
   - notion

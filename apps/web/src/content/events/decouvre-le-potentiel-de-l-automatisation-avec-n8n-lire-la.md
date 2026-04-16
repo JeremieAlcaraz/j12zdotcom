@@ -4,7 +4,7 @@ eventDate: "2025-02-01T11:00:00+01:00"
 eventEndDate: "2025-02-01T12:00:00+01:00"
 time: "11h à 12h CET"
 location: "Google Meet"
-image: "/covers/events/luma-60wut2k9.svg"
+image: "/covers/events/decouvre-le-potentiel-de-l-automatisation-avec-n8n-lire-la.svg"
 themes:
   - automatisation
 canonicalFormat: atelier

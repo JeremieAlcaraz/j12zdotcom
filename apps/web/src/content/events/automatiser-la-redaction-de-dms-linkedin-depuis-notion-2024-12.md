@@ -4,7 +4,7 @@ eventDate: "2024-12-07T11:00:00+01:00"
 eventEndDate: "2024-12-07T12:00:00+01:00"
 time: "11h à 12h CET"
 location: "Zoom"
-image: "/covers/events/luma-i10pimw5.svg"
+image: "/covers/events/automatiser-la-redaction-de-dms-linkedin-depuis-notion-2024-12.svg"
 themes:
   - automatisation
   - ai

@@ -4,7 +4,7 @@ eventDate: "2025-01-11T11:00:00+01:00"
 eventEndDate: "2025-01-11T12:00:00+01:00"
 time: "11h à 12h CET"
 location: "Google Meet"
-image: "/covers/events/luma-rbv4bxkp.svg"
+image: "/covers/events/capturer-rapidement-categoriser-avec-l-ia-ses-idees-2025-01.svg"
 themes:
   - ai
   - notion

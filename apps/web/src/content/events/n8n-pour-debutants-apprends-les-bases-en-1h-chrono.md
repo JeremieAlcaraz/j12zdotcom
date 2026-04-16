@@ -4,7 +4,7 @@ eventDate: "2025-02-08T11:00:00+01:00"
 eventEndDate: "2025-02-08T12:00:00+01:00"
 time: "11h à 12h CET"
 location: "Google Meet"
-image: "/covers/events/luma-la5d3e08.svg"
+image: "/covers/events/n8n-pour-debutants-apprends-les-bases-en-1h-chrono.svg"
 themes:
   - notion
 canonicalFormat: atelier

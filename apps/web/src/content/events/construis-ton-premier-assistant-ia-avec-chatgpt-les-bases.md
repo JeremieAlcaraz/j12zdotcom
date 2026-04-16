@@ -4,7 +4,7 @@ eventDate: "2025-01-25T11:00:00+01:00"
 eventEndDate: "2025-01-25T12:00:00+01:00"
 time: "11h à 12h CET"
 location: "Google Meet"
-image: "/covers/events/luma-vzqi01f2.svg"
+image: "/covers/events/construis-ton-premier-assistant-ia-avec-chatgpt-les-bases.svg"
 themes:
   - notion
 canonicalFormat: atelier
