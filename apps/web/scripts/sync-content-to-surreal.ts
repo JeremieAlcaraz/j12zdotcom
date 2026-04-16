@@ -15,7 +15,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import matter from 'gray-matter'
 import { createClient, closeClient, makeSurrealContentRepository } from '@jeremie/db'
-import type { UpsertContentInput, ContentKind, ContentStatus } from '@jeremie/db'
+import type { UpsertContentInput, ContentKind, ContentStatus } from '@jeremie/domain'
 import { ContentUpsertSchema } from '@jeremie/domain'
 import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 

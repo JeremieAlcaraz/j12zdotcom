@@ -607,7 +607,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
                     {(joinStatus === 'registered' || joinStatus === 'already_registered') && (
                       <>
-                        {event.meetingUrl && (
+                        {event.meetingUrl && !isEventPast && (
                           <a
                             href={event.meetingUrl}
                             target="_blank"
