@@ -11,7 +11,6 @@ themes:
 canonicalFormat: atelier
 mode: presentiel
 status: past
-mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:
