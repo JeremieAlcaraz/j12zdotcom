@@ -1,5 +1,5 @@
 ---
-title: "🎃 H-IA-loween : Libérons les fantômes de ta productivité avec Notion et l'IA ! 👻"
+title: "H-IA-loween : Notion & IA"
 eventDate: "2024-10-29T14:00:00+01:00"
 eventEndDate: "2024-10-29T15:00:00+01:00"
 time: "14h à 15h CET"

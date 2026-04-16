@@ -1,5 +1,5 @@
 ---
-title: "Découvre le potentiel de l'automatisation avec n8n ! (Lire la Description !)"
+title: "Automatisation avec n8n"
 eventDate: "2025-02-01T11:00:00+01:00"
 eventEndDate: "2025-02-01T12:00:00+01:00"
 time: "11h à 12h CET"

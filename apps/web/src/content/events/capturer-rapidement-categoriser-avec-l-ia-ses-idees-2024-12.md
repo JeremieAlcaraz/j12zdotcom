@@ -1,5 +1,5 @@
 ---
-title: "Capturer Rapidement & Catégoriser avec l'IA ses idées 💡"
+title: "Capturer ses Idées avec l'IA"
 eventDate: "2024-12-14T11:00:00+01:00"
 eventEndDate: "2024-12-14T12:00:00+01:00"
 time: "11h à 12h CET"

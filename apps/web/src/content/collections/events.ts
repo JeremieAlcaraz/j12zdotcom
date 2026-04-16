@@ -5,7 +5,7 @@ import { THEMES, FORMATS, MODES, STATUSES } from '../model'
 export const eventsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events' }),
   schema: z.object({
-    title: z.string(),
+    title: z.string().max(35, 'Le titre cover ne doit pas dépasser 35 caractères.'),
     time: z.string().optional(),
     location: z.string(),
     image: z.string(),

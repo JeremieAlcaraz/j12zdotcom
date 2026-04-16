@@ -1,5 +1,5 @@
 ---
-title: "Dites Adieu au Chaos avec un Notion Parfaitement Rangé ! 🧹"
+title: "Notion Propre & Bien Rangé"
 eventDate: "2025-01-28T14:00:00+01:00"
 eventEndDate: "2025-01-28T14:30:00+01:00"
 time: "14h à 14h30 CET"

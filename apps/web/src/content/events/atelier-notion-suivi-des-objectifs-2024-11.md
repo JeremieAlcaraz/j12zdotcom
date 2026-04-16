@@ -1,5 +1,5 @@
 ---
-title: "Atelier Notion - Suivi des objectifs"
+title: "Suivi des Objectifs Notion"
 eventDate: "2024-11-12T14:00:00+01:00"
 eventEndDate: "2024-11-12T15:00:00+01:00"
 time: "14h à 15h CET"

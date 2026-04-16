@@ -1,5 +1,5 @@
 ---
-title: "Gigatelier : Créé(e) ton template Second Cerveau sur Notion  !"
+title: "Gigatelier : Second Cerveau Notion"
 eventDate: "2024-12-04T09:00:00+01:00"
 eventEndDate: "2024-12-04T12:30:00+01:00"
 time: "9h à 12h30 CET"

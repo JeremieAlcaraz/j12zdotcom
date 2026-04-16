@@ -1,5 +1,5 @@
 ---
-title: "🗓️ Atelier Notion - Gérer efficacement ses projets"
+title: "Gérer ses Projets avec Notion"
 eventDate: "2024-10-01T13:00:00+02:00"
 eventEndDate: "2024-10-01T14:00:00+02:00"
 time: "13h à 14h CEST"

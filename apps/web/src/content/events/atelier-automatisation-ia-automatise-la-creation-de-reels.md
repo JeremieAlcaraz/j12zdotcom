@@ -1,5 +1,5 @@
 ---
-title: "Atelier Automatisation IA : Automatise la création de réels en illimités (sans dépenser un centimes) 😁"
+title: "Automatiser ses Réels avec l'IA"
 eventDate: "2024-11-23T11:00:00+01:00"
 eventEndDate: "2024-11-23T12:00:00+01:00"
 time: "11h à 12h CET"

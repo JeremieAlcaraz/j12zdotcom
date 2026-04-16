@@ -1,5 +1,5 @@
 ---
-title: "🧠 Créer un 2nd Cerveau sur Notion avec P.A.R.A."
+title: "2nd Cerveau Notion avec P.A.R.A."
 eventDate: "2024-11-19T14:00:00+01:00"
 eventEndDate: "2024-11-19T15:00:00+01:00"
 time: "14h à 15h CET"

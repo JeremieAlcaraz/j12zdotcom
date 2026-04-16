@@ -1,5 +1,5 @@
 ---
-title: "🎄 Ton Notion tout beau, tout propre pour les fêtes ! 🎁"
+title: "Notion Propre pour les Fêtes"
 eventDate: "2024-12-10T14:00:00+01:00"
 eventEndDate: "2024-12-10T14:30:00+01:00"
 time: "14h à 14h30 CET"

@@ -1,5 +1,5 @@
 ---
-title: "Construis ton Premier Assistant IA avec ChatGPT : Les Bases pour Débuter en Douceur (📖 Lire description)"
+title: "Débuter avec ChatGPT"
 eventDate: "2025-01-25T11:00:00+01:00"
 eventEndDate: "2025-01-25T12:00:00+01:00"
 time: "11h à 12h CET"

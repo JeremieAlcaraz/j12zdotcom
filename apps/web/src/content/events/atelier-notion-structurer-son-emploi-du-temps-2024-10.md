@@ -1,5 +1,5 @@
 ---
-title: "🗓️ Atelier Notion - Structurer son emploi du temps"
+title: "Structurer son Emploi du Temps"
 eventDate: "2024-10-15T14:00:00+02:00"
 eventEndDate: "2024-10-15T15:00:00+02:00"
 time: "14h à 15h CEST"

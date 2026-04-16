@@ -1,5 +1,5 @@
 ---
-title: "Automatiser la rédaction de DMs LinkedIn depuis Notion"
+title: "DMs LinkedIn depuis Notion"
 eventDate: "2024-12-07T11:00:00+01:00"
 eventEndDate: "2024-12-07T12:00:00+01:00"
 time: "11h à 12h CET"

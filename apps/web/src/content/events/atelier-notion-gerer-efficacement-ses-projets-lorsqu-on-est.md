@@ -1,5 +1,5 @@
 ---
-title: "🗓️ Atelier Notion - Gérer efficacement ses projets lorsqu'on est Freelance"
+title: "Freelance : Gérer ses Projets"
 eventDate: "2024-12-17T14:00:00+01:00"
 eventEndDate: "2024-12-17T15:00:00+01:00"
 time: "14h à 15h CET"
