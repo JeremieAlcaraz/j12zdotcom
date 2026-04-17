@@ -433,9 +433,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             {/* Participants */}
             {!registrationsLoading && (
               <section>
-                <div className="flex items-center justify-between mb-6">
+                <div className="mb-6">
                   <h2 className="text-2xl font-bold font-display">Participants ({count})</h2>
-                  <button className="text-base font-medium hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2 rounded-md" style={{ color: 'var(--ds-primary)' }}>Voir tout</button>
                 </div>
 
                 <div className="rounded-[32px] p-8 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>

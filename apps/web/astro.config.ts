@@ -17,7 +17,7 @@ export default defineConfig({
   // Configuration Astro - Site statique
   site: 'https://jeremiealcaraz.com',
 
-  // Redirections pour les URLs communes de flux RSS/Atom
+  // Redirections pour les URLs communes de flux RSS/Atom + aliases canoniques
   redirects: {
     '/atom': '/atom/index.xml',
     '/rss': '/atom/index.xml',
@@ -25,6 +25,11 @@ export default defineConfig({
     '/feed': '/atom/index.xml',
     '/feed.xml': '/atom/index.xml',
     '/atom.xml': '/atom/index.xml',
+
+    // URL aliases -> canonical routes
+    '/event': '/events',
+    '/articles': '/blog',
+    '/products': '/shop',
   },
 
   integrations: [
