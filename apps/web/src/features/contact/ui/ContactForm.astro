@@ -18,7 +18,8 @@ export interface ContactFormProps {
   description?: string
 }
 
-const { contactFormAction } = siteConfig.params
+const { contactSuccessUrl } = siteConfig.params
+const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined)?.trim() ?? ''
 
 const {
   title = 'Fais-moi signe !',
@@ -54,7 +55,7 @@ const {
 
       <!-- Right Column: Glassmorphism Form -->
       <div class="card bg-base-100/70 backdrop-blur-md border border-base-content/5 shadow-2xl p-6 md:p-8">
-        <form id="contact-form" class="grid gap-5" data-webhook-url={contactFormAction}>
+        <form id="contact-form" class="grid gap-5">
           <!-- Anti-spam -->
           <input type="hidden" name="_subject" value={`Nouveau message de ${title}`} />
           <input type="text" name="_gotcha" class="hidden" />
@@ -123,6 +124,16 @@ const {
               required></textarea>
           </div>
 
+          {turnstileSiteKey && (
+            <div class="form-control">
+              <label class="label" for="turnstile-container">
+                <span class="label-text font-medium">Vérification anti-spam</span>
+              </label>
+              <div id="turnstile-container" class="min-h-[65px]"></div>
+              <p id="turnstile-error" class="text-sm text-error mt-2 hidden"></p>
+            </div>
+          )}
+
           <!-- Bouton -->
           <div class="mt-4">
             <button
@@ -142,20 +153,10 @@ const {
   </div>
 </section>
 
-<script is:inline>
-  // Fonction d'initialisation du formulaire
+<script is:inline define:vars={{ turnstileSiteKey, contactSuccessUrl }}>
   function initContactForm() {
     const form = document.getElementById('contact-form')
-    if (!form) {
-      console.error('Formulaire non trouvé')
-      return
-    }
-
-    // Éviter de réattacher les listeners si déjà initialisé
-    if (form.dataset.initialized === 'true') {
-      console.log('Form already initialized, skipping')
-      return
-    }
+    if (!form || form.dataset.initialized === 'true') return
     form.dataset.initialized = 'true'
 
     const firstname = form.querySelector('#firstname')
@@ -163,107 +164,168 @@ const {
     const email = form.querySelector('#email')
     const message = form.querySelector('#message')
     const submitButton = form.querySelector('button[type="submit"]')
+    const turnstileContainer = document.getElementById('turnstile-container')
+    const turnstileError = document.getElementById('turnstile-error')
 
-    if (!submitButton) {
-      console.error('Bouton submit non trouvé')
-      return
+    if (!submitButton) return
+
+    let captchaToken = ''
+    let widgetId = null
+
+    function setTurnstileError(msg) {
+      if (!turnstileError) return
+      if (!msg) {
+        turnstileError.textContent = ''
+        turnstileError.classList.add('hidden')
+        return
+      }
+      turnstileError.textContent = msg
+      turnstileError.classList.remove('hidden')
     }
 
-    console.log('Form handler initialized')
+    function ensureTurnstileScript() {
+      if (!turnstileSiteKey) return Promise.resolve()
+      if (window.turnstile) return Promise.resolve()
 
-    // Prénom
+      const existing = document.getElementById('cf-turnstile-script')
+      if (existing) {
+        return new Promise((resolve, reject) => {
+          existing.addEventListener('load', () => resolve(), { once: true })
+          existing.addEventListener('error', () => reject(new Error('Turnstile script load failed')), { once: true })
+        })
+      }
+
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.id = 'cf-turnstile-script'
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+        script.async = true
+        script.defer = true
+        script.onload = () => resolve()
+        script.onerror = () => reject(new Error('Turnstile script load failed'))
+        document.head.appendChild(script)
+      })
+    }
+
+    async function mountTurnstile() {
+      if (!turnstileSiteKey || !turnstileContainer) return
+      try {
+        await ensureTurnstileScript()
+        if (!window.turnstile) return
+        widgetId = window.turnstile.render(turnstileContainer, {
+          sitekey: turnstileSiteKey,
+          callback: (token) => {
+            captchaToken = token
+            setTurnstileError('')
+          },
+          'expired-callback': () => {
+            captchaToken = ''
+            setTurnstileError('Captcha expiré. Merci de revalider.')
+          },
+          'error-callback': () => {
+            captchaToken = ''
+            setTurnstileError('Le captcha a rencontré une erreur. Réessaie.')
+          },
+        })
+      } catch {
+        setTurnstileError('Impossible de charger Turnstile pour le moment.')
+      }
+    }
+
+    void mountTurnstile()
+
     if (firstname) {
-      firstname.addEventListener('invalid', () => {
-        firstname.setCustomValidity('Veuillez renseigner votre prénom.')
-      })
-      firstname.addEventListener('input', () => {
-        firstname.setCustomValidity('')
-      })
+      firstname.addEventListener('invalid', () => firstname.setCustomValidity('Veuillez renseigner votre prénom.'))
+      firstname.addEventListener('input', () => firstname.setCustomValidity(''))
     }
-
-    // Nom
     if (lastname) {
-      lastname.addEventListener('invalid', () => {
-        lastname.setCustomValidity('Veuillez renseigner votre nom.')
-      })
-      lastname.addEventListener('input', () => {
-        lastname.setCustomValidity('')
-      })
+      lastname.addEventListener('invalid', () => lastname.setCustomValidity('Veuillez renseigner votre nom.'))
+      lastname.addEventListener('input', () => lastname.setCustomValidity(''))
     }
-
-    // Email
     if (email) {
       email.addEventListener('invalid', () => {
-        if (email.validity.valueMissing) {
-          email.setCustomValidity('Veuillez renseigner votre e-mail.')
-        } else if (email.validity.typeMismatch) {
-          email.setCustomValidity('Veuillez entrer une adresse e-mail valide.')
-        }
+        if (email.validity.valueMissing) email.setCustomValidity('Veuillez renseigner votre e-mail.')
+        else if (email.validity.typeMismatch) email.setCustomValidity('Veuillez entrer une adresse e-mail valide.')
       })
-      email.addEventListener('input', () => {
-        email.setCustomValidity('')
-      })
+      email.addEventListener('input', () => email.setCustomValidity(''))
     }
-
-    // Message
     if (message) {
-      message.addEventListener('invalid', () => {
-        message.setCustomValidity('Veuillez écrire votre message.')
-      })
-      message.addEventListener('input', () => {
-        message.setCustomValidity('')
-      })
+      message.addEventListener('invalid', () => message.setCustomValidity('Veuillez écrire votre message.'))
+      message.addEventListener('input', () => message.setCustomValidity(''))
     }
 
-    // Interception de la soumission du formulaire
     form.addEventListener('submit', async (e) => {
-      console.log('Submit event triggered')
       e.preventDefault()
-      console.log('Default prevented')
 
-      // Vérifier si le formulaire est valide
       if (!form.checkValidity()) {
         form.reportValidity()
         return
       }
 
-      // Désactiver le bouton pendant l'envoi
+      if (turnstileSiteKey && !captchaToken) {
+        setTurnstileError('Valide le captcha avant d’envoyer ton message.')
+        return
+      }
+
       submitButton.disabled = true
       submitButton.textContent = 'Envoi en cours...'
+      setTurnstileError('')
 
       try {
-        // Récupérer les données du formulaire
-        const formData = new FormData(form)
+        const payload = {
+          firstname: firstname?.value?.trim() || '',
+          lastname: lastname?.value?.trim() || '',
+          email: email?.value?.trim() || '',
+          message: message?.value?.trim() || '',
+          captchaToken: captchaToken || undefined,
+        }
 
-        console.log('Envoi au webhook...')
-        // Envoyer au webhook n8n
-        const webhookUrl = form.dataset.webhookUrl
-        const response = await fetch(webhookUrl, {
+        const res = await fetch('/api/contact/submit', {
           method: 'POST',
-          body: formData,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
         })
-        console.log('Réponse reçue:', response.status)
 
-        // Rediriger vers la page de succès quoi qu'il arrive
-        // (même en cas d'erreur, pour ne pas exposer l'URL du webhook)
-        console.log('Redirection vers /contact/success/')
-        window.location.href = '/contact/success/'
-      } catch (error) {
-        // En cas d'erreur réseau, rediriger quand même vers la page de succès
-        console.error('Erreur lors de l\'envoi:', error)
-        window.location.href = '/contact/success/'
+        const body = await res.json().catch(() => ({}))
+
+        if (!res.ok || !body?.success) {
+          if (res.status === 400 && body?.error?.includes('captchaToken')) {
+            setTurnstileError('Captcha requis. Merci de valider Turnstile.')
+          } else if (res.status === 403) {
+            setTurnstileError('Captcha invalide ou expiré. Revalide le captcha puis réessaie.')
+          } else {
+            setTurnstileError('Impossible d’envoyer le message pour le moment. Réessaie dans quelques instants.')
+          }
+
+          if (widgetId && window.turnstile?.reset) {
+            window.turnstile.reset(widgetId)
+            captchaToken = ''
+          }
+
+          submitButton.disabled = false
+          submitButton.textContent = 'Envoyer le message 🚀'
+          return
+        }
+
+        window.location.href = contactSuccessUrl || '/contact/success/'
+      } catch {
+        setTurnstileError('Erreur réseau temporaire. Réessaie dans quelques instants.')
+        if (widgetId && window.turnstile?.reset) {
+          window.turnstile.reset(widgetId)
+          captchaToken = ''
+        }
+        submitButton.disabled = false
+        submitButton.textContent = 'Envoyer le message 🚀'
       }
     })
   }
 
-  // Initialisation au chargement initial
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initContactForm)
   } else {
     initContactForm()
   }
 
-  // Réinitialisation après chaque navigation ViewTransition
   document.addEventListener('astro:page-load', initContactForm)
   document.addEventListener('astro:after-swap', initContactForm)
 </script>
