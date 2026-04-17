@@ -8,7 +8,6 @@ import { ClientRouter } from 'astro:transitions'
 import FocusModeController from '@site/shell/FocusModeController.astro'
 import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
 import AuthToaster from '@features/auth/ui/AuthToaster'
-import CustomCursor from '@/features/blog/ui/CustomCursor'
 
 const {
   title,
@@ -281,7 +280,6 @@ const contentContainerClass =
         <Footer />
       </footer>
     </div>
-    <CustomCursor client:only="react" />
     <AuthToaster client:load />
   </body>
 </html>
