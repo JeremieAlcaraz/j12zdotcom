@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, Clock, Video, Share2, Heart, ArrowRight, ArrowLeft, Check } from 'lucide-react';
+import { Calendar, Clock, Video, Share2, ArrowRight, ArrowLeft, Check } from 'lucide-react';
 import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
@@ -9,6 +9,7 @@ import TicketChoiceModal from './TicketChoiceModal';
 import EventCommentsSection from './EventCommentsSection';
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
 import { formatEventDate } from '../lib/formatDate'
+import EventMarkdownContent from './EventMarkdownContent'
 
 const JOIN_HOVER_MESSAGES = [
   "Psst... clique, je te juge pas si tu hésites 🐾",
@@ -256,7 +257,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isNoTicketModalOpen, setIsNoTicketModalOpen] = useState(false);
   const [isTicketChoiceModalOpen, setIsTicketChoiceModalOpen] = useState(false);
-  const [isLiked, setIsLiked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
   const { status: joinStatus, join, unregister } = useJoinEvent(
@@ -398,7 +398,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 layout
                 initial={false}
                 transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                className="prose prose-lg prose-purple leading-relaxed whitespace-pre-line overflow-hidden" style={{ color: 'var(--card-text-muted)' }}
+                className="overflow-hidden"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -408,12 +408,15 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    {isExpanded
-                      ? body
-                      : body.length > 723
-                        ? body.substring(0, 723) + "..."
-                        : body
-                    }
+                    <EventMarkdownContent
+                      markdown={
+                        isExpanded
+                          ? body
+                          : body.length > 723
+                            ? body.substring(0, 723) + "..."
+                            : body
+                      }
+                    />
                   </motion.div>
                 </AnimatePresence>
               </motion.div>
@@ -528,13 +531,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                       >
                         <Share2 className="h-5 w-5" />
                       </button>
-                      <button
-                        onClick={() => { const next = !isLiked; setIsLiked(next); dispatchCatMessage(next ? "Oh, tu as adoré ça ! ❤️" : "Tu changes d'avis... 😅", 2500) }}
-                        aria-label={isLiked ? "Retirer des favoris" : "Ajouter aux favoris"}
-                        className={`p-2.5 rounded-full hover:bg-gray-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2 ${isLiked ? 'text-red-500 fill-current' : 'text-gray-500'}`}
-                      >
-                        <Heart className={`h-5 w-5 ${isLiked ? 'fill-red-500' : ''}`} />
-                      </button>
+
                    </div>
                 </div>
 
@@ -723,16 +720,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   )}
                 </div>
 
-                <button
-                  onClick={() => setIsLiked(!isLiked)}
-                  aria-label={isLiked ? "Retirer des favoris" : "Ajouter aux favoris"}
-                  className={cn(
-                    "p-2.5 rounded-full border border-gray-100 transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2",
-                    isLiked ? "text-red-500" : "hover:opacity-80"
-                  )}
-                >
-                  <Heart className={cn("h-5 w-5", isLiked && "fill-current")} />
-                </button>
+
 
                 <button
                   onClick={() => setIsShareModalOpen(true)}
