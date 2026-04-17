@@ -87,7 +87,7 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
-              className="flex-none w-[85vw] sm:w-[400px] snap-center first:pl-4 last:pr-4"
+              className="flex-none w-[85vw] sm:w-[400px] snap-center"
               onMouseEnter={() => dispatchCatMessage(pickPastMessage(event.id), 4000)}
               onMouseLeave={() => clearCatMessage()}
             >
