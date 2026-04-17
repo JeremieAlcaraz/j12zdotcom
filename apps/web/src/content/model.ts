@@ -60,6 +60,31 @@ export const OFFER_TYPES = [
 
 export const STATUSES = ['draft', 'published', 'archived', 'upcoming', 'past'] as const
 
+export const MASCOT_POSTURES = ['pointing', 'waving', 'neutral'] as const
+
+export type MascotPostureRegistryEntry = {
+  description: string
+  aliases: string[]
+}
+
+export const MASCOT_POSTURE_REGISTRY: Record<
+  (typeof MASCOT_POSTURES)[number],
+  MascotPostureRegistryEntry
+> = {
+  pointing: {
+    description: 'Quand la mascotte doit attirer l’attention sur un élément précis.',
+    aliases: ['point', 'pointer', 'show', 'montrer', 'indique', 'indicating'],
+  },
+  waving: {
+    description: 'Quand la mascotte doit saluer/accueillir avec une posture amicale.',
+    aliases: ['wave', 'hello', 'salut', 'accueil', 'greeting'],
+  },
+  neutral: {
+    description: 'Posture par défaut quand aucune intention spécifique n’est demandée.',
+    aliases: ['default', 'normal', 'calm', 'neutre', 'par defaut'],
+  },
+} as const
+
 // ---------------------------------------------------------------------------
 // Types dérivés
 // ---------------------------------------------------------------------------
@@ -70,8 +95,40 @@ export type Level = (typeof LEVELS)[number]
 export type Mode = (typeof MODES)[number]
 export type OfferType = (typeof OFFER_TYPES)[number]
 export type Status = (typeof STATUSES)[number]
+export type MascotPosture = (typeof MASCOT_POSTURES)[number]
 
 export type ContentKind = 'article' | 'offer' | 'event'
+
+function normalizeMascotInput(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function resolveMascotPosture(input: string): MascotPosture {
+  const normalized = normalizeMascotInput(input)
+
+  if (!normalized) return 'neutral'
+
+  const direct = MASCOT_POSTURES.find(posture => posture === normalized)
+  if (direct) return direct
+
+  for (const posture of MASCOT_POSTURES) {
+    const aliases = MASCOT_POSTURE_REGISTRY[posture].aliases
+    if (aliases.some(alias => normalized === normalizeMascotInput(alias))) {
+      return posture
+    }
+  }
+
+  if (/\b(montr|point|indiqu|show|point)\w*\b/.test(normalized)) return 'pointing'
+  if (/\b(salut|bonjour|hello|wave|accueil|greet)\w*\b/.test(normalized)) return 'waving'
+
+  return 'neutral'
+}
 
 // ---------------------------------------------------------------------------
 // Helpers de normalisation legacy → canonical
