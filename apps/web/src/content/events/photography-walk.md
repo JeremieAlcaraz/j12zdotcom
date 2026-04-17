@@ -3,10 +3,10 @@ title: Balade Photographique Urbaine
 eventDate: '2026-01-15T10:00:00'
 time: 10h00 à 14h00
 location: 'Lyon, FR'
-image: "/covers/events/photography-walk.svg"
+image: /covers/events/photography-walk.svg
 themes:
   - creativite
-excerpt: "Exploration photo du Vieux-Lyon avec un pro : lumière, composition, regard."
+excerpt: 'Exploration photo du Vieux-Lyon avec un pro : lumière, composition, regard.'
 canonicalFormat: atelier
 mode: presentiel
 mascotPosture: neutral
@@ -59,5 +59,4 @@ relatedEvents:
     image: 'https://picsum.photos/seed/jazz/600/400'
     format: En présentiel
 ---
-
 Exploration photographique du Vieux-Lyon avec un photographe professionnel. Composition, lumière naturelle, regard urbain — tous niveaux, toutes pratiques.

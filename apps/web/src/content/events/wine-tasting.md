@@ -3,10 +3,10 @@ title: Dégustation Vins Bio
 eventDate: '2026-02-05T19:00:00'
 time: 19h00 à 22h00
 location: 'Bordeaux, FR'
-image: "/covers/events/wine-tasting.svg"
+image: /covers/events/wine-tasting.svg
 themes:
   - prendre-soin
-excerpt: "Dégustation de 8 cuvées bio avec un sommelier certifié à Bordeaux."
+excerpt: Dégustation de 8 cuvées bio avec un sommelier certifié à Bordeaux.
 canonicalFormat: meetup
 mode: presentiel
 mascotPosture: neutral
@@ -59,5 +59,4 @@ relatedEvents:
     image: 'https://picsum.photos/seed/book/600/400'
     format: En ligne
 ---
-
 Une soirée de dégustation de vins biologiques avec un sommelier certifié. Découverte de 8 cuvées issues de vignobles en conversion.

@@ -3,10 +3,10 @@ title: Jazz au Blue Note
 eventDate: '2026-01-28T21:00:00'
 time: 21h00 à 01h00
 location: 'New York, NY'
-image: "/covers/events/jazz-night.svg"
+image: /covers/events/jazz-night.svg
 themes:
   - creativite
-excerpt: "Standards et compositions originales dans la salle légendaire du Blue Note."
+excerpt: Standards et compositions originales dans la salle légendaire du Blue Note.
 canonicalFormat: meetup
 mode: presentiel
 mascotPosture: waving
@@ -59,5 +59,4 @@ relatedEvents:
     image: 'https://picsum.photos/seed/book/600/400'
     format: En ligne
 ---
-
 Une nuit de jazz avec les meilleurs musiciens de la scène new-yorkaise. Standards et compositions originales dans la salle légendaire du Blue Note.

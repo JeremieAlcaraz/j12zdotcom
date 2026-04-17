@@ -1,10 +1,10 @@
 ---
-title: "2nd Cerveau Notion avec P.A.R.A."
-eventDate: "2024-11-19T14:00:00+01:00"
-eventEndDate: "2024-11-19T15:00:00+01:00"
-time: "14h à 15h CET"
-location: "Zoom"
-image: "/covers/events/creer-un-2nd-cerveau-sur-notion-avec-p-a-r-a-2024-11.svg"
+title: 2nd Cerveau Notion avec P.A.R.A.
+eventDate: '2024-11-19T14:00:00+01:00'
+eventEndDate: '2024-11-19T15:00:00+01:00'
+time: 14h à 15h CET
+location: Zoom
+image: /covers/events/creer-un-2nd-cerveau-sur-notion-avec-p-a-r-a-2024-11.svg
 themes:
   - organisation
 canonicalFormat: atelier
@@ -13,29 +13,28 @@ status: past
 coverStyle: event-hero-v1
 coverGenerated: false
 host:
-  name: "Jérémie Alcaraz"
-  avatar: "/images/jeremie-avatar.jpg"
-  role: "Organisateur"
-excerpt: "Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de tâches à gérer au quotidien ?"
+  name: Jérémie Alcaraz
+  avatar: /images/jeremie-avatar.jpg
+  role: Organisateur
+excerpt: >-
+  Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de
+  tâches à gérer au quotidien ?
 ---
+Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de tâches à gérer au quotidien ?
+Cet atelier va te permettre d'y voir plus clair et de tout organiser efficacement grâce à la méthode PARA de Tiago Forte ! 🌱
+En 1 heure, tu vas :
+Comprendre comment la méthode PARA (Projets, Archives, Ressources, Actions) peut t'aider à structurer ton propre espace digital et à ne plus rien laisser au hasard.
+Passer à l'action ! On va directement bâtir ensemble ton second cerveau dans Notion, pas de chichi que de l’actions, mais à un rythme souple pour que chacun puisse suivre.
 
-​Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de tâches à gérer au quotidien ?
+## Ce que tu vas apprendre
 
-​Cet atelier va te permettre d'y voir plus clair et de tout organiser efficacement grâce à la méthode PARA de Tiago Forte ! 🌱
+- Te donner les outils pour créer un système clair et structuré, où tu sauras exactement où trouver chaque information au bon moment.
 
-​En 1 heure, tu vas :
+## Pour qui
 
-​Comprendre comment la méthode PARA (Projets, Archives, Ressources, Actions) peut t'aider à structurer ton propre espace digital et à ne plus rien laisser au hasard.
+- Cet atelier s’adresse à toi si tu connais déjà un peu Notion et que tu veux aller plus loin.
 
+## Infos pratiques
 
-​Passer à l'action ! On va directement bâtir ensemble ton second cerveau dans Notion, pas de chichi que de l’actions, mais à un rythme souple pour que chacun puisse suivre.
-
-​🎯 Objectif de l'atelier : Te donner les outils pour créer un système clair et structuré, où tu sauras exactement où trouver chaque information au bon moment.
-
-​Public visé : Cet atelier s’adresse à toi si tu connais déjà un peu Notion et que tu veux aller plus loin.
-
-​Niveau intermédiaire.
-
-​⌛ Durée : 10-15 minutes pour te guider sur la méthode, et 45 minutes de pratique pour construire ce second cerveau ;)
-
-​On se retrouve de l’autre côté !
+- **Durée** : 10-15 minutes pour te guider sur la méthode, et 45 minutes de pratique pour construire ce second cerveau ;)
+- On se retrouve de l’autre côté !

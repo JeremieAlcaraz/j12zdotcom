@@ -2,10 +2,10 @@
 title: Soirée Pitch Startup
 time: 19h00 à 22h00
 location: 'Station F, Paris'
-image: "/covers/events/startup-pitch.svg"
+image: /covers/events/startup-pitch.svg
 themes:
   - freelance
-excerpt: "10 startups pitchent devant un jury d'investisseurs, networking inclus."
+excerpt: '10 startups pitchent devant un jury d''investisseurs, networking inclus.'
 canonicalFormat: conference
 mode: presentiel
 mascotPosture: pointing
@@ -57,8 +57,7 @@ relatedEvents:
     date: Dim 8 Mar · 16h00
     image: 'https://picsum.photos/seed/book/600/400'
     format: En ligne
-eventDate: "2026-04-09T19:00:00+02:00"
-eventEndDate: "2026-04-09T22:00:00+02:00"
+eventDate: '2026-04-09T19:00:00+02:00'
+eventEndDate: '2026-04-09T22:00:00+02:00'
 ---
-
 10 startups pitchent devant un jury d'investisseurs et d'entrepreneurs. Networking et afterwork inclus. Une soirée pour s'inspirer et se connecter.

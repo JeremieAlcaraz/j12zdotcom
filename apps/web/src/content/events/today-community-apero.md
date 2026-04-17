@@ -2,10 +2,10 @@
 title: Apéro Communauté du Jour
 time: 19h00 à 21h00
 location: 'Paris, France'
-image: "/covers/events/today-community-apero.svg"
+image: /covers/events/today-community-apero.svg
 themes:
   - prendre-soin
-excerpt: "Un apéro communauté pour se retrouver et créer des liens."
+excerpt: Un apéro communauté pour se retrouver et créer des liens.
 canonicalFormat: meetup
 mode: presentiel
 mascotPosture: neutral
@@ -57,8 +57,7 @@ relatedEvents:
     date: Mar 3 Mar · 18h00
     image: 'https://picsum.photos/seed/tech/600/400'
     format: En présentiel
-eventDate: "2026-04-03T19:00:00+02:00"
-eventEndDate: "2026-04-03T21:00:00+02:00"
+eventDate: '2026-04-03T19:00:00+02:00'
+eventEndDate: '2026-04-03T21:00:00+02:00'
 ---
-
 Un apéro communauté organisé aujourd’hui pour tester le rendu visuel de la case du jour dans le calendrier.

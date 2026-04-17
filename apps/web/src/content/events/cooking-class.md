@@ -2,10 +2,10 @@
 title: Cuisine Italienne Authentique
 time: 18h30 à 21h00
 location: 'Paris, FR'
-image: "/covers/events/cooking-class.svg"
+image: /covers/events/cooking-class.svg
 themes:
   - prendre-soin
-excerpt: "Pâtes fraîches et sauces maison avec un chef passionné."
+excerpt: Pâtes fraîches et sauces maison avec un chef passionné.
 canonicalFormat: atelier
 mode: presentiel
 mascotPosture: neutral
@@ -57,8 +57,7 @@ relatedEvents:
     date: Sam 7 Mar · 14h00
     image: 'https://picsum.photos/seed/pottery/600/400'
     format: En présentiel
-eventDate: "2026-04-11T18:30:00+02:00"
-eventEndDate: "2026-04-11T21:00:00+02:00"
+eventDate: '2026-04-11T18:30:00+02:00'
+eventEndDate: '2026-04-11T21:00:00+02:00'
 ---
-
 Apprenez les secrets de la cuisine italienne authentique avec un chef passionné. Pâtes fraîches, sauces maison, et dégustation en fin de cours.

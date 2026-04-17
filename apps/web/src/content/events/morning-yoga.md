@@ -2,11 +2,11 @@
 title: Yoga au Lever
 time: 07h00 à 08h30
 location: 'Central Park, NY'
-image: "/covers/events/morning-yoga.svg"
+image: /covers/events/morning-yoga.svg
 themes:
   - sante
   - prendre-soin
-excerpt: "Séance de yoga et méditation au lever du soleil dans Central Park."
+excerpt: Séance de yoga et méditation au lever du soleil dans Central Park.
 canonicalFormat: atelier
 mode: presentiel
 mascotPosture: neutral
@@ -58,8 +58,7 @@ relatedEvents:
     date: Dim 8 Mar · 16h00
     image: 'https://picsum.photos/seed/book/600/400'
     format: En ligne
-eventDate: "2026-04-05T07:00:00+02:00"
-eventEndDate: "2026-04-05T08:30:00+02:00"
+eventDate: '2026-04-05T07:00:00+02:00'
+eventEndDate: '2026-04-05T08:30:00+02:00'
 ---
-
 Commencez votre journée en douceur avec une séance de yoga et méditation au lever du soleil dans Central Park. Tous niveaux bienvenus.

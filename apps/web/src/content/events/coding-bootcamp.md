@@ -3,10 +3,10 @@ title: Atelier Intro à React
 eventDate: '2026-02-10T14:00:00'
 time: 14h00 à 18h00
 location: En ligne
-image: "/covers/events/coding-bootcamp.svg"
+image: /covers/events/coding-bootcamp.svg
 themes:
   - numerique
-excerpt: "Atelier pratique pour découvrir React : composants, state et props."
+excerpt: 'Atelier pratique pour découvrir React : composants, state et props.'
 canonicalFormat: atelier
 mode: en-ligne
 mascotPosture: pointing
@@ -60,5 +60,4 @@ relatedEvents:
     image: 'https://picsum.photos/seed/book/600/400'
     format: En ligne
 ---
-
 Atelier d'introduction à React pour débutants. Composants, state, props — les bases pour démarrer avec le framework.
