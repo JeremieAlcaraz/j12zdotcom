@@ -46,6 +46,7 @@ apps/web/public/musics/
 
 # Docker & Infrastructure
 logs/
+_logs/
 cloudflared/*.pem
 cloudflared/cert.pem
 *.log
