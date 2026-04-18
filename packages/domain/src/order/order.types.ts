@@ -11,11 +11,17 @@ export type OrderPaymentStatus = "paid" | "expired" | "failed"
  */
 export type Order = BaseEntity & {
   stripeSessionId: string
+  stripeEventId?: string
+  stripePaymentIntentId?: string
+  stripePriceId?: string
   customerEmail: string
+  buyerUserId?: string
   amountCents: number
   currency: string
   paymentStatus: OrderPaymentStatus
   productSlug?: string
+  offerPriceVersion?: number
+  productName?: string
 }
 
 /**
@@ -23,9 +29,15 @@ export type Order = BaseEntity & {
  */
 export type CreateOrderInput = {
   stripeSessionId: string
+  stripeEventId?: string
+  stripePaymentIntentId?: string
+  stripePriceId?: string
   customerEmail: string
+  buyerUserId?: string
   amountCents: number
   currency: string
   paymentStatus: OrderPaymentStatus
   productSlug?: string
+  offerPriceVersion?: number
+  productName?: string
 }

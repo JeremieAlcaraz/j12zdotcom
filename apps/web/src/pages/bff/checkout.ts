@@ -57,15 +57,17 @@ export const POST: APIRoute = async ({ request }) => {
 
   // Priorité au price versionné actif côté DB (workflow #273)
   let stripePriceIdFromDb: string | undefined
+  let activeOfferPriceVersion: number | undefined
   try {
     const db = await createClient()
-    const [rows] = await db.query<Array<{ stripe_price_id?: string | null }>>(
-      `SELECT stripe_price_id FROM offer_price_version
+    const [rows] = await db.query<Array<{ stripe_price_id?: string | null; version?: number }>>(
+      `SELECT stripe_price_id, version FROM offer_price_version
        WHERE offer_slug = $slug AND is_active = true
        LIMIT 1`,
       { slug }
     )
     stripePriceIdFromDb = rows?.[0]?.stripe_price_id ?? undefined
+    activeOfferPriceVersion = rows?.[0]?.version
   } catch (err) {
     console.warn("[checkout] failed to read active offer_price_version, fallback to template price", err)
   }
@@ -100,6 +102,8 @@ export const POST: APIRoute = async ({ request }) => {
         productName: product.name,
         productImageUrl: product.cover ?? "",
         downloadUrl: product.ctaUrl ?? "",
+        stripePriceId: stripePriceId ?? '',
+        offerPriceVersion: activeOfferPriceVersion ? String(activeOfferPriceVersion) : '',
       },
     })
 
