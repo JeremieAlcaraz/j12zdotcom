@@ -21,29 +21,22 @@ host:
   role: Organisateur
 excerpt: Apprends à planifier tes semaines avec clarté, sans surcharge ni culpabilité.
 ---
-## Pour qui
-- Personnes qui se sentent débordées malgré de longues to-do lists.
-- Entrepreneurs et freelances qui veulent un rythme soutenable.
-- Débutants en organisation qui cherchent une méthode douce.
+Planifier ne devrait pas être une source de stress. Dans cet atelier, on va construire un cadre de semaine plus respirable, pour avancer avec clarté sans te surcharger.
 
-## Ce que tu vas faire
-- Identifier tes priorités réelles au lieu de tout traiter comme urgent.
-- Construire une semaine réaliste avec marges et temps de récupération.
-- Créer un rituel simple de planification à répéter chaque semaine.
+## Est-ce pour toi ?
+- Tu as l’impression de courir après ta to-do list.
+- Tu veux un rythme soutenable, compatible avec ton énergie réelle.
+- Tu cherches une méthode douce, accessible même si tu débutes en organisation.
 
-## Ce que tu repars avec
-- Un cadre de planification doux, clair et actionnable.
-- Un template hebdomadaire prêt à l’emploi.
-- Des repères concrets pour éviter l’épuisement et rester régulier.
+## Ce qu'on va faire ensemble
+- Distinguer les vraies priorités des tâches secondaires.
+- Structurer une semaine réaliste avec des marges de respiration.
+- Mettre en place un rituel simple de planification hebdomadaire.
 
-## Infos pratiques
+## Les petites infos pratiques
 - **Date** : Jeudi 18 juin 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 
 ---
-Aucun outil obligatoire : la méthode fonctionne avec Notion, papier ou ton système actuel.
-
-Atelier participatif avec exercices courts pour adapter la méthode à ton rythme.
-
-Tu repars avec une vision plus calme de ta semaine et des prochaines actions claires.
+Aucun outil obligatoire : tu peux appliquer la méthode avec Notion, papier ou ton système actuel, en l’adaptant à ton rythme.

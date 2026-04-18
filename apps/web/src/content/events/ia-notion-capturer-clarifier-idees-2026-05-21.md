@@ -21,29 +21,22 @@ host:
   role: Organisateur
 excerpt: Transforme tes idées brutes en notes claires et directement actionnables avec IA + Notion.
 ---
-## Pour qui
-- Freelances et créateurs qui ont trop d’idées dispersées dans plusieurs outils.
-- Personnes qui capturent beaucoup mais trient rarement.
-- Débutants qui veulent un système simple, sans surcharge.
+Quand les idées s’accumulent, il devient difficile de savoir quoi garder, quoi prioriser et quoi faire ensuite. Cet atelier t’aide à créer un chemin simple entre capture d’idées, clarification et passage à l’action.
 
-## Ce que tu vas faire
-- Capturer rapidement une idée (voix, texte, lien) dans un point d’entrée unique.
-- Utiliser l’IA pour reformuler et clarifier sans perdre le sens.
-- Transformer chaque idée en prochaine action concrète dans Notion.
+## Est-ce pour toi ?
+- Tu notes beaucoup d’idées, mais elles restent dispersées.
+- Tu veux utiliser l’IA comme soutien, sans te perdre dans la technique.
+- Tu cherches une méthode adaptée aux débutants.
 
-## Ce que tu repars avec
-- Un mini workflow IA + Notion prêt à réutiliser dès la fin de l’atelier.
-- Une structure claire pour distinguer idée, note, action et projet.
-- Une routine légère pour éviter l’accumulation mentale.
+## Ce qu'on va faire ensemble
+- Centraliser tes idées dans un point d’entrée clair.
+- Utiliser l’IA pour reformuler et clarifier sans dénaturer ton intention.
+- Transformer chaque idée utile en action concrète dans Notion.
 
-## Infos pratiques
+## Les petites infos pratiques
 - **Date** : Jeudi 21 mai 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 
 ---
-Aucun prérequis technique : tu viens avec ton Notion actuel, même s’il est en désordre.
-
-Atelier guidé, concret et progressif, avec un rythme adapté aux débutants.
-
-Tu repars avec plus de clarté mentale et un système simple à maintenir au quotidien.
+Aucun prérequis technique : tu peux venir avec un Notion encore imparfait, on construit ensemble une méthode simple et progressive.

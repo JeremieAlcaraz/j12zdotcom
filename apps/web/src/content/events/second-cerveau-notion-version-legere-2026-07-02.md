@@ -21,29 +21,22 @@ host:
   role: Organisateur
 excerpt: Crée un second cerveau Notion simple et léger pour capturer, organiser et retrouver l’essentiel.
 ---
-## Pour qui
-- Personnes qui veulent un second cerveau sans usine à gaz.
-- Créateurs et freelances qui jonglent entre idées, notes et projets.
-- Utilisateurs Notion qui veulent repartir sur une base saine.
+Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couche de complexité. Cet atelier te propose une version légère du second cerveau, pensée pour rester simple à utiliser au quotidien.
 
-## Ce que tu vas faire
-- Définir les 3 espaces minimum d’un second cerveau léger.
-- Relier capture, tri et action avec un flux simple et cohérent.
-- Mettre en place une revue hebdomadaire en moins de 20 minutes.
+## Est-ce pour toi ?
+- Tu veux un système Notion utile sans usine à gaz.
+- Tu jongles entre idées, notes et projets sans fil conducteur clair.
+- Tu veux repartir sur une base saine, même en niveau débutant.
 
-## Ce que tu repars avec
-- Une architecture Notion minimale, claire et durable.
-- Un système de capture et de tri directement réutilisable.
-- Une routine de maintenance pour garder ton espace vivant.
+## Ce qu'on va faire ensemble
+- Définir les espaces essentiels d’un second cerveau léger.
+- Relier capture, tri et action avec un flux cohérent.
+- Poser une routine hebdomadaire courte pour garder ton système vivant.
 
-## Infos pratiques
+## Les petites infos pratiques
 - **Date** : Jeudi 2 juillet 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 
 ---
-Pas besoin d’avoir un Notion parfait : on construit une version légère, étape par étape.
-
-Atelier pratique avec démonstration et adaptation à des cas réels.
-
-Tu repars avec un système simple qui soutient ton quotidien au lieu de l’alourdir.
+Tu n’as pas besoin d’un Notion parfait pour participer : on avance étape par étape avec une approche simple, concrète et adaptée à ton rythme.

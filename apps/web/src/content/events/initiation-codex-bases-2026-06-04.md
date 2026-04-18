@@ -21,29 +21,24 @@ host:
   role: Organisateur
 excerpt: Comprends les bases de Codex pour bien démarrer, sans jargon ni surcharge technique.
 ---
-## Pour qui
-- Débutants curieux de comprendre Codex sans entrer dans du code avancé.
-- Indépendants qui veulent gagner du temps sur des tâches répétitives.
-- Personnes qui testent l’IA mais manquent d’une méthode claire.
+Cette masterclass est pensée pour te donner des repères simples sur Codex, sans jargon inutile. L’idée est de comprendre les bases utiles pour ton quotidien, même si tu n’as pas de profil technique.
 
-## Ce que tu vas faire
-- Comprendre à quoi sert Codex et dans quels cas l’utiliser.
-- Structurer de bons prompts pour obtenir des résultats utiles.
-- Mettre en place un mini flux reproductible pour ton quotidien.
+## Est-ce pour toi ?
+- Tu débutes et tu veux comprendre Codex dans un cadre clair.
+- Tu utilises déjà l’IA, mais sans méthode stable.
+- Tu veux savoir ce qui est accessible à ton niveau aujourd’hui.
 
-## Ce que tu repars avec
-- Une base solide pour utiliser Codex avec confiance.
-- Une méthode simple pour tester, ajuster et améliorer tes prompts.
-- Une checklist de démarrage pour continuer après la session.
+## Ce qu’on va explorer
+- Les cas d’usage concrets où Codex peut vraiment t’aider.
+- Les principes d’un bon prompt pour obtenir des réponses utiles.
+- Une manière simple de tester et d’améliorer tes essais dans la durée.
 
-## Infos pratiques
+## Les petites infos pratiques
 - **Date** : Jeudi 4 juin 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 
 ---
-Aucun prérequis technique : on avance pas à pas, avec des exemples concrets.
+Niveau conseillé : débutant à intermédiaire. Tu n’as pas besoin d’être développeur, mais tu gagneras en confort si tu es prêt à expérimenter pas à pas pendant la session.
 
-Masterclass pensée pour te donner des repères clairs et directement applicables.
-
-Tu repars avec plus d’autonomie pour utiliser l’IA de manière sereine et utile.
+L’objectif est que tu ressortes avec une compréhension claire de ce que Codex peut t’apporter, et de la bonne façon de commencer sans te disperser.
