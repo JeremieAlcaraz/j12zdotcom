@@ -13,7 +13,7 @@ export const prerender = false
 
 import type { APIRoute } from "astro"
 import { getEntry } from "astro:content"
-import { createRepositories } from "@jeremie/db"
+import { createClient, createRepositories } from "@jeremie/db"
 import { stripe } from "@features/shop/lib/stripe"
 
 export const POST: APIRoute = async ({ request }) => {
@@ -51,9 +51,26 @@ export const POST: APIRoute = async ({ request }) => {
   const stripePriceIdTemplate = offer?.data.stripePriceId
 
   // Résout le price_id depuis les variables d'environnement si c'est un placeholder
-  const stripePriceId = stripePriceIdTemplate?.startsWith("STRIPE_")
+  const stripePriceIdFromTemplate = stripePriceIdTemplate?.startsWith("STRIPE_")
     ? (import.meta.env[stripePriceIdTemplate] as string | undefined)
     : stripePriceIdTemplate
+
+  // Priorité au price versionné actif côté DB (workflow #273)
+  let stripePriceIdFromDb: string | undefined
+  try {
+    const db = await createClient()
+    const [rows] = await db.query<Array<{ stripe_price_id?: string | null }>>(
+      `SELECT stripe_price_id FROM offer_price_version
+       WHERE offer_slug = $slug AND is_active = true
+       LIMIT 1`,
+      { slug }
+    )
+    stripePriceIdFromDb = rows?.[0]?.stripe_price_id ?? undefined
+  } catch (err) {
+    console.warn("[checkout] failed to read active offer_price_version, fallback to template price", err)
+  }
+
+  const stripePriceId = stripePriceIdFromDb ?? stripePriceIdFromTemplate
 
   try {
     const session = await stripe.checkout.sessions.create({
