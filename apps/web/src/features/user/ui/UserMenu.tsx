@@ -32,11 +32,12 @@ interface UserMenuProps {
 
 // Composant interne : DropdownMenuItem
 interface DropdownMenuItemProps {
-  icon: React.ReactNode
+  icon?: React.ReactNode
   label: React.ReactNode
   onClick: () => void
   variant?: 'default' | 'danger'
   highlight?: boolean
+  hideIconBg?: boolean
 }
 
 function DropdownMenuItem({
@@ -45,6 +46,7 @@ function DropdownMenuItem({
   onClick,
   variant = 'default',
   highlight = false,
+  hideIconBg = false,
 }: DropdownMenuItemProps) {
   const baseStyles =
     'flex items-center gap-2 w-full px-3 py-2 text-xs font-semibold rounded-xl transition-all duration-200 group'
@@ -65,7 +67,13 @@ function DropdownMenuItem({
 
   return (
     <button onClick={onClick} className={`${baseStyles} ${variantStyles[variant]}`}>
-      <span className={`rounded-lg p-1.5 transition-colors ${iconBgStyles}`}>{icon}</span>
+      {icon && (
+        <span
+          className={hideIconBg ? 'flex items-center justify-center' : `rounded-lg p-1.5 transition-colors ${iconBgStyles}`}
+        >
+          {icon}
+        </span>
+      )}
       {label}
     </button>
   )
@@ -230,14 +238,15 @@ export default function UserMenu({
             <>
               <div className="bg-base-300 mx-1.5 my-0.5 h-px" />
               <DropdownMenuItem
-                icon={<img src="/love-coin.svg" alt="Love coin" className="h-3.5 w-3.5" />}
                 label={
                   <span className="flex items-center gap-1.5">
-                    <span>100</span>
-                    <span>→</span>
-                    <img src="/pink-ticket-event.svg" alt="Event ticket" className="h-3.5 w-3.5" />
+                    <span>Échanger 100</span>
+                    <img src="/love-coin.svg" alt="Love coin" className="h-4 w-4" />
+                    <span>contre</span>
+                    <img src="/pink-ticket-event.svg" alt="Event ticket" className="h-4 w-4" />
                   </span>
                 }
+                hideIconBg={true}
                 onClick={async () => {
                   setIsOpen(false)
                   try {
