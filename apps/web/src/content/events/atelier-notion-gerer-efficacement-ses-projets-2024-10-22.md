@@ -1,7 +1,7 @@
 ---
 title: Gérer ses Projets avec Notion
-eventDate: '2024-10-01T13:00:00+02:00'
-eventEndDate: '2024-10-01T14:00:00+02:00'
+eventDate: '2024-10-22T13:00:00+02:00'
+eventEndDate: '2024-10-22T14:00:00+02:00'
 time: 13h à 14h CEST
 location: En ligne
 image: /covers/events/atelier-notion-gerer-efficacement-ses-projets-2024-10-22.svg
@@ -33,7 +33,7 @@ excerpt: "\U0001F4CD Vous débutez dans la gestion de projet et cherchez un moye
 
 ## Infos pratiques
 
-- **Date** : 31/10/2024
+- **Date** : 22/10/2024
 - **Durée** : 1h
 - **Lieu** : En ligne · **Prix** : Gratuit
 
