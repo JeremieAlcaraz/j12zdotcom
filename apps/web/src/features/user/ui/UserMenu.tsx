@@ -33,7 +33,7 @@ interface UserMenuProps {
 // Composant interne : DropdownMenuItem
 interface DropdownMenuItemProps {
   icon: React.ReactNode
-  label: string
+  label: React.ReactNode
   onClick: () => void
   variant?: 'default' | 'danger'
   highlight?: boolean
@@ -230,8 +230,14 @@ export default function UserMenu({
             <>
               <div className="bg-base-300 mx-1.5 my-0.5 h-px" />
               <DropdownMenuItem
-                icon={<Coins size={14} />}
-                label="Échanger 100 coins → 1 ticket"
+                icon={<img src="/love-coin.svg" alt="Love coin" className="h-3.5 w-3.5" />}
+                label={
+                  <span className="flex items-center gap-1.5">
+                    <span>100</span>
+                    <span>→</span>
+                    <img src="/pink-ticket-event.svg" alt="Event ticket" className="h-3.5 w-3.5" />
+                  </span>
+                }
                 onClick={async () => {
                   setIsOpen(false)
                   try {
