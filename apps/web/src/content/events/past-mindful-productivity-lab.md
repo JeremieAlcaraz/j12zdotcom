@@ -2,7 +2,7 @@
 title: Mindful Productivity Lab
 eventDate: '2026-01-03T10:00:00'
 time: 10h00 à 12h00
-location: 'Toulouse, FR'
+location: En ligne
 image: /covers/events/past-mindful-productivity-lab.svg
 themes:
   - productivite

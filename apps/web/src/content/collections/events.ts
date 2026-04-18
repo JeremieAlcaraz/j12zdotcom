@@ -4,7 +4,8 @@ import { THEMES, FORMATS, MODES, STATUSES, MASCOT_POSTURES } from '../model'
 
 export const eventsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events' }),
-  schema: z.object({
+  schema: z
+    .object({
     title: z.string().max(35, 'Le titre cover ne doit pas dépasser 35 caractères.'),
     time: z.string().optional(),
     location: z.string(),
@@ -61,5 +62,14 @@ export const eventsCollection = defineCollection({
         })
       )
       .optional(),
-  }),
+  })
+    .superRefine((data, ctx) => {
+      if (data.mode === 'en-ligne' && data.location !== 'En ligne') {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['location'],
+          message: "Pour `mode: en-ligne`, `location` doit être exactement `En ligne`.",
+        })
+      }
+    }),
 })

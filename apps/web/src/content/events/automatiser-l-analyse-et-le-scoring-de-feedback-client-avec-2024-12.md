@@ -3,7 +3,7 @@ title: Scoring Feedback Client avec l'IA
 eventDate: '2024-12-21T11:00:00+01:00'
 eventEndDate: '2024-12-21T12:00:00+01:00'
 time: 11h à 12h CET
-location: Google Meet
+location: En ligne
 image: >-
   /covers/events/automatiser-l-analyse-et-le-scoring-de-feedback-client-avec-2024-12.svg
 themes:
@@ -11,6 +11,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

@@ -3,7 +3,7 @@ title: Capturer ses Idées avec l'IA
 eventDate: '2025-01-11T11:00:00+01:00'
 eventEndDate: '2025-01-11T12:00:00+01:00'
 time: 11h à 12h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/capturer-rapidement-categoriser-avec-l-ia-ses-idees-2025-01.svg
 themes:
   - ai
@@ -12,6 +12,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

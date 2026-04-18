@@ -3,13 +3,14 @@ title: Automatisation avec n8n
 eventDate: '2025-02-01T11:00:00+01:00'
 eventEndDate: '2025-02-01T12:00:00+01:00'
 time: 11h à 12h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/decouvre-le-potentiel-de-l-automatisation-avec-n8n-lire-la.svg
 themes:
   - automatisation
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

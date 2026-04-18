@@ -3,13 +3,14 @@ title: Gérer ses Projets avec Notion
 eventDate: '2024-10-01T13:00:00+02:00'
 eventEndDate: '2024-10-01T14:00:00+02:00'
 time: 13h à 14h CEST
-location: Zoom
+location: En ligne
 image: /covers/events/atelier-notion-gerer-efficacement-ses-projets-2024-10-01.svg
 themes:
   - organisation
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

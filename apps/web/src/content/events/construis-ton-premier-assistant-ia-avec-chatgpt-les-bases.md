@@ -3,13 +3,14 @@ title: Débuter avec ChatGPT
 eventDate: '2025-01-25T11:00:00+01:00'
 eventEndDate: '2025-01-25T12:00:00+01:00'
 time: 11h à 12h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/construis-ton-premier-assistant-ia-avec-chatgpt-les-bases.svg
 themes:
   - notion
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

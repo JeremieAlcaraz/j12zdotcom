@@ -3,13 +3,14 @@ title: 'Freelance : Gérer ses Projets'
 eventDate: '2024-12-17T14:00:00+01:00'
 eventEndDate: '2024-12-17T15:00:00+01:00'
 time: 14h à 15h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/atelier-notion-gerer-efficacement-ses-projets-lorsqu-on-est.svg
 themes:
   - organisation
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

@@ -3,13 +3,14 @@ title: Structurer son Emploi du Temps
 eventDate: '2024-11-26T14:00:00+01:00'
 eventEndDate: '2024-11-26T15:00:00+01:00'
 time: 14h à 15h CET
-location: Zoom
+location: En ligne
 image: /covers/events/atelier-notion-structurer-son-emploi-du-temps-2024-11.svg
 themes:
   - organisation
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

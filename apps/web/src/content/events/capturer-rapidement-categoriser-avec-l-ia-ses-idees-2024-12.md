@@ -3,7 +3,7 @@ title: Capturer ses Idées avec l'IA
 eventDate: '2024-12-14T11:00:00+01:00'
 eventEndDate: '2024-12-14T12:00:00+01:00'
 time: 11h à 12h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/capturer-rapidement-categoriser-avec-l-ia-ses-idees-2024-12.svg
 themes:
   - automatisation
@@ -12,6 +12,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

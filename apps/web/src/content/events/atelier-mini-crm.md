@@ -3,7 +3,7 @@ title: Atelier Mini-CRM
 eventDate: '2025-01-21T14:00:00+01:00'
 eventEndDate: '2025-01-21T15:00:00+01:00'
 time: 14h à 15h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/atelier-mini-crm.svg
 themes:
   - notion

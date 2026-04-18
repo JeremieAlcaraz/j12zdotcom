@@ -3,7 +3,7 @@ title: Automatiser ses Réels avec l'IA
 eventDate: '2024-11-23T11:00:00+01:00'
 eventEndDate: '2024-11-23T12:00:00+01:00'
 time: 11h à 12h CET
-location: Zoom
+location: En ligne
 image: /covers/events/atelier-automatisation-ia-automatise-la-creation-de-reels.svg
 themes:
   - automatisation
@@ -11,6 +11,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

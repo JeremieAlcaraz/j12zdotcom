@@ -3,7 +3,7 @@ title: DMs LinkedIn depuis Notion
 eventDate: '2025-01-18T11:00:00+01:00'
 eventEndDate: '2025-01-18T12:00:00+01:00'
 time: 11h à 12h CET
-location: Google Meet
+location: En ligne
 image: >-
   /covers/events/automatiser-la-redaction-de-dms-linkedin-depuis-notion-2025-01.svg
 themes:
@@ -12,6 +12,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

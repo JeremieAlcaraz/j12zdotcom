@@ -102,7 +102,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ delay: index * 0.07, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="flex-none w-[85vw] sm:w-[400px] snap-center first:pl-4 last:pr-4"
+              className="flex-none w-[85vw] sm:w-[400px] snap-center"
               onMouseEnter={() => dispatchCatMessage(pickCatMessage(event.id), 4000)}
               onMouseLeave={() => clearCatMessage()}
             >

@@ -3,13 +3,14 @@ title: 2nd Cerveau Notion avec P.A.R.A.
 eventDate: '2024-11-19T14:00:00+01:00'
 eventEndDate: '2024-11-19T15:00:00+01:00'
 time: 14h à 15h CET
-location: Zoom
+location: En ligne
 image: /covers/events/creer-un-2nd-cerveau-sur-notion-avec-p-a-r-a-2024-11.svg
 themes:
   - organisation
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

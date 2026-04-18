@@ -3,7 +3,7 @@ title: Notion Propre pour les Fêtes
 eventDate: '2024-12-10T14:00:00+01:00'
 eventEndDate: '2024-12-10T14:30:00+01:00'
 time: 14h à 14h30 CET
-location: Google Meet
+location: En ligne
 image: /covers/events/ton-notion-tout-beau-tout-propre-pour-les-fetes.svg
 themes:
   - notion
@@ -11,6 +11,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

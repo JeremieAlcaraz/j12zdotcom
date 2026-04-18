@@ -24,10 +24,10 @@ export default function EventCard({ id, title, eventDate, location, image, categ
         whileHover={{ scale: 1.018, y: -6 }}
         whileTap={{ scale: 0.995 }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-        className="group relative h-full flex flex-col overflow-hidden rounded-[32px] border border-[var(--card-border)] soft-shadow hover:shadow-[var(--card-shadow-xl)] transition-all duration-300"
+        className="group relative aspect-[2/3] h-auto grid grid-rows-2 overflow-hidden rounded-[32px] border border-[var(--card-border)] soft-shadow hover:shadow-[var(--card-shadow-xl)] transition-all duration-300"
         style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
       >
-        <div className="relative overflow-hidden aspect-[4/3]">
+        <div className="relative h-full overflow-hidden">
           <motion.img
             src={imageSrc}
             alt={title}
@@ -58,7 +58,7 @@ export default function EventCard({ id, title, eventDate, location, image, categ
           )}
         </div>
 
-        <div className="flex flex-1 flex-col p-6">
+        <div className="flex h-full min-h-0 flex-col p-6">
           <div
             className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider"
             style={{ color: 'var(--ds-primary)' }}
@@ -68,20 +68,22 @@ export default function EventCard({ id, title, eventDate, location, image, categ
           </div>
 
           <h3
-            className="mb-2 text-xl font-bold leading-tight font-display transition-colors line-clamp-2"
+            className="mb-2 min-h-[3.5rem] text-xl font-bold leading-tight font-display transition-colors line-clamp-2"
             style={{ color: 'var(--ds-text)' }}
           >
             {truncatedTitle}
           </h3>
 
-          {excerpt && (
-            <p
-              className="text-sm leading-relaxed line-clamp-2"
-              style={{ color: 'var(--card-text-muted)' }}
-            >
-              {excerpt}
-            </p>
-          )}
+          <div className="min-h-[3.25rem]">
+            {excerpt && (
+              <p
+                className="text-sm leading-relaxed line-clamp-2"
+                style={{ color: 'var(--card-text-muted)' }}
+              >
+                {excerpt}
+              </p>
+            )}
+          </div>
 
           <div className="mt-auto pt-4">
             <div className="flex items-center justify-between mb-4">

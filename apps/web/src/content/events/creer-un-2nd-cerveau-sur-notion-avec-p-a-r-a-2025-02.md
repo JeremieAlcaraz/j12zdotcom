@@ -3,7 +3,7 @@ title: 2nd Cerveau Notion avec P.A.R.A.
 eventDate: '2025-02-04T14:00:00+01:00'
 eventEndDate: '2025-02-04T15:00:00+01:00'
 time: 14h à 15h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/creer-un-2nd-cerveau-sur-notion-avec-p-a-r-a-2025-02.svg
 themes:
   - notion
@@ -11,6 +11,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

@@ -3,13 +3,14 @@ title: n8n pour Débutants
 eventDate: '2025-02-08T11:00:00+01:00'
 eventEndDate: '2025-02-08T12:00:00+01:00'
 time: 11h à 12h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/n8n-pour-debutants-apprends-les-bases-en-1h-chrono.svg
 themes:
   - notion
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

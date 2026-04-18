@@ -3,7 +3,7 @@ title: 'H-IA-loween : Notion & IA'
 eventDate: '2024-10-29T14:00:00+01:00'
 eventEndDate: '2024-10-29T15:00:00+01:00'
 time: 14h à 15h CET
-location: Zoom
+location: En ligne
 image: /covers/events/h-ia-loween-liberons-les-fantomes-de-ta-productivite-avec.svg
 themes:
   - organisation
@@ -11,6 +11,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:

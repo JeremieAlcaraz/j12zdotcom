@@ -3,7 +3,7 @@ title: Structurer son Emploi du Temps
 eventDate: '2025-01-14T14:00:00+01:00'
 eventEndDate: '2025-01-14T15:00:00+01:00'
 time: 14h à 15h CET
-location: Google Meet
+location: En ligne
 image: /covers/events/atelier-notion-structurer-son-emploi-du-temps-2025-01.svg
 themes:
   - organisation
@@ -11,6 +11,7 @@ themes:
 canonicalFormat: atelier
 mode: en-ligne
 status: past
+mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false
 host:
