@@ -29,7 +29,7 @@ Quand les idées s’accumulent, il devient difficile de savoir quoi garder, quo
 - Tu cherches une méthode adaptée aux débutants.
 
 ## Ce qu'on va faire ensemble
-- Centraliser tes idées dans un point d’entrée clair.
+- Centraliser tes idées dans un point d’entrée unique et simple.
 - Utiliser l’IA pour reformuler et clarifier sans dénaturer ton intention.
 - Transformer chaque idée utile en action concrète dans Notion.
 

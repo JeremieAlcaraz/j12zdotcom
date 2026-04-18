@@ -29,7 +29,7 @@ Planifier ne devrait pas être une source de stress. Dans cet atelier, on va con
 - Tu cherches une méthode douce, accessible même si tu débutes en organisation.
 
 ## Ce qu'on va faire ensemble
-- Distinguer les vraies priorités des tâches secondaires.
+- Distinguer les priorités réalistes des tâches secondaires.
 - Structurer une semaine réaliste avec des marges de respiration.
 - Mettre en place un rituel simple de planification hebdomadaire.
 

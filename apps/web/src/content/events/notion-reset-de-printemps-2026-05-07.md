@@ -21,7 +21,7 @@ host:
   role: Organisateur
 excerpt: Repars avec un espace Notion simplifié, trié et prêt à l’usage quotidien.
 ---
-Ton espace Notion s’est peut-être rempli petit à petit, jusqu’à devenir lourd à utiliser. Pendant cet atelier, on va revenir à l’essentiel pour retrouver un système simple, clair et agréable à maintenir.
+Ton espace Notion s’est peut-être rempli petit à petit, jusqu’à devenir moins agréable à utiliser. Pendant cet atelier, on va revenir à l’essentiel pour retrouver un système simple, clair et agréable à maintenir.
 
 ## Est-ce pour toi ?
 - Tu débutes sur Notion et tu veux repartir sur une base saine.

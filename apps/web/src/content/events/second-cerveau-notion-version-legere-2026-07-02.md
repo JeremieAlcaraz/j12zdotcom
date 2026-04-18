@@ -39,4 +39,4 @@ Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couch
 - **Lieu** : En ligne (lien envoyé après inscription)
 
 ---
-Tu n’as pas besoin d’un Notion parfait pour participer : on avance étape par étape avec une approche simple, concrète et adaptée à ton rythme.
+Tu n’as pas besoin d’un Notion parfait, même si ton espace actuel est en vrac : on avance étape par étape avec une approche simple, concrète et adaptée à ton rythme.
