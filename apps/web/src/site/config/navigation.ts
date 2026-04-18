@@ -27,7 +27,7 @@ export const defaultLinks: NavLink[] = [
     label: 'Blog ✦',
     icon: 'bookmark',
     tooltip: blogEnabled
-      ? "Le blog éditorial — Douceur & Code 🌸"
+      ? "Le petit blog - où l'on parle organisation & productivité douce 🌸"
       : "Blog bientôt disponible 🌸",
     disabled: !blogEnabled,
   },
