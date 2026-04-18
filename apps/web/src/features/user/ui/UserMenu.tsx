@@ -90,6 +90,8 @@ export default function UserMenu({
   onRedeem,
 }: UserMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [isRedeemConfirmOpen, setIsRedeemConfirmOpen] = useState(false)
+  const [isRedeeming, setIsRedeeming] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
   // Close dropdown when clicking outside
@@ -110,6 +112,10 @@ export default function UserMenu({
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        if (isRedeemConfirmOpen) {
+          setIsRedeemConfirmOpen(false)
+          return
+        }
         setIsOpen(false)
       }
     }
@@ -118,9 +124,31 @@ export default function UserMenu({
     return () => {
       document.removeEventListener('keydown', handleEscape)
     }
-  }, [])
+  }, [isRedeemConfirmOpen])
 
   const toggleMenu = () => setIsOpen(!isOpen)
+
+  const executeRedeem = async () => {
+    setIsRedeeming(true)
+    try {
+      const res = await fetch('/api/me/coins/redeem', {
+        method: 'POST',
+        credentials: 'include',
+      })
+      const data = (await res.json()) as { success: boolean; data?: { coinBalance?: number }; error?: string }
+      if (data.success && data.data?.coinBalance !== undefined) {
+        toast.success('✨ 1 ticket gagné ! Tu as échangé 100 Love Coins.')
+        onRedeem?.(data.data.coinBalance)
+      } else {
+        toast.error(data.error ?? "Échec de l'échange")
+      }
+    } catch {
+      toast.error("Erreur lors de l'échange")
+    } finally {
+      setIsRedeeming(false)
+      setIsRedeemConfirmOpen(false)
+    }
+  }
 
   // Menu items par défaut si non fournis
   const defaultMenuItems: MenuItem[] = [
@@ -247,23 +275,9 @@ export default function UserMenu({
                   </span>
                 }
                 hideIconBg={true}
-                onClick={async () => {
+                onClick={() => {
                   setIsOpen(false)
-                  try {
-                    const res = await fetch('/api/me/coins/redeem', {
-                      method: 'POST',
-                      credentials: 'include',
-                    })
-                    const data = (await res.json()) as { success: boolean; data?: { coinBalance?: number }; error?: string }
-                    if (data.success && data.data?.coinBalance !== undefined) {
-                      toast.success('✨ 1 ticket gagné ! Tu as échangé 100 Love Coins.')
-                      onRedeem(data.data.coinBalance)
-                    } else {
-                      toast.error(data.error ?? 'Échec de l\'échange')
-                    }
-                  } catch {
-                    toast.error('Erreur lors de l\'échange')
-                  }
+                  setIsRedeemConfirmOpen(true)
                 }}
                 variant="default"
                 highlight={false}
@@ -284,6 +298,41 @@ export default function UserMenu({
           />
         </div>
       </div>
+
+      {isRedeemConfirmOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center">
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/35 backdrop-blur-[1px]"
+            aria-label="Fermer"
+            onClick={() => setIsRedeemConfirmOpen(false)}
+          />
+          <div className="relative w-[min(92vw,420px)] rounded-2xl border border-base-300/70 bg-base-100 p-5 shadow-2xl">
+            <h3 className="text-base font-bold text-base-content">Confirmer l'échange ?</h3>
+            <p className="mt-2 text-sm text-base-content/70">
+              Tu vas échanger <strong>100 Love Coins</strong> contre <strong>1 ticket événement</strong>.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                className="rounded-xl border border-base-300 px-4 py-2 text-sm font-semibold text-base-content/70 hover:bg-base-200"
+                onClick={() => setIsRedeemConfirmOpen(false)}
+                disabled={isRedeeming}
+              >
+                Non
+              </button>
+              <button
+                type="button"
+                className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-content hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                onClick={executeRedeem}
+                disabled={isRedeeming}
+              >
+                {isRedeeming ? 'Échange...' : 'Oui'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
