@@ -18,6 +18,7 @@
     "covers:sync": "rm -rf ~/code/j12zdotcom/dev/apps/web/public/covers/events && pnpm --dir ~/Development/_programmation/tries/2026-03-21-event-cover-generator run covers:generate -- --source ~/code/j12zdotcom/dev/apps/web/src/content/events --out ~/code/j12zdotcom/dev/apps/web/public/covers/events --formats og,card",
     "audit:content-taxonomy": "node scripts/audit-content-taxonomy.mjs",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
+    "backfill:offers": "bun run scripts/backfill-offer-catalog.ts",
     "watch:content": "bun run scripts/content-watcher.ts",
     "build": "astro check && astro build",
     "build:prod": "pnpm run clean && pnpm run build",
