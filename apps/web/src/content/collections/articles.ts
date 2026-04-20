@@ -14,8 +14,9 @@ export const articleCollection = defineCollection({
     author: z.string().default('Admin'),
     // Canonical — obligatoires depuis T16
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
-    status: z.enum(STATUSES),
-    // Canonical editorial status (new). Keep legacy `status` for compatibility.
+    // Legacy combined status (deprecated, optional during migration)
+    status: z.enum(STATUSES).optional(),
+    // Canonical editorial status
     editorialStatus: z.enum(EDITORIAL_STATUSES).optional(),
     publishedAt: z.date().optional(),
     excerpt: z.string().optional(),

@@ -4,10 +4,8 @@ const ContentKindSchema = z.enum(["article", "offer", "event"])
 const EditorialStatusSchema = z.enum(["dev", "draft", "review", "published"])
 const LifecycleStatusSchema = z.enum(["upcoming", "past", "archived", "active"])
 
-// Legacy status (compat) — will be phased out after editorial/lifecycle migration.
-const ContentStatusSchema = z.enum(["draft", "published", "archived", "upcoming", "past"])
-const ArticleOfferStatusSchema = z.enum(["draft", "published", "archived"])
-const EventStatusSchema = z.enum(["draft", "upcoming", "past", "archived"])
+// Legacy status (compat, deprecated) — will be removed after full migration.
+const LegacyStatusSchema = z.enum(["draft", "published", "archived", "upcoming", "past"])
 
 const DateValueSchema = z.coerce.date()
 
@@ -18,8 +16,8 @@ const ContentBaseSchema = z.object({
   title: z.string().min(1, "title is required"),
   excerpt: z.string().optional(),
   themes: z.array(z.string()).default([]),
-  // Legacy combined status (compat)
-  status: ContentStatusSchema.default("draft"),
+  // Legacy combined status (compat, deprecated)
+  status: LegacyStatusSchema.optional(),
 
   // Canonical split status model
   editorialStatus: EditorialStatusSchema.optional(),
@@ -56,17 +54,14 @@ const ContentBaseSchema = z.object({
 
 export const ArticleContentSchema = ContentBaseSchema.extend({
   kind: z.literal("article"),
-  status: ArticleOfferStatusSchema.default("draft"),
 })
 
 export const OfferContentSchema = ContentBaseSchema.extend({
   kind: z.literal("offer"),
-  status: ArticleOfferStatusSchema.default("draft"),
 })
 
 export const EventContentSchema = ContentBaseSchema.extend({
   kind: z.literal("event"),
-  status: EventStatusSchema.default("upcoming"),
 }).superRefine((value, ctx) => {
   if (value.eventEndAt && !value.eventStartAt) {
     ctx.addIssue({

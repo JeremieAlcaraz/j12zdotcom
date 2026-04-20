@@ -30,8 +30,9 @@ export const offerCollection = defineCollection({
     // Canonical — obligatoires depuis T16
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
     offerType: z.enum(OFFER_TYPES),
-    status: z.enum(STATUSES),
-    // Canonical split status model (new)
+    // Legacy combined status (deprecated, optional during migration)
+    status: z.enum(STATUSES).optional(),
+    // Canonical split status model
     editorialStatus: z.enum(EDITORIAL_STATUSES).optional(),
     lifecycleStatus: z.enum(OFFER_LIFECYCLE_STATUSES).optional(),
     excerpt: z.string().optional(),

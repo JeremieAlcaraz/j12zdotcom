@@ -58,7 +58,7 @@ export const OFFER_TYPES = [
   'ticket',
 ] as const
 
-// Legacy combined status enum (compat) — used by existing frontmatters.
+// Legacy combined status enum (compat, deprecated) — remove after full migration.
 export const STATUSES = ['draft', 'published', 'archived', 'upcoming', 'past'] as const
 
 // Canonical split status model
@@ -100,6 +100,7 @@ export type Format = (typeof FORMATS)[number]
 export type Level = (typeof LEVELS)[number]
 export type Mode = (typeof MODES)[number]
 export type OfferType = (typeof OFFER_TYPES)[number]
+/** @deprecated Legacy combined status. Use EditorialStatus/EventLifecycleStatus/OfferLifecycleStatus. */
 export type Status = (typeof STATUSES)[number]
 export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number]
 export type EventLifecycleStatus = (typeof EVENT_LIFECYCLE_STATUSES)[number]

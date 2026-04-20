@@ -14,8 +14,9 @@ export const eventsCollection = defineCollection({
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
     canonicalFormat: z.enum(FORMATS),
     mode: z.enum(MODES),
-    status: z.enum(STATUSES),
-    // Canonical split status model (new)
+    // Legacy combined status (deprecated, optional during migration)
+    status: z.enum(STATUSES).optional(),
+    // Canonical split status model
     editorialStatus: z.enum(EDITORIAL_STATUSES).optional(),
     lifecycleStatus: z.enum(EVENT_LIFECYCLE_STATUSES).optional(),
     // Cover metadata — pipeline générateur SVG
