@@ -11,8 +11,22 @@
  */
 
 // Content domain (read model)
-export type { ContentRecord, ContentKind, ContentStatus, UpsertContentInput } from "./content"
-export { ContentUpsertSchema, ArticleContentSchema, OfferContentSchema, EventContentSchema } from "./content"
+export type {
+  ContentRecord,
+  ContentKind,
+  ContentStatus,
+  EditorialStatus,
+  LifecycleStatus,
+  UpsertContentInput,
+} from "./content"
+export {
+  ContentUpsertSchema,
+  ArticleContentSchema,
+  OfferContentSchema,
+  EventContentSchema,
+  EditorialStatusSchema,
+  LifecycleStatusSchema,
+} from "./content"
 
 // User domain
 export type { User, CreateUserInput, UpdateUserInput, UserRepository } from "./user"

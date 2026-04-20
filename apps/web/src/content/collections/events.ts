@@ -1,6 +1,6 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
-import { THEMES, FORMATS, MODES, STATUSES, MASCOT_POSTURES } from '../model'
+import { THEMES, FORMATS, MODES, STATUSES, MASCOT_POSTURES, EDITORIAL_STATUSES, EVENT_LIFECYCLE_STATUSES } from '../model'
 
 export const eventsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events' }),
@@ -15,6 +15,9 @@ export const eventsCollection = defineCollection({
     canonicalFormat: z.enum(FORMATS),
     mode: z.enum(MODES),
     status: z.enum(STATUSES),
+    // Canonical split status model (new)
+    editorialStatus: z.enum(EDITORIAL_STATUSES).default('draft'),
+    lifecycleStatus: z.enum(EVENT_LIFECYCLE_STATUSES).optional(),
     // Cover metadata — pipeline générateur SVG
     mascotPosture: z.enum(MASCOT_POSTURES),
     coverStyle: z.literal('event-hero-v1').optional(),

@@ -10,6 +10,9 @@ export type ContentKind = 'article' | 'offer' | 'event'
 
 export type ContentStatus = 'draft' | 'published' | 'archived' | 'upcoming' | 'past'
 
+export type EditorialStatus = 'dev' | 'draft' | 'review' | 'published'
+export type LifecycleStatus = 'upcoming' | 'past' | 'archived' | 'active'
+
 export type ContentSource = 'astro' | 'notion' | 'admin' | string
 
 export type ContentRecord = {
@@ -21,7 +24,12 @@ export type ContentRecord = {
   title: string
   excerpt: string | undefined
   themes: string[]
+  // Legacy combined status (compat)
   status: ContentStatus
+
+  // Canonical split status model
+  editorialStatus?: EditorialStatus | undefined
+  lifecycleStatus?: LifecycleStatus | undefined
   format: string | undefined
   level: string | undefined   // articles uniquement
   mode: string | undefined    // events uniquement
@@ -62,4 +70,6 @@ export {
   ArticleContentSchema,
   OfferContentSchema,
   EventContentSchema,
+  EditorialStatusSchema,
+  LifecycleStatusSchema,
 } from "./content.schemas"

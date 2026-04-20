@@ -1,6 +1,6 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
-import { THEMES, FORMATS, LEVELS, STATUSES } from '../model'
+import { THEMES, FORMATS, LEVELS, STATUSES, EDITORIAL_STATUSES } from '../model'
 
 export const articleCollection = defineCollection({
   loader: glob({ pattern: ['**/*.{md,mdx}'], base: 'src/content/blog' }),
@@ -15,6 +15,8 @@ export const articleCollection = defineCollection({
     // Canonical — obligatoires depuis T16
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
     status: z.enum(STATUSES),
+    // Canonical editorial status (new). Keep legacy `status` for compatibility.
+    editorialStatus: z.enum(EDITORIAL_STATUSES).default('draft'),
     publishedAt: z.date().optional(),
     excerpt: z.string().optional(),
     format: z.enum(FORMATS).optional(),

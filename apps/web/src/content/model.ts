@@ -58,7 +58,13 @@ export const OFFER_TYPES = [
   'ticket',
 ] as const
 
+// Legacy combined status enum (compat) — used by existing frontmatters.
 export const STATUSES = ['draft', 'published', 'archived', 'upcoming', 'past'] as const
+
+// Canonical split status model
+export const EDITORIAL_STATUSES = ['dev', 'draft', 'review', 'published'] as const
+export const EVENT_LIFECYCLE_STATUSES = ['upcoming', 'past', 'archived'] as const
+export const OFFER_LIFECYCLE_STATUSES = ['active', 'archived'] as const
 
 export const MASCOT_POSTURES = ['pointing', 'waving', 'neutral'] as const
 
@@ -95,6 +101,9 @@ export type Level = (typeof LEVELS)[number]
 export type Mode = (typeof MODES)[number]
 export type OfferType = (typeof OFFER_TYPES)[number]
 export type Status = (typeof STATUSES)[number]
+export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number]
+export type EventLifecycleStatus = (typeof EVENT_LIFECYCLE_STATUSES)[number]
+export type OfferLifecycleStatus = (typeof OFFER_LIFECYCLE_STATUSES)[number]
 export type MascotPosture = (typeof MASCOT_POSTURES)[number]
 
 export type ContentKind = 'article' | 'offer' | 'event'

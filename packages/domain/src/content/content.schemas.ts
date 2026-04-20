@@ -1,6 +1,10 @@
 import { z } from "zod"
 
 const ContentKindSchema = z.enum(["article", "offer", "event"])
+const EditorialStatusSchema = z.enum(["dev", "draft", "review", "published"])
+const LifecycleStatusSchema = z.enum(["upcoming", "past", "archived", "active"])
+
+// Legacy status (compat) — will be phased out after editorial/lifecycle migration.
 const ContentStatusSchema = z.enum(["draft", "published", "archived", "upcoming", "past"])
 const ArticleOfferStatusSchema = z.enum(["draft", "published", "archived"])
 const EventStatusSchema = z.enum(["draft", "upcoming", "past", "archived"])
@@ -14,7 +18,12 @@ const ContentBaseSchema = z.object({
   title: z.string().min(1, "title is required"),
   excerpt: z.string().optional(),
   themes: z.array(z.string()).default([]),
+  // Legacy combined status (compat)
   status: ContentStatusSchema.default("draft"),
+
+  // Canonical split status model
+  editorialStatus: EditorialStatusSchema.optional(),
+  lifecycleStatus: LifecycleStatusSchema.optional(),
   format: z.string().optional(),
   level: z.string().optional(),
   mode: z.string().optional(),
@@ -75,3 +84,5 @@ export const ContentUpsertSchema = z.discriminatedUnion("kind", [
 ])
 
 export type ContentUpsertSchemaType = z.infer<typeof ContentUpsertSchema>
+
+export { EditorialStatusSchema, LifecycleStatusSchema }
