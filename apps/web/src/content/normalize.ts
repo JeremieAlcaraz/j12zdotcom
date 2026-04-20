@@ -13,7 +13,6 @@ import {
   type Format,
   type Level,
   type Mode,
-  type Status,
   type ContentKind,
 } from './model'
 
@@ -28,7 +27,6 @@ export type ContentRecord = {
   title: string
   excerpt: string | undefined
   themes: Theme[]
-  status: Status
   publishedAt: Date | undefined
   /** URL publique Astro — jamais générée depuis le nom de la collection */
   url: string
@@ -48,7 +46,6 @@ export function normalizeArticle(
   const d = entry.data
 
   const themes = d.themes ?? []
-  const status = d.status
   const excerpt = d.excerpt ?? (d.description ? d.description.slice(0, 160) : undefined)
 
   return {
@@ -57,7 +54,6 @@ export function normalizeArticle(
     title: d.title,
     excerpt,
     themes,
-    status,
     publishedAt: d.publishedAt ?? d.date,
     url: `/blog/${entry.id}`,
     image: d.image,
@@ -73,7 +69,6 @@ export function normalizeOffer(
   const d = entry.data
 
   const themes = d.themes ?? []
-  const status = d.status
   const excerpt = d.excerpt ?? (d.description ? d.description.slice(0, 160) : undefined)
 
   return {
@@ -82,7 +77,6 @@ export function normalizeOffer(
     title: d.title,
     excerpt,
     themes,
-    status,
     publishedAt: undefined,
     url: `/shop/${entry.id}`,
     image: d.cover,
@@ -98,8 +92,6 @@ export function normalizeEvent(
   const d = entry.data
 
   const themes = d.themes ?? []
-  const status = d.status
-
   const excerpt = d.excerpt ?? undefined
 
   return {
@@ -108,7 +100,6 @@ export function normalizeEvent(
     title: d.title,
     excerpt,
     themes,
-    status,
     publishedAt: undefined,
     url: `/events/${entry.id}`,
     image: d.image,

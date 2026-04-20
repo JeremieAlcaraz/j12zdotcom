@@ -18,6 +18,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F4CD Vous découvrez ce qu’est de gérer des projets et à quel point c’est essentiel pour ne pas partir dans tous les sens ?"
+editorialStatus: published
+lifecycleStatus: past
 ---
 📍 Vous découvrez ce qu’est de gérer des projets et à quel point c’est essentiel pour ne pas partir dans tous les sens ?
 Alors vous êtes au bon endroit !

@@ -18,6 +18,8 @@ status: published
 excerpt: >-
   Tire les lecons du mois ecoule et pose tes intentions pour le suivant en moins
   de 20 minutes.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - Un format guide avec questions de bilan

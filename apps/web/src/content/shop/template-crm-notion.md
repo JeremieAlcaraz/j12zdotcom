@@ -17,6 +17,8 @@ themes:
   - automatisation
 excerpt: "Template Notion CRM prêt à l'emploi. Pipeline, relances et historique client en un seul endroit."
 status: "published"
+editorialStatus: published
+lifecycleStatus: active
 ---
 
 ## Ce que tu obtiens

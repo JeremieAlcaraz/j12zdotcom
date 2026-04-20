@@ -18,6 +18,8 @@ status: published
 excerpt: >-
   Vision globale de tous tes projets en cours, avec statuts, deadlines et
   prochaines actions.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - Vue Kanban + Vue Calendrier pour chaque projet

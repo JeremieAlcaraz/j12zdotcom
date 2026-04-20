@@ -21,6 +21,8 @@ host:
 excerpt: >-
   Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de
   tâches à gérer au quotidien ?
+editorialStatus: published
+lifecycleStatus: past
 ---
 Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de tâches à gérer au quotidien ?
 Cet atelier va te permettre d'y voir plus clair et de tout organiser efficacement grâce à la méthode PARA de Tiago Forte ! 🌱

@@ -26,19 +26,17 @@ export type SearchDocument = {
 export async function GET() {
   const [articles, offers, events] = await Promise.all([
     getCollection('articles', ({ data }) =>
-      isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+      isPublicContent({ editorialStatus: data.editorialStatus })
     ),
     getCollection('offers', ({ data }) =>
       isPublicContent({
         editorialStatus: data.editorialStatus,
-        status: data.status,
         lifecycleStatus: data.lifecycleStatus,
       })
     ),
     getCollection('events', ({ data }) =>
       isPublicContent({
         editorialStatus: data.editorialStatus,
-        status: data.status,
         lifecycleStatus: data.lifecycleStatus,
       })
     ),

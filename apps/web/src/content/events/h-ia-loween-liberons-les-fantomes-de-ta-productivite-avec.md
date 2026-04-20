@@ -19,6 +19,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F9D9♂️ À l’approche d’Halloween, il est temps d’invoquer les pouvoirs magiques de l'IA pour donner vie à tes projets sur Notion !"
+editorialStatus: published
+lifecycleStatus: past
 ---
 🧙♂️ À l’approche d’Halloween, il est temps d’invoquer les pouvoirs magiques de l'IA pour donner vie à tes projets sur Notion !
 Cet atelier est pour toi si… Tu ne veux pas que tes idées restent des esprits errants, jamais bien structurées ! Outch...

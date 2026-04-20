@@ -15,7 +15,7 @@ const BLOG_FOLDER = 'articles'
 
 const allPosts = await getSinglePage(BLOG_FOLDER)
 const published = allPosts
-  .filter(p => isPublicContent({ editorialStatus: p.data.editorialStatus, status: p.data.status }))
+  .filter(p => isPublicContent({ editorialStatus: p.data.editorialStatus }))
   .sort((a, b) => {
     const da = new Date(a.data.publishedAt ?? a.data.date).getTime()
     const db = new Date(b.data.publishedAt ?? b.data.date).getTime()

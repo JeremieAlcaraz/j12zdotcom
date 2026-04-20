@@ -16,6 +16,8 @@ themes:
 offerType: formation
 status: published
 excerpt: Workflows concrets pour connecter tes outils et gagner du temps.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu vas apprendre
 - Construire des scenarii fiables

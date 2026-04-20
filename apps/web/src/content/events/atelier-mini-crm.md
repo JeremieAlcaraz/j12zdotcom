@@ -19,6 +19,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F4CD Tu as du mal à suivre tes clients et à garder une vue d’ensemble sur tes interactions ?"
+editorialStatus: published
+lifecycleStatus: past
 ---
 📍 Tu as du mal à suivre tes clients et à garder une vue d’ensemble sur tes interactions ?
 Cet atelier pratique te montre comment utiliser un Mini CRM pour structurer tes contacts, suivre tes opportunités et automatiser tes processus clients sans complexité.

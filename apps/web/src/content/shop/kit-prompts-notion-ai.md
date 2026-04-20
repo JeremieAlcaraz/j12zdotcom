@@ -16,6 +16,8 @@ themes:
 offerType: prompts
 status: published
 excerpt: '30 prompts testes pour resumer, reformuler, generer et organiser dans Notion.'
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - 30 prompts classes par usage (resume, structure, generation, reformulation)

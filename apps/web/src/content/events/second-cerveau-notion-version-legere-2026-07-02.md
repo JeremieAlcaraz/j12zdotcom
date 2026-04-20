@@ -20,6 +20,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: Crée un second cerveau Notion simple et léger pour capturer, organiser et retrouver l’essentiel.
+editorialStatus: published
+lifecycleStatus: upcoming
 ---
 Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couche de complexité. Cet atelier te propose une version légère du second cerveau, pensée pour rester simple à utiliser au quotidien.
 

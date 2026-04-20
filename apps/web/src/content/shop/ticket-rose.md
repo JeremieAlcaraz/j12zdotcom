@@ -15,6 +15,8 @@ themes:
 offerType: ticket
 status: published
 excerpt: 'Participe a un evenement en ligne. Un ticket = une inscription.'
+editorialStatus: published
+lifecycleStatus: active
 ---
 
 ## A quoi sert ce ticket ?

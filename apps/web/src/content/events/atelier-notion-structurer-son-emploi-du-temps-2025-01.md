@@ -19,6 +19,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F4CD\_Vous avez du mal à structurer votre emploi du temps et à gérer vos priorités ?"
+editorialStatus: published
+lifecycleStatus: past
 ---
 📍 Vous avez du mal à structurer votre emploi du temps et à gérer vos priorités ?
 Cet atelier pratique vous montrera comment organiser efficacement votre temps avec Notion, en appliquant des techniques comme le Time Blocking et la Matrice d'Eisenhower pour mieux gérer vos tâches, tout en réduisant le stress et la charge mentale.

@@ -18,6 +18,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: Transformez vos rêves en réalisations concrètes !
+editorialStatus: published
+lifecycleStatus: past
 ---
 Transformez vos rêves en réalisations concrètes !
 Vous avez des rêves plein la tête, mais vous avez du mal à les concrétiser ? 🤔

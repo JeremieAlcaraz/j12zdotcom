@@ -16,6 +16,8 @@ themes:
 offerType: templates-notion
 status: published
 excerpt: 'Fais le bilan de ta semaine en 15 minutes : wins, frictions, intentions.'
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - Un format de review guidee pas a pas

@@ -18,6 +18,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F680 Découvre l'automatisation de demain avec n8n !"
+editorialStatus: published
+lifecycleStatus: past
 ---
 🚀 Découvre l'automatisation de demain avec n8n !
 Tu souhaites reprendre le contrôle de tes automatisations et aller plus loin qu'avec Make ? 🌟 Cet atelier pratique en ligne est l’opportunité idéale pour apprendre à installer n8n sur ton ordinateur et explorer pourquoi cet outil est l'avenir de l'automatisation.

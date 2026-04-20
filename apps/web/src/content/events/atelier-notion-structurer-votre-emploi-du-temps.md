@@ -18,6 +18,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F5D3️ Atelier Notion - Structurer Votre Emploi du Temps"
+editorialStatus: published
+lifecycleStatus: past
 ---
 🗓️ Atelier Notion - Structurer Votre Emploi du Temps
 📍 Vous vous sentez parfois submergé par les tâches ? Besoin de reprendre le contrôle de votre emploi du temps ? Cet atelier pratique vous montrera comment organiser vos journées efficacement avec Notion.

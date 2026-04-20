@@ -18,6 +18,8 @@ status: published
 excerpt: >-
   45 minutes d'ambiance foret : feuilles, ruisseau, oiseaux lointains. Sans
   boucle audible.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - 1 fichier audio haute qualite (WAV + MP3)

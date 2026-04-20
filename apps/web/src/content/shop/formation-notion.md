@@ -16,6 +16,8 @@ themes:
 offerType: formation
 status: published
 excerpt: 'Modules clairs, cas pratiques et support pour deployer ton espace.'
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu vas apprendre
 - Structurer une base simple et evolutive

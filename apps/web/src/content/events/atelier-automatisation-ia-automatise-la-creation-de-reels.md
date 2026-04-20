@@ -21,6 +21,8 @@ host:
 excerpt: >-
   Découvre comment utiliser l'IA et l’automatisation pour créer des réels
   captivants et rapidement GRATUITEMENT ! ;)
+editorialStatus: published
+lifecycleStatus: past
 ---
 Découvre comment utiliser l'IA et l’automatisation pour créer des réels captivants et rapidement GRATUITEMENT ! ;)
 Cet atelier, destiné aux débutants comme aux intermédiaires, te dévoilera une méthode simple pour automatiser la création de contenu, sans besoin de compétences techniques :)

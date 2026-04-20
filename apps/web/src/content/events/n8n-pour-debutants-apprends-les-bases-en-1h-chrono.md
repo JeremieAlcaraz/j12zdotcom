@@ -18,6 +18,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F31F 2025 sera l’année des agents IA et de l’automatisation – et n8n est LE train à ne pas manquer ! Tu veux automatiser tes tâches, mais n8n te semble encore f..."
+editorialStatus: published
+lifecycleStatus: past
 ---
 🌟 2025 sera l’année des agents IA et de l’automatisation – et n8n est LE train à ne pas manquer ! Tu veux automatiser tes tâches, mais n8n te semble encore flou ? Cet atelier 100% gratuit est fait pour toi ! 🎯
 

@@ -20,6 +20,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "Découvre comment capturer, analyser et organiser tes idées avec Todoist, l'IA et Notion – rapidement et automatiquement ! \U0001F525"
+editorialStatus: published
+lifecycleStatus: past
 ---
 Découvre comment capturer, analyser et organiser tes idées avec Todoist, l'IA et Notion – rapidement et automatiquement ! 🔥
 Dans cet atelier, accessible à tous, tu apprendras une méthode simple et efficace pour :

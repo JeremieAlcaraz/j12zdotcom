@@ -19,6 +19,8 @@ status: published
 excerpt: >-
   Centralise notes, references, projets et ressources dans un seul espace clair
   et actionnable.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - Un inbox de capture universelle

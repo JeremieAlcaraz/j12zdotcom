@@ -10,7 +10,6 @@ import { isPublicContent } from '@/content/visibility'
 const entries = await getCollection('offers', ({ data }) =>
   isPublicContent({
     editorialStatus: data.editorialStatus,
-    status: data.status,
     lifecycleStatus: data.lifecycleStatus,
   })
 )

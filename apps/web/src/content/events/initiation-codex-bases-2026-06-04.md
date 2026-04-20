@@ -20,6 +20,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: Comprends les bases de Codex pour bien démarrer, sans jargon ni surcharge technique.
+editorialStatus: published
+lifecycleStatus: upcoming
 ---
 Cette masterclass est pensée pour te donner des repères simples sur Codex comme outil d’IA du quotidien, sans jargon inutile. L’idée est de comprendre les bases utiles pour ton quotidien, même si tu n’as pas de profil technique.
 

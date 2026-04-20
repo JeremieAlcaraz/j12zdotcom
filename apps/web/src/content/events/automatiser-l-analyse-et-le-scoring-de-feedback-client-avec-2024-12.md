@@ -19,6 +19,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "Découvre comment utiliser Notion, l’IA et l’automatisation pour analyser et scorer les feedbacks clients de manière simple et efficace GRATUITEMENT ! \U0001F604"
+editorialStatus: published
+lifecycleStatus: past
 ---
 Découvre comment utiliser Notion, l’IA et l’automatisation pour analyser et scorer les feedbacks clients de manière simple et efficace GRATUITEMENT ! 😄
 Cet atelier, idéal pour les débutants comme les intermédiaires, te montrera une méthode claire et fun pour transformer tes feedbacks clients en véritables trésors d'informations – sans avoir besoin de compétences techniques avancées.

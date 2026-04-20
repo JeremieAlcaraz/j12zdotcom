@@ -17,6 +17,8 @@ status: published
 excerpt: >-
   40 prompts pour emails, posts LinkedIn, articles et textes de vente sans
   blocage.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - 40 prompts organises par format (email, article, social, vente)

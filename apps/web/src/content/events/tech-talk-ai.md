@@ -61,5 +61,7 @@ relatedEvents:
     format: En ligne
 eventDate: '2026-04-14T18:00:00+02:00'
 eventEndDate: '2026-04-14T20:00:00+02:00'
+editorialStatus: published
+lifecycleStatus: upcoming
 ---
 Une table ronde réunissant designers, ingénieurs et chercheurs pour explorer comment l'intelligence artificielle transforme les pratiques créatives et les outils de design.

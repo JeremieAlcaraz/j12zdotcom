@@ -20,6 +20,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: Apprends à planifier tes semaines avec clarté, sans surcharge ni culpabilité.
+editorialStatus: published
+lifecycleStatus: upcoming
 ---
 Planifier ne devrait pas être une source de stress. Dans cet atelier, on va construire un cadre de semaine plus respirable, pour avancer avec clarté sans te surcharger.
 

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content'
 import { isPublicContent } from '@/content/visibility'
 
 const blogEntries = await getCollection('articles', ({ data }) =>
-  isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+  isPublicContent({ editorialStatus: data.editorialStatus })
 )
 const allCategories = blogEntries.flatMap(entry => entry.data.themes)
 const categories = [...new Set(allCategories)]

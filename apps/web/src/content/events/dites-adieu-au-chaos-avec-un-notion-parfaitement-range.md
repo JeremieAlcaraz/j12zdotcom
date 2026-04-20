@@ -19,6 +19,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F389 Bonne année 2025 ! \U0001F942"
+editorialStatus: published
+lifecycleStatus: past
 ---
 🎉 Bonne année 2025 ! 🥂
 Et si on commençait cette nouvelle année du bon pied ? 🗓️ Offre-toi 30 minutes pour épurer ton espace Notion et dire adieu au bazar numérique.

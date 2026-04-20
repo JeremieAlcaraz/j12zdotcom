@@ -19,6 +19,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F4CD Vous débutez dans la gestion de projet et cherchez un moyen simple d’organiser vos tâches et priorités ? Cet atelier pratique vous montrera comment utilise..."
+editorialStatus: published
+lifecycleStatus: past
 ---
 📍 Vous débutez dans la gestion de projet et cherchez un moyen simple d’organiser vos tâches et priorités ? Cet atelier pratique vous montrera comment utiliser Notion pour structurer vos projets avec une page dédiée et apprendre des méthodes essentielles pour mieux gérer vos projets.
 

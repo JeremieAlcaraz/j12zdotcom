@@ -12,5 +12,7 @@ canonicalFormat: atelier
 mode: presentiel
 mascotPosture: pointing
 status: past
+editorialStatus: published
+lifecycleStatus: past
 ---
 Un meetup pratique pour créer ses premiers workflows sans écrire de code.

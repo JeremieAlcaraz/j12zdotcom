@@ -21,6 +21,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "Découvre comment automatiser la rédaction DMs LinkedIn personnalisés depuis Notion – simplement et efficacement ! \U0001F680"
+editorialStatus: published
+lifecycleStatus: past
 ---
 Découvre comment automatiser la rédaction DMs LinkedIn personnalisés depuis Notion – simplement et efficacement ! 🚀
 Dans cet atelier, accessible aux débutants comme aux utilisateurs intermédiaires, tu apprendras une méthode claire, fun et puissante pour transformer ta base de données Notion en un véritable générateur de messages prêts à l’emploi. Et tout ça GRATUITEMENT ! 😄

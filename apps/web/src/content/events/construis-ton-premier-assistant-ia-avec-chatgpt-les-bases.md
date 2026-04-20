@@ -21,6 +21,8 @@ excerpt: >-
   ⚠️ ATTENTION : Pour participer à cet atelier, il te faudra un compte ChatGPT
   Plus (avec abonnement !). Assure-toi d’avoir accès à cette version avant de
   t’in...
+editorialStatus: published
+lifecycleStatus: past
 ---
 ⚠️ ATTENTION : Pour participer à cet atelier, il te faudra un compte ChatGPT Plus (avec abonnement !). Assure-toi d’avoir accès à cette version avant de t’inscrire. ⚠️
 📍 Tu as envie de plonger dans l'univers fascinant de l'intelligence artificielle pour créer ton propre assistant (alias GPT sur ChatGPT), mais tu ne sais pas par où commencer ?

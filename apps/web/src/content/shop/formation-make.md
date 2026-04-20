@@ -16,6 +16,8 @@ themes:
 offerType: formation
 status: published
 excerpt: Du premier scenario aux automatisations avancees.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu vas apprendre
 - Modeliser un process clair

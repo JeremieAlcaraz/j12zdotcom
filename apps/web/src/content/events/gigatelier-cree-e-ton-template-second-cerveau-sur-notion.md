@@ -18,6 +18,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "\U0001F510 Accès exclusif en petit groupe (6 participants max) pour un accompagnement le personnalisé possible !"
+editorialStatus: published
+lifecycleStatus: past
 ---
 🔐 Accès exclusif en petit groupe (6 participants max) pour un accompagnement le personnalisé possible !
 

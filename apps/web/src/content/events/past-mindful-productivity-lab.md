@@ -12,5 +12,7 @@ canonicalFormat: atelier
 mode: en-ligne
 mascotPosture: pointing
 status: past
+editorialStatus: published
+lifecycleStatus: past
 ---
 Un laboratoire pratique pour organiser ses semaines avec moins de friction et plus de clarté.

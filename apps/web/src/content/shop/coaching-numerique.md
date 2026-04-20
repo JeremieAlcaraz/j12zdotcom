@@ -15,6 +15,8 @@ themes:
 offerType: coaching
 status: published
 excerpt: 'Des sessions pour simplifier, prioriser et retrouver un rythme serein.'
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Deroulement
 - Etat des lieux des outils

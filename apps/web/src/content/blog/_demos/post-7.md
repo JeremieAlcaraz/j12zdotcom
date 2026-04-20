@@ -10,6 +10,7 @@ themes:
 status: published
 publishedAt: 2025-05-20
 excerpt: 'Découvrez des techniques avancées et des astuces simples pour rendre votre site Astro ultra-rapide et obtenir un score parfait sur Lighthouse.'
+editorialStatus: published
 ---
 
 ## Introduction : La Renaissance du Web Statique

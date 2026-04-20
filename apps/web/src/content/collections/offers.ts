@@ -1,6 +1,6 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
-import { THEMES, OFFER_TYPES, STATUSES, EDITORIAL_STATUSES, OFFER_LIFECYCLE_STATUSES } from '../model'
+import { THEMES, OFFER_TYPES, EDITORIAL_STATUSES, OFFER_LIFECYCLE_STATUSES } from '../model'
 
 export const offerCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/shop' }),
@@ -30,10 +30,8 @@ export const offerCollection = defineCollection({
     // Canonical — obligatoires depuis T16
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
     offerType: z.enum(OFFER_TYPES),
-    // Legacy combined status (deprecated, optional during migration)
-    status: z.enum(STATUSES).optional(),
     // Canonical split status model
-    editorialStatus: z.enum(EDITORIAL_STATUSES).optional(),
+    editorialStatus: z.enum(EDITORIAL_STATUSES),
     lifecycleStatus: z.enum(OFFER_LIFECYCLE_STATUSES).optional(),
     excerpt: z.string().optional(),
   }),

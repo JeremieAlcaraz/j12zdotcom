@@ -16,6 +16,8 @@ themes:
 offerType: formation
 status: published
 excerpt: 'Methodes simples pour organiser, alleger et stabiliser tes usages.'
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu vas apprendre
 - Trier et rationaliser tes outils

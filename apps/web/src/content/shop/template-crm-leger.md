@@ -18,6 +18,8 @@ status: published
 excerpt: >-
   Gere tes prospects, clients et relances dans un seul tableau epure, sans
   superflu.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - Pipeline de vente en 4 etapes

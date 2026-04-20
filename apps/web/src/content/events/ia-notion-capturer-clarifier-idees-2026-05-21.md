@@ -20,6 +20,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: Transforme tes idées brutes en notes claires et directement actionnables avec IA + Notion.
+editorialStatus: published
+lifecycleStatus: upcoming
 ---
 Quand les idées s’accumulent, il devient difficile de savoir quoi garder, quoi prioriser et quoi faire ensuite. Cet atelier t’aide à créer un chemin simple entre capture d’idées, clarification et passage à l’action.
 

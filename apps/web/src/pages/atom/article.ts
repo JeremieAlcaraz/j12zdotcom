@@ -6,7 +6,7 @@ import { isPublicContent } from '@/content/visibility'
 export const GET: APIRoute = async ({ site }) => {
   // Récupérer tous les articles de blog
   const posts = await getCollection('articles', ({ data }) =>
-    isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+    isPublicContent({ editorialStatus: data.editorialStatus })
   )
 
   // Trier par date (du plus récent au plus ancien)

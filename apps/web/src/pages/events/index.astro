@@ -9,7 +9,6 @@ import { isPastEvent, isPublicContent } from '@/content/visibility'
 const allEvents = await getCollection('events', ({ data }) =>
   isPublicContent({
     editorialStatus: data.editorialStatus,
-    status: data.status,
     lifecycleStatus: data.lifecycleStatus,
   })
 )
@@ -19,7 +18,6 @@ const now = new Date()
 const isPast = (e: (typeof allEvents)[number]) =>
   isPastEvent({
     lifecycleStatus: e.data.lifecycleStatus,
-    status: e.data.status,
     eventDate: e.data.eventDate,
     now,
   })

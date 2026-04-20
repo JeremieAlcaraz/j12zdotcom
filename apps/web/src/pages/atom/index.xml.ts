@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   // 1. Récupérer les articles de blog
   const blogPosts = await getCollection('articles', ({ data }) =>
-    isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+    isPublicContent({ editorialStatus: data.editorialStatus })
   )
   const blogEntries: AtomEntry[] = blogPosts.map(post => ({
     id: `${siteUrl}blog/${post.id.replace(/\.(md|mdx)$/, '')}/`,

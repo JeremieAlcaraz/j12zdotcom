@@ -20,6 +20,8 @@ status: published
 excerpt: >-
   Templates, checklists et ressources pour gerer clients, projets, finances et
   energie.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - 5 templates Notion (CRM, projets, finances, rituels, dashboard)

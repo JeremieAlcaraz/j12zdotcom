@@ -18,6 +18,8 @@ status: published
 excerpt: >-
   35 prompts pour brainstormer, explorer des angles inattendus et sortir du vide
   blanc.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Ce que tu obtiens
 - 35 prompts de generation d'idees (contenu, produit, storytelling, nommage)

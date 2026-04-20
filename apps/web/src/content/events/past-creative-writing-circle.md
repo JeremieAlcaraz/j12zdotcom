@@ -11,5 +11,7 @@ canonicalFormat: atelier
 mode: presentiel
 mascotPosture: pointing
 status: past
+editorialStatus: published
+lifecycleStatus: past
 ---
 Un atelier intimiste pour débloquer sa créativité et repartir avec des textes vivants.

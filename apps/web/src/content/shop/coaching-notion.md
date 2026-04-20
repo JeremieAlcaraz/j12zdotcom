@@ -17,6 +17,8 @@ status: published
 excerpt: >-
   Sessions personnalisees pour clarifier, structurer et automatiser ton
   workspace.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Deroulement
 - Diagnostic rapide

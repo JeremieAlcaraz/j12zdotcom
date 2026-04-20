@@ -17,6 +17,8 @@ status: published
 excerpt: >-
   Format flexible pour avancer sur un besoin precis et repartir avec un plan
   clair.
+editorialStatus: published
+lifecycleStatus: active
 ---
 ## Format
 - Cadrage du besoin en amont

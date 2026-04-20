@@ -19,6 +19,8 @@ host:
   avatar: /images/jeremie-avatar.jpg
   role: Organisateur
 excerpt: "Oh Oh Oh ! \U0001F385\_ Il est temps de faire le ménage avant Noël ! \U0001F384\_Offre-toi 30 minutes\_pour épurer ton espace Notion et dire adieu au bazar numérique."
+editorialStatus: published
+lifecycleStatus: past
 ---
 Oh Oh Oh ! 🎅  Il est temps de faire le ménage avant Noël ! 🎄 Offre-toi 30 minutes pour épurer ton espace Notion et dire adieu au bazar numérique.
 Cet atelier, parfait pour ceux qui veulent repartir sur de bonnes bases pour 2025, t’apprendra à organiser ton second cerveau pour le rendre plus clair, plus fonctionnel et prêt à tout accueillir ! 🌟
