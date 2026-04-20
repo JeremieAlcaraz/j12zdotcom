@@ -25,6 +25,49 @@ import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 
 const DRY_RUN = process.argv.includes('--dry-run')
 
+const MEET_HTTP_TIMEOUT_MS = Number.parseInt(process.env.MEET_HTTP_TIMEOUT_MS ?? '10000', 10)
+const MEET_STRICT_FAILURE = process.env.MEET_STRICT_FAILURE === 'true'
+
+type MeetApiResponse = {
+  success: boolean
+  data?: {
+    action?: 'created' | 'updated' | 'deleted' | 'skipped'
+    meetingUrl?: string
+    reason?: string
+  }
+  error?: string
+}
+
+async function callMeetApi(input: {
+  coreBaseUrl: string
+  slug: string
+  method: 'POST' | 'DELETE'
+  syncSecret: string
+  timeoutMs: number
+}): Promise<{ ok: boolean; status: number; body: MeetApiResponse | null; error?: string }> {
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), input.timeoutMs)
+
+  try {
+    const res = await fetch(`${input.coreBaseUrl}/api/events/${input.slug}/meet`, {
+      method: input.method,
+      headers: {
+        'Content-Type': 'application/json',
+        'x-calendar-sync-secret': input.syncSecret,
+      },
+      signal: controller.signal,
+    })
+
+    const body = await res.json().catch(() => null) as MeetApiResponse | null
+    return { ok: res.ok && !!body?.success, status: res.status, body }
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error)
+    return { ok: false, status: 0, body: null, error: reason }
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Enums canoniques (miroir de src/content/model.ts)
 // ---------------------------------------------------------------------------
@@ -322,8 +365,14 @@ try {
   const canAutoMeet = CALENDAR_ENABLED && !!CALENDAR_SYNC_SECRET && !DRY_RUN
 
   if (canAutoMeet) {
-    console.log('  📅 Meet auto-generation enabled')
+    console.log(`  📅 Meet auto-generation enabled (timeout=${MEET_HTTP_TIMEOUT_MS}ms, strict=${MEET_STRICT_FAILURE ? 'on' : 'off'})`)
   }
+
+  let meetCreated = 0
+  let meetUpdated = 0
+  let meetDeleted = 0
+  let meetSkipped = 0
+  let meetFailed = 0
 
   for (const record of records) {
     try {
@@ -342,42 +391,50 @@ try {
         const hasMeetingData = !!(upserted.eventMeetingUrl || upserted.eventCalendarEventId)
 
         if (isMeetingEligible && !upserted.eventMeetingUrl) {
-          try {
-            const res = await fetch(`${CORE_INTERNAL_URL}/api/events/${record.id}/meet`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-calendar-sync-secret': CALENDAR_SYNC_SECRET!,
-              },
-            })
-            const json = await res.json() as { success: boolean; data?: { meetingUrl?: string }; error?: string }
-            if (json.success && json.data?.meetingUrl) {
-              console.log(`  📹 Meet generated for ${record.id}: ${json.data.meetingUrl}`)
+          const result = await callMeetApi({
+            coreBaseUrl: CORE_INTERNAL_URL,
+            slug: record.id,
+            method: 'POST',
+            syncSecret: CALENDAR_SYNC_SECRET!,
+            timeoutMs: MEET_HTTP_TIMEOUT_MS,
+          })
+
+          if (result.ok) {
+            const action = result.body?.data?.action ?? 'created'
+            if (action === 'updated') {
+              meetUpdated++
+              console.log(`  [meet:updated] ${record.id} -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)
             } else {
-              console.warn(`  ⚠️  Meet generation skipped for ${record.id}: ${json.error ?? 'unknown error'}`)
+              meetCreated++
+              console.log(`  [meet:created] ${record.id} -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)
             }
-          } catch (meetErr) {
-            console.warn(`  ⚠️  Meet generation failed for ${record.id}: ${meetErr instanceof Error ? meetErr.message : String(meetErr)}`)
+          } else {
+            meetFailed++
+            console.warn(`  [meet:failed] ${record.id} create/update (status=${result.status || 'timeout'}) ${result.body?.error ?? result.error ?? 'unknown error'}`)
           }
         }
 
         if (!isMeetingEligible && hasMeetingData) {
-          try {
-            const res = await fetch(`${CORE_INTERNAL_URL}/api/events/${record.id}/meet`, {
-              method: 'DELETE',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-calendar-sync-secret': CALENDAR_SYNC_SECRET!,
-              },
-            })
-            const json = await res.json() as { success: boolean; data?: { reason?: string }; error?: string }
-            if (json.success) {
-              console.log(`  🗑️ Meet removed for ${record.id}${json.data?.reason ? ` (${json.data.reason})` : ''}`)
+          const result = await callMeetApi({
+            coreBaseUrl: CORE_INTERNAL_URL,
+            slug: record.id,
+            method: 'DELETE',
+            syncSecret: CALENDAR_SYNC_SECRET!,
+            timeoutMs: MEET_HTTP_TIMEOUT_MS,
+          })
+
+          if (result.ok) {
+            const action = result.body?.data?.action ?? 'deleted'
+            if (action === 'skipped') {
+              meetSkipped++
+              console.log(`  [meet:skipped] ${record.id} (${result.body?.data?.reason ?? 'no reason'})`)
             } else {
-              console.warn(`  ⚠️  Meet delete skipped for ${record.id}: ${json.error ?? 'unknown error'}`)
+              meetDeleted++
+              console.log(`  [meet:deleted] ${record.id}`)
             }
-          } catch (meetErr) {
-            console.warn(`  ⚠️  Meet deletion failed for ${record.id}: ${meetErr instanceof Error ? meetErr.message : String(meetErr)}`)
+          } else {
+            meetFailed++
+            console.warn(`  [meet:failed] ${record.id} delete (status=${result.status || 'timeout'}) ${result.body?.error ?? result.error ?? 'unknown error'}`)
           }
         }
       }
@@ -423,10 +480,12 @@ try {
 
   console.log('\n' + SEP)
   console.log(`  Sync terminé : ${synced} records ok, ${errors} erreurs`)
+  console.log(`  Meet ops     : created=${meetCreated}, updated=${meetUpdated}, deleted=${meetDeleted}, skipped=${meetSkipped}, failed=${meetFailed}`)
   console.log(`  Relations    : ${edgesSynced} créées, ${edgesSkipped} ignorées, ${edgesErrors} erreurs`)
   console.log(SEP + '\n')
 
-  process.exit(errors > 0 || edgesErrors > 0 ? 1 : 0)
+  const shouldFail = errors > 0 || edgesErrors > 0 || (MEET_STRICT_FAILURE && meetFailed > 0)
+  process.exit(shouldFail ? 1 : 0)
 } catch (err) {
   console.error('\n❌ Erreur de connexion SurrealDB :', err)
   console.log('   Vérifie que la DB est démarrée : just db-start\n')
