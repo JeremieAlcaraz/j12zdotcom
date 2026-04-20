@@ -332,30 +332,53 @@ try {
       console.log(`  ✅ ${record.kind}:${record.id}`)
       synced++
 
-      // 2. Auto-generate Meet link pour les events visio sans Meet existant
-      if (
-        canAutoMeet &&
-        record.kind === 'event' &&
-        record.mode === 'en-ligne' &&
-        record.eventStartAt &&
-        !upserted.eventMeetingUrl
-      ) {
-        try {
-          const res = await fetch(`${CORE_INTERNAL_URL}/api/events/${record.id}/meet`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-calendar-sync-secret': CALENDAR_SYNC_SECRET!,
-            },
-          })
-          const json = await res.json() as { success: boolean; data?: { meetingUrl?: string }; error?: string }
-          if (json.success && json.data?.meetingUrl) {
-            console.log(`  📹 Meet generated for ${record.id}: ${json.data.meetingUrl}`)
-          } else {
-            console.warn(`  ⚠️  Meet generation skipped for ${record.id}: ${json.error ?? 'unknown error'}`)
+      // 2. Lifecycle Meet automation pour les events
+      if (canAutoMeet && record.kind === 'event') {
+        const isMeetingEligible =
+          record.mode === 'en-ligne'
+          && !!record.eventStartAt
+          && (record.status === 'upcoming' || record.status === 'published')
+
+        const hasMeetingData = !!(upserted.eventMeetingUrl || upserted.eventCalendarEventId)
+
+        if (isMeetingEligible && !upserted.eventMeetingUrl) {
+          try {
+            const res = await fetch(`${CORE_INTERNAL_URL}/api/events/${record.id}/meet`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-calendar-sync-secret': CALENDAR_SYNC_SECRET!,
+              },
+            })
+            const json = await res.json() as { success: boolean; data?: { meetingUrl?: string }; error?: string }
+            if (json.success && json.data?.meetingUrl) {
+              console.log(`  📹 Meet generated for ${record.id}: ${json.data.meetingUrl}`)
+            } else {
+              console.warn(`  ⚠️  Meet generation skipped for ${record.id}: ${json.error ?? 'unknown error'}`)
+            }
+          } catch (meetErr) {
+            console.warn(`  ⚠️  Meet generation failed for ${record.id}: ${meetErr instanceof Error ? meetErr.message : String(meetErr)}`)
           }
-        } catch (meetErr) {
-          console.warn(`  ⚠️  Meet generation failed for ${record.id}: ${meetErr instanceof Error ? meetErr.message : String(meetErr)}`)
+        }
+
+        if (!isMeetingEligible && hasMeetingData) {
+          try {
+            const res = await fetch(`${CORE_INTERNAL_URL}/api/events/${record.id}/meet`, {
+              method: 'DELETE',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-calendar-sync-secret': CALENDAR_SYNC_SECRET!,
+              },
+            })
+            const json = await res.json() as { success: boolean; data?: { reason?: string }; error?: string }
+            if (json.success) {
+              console.log(`  🗑️ Meet removed for ${record.id}${json.data?.reason ? ` (${json.data.reason})` : ''}`)
+            } else {
+              console.warn(`  ⚠️  Meet delete skipped for ${record.id}: ${json.error ?? 'unknown error'}`)
+            }
+          } catch (meetErr) {
+            console.warn(`  ⚠️  Meet deletion failed for ${record.id}: ${meetErr instanceof Error ? meetErr.message : String(meetErr)}`)
+          }
         }
       }
     } catch (err) {
