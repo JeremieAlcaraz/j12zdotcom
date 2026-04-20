@@ -58,9 +58,6 @@ export const OFFER_TYPES = [
   'ticket',
 ] as const
 
-// Legacy combined status enum (compat, deprecated) — remove after full migration.
-export const STATUSES = ['draft', 'published', 'archived', 'upcoming', 'past'] as const
-
 // Canonical split status model
 export const EDITORIAL_STATUSES = ['dev', 'draft', 'review', 'published'] as const
 export const EVENT_LIFECYCLE_STATUSES = ['upcoming', 'past', 'archived'] as const
@@ -100,8 +97,6 @@ export type Format = (typeof FORMATS)[number]
 export type Level = (typeof LEVELS)[number]
 export type Mode = (typeof MODES)[number]
 export type OfferType = (typeof OFFER_TYPES)[number]
-/** @deprecated Legacy combined status. Use EditorialStatus/EventLifecycleStatus/OfferLifecycleStatus. */
-export type Status = (typeof STATUSES)[number]
 export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number]
 export type EventLifecycleStatus = (typeof EVENT_LIFECYCLE_STATUSES)[number]
 export type OfferLifecycleStatus = (typeof OFFER_LIFECYCLE_STATUSES)[number]
@@ -195,20 +190,6 @@ export function toTheme(raw: string): Theme | undefined {
  */
 export function toThemes(raws: string[]): Theme[] {
   return [...new Set(raws.map(toTheme).filter((t): t is Theme => t !== undefined))]
-}
-
-/**
- * Convertit un booléen `draft` legacy vers un Status canonique.
- */
-export function draftToStatus(draft: boolean | undefined): Extract<Status, 'draft' | 'published'> {
-  return draft === true ? 'draft' : 'published'
-}
-
-/**
- * Convertit `isPast` legacy (events) vers un Status canonique.
- */
-export function isPastToStatus(isPast: boolean): Extract<Status, 'upcoming' | 'past'> {
-  return isPast ? 'past' : 'upcoming'
 }
 
 /**

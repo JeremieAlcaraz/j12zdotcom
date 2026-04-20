@@ -8,9 +8,6 @@
 
 export type ContentKind = 'article' | 'offer' | 'event'
 
-/** @deprecated Legacy combined status. Use editorialStatus/lifecycleStatus. */
-export type ContentStatus = 'draft' | 'published' | 'archived' | 'upcoming' | 'past'
-
 export type EditorialStatus = 'dev' | 'draft' | 'review' | 'published'
 export type LifecycleStatus = 'upcoming' | 'past' | 'archived' | 'active'
 
@@ -25,9 +22,6 @@ export type ContentRecord = {
   title: string
   excerpt: string | undefined
   themes: string[]
-  // Legacy combined status (compat, deprecated)
-  status?: ContentStatus | undefined
-
   // Canonical split status model
   editorialStatus?: EditorialStatus | undefined
   lifecycleStatus?: LifecycleStatus | undefined

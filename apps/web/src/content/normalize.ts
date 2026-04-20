@@ -27,6 +27,8 @@ export type ContentRecord = {
   title: string
   excerpt: string | undefined
   themes: Theme[]
+  editorialStatus: 'dev' | 'draft' | 'review' | 'published'
+  lifecycleStatus: 'upcoming' | 'past' | 'archived' | 'active' | undefined
   publishedAt: Date | undefined
   /** URL publique Astro — jamais générée depuis le nom de la collection */
   url: string
@@ -54,6 +56,8 @@ export function normalizeArticle(
     title: d.title,
     excerpt,
     themes,
+    editorialStatus: d.editorialStatus,
+    lifecycleStatus: undefined,
     publishedAt: d.publishedAt ?? d.date,
     url: `/blog/${entry.id}`,
     image: d.image,
@@ -77,6 +81,8 @@ export function normalizeOffer(
     title: d.title,
     excerpt,
     themes,
+    editorialStatus: d.editorialStatus,
+    lifecycleStatus: d.lifecycleStatus,
     publishedAt: undefined,
     url: `/shop/${entry.id}`,
     image: d.cover,
@@ -100,6 +106,8 @@ export function normalizeEvent(
     title: d.title,
     excerpt,
     themes,
+    editorialStatus: d.editorialStatus,
+    lifecycleStatus: d.lifecycleStatus,
     publishedAt: undefined,
     url: `/events/${entry.id}`,
     image: d.image,

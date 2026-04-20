@@ -9,6 +9,7 @@
 import { getCollection } from 'astro:content'
 import type { ContentRecord } from '@/content/normalize'
 import { normalizeArticle, normalizeOffer, normalizeEvent } from '@/content/normalize'
+import { isPublicContent } from '@/content/visibility'
 
 /**
  * Tous les contenus publiés d'un thème donné (articles + offers + events).
@@ -27,7 +28,7 @@ export async function getContentByTheme(theme: string): Promise<ContentRecord[]>
   ].filter(
     r =>
       r.themes.includes(theme as any) &&
-      (r.status === 'published' || r.status === 'upcoming'),
+      isPublicContent({ editorialStatus: r.editorialStatus, lifecycleStatus: r.lifecycleStatus }),
   )
 }
 
@@ -56,7 +57,7 @@ export async function getRelatedContents(
     .filter(
       r =>
         r.id !== slug &&
-        (r.status === 'published' || r.status === 'upcoming') &&
+        isPublicContent({ editorialStatus: r.editorialStatus, lifecycleStatus: r.lifecycleStatus }) &&
         r.themes.some(t => themes.includes(t as string)),
     )
     .slice(0, limit)

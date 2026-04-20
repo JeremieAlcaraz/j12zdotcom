@@ -4,8 +4,6 @@ const ContentKindSchema = z.enum(["article", "offer", "event"])
 const EditorialStatusSchema = z.enum(["dev", "draft", "review", "published"])
 const LifecycleStatusSchema = z.enum(["upcoming", "past", "archived", "active"])
 
-// Legacy status (compat, deprecated) — will be removed after full migration.
-const LegacyStatusSchema = z.enum(["draft", "published", "archived", "upcoming", "past"])
 
 const DateValueSchema = z.coerce.date()
 
@@ -16,11 +14,8 @@ const ContentBaseSchema = z.object({
   title: z.string().min(1, "title is required"),
   excerpt: z.string().optional(),
   themes: z.array(z.string()).default([]),
-  // Legacy combined status (compat, deprecated)
-  status: LegacyStatusSchema.optional(),
-
   // Canonical split status model
-  editorialStatus: EditorialStatusSchema.optional(),
+  editorialStatus: EditorialStatusSchema,
   lifecycleStatus: LifecycleStatusSchema.optional(),
   format: z.string().optional(),
   level: z.string().optional(),
@@ -62,6 +57,7 @@ export const OfferContentSchema = ContentBaseSchema.extend({
 
 export const EventContentSchema = ContentBaseSchema.extend({
   kind: z.literal("event"),
+  lifecycleStatus: z.enum(["upcoming", "past", "archived"]),
 }).superRefine((value, ctx) => {
   if (value.eventEndAt && !value.eventStartAt) {
     ctx.addIssue({

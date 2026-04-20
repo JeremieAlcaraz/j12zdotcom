@@ -22,7 +22,7 @@ Il définit des **contrats** que les adapters DB implémentent.
 | `order`             | Order, CreateOrderInput, OrderPaymentStatus           | Statut paiement strict                     |
 | `event`             | EventRegistration, ScheduledReminder, UserEventLog    | Capacité, inscriptions, reminders          |
 | `comment`           | CommentRecord, CommentStatus, CommentTargetType       | Modération manuelle (pending/approved)     |
-| `content`           | ContentRecord, ContentKind, ContentStatus             | Read model unifié article/offer/event      |
+| `content`           | ContentRecord, ContentKind, EditorialStatus, LifecycleStatus | Read model unifié article/offer/event |
 | `auth`              | Rôles RBAC                                            | Contrôle d'accès                           |
 
 ## Structure

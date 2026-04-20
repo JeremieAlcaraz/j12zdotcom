@@ -18,7 +18,6 @@ import { createClient, closeClient, makeSurrealContentRepository } from '@jeremi
 import type {
   UpsertContentInput,
   ContentKind,
-  ContentStatus,
   EditorialStatus,
   LifecycleStatus,
 } from '@jeremie/domain'
@@ -170,24 +169,6 @@ function inferOfferLifecycleStatus(input: {
   return input.editorialStatus === 'published' ? 'active' : undefined
 }
 
-function toLegacyStatus(input: {
-  kind: ContentKind
-  editorialStatus: EditorialStatus
-  lifecycleStatus?: LifecycleStatus
-}): ContentStatus {
-  if (input.kind === 'event') {
-    if (input.lifecycleStatus === 'upcoming' || input.lifecycleStatus === 'past') return input.lifecycleStatus
-    if (input.lifecycleStatus === 'archived') return 'archived'
-    return input.editorialStatus === 'published' ? 'published' : 'draft'
-  }
-
-  if (input.kind === 'offer') {
-    if (input.lifecycleStatus === 'archived') return 'archived'
-    return input.editorialStatus === 'published' ? 'published' : 'draft'
-  }
-
-  return input.editorialStatus === 'published' ? 'published' : 'draft'
-}
 
 // ---------------------------------------------------------------------------
 // Lecture des fichiers
@@ -228,7 +209,6 @@ function normalizeRecord(
   if (!title) return null
 
   let themes: string[] = []
-  let status: ContentStatus = 'published'
   let excerpt: string | undefined
   let publishedAt: Date | undefined
   let editorialStatus: EditorialStatus | undefined
@@ -254,7 +234,6 @@ function normalizeRecord(
     )
     editorialStatus = data.editorialStatus ?? inferEditorialStatusFromDraft(data.draft)
     lifecycleStatus = undefined
-    status = toLegacyStatus({ kind, editorialStatus, lifecycleStatus })
     excerpt = data.excerpt ?? (data.description ? toExcerpt(data.description) : undefined)
     publishedAt = data.publishedAt ? new Date(data.publishedAt)
       : data.date ? new Date(data.date) : undefined
@@ -271,7 +250,6 @@ function normalizeRecord(
     )
     editorialStatus = data.editorialStatus ?? inferEditorialStatusFromDraft(data.draft)
     lifecycleStatus = inferOfferLifecycleStatus({ lifecycleStatus: data.lifecycleStatus, editorialStatus })
-    status = toLegacyStatus({ kind, editorialStatus, lifecycleStatus })
     excerpt = data.excerpt ?? data.summary ?? (data.description ? toExcerpt(data.description) : undefined)
     image = data.cover
     if (typeof data.price === 'number' && Number.isFinite(data.price)) {
@@ -294,7 +272,6 @@ function normalizeRecord(
       isPast: data.isPast,
       eventStartAt,
     })
-    status = toLegacyStatus({ kind, editorialStatus, lifecycleStatus })
     excerpt = data.excerpt
     format = data.canonicalFormat ?? data.format
     mode = data.mode
@@ -310,7 +287,6 @@ function normalizeRecord(
     title,
     excerpt,
     themes,
-    status,
     editorialStatus,
     lifecycleStatus,
     format,
@@ -389,7 +365,6 @@ if (DRY_RUN) {
     console.log(`  [${r.kind}] ${r.id}`)
     console.log(`    title   : ${r.title}`)
     console.log(`    themes  : ${r.themes.join(', ') || '—'}`)
-    console.log(`    status  : ${r.status}`)
     console.log(`    editorial/lifecycle : ${r.editorialStatus ?? '—'} / ${r.lifecycleStatus ?? '—'}`)
     console.log(`    url     : ${r.url}`)
     if (r.excerpt) console.log(`    excerpt : ${r.excerpt.slice(0, 80)}…`)

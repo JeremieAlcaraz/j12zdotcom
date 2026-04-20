@@ -14,8 +14,6 @@
 export type {
   ContentRecord,
   ContentKind,
-  /** @deprecated Legacy combined status. Use EditorialStatus/LifecycleStatus. */
-  ContentStatus,
   EditorialStatus,
   LifecycleStatus,
   UpsertContentInput,
