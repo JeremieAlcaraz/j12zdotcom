@@ -15,7 +15,13 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import matter from 'gray-matter'
 import { createClient, closeClient, makeSurrealContentRepository } from '@jeremie/db'
-import type { UpsertContentInput, ContentKind, ContentStatus } from '@jeremie/domain'
+import type {
+  UpsertContentInput,
+  ContentKind,
+  ContentStatus,
+  EditorialStatus,
+  LifecycleStatus,
+} from '@jeremie/domain'
 import { ContentUpsertSchema } from '@jeremie/domain'
 import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 
@@ -142,6 +148,33 @@ function isPastToStatus(isPast?: boolean): ContentStatus {
   return isPast === true ? 'past' : 'upcoming'
 }
 
+function inferEditorialStatus(kind: ContentKind, status: ContentStatus): EditorialStatus {
+  if (status === 'draft') return 'draft'
+  if (status === 'published') return 'published'
+
+  // Legacy mixed statuses fallback
+  if (kind === 'event' && (status === 'upcoming' || status === 'past')) return 'published'
+  if (status === 'archived') return 'draft'
+
+  return 'draft'
+}
+
+function inferLifecycleStatus(kind: ContentKind, status: ContentStatus): LifecycleStatus | undefined {
+  if (kind === 'event') {
+    if (status === 'upcoming' || status === 'past' || status === 'archived') return status
+    return undefined
+  }
+
+  if (kind === 'offer') {
+    if (status === 'archived') return 'archived'
+    if (status === 'published') return 'active'
+    return undefined
+  }
+
+  // Articles: lifecycle usually not required
+  return undefined
+}
+
 // ---------------------------------------------------------------------------
 // Lecture des fichiers
 // ---------------------------------------------------------------------------
@@ -184,6 +217,8 @@ function normalizeRecord(
   let status: ContentStatus = 'published'
   let excerpt: string | undefined
   let publishedAt: Date | undefined
+  let editorialStatus: EditorialStatus | undefined
+  let lifecycleStatus: LifecycleStatus | undefined
   let image: string | undefined
   let format: string | undefined
   let level: string | undefined
@@ -205,6 +240,8 @@ function normalizeRecord(
     )
     status = data.status ?? draftToStatus(data.draft)
     excerpt = data.excerpt ?? (data.description ? toExcerpt(data.description) : undefined)
+    editorialStatus = data.editorialStatus ?? inferEditorialStatus(kind, status)
+    lifecycleStatus = undefined
     publishedAt = data.publishedAt ? new Date(data.publishedAt)
       : data.date ? new Date(data.date) : undefined
     image = typeof data.image === 'string' ? data.image : data.image?.src
@@ -220,6 +257,8 @@ function normalizeRecord(
     )
     status = data.status ?? draftToStatus(data.draft)
     excerpt = data.excerpt ?? data.summary ?? (data.description ? toExcerpt(data.description) : undefined)
+    editorialStatus = data.editorialStatus ?? inferEditorialStatus(kind, status)
+    lifecycleStatus = data.lifecycleStatus ?? inferLifecycleStatus(kind, status)
     image = data.cover
     if (typeof data.price === 'number' && Number.isFinite(data.price)) {
       // Legacy `price` est saisi en unité monétaire (ex: EUR), on le normalise en cents.
@@ -236,6 +275,8 @@ function normalizeRecord(
     )
     status = data.status ?? isPastToStatus(data.isPast)
     excerpt = data.excerpt
+    editorialStatus = data.editorialStatus ?? inferEditorialStatus(kind, status)
+    lifecycleStatus = data.lifecycleStatus ?? inferLifecycleStatus(kind, status)
     format = data.canonicalFormat ?? data.format
     mode = data.mode
     eventStartAt = toDate(data.eventDate)
@@ -252,6 +293,8 @@ function normalizeRecord(
     excerpt,
     themes,
     status,
+    editorialStatus,
+    lifecycleStatus,
     format,
     level,
     mode,
@@ -329,6 +372,7 @@ if (DRY_RUN) {
     console.log(`    title   : ${r.title}`)
     console.log(`    themes  : ${r.themes.join(', ') || '—'}`)
     console.log(`    status  : ${r.status}`)
+    console.log(`    editorial/lifecycle : ${r.editorialStatus ?? '—'} / ${r.lifecycleStatus ?? '—'}`)
     console.log(`    url     : ${r.url}`)
     if (r.excerpt) console.log(`    excerpt : ${r.excerpt.slice(0, 80)}…`)
     console.log()
