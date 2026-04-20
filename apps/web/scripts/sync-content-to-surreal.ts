@@ -140,39 +140,53 @@ function parseReadingTimeMin(value: unknown): number | undefined {
   return Number.isNaN(n) ? undefined : Math.max(0, n)
 }
 
-function draftToStatus(draft?: boolean): ContentStatus {
+function inferEditorialStatusFromDraft(draft?: boolean): EditorialStatus {
   return draft === true ? 'draft' : 'published'
 }
 
-function isPastToStatus(isPast?: boolean): ContentStatus {
-  return isPast === true ? 'past' : 'upcoming'
-}
+function inferEventLifecycleStatus(input: {
+  lifecycleStatus?: LifecycleStatus
+  isPast?: boolean
+  eventStartAt?: Date
+}): LifecycleStatus | undefined {
+  if (input.lifecycleStatus) return input.lifecycleStatus
 
-function inferEditorialStatus(kind: ContentKind, status: ContentStatus): EditorialStatus {
-  if (status === 'draft') return 'draft'
-  if (status === 'published') return 'published'
-
-  // Legacy mixed statuses fallback
-  if (kind === 'event' && (status === 'upcoming' || status === 'past')) return 'published'
-  if (status === 'archived') return 'draft'
-
-  return 'draft'
-}
-
-function inferLifecycleStatus(kind: ContentKind, status: ContentStatus): LifecycleStatus | undefined {
-  if (kind === 'event') {
-    if (status === 'upcoming' || status === 'past' || status === 'archived') return status
-    return undefined
+  if (typeof input.isPast === 'boolean') {
+    return input.isPast ? 'past' : 'upcoming'
   }
 
-  if (kind === 'offer') {
-    if (status === 'archived') return 'archived'
-    if (status === 'published') return 'active'
-    return undefined
+  if (input.eventStartAt) {
+    return input.eventStartAt.getTime() < Date.now() ? 'past' : 'upcoming'
   }
 
-  // Articles: lifecycle usually not required
   return undefined
+}
+
+function inferOfferLifecycleStatus(input: {
+  lifecycleStatus?: LifecycleStatus
+  editorialStatus: EditorialStatus
+}): LifecycleStatus | undefined {
+  if (input.lifecycleStatus) return input.lifecycleStatus
+  return input.editorialStatus === 'published' ? 'active' : undefined
+}
+
+function toLegacyStatus(input: {
+  kind: ContentKind
+  editorialStatus: EditorialStatus
+  lifecycleStatus?: LifecycleStatus
+}): ContentStatus {
+  if (input.kind === 'event') {
+    if (input.lifecycleStatus === 'upcoming' || input.lifecycleStatus === 'past') return input.lifecycleStatus
+    if (input.lifecycleStatus === 'archived') return 'archived'
+    return input.editorialStatus === 'published' ? 'published' : 'draft'
+  }
+
+  if (input.kind === 'offer') {
+    if (input.lifecycleStatus === 'archived') return 'archived'
+    return input.editorialStatus === 'published' ? 'published' : 'draft'
+  }
+
+  return input.editorialStatus === 'published' ? 'published' : 'draft'
 }
 
 // ---------------------------------------------------------------------------
@@ -238,10 +252,10 @@ function normalizeRecord(
     themes = data.themes?.length ? data.themes : toThemes(
       Array.isArray(data.categories) ? data.categories : data.categories ? [data.categories] : []
     )
-    status = data.status ?? draftToStatus(data.draft)
-    excerpt = data.excerpt ?? (data.description ? toExcerpt(data.description) : undefined)
-    editorialStatus = data.editorialStatus ?? inferEditorialStatus(kind, status)
+    editorialStatus = data.editorialStatus ?? inferEditorialStatusFromDraft(data.draft)
     lifecycleStatus = undefined
+    status = toLegacyStatus({ kind, editorialStatus, lifecycleStatus })
+    excerpt = data.excerpt ?? (data.description ? toExcerpt(data.description) : undefined)
     publishedAt = data.publishedAt ? new Date(data.publishedAt)
       : data.date ? new Date(data.date) : undefined
     image = typeof data.image === 'string' ? data.image : data.image?.src
@@ -255,10 +269,10 @@ function normalizeRecord(
     themes = data.themes?.length ? data.themes : toThemes(
       Array.isArray(data.categories) ? data.categories : data.categories ? [data.categories] : []
     )
-    status = data.status ?? draftToStatus(data.draft)
+    editorialStatus = data.editorialStatus ?? inferEditorialStatusFromDraft(data.draft)
+    lifecycleStatus = inferOfferLifecycleStatus({ lifecycleStatus: data.lifecycleStatus, editorialStatus })
+    status = toLegacyStatus({ kind, editorialStatus, lifecycleStatus })
     excerpt = data.excerpt ?? data.summary ?? (data.description ? toExcerpt(data.description) : undefined)
-    editorialStatus = data.editorialStatus ?? inferEditorialStatus(kind, status)
-    lifecycleStatus = data.lifecycleStatus ?? inferLifecycleStatus(kind, status)
     image = data.cover
     if (typeof data.price === 'number' && Number.isFinite(data.price)) {
       // Legacy `price` est saisi en unité monétaire (ex: EUR), on le normalise en cents.
@@ -273,13 +287,17 @@ function normalizeRecord(
     themes = data.themes?.length ? data.themes : toThemes(
       data.category ? [data.category] : []
     )
-    status = data.status ?? isPastToStatus(data.isPast)
+    eventStartAt = toDate(data.eventDate)
+    editorialStatus = data.editorialStatus ?? inferEditorialStatusFromDraft(data.draft)
+    lifecycleStatus = inferEventLifecycleStatus({
+      lifecycleStatus: data.lifecycleStatus,
+      isPast: data.isPast,
+      eventStartAt,
+    })
+    status = toLegacyStatus({ kind, editorialStatus, lifecycleStatus })
     excerpt = data.excerpt
-    editorialStatus = data.editorialStatus ?? inferEditorialStatus(kind, status)
-    lifecycleStatus = data.lifecycleStatus ?? inferLifecycleStatus(kind, status)
     format = data.canonicalFormat ?? data.format
     mode = data.mode
-    eventStartAt = toDate(data.eventDate)
     eventEndAt = undefined
     eventLocation = typeof data.location === 'string' ? data.location : undefined
     eventCapacity = toInt(data.attendeesCount)
@@ -430,7 +448,8 @@ try {
         const isMeetingEligible =
           record.mode === 'en-ligne'
           && !!record.eventStartAt
-          && (record.status === 'upcoming' || record.status === 'published')
+          && record.editorialStatus === 'published'
+          && record.lifecycleStatus === 'upcoming'
 
         const hasMeetingData = !!(upserted.eventMeetingUrl || upserted.eventCalendarEventId)
 
