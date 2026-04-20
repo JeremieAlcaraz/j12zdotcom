@@ -31,7 +31,11 @@ export {
 export type { User, CreateUserInput, UpdateUserInput, UserRepository } from "./user"
 export { makeUserService, type UserService, type UserServiceDeps, UserCreateSchema, UserUpdateSchema } from "./user"
 
-// Product domain
+// Offer domain (canonical commerce naming)
+export type { Offer, OfferKind, UpsertOfferInput, CreateOfferInput, UpdateOfferInput, OfferRepository } from "./offer"
+export { makeOfferService, type OfferService, type OfferServiceDeps } from "./offer"
+
+// Product domain (legacy compatibility, deprecated in favor of Offer*)
 export type { Product, ProductKind, UpsertProductInput, CreateProductInput, UpdateProductInput, ProductRepository } from "./product"
 export { makeProductService, type ProductService, type ProductServiceDeps, ProductCreateSchema, ProductUpdateSchema } from "./product"
 
