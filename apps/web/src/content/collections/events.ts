@@ -16,7 +16,7 @@ export const eventsCollection = defineCollection({
     mode: z.enum(MODES),
     status: z.enum(STATUSES),
     // Canonical split status model (new)
-    editorialStatus: z.enum(EDITORIAL_STATUSES).default('draft'),
+    editorialStatus: z.enum(EDITORIAL_STATUSES).optional(),
     lifecycleStatus: z.enum(EVENT_LIFECYCLE_STATUSES).optional(),
     // Cover metadata — pipeline générateur SVG
     mascotPosture: z.enum(MASCOT_POSTURES),

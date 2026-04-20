@@ -1,13 +1,16 @@
 import { getCollection } from 'astro:content'
 import type { APIRoute } from 'astro'
 import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@features/blog/rss/atomFeed'
+import { isPublicContent } from '@/content/visibility'
 
 export const GET: APIRoute = async ({ site }) => {
   const siteUrl = site?.href || 'https://jeremiealcaraz.com/'
   const allEntries: AtomEntry[] = []
 
   // 1. Récupérer les articles de blog
-  const blogPosts = await getCollection('articles', ({ data }) => data.status === 'published')
+  const blogPosts = await getCollection('articles', ({ data }) =>
+    isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+  )
   const blogEntries: AtomEntry[] = blogPosts.map(post => ({
     id: `${siteUrl}blog/${post.id.replace(/\.(md|mdx)$/, '')}/`,
     title: `[Article] ${post.data.title}`,

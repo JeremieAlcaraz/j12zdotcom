@@ -1,12 +1,13 @@
 import { getCollection } from 'astro:content'
 import type { APIRoute } from 'astro'
 import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@features/blog/rss/atomFeed'
+import { isPublicContent } from '@/content/visibility'
 
 export const GET: APIRoute = async ({ site }) => {
   // Récupérer tous les articles de blog
-  const posts = await getCollection('articles', ({ data }) => {
-    return data.status === 'published'
-  })
+  const posts = await getCollection('articles', ({ data }) =>
+    isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+  )
 
   // Trier par date (du plus récent au plus ancien)
   const sortedPosts = posts.sort(

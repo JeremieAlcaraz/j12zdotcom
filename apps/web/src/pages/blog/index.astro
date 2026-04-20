@@ -3,6 +3,7 @@ import BlogLayout from '@/layouts/Blog.astro'
 import BlogListingClient from '@/features/blog/BlogListingClient'
 import { getSinglePage } from '@shared/utils/contentParser'
 import type { ArticleItem } from '@/features/blog/BlogListingClient'
+import { isPublicContent } from '@/content/visibility'
 
 // Feature flag — process.env fonctionne en frontmatter server-side
 const blogEnabled = process.env.BLOG_ENABLED !== 'false'
@@ -14,7 +15,7 @@ const BLOG_FOLDER = 'articles'
 
 const allPosts = await getSinglePage(BLOG_FOLDER)
 const published = allPosts
-  .filter(p => p.data.status === 'published')
+  .filter(p => isPublicContent({ editorialStatus: p.data.editorialStatus, status: p.data.status }))
   .sort((a, b) => {
     const da = new Date(a.data.publishedAt ?? a.data.date).getTime()
     const db = new Date(b.data.publishedAt ?? b.data.date).getTime()

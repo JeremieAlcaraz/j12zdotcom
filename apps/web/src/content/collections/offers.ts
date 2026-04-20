@@ -32,7 +32,7 @@ export const offerCollection = defineCollection({
     offerType: z.enum(OFFER_TYPES),
     status: z.enum(STATUSES),
     // Canonical split status model (new)
-    editorialStatus: z.enum(EDITORIAL_STATUSES).default('draft'),
+    editorialStatus: z.enum(EDITORIAL_STATUSES).optional(),
     lifecycleStatus: z.enum(OFFER_LIFECYCLE_STATUSES).optional(),
     excerpt: z.string().optional(),
   }),

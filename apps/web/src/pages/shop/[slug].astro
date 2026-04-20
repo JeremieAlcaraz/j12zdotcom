@@ -7,10 +7,17 @@ import ShopExperience from '@features/shop/islands/ShopExperience'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import { getCollection } from 'astro:content'
 import { mapAstroOffersToShopProducts } from '@features/shop/model/astro.mapper'
+import { isPublicContent } from '@/content/visibility'
 
 const { slug } = Astro.params
 
-const entries = await getCollection('offers')
+const entries = await getCollection('offers', ({ data }) =>
+  isPublicContent({
+    editorialStatus: data.editorialStatus,
+    status: data.status,
+    lifecycleStatus: data.lifecycleStatus,
+  })
+)
 const products = mapAstroOffersToShopProducts(entries)
 const current = products.find((p) => p.slug === slug)
 

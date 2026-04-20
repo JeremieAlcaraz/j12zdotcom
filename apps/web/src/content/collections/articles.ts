@@ -16,7 +16,7 @@ export const articleCollection = defineCollection({
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
     status: z.enum(STATUSES),
     // Canonical editorial status (new). Keep legacy `status` for compatibility.
-    editorialStatus: z.enum(EDITORIAL_STATUSES).default('draft'),
+    editorialStatus: z.enum(EDITORIAL_STATUSES).optional(),
     publishedAt: z.date().optional(),
     excerpt: z.string().optional(),
     format: z.enum(FORMATS).optional(),

@@ -10,6 +10,7 @@
 
 import { getCollection } from 'astro:content'
 import { normalizeArticle, normalizeOffer, normalizeEvent } from '@/content/normalize'
+import { isPublicContent } from '@/content/visibility'
 
 export const prerender = true
 
@@ -24,9 +25,23 @@ export type SearchDocument = {
 
 export async function GET() {
   const [articles, offers, events] = await Promise.all([
-    getCollection('articles'),
-    getCollection('offers'),
-    getCollection('events'),
+    getCollection('articles', ({ data }) =>
+      isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+    ),
+    getCollection('offers', ({ data }) =>
+      isPublicContent({
+        editorialStatus: data.editorialStatus,
+        status: data.status,
+        lifecycleStatus: data.lifecycleStatus,
+      })
+    ),
+    getCollection('events', ({ data }) =>
+      isPublicContent({
+        editorialStatus: data.editorialStatus,
+        status: data.status,
+        lifecycleStatus: data.lifecycleStatus,
+      })
+    ),
   ])
 
   const records: SearchDocument[] = [
@@ -34,7 +49,6 @@ export async function GET() {
     ...offers.map(normalizeOffer),
     ...events.map(normalizeEvent),
   ]
-    .filter(r => r.status === 'published' || r.status === 'upcoming')
     .map(r => ({
       id: r.id,
       title: r.title,

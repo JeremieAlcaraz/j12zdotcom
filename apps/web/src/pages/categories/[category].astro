@@ -6,9 +6,12 @@ import BlogExperience from '@features/blog/islands/BlogExperience'
 import { getCollection } from 'astro:content'
 import { humanize, smartTruncate } from '@shared/utils/text'
 import config from '@site/config/siteConfig.ts'
+import { isPublicContent } from '@/content/visibility'
 
 export async function getStaticPaths() {
-  const blogEntries = await getCollection('articles')
+  const blogEntries = await getCollection('articles', ({ data }) =>
+    isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+  )
   const categories = [...new Set(blogEntries.flatMap(entry => entry.data.themes))]
   return categories.map(category => ({
     params: { category },
@@ -16,7 +19,10 @@ export async function getStaticPaths() {
 }
 
 const { category } = Astro.params
-const blogEntries = await getCollection('articles', ({ data }) => data.themes.includes(category! as any))
+const blogEntries = await getCollection('articles', ({ data }) =>
+  data.themes.includes(category! as any)
+  && isPublicContent({ editorialStatus: data.editorialStatus, status: data.status })
+)
 
 const items = blogEntries.map((post) => {
   const imageValue = post?.data?.image
