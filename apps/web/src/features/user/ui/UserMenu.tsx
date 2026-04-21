@@ -15,7 +15,7 @@
  */
 
 import { useState, useRef, useEffect } from 'react'
-import { ChevronDown, Coins, Heart, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
+import { ChevronDown, Heart, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import type { UserProfile, MenuItem } from '@jeremie/shared'
 
@@ -27,7 +27,8 @@ interface UserMenuProps {
   subtitle?: string
   className?: string
   coinBalance?: number | null
-  ticketBalance?: number | null
+  freeTicketBalance?: number | null
+  paidTicketBalance?: number | null
   onRedeem?: (wallet: { coinBalance: number; freeBalance: number; paidBalance: number }) => void
 }
 
@@ -88,7 +89,8 @@ export default function UserMenu({
   subtitle = 'Pro Member',
   className = '',
   coinBalance,
-  ticketBalance,
+  freeTicketBalance,
+  paidTicketBalance,
   onRedeem,
 }: UserMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
@@ -229,19 +231,34 @@ export default function UserMenu({
             <span className="text-base-content/50 text-[10px] font-medium">{subtitle}</span>
           </div>
 
-          {coinBalance !== null && coinBalance !== undefined && (
-            <span className="ml-1 flex items-center gap-px rounded-full bg-amber-100 px-1.5 py-px text-[8px] font-bold text-amber-700">
-              <Coins size={8} />
-              {coinBalance}
-            </span>
-          )}
+          {freeTicketBalance !== null &&
+          freeTicketBalance !== undefined &&
+          paidTicketBalance !== null &&
+          paidTicketBalance !== undefined &&
+          coinBalance !== null &&
+          coinBalance !== undefined ? (
+            <div className="ml-1 origin-right scale-[0.69] text-[7px] font-semibold leading-none text-base-content/60">
+              <div className="grid grid-cols-3 items-center gap-x-0 gap-y-0">
+                <span className="inline-flex h-3 w-3 items-center justify-center">
+                  <img src="/ticket-free.svg" alt="Ticket gratuit" className="h-3 w-3" />
+                </span>
+                <span className="inline-flex w-2 items-center justify-end">x</span>
+                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{freeTicketBalance}</span>
 
-          {ticketBalance !== null && ticketBalance !== undefined && (
-            <span className="ml-1 flex items-center gap-1 rounded-full bg-violet-100 px-1.5 py-px text-[8px] font-bold text-violet-700">
-              <img src="/ticket-paid.svg" alt="Ticket payant" className="h-3 w-3" />
-              {ticketBalance}
-            </span>
-          )}
+                <span className="inline-flex h-3 w-3 items-center justify-center">
+                  <img src="/ticket-paid.svg" alt="Ticket payant" className="h-3 w-3" />
+                </span>
+                <span className="inline-flex w-2 items-center justify-end">x</span>
+                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{paidTicketBalance}</span>
+
+                <span className="inline-flex h-3 w-3 items-center justify-center">
+                  <img src="/love-coin.svg" alt="Love coin" className="h-3 w-3" />
+                </span>
+                <span className="inline-flex w-2 items-center justify-end">x</span>
+                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{coinBalance}</span>
+              </div>
+            </div>
+          ) : null}
 
           <ChevronDown
             size={12}
