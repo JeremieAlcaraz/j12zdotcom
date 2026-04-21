@@ -68,8 +68,8 @@ export const CustomCursor = () => {
     <>
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] will-change-transform"
-        style={{ transform: 'translate3d(-100px,-100px,0)' }}
+        className="fixed top-0 left-0 pointer-events-none will-change-transform"
+        style={{ transform: 'translate3d(-100px,-100px,0)', zIndex: 2147483646 }}
       >
         <div
           className="w-4 h-4 rounded-full transition-transform duration-150"
@@ -82,8 +82,8 @@ export const CustomCursor = () => {
       </div>
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9998] will-change-transform"
-        style={{ transform: 'translate3d(-100px,-100px,0)' }}
+        className="fixed top-0 left-0 pointer-events-none will-change-transform"
+        style={{ transform: 'translate3d(-100px,-100px,0)', zIndex: 2147483645 }}
       >
         <div
           className="w-4 h-4 rounded-full transition-[transform,opacity] duration-150"
