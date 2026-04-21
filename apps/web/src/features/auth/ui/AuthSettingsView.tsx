@@ -363,5 +363,5 @@ export default function AuthSettingsView({
     return content
   }
 
-  return <AuthProviderBridge socialProviders={[]}>{content}</AuthProviderBridge>
+  return <AuthProviderBridge>{content}</AuthProviderBridge>
 }
