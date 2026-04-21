@@ -1,6 +1,6 @@
 import { AccountSettingsCards, SecuritySettingsCards } from '@daveyplate/better-auth-ui'
-import { useEffect, useState } from 'react'
-import { Coins, Ticket } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Coins, Ticket, Upload, Trash2 } from 'lucide-react'
 
 import AuthProviderBridge from './AuthProviderBridge'
 import AuthRedirectToSignIn from './AuthRedirectToSignIn'
@@ -9,10 +9,49 @@ import AuthSignedOut from './AuthSignedOut'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
 import { authViewLocalization } from './auth-ui.localization'
+import { authSettingsCardsClassNames } from './auth-ui.theme'
+import { authClient } from '@/lib/auth-client'
+import { buildAuthAvatarSeed, buildAuthAvatarUrl, resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthSettingsViewProps } from './auth-ui.types'
 
-const securityCardClassNames = {
+const settingsInputGlowClass =
+  'input input-bordered h-11 w-full rounded-xl border border-primary/30 bg-base-100 text-base-content shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_0_0_3px_rgba(217,127,149,0.10),0_10px_30px_-18px_rgba(217,127,149,0.45)] transition-all duration-200 placeholder:text-base-content/50 hover:border-primary/40 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_0_0_3px_rgba(217,127,149,0.14),0_12px_32px_-18px_rgba(217,127,149,0.5)] focus:border-primary/60 focus:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_0_0_4px_rgba(217,127,149,0.20),0_14px_34px_-18px_rgba(217,127,149,0.6)] focus:outline-none focus-visible:ring-0'
+
+const accountCardClassNames = {
+  cards: 'grid gap-4 [&>*:first-child]:hidden',
   card: {
+    ...authSettingsCardsClassNames.card,
+    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none',
+    header: 'grid gap-1 px-5 pt-5',
+    content: 'grid gap-3 px-5 pb-4',
+    footer: 'flex flex-wrap items-center gap-2 border-t border-base-200/70 px-5 py-4',
+    cell: 'rounded-xl border border-base-200/70 bg-base-200/35 p-3',
+    input: settingsInputGlowClass,
+    avatar: {
+      base: 'h-24 w-24 overflow-hidden rounded-xl ring-1 ring-base-200/80',
+      image: 'h-full w-full object-cover',
+      fallback: 'h-full w-full rounded-xl bg-base-200 text-base-content/60',
+      fallbackIcon: 'h-7 w-7',
+    },
+    button:
+      'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-none transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
+    primaryButton:
+      'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-none transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
+    secondaryButton: 'btn h-10 rounded-xl border border-base-200 bg-base-100 text-base-content hover:bg-base-200/70',
+    outlineButton: 'btn h-10 rounded-xl border border-base-200 bg-base-100 text-base-content hover:bg-base-200/70',
+  },
+} as const
+
+const securityCardClassNames = {
+  cards: 'grid gap-4',
+  card: {
+    ...authSettingsCardsClassNames.card,
+    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none',
+    header: 'grid gap-1 px-5 pt-5',
+    content: 'grid gap-3 px-5 pb-4',
+    footer: 'flex flex-wrap items-center gap-2 border-t border-base-200/70 px-5 py-4',
+    cell: 'rounded-xl border border-base-200/70 bg-base-200/35 p-3',
+    input: settingsInputGlowClass,
     destructiveButton: 'btn btn-error btn-sm border-0 text-error-content hover:bg-error/90',
   },
 } as const
@@ -23,34 +62,139 @@ export default function AuthSettingsView({
   withProvider = true,
 }: AuthSettingsViewProps) {
   const [wallet, setWallet] = useState<{ freeBalance: number; paidBalance: number; coinBalance: number } | null>(null)
+  const [profile, setProfile] = useState<{ name: string; email: string; image?: string; avatarUrl?: string; id?: string } | null>(null)
+  const [avatarError, setAvatarError] = useState<string | null>(null)
+  const [isAvatarLoading, setIsAvatarLoading] = useState(false)
+  const avatarInputRef = useRef<HTMLInputElement>(null)
+
+  async function loadSessionProfile() {
+    const sessionResult = await authClient.getSession()
+    const payload =
+      sessionResult && typeof sessionResult === 'object' && 'data' in sessionResult
+        ? (sessionResult as { data?: { user?: Record<string, unknown> } }).data
+        : (sessionResult as { user?: Record<string, unknown> } | null)
+
+    const u = payload?.user
+    if (!u) {
+      setProfile(null)
+      return
+    }
+
+    setProfile({
+      id: typeof u.id === 'string' ? u.id : undefined,
+      name: typeof u.name === 'string' ? u.name : 'Utilisateur',
+      email: typeof u.email === 'string' ? u.email : '',
+      image: typeof u.image === 'string' ? u.image : undefined,
+      avatarUrl: typeof u.avatarUrl === 'string' ? u.avatarUrl : undefined,
+    })
+  }
 
   useEffect(() => {
     let mounted = true
 
-    async function loadWallet() {
+    async function loadState() {
       try {
         const res = await fetch('/api/me/wallet', { credentials: 'include' })
-        if (!res.ok || !mounted) return
-        const payload = (await res.json()) as {
-          data?: { freeBalance?: number; paidBalance?: number; coinBalance?: number }
+        if (res.ok && mounted) {
+          const payload = (await res.json()) as {
+            data?: { freeBalance?: number; paidBalance?: number; coinBalance?: number }
+          }
+          setWallet({
+            freeBalance: payload?.data?.freeBalance ?? 0,
+            paidBalance: payload?.data?.paidBalance ?? 0,
+            coinBalance: payload?.data?.coinBalance ?? 0,
+          })
         }
-        if (!mounted) return
-        setWallet({
-          freeBalance: payload?.data?.freeBalance ?? 0,
-          paidBalance: payload?.data?.paidBalance ?? 0,
-          coinBalance: payload?.data?.coinBalance ?? 0,
-        })
+        if (mounted) await loadSessionProfile()
       } catch {
         if (mounted) setWallet(null)
       }
     }
 
-    void loadWallet()
+    void loadState()
 
     return () => {
       mounted = false
     }
   }, [])
+
+  function openAvatarPicker() {
+    avatarInputRef.current?.click()
+  }
+
+  async function uploadAvatar(file: File) {
+    if (file.size > 800 * 1024) {
+      setAvatarError('Image trop lourde (max 800 Ko).')
+      return
+    }
+
+    setAvatarError(null)
+    setIsAvatarLoading(true)
+
+    try {
+      const image = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result ?? ''))
+        reader.onerror = () => reject(new Error('read_failed'))
+        reader.readAsDataURL(file)
+      })
+
+      const maybeUpdateUser = (authClient as unknown as { updateUser?: (data: { image: string | null }) => Promise<{ error?: unknown }> }).updateUser
+
+      if (maybeUpdateUser) {
+        const result = await maybeUpdateUser({ image })
+        if (result?.error) throw new Error('update_failed')
+      } else {
+        const res = await fetch('/api/me', {
+          method: 'PATCH',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image }),
+        })
+        if (!res.ok) throw new Error('update_failed')
+      }
+
+      await loadSessionProfile()
+    } catch {
+      setAvatarError("Impossible d'importer l'image pour le moment.")
+    } finally {
+      setIsAvatarLoading(false)
+    }
+  }
+
+  async function deleteAvatar() {
+    setAvatarError(null)
+    setIsAvatarLoading(true)
+
+    const fallbackAvatar = buildAuthAvatarUrl(
+      buildAuthAvatarSeed({
+        id: profile?.id,
+        name: profile?.name,
+        email: profile?.email,
+      }),
+    )
+
+    try {
+      const maybeUpdateUser = (authClient as unknown as { updateUser?: (data: { image: string }) => Promise<{ error?: unknown }> }).updateUser
+      if (maybeUpdateUser) {
+        const result = await maybeUpdateUser({ image: fallbackAvatar })
+        if (result?.error) throw new Error('delete_failed')
+      } else {
+        const res = await fetch('/api/me', {
+          method: 'PATCH',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: fallbackAvatar }),
+        })
+        if (!res.ok) throw new Error('delete_failed')
+      }
+      await loadSessionProfile()
+    } catch {
+      setAvatarError('Impossible de supprimer la photo pour le moment.')
+    } finally {
+      setIsAvatarLoading(false)
+    }
+  }
 
   const content = (
     <AuthUiErrorBoundary
@@ -68,71 +212,139 @@ export default function AuthSettingsView({
         )
       }
     >
-      <div className={className ?? 'mx-auto w-full max-w-3xl'}>
+      <div className={className ?? 'mx-auto w-full max-w-none'}>
         <AuthSignedIn withProvider={false}>
-          <div className="grid gap-4 lg:grid-cols-12">
-            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8">
+          <div className="grid gap-4 lg:grid-cols-12 lg:items-start xl:grid-cols-[25%_35%_40%]">
+            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8 xl:col-span-1">
               <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/60">Compte</h3>
-              <AccountSettingsCards localization={authViewLocalization} />
-            </section>
 
-            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4 lg:col-span-4">
-              <h3 className="text-sm font-bold text-base-content">Wallet</h3>
-              {wallet ? (
-                <>
-                  <p className="mt-1 text-xs text-base-content/60">
-                    Tickets disponibles : <strong>{wallet.freeBalance + wallet.paidBalance}</strong>
-                  </p>
-                  <div className="mt-3 grid gap-2">
-                    <div className="rounded-xl bg-base-200/70 p-3">
-                      <p className="flex items-center gap-1 text-[11px] text-base-content/60">
-                        <Ticket size={12} /> Gratuits mensuels
-                      </p>
-                      <p className="mt-1 text-base font-bold text-base-content">{wallet.freeBalance}</p>
-                      <p className="text-[10px] text-base-content/50">Expirent chaque mois si non utilises</p>
+              <div className="mb-4 rounded-2xl border border-base-200/70 bg-base-100 p-4 sm:p-5">
+                <input
+                  ref={avatarInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/gif,image/webp"
+                  className="hidden"
+                  onChange={event => {
+                    const file = event.target.files?.[0]
+                    if (file) void uploadAvatar(file)
+                    event.currentTarget.value = ''
+                  }}
+                />
+
+                <div className="grid gap-4 xl:grid-cols-1 2xl:grid-cols-[96px_minmax(0,1fr)] 2xl:items-center">
+                  <button
+                    type="button"
+                    onClick={openAvatarPicker}
+                    disabled={isAvatarLoading}
+                    className="group h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-base-200/80 bg-base-200/40 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+                    title="Importer une photo"
+                  >
+                    <img
+                      src={resolveAuthAvatarUrl({
+                        id: profile?.id,
+                        name: profile?.name,
+                        email: profile?.email,
+                        image: profile?.image,
+                        avatarUrl: profile?.avatarUrl,
+                      })}
+                      alt="Photo de profil"
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+
+                  <div className="min-w-0">
+                    <h4 className="text-xl font-bold leading-tight text-base-content">Photo de profil</h4>
+                    <p className="mt-1 text-sm text-base-content/60">JPG, GIF ou PNG · max 800 Ko</p>
+                    <div className="mt-4 grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={openAvatarPicker}
+                        disabled={isAvatarLoading}
+                        className="btn h-11 w-full justify-center rounded-xl border-0 bg-primary px-3 text-primary-content hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        <Upload size={16} />
+                        {isAvatarLoading ? 'Import...' : 'Importer'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void deleteAvatar()}
+                        disabled={isAvatarLoading}
+                        className="btn h-11 w-full justify-center rounded-xl border border-base-200 bg-base-100 px-3 text-base-content hover:bg-base-200/70 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        <Trash2 size={16} />
+                        Supprimer
+                      </button>
                     </div>
-                    <div className="rounded-xl bg-base-200/70 p-3">
-                      <p className="flex items-center gap-1 text-[11px] text-base-content/60">
-                        <Ticket size={12} /> Payants / convertis
-                      </p>
-                      <p className="mt-1 text-base font-bold text-base-content">{wallet.paidBalance}</p>
-                      <p className="text-[10px] text-base-content/50">Permanents</p>
-                    </div>
-                    <div className="rounded-xl bg-base-200/70 p-3">
-                      <p className="flex items-center gap-1 text-[11px] text-base-content/60">
-                        <Coins size={12} /> Love Coins
-                      </p>
-                      <p className="mt-1 text-base font-bold text-base-content">{wallet.coinBalance}</p>
-                    </div>
+                    {avatarError && <p className="mt-2 text-xs font-medium text-error">{avatarError}</p>}
                   </div>
-                </>
-              ) : (
-                <p className="mt-2 text-xs text-base-content/60">Chargement du wallet...</p>
-              )}
+                </div>
+              </div>
+
+              <AccountSettingsCards
+                classNames={accountCardClassNames}
+                localization={authViewLocalization}
+              />
             </section>
 
-            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8">
+            <aside className="space-y-4 lg:col-span-4 xl:col-span-1 lg:sticky lg:top-24 lg:self-start">
+              <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
+                <h3 className="text-sm font-bold text-base-content">Wallet</h3>
+                {wallet ? (
+                  <>
+                    <p className="mt-1 text-xs text-base-content/60">
+                      Tickets disponibles : <strong>{wallet.freeBalance + wallet.paidBalance}</strong>
+                    </p>
+                    <div className="mt-3 grid gap-2">
+                      <div className="rounded-xl bg-base-200/70 p-3">
+                        <p className="flex items-center gap-1 text-[11px] text-base-content/60">
+                          <Ticket size={12} /> Gratuits mensuels
+                        </p>
+                        <p className="mt-1 text-base font-bold text-base-content">{wallet.freeBalance}</p>
+                        <p className="text-[10px] text-base-content/50">Expirent chaque mois si non utilises</p>
+                      </div>
+                      <div className="rounded-xl bg-base-200/70 p-3">
+                        <p className="flex items-center gap-1 text-[11px] text-base-content/60">
+                          <Ticket size={12} /> Payants / convertis
+                        </p>
+                        <p className="mt-1 text-base font-bold text-base-content">{wallet.paidBalance}</p>
+                        <p className="text-[10px] text-base-content/50">Permanents</p>
+                      </div>
+                      <div className="rounded-xl bg-base-200/70 p-3">
+                        <p className="flex items-center gap-1 text-[11px] text-base-content/60">
+                          <Coins size={12} /> Love Coins
+                        </p>
+                        <p className="mt-1 text-base font-bold text-base-content">{wallet.coinBalance}</p>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-2 text-xs text-base-content/60">Chargement du wallet...</p>
+                )}
+              </section>
+
+              <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
+                <h3 className="text-sm font-bold text-base-content">Raccourcis</h3>
+                <p className="mt-1 text-xs text-base-content/60">Acces rapide aux actions les plus frequentes.</p>
+                <div className="mt-3 flex flex-col gap-2">
+                  <a href="/events" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
+                    Voir les evenements
+                  </a>
+                  <a href="/testimonial" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
+                    Partager un temoignage
+                  </a>
+                  <a href="/shop" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
+                    Explorer les offres
+                  </a>
+                </div>
+              </section>
+            </aside>
+
+            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8 xl:col-span-1">
               <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/60">Securite</h3>
               <SecuritySettingsCards
                 classNames={securityCardClassNames}
                 localization={authViewLocalization}
               />
-            </section>
-
-            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4 lg:col-span-4">
-              <h3 className="text-sm font-bold text-base-content">Raccourcis</h3>
-              <p className="mt-1 text-xs text-base-content/60">Acces rapide aux actions les plus frequentes.</p>
-              <div className="mt-3 flex flex-col gap-2">
-                <a href="/events" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
-                  Voir les evenements
-                </a>
-                <a href="/testimonial" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
-                  Partager un temoignage
-                </a>
-                <a href="/shop" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
-                  Explorer les offres
-                </a>
-              </div>
             </section>
           </div>
         </AuthSignedIn>
@@ -151,5 +363,5 @@ export default function AuthSettingsView({
     return content
   }
 
-  return <AuthProviderBridge>{content}</AuthProviderBridge>
+  return <AuthProviderBridge socialProviders={[]}>{content}</AuthProviderBridge>
 }

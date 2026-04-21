@@ -18,6 +18,7 @@ export default function AuthProviderBridge({
   children,
   basePath = '/auth',
   redirectTo = '/',
+  socialProviders = defaultSocialProviders,
 }: AuthProviderBridgeProps) {
   const hooks = {
     useSession: () => {
@@ -55,7 +56,7 @@ export default function AuthProviderBridge({
       hooks={hooks}
       avatar={true}
       deleteUser={true}
-      social={{ providers: defaultSocialProviders }}
+      social={{ providers: socialProviders }}
       credentials={{ forgotPassword: true }}
       signUp={{ fields: ['name'] }}
     >

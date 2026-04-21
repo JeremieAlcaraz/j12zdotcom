@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { AuthViewClassNames } from '@daveyplate/better-auth-ui'
+import type { SocialProvider } from 'better-auth/social-providers'
 
 export interface AuthUiSharedProps {
   fallback?: ReactNode
@@ -28,4 +29,5 @@ export interface AuthProviderBridgeProps {
   children: ReactNode
   basePath?: string
   redirectTo?: string
+  socialProviders?: SocialProvider[]
 }
