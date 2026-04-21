@@ -392,32 +392,32 @@ export default function AuthSettingsView({
 
             <aside className="space-y-4 lg:col-span-4 xl:col-span-1 lg:sticky lg:top-24 lg:self-start">
               <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
-                <h3 className="text-sm font-bold text-base-content">Wallet</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Wallet</h3>
                 {wallet ? (
                   <>
-                    <p className="mt-1 text-xs text-base-content/60">
-                      Tickets disponibles : <strong>{wallet.freeBalance + wallet.paidBalance}</strong>
+                    <p className="mt-1 text-sm text-base-content/70">
+                      Tickets disponibles : <strong className="text-base-content">{wallet.freeBalance + wallet.paidBalance}</strong>
                     </p>
                     <div className="mt-3 grid gap-2">
-                      <div className="rounded-xl bg-base-200/70 p-3">
-                        <p className="flex items-center gap-1 text-[11px] text-base-content/60">
+                      <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
+                        <p className="flex items-center gap-2 text-xs font-semibold text-base-content/75">
                           <img src="/ticket-free.svg" alt="Ticket gratuit" className="h-6 w-6" /> Gratuits mensuels
                         </p>
-                        <p className="mt-1 text-base font-bold text-base-content">{wallet.freeBalance}</p>
-                        <p className="text-[10px] text-base-content/50">Expirent chaque mois si non utilises</p>
+                        <p className="mt-1 text-xl font-bold text-base-content">{wallet.freeBalance}</p>
+                        <p className="text-xs text-base-content/55">Expirent chaque mois si non utilises</p>
                       </div>
-                      <div className="rounded-xl bg-base-200/70 p-3">
-                        <p className="flex items-center gap-1 text-[11px] text-base-content/60">
+                      <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
+                        <p className="flex items-center gap-2 text-xs font-semibold text-base-content/75">
                           <img src="/ticket-paid.svg" alt="Ticket payant" className="h-6 w-6" /> Payants / convertis
                         </p>
-                        <p className="mt-1 text-base font-bold text-base-content">{wallet.paidBalance}</p>
-                        <p className="text-[10px] text-base-content/50">Permanents</p>
+                        <p className="mt-1 text-xl font-bold text-base-content">{wallet.paidBalance}</p>
+                        <p className="text-xs text-base-content/55">Permanents</p>
                       </div>
-                      <div className="rounded-xl bg-base-200/70 p-3">
-                        <p className="flex items-center gap-1 text-[11px] text-base-content/60">
-                          <Coins size={12} /> Love Coins
+                      <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
+                        <p className="flex items-center gap-2 text-xs font-semibold text-base-content/75">
+                          <Coins size={14} /> Love Coins
                         </p>
-                        <p className="mt-1 text-base font-bold text-base-content">{wallet.coinBalance}</p>
+                        <p className="mt-1 text-xl font-bold text-base-content">{wallet.coinBalance}</p>
                       </div>
                     </div>
                   </>

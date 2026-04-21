@@ -4,18 +4,44 @@
    width="100%"
    height="100%"
    version="1.1"
-   xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <style>
-      .bg-shadow { fill: #E0B84A; }
-      .bg-main { fill: #FFE08A; }
-      .face { fill: #6F5221; }
-      .blush { fill: #FFD07A; opacity: 0.8; }
+   id="svg8"
+   sodipodi:docname="pink-ticket-event.legacy.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview8"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.2567763"
+     inkscape:cx="111.39611"
+     inkscape:cy="46.149819"
+     inkscape:window-width="1470"
+     inkscape:window-height="923"
+     inkscape:window-x="0"
+     inkscape:window-y="33"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg8" />
+  <defs
+     id="defs1">
+    <style
+       id="style1">
+      .bg-shadow { fill: #E5839C; }
+      .bg-main { fill: #FFB3C6; }
+      .face { fill: #7A3B4C; }
+      .blush { fill: #FF8BAA; opacity: 0.8; }
       .white-detail { fill: #FFFFFF; }
-      .line {
-        stroke: #FFFFFF;
-        stroke-width: 4;
-        stroke-linecap: round;
+      .line { 
+        stroke: #FFFFFF; 
+        stroke-width: 4; 
+        stroke-linecap: round; 
       }
       .text {
         fill: #FFFFFF;
@@ -32,21 +58,93 @@
   </defs>
   <path
      class="bg-shadow"
-     d="M 30 26 H 270 a 20 20 0 0 1 20 20 V 71 a 20 20 0 0 0 0 40 V 136 a 20 20 0 0 1 -20 20 H 30 a 20 20 0 0 1 -20 -20 V 111 a 20 20 0 0 0 0 -40 V 46 a 20 20 0 0 1 20 -20 Z" />
+     d="M 30 26             H 270             a 20 20 0 0 1 20 20             V 71             a 20 20 0 0 0 0 40             V 136             a 20 20 0 0 1 -20 20             H 30             a 20 20 0 0 1 -20 -20             V 111             a 20 20 0 0 0 0 -40             V 46             a 20 20 0 0 1 20 -20 Z"
+     id="path1"
+     inkscape:label="shadow" />
   <path
      class="bg-main"
-     d="M 30 20 H 270 a 20 20 0 0 1 20 20 V 65 a 20 20 0 0 0 0 40 V 130 a 20 20 0 0 1 -20 20 H 30 a 20 20 0 0 1 -20 -20 V 105 a 20 20 0 0 0 0 -40 V 40 a 20 20 0 0 1 20 -20 Z" />
-  <line class="line" x1="210" y1="30" x2="210" y2="140" stroke-dasharray="8 8" />
-  <text x="110" y="65" text-anchor="middle" class="text">TICKET</text>
-  <g transform="translate(0, -5)">
-    <ellipse cx="70" cy="100" rx="9" ry="5" class="blush" />
-    <ellipse cx="150" cy="100" rx="9" ry="5" class="blush" />
-    <circle cx="85" cy="90" r="5" class="face" />
-    <circle cx="135" cy="90" r="5" class="face" />
-    <path d="M 100 100 Q 110 115 120 100" fill="none" stroke="#6F5221" stroke-width="4" stroke-linecap="round" />
+     d="M 30 20             H 270             a 20 20 0 0 1 20 20             V 65             a 20 20 0 0 0 0 40             V 130             a 20 20 0 0 1 -20 20             H 30             a 20 20 0 0 1 -20 -20             V 105             a 20 20 0 0 0 0 -40             V 40             a 20 20 0 0 1 20 -20 Z"
+     id="path2"
+     inkscape:label="front_body" />
+  <line
+     class="line"
+     x1="210"
+     y1="30"
+     x2="210"
+     y2="140"
+     stroke-dasharray="8 8"
+     id="line3"
+     inkscape:label="dot_line" />
+  <text
+     x="110"
+     y="65"
+     text-anchor="middle"
+     class="text"
+     id="text3"
+     inkscape:label="TICKET">TICKET</text>
+  <g
+     transform="translate(0, -5)"
+     id="g5"
+     inkscape:label="face">
+    <ellipse
+       cx="70"
+       cy="100"
+       rx="9"
+       ry="5"
+       class="blush"
+       id="ellipse3"
+       inkscape:label="left_cheek" />
+    <ellipse
+       cx="150"
+       cy="100"
+       rx="9"
+       ry="5"
+       class="blush"
+       id="ellipse4"
+       inkscape:label="right_cheek" />
+    <circle
+       cx="85"
+       cy="90"
+       r="5"
+       class="face"
+       id="circle4"
+       inkscape:label="left_eye" />
+    <circle
+       cx="135"
+       cy="90"
+       r="5"
+       class="face"
+       id="circle5"
+       inkscape:label="right_eye" />
+    <path
+       d="M 100 100 Q 110 115 120 100"
+       fill="none"
+       stroke="#7A3B4C"
+       stroke-width="4"
+       stroke-linecap="round"
+       id="path5"
+       inkscape:label="mouth" />
   </g>
-  <path class="white-detail" d="M 40 45 Q 50 45 50 35 Q 50 45 60 45 Q 50 45 50 55 Q 50 45 40 45 Z" />
-  <path class="white-detail" d="M 160 120 Q 165 120 165 115 Q 165 120 170 120 Q 165 120 165 125 Q 165 120 160 120 Z" />
-  <path class="white-detail" d="M 250 65 C 250 65 232 58 232 75 C 232 92 250 105 250 105 C 250 105 268 92 268 75 C 268 58 250 65 250 65 Z" />
-  <text x="250" y="132" text-anchor="middle" class="text text-small">FREE</text>
+  <path
+     class="white-detail"
+     d="M 40 45 Q 50 45 50 35 Q 50 45 60 45 Q 50 45 50 55 Q 50 45 40 45 Z"
+     id="path6"
+     inkscape:label="top_star" />
+  <path
+     class="white-detail"
+     d="M 160 120 Q 165 120 165 115 Q 165 120 170 120 Q 165 120 165 125 Q 165 120 160 120 Z"
+     id="path7"
+     inkscape:label="bottom_star" />
+  <path
+     class="white-detail"
+     d="M 250 65             C 250 65 232 58 232 75             C 232 92 250 105 250 105             C 250 105 268 92 268 75             C 268 58 250 65 250 65 Z"
+     id="path8"
+     inkscape:label="heart" />
+  <text
+     x="250"
+     y="132"
+     text-anchor="middle"
+     class="text text-small"
+     id="text8"
+     inkscape:label="EVENT">EVENT</text>
 </svg>
