@@ -1,6 +1,6 @@
 import { AccountSettingsCards, SecuritySettingsCards } from '@daveyplate/better-auth-ui'
 import { useEffect, useRef, useState } from 'react'
-import { Coins, Upload, Trash2 } from 'lucide-react'
+import { Upload, Trash2 } from 'lucide-react'
 
 import AuthProviderBridge from './AuthProviderBridge'
 import AuthRedirectToSignIn from './AuthRedirectToSignIn'
@@ -21,10 +21,12 @@ const accountCardClassNames = {
   cards: 'grid gap-4 [&>*:first-child]:hidden',
   card: {
     ...authSettingsCardsClassNames.card,
-    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none',
+    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none gap-3',
     header: 'grid gap-1 px-5 pt-5',
-    content: 'grid gap-3 px-5 pb-4',
-    footer: 'flex flex-wrap items-center gap-2 border-t border-base-200/70 px-5 py-4',
+    description: 'text-xs text-base-content/55',
+    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/40',
+    content: 'grid gap-2 px-5 pb-0',
+    footer: 'flex flex-wrap items-start gap-1 border-t border-base-200/70 px-5 !py-1',
     cell: 'rounded-xl border border-base-200/70 bg-base-200/35 p-3',
     input: settingsInputGlowClass,
     avatar: {
@@ -46,10 +48,12 @@ const securityCardClassNames = {
   cards: 'grid gap-4',
   card: {
     ...authSettingsCardsClassNames.card,
-    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none',
+    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none gap-3',
     header: 'grid gap-1 px-5 pt-5',
-    content: 'grid gap-3 px-5 pb-4',
-    footer: 'flex flex-wrap items-center gap-2 border-t border-base-200/70 px-5 py-4',
+    description: 'text-xs text-base-content/55',
+    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/40',
+    content: 'grid gap-2 px-5 pb-0',
+    footer: 'flex flex-wrap items-start gap-1 border-t border-base-200/70 px-5 !py-1',
     cell: 'rounded-xl border border-base-200/70 bg-base-200/35 p-3',
     input: settingsInputGlowClass,
     destructiveButton: 'btn btn-error btn-sm border-0 text-error-content hover:bg-error/90',
@@ -133,6 +137,12 @@ export default function AuthSettingsView({
 }: AuthSettingsViewProps) {
   const [wallet, setWallet] = useState<{ freeBalance: number; paidBalance: number; coinBalance: number } | null>(null)
   const [profile, setProfile] = useState<{ name: string; email: string; image?: string; avatarUrl?: string; id?: string } | null>(null)
+
+  const freeTicketExpiryLabel = (() => {
+    const now = new Date()
+    const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0)
+    return new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit' }).format(monthEnd)
+  })()
   const [avatarError, setAvatarError] = useState<string | null>(null)
   const [isAvatarLoading, setIsAvatarLoading] = useState(false)
   const avatarInputRef = useRef<HTMLInputElement>(null)
@@ -390,57 +400,68 @@ export default function AuthSettingsView({
               />
             </section>
 
-            <aside className="space-y-4 lg:col-span-4 xl:col-span-1 lg:sticky lg:top-24 lg:self-start">
+            <aside className="space-y-4 lg:col-span-4 xl:col-span-1">
               <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Wallet</h3>
                 {wallet ? (
                   <>
-                    <p className="mt-1 text-sm text-base-content/70">
-                      Tickets disponibles : <strong className="text-base-content">{wallet.freeBalance + wallet.paidBalance}</strong>
-                    </p>
                     <div className="mt-3 grid gap-2">
-                      <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
-                        <p className="flex items-center gap-2 text-xs font-semibold text-base-content/75">
-                          <img src="/ticket-free.svg" alt="Ticket gratuit" className="h-6 w-6" /> Gratuits mensuels
-                        </p>
-                        <p className="mt-1 text-xl font-bold text-base-content">{wallet.freeBalance}</p>
-                        <p className="text-xs text-base-content/55">Expirent chaque mois si non utilises</p>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
+                          <div className="flex items-center gap-3">
+                            <p className="text-3xl font-bold leading-none text-base-content">{wallet.freeBalance}</p>
+                            <img src="/ticket-free.svg" alt="Ticket gratuit" className="h-14 w-14" />
+                          </div>
+                          <p className="mt-1 text-xs text-base-content/55">Expire le {freeTicketExpiryLabel}</p>
+                        </div>
+                        <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
+                          <div className="flex items-center gap-3">
+                            <p className="text-3xl font-bold leading-none text-base-content">{wallet.paidBalance}</p>
+                            <img src="/ticket-paid.svg" alt="Ticket payant" className="h-14 w-14" />
+                          </div>
+                          <p className="mt-1 text-xs text-base-content/55">Permanent</p>
+                        </div>
                       </div>
                       <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
-                        <p className="flex items-center gap-2 text-xs font-semibold text-base-content/75">
-                          <img src="/ticket-paid.svg" alt="Ticket payant" className="h-6 w-6" /> Payants / convertis
-                        </p>
-                        <p className="mt-1 text-xl font-bold text-base-content">{wallet.paidBalance}</p>
-                        <p className="text-xs text-base-content/55">Permanents</p>
-                      </div>
-                      <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
-                        <p className="flex items-center gap-2 text-xs font-semibold text-base-content/75">
-                          <Coins size={14} /> Love Coins
-                        </p>
-                        <p className="mt-1 text-xl font-bold text-base-content">{wallet.coinBalance}</p>
+                        <div className="flex items-center gap-3">
+                          <p className="text-3xl font-bold leading-none text-base-content">{wallet.coinBalance}</p>
+                          <img src="/love-coin.svg" alt="Love Coin" className="h-10 w-10" />
+                        </div>
                       </div>
                     </div>
+
+                    <ul className="mt-3 grid gap-1.5 text-xs text-base-content/65">
+                      <li className="flex items-start gap-2">
+                        <img src="/ticket-free.svg" alt="Ticket rose gratuit" className="mt-0.5 h-4 w-4" />
+                        <span>1 ticket rose est offert au debut de chaque mois a tous les comptes.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <img src="/ticket-paid.svg" alt="Ticket payant" className="mt-0.5 h-4 w-4" />
+                        <span>
+                          Un ticket payant peut s'acheter sur la{' '}
+                          <a href="/shop/ticket-rose" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
+                            boutique
+                          </a>{' '}
+                          (en € ou en Love Coins).
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <img src="/love-coin.svg" alt="Love Coin" className="mt-0.5 h-4 w-4" />
+                        <span>
+                          Un Love Coin est une monnaie du site. Les Love Coins peuvent s'obtenir de plusieurs facons ({' '}
+                          <a href="/blog/love-coins" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
+                            en savoir plus
+                          </a>
+                          ).
+                        </span>
+                      </li>
+                    </ul>
                   </>
                 ) : (
                   <p className="mt-2 text-xs text-base-content/60">Chargement du wallet...</p>
                 )}
               </section>
 
-              <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
-                <h3 className="text-sm font-bold text-base-content">Raccourcis</h3>
-                <p className="mt-1 text-xs text-base-content/60">Acces rapide aux actions les plus frequentes.</p>
-                <div className="mt-3 flex flex-col gap-2">
-                  <a href="/events" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
-                    Voir les evenements
-                  </a>
-                  <a href="/testimonial" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
-                    Partager un temoignage
-                  </a>
-                  <a href="/shop" className="rounded-xl bg-base-200/70 px-3 py-2 text-xs font-semibold text-base-content hover:bg-base-200">
-                    Explorer les offres
-                  </a>
-                </div>
-              </section>
             </aside>
 
             <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8 xl:col-span-1">

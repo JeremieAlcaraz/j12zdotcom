@@ -30,7 +30,7 @@ export const authViewLocalization: AuthLocalization = {
   NAME: "Nom",
   NAME_PLACEHOLDER: "Le nom que tu veux afficher",
   NAME_DESCRIPTION: "Choisis le nom qui te ressemble.",
-  NAME_INSTRUCTIONS: "32 caractères maximum, pour garder un affichage clair.",
+  NAME_INSTRUCTIONS: "Max 32 caractères pour un affichage clair.",
 
   PASSWORD: "Mot de passe",
   PASSWORD_PLACEHOLDER: "Ton mot de passe",
