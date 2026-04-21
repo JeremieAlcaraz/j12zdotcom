@@ -383,9 +383,9 @@ export default function AuthSettingsView({
                         type="button"
                         onClick={() => void deleteAvatar()}
                         disabled={isAvatarLoading}
-                        className="btn h-11 w-full justify-center rounded-xl border border-base-200 bg-base-100 px-3 text-base-content hover:bg-base-200/70 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="btn h-11 w-full justify-center rounded-xl border border-error/35 bg-error/10 px-3 font-semibold text-error hover:bg-error/15 disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        <Trash2 size={16} />
+                        <Trash2 strokeWidth={2.25} className="!h-4 !w-4 shrink-0" />
                         Supprimer
                       </button>
                     </div>
