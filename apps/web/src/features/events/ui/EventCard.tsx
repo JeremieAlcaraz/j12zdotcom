@@ -7,6 +7,7 @@ interface EventCardProps {
   id: string;
   title: string;
   eventDate: string;
+  eventEndDate?: string;
   location?: string;
   image: string;
   category?: string;
@@ -15,7 +16,13 @@ interface EventCardProps {
   replayUrl?: string;
 }
 
-export default function EventCard({ id, title, eventDate, location, image, category, isPast = false, excerpt, replayUrl }: EventCardProps) {
+export default function EventCard({ id, title, eventDate, eventEndDate, location, image, category, isPast = false, excerpt, replayUrl }: EventCardProps) {
+  const replayLabel = (() => {
+    if (replayUrl) return null
+    const endMs = eventEndDate ? new Date(eventEndDate).getTime() : new Date(eventDate).getTime()
+    const sevenDaysMs = 7 * 24 * 60 * 60 * 1000
+    return Date.now() - endMs < sevenDaysMs ? 'Replay bientôt disponible' : 'Pas de replay 🥺'
+  })()
   const truncatedTitle = title.split(/\s+/).slice(0, 4).join(' ') + (title.split(/\s+/).length > 4 ? '…' : '');
   const imageSrc = image?.trim() || '/og-image.png'
 
@@ -122,7 +129,7 @@ export default function EventCard({ id, title, eventDate, location, image, categ
                   style={{ backgroundColor: 'color-mix(in srgb, var(--card-text-muted) 10%, transparent)', color: 'var(--card-text-muted)' }}
                 >
                   <PlayCircle className="h-4 w-4" />
-                  <span>Replay bientôt disponible</span>
+                  <span>{replayLabel}</span>
                 </div>
               )
             )}

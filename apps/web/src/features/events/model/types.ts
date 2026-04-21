@@ -7,6 +7,7 @@ export interface EventCard {
   id: string
   title: string
   eventDate: string
+  eventEndDate?: string
   location?: string
   image: string
   category?: string
