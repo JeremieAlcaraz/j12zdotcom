@@ -20,7 +20,6 @@ Il définit des **contrats** que les adapters DB implémentent.
 |---------------------|-------------------------------------------------------|--------------------------------------------|
 | `user`              | User, CreateUserInput, UpdateUserInput                | Email unique, format validation            |
 | `offer` (canonique)| Offer, OfferKind, UpsertOfferInput                    | Price >= 0, branché sur content(kind=offer)|
-| `product` (legacy) | Product, ProductKind, UpsertProductInput              | Alias de compatibilité vers offer           |
 | `article`           | Article, CreateArticleInput, UpdateArticleInput       | Slug auto-generated, unique                |
 | `order`             | Order, CreateOrderInput, OrderPaymentStatus           | Statut paiement strict                     |
 | `event`             | EventRegistration, ScheduledReminder, UserEventLog    | Capacité, inscriptions, reminders          |
@@ -41,11 +40,6 @@ src/
     offer.types.ts     # Offer + priceCents + sku
     offer.repo.ts      # OfferRepository
     offer.service.ts   # Validation prix
-    index.ts
-  product/
-    product.types.ts   # Legacy alias (compat)
-    product.repo.ts    # Legacy alias (compat)
-    product.service.ts # Legacy alias (compat)
     index.ts
   article/
     article.types.ts   # Article + title + slug + status

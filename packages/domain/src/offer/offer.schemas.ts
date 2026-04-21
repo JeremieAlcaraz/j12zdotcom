@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const ProductCreateSchema = z.object({
+export const OfferCreateSchema = z.object({
   slug: z.string().min(1, 'Slug is required'),
   name: z.string().min(1, 'Name is required').max(200, 'Name too long'),
   type: z.enum(['product', 'service']),
@@ -21,4 +21,4 @@ export const ProductCreateSchema = z.object({
   notionId: z.string().optional(),
 })
 
-export const ProductUpdateSchema = ProductCreateSchema.omit({ slug: true }).partial()
+export const OfferUpdateSchema = OfferCreateSchema.omit({ slug: true }).partial()
