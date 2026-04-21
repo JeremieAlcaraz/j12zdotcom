@@ -1,6 +1,6 @@
 import { AccountSettingsCards, SecuritySettingsCards } from '@daveyplate/better-auth-ui'
 import { useEffect, useRef, useState } from 'react'
-import { Coins, Ticket, Upload, Trash2 } from 'lucide-react'
+import { Coins, Upload, Trash2 } from 'lucide-react'
 
 import AuthProviderBridge from './AuthProviderBridge'
 import AuthRedirectToSignIn from './AuthRedirectToSignIn'
@@ -401,14 +401,14 @@ export default function AuthSettingsView({
                     <div className="mt-3 grid gap-2">
                       <div className="rounded-xl bg-base-200/70 p-3">
                         <p className="flex items-center gap-1 text-[11px] text-base-content/60">
-                          <Ticket size={12} /> Gratuits mensuels
+                          <img src="/ticket-free.svg" alt="Ticket gratuit" className="h-4 w-4" /> Gratuits mensuels
                         </p>
                         <p className="mt-1 text-base font-bold text-base-content">{wallet.freeBalance}</p>
                         <p className="text-[10px] text-base-content/50">Expirent chaque mois si non utilises</p>
                       </div>
                       <div className="rounded-xl bg-base-200/70 p-3">
                         <p className="flex items-center gap-1 text-[11px] text-base-content/60">
-                          <Ticket size={12} /> Payants / convertis
+                          <img src="/ticket-paid.svg" alt="Ticket payant" className="h-4 w-4" /> Payants / convertis
                         </p>
                         <p className="mt-1 text-base font-bold text-base-content">{wallet.paidBalance}</p>
                         <p className="text-[10px] text-base-content/50">Permanents</p>
