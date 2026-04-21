@@ -21,6 +21,7 @@ export const eventsCollection = defineCollection({
     mascotPosture: z.enum(MASCOT_POSTURES),
     coverStyle: z.literal('event-hero-v1').optional(),
     coverGenerated: z.boolean().optional(),
+    replayUrl: z.string().url().optional(),
     eventDate: z.string(),
     eventEndDate: z.string().optional(),
     excerpt: z.string().optional(),

@@ -12,9 +12,10 @@ interface EventCardProps {
   category?: string;
   isPast?: boolean;
   excerpt?: string;
+  replayUrl?: string;
 }
 
-export default function EventCard({ id, title, eventDate, location, image, category, isPast = false, excerpt }: EventCardProps) {
+export default function EventCard({ id, title, eventDate, location, image, category, isPast = false, excerpt, replayUrl }: EventCardProps) {
   const truncatedTitle = title.split(/\s+/).slice(0, 4).join(' ') + (title.split(/\s+/).length > 4 ? '…' : '');
   const imageSrc = image?.trim() || '/og-image.png'
 
@@ -103,13 +104,27 @@ export default function EventCard({ id, title, eventDate, location, image, categ
             </div>
 
             {isPast && (
-              <div
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm transition-colors"
-                style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}
-              >
-                <PlayCircle className="h-4 w-4" />
-                <span>Voir le replay</span>
-              </div>
+              replayUrl ? (
+                <a
+                  href={replayUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={e => e.stopPropagation()}
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm transition-colors"
+                  style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}
+                >
+                  <PlayCircle className="h-4 w-4" />
+                  <span>Voir le replay</span>
+                </a>
+              ) : (
+                <div
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm"
+                  style={{ backgroundColor: 'color-mix(in srgb, var(--card-text-muted) 10%, transparent)', color: 'var(--card-text-muted)' }}
+                >
+                  <PlayCircle className="h-4 w-4" />
+                  <span>Replay bientôt disponible</span>
+                </div>
+              )
             )}
           </div>
         </div>

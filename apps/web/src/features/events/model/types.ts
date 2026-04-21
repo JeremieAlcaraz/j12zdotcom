@@ -13,6 +13,7 @@ export interface EventCard {
   isPast?: boolean
   format?: string
   excerpt?: string
+  replayUrl?: string
 }
 
 export interface RelatedEvent {
@@ -43,6 +44,7 @@ export interface EventDetail extends EventCard {
   formatDetails?: string
   description?: string
   meetingUrl?: string | null
+  replayUrl?: string
   host?: EventHost
   group?: {
     name: string

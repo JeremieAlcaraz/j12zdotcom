@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, Clock, Video, Share2, ArrowRight, ArrowLeft, Check } from 'lucide-react';
+import { Calendar, Clock, Video, Share2, ArrowRight, ArrowLeft, Check, PlayCircle } from 'lucide-react';
 import type { EventDetail } from '../model/types';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
@@ -554,13 +554,26 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 {!participantsLabel && !urgencyLabel && <div className="mb-6" />}
 
                 {isEventPast ? (
-                  <button
-                    disabled
-                    className="w-full font-bold py-4 rounded-2xl disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-2"
-                    style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
-                  >
-                    Événement terminé
-                  </button>
+                  event.replayUrl ? (
+                    <a
+                      href={event.replayUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] flex items-center justify-center gap-2"
+                      style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}
+                    >
+                      <PlayCircle className="h-5 w-5" />
+                      Accéder au replay
+                    </a>
+                  ) : (
+                    <button
+                      disabled
+                      className="w-full font-bold py-4 rounded-2xl disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-2"
+                      style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
+                    >
+                      Événement terminé
+                    </button>
+                  )
                 ) : (
                   <>
                     {wallet !== null && !hasTicket && joinStatus === 'idle' ? (
