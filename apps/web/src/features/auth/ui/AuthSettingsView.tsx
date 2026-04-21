@@ -358,7 +358,7 @@ export default function AuthSettingsView({
 
                   <div className="min-w-0">
                     <h4 className="text-xl font-bold leading-tight text-base-content">Photo de profil</h4>
-                    <p className="mt-1 text-sm text-base-content/60">JPG, PNG, GIF ou WebP · optimisee automatiquement (max 10 Mo)</p>
+                    <p className="mt-1 text-sm text-base-content/60">JPG, PNG, GIF ou WebP</p>
                     <div className="mt-4 grid grid-cols-2 gap-2">
                       <button
                         type="button"
