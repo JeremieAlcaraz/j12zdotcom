@@ -15,7 +15,7 @@
  */
 
 import { useState, useRef, useEffect } from 'react'
-import { ChevronDown, Coins, Heart, LogOut, Settings, Ticket, User as UserIcon, Sparkles } from 'lucide-react'
+import { ChevronDown, Coins, Heart, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import type { UserProfile, MenuItem } from '@jeremie/shared'
 
@@ -237,8 +237,8 @@ export default function UserMenu({
           )}
 
           {ticketBalance !== null && ticketBalance !== undefined && (
-            <span className="ml-1 flex items-center gap-px rounded-full bg-pink-100 px-1.5 py-px text-[8px] font-bold text-pink-700">
-              <Ticket size={8} />
+            <span className="ml-1 flex items-center gap-1 rounded-full bg-violet-100 px-1.5 py-px text-[8px] font-bold text-violet-700">
+              <img src="/ticket-paid.svg" alt="Ticket payant" className="h-3 w-3" />
               {ticketBalance}
             </span>
           )}
@@ -293,7 +293,7 @@ export default function UserMenu({
                     <span>Échanger 100</span>
                     <img src="/love-coin.svg" alt="Love coin" className="h-4 w-4" />
                     <span>contre</span>
-                    <img src="/pink-ticket-event.svg" alt="Event ticket" className="h-4 w-4" />
+                    <img src="/ticket-paid.svg" alt="Ticket payant" className="h-4 w-4" />
                   </span>
                 }
                 hideIconBg={true}
