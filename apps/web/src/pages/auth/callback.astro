@@ -1,0 +1,20 @@
+---
+import BaseLayout from "@/layouts/Base.astro";
+import { AuthCallbackView } from "@features/auth";
+import { siteConfig } from "@site/config/siteConfig";
+
+export const prerender = false;
+
+const redirectTo = Astro.url.searchParams.get("redirectTo") ?? "/auth/settings";
+---
+
+<BaseLayout
+  title="Callback authentification"
+  meta_title={`Callback authentification | ${siteConfig.site.title}`}
+  description="Traitement du retour de connexion sociale."
+  image={siteConfig.metadata.image}
+>
+  <section class="mx-auto max-w-xl py-12">
+    <AuthCallbackView client:load redirectTo={redirectTo} />
+  </section>
+</BaseLayout>
