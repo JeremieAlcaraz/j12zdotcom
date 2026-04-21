@@ -43,10 +43,7 @@ const accountCardClassNames = {
 } as const
 
 const securityCardClassNames = {
-  // Better Auth UI shows both connected account rows and available provider rows.
-  // In settings UX we hide default-variant `Link` buttons from the last card (providers)
-  // to avoid duplicate Google rows when already connected.
-  cards: 'grid gap-4 [&>*:last-child_[data-slot=button].bg-primary]:hidden',
+  cards: 'grid gap-4',
   card: {
     ...authSettingsCardsClassNames.card,
     base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none',
@@ -69,6 +66,7 @@ export default function AuthSettingsView({
   const [avatarError, setAvatarError] = useState<string | null>(null)
   const [isAvatarLoading, setIsAvatarLoading] = useState(false)
   const avatarInputRef = useRef<HTMLInputElement>(null)
+  const settingsRootRef = useRef<HTMLDivElement>(null)
 
   async function loadSessionProfile() {
     const sessionResult = await authClient.getSession()
@@ -119,6 +117,41 @@ export default function AuthSettingsView({
     return () => {
       mounted = false
     }
+  }, [])
+
+  useEffect(() => {
+    const root = settingsRootRef.current
+    if (!root) return
+
+    const linkLabels = new Set(['link', 'lier'])
+    const unlinkLabels = new Set(['unlink', 'retirer le lien', 'delier'])
+
+    const hideRedundantProviderLinkRows = () => {
+      const cards = Array.from(root.querySelectorAll('[data-slot="card"]')) as HTMLElement[]
+      for (const card of cards) {
+        if (!card.textContent?.toLowerCase().includes('comptes connectés')) continue
+
+        const buttons = Array.from(card.querySelectorAll('[data-slot="button"]')) as HTMLButtonElement[]
+        const hasUnlink = buttons.some(btn => unlinkLabels.has(btn.textContent?.trim().toLowerCase() ?? ''))
+
+        for (const button of buttons) {
+          const label = button.textContent?.trim().toLowerCase() ?? ''
+          if (!linkLabels.has(label)) continue
+          const row = button.closest('[data-slot="card"]') as HTMLElement | null
+          if (!row || row === card) continue
+
+          // Hide redundant Link row only if at least one account is already connected.
+          row.style.display = hasUnlink ? 'none' : ''
+        }
+      }
+    }
+
+    hideRedundantProviderLinkRows()
+
+    const observer = new MutationObserver(() => hideRedundantProviderLinkRows())
+    observer.observe(root, { childList: true, subtree: true })
+
+    return () => observer.disconnect()
   }, [])
 
   function openAvatarPicker() {
@@ -215,7 +248,7 @@ export default function AuthSettingsView({
         )
       }
     >
-      <div className={className ?? 'mx-auto w-full max-w-none'}>
+      <div ref={settingsRootRef} className={className ?? 'mx-auto w-full max-w-none'}>
         <AuthSignedIn withProvider={false}>
           <div className="grid gap-4 lg:grid-cols-12 lg:items-start xl:grid-cols-[25%_35%_40%]">
             <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8 xl:col-span-1">
