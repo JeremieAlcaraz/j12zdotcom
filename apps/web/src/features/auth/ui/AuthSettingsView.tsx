@@ -43,7 +43,10 @@ const accountCardClassNames = {
 } as const
 
 const securityCardClassNames = {
-  cards: 'grid gap-4',
+  // Better Auth UI shows both connected account rows and available provider rows.
+  // In settings UX we hide default-variant `Link` buttons from the last card (providers)
+  // to avoid duplicate Google rows when already connected.
+  cards: 'grid gap-4 [&>*:last-child_[data-slot=button].bg-primary]:hidden',
   card: {
     ...authSettingsCardsClassNames.card,
     base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none',
