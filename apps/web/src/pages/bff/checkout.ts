@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const repos = await createRepositories()
-  const product = await repos.products.getBySlug(slug)
+  const product = await repos.offers.getBySlug(slug)
 
   if (!product) {
     return new Response(JSON.stringify({ error: "Product not found" }), {
