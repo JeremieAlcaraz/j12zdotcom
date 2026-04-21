@@ -56,6 +56,76 @@ const securityCardClassNames = {
   },
 } as const
 
+const MAX_AVATAR_INPUT_BYTES = 10 * 1024 * 1024 // 10 MB hard limit
+const MAX_GIF_INPUT_BYTES = 4 * 1024 * 1024 // keep GIF lightweight while preserving animation
+const MAX_AVATAR_DIMENSION = 1024
+const AVATAR_WEBP_QUALITY = 0.82
+
+function readFileAsDataURL(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result ?? ''))
+    reader.onerror = () => reject(new Error('read_failed'))
+    reader.readAsDataURL(file)
+  })
+}
+
+function loadImage(dataUrl: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => reject(new Error('image_decode_failed'))
+    img.src = dataUrl
+  })
+}
+
+async function optimizeAvatarForUpload(file: File): Promise<string> {
+  if (!file.type.startsWith('image/')) {
+    throw new Error('invalid_type')
+  }
+
+  if (file.size > MAX_AVATAR_INPUT_BYTES) {
+    throw new Error('too_large_hard')
+  }
+
+  // Keep GIF as-is to preserve animation.
+  if (file.type === 'image/gif') {
+    if (file.size > MAX_GIF_INPUT_BYTES) {
+      throw new Error('gif_too_large')
+    }
+    return readFileAsDataURL(file)
+  }
+
+  const sourceDataUrl = await readFileAsDataURL(file)
+  const image = await loadImage(sourceDataUrl)
+
+  const longestSide = Math.max(image.width, image.height)
+  const scale = longestSide > MAX_AVATAR_DIMENSION ? MAX_AVATAR_DIMENSION / longestSide : 1
+
+  const width = Math.max(1, Math.round(image.width * scale))
+  const height = Math.max(1, Math.round(image.height * scale))
+
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+
+  const ctx = canvas.getContext('2d')
+  if (!ctx) {
+    return sourceDataUrl
+  }
+
+  ctx.imageSmoothingEnabled = true
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(image, 0, 0, width, height)
+
+  const webp = canvas.toDataURL('image/webp', AVATAR_WEBP_QUALITY)
+  if (!webp || webp === 'data:,') {
+    return sourceDataUrl
+  }
+
+  return webp
+}
+
 export default function AuthSettingsView({
   className,
   fallback,
@@ -159,21 +229,11 @@ export default function AuthSettingsView({
   }
 
   async function uploadAvatar(file: File) {
-    if (file.size > 800 * 1024) {
-      setAvatarError('Image trop lourde (max 800 Ko).')
-      return
-    }
-
     setAvatarError(null)
     setIsAvatarLoading(true)
 
     try {
-      const image = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader()
-        reader.onload = () => resolve(String(reader.result ?? ''))
-        reader.onerror = () => reject(new Error('read_failed'))
-        reader.readAsDataURL(file)
-      })
+      const image = await optimizeAvatarForUpload(file)
 
       const maybeUpdateUser = (authClient as unknown as { updateUser?: (data: { image: string | null }) => Promise<{ error?: unknown }> }).updateUser
 
@@ -191,8 +251,16 @@ export default function AuthSettingsView({
       }
 
       await loadSessionProfile()
-    } catch {
-      setAvatarError("Impossible d'importer l'image pour le moment.")
+    } catch (error) {
+      if (error instanceof Error && error.message === 'too_large_hard') {
+        setAvatarError('Image trop lourde (max 10 Mo).')
+      } else if (error instanceof Error && error.message === 'gif_too_large') {
+        setAvatarError('GIF trop lourd (max 4 Mo pour conserver l\'animation).')
+      } else if (error instanceof Error && error.message === 'invalid_type') {
+        setAvatarError('Format non supporte. Utilise JPG, PNG, GIF ou WebP.')
+      } else {
+        setAvatarError("Impossible d'importer l'image pour le moment.")
+      }
     } finally {
       setIsAvatarLoading(false)
     }
@@ -290,7 +358,7 @@ export default function AuthSettingsView({
 
                   <div className="min-w-0">
                     <h4 className="text-xl font-bold leading-tight text-base-content">Photo de profil</h4>
-                    <p className="mt-1 text-sm text-base-content/60">JPG, GIF ou PNG · max 800 Ko</p>
+                    <p className="mt-1 text-sm text-base-content/60">JPG, PNG, GIF ou WebP · optimisee automatiquement (max 10 Mo)</p>
                     <div className="mt-4 grid grid-cols-2 gap-2">
                       <button
                         type="button"
