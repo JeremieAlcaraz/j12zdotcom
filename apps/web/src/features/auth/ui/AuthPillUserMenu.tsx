@@ -32,6 +32,7 @@ export default function AuthPillUserMenu() {
   const [user, setUser] = useState<UserProfile | null>(null)
   const [role, setRole] = useState<Role>('user')
   const [coinBalance, setCoinBalance] = useState<number | null>(null)
+  const [ticketBalance, setTicketBalance] = useState<number | null>(null)
 
   useEffect(() => {
     let mounted = true
@@ -65,9 +66,14 @@ export default function AuthPillUserMenu() {
         }
 
         if (walletResponse?.ok) {
-          const walletData = (await walletResponse.json()) as { data?: { coinBalance?: number } }
+          const walletData = (await walletResponse.json()) as {
+            data?: { coinBalance?: number; freeBalance?: number; paidBalance?: number }
+          }
           if (mounted) {
+            const freeBalance = walletData?.data?.freeBalance ?? 0
+            const paidBalance = walletData?.data?.paidBalance ?? 0
             setCoinBalance(walletData?.data?.coinBalance ?? null)
+            setTicketBalance(freeBalance + paidBalance)
           }
         }
       } catch {
@@ -100,6 +106,7 @@ export default function AuthPillUserMenu() {
     <UserMenu
       user={user}
       coinBalance={coinBalance}
+      ticketBalance={ticketBalance}
       menuItems={menuItems}
       subtitle={user.email}
       onMenuItemClick={item => {
@@ -114,7 +121,10 @@ export default function AuthPillUserMenu() {
         if (result?.error) return
         window.location.reload()
       }}
-      onRedeem={newBalance => setCoinBalance(newBalance)}
+      onRedeem={wallet => {
+        setCoinBalance(wallet.coinBalance)
+        setTicketBalance(wallet.freeBalance + wallet.paidBalance)
+      }}
     />
   )
 }

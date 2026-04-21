@@ -1,4 +1,6 @@
 import { AccountSettingsCards, SecuritySettingsCards } from '@daveyplate/better-auth-ui'
+import { useEffect, useState } from 'react'
+import { Coins, Ticket } from 'lucide-react'
 
 import AuthProviderBridge from './AuthProviderBridge'
 import AuthRedirectToSignIn from './AuthRedirectToSignIn'
@@ -20,6 +22,36 @@ export default function AuthSettingsView({
   fallback,
   withProvider = true,
 }: AuthSettingsViewProps) {
+  const [wallet, setWallet] = useState<{ freeBalance: number; paidBalance: number; coinBalance: number } | null>(null)
+
+  useEffect(() => {
+    let mounted = true
+
+    async function loadWallet() {
+      try {
+        const res = await fetch('/api/me/wallet', { credentials: 'include' })
+        if (!res.ok || !mounted) return
+        const payload = (await res.json()) as {
+          data?: { freeBalance?: number; paidBalance?: number; coinBalance?: number }
+        }
+        if (!mounted) return
+        setWallet({
+          freeBalance: payload?.data?.freeBalance ?? 0,
+          paidBalance: payload?.data?.paidBalance ?? 0,
+          coinBalance: payload?.data?.coinBalance ?? 0,
+        })
+      } catch {
+        if (mounted) setWallet(null)
+      }
+    }
+
+    void loadWallet()
+
+    return () => {
+      mounted = false
+    }
+  }, [])
+
   const content = (
     <AuthUiErrorBoundary
       fallback={
@@ -39,6 +71,37 @@ export default function AuthSettingsView({
       <div className={className ?? 'mx-auto w-full max-w-3xl'}>
         <AuthSignedIn withProvider={false}>
           <div className="space-y-4">
+            {wallet && (
+              <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
+                <h3 className="text-sm font-bold text-base-content">Wallet</h3>
+                <p className="mt-1 text-xs text-base-content/60">
+                  Tickets disponibles : <strong>{wallet.freeBalance + wallet.paidBalance}</strong>
+                </p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                  <div className="rounded-xl bg-base-200/70 p-3">
+                    <p className="flex items-center gap-1 text-[11px] text-base-content/60">
+                      <Ticket size={12} /> Gratuits mensuels
+                    </p>
+                    <p className="mt-1 text-base font-bold text-base-content">{wallet.freeBalance}</p>
+                    <p className="text-[10px] text-base-content/50">Expirent chaque mois si non utilises</p>
+                  </div>
+                  <div className="rounded-xl bg-base-200/70 p-3">
+                    <p className="flex items-center gap-1 text-[11px] text-base-content/60">
+                      <Ticket size={12} /> Payants / convertis
+                    </p>
+                    <p className="mt-1 text-base font-bold text-base-content">{wallet.paidBalance}</p>
+                    <p className="text-[10px] text-base-content/50">Permanents</p>
+                  </div>
+                  <div className="rounded-xl bg-base-200/70 p-3">
+                    <p className="flex items-center gap-1 text-[11px] text-base-content/60">
+                      <Coins size={12} /> Love Coins
+                    </p>
+                    <p className="mt-1 text-base font-bold text-base-content">{wallet.coinBalance}</p>
+                  </div>
+                </div>
+              </section>
+            )}
+
             <AccountSettingsCards localization={authViewLocalization} />
             <SecuritySettingsCards
               classNames={securityCardClassNames}

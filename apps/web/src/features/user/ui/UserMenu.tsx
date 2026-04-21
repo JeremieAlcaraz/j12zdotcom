@@ -15,7 +15,7 @@
  */
 
 import { useState, useRef, useEffect } from 'react'
-import { ChevronDown, Coins, Heart, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
+import { ChevronDown, Coins, Heart, LogOut, Settings, Ticket, User as UserIcon, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import type { UserProfile, MenuItem } from '@jeremie/shared'
 
@@ -27,7 +27,8 @@ interface UserMenuProps {
   subtitle?: string
   className?: string
   coinBalance?: number | null
-  onRedeem?: (newBalance: number) => void
+  ticketBalance?: number | null
+  onRedeem?: (wallet: { coinBalance: number; freeBalance: number; paidBalance: number }) => void
 }
 
 // Composant interne : DropdownMenuItem
@@ -87,6 +88,7 @@ export default function UserMenu({
   subtitle = 'Pro Member',
   className = '',
   coinBalance,
+  ticketBalance,
   onRedeem,
 }: UserMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
@@ -135,10 +137,23 @@ export default function UserMenu({
         method: 'POST',
         credentials: 'include',
       })
-      const data = (await res.json()) as { success: boolean; data?: { coinBalance?: number }; error?: string }
-      if (data.success && data.data?.coinBalance !== undefined) {
+      const data = (await res.json()) as {
+        success: boolean
+        data?: { coinBalance?: number; freeBalance?: number; paidBalance?: number }
+        error?: string
+      }
+      if (
+        data.success &&
+        data.data?.coinBalance !== undefined &&
+        data.data?.freeBalance !== undefined &&
+        data.data?.paidBalance !== undefined
+      ) {
         toast.success('✨ 1 ticket gagné ! Tu as échangé 100 Love Coins.')
-        onRedeem?.(data.data.coinBalance)
+        onRedeem?.({
+          coinBalance: data.data.coinBalance,
+          freeBalance: data.data.freeBalance,
+          paidBalance: data.data.paidBalance,
+        })
       } else {
         toast.error(data.error ?? "Échec de l'échange")
       }
@@ -218,6 +233,13 @@ export default function UserMenu({
             <span className="ml-1 flex items-center gap-px rounded-full bg-amber-100 px-1.5 py-px text-[8px] font-bold text-amber-700">
               <Coins size={8} />
               {coinBalance}
+            </span>
+          )}
+
+          {ticketBalance !== null && ticketBalance !== undefined && (
+            <span className="ml-1 flex items-center gap-px rounded-full bg-pink-100 px-1.5 py-px text-[8px] font-bold text-pink-700">
+              <Ticket size={8} />
+              {ticketBalance}
             </span>
           )}
 
