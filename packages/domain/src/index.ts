@@ -2,7 +2,7 @@
  * @jeremie/domain - Business logic layer (DB-agnostic)
  *
  * Ce package contient:
- * - Types du domaine (Item, User, Product, Article)
+ * - Types du domaine (User, Offer, Article, etc.)
  * - Interfaces des repositories (contrats stables)
  * - Services métier (règles business)
  *
@@ -33,11 +33,13 @@ export { makeUserService, type UserService, type UserServiceDeps, UserCreateSche
 
 // Offer domain (canonical commerce naming)
 export type { Offer, OfferKind, UpsertOfferInput, CreateOfferInput, UpdateOfferInput, OfferRepository } from "./offer"
-export { makeOfferService, type OfferService, type OfferServiceDeps } from "./offer"
-
-// Product domain (legacy compatibility, deprecated in favor of Offer*)
-export type { Product, ProductKind, UpsertProductInput, CreateProductInput, UpdateProductInput, ProductRepository } from "./product"
-export { makeProductService, type ProductService, type ProductServiceDeps, ProductCreateSchema, ProductUpdateSchema } from "./product"
+export {
+  makeOfferService,
+  type OfferService,
+  type OfferServiceDeps,
+  OfferCreateSchema,
+  OfferUpdateSchema,
+} from "./offer"
 
 // Article domain
 export type { Article, CreateArticleInput, UpdateArticleInput, ArticleRepository } from "./article"
