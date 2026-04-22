@@ -10,9 +10,10 @@ import { ticketVioletConfig } from './pages/ticket-violet.page'
 
 const ctaSchema = z.object({
   label: z.string().min(1),
-  action: z.enum(['booking', 'anchor', 'url', 'checkout']),
+  action: z.enum(['booking', 'anchor', 'url', 'checkout', 'redeemCoins']),
   target: z.string().optional(),
   href: z.string().optional(),
+  helper: z.string().optional(),
 })
 
 const mediaSchema = z.object({

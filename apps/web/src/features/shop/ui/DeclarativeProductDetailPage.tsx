@@ -1,10 +1,11 @@
 import { useEffect, useId, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { AuthGateProvider } from '@features/auth'
-import { X, CheckCircle2, ArrowRight, ChevronDown, Star, Quote, Sparkles } from 'lucide-react'
+import { X, CheckCircle2, ArrowRight, ChevronDown, Star, Quote, Sparkles, Coins, CircleHelp } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
@@ -14,7 +15,7 @@ type DeclarativeProductDetailPageProps = {
 const resolveCtaHref = (cta: ProductPageCta, product: ShopProduct): string => {
   if (cta.action === 'anchor') return cta.target ? `#${cta.target}` : '#'
   if (cta.action === 'url') return cta.href ?? '#'
-  if (cta.action === 'checkout') return '#'
+  if (cta.action === 'checkout' || cta.action === 'redeemCoins') return '#'
   return product.ctaUrl ?? '#booking'
 }
 
@@ -32,6 +33,54 @@ const CtaButton = ({
   const href = resolveCtaHref(cta, product)
   const isLg = size === 'lg'
   const [isLoading, setIsLoading] = useState(false)
+  const [isRedeeming, setIsRedeeming] = useState(false)
+  const [isRedeemConfirmOpen, setIsRedeemConfirmOpen] = useState(false)
+  const [isBrowser, setIsBrowser] = useState(false)
+  const [coinBalance, setCoinBalance] = useState<number | null>(null)
+  const [walletStatus, setWalletStatus] = useState<'idle' | 'loading' | 'ready' | 'unauth' | 'error'>('idle')
+
+  useEffect(() => {
+    setIsBrowser(typeof window !== 'undefined')
+  }, [])
+
+  useEffect(() => {
+    if (cta.action !== 'redeemCoins') return
+
+    let isMounted = true
+    const loadWallet = async () => {
+      setWalletStatus('loading')
+      try {
+        const res = await fetch('/api/me/wallet', { credentials: 'include' })
+        if (res.status === 401) {
+          if (isMounted) {
+            setWalletStatus('unauth')
+            setCoinBalance(null)
+          }
+          return
+        }
+
+        const json = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(json?.error ?? 'wallet_failed')
+
+        if (isMounted) {
+          const coins = Number(json?.data?.coinBalance ?? 0)
+          setCoinBalance(Number.isFinite(coins) ? coins : 0)
+          setWalletStatus('ready')
+        }
+      } catch (error) {
+        console.error('[declarative-wallet]', error)
+        if (isMounted) {
+          setWalletStatus('error')
+          setCoinBalance(null)
+        }
+      }
+    }
+
+    void loadWallet()
+    return () => {
+      isMounted = false
+    }
+  }, [cta.action])
 
   const runCheckout = async () => {
     if (isLoading) return
@@ -42,13 +91,50 @@ const CtaButton = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ slug: product.slug }),
       })
-      const data = await res.json()
-      if (!res.ok || !data?.url) throw new Error(data?.error ?? 'checkout_failed')
+
+      const raw = await res.text()
+      let data: any = null
+      try {
+        data = raw ? JSON.parse(raw) : null
+      } catch {
+        data = null
+      }
+
+      if (!res.ok || !data?.url) {
+        throw new Error(data?.error ?? 'Le checkout est indisponible pour le moment. Réessaie dans un instant.')
+      }
+
       window.location.href = data.url
-    } catch (error) {
+    } catch (error: any) {
       console.error('[declarative-checkout]', error)
       setIsLoading(false)
-      window.alert('Oups, impossible d\'ouvrir le checkout pour le moment.')
+      window.alert(error?.message ?? 'Oups, impossible d\'ouvrir le checkout pour le moment.')
+    }
+  }
+
+  const canRedeem = (coinBalance ?? 0) >= 100
+
+  const runRedeemCoins = async () => {
+    if (isRedeeming || !canRedeem) return
+    setIsRedeeming(true)
+    try {
+      const res = await fetch('/api/me/coins/redeem', {
+        method: 'POST',
+        credentials: 'include',
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data?.error ?? 'redeem_failed')
+
+      const nextCoins = Number(data?.data?.coinBalance ?? (coinBalance ?? 100) - 100)
+      setCoinBalance(Number.isFinite(nextCoins) ? nextCoins : Math.max((coinBalance ?? 100) - 100, 0))
+      setWalletStatus('ready')
+      setIsRedeemConfirmOpen(false)
+      window.alert('✨ 1 Ticket Violet ajouté à ton wallet (100 Love Coins échangés).')
+    } catch (error: any) {
+      console.error('[declarative-redeem]', error)
+      window.alert(error?.message ?? 'Impossible d\'échanger tes Love Coins pour le moment.')
+    } finally {
+      setIsRedeeming(false)
     }
   }
 
@@ -89,6 +175,101 @@ const CtaButton = ({
         {isLoading ? 'Ouverture…' : cta.label}
         <ArrowRight className="h-4 w-4" />
       </button>
+    )
+  }
+
+  if (cta.action === 'redeemCoins') {
+    const disabled = walletStatus !== 'ready' || !canRedeem || isRedeeming
+    const helperTitle =
+      cta.helper ??
+      (walletStatus === 'unauth'
+        ? 'Connecte-toi pour voir ton solde Love Coins.'
+        : 'Il faut 100 Love Coins pour obtenir 1 Ticket Violet.')
+
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => {
+            if (disabled) return
+            setIsRedeemConfirmOpen(true)
+          }}
+          disabled={disabled}
+          className={`inline-flex items-center gap-2 rounded-2xl border-2 ${isLg ? 'px-7 py-4 text-base' : 'px-5 py-3 text-sm'} font-semibold tracking-wide transition-all duration-300 ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
+          style={{
+            borderColor: disabled
+              ? 'var(--shop-text-muted)'
+              : 'color-mix(in srgb, var(--ds-secondary) 35%, var(--shop-text-muted))',
+            color: disabled ? 'var(--shop-text-primary)' : 'var(--ds-secondary-content)',
+            backgroundColor: disabled
+              ? 'color-mix(in srgb, var(--shop-surface-2) 80%, transparent)'
+              : 'var(--ds-secondary)',
+          }}
+          title={helperTitle}
+        >
+          <Coins className="h-4 w-4" />
+          {isRedeeming ? 'Échange…' : cta.label}
+          <span className="inline-flex items-center" title={helperTitle}>
+            <CircleHelp className="h-4 w-4" />
+          </span>
+        </button>
+
+        {isBrowser &&
+          isRedeemConfirmOpen &&
+          createPortal(
+            <div className="fixed inset-0 z-[1000]">
+              <button
+                type="button"
+                className="absolute inset-0"
+                style={{ backgroundColor: 'transparent' }}
+                aria-label="Fermer"
+                onClick={() => setIsRedeemConfirmOpen(false)}
+              />
+              <div
+                className="fixed left-1/2 top-1/2 w-[min(92vw,420px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-5 shadow-2xl"
+                style={{
+                  backgroundColor: 'var(--shop-surface-1, var(--color-base-100, #fff))',
+                  borderColor: 'var(--shop-border-subtle, color-mix(in srgb, var(--color-base-content, #111827) 16%, transparent))',
+                }}
+              >
+                <h3 className="text-base font-bold" style={{ color: 'var(--shop-text-primary, var(--color-base-content, #111827))' }}>
+                  Confirmer l'échange ?
+                </h3>
+                <p className="mt-2 text-sm" style={{ color: 'var(--shop-text-muted, color-mix(in srgb, var(--color-base-content, #111827) 72%, transparent))' }}>
+                  Tu vas échanger <strong>100 Love Coins</strong> contre <strong>1 Ticket Violet</strong>.
+                </p>
+                <div className="mt-5 flex justify-end gap-2">
+                  <button
+                    type="button"
+                    className="rounded-xl border px-4 py-2 text-sm font-semibold"
+                    style={{
+                      borderColor: 'var(--shop-border-subtle, color-mix(in srgb, var(--color-base-content, #111827) 16%, transparent))',
+                      color: 'var(--shop-text-muted, color-mix(in srgb, var(--color-base-content, #111827) 72%, transparent))',
+                      backgroundColor: 'transparent',
+                    }}
+                    onClick={() => setIsRedeemConfirmOpen(false)}
+                    disabled={isRedeeming}
+                  >
+                    Non
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded-xl px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                    style={{
+                      backgroundColor: 'var(--ds-primary)',
+                      color: 'var(--ds-primary-content)',
+                    }}
+                    onClick={() => void runRedeemCoins()}
+                    disabled={isRedeeming}
+                  >
+                    {isRedeeming ? 'Échange...' : 'Oui'}
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )}
+      </>
     )
   }
 

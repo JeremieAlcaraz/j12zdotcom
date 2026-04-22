@@ -54,21 +54,22 @@ export default function TicketChoiceModal({ isOpen, onClose }: TicketChoiceModal
               </p>
 
               <div className="flex flex-col gap-4">
-                {/* Option Effort — Love Coins (coming soon) */}
-                <div className="rounded-2xl p-5 opacity-50 cursor-not-allowed" style={{ border: '1.5px solid var(--card-border)' }}>
+                {/* Option Effort — Love Coins */}
+                <a
+                  href="/auth/settings"
+                  className="block rounded-2xl p-5 transition-all hover:opacity-90 active:scale-[0.99] no-underline"
+                  style={{ border: '1.5px solid var(--card-border)', backgroundColor: 'var(--event-card-bg)' }}
+                >
                   <div className="flex items-start gap-4">
                     <span className="text-3xl">💜</span>
                     <div>
-                      <p className="font-bold text-base">Avec des Love Coins</p>
+                      <p className="font-bold text-base">Utiliser mes Love Coins</p>
                       <p className="text-sm mt-0.5" style={{ color: 'var(--card-text-muted)' }}>
-                        Dépense tes coins gagnés en participant à la communauté.
+                        Echange 100 Love Coins contre 1 Ticket Violet depuis ton wallet.
                       </p>
-                      <span className="inline-block mt-2 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}>
-                        Bientôt disponible
-                      </span>
                     </div>
                   </div>
-                </div>
+                </a>
 
                 {/* Option Argent — Acheter */}
                 <a
@@ -79,7 +80,7 @@ export default function TicketChoiceModal({ isOpen, onClose }: TicketChoiceModal
                   <div className="flex items-start gap-4">
                     <span className="text-3xl">💳</span>
                     <div>
-                      <p className="font-bold text-base" style={{ color: 'var(--event-join-btn-text)' }}>Acheter un Ticket Violet — 15€</p>
+                      <p className="font-bold text-base" style={{ color: 'var(--event-join-btn-text)' }}>Acheter un Ticket Violet</p>
                       <p className="text-sm mt-0.5" style={{ color: 'color-mix(in srgb, var(--event-join-btn-text) 75%, transparent)' }}>
                         Paiement sécurisé via Stripe. Ticket permanent dans ton wallet.
                       </p>

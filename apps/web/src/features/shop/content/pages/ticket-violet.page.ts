@@ -13,8 +13,12 @@ export const ticketVioletConfig: ProductPageConfig = {
         subtitle:
           'Le Ticket Violet est le ticket payant pour reserver ta place immediatement. 1 ticket = 1 inscription.',
         microCopy: 'Prix affiche sur cette page = prix checkout Stripe (source DB canonique).',
-        ctaPrimary: { label: 'Acheter un Ticket Violet', action: 'checkout' },
-        ctaSecondary: { label: 'Comprendre les options', action: 'anchor', target: 'acquisition' },
+        ctaPrimary: { label: 'Acheter un Ticket Violet — 25€', action: 'checkout' },
+        ctaSecondary: {
+          label: 'Acheter avec 100 Love Coins',
+          action: 'redeemCoins',
+          helper: '100 Love Coins = 1 Ticket Violet. Le bouton est actif si ton solde est suffisant.',
+        },
       },
       media: {
         assetKey: 'ticket-violet.hero.main',
@@ -43,7 +47,7 @@ export const ticketVioletConfig: ProductPageConfig = {
         items: [
           'Ticket Rose : 1 ticket gratuit mensuel (non cumulable).',
           'Ticket Violet : ticket payant, achetable en boutique.',
-          'Love Coins : 100 coins peuvent etre convertis en 1 Ticket Violet.',
+          'Love Coins : 100 coins = 1 Ticket Violet (echange depuis ton wallet).',
         ],
       },
     },
