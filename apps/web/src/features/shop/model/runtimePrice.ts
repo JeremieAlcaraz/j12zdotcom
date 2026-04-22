@@ -1,0 +1,75 @@
+import { createClient } from '@jeremie/db'
+import type { ShopProduct } from './types'
+
+type ActiveOfferPriceRow = {
+  offer_slug: string
+  price_cents: number
+  currency?: string | null
+}
+
+type PriceOverride = {
+  priceValue: number
+  currency: string
+  price: string
+}
+
+function toDisplayCurrency(value?: string | null): string {
+  const normalized = String(value ?? 'eur').trim().toLowerCase()
+  if (normalized === 'eur') return '€'
+  if (normalized === 'usd') return '$'
+  return normalized.toUpperCase()
+}
+
+function formatDisplayPrice(priceValue: number, currency: string): string {
+  if (priceValue === 0) return 'Gratuit'
+  return `${Number.isInteger(priceValue) ? priceValue : priceValue.toFixed(2)} ${currency}`
+}
+
+export async function loadActiveOfferPriceOverrides(): Promise<Record<string, PriceOverride>> {
+  const db = await createClient()
+
+  try {
+    const [rows] = await db.query<Array<ActiveOfferPriceRow>>(
+      `SELECT offer_slug, price_cents, currency
+       FROM offer_price_version
+       WHERE is_active = true`,
+    )
+
+    const overrides: Record<string, PriceOverride> = {}
+
+    for (const row of rows ?? []) {
+      const slug = String(row.offer_slug ?? '').trim()
+      if (!slug) continue
+
+      const priceValue = Math.max(0, Number(row.price_cents ?? 0)) / 100
+      const currency = toDisplayCurrency(row.currency)
+
+      overrides[slug] = {
+        priceValue,
+        currency,
+        price: formatDisplayPrice(priceValue, currency),
+      }
+    }
+
+    return overrides
+  } finally {
+    await db.close()
+  }
+}
+
+export function applyOfferPriceOverrides(
+  products: ShopProduct[],
+  overrides: Record<string, PriceOverride>,
+): ShopProduct[] {
+  return products.map(product => {
+    const override = overrides[product.slug]
+    if (!override) return product
+
+    return {
+      ...product,
+      priceValue: override.priceValue,
+      currency: override.currency,
+      price: override.price,
+    }
+  })
+}

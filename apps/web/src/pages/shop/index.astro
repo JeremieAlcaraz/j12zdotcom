@@ -5,6 +5,7 @@ import ShopExperience from '@features/shop/islands/ShopExperience'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import { getCollection } from 'astro:content'
 import { mapAstroOffersToShopProducts } from '@features/shop/model/astro.mapper'
+import { applyOfferPriceOverrides, loadActiveOfferPriceOverrides } from '@features/shop/model/runtimePrice'
 import { isPublicContent } from '@/content/visibility'
 
 const entries = await getCollection('offers', ({ data }) =>
@@ -13,7 +14,15 @@ const entries = await getCollection('offers', ({ data }) =>
     lifecycleStatus: data.lifecycleStatus,
   })
 )
-const products = mapAstroOffersToShopProducts(entries)
+const baseProducts = mapAstroOffersToShopProducts(entries)
+
+let products = baseProducts
+try {
+  const overrides = await loadActiveOfferPriceOverrides()
+  products = applyOfferPriceOverrides(baseProducts, overrides)
+} catch (error) {
+  console.warn('[shop/index] failed to load active DB price overrides, fallback to frontmatter', error)
+}
 ---
 
 <BaseLayout title="S'équiper" contentWidth="full">
