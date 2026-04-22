@@ -4,15 +4,13 @@
 // Reçoit un { slug } de produit, crée une session Stripe Checkout et renvoie l'URL.
 //
 // Deux modes de pricing :
-// - price_id fixe  : si l'offre a un `stripePriceId` dans son frontmatter
-//                    (ex: ticket-rose) — rapports Stripe propres, coupons possibles
-// - price_data     : prix calculé à la volée depuis la DB (produits one-shot)
+// - price_id DB    : version active offer_price_version.stripe_price_id (source canonique)
+// - price_data     : fallback dynamique si aucune version Stripe active en DB
 // =============================================================================
 
 export const prerender = false
 
 import type { APIRoute } from "astro"
-import { getEntry } from "astro:content"
 import { createClient, createRepositories } from "@jeremie/db"
 import { stripe } from "@features/shop/lib/stripe"
 
@@ -46,16 +44,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const origin = new URL(request.url).origin
 
-  // Récupère stripePriceId depuis le frontmatter de la collection Astro si disponible
-  const offer = await getEntry("offers", slug)
-  const stripePriceIdTemplate = offer?.data.stripePriceId
-
-  // Résout le price_id depuis les variables d'environnement si c'est un placeholder
-  const stripePriceIdFromTemplate = stripePriceIdTemplate?.startsWith("STRIPE_")
-    ? (import.meta.env[stripePriceIdTemplate] as string | undefined)
-    : stripePriceIdTemplate
-
-  // Priorité au price versionné actif côté DB (workflow #273)
+  // Source canonique: price versionné actif côté DB (workflow #273)
   let stripePriceIdFromDb: string | undefined
   let activeOfferPriceVersion: number | undefined
   try {
@@ -69,10 +58,10 @@ export const POST: APIRoute = async ({ request }) => {
     stripePriceIdFromDb = rows?.[0]?.stripe_price_id ?? undefined
     activeOfferPriceVersion = rows?.[0]?.version
   } catch (err) {
-    console.warn("[checkout] failed to read active offer_price_version, fallback to template price", err)
+    console.warn("[checkout] failed to read active offer_price_version, fallback to dynamic price_data", err)
   }
 
-  const stripePriceId = stripePriceIdFromDb ?? stripePriceIdFromTemplate
+  const stripePriceId = stripePriceIdFromDb
 
   try {
     const session = await stripe.checkout.sessions.create({

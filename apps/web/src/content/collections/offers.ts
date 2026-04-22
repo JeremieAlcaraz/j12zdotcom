@@ -25,7 +25,7 @@ export const offerCollection = defineCollection({
     gallery: z.array(z.string()).default([]),
     ctaLabel: z.string().optional(),
     ctaUrl: z.string().optional(),
-    // Prix Stripe fixe — si présent, le checkout utilisera ce price_id plutôt que price_data dynamique
+    // Legacy optional: conservé pour ancien contenu, non utilisé par le checkout DB-canonique
     stripePriceId: z.string().optional(),
     // Canonical — obligatoires depuis T16
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),

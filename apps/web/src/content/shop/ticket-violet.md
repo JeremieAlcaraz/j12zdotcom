@@ -1,6 +1,6 @@
 ---
-title: Ticket Rose
-description: Un ticket pour participer a un evenement en ligne sur jeremie.app.
+title: Ticket Violet
+description: Un ticket payant pour participer a un evenement en ligne sur jeremie.app.
 type: product
 price: 15
 currency: €
@@ -9,7 +9,6 @@ featured: false
 cover: 'https://picsum.photos/id/110/400/400'
 gallery: []
 ctaLabel: Acheter un ticket
-stripePriceId: STRIPE_PRICE_TICKET_ROSE
 themes:
   - numerique
 offerType: ticket

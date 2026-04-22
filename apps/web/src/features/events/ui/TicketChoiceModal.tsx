@@ -72,14 +72,14 @@ export default function TicketChoiceModal({ isOpen, onClose }: TicketChoiceModal
 
                 {/* Option Argent — Acheter */}
                 <a
-                  href="/shop/ticket-rose"
+                  href="/shop/ticket-violet"
                   className="block rounded-2xl p-5 transition-all hover:opacity-90 active:scale-[0.99] no-underline"
                   style={{ backgroundColor: 'var(--event-join-btn-bg)', boxShadow: 'var(--event-join-btn-shadow)' }}
                 >
                   <div className="flex items-start gap-4">
                     <span className="text-3xl">💳</span>
                     <div>
-                      <p className="font-bold text-base" style={{ color: 'var(--event-join-btn-text)' }}>Acheter un ticket — 15€</p>
+                      <p className="font-bold text-base" style={{ color: 'var(--event-join-btn-text)' }}>Acheter un Ticket Violet — 15€</p>
                       <p className="text-sm mt-0.5" style={{ color: 'color-mix(in srgb, var(--event-join-btn-text) 75%, transparent)' }}>
                         Paiement sécurisé via Stripe. Ticket permanent dans ton wallet.
                       </p>

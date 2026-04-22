@@ -439,8 +439,8 @@ export default function AuthSettingsView({
                         <img src="/ticket-paid.svg" alt="Ticket payant" className="mt-0.5 h-4 w-4" />
                         <span>
                           Un ticket payant peut s'acheter sur la{' '}
-                          <a href="/shop/ticket-rose" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
-                            boutique
+                          <a href="/shop/ticket-violet" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
+                            boutique (Ticket Violet)
                           </a>{' '}
                           (en € ou en Love Coins).
                         </span>

@@ -94,7 +94,7 @@ async function run() {
     offersUpserted: 0,
     versionsCreated: 0,
     versionsReused: 0,
-    ticketRoseDetected: false,
+    ticketVioletDetected: false,
     warnings: [] as string[],
   }
 
@@ -116,13 +116,10 @@ async function run() {
       continue
     }
 
-    if (slug === 'ticket-rose') {
-      summary.ticketRoseDetected = true
+    if (slug === 'ticket-violet') {
+      summary.ticketVioletDetected = true
       if (priceCents !== 1500 || currency !== 'eur') {
-        summary.warnings.push(`[ticket-rose] expected 1500/eur but got ${priceCents}/${currency}`)
-      }
-      if (!stripePriceId) {
-        summary.warnings.push('[ticket-rose] stripePriceId placeholder not resolved (env missing?)')
+        summary.warnings.push(`[ticket-violet] expected 1500/eur but got ${priceCents}/${currency}`)
       }
     }
 
