@@ -6,8 +6,25 @@ Ce guide explique comment donner à un produit du shop sa propre page de vente d
 
 ## Quand utiliser ça ?
 
-Quand un produit mérite une vraie sales page (formations, coachings, services).
+Quand un produit mérite une vraie sales page (formations, coachings, tickets, offres premium).
 Les produits sans config tombent automatiquement sur la vue produit standard — aucune action requise de leur côté.
+
+---
+
+## Principe d'architecture (important)
+
+Séparer clairement:
+
+- **Modèle métier** (catalogue): `type` + `offerType`
+- **Stratégie de rendu** (UI): template de page déclarative vs vue générique
+
+Recommandation: **ne pas coupler le rendu à `offerType`**.
+Utiliser une couche template (registry par slug aujourd'hui, `pageTemplate` possible demain).
+
+Exemples:
+- `type=product, offerType=ticket, pageTemplate=sales_ticket`
+- `type=product, offerType=templates-notion, pageTemplate=generic_product`
+- `type=service, offerType=formation, pageTemplate=sales_formation`
 
 ---
 
@@ -32,7 +49,7 @@ import type { ProductPageConfig } from '../productPageConfig'
 
 export const monProduitConfig: ProductPageConfig = {
   pageId: 'mon-produit-v1',
-  offerType: 'formation', // ou 'coaching'
+  offerType: 'formation', // ou 'coaching' | 'ticket'
   sections: [
     {
       id: 'hero_main',
@@ -44,6 +61,11 @@ export const monProduitConfig: ProductPageConfig = {
         microCopy: 'Pour qui ? En une phrase.',
         ctaPrimary: { label: 'Réserver un appel', action: 'booking' },
         ctaSecondary: { label: 'Voir le programme', action: 'anchor', target: 'programme_modules' },
+      },
+      media: {
+        assetKey: 'mon-produit.hero.main',
+        alt: 'Visuel hero',
+        src: '/ticket-paid.svg', // optionnel, sinon fallback cover produit
       },
     },
     // … autres sections (voir types disponibles ci-dessous)
@@ -82,6 +104,12 @@ La clé doit correspondre exactement au `slug` du fichier `.md` dans `src/conten
 | `faq` | Accordion | Questions fréquentes |
 | `booking` | Bande CTA accentuée | Milieu de page |
 | `finalCta` | Bande CTA de clôture | Toujours en dernier |
+
+Actions CTA supportées:
+- `booking` (fallback vers `product.ctaUrl`)
+- `anchor`
+- `url`
+- `checkout` (POST `/bff/checkout` avec slug produit)
 
 Sections avec fond teinté automatique (bleed band) : `bulletList` avec id `for_whom` ou `proofs`, `modules`, `booking`, `finalCta`.
 

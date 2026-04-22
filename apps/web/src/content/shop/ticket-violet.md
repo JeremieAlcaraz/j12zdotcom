@@ -1,34 +1,57 @@
 ---
 title: Ticket Violet
-description: Un ticket payant pour participer a un evenement en ligne sur jeremie.app.
+description: Le ticket payant pour participer aux evenements en ligne.
 type: product
-price: 15
+price: 25
 currency: €
 isNew: false
-featured: false
-cover: 'https://picsum.photos/id/110/400/400'
-gallery: []
-ctaLabel: Acheter un ticket
+featured: true
+cover: '/ticket-paid.svg'
+gallery:
+  - '/ticket-paid.svg'
+ctaLabel: Acheter un Ticket Violet
 themes:
   - numerique
 offerType: ticket
 status: published
-excerpt: 'Participe a un evenement en ligne. Un ticket = une inscription.'
+excerpt: 'Participe a un evenement en ligne. 1 Ticket Violet = 1 inscription.'
 editorialStatus: published
 lifecycleStatus: active
 ---
 
-## A quoi sert ce ticket ?
+## Promesse
 
-Chaque evenement en ligne necessite un ticket pour s'inscrire.
-Ce ticket te donne acces a une session en direct.
+Le **Ticket Violet** te permet de reserver ta place sur un evenement en ligne en quelques secondes.
+C est l option simple quand tu veux participer tout de suite.
 
-## Comment obtenir un ticket ?
+## A quoi ca sert
 
-- **Acheter** — 15€ par ticket, credite instantanement dans ton wallet
-- **Gagner** — accumule 100 Love Coins et convertis-les en ticket gratuitement
+- 1 Ticket Violet = 1 inscription a un evenement
+- Le ticket est debite au moment du join
+- Tu gardes la main sur ton wallet (tickets + Love Coins)
 
-## Validite
+## Ticket Rose (gratuit) vs Ticket Violet (payant)
 
-Un ticket est consomme au moment de ton inscription a un evenement.
-Il ne expire pas tant que tu ne l'as pas utilise.
+- **Ticket Rose**: 1 ticket gratuit mensuel (non cumulable)
+- **Ticket Violet**: ticket payant, achetable en boutique
+- **Conversion Love Coins**: 100 Love Coins = 1 Ticket Violet
+
+## Validite et regles
+
+- Le Ticket Violet ne perime pas tant qu il n est pas utilise
+- Pas de remboursement automatique en cas d annulation
+- Le debit est applique au moment de l inscription
+
+## FAQ rapide
+
+### Pourquoi je vois un Ticket Rose et un Ticket Violet ?
+
+Le Ticket Rose est ton ticket gratuit mensuel. Le Ticket Violet est le ticket payant utilisable a tout moment.
+
+### Quand mon ticket est-il consomme ?
+
+Au moment ou tu confirmes ton inscription a un evenement.
+
+### Puis-je acheter plusieurs tickets violets ?
+
+Oui. Les tickets payants sont cumulables dans ton wallet.

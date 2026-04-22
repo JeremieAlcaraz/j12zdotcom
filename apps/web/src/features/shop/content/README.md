@@ -1,9 +1,8 @@
-# Declarative product pages (Formation/Coaching)
+# Declarative product pages (Formation/Coaching/Ticket)
 
 Files:
 - `productPageConfig.ts` → schema Zod + resolver
-- `pages/formation.page.ts`
-- `pages/coaching.page.ts`
+- `pages/*.page.ts` (ex: formation, coaching, ticket)
 
 ## Edit content by key
 
@@ -17,9 +16,13 @@ Example: change hero title for formation
 1. Copy `formation.page.ts` to `formation-v2.page.ts`
 2. Change `pageId`
 3. Update key content fields (`hero`, `modules`, CTA labels)
-4. Wire it in `productPageConfig.ts`
+4. Wire it in `productPageConfig.ts` (registry slug -> config)
 
 ## Visual placeholders
 
-Each hero can reference `media.assetKey` and `placeholder`.
+Each hero can reference:
+- `media.assetKey` (stable key for design handoff)
+- `media.placeholder`
+- `media.src` (optional direct image URL/path, fallback to `product.cover`)
+
 Later in T06, keep the same `assetKey` and swap to final assets.

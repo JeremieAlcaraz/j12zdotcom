@@ -14,6 +14,7 @@ type DeclarativeProductDetailPageProps = {
 const resolveCtaHref = (cta: ProductPageCta, product: ShopProduct): string => {
   if (cta.action === 'anchor') return cta.target ? `#${cta.target}` : '#'
   if (cta.action === 'url') return cta.href ?? '#'
+  if (cta.action === 'checkout') return '#'
   return product.ctaUrl ?? '#booking'
 }
 
@@ -30,6 +31,66 @@ const CtaButton = ({
 }) => {
   const href = resolveCtaHref(cta, product)
   const isLg = size === 'lg'
+  const [isLoading, setIsLoading] = useState(false)
+
+  const runCheckout = async () => {
+    if (isLoading) return
+    setIsLoading(true)
+    try {
+      const res = await fetch('/bff/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: product.slug }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data?.url) throw new Error(data?.error ?? 'checkout_failed')
+      window.location.href = data.url
+    } catch (error) {
+      console.error('[declarative-checkout]', error)
+      setIsLoading(false)
+      window.alert('Oups, impossible d\'ouvrir le checkout pour le moment.')
+    }
+  }
+
+  if (cta.action === 'checkout') {
+    const checkoutBaseClass =
+      variant === 'secondary'
+        ? `rounded-2xl border-2 ${isLg ? 'px-7 py-4 text-base' : 'px-5 py-3 text-sm'} font-semibold tracking-wide transition-all duration-300`
+        : variant === 'inline'
+          ? 'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold tracking-wide text-white transition-all duration-300'
+          : `inline-flex items-center gap-2 rounded-2xl ${isLg ? 'px-8 py-4 text-base' : 'px-6 py-3.5 text-sm'} font-semibold tracking-wide transition-all duration-300`
+
+    const checkoutStyle =
+      variant === 'secondary'
+        ? {
+            borderColor: 'var(--shop-text-muted)',
+            color: 'var(--shop-text-primary)',
+            backgroundColor: 'transparent',
+          }
+        : variant === 'inline'
+          ? {
+              backgroundColor: 'var(--shop-accent-main)',
+              boxShadow: 'var(--shop-shadow-card)',
+            }
+          : {
+              backgroundColor: 'var(--ds-primary)',
+              color: 'var(--ds-primary-content)',
+              boxShadow: '0 18px 32px -20px color-mix(in srgb, var(--ds-primary) 75%, black)',
+            }
+
+    return (
+      <button
+        type="button"
+        onClick={() => void runCheckout()}
+        disabled={isLoading}
+        className={checkoutBaseClass}
+        style={checkoutStyle}
+      >
+        {isLoading ? 'Ouverture…' : cta.label}
+        <ArrowRight className="h-4 w-4" />
+      </button>
+    )
+  }
 
   if (variant === 'secondary') {
     return (
@@ -202,6 +263,8 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
   // ─── HERO ────────────────────────────────────────────────────────────────
   if (section.type === 'hero') {
+    const hasHeroMedia = !!(section.media && (section.media.src || section.media.placeholder === false))
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="pt-20 pb-20 md:pt-28 md:pb-28">
@@ -220,48 +283,61 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
             <span className="text-sm" style={{ color: 'var(--shop-text-subtle)' }}>Retour au shop</span>
           </div>
 
-          <div className="max-w-2xl">
-            {section.content.eyebrow && (
-              <span
-                className="mb-6 inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-[0.18em] uppercase"
-                style={{
-                  backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 12%, transparent)',
-                  color: 'var(--shop-accent-main)',
-                  border: '1px solid color-mix(in srgb, var(--shop-accent-main) 25%, transparent)',
-                }}
+          <div className="grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:items-center">
+            <div className="max-w-2xl">
+              {section.content.eyebrow && (
+                <span
+                  className="mb-6 inline-block rounded-full px-4 py-1.5 text-xs font-bold tracking-[0.18em] uppercase"
+                  style={{
+                    backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 12%, transparent)',
+                    color: 'var(--shop-accent-main)',
+                    border: '1px solid color-mix(in srgb, var(--shop-accent-main) 25%, transparent)',
+                  }}
+                >
+                  {section.content.eyebrow}
+                </span>
+              )}
+
+              <h1
+                className="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl"
+                style={{ color: 'var(--shop-text-primary)' }}
               >
-                {section.content.eyebrow}
-              </span>
-            )}
+                {section.content.title}
+              </h1>
 
-            <h1
-              className="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl"
-              style={{ color: 'var(--shop-text-primary)' }}
-            >
-              {section.content.title}
-            </h1>
-
-            <p
-              className="mt-6 text-lg leading-relaxed md:text-xl"
-              style={{ color: 'var(--shop-text-muted)' }}
-            >
-              {section.content.subtitle}
-            </p>
-
-            {section.content.microCopy && (
-              <p className="mt-3 text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
-                {section.content.microCopy}
+              <p
+                className="mt-6 text-lg leading-relaxed md:text-xl"
+                style={{ color: 'var(--shop-text-muted)' }}
+              >
+                {section.content.subtitle}
               </p>
-            )}
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              {section.content.ctaPrimary && (
-                <CtaButton cta={section.content.ctaPrimary} product={product} variant="primary" size="lg" />
+              {section.content.microCopy && (
+                <p className="mt-3 text-sm" style={{ color: 'var(--shop-text-subtle)' }}>
+                  {section.content.microCopy}
+                </p>
               )}
-              {section.content.ctaSecondary && (
-                <CtaButton cta={section.content.ctaSecondary} product={product} variant="secondary" size="lg" />
-              )}
+
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                {section.content.ctaPrimary && (
+                  <CtaButton cta={section.content.ctaPrimary} product={product} variant="primary" size="lg" />
+                )}
+                {section.content.ctaSecondary && (
+                  <CtaButton cta={section.content.ctaSecondary} product={product} variant="secondary" size="lg" />
+                )}
+              </div>
             </div>
+
+            {hasHeroMedia && (
+              <div className="mx-auto w-full max-w-[240px] md:mx-0">
+                <img
+                  src={section.media?.src ?? product.cover}
+                  alt={section.media?.alt ?? `${product.title} visuel`}
+                  className="mx-auto h-auto w-full max-w-[210px] drop-shadow-[0_18px_32px_rgba(76,55,173,0.22)]"
+                  loading="lazy"
+                />
+              </div>
+            )}
           </div>
         </section>
       </RevealWrapper>

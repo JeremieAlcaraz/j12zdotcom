@@ -2,7 +2,8 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { Eye } from 'lucide-react'
 
 function getImageAspectRatio(product: ShopProduct): string {
-  const { type, subtitle, categories } = product
+  const { type, subtitle, categories, offerType } = product
+  if (offerType === 'ticket') return 'aspect-[2/1]'
   if (type === 'service') return 'aspect-[4/3]'
   if (subtitle.includes('Bundle') || subtitle.includes('Second Cerveau') || categories.includes('notion')) return 'aspect-[4/3]'
   if (subtitle.includes('prompts') || subtitle.includes('Prompts') || subtitle.includes('sonore') || subtitle.includes('Musique')) return 'aspect-[2/1]'
@@ -82,6 +83,10 @@ export const ProductCard = ({
   const categoryLabel = getCategoryLabel(product)
   const tags = getTags(product)
   const imageRatio = getImageAspectRatio(product)
+  const ticketVisualStyle =
+    product.offerType === 'ticket'
+      ? { objectFit: 'contain' as const, backgroundColor: 'var(--shop-surface-2)', padding: '0.25rem' }
+      : undefined
 
   return (
     <section
@@ -98,6 +103,7 @@ export const ProductCard = ({
           width={400}
           height={210}
           className={imageRatio}
+          style={ticketVisualStyle}
         />
       </div>
       <p className="shop-new-card__category">{categoryLabel}</p>

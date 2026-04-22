@@ -6,10 +6,11 @@ import { formationClarteNumeriqueConfig } from './pages/formation-clarte-numeriq
 import { formationMakeConfig } from './pages/formation-make.page'
 import { formationN8nConfig } from './pages/formation-n8n.page'
 import { formationNotionConfig } from './pages/formation-notion.page'
+import { ticketVioletConfig } from './pages/ticket-violet.page'
 
 const ctaSchema = z.object({
   label: z.string().min(1),
-  action: z.enum(['booking', 'anchor', 'url']),
+  action: z.enum(['booking', 'anchor', 'url', 'checkout']),
   target: z.string().optional(),
   href: z.string().optional(),
 })
@@ -17,6 +18,7 @@ const ctaSchema = z.object({
 const mediaSchema = z.object({
   assetKey: z.string().min(1),
   alt: z.string().min(1),
+  src: z.string().min(1).optional(),
   placeholder: z.boolean().default(true),
 })
 
@@ -177,7 +179,7 @@ const testimonialsSectionSchema = z
 
 export const productPageConfigSchema = z.object({
   pageId: z.string().min(1),
-  offerType: z.enum(['formation', 'coaching']),
+  offerType: z.enum(['formation', 'coaching', 'ticket']),
   sections: z
     .array(
       z.discriminatedUnion('type', [
@@ -208,6 +210,7 @@ const pageConfigRegistry: Record<string, ParsedProductPageConfig> = {
   'formation-n8n': productPageConfigSchema.parse(formationN8nConfig),
   'formation-notion': productPageConfigSchema.parse(formationNotionConfig),
   'coaching-numerique': productPageConfigSchema.parse(coachingNumeriqueConfig),
+  'ticket-violet': productPageConfigSchema.parse(ticketVioletConfig),
 }
 
 export const hasDeclarativeConfigForProduct = (product: ShopProduct): boolean => {
