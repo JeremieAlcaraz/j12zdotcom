@@ -374,6 +374,7 @@ function normalizeRecord(
     eventMeetingProvider: undefined,
     eventMeetingUrl: undefined,
     eventCalendarEventId: undefined,
+    eventMeetingFallbackUntil: undefined,
     createdAt: new Date(),
     updatedAt: new Date(),
     source: 'astro',
