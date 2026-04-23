@@ -1,5 +1,4 @@
 ---
-import Button from '@jeremie/ui/atoms/Button.astro';
 import '@styles/index.css';
 ---
 
@@ -11,7 +10,7 @@ import '@styles/index.css';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>404: Page introuvable</title>
     <meta name="description" content="La page que vous cherchez n'existe pas." />
-    
+
     <script is:inline>
       function initTheme() {
         const THEME_STORAGE_KEY = 'theme';
@@ -24,39 +23,220 @@ import '@styles/index.css';
       document.addEventListener('astro:after-swap', initTheme);
     </script>
   </head>
-  <body class="min-h-screen">
-    <main class="relative flex h-screen w-screen flex-col items-center justify-center overflow-hidden">
-      <div class="absolute inset-0">
-        <canvas id="rive-canvas" class="h-full w-full"></canvas>
-      </div>
-      <div class="absolute top-10 left-10 z-10">
-        <Button link="/" label="Back 😹" />
-      </div>
+
+  <body class="not-found-body">
+    <main class="not-found">
+      <div class="not-found__bg" aria-hidden="true">404</div>
+
+      <div class="not-found__cloud not-found__cloud--one" aria-hidden="true"></div>
+      <div class="not-found__cloud not-found__cloud--two" aria-hidden="true"></div>
+
+      <section class="not-found__content">
+        <div class="not-found__badge">Erreur 404</div>
+
+        <h1>Vous êtes <span>perdu·e</span> ?</h1>
+
+        <p>
+          Notre petit détective cherche partout, mais la page demandée semble introuvable.
+        </p>
+
+        <a href="/" class="not-found__cta">Retour à l'accueil</a>
+      </section>
     </main>
-
-    <script>
-      import { Rive, Layout, Fit, Alignment } from '@rive-app/canvas';
-
-      const canvas = document.getElementById('rive-canvas') as HTMLCanvasElement;
-      if (canvas) {
-        const rive = new Rive({
-          src: '/animations/404.riv',
-          canvas: canvas,
-          layout: new Layout({
-            fit: Fit.Cover, // Cover the entire area
-            alignment: Alignment.Center,
-          }),
-          autoplay: true,
-          stateMachines: 'State Machine 1',
-          onLoad: () => {
-            rive.resizeDrawingSurfaceToCanvas();
-          },
-        });
-
-        window.addEventListener('resize', () => {
-          rive.resizeDrawingSurfaceToCanvas();
-        });
-      }
-    </script>
   </body>
 </html>
+
+<style>
+  .not-found-body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, color-mix(in oklab, var(--ds-primary) 10%, transparent), transparent 45%),
+      var(--ds-surface);
+    color: var(--ds-text);
+    font-family: var(--font-family-sans);
+  }
+
+  .not-found {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+  }
+
+  .not-found__bg {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -62%);
+    font-size: clamp(8rem, 26vw, 18rem);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    color: color-mix(in oklab, var(--ds-text) 8%, transparent);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .not-found__cloud {
+    position: absolute;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ds-surface) 86%, white);
+    border: 1px solid color-mix(in oklab, var(--card-border) 65%, transparent);
+    box-shadow: var(--card-shadow-sm);
+    opacity: 0.9;
+    animation: float-cloud 7s ease-in-out infinite;
+  }
+
+  .not-found__cloud::before,
+  .not-found__cloud::after {
+    content: '';
+    position: absolute;
+    border-radius: 999px;
+    background: inherit;
+    border: inherit;
+  }
+
+  .not-found__cloud--one {
+    width: 160px;
+    height: 56px;
+    top: 13%;
+    left: 8%;
+  }
+
+  .not-found__cloud--one::before {
+    width: 52px;
+    height: 52px;
+    left: 20px;
+    top: -26px;
+  }
+
+  .not-found__cloud--one::after {
+    width: 60px;
+    height: 60px;
+    right: 26px;
+    top: -30px;
+  }
+
+  .not-found__cloud--two {
+    width: 220px;
+    height: 72px;
+    bottom: 16%;
+    right: 8%;
+    animation-duration: 9s;
+    animation-delay: -1.5s;
+  }
+
+  .not-found__cloud--two::before {
+    width: 72px;
+    height: 72px;
+    left: 24px;
+    top: -34px;
+  }
+
+  .not-found__cloud--two::after {
+    width: 78px;
+    height: 78px;
+    right: 28px;
+    top: -38px;
+  }
+
+  .not-found__content {
+    position: relative;
+    z-index: 1;
+    width: min(640px, 100%);
+    padding: 2rem;
+    border-radius: var(--ds-radius-xl);
+    border: 1px solid var(--card-border);
+    background: color-mix(in oklab, var(--card-bg) 84%, transparent);
+    box-shadow: var(--card-shadow-xl);
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .not-found__badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--ds-radius-full);
+    border: 1px solid color-mix(in oklab, var(--card-border) 70%, transparent);
+    background: color-mix(in oklab, var(--ds-primary) 12%, transparent);
+    color: var(--ds-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 0.35rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .not-found h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5.5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ds-text);
+  }
+
+  .not-found h1 span {
+    color: var(--ds-primary);
+  }
+
+  .not-found p {
+    margin: 1rem auto 0;
+    max-width: 44ch;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--card-text-muted);
+  }
+
+  .not-found__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.5rem;
+    border-radius: var(--ds-radius-full);
+    border: 1px solid var(--ds-primary);
+    background: var(--ds-primary);
+    color: var(--ds-primary-content);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.8rem 1.25rem;
+    box-shadow: 0 10px 24px color-mix(in oklab, var(--ds-primary) 26%, transparent);
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      filter 160ms ease;
+  }
+
+  .not-found__cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px color-mix(in oklab, var(--ds-primary) 30%, transparent);
+    filter: brightness(1.03);
+  }
+
+  .not-found__cta:focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--ds-primary) 70%, white);
+    outline-offset: 2px;
+  }
+
+  @keyframes float-cloud {
+    0%,
+    100% {
+      transform: translateY(0) translateX(0);
+    }
+    50% {
+      transform: translateY(-12px) translateX(6px);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .not-found__content {
+      padding: 1.5rem;
+    }
+
+    .not-found__cloud--one,
+    .not-found__cloud--two {
+      opacity: 0.7;
+      scale: 0.75;
+    }
+  }
+</style>

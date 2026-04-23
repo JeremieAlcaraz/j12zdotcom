@@ -260,9 +260,6 @@ importers:
       '@react-email/components':
         specifier: ^1.0.8
         version: 1.0.8(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      '@rive-app/canvas':
-        specifier: ^2.31.4
-        version: 2.31.5
       astro:
         specifier: 5.7.8
         version: 5.7.8(@types/node@24.5.2)(jiti@2.6.1)(lightningcss@1.32.0)(rollup@4.52.0)(sass@1.93.0)(typescript@5.9.2)(yaml@2.8.1)
@@ -2615,9 +2612,6 @@ packages:
     engines: {node: '>=20.0.0'}
     peerDependencies:
       react: ^18.0 || ^19.0 || ^19.0.0-rc
-
-  '@rive-app/canvas@2.31.5':
-    resolution: {integrity: sha512-rVWN1RHM7nflvmJCOhrN/Q3d2Sasf8/J8EhArxB7/rFvby/96AREwkXlmKAMxgar8PzN9hyCKyanY5TmPAPd9A==}
 
   '@rolldown/pluginutils@1.0.0-beta.27':
     resolution: {integrity: sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==}
@@ -10052,8 +10046,6 @@ snapshots:
   '@react-email/text@0.1.6(react@19.2.4)':
     dependencies:
       react: 19.2.4
-
-  '@rive-app/canvas@2.31.5': {}
 
   '@rolldown/pluginutils@1.0.0-beta.27': {}
 
