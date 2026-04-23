@@ -31,6 +31,9 @@ import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 const DRY_RUN = process.argv.includes('--dry-run')
 
 const MEET_HTTP_TIMEOUT_MS = Number.parseInt(process.env.MEET_HTTP_TIMEOUT_MS ?? '10000', 10)
+const MEET_HTTP_MAX_RETRIES = Number.parseInt(process.env.MEET_HTTP_MAX_RETRIES ?? '2', 10)
+const MEET_HTTP_BACKOFF_BASE_MS = Number.parseInt(process.env.MEET_HTTP_BACKOFF_BASE_MS ?? '300', 10)
+const MEET_HTTP_BACKOFF_MAX_MS = Number.parseInt(process.env.MEET_HTTP_BACKOFF_MAX_MS ?? '5000', 10)
 const MEET_STRICT_FAILURE = process.env.MEET_STRICT_FAILURE === 'true'
 
 type MeetApiResponse = {
@@ -43,6 +46,20 @@ type MeetApiResponse = {
   error?: string
 }
 
+function isRetryableMeetStatus(status: number): boolean {
+  return status === 429 || status >= 500
+}
+
+function computeMeetBackoffDelayMs(attempt: number): number {
+  const base = Math.min(MEET_HTTP_BACKOFF_BASE_MS * 2 ** Math.max(attempt - 1, 0), MEET_HTTP_BACKOFF_MAX_MS)
+  const jitter = 0.8 + Math.random() * 0.4 // ±20%
+  return Math.max(0, Math.round(base * jitter))
+}
+
+function wait(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
+
 async function callMeetApi(input: {
   coreBaseUrl: string
   slug: string
@@ -50,27 +67,70 @@ async function callMeetApi(input: {
   syncSecret: string
   timeoutMs: number
 }): Promise<{ ok: boolean; status: number; body: MeetApiResponse | null; error?: string }> {
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), input.timeoutMs)
+  const maxAttempts = Math.max(1, MEET_HTTP_MAX_RETRIES + 1)
 
-  try {
-    const res = await fetch(`${input.coreBaseUrl}/api/events/${input.slug}/meet`, {
-      method: input.method,
-      headers: {
-        'Content-Type': 'application/json',
-        'x-calendar-sync-secret': input.syncSecret,
-      },
-      signal: controller.signal,
-    })
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), input.timeoutMs)
 
-    const body = await res.json().catch(() => null) as MeetApiResponse | null
-    return { ok: res.ok && !!body?.success, status: res.status, body }
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error)
-    return { ok: false, status: 0, body: null, error: reason }
-  } finally {
-    clearTimeout(timeout)
+    try {
+      const res = await fetch(`${input.coreBaseUrl}/api/events/${input.slug}/meet`, {
+        method: input.method,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-calendar-sync-secret': input.syncSecret,
+        },
+        signal: controller.signal,
+      })
+
+      const body = await res.json().catch(() => null) as MeetApiResponse | null
+      const ok = res.ok && !!body?.success
+      if (ok) return { ok, status: res.status, body }
+
+      const retryable = isRetryableMeetStatus(res.status)
+      const canRetry = retryable && attempt < maxAttempts
+      if (canRetry) {
+        const delayMs = computeMeetBackoffDelayMs(attempt)
+        console.warn('[meet:retry]', {
+          slug: input.slug,
+          method: input.method,
+          attempt,
+          maxAttempts,
+          status: res.status,
+          delayMs,
+          reason: body?.error ?? 'retryable_status',
+        })
+        await wait(delayMs)
+        continue
+      }
+
+      return { ok, status: res.status, body }
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error)
+      const canRetry = attempt < maxAttempts
+
+      if (canRetry) {
+        const delayMs = computeMeetBackoffDelayMs(attempt)
+        console.warn('[meet:retry]', {
+          slug: input.slug,
+          method: input.method,
+          attempt,
+          maxAttempts,
+          status: 0,
+          delayMs,
+          reason,
+        })
+        await wait(delayMs)
+        continue
+      }
+
+      return { ok: false, status: 0, body: null, error: reason }
+    } finally {
+      clearTimeout(timeout)
+    }
   }
+
+  return { ok: false, status: 0, body: null, error: 'exhausted retries' }
 }
 
 // ---------------------------------------------------------------------------
@@ -402,7 +462,7 @@ try {
   const canAutoMeet = CALENDAR_ENABLED && !!CALENDAR_SYNC_SECRET && !DRY_RUN
 
   if (canAutoMeet) {
-    console.log(`  📅 Meet auto-generation enabled (timeout=${MEET_HTTP_TIMEOUT_MS}ms, strict=${MEET_STRICT_FAILURE ? 'on' : 'off'})`)
+    console.log(`  📅 Meet auto-generation enabled (timeout=${MEET_HTTP_TIMEOUT_MS}ms, retries=${MEET_HTTP_MAX_RETRIES}, backoff=${MEET_HTTP_BACKOFF_BASE_MS}-${MEET_HTTP_BACKOFF_MAX_MS}ms, strict=${MEET_STRICT_FAILURE ? 'on' : 'off'})`)
   }
 
   let meetCreated = 0
