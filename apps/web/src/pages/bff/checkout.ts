@@ -101,6 +101,7 @@ export const POST: APIRoute = async ({ request }) => {
           productName: product.name,
           productImageUrl: product.cover ?? "",
           downloadUrl: product.ctaUrl ?? "",
+          offerType: product.offerType ?? '',
           stripePriceId: stripePriceId ?? '',
           offerPriceVersion: activeOfferPriceVersion ? String(activeOfferPriceVersion) : '',
         },
