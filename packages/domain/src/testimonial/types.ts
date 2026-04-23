@@ -21,6 +21,7 @@ export interface Testimonial {
   status: TestimonialStatus
   moderatedBy?: string
   moderatedAt?: Date
+  moderationReason?: string
   createdAt: Date
   updatedAt: Date
 }
@@ -33,6 +34,8 @@ export interface TestimonialRepository {
   }): Promise<Testimonial[]>
 
   findById(id: string): Promise<Testimonial | null>
+
+  findPending(options?: { limit?: number }): Promise<Testimonial[]>
 
   create(input: CreateTestimonialInput): Promise<Testimonial>
 
