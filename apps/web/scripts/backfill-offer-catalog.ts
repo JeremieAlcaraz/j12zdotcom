@@ -125,7 +125,7 @@ async function run() {
 
     const offerRid = `offer:\`${slug}\``
 
-    const [upsertRows] = await db.query<OfferRow[]>(
+    const [upsertRows] = await db.query<[OfferRow[]]>(
       `UPSERT ${offerRid} MERGE {
         slug: $slug,
         title: $title,
@@ -170,7 +170,7 @@ async function run() {
     }
     summary.offersUpserted += 1
 
-    const [activeRows] = await db.query<ActiveVersionRow[]>(
+    const [activeRows] = await db.query<[ActiveVersionRow[]]>(
       `SELECT * FROM offer_price_version
        WHERE offer_slug = $slug AND is_active = true
        ORDER BY version DESC
@@ -190,7 +190,7 @@ async function run() {
       activeVersionId = ridToString(active.id)
       summary.versionsReused += 1
     } else {
-      const [maxRows] = await db.query<MaxVersionRow[]>(
+      const [maxRows] = await db.query<[MaxVersionRow[]]>(
         `SELECT version FROM offer_price_version
          WHERE offer_slug = $slug
          ORDER BY version DESC
@@ -233,7 +233,7 @@ async function run() {
         },
       )
 
-      const [createdRows] = await db.query<ActiveVersionRow[]>(
+      const [createdRows] = await db.query<[ActiveVersionRow[]]>(
         `SELECT * FROM offer_price_version
          WHERE offer_slug = $slug AND version = $version
          LIMIT 1`,

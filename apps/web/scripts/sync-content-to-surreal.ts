@@ -308,8 +308,9 @@ function normalizeRecord(
     themes = data.themes?.length ? data.themes : toThemes(
       Array.isArray(data.categories) ? data.categories : data.categories ? [data.categories] : []
     )
-    editorialStatus = data.editorialStatus ?? inferEditorialStatusFromDraft(data.draft)
-    lifecycleStatus = inferOfferLifecycleStatus({ lifecycleStatus: data.lifecycleStatus, editorialStatus })
+    const offerEditorialStatus = (data.editorialStatus ?? inferEditorialStatusFromDraft(data.draft)) as EditorialStatus
+    editorialStatus = offerEditorialStatus
+    lifecycleStatus = inferOfferLifecycleStatus({ lifecycleStatus: data.lifecycleStatus, editorialStatus: offerEditorialStatus })
     excerpt = data.excerpt ?? data.summary ?? (data.description ? toExcerpt(data.description) : undefined)
     image = data.cover
     if (typeof data.price === 'number' && Number.isFinite(data.price)) {

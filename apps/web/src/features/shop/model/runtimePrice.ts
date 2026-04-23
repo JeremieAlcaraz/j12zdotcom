@@ -29,7 +29,7 @@ export async function loadActiveOfferPriceOverrides(): Promise<Record<string, Pr
   const db = await createClient()
 
   try {
-    const [rows] = await db.query<Array<ActiveOfferPriceRow>>(
+    const [rows] = await db.query<[ActiveOfferPriceRow[]]>(
       `SELECT offer_slug, price_cents, currency
        FROM offer_price_version
        WHERE is_active = true`,

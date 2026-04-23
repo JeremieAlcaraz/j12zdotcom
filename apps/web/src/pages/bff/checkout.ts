@@ -59,7 +59,7 @@ export const POST: APIRoute = async ({ request }) => {
     let activeOfferPriceVersion: number | undefined
     try {
       const db = await createClient()
-      const [rows] = await db.query<Array<{ stripe_price_id?: string | null; version?: number }>>(
+      const [rows] = await db.query<[{ stripe_price_id?: string | null; version?: number }[]]>(
         `SELECT stripe_price_id, version FROM offer_price_version
          WHERE offer_slug = $slug AND is_active = true
          LIMIT 1`,
