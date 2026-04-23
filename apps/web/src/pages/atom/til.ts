@@ -7,7 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
   // Vous devrez la créer dans src/content/config.ts quand vous serez prêt
   // Pour l'instant, ce flux retournera une erreur ou un flux vide
 
-  let tilPosts: any[] = []
+  const tilPosts: any[] = []
 
   // TIL désactivé temporairement — collection isolée dans config.ts
   // try {
