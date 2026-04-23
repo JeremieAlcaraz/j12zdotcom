@@ -63,9 +63,11 @@ function wait(ms: number): Promise<void> {
 async function callMeetApi(input: {
   coreBaseUrl: string
   slug: string
-  method: 'POST' | 'DELETE'
+  method: 'POST' | 'DELETE' | 'PATCH'
   syncSecret: string
   timeoutMs: number
+  pathSuffix?: '/meet' | '/meet/fallback'
+  payload?: Record<string, unknown>
 }): Promise<{ ok: boolean; status: number; body: MeetApiResponse | null; error?: string }> {
   const maxAttempts = Math.max(1, MEET_HTTP_MAX_RETRIES + 1)
 
@@ -74,13 +76,16 @@ async function callMeetApi(input: {
     const timeout = setTimeout(() => controller.abort(), input.timeoutMs)
 
     try {
-      const res = await fetch(`${input.coreBaseUrl}/api/events/${input.slug}/meet`, {
+      const pathSuffix = input.pathSuffix ?? '/meet'
+      const endpoint = `${input.coreBaseUrl}/api/events/${input.slug}${pathSuffix}`
+      const res = await fetch(endpoint, {
         method: input.method,
         headers: {
           'Content-Type': 'application/json',
           'x-calendar-sync-secret': input.syncSecret,
         },
         signal: controller.signal,
+        body: input.payload ? JSON.stringify(input.payload) : undefined,
       })
 
       const body = await res.json().catch(() => null) as MeetApiResponse | null
@@ -487,9 +492,45 @@ try {
           && record.editorialStatus === 'published'
           && record.lifecycleStatus === 'upcoming'
 
-        const hasMeetingData = !!(upserted.eventMeetingUrl || upserted.eventCalendarEventId)
+        let currentMeetingUrl = upserted.eventMeetingUrl
+        let hasMeetingData = !!(upserted.eventMeetingUrl || upserted.eventCalendarEventId)
 
-        if (isMeetingEligible && !upserted.eventMeetingUrl) {
+        const hasManualFallback = upserted.eventMeetingProvider === 'manual' && !!upserted.eventMeetingUrl
+        const fallbackUntilTs = upserted.eventMeetingFallbackUntil?.getTime()
+        const fallbackExpired = typeof fallbackUntilTs === 'number' && Number.isFinite(fallbackUntilTs)
+          ? Date.now() > fallbackUntilTs
+          : false
+
+        if (hasManualFallback && !fallbackExpired) {
+          meetSkipped++
+          console.log(`  [meet:skipped] ${record.id} (manual_fallback_active)`)
+          continue
+        }
+
+        if (hasManualFallback && fallbackExpired) {
+          const clearFallback = await callMeetApi({
+            coreBaseUrl: CORE_INTERNAL_URL,
+            slug: record.id,
+            method: 'PATCH',
+            pathSuffix: '/meet/fallback',
+            syncSecret: CALENDAR_SYNC_SECRET!,
+            timeoutMs: MEET_HTTP_TIMEOUT_MS,
+            payload: { meetingUrl: null, reason: 'fallback_auto_expired' },
+          })
+
+          if (!clearFallback.ok) {
+            meetFailed++
+            console.warn(`  [meet:failed] ${record.id} fallback-expiry-clear (status=${clearFallback.status || 'timeout'}) ${clearFallback.body?.error ?? clearFallback.error ?? 'unknown error'}`)
+            continue
+          }
+
+          meetSkipped++
+          console.log(`  [meet:skipped] ${record.id} (fallback_expired_cleared)`)
+          currentMeetingUrl = undefined
+          hasMeetingData = !!upserted.eventCalendarEventId
+        }
+
+        if (isMeetingEligible && !currentMeetingUrl) {
           const result = await callMeetApi({
             coreBaseUrl: CORE_INTERNAL_URL,
             slug: record.id,

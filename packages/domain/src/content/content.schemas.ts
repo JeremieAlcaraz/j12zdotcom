@@ -38,6 +38,7 @@ const ContentBaseSchema = z.object({
   eventMeetingProvider: z.string().optional(),
   eventMeetingUrl: z.string().optional(),
   eventCalendarEventId: z.string().optional(),
+  eventMeetingFallbackUntil: DateValueSchema.optional(),
 
   // technical metadata
   createdAt: DateValueSchema.optional(),
