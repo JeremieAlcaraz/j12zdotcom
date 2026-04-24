@@ -5,7 +5,8 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { AuthGateProvider } from '@features/auth'
-import { X, CheckCircle2, ArrowRight, ChevronDown, Star, Quote, Sparkles, Coins, CircleHelp } from 'lucide-react'
+import FaqAccordionIsland from '@features/faq/islands/FaqAccordionIsland'
+import { X, CheckCircle2, ArrowRight, Star, Quote, Sparkles, Coins, CircleHelp } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
@@ -685,39 +686,53 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
   // ─── FAQ ─────────────────────────────────────────────────────────────────
   if (section.type === 'faq') {
+    const faqItems = section.content.items.map((item, index) => ({
+      id: `${section.id}-${index + 1}`,
+      question: item.q,
+      answer: item.a,
+    }))
+
+    const isTicketViolet = product.slug === 'ticket-violet'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="py-14 md:py-20">
-          <SectionHeading title={section.content.title} />
-          <div className="mt-8 space-y-2">
-            {section.content.items.map((item) => (
-              <details
-                key={item.q}
-                className="group rounded-2xl border px-6 py-4"
-                style={{
-                  borderColor: 'var(--shop-border-subtle)',
-                  backgroundColor: 'var(--shop-surface-1)',
-                }}
-              >
-                <summary
-                  className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"
-                  style={{ color: 'var(--shop-text-primary)' }}
-                >
-                  {item.q}
-                  <ChevronDown
-                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
-                    style={{ color: 'var(--shop-text-subtle)' }}
-                  />
-                </summary>
-                <p
-                  className="mt-4 text-sm leading-relaxed"
-                  style={{ color: 'var(--shop-text-muted)' }}
-                >
-                  {item.a}
-                </p>
-              </details>
-            ))}
-          </div>
+          {isTicketViolet ? (
+            <FaqAccordionIsland
+              title={section.content.title}
+              items={faqItems}
+              withJsonLd
+            />
+          ) : (
+            <>
+              <SectionHeading title={section.content.title} />
+              <div className="mt-8 space-y-2">
+                {section.content.items.map((item) => (
+                  <details
+                    key={item.q}
+                    className="group rounded-2xl border px-6 py-4"
+                    style={{
+                      borderColor: 'var(--shop-border-subtle)',
+                      backgroundColor: 'var(--shop-surface-1)',
+                    }}
+                  >
+                    <summary
+                      className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"
+                      style={{ color: 'var(--shop-text-primary)' }}
+                    >
+                      {item.q}
+                    </summary>
+                    <p
+                      className="mt-4 text-sm leading-relaxed"
+                      style={{ color: 'var(--shop-text-muted)' }}
+                    >
+                      {item.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </>
+          )}
         </section>
       </RevealWrapper>
     )

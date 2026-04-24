@@ -1,0 +1,24 @@
+---
+import FaqAccordionIsland from '@features/faq/islands/FaqAccordionIsland'
+import type { FaqItem } from '@features/faq/types'
+
+interface Props {
+  id?: string
+  title?: string
+  intro?: string
+  items: FaqItem[]
+  withJsonLd?: boolean
+}
+
+const { id, title, intro, items, withJsonLd = true } = Astro.props
+---
+
+<section id={id}>
+  <FaqAccordionIsland
+    client:load
+    title={title}
+    intro={intro}
+    items={items}
+    withJsonLd={withJsonLd}
+  />
+</section>

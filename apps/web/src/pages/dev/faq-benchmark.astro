@@ -1,0 +1,43 @@
+---
+import '@styles/index.css'
+import FaqSection from '@features/faq/ui/FaqSection.astro'
+
+const faqItems = [
+  {
+    id: 'seo-jsonld',
+    question: 'Comment cette FAQ aide le SEO ?',
+    answer:
+      'Le composant injecte un script JSON-LD FAQPage. Les réponses restent dans le DOM même fermées (height: 0), ce qui facilite l’indexation.',
+  },
+  {
+    id: 'motion-hydration',
+    question: 'Pourquoi utiliser client:load ici ?',
+    answer:
+      'Pour conserver les animations Motion sur ouverture/fermeture. Le markup est SSR, puis hydraté côté client pour l’interaction.',
+  },
+  {
+    id: 'reusability',
+    question: 'Est-ce réutilisable dans blog et pages statiques ?',
+    answer:
+      'Oui. La section prend un tableau d’items en props. En phase 2, on factorisera la séparation section/island/schema pour usage multi-contextes.',
+  },
+]
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ Benchmark — SEO + Motion</title>
+  </head>
+  <body class="min-h-screen bg-base-100 text-base-content">
+    <main class="mx-auto min-h-screen w-full max-w-5xl px-6 py-14">
+      <FaqSection
+        title="FAQ SEO + Motion (Phase 2)"
+        intro="Factorisation section + island + builder SEO pour réutilisation multi-contextes."
+        items={faqItems}
+      />
+    </main>
+  </body>
+</html>
