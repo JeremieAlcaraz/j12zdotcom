@@ -52,7 +52,7 @@ const FORMAT_LAYOUTS: Record<CoverFormat, FormatLayout> = {
     text: { x: 360, y: 200, maxWidth: 560 },
     textStyle: { titleFontSize: 72, typeFontSize: 22 },
     calendar: { x: 1020, y: 40, size: 0.9 },
-    meta: { x: 920, y: 152, rowWidth: 270, rowHeight: 56, rowGap: 14, iconFontSize: 24, labelFontSize: 22 },
+    meta: { x: 920, y: 188, rowWidth: 270, rowHeight: 56, rowGap: 14, iconFontSize: 22, labelFontSize: 20 },
   },
   card: {
     mascot: { x: 585, y: 250, width: 650, height: 650 },
