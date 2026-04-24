@@ -1,4 +1,4 @@
-import type { CoverFormat, Event, MascotPosture, MetaLayout, EventType } from '../types/event'
+import type { CoverFormat, Event, MascotPosture, EventType } from '../types/event'
 
 type EventFormProps = {
   event: Event
@@ -9,7 +9,6 @@ type EventFormProps = {
 
 const EVENT_TYPES: EventType[] = ['Workshop', 'Notion Meetup', 'n8n Session', 'Webinar']
 const POSTURES: MascotPosture[] = ['pointing', 'waving', 'neutral']
-const META_LAYOUTS: MetaLayout[] = ['inline', 'badge', 'stack']
 const MONTHS = ['JAN', 'FEV', 'MAR', 'AVR', 'MAI', 'JUN', 'JUL', 'AOU', 'SEP', 'OCT', 'NOV', 'DEC']
 const FORMATS = ['Online', 'Présentiel', 'Hybride']
 const COVER_FORMATS: Array<{ value: CoverFormat; label: string }> = [
@@ -191,32 +190,6 @@ export function EventForm({ event, coverFormat, onChange, onCoverFormatChange }:
         </div>
 
         <div style={{ height: 1, background: '#f3e8ff', margin: '0 0 24px 0' }} />
-
-        {/* Style meta */}
-        <div style={{ marginBottom: 20 }}>
-          <label style={{ display: 'block', fontSize: 10, fontWeight: 600, color: '#a855f7', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Style meta</label>
-          <div style={{ display: 'flex', gap: 8 }}>
-            {META_LAYOUTS.map(l => (
-              <button
-                key={l}
-                onClick={() => setMeta('layout', l)}
-                style={{
-                  flex: 1,
-                  padding: '8px 0',
-                  borderRadius: 10,
-                  border: (event.meta.layout ?? 'inline') === l ? '1px solid #7c3aed' : '1px solid #ede9fe',
-                  background: (event.meta.layout ?? 'inline') === l ? '#7c3aed' : 'white',
-                  color: (event.meta.layout ?? 'inline') === l ? 'white' : '#a855f7',
-                  fontSize: 12,
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* Posture */}
         <div>

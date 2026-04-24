@@ -20,7 +20,7 @@ export function PlaygroundNavbar({ mode, onExport, exportLabel = 'Exporter', dem
       <div className="mx-auto flex w-full max-w-[1480px] items-center gap-5 px-6 py-4">
         <Link to="/" className="flex items-center gap-3 no-underline">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-lg">🎨</span>
-          <span className="text-xl font-bold tracking-tight text-violet-900">Cover Generator</span>
+          <span className="text-xl font-bold tracking-tight text-violet-900">Asset Studio</span>
         </Link>
 
         <nav className="ml-2 flex items-center gap-1.5 rounded-xl border border-violet-100 bg-violet-50/70 p-1.5">

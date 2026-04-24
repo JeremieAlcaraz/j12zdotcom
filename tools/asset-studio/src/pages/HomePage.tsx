@@ -5,7 +5,7 @@ export function HomePage() {
     <div className="min-h-screen bg-[radial-gradient(circle_at_20%_15%,rgba(196,181,253,.28),transparent_45%),radial-gradient(circle_at_80%_85%,rgba(244,114,182,.18),transparent_42%),linear-gradient(to_bottom,#f7f2ff,#f8f6ff)] px-6 py-10">
       <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-8">
         <header className="rounded-3xl border border-violet-100 bg-white/85 px-8 py-8 shadow-sm backdrop-blur-sm">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-500">Cover Generator</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-500">Asset Studio</p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-violet-950">Choisir un playground</h1>
           <p className="mt-3 max-w-[66ch] text-base text-violet-700">
             Ouvre la vue Events ou Shop pour designer, tester et exporter les variantes sans quitter l&apos;outil.
