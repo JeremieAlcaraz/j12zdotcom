@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+/* ── Cover SVG Animations ───────────────────────────────── */
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes calendar-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Mascotte — float doux */
+#mascot {
+  animation: mascot-float 3s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* Stagger fade-in des couches au chargement */
+#bg       { animation: fade-in 0.6s ease both 0s; }
+#mascot   { animation: mascot-float 3s ease-in-out infinite, fade-in 0.6s ease both 0.3s; }
+#text     { animation: fade-in 0.6s ease both 0.5s; }
+#calendar { animation: fade-in 0.6s ease both 0.7s; }
+#meta-strip { animation: fade-in 0.6s ease both 0.85s; }

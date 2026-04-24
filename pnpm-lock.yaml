@@ -577,7 +577,7 @@ importers:
         specifier: 19.2.4
         version: 19.2.4
 
-  tools/event-cover-generator:
+  tools/asset-studio:
     dependencies:
       react:
         specifier: ^19.1.0
