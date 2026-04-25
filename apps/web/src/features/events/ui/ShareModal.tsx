@@ -1,25 +1,118 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { formatEventDate } from '../lib/formatDate';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Link2, Facebook, Linkedin, Twitter, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
+import { toast } from 'sonner';
+
+type ShareAction = 'copy' | 'facebook' | 'linkedin' | 'nextdoor' | 'x' | 'email';
 
 interface ShareModalProps {
   isOpen: boolean;
   onClose: () => void;
-  event: any;
+  event: {
+    id: string;
+    title: string;
+    eventDate: string;
+    image: string;
+  };
+}
+
+function NextdoorIcon({ className }: { className?: string }) {
+  return <span className={className}>n</span>;
+}
+
+async function copyTextToClipboard(value: string) {
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+
+  if (typeof document !== 'undefined') {
+    const textarea = document.createElement('textarea');
+    textarea.value = value;
+    textarea.setAttribute('readonly', 'true');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return;
+  }
+
+  throw new Error('Clipboard indisponible');
+}
+
+function buildShareUrl(eventId: string) {
+  if (typeof window !== 'undefined') return window.location.href;
+  return `https://jeremie.test/events/${eventId}`;
 }
 
 export default function ShareModal({ isOpen, onClose, event }: ShareModalProps) {
+  const shareUrl = useMemo(() => buildShareUrl(event.id), [event.id]);
+  const shareTitle = event.title;
+
   if (!isOpen) return null;
 
-  const shareOptions = [
-    { name: 'Copier le lien', icon: Link2, color: 'text-gray-700' },
-    { name: 'Facebook', icon: Facebook, color: 'text-blue-600' },
-    { name: 'LinkedIn', icon: Linkedin, color: 'text-blue-700' },
-    { name: 'Nextdoor', icon: () => <span className="font-bold text-green-500">n</span>, color: 'text-green-500' },
-    { name: 'X', icon: Twitter, color: 'text-black' },
-    { name: 'Email', icon: Mail, color: 'text-gray-600' },
+  const shareOptions: Array<{ name: string; action: ShareAction; icon: React.ComponentType<{ className?: string }>; color: string }> = [
+    { name: 'Copier le lien', action: 'copy', icon: Link2, color: 'text-gray-700' },
+    { name: 'Facebook', action: 'facebook', icon: Facebook, color: 'text-blue-600' },
+    { name: 'LinkedIn', action: 'linkedin', icon: Linkedin, color: 'text-blue-700' },
+    { name: 'Nextdoor', action: 'nextdoor', icon: NextdoorIcon, color: 'text-green-500 font-bold' },
+    { name: 'X', action: 'x', icon: Twitter, color: 'text-black' },
+    { name: 'Email', action: 'email', icon: Mail, color: 'text-gray-600' },
   ];
+
+  const openPopup = (url: string) => {
+    if (typeof window === 'undefined') return;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleShare = async (action: ShareAction) => {
+    const encodedUrl = encodeURIComponent(shareUrl);
+    const encodedTitle = encodeURIComponent(shareTitle);
+
+    try {
+      switch (action) {
+        case 'copy': {
+          await copyTextToClipboard(shareUrl);
+          toast.success('Lien copié ✨');
+          break;
+        }
+        case 'facebook': {
+          openPopup(`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`);
+          toast.success('Ouverture de Facebook');
+          break;
+        }
+        case 'linkedin': {
+          openPopup(`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`);
+          toast.success('Ouverture de LinkedIn');
+          break;
+        }
+        case 'nextdoor': {
+          await copyTextToClipboard(shareUrl);
+          toast.success('Lien copié pour Nextdoor');
+          break;
+        }
+        case 'x': {
+          openPopup(`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`);
+          toast.success('Ouverture de X');
+          break;
+        }
+        case 'email': {
+          if (typeof window !== 'undefined') {
+            window.location.href = `mailto:?subject=${encodedTitle}&body=${encodedUrl}`;
+            toast.success('Client email ouvert');
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    } catch {
+      toast.error('Impossible de partager pour le moment');
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -50,7 +143,12 @@ export default function ShareModal({ isOpen, onClose, event }: ShareModalProps) 
 
           <div className="flex justify-between px-2 mb-8">
             {shareOptions.map((option) => (
-              <button key={option.name} className="flex flex-col items-center gap-2 group">
+              <button
+                key={option.name}
+                type="button"
+                onClick={() => void handleShare(option.action)}
+                className="flex flex-col items-center gap-2 group"
+              >
                 <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white group-hover:border-gray-300 group-hover:bg-gray-50 transition-all">
                   <option.icon className={`h-5 w-5 ${option.color}`} />
                 </div>
