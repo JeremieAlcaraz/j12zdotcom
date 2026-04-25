@@ -4,10 +4,8 @@ export type CoverFormat = 'og' | 'card'
 export type MetaLayout = 'inline' | 'badge' | 'stack'
 
 export type EventType =
-  | 'Workshop'
-  | 'Notion Meetup'
-  | 'n8n Session'
-  | 'Webinar'
+  | 'Atelier'
+  | 'Masterclass'
   | string
 
 export type EventMeta = {

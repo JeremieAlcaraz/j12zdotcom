@@ -7,7 +7,7 @@ type EventFormProps = {
   onCoverFormatChange: (format: CoverFormat) => void
 }
 
-const EVENT_TYPES: EventType[] = ['Workshop', 'Notion Meetup', 'n8n Session', 'Webinar']
+const EVENT_TYPES: EventType[] = ['Atelier', 'Masterclass']
 const POSTURES: MascotPosture[] = ['pointing', 'waving', 'neutral']
 const MONTHS = ['JAN', 'FEV', 'MAR', 'AVR', 'MAI', 'JUN', 'JUL', 'AOU', 'SEP', 'OCT', 'NOV', 'DEC']
 const FORMATS = ['Online', 'Présentiel', 'Hybride']

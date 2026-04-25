@@ -4,7 +4,7 @@ export const sampleEvents: Event[] = [
   {
     title: 'Automatise ton workflow Notion',
     subtitle: 'De zéro à productif en 1h',
-    type: 'Notion Meetup',
+    type: 'Atelier',
     meta: {
       day: '30',
       month: 'AVR',
@@ -23,7 +23,7 @@ export const sampleEvents: Event[] = [
   {
     title: 'Construis tes premiers workflows n8n',
     subtitle: 'Automatisation no-code pour créatifs',
-    type: 'n8n Session',
+    type: 'Masterclass',
     meta: {
       day: '15',
       month: 'MAI',
@@ -41,7 +41,7 @@ export const sampleEvents: Event[] = [
   },
   {
     title: 'Design System pour makers solo',
-    type: 'Workshop',
+    type: 'Atelier',
     meta: {
       day: '7',
       month: 'JUN',
