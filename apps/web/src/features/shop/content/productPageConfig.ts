@@ -176,24 +176,67 @@ const testimonialsSectionSchema = z
     }
   })
 
-export const productPageConfigSchema = z.object({
-  pageId: z.string().min(1),
-  offerType: z.enum(['formation', 'coaching', 'ticket']),
-  sections: z
-    .array(
-      z.discriminatedUnion('type', [
-        heroSectionSchema,
-        bulletListSectionSchema,
-        beforeAfterSectionSchema,
-        modulesSectionSchema,
-        faqSectionSchema,
-        ctaBlockSectionSchema,
-        testimonialsSectionSchema,
-        calendarCtbSectionSchema,
-      ])
-    )
-    .min(1),
-})
+export const productPageConfigSchema = z
+  .object({
+    pageId: z.string().min(1),
+    offerType: z.enum(['formation', 'coaching', 'ticket']),
+    sections: z
+      .array(
+        z.discriminatedUnion('type', [
+          heroSectionSchema,
+          bulletListSectionSchema,
+          beforeAfterSectionSchema,
+          modulesSectionSchema,
+          faqSectionSchema,
+          ctaBlockSectionSchema,
+          testimonialsSectionSchema,
+          calendarCtbSectionSchema,
+        ])
+      )
+      .min(1),
+  })
+  .superRefine((config, ctx) => {
+    const bookingCtaExists = config.sections.some(section => {
+      if (section.enabled === false) return false
+
+      const candidateCtas: Array<any> = []
+      if ('ctaPrimary' in section.content && section.content.ctaPrimary) candidateCtas.push(section.content.ctaPrimary)
+      if ('ctaSecondary' in section.content && section.content.ctaSecondary) candidateCtas.push(section.content.ctaSecondary)
+      if ('ctaInline' in section.content && section.content.ctaInline) candidateCtas.push(section.content.ctaInline)
+      if ('ctaFallback' in section.content && section.content.ctaFallback) candidateCtas.push(section.content.ctaFallback)
+
+      return candidateCtas.some(cta => cta?.action === 'booking')
+    })
+
+    if (!bookingCtaExists) return
+
+    const hasBookingSection = config.sections.some(section => section.enabled !== false && section.type === 'booking')
+
+    const hasCalendarPath = config.sections.some(section => {
+      if (section.enabled === false || section.type !== 'calendarCtb') return false
+      const hasCalLink = !!section.content.calLink?.trim()
+      const hasUrlFallback = section.content.ctaFallback?.action === 'url' && !!section.content.ctaFallback.href?.trim()
+      return hasCalLink || hasUrlFallback
+    })
+
+    if (!hasCalendarPath) {
+      ctx.addIssue({
+        code: 'custom',
+        message:
+          'booking CTA requires a valid calendarCtb path (calLink or ctaFallback URL)',
+        path: ['sections'],
+      })
+    }
+
+    if (hasBookingSection) {
+      ctx.addIssue({
+        code: 'custom',
+        message:
+          'booking sections are deprecated for declarative booking flow; use calendarCtb as the single booking standard',
+        path: ['sections'],
+      })
+    }
+  })
 
 export type ProductPageConfig = z.input<typeof productPageConfigSchema>
 export type ParsedProductPageConfig = z.output<typeof productPageConfigSchema>

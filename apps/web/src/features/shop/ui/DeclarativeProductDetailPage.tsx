@@ -13,25 +13,59 @@ type DeclarativeProductDetailPageProps = {
   onBack: () => void
 }
 
-const resolveCtaHref = (cta: ProductPageCta, product: ShopProduct): string => {
+const DEFAULT_CAL_BOOKING_URL = 'https://cal.com/jeremiealcaraz/rdv-decouverte'
+
+const getCalendarBookingHref = (sections: ProductPageSection[]): string | null => {
+  const calendarSection = sections.find(
+    (section): section is Extract<ProductPageSection, { type: 'calendarCtb' }> => section.enabled !== false && section.type === 'calendarCtb'
+  )
+  if (!calendarSection) return null
+
+  const calLink = calendarSection.content.calLink?.trim()
+  if (calLink) {
+    if (/^https?:\/\//i.test(calLink)) return calLink
+    return `https://cal.com/${calLink.replace(/^\/+/, '')}`
+  }
+
+  const ctaFallback = calendarSection.content.ctaFallback
+  if (ctaFallback?.action === 'url' && ctaFallback.href?.trim()) return ctaFallback.href.trim()
+
+  return null
+}
+
+const resolveBookingHref = (product: ShopProduct, sections: ProductPageSection[]): string => {
+  if (product.ctaUrl?.trim()) return product.ctaUrl.trim()
+
+  const calendarHref = getCalendarBookingHref(sections)
+  if (calendarHref) return calendarHref
+
+  const hasBookingSection = sections.some(section => section.enabled !== false && section.type === 'booking')
+  if (hasBookingSection) return '#booking'
+
+  return DEFAULT_CAL_BOOKING_URL
+}
+
+const resolveCtaHref = (cta: ProductPageCta, product: ShopProduct, sections: ProductPageSection[]): string => {
   if (cta.action === 'anchor') return cta.target ? `#${cta.target}` : '#'
   if (cta.action === 'url') return cta.href ?? '#'
   if (cta.action === 'checkout' || cta.action === 'redeemCoins') return '#'
-  return product.ctaUrl ?? '#booking'
+  return resolveBookingHref(product, sections)
 }
 
 const CtaButton = ({
   cta,
   product,
+  sections,
   variant = 'primary',
   size = 'md',
 }: {
   cta: ProductPageCta
   product: ShopProduct
+  sections: ProductPageSection[]
   variant?: 'primary' | 'secondary' | 'inline'
   size?: 'md' | 'lg'
 }) => {
-  const href = resolveCtaHref(cta, product)
+  const href = resolveCtaHref(cta, product, sections)
   const isLg = size === 'lg'
   const [isLoading, setIsLoading] = useState(false)
   const [isRedeeming, setIsRedeeming] = useState(false)
@@ -439,7 +473,7 @@ const CalInlineEmbed = ({
   return <div id={elementId} style={{ width: '100%', height: minHeight, overflow: 'scroll' }} />
 }
 
-const renderSection = (section: ProductPageSection, product: ShopProduct, index: number) => {
+const renderSection = (section: ProductPageSection, product: ShopProduct, sections: ProductPageSection[], index: number) => {
   if (section.enabled === false) return null
   const delay = index * 80
 
@@ -502,10 +536,10 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 {section.content.ctaPrimary && (
-                  <CtaButton cta={section.content.ctaPrimary} product={product} variant="primary" size="lg" />
+                  <CtaButton cta={section.content.ctaPrimary} product={product} sections={sections} variant="primary" size="lg" />
                 )}
                 {section.content.ctaSecondary && (
-                  <CtaButton cta={section.content.ctaSecondary} product={product} variant="secondary" size="lg" />
+                  <CtaButton cta={section.content.ctaSecondary} product={product} sections={sections} variant="secondary" size="lg" />
                 )}
               </div>
             </div>
@@ -674,7 +708,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
               </div>
               {section.content.ctaInline && (
                 <div className="mt-10 text-center">
-                  <CtaButton cta={section.content.ctaInline} product={product} variant="primary" size="lg" />
+                  <CtaButton cta={section.content.ctaInline} product={product} sections={sections} variant="primary" size="lg" />
                 </div>
               )}
             </section>
@@ -799,7 +833,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
 
               {section.content.ctaFallback && (
                 <div className="mt-7">
-                  <CtaButton cta={section.content.ctaFallback} product={product} variant="inline" />
+                  <CtaButton cta={section.content.ctaFallback} product={product} sections={sections} variant="inline" />
                 </div>
               )}
             </div>
@@ -833,7 +867,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
                   </p>
                   {section.content.ctaFallback && (
                     <div className="mt-5">
-                      <CtaButton cta={section.content.ctaFallback} product={product} variant="primary" />
+                      <CtaButton cta={section.content.ctaFallback} product={product} sections={sections} variant="primary" />
                     </div>
                   )}
                 </div>
@@ -852,7 +886,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
       <RevealWrapper key={section.id} delay={delay}>
         <BleedBand className="py-12 md:py-16 text-center">
           <section
-            id={section.id === 'booking_block' ? 'booking' : section.id}
+            id={section.type === 'booking' ? 'booking' : section.id}
             className="rounded-[2rem] border px-6 py-12 md:px-10 md:py-14"
             style={{
               backgroundColor: isFinal
@@ -874,7 +908,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, index:
               {section.content.description}
             </p>
             <div className="mt-8">
-              <CtaButton cta={section.content.ctaPrimary} product={product} variant="primary" size="lg" />
+              <CtaButton cta={section.content.ctaPrimary} product={product} sections={sections} variant="primary" size="lg" />
             </div>
           </section>
         </BleedBand>
@@ -900,7 +934,7 @@ export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativePro
         }}
       >
         <div className="relative mx-auto max-w-5xl px-6 md:px-12">
-          {config.sections.map((section, i) => renderSection(section, product, i))}
+          {config.sections.map((section, i) => renderSection(section, product, config.sections, i))}
         </div>
       </div>
     </AuthGateProvider>

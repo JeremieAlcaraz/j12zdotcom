@@ -145,12 +145,20 @@ export const coachingNumeriqueConfig: ProductPageConfig = {
       },
     },
     {
-      id: 'booking_block',
-      type: 'booking',
+      id: 'calendar_ctb_main',
+      type: 'calendarCtb',
       content: {
-        title: 'On fait le point sur ta situation numérique.',
-        description: 'Session diagnostic sans engagement. 1 heure pour clarifier ce qui bloque et repartir avec une direction.',
-        ctaPrimary: { label: 'Réserver une session diagnostic', action: 'booking' },
+        title: 'Réserve une session diagnostic',
+        description:
+          'Choisis un créneau dans mon agenda Cal.com. En 20 minutes, on clarifie ta situation et on valide la meilleure suite.',
+        bullets: [
+          'Appel découverte de 20 min, sans engagement',
+          'Diagnostic ciblé de ta situation actuelle',
+          'Recommandation claire pour la suite',
+        ],
+        calLink: 'jeremiealcaraz/rdv-decouverte',
+        calNamespace: 'rdv-decouverte',
+        ctaFallback: { label: 'Ouvrir l’agenda dans un nouvel onglet', action: 'url', href: 'https://cal.com/jeremiealcaraz/rdv-decouverte' },
       },
     },
     {
