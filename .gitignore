@@ -64,6 +64,9 @@ result-*
 # Local design sandbox
 inspiration/
 
+# Local temp workspace
+tmp/
+
 # Secrets
 /run/secrets/
 secrets.yaml
