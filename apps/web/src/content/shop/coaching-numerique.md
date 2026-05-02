@@ -5,10 +5,10 @@ type: service
 price: 240
 currency: €
 isNew: false
-cover: 'https://picsum.photos/id/157/400/400'
+cover: '/covers/shop/service-standard/coaching-numerique/cover.webp'
 gallery:
-  - 'https://picsum.photos/id/158/400/400'
-  - 'https://picsum.photos/id/159/400/400'
+  - '/covers/shop/service-standard/coaching-numerique/gallery-1.webp'
+  - '/covers/shop/service-standard/coaching-numerique/gallery-2.webp'
 ctaLabel: Demander un appel
 themes:
   - prendre-soin
