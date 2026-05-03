@@ -23,7 +23,6 @@
         buildInputs = with pkgs; [
           nodejs
           pnpm_9
-          bun
           vips          # libvips pour sharp
         ];
 
@@ -100,8 +99,9 @@
           };
         };
 
-        # Runtime backend Core (Hono/Bun) bundle. Bun embarque les dépendances TS/workspace
-        # dans un point d'entrée JS, évitant un node_modules runtime fragile en production.
+        # Runtime backend Core (Hono/Bun): sources workspace + dépendances prod.
+        # On évite `bun build` ici: le binaire Bun peut utiliser des instructions CPU
+        # non disponibles sur la machine de build Magnolia.
         coreRuntime = pkgs.stdenv.mkDerivation {
           pname = "j12zdotcom-core-runtime";
           version = "1.0.0";
@@ -119,19 +119,21 @@
             unset NODE_ENV
             pnpm install --offline --frozen-lockfile
             pnpm --filter @jeremie/core build
-
-            export NODE_ENV=production
-            bun build apps/core/src/index.ts --target=bun --outdir=dist-core
           '';
 
           installPhase = ''
             set -ex
-            mkdir -p "$out/bin"
-            cp dist-core/index.js "$out/bin/j12z-core.js"
+            export NODE_ENV=production
+            pnpm prune --prod
+
+            mkdir -p "$out"
+            cp package.json pnpm-workspace.yaml "$out/"
+            cp -r apps packages "$out/"
+            cp -rL node_modules "$out/"
           '';
 
           meta = with pkgs.lib; {
-            description = "J12z Core backend bundled Bun runtime";
+            description = "J12z Core backend runtime sources and production dependencies";
             homepage = "https://jeremiealcaraz.com";
             license = licenses.mit;
             platforms = platforms.linux ++ platforms.darwin;
