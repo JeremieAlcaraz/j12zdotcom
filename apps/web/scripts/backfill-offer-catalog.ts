@@ -170,6 +170,40 @@ async function run() {
     }
     summary.offersUpserted += 1
 
+    await db.query(
+      `UPSERT content:\`${slug}\` MERGE {
+        kind: 'offer',
+        slug: $slug,
+        title: $title,
+        excerpt: $excerpt,
+        themes: $themes,
+        editorial_status: $editorialStatus,
+        url: $url,
+        image: $cover,
+        offer_price_cents: $priceCents,
+        offer_currency: $currency,
+        offer_cta_label: $ctaLabel,
+        offer_cta_url: $ctaUrl,
+        source: 'shop_backfill',
+        version: 2,
+        updated_at: time::now(),
+        synced_at: time::now()
+      }`,
+      {
+        slug,
+        title,
+        excerpt: fm.excerpt ?? fm.description ?? undefined,
+        themes: fm.themes ?? [],
+        editorialStatus: fm.status === 'draft' ? 'draft' : 'published',
+        url: `/shop/${slug}`,
+        cover: fm.cover ?? undefined,
+        priceCents,
+        currency,
+        ctaLabel: fm.ctaLabel ?? undefined,
+        ctaUrl: fm.ctaUrl ?? undefined,
+      },
+    )
+
     const [activeRows] = await db.query<[ActiveVersionRow[]]>(
       `SELECT * FROM offer_price_version
        WHERE offer_slug = $slug AND is_active = true
