@@ -80,9 +80,9 @@ function resolveStripePriceId(raw: string | undefined): string | null {
   return raw
 }
 
-function ridToString(value: string | { tb?: string; id: string }): string {
+function ridToString(value: string | { tb?: string; id?: string }): string {
   if (typeof value === 'string') return value
-  return `${value.tb ?? 'record'}:${value.id}`
+  return String(value)
 }
 
 async function run() {
