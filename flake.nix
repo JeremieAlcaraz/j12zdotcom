@@ -23,6 +23,7 @@
         buildInputs = with pkgs; [
           nodejs
           pnpm_9
+          bun
           vips          # libvips pour sharp
         ];
 
@@ -99,12 +100,51 @@
           };
         };
 
+        # Runtime backend Core (Hono/Bun) bundle. Bun embarque les dépendances TS/workspace
+        # dans un point d'entrée JS, évitant un node_modules runtime fragile en production.
+        coreRuntime = pkgs.stdenv.mkDerivation {
+          pname = "j12zdotcom-core-runtime";
+          version = "1.0.0";
+          src = ./.;
+
+          inherit pnpmDeps;
+
+          nativeBuildInputs = buildInputs ++ [ pkgs.pnpm_9.configHook ];
+
+          buildPhase = ''
+            set -ex
+            export HOME=$TMPDIR
+            export PNPM_HOME=$TMPDIR/.pnpm-home
+
+            unset NODE_ENV
+            pnpm install --offline --frozen-lockfile
+            pnpm --filter @jeremie/core build
+
+            export NODE_ENV=production
+            bun build apps/core/src/index.ts --target=bun --outdir=dist-core
+          '';
+
+          installPhase = ''
+            set -ex
+            mkdir -p "$out/bin"
+            cp dist-core/index.js "$out/bin/j12z-core.js"
+          '';
+
+          meta = with pkgs.lib; {
+            description = "J12z Core backend bundled Bun runtime";
+            homepage = "https://jeremiealcaraz.com";
+            license = licenses.mit;
+            platforms = platforms.linux ++ platforms.darwin;
+          };
+        };
+
       in
       {
         # Paquets
         packages = {
           default = site;
           site = site;
+          core-runtime = coreRuntime;
           deps = pnpmDeps;   # expose uniquement pour recalculer le hash rapidement
         };
 
