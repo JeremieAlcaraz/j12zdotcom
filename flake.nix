@@ -26,6 +26,49 @@
           vips          # libvips pour sharp
         ];
 
+        lib = pkgs.lib;
+
+        coreWorkspacePackages = [
+          "auth"
+          "db"
+          "domain"
+          "mailing"
+          "ntfy"
+          "shared"
+        ];
+
+        isCoreWorkspacePackagePath = rel:
+          lib.any (pkg:
+            rel == "packages/${pkg}"
+            || lib.hasPrefix "packages/${pkg}/" rel
+          ) coreWorkspacePackages;
+
+        # Source minimale du runtime Core. Important: ne pas dépendre de apps/web,
+        # sinon une micro-modification UI invalide le backend et relance une copie
+        # coûteuse des dépendances.
+        coreRuntimeSrc = lib.cleanSourceWith {
+          src = ./.;
+          filter = path: type:
+            let
+              root = toString ./.;
+              pathString = toString path;
+              rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
+            in
+              rel == "."
+              || rel == "package.json"
+              || rel == "pnpm-lock.yaml"
+              || rel == "pnpm-workspace.yaml"
+              || rel == "tsconfig.base.json"
+              || rel == "tsconfig.build.json"
+              || rel == "scripts"
+              || rel == "scripts/enforce-package-manager.sh"
+              || rel == "apps"
+              || rel == "apps/core"
+              || lib.hasPrefix "apps/core/" rel
+              || rel == "packages"
+              || isCoreWorkspacePackagePath rel;
+        };
+
         # Snapshot PNPM offline pour build pur Nix
         pnpmDeps = pkgs.pnpm_9.fetchDeps {
           pname = "j12zdotcom";
@@ -105,7 +148,7 @@
         coreRuntime = pkgs.stdenv.mkDerivation {
           pname = "j12zdotcom-core-runtime";
           version = "1.0.0";
-          src = ./.;
+          src = coreRuntimeSrc;
 
           inherit pnpmDeps;
 
@@ -123,13 +166,13 @@
 
           installPhase = ''
             set -ex
+            export HOME=$TMPDIR
+            export PNPM_HOME=$TMPDIR/.pnpm-home
             export NODE_ENV=production
-            pnpm prune --prod
 
-            mkdir -p "$out"
-            cp package.json pnpm-workspace.yaml "$out/"
-            cp -r apps packages "$out/"
-            cp -rL node_modules "$out/"
+            # pnpm deploy produit une sortie prunée pour @jeremie/core et évite
+            # de copier/déréférencer le node_modules racine complet du monorepo.
+            pnpm --filter @jeremie/core deploy --prod "$out"
           '';
 
           meta = with pkgs.lib; {
