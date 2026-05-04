@@ -170,9 +170,15 @@
             export PNPM_HOME=$TMPDIR/.pnpm-home
             export NODE_ENV=production
 
-            # pnpm deploy produit une sortie prunée pour @jeremie/core et évite
-            # de copier/déréférencer le node_modules racine complet du monorepo.
-            pnpm --offline --filter @jeremie/core deploy --prod "$out"
+            # Source déjà filtrée côté Nix: node_modules ne contient plus les
+            # dépendances du site Astro. On garde une copie classique après prune
+            # plutôt que `pnpm deploy`, qui tente de résoudre un store séparé.
+            pnpm prune --prod
+
+            mkdir -p "$out"
+            cp package.json pnpm-workspace.yaml "$out/"
+            cp -r apps packages "$out/"
+            cp -rL node_modules "$out/"
           '';
 
           meta = with pkgs.lib; {
