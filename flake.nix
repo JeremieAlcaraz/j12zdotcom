@@ -184,8 +184,8 @@
             # déréférence et duplique massivement le graphe de dépendances.
             cp -r node_modules "$out/"
 
-            test -e "$out/node_modules/hono"
-            test -e "$out/node_modules/@jeremie/db/src/index.ts"
+            test -e "$out/apps/core/node_modules/hono"
+            test -e "$out/apps/core/node_modules/@jeremie/db/src/index.ts"
           '';
 
           meta = with pkgs.lib; {
