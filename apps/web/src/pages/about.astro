@@ -4,6 +4,10 @@ import PresentationSection from '@/features/about/ui/PresentationSection.astro'
 import StorySection from '@/features/about/ui/StorySection.astro'
 import DifferencesSection from '@/features/about/ui/DifferencesSection.astro'
 import CredentialsSection from '@/features/about/ui/CredentialsSection.astro'
+
+if (import.meta.env.PROD) {
+  return Astro.redirect('/', 302)
+}
 ---
 
 <BaseLayout title="Qui suis-je ? – Mon Site">

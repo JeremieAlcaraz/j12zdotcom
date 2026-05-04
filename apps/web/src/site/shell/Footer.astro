@@ -1,5 +1,8 @@
 ---
 import { footerLinks } from '@site/config/navigation'
+
+const disabledInProd = new Set(['/about', '/now'])
+const isProd = import.meta.env.PROD
 ---
 
 <footer class="footer footer-horizontal footer-center bg-base-300 text-base-content rounded p-10 relative">
@@ -20,9 +23,31 @@ import { footerLinks } from '@site/config/navigation'
   )}
   <nav>
     <div class="flex flex-wrap justify-center gap-6 mb-2">
-      {footerLinks.map(link => (
-        <a href={link.href} class="link link-hover text-base font-medium">{link.label}</a>
-      ))}
+      {footerLinks.map(link => {
+        const isComingSoon = typeof link.href === 'string' && disabledInProd.has(link.href)
+        const disabled = isProd && isComingSoon
+
+        return (
+          <div class="relative inline-flex items-center">
+            {isComingSoon && (
+              <span class="absolute -right-4 -top-3 z-10 rounded-full border border-base-content/10 bg-base-content/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-base-content/50 backdrop-blur-sm">
+                Bientôt
+              </span>
+            )}
+            {disabled ? (
+              <span
+                aria-disabled="true"
+                title="Bientôt disponible"
+                class="text-base font-medium opacity-35 cursor-not-allowed"
+              >
+                {link.label}
+              </span>
+            ) : (
+              <a href={link.href} class="link link-hover text-base font-medium">{link.label}</a>
+            )}
+          </div>
+        )
+      })}
     </div>
   </nav>
   <nav>

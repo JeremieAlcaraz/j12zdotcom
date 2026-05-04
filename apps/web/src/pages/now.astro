@@ -2,6 +2,10 @@
 import BaseLayout from '@/layouts/Base.astro'
 import CurrentNowSection from '@/features/now/ui/CurrentNowSection.astro'
 import HistorySection from '@/features/now/ui/HistorySection.astro'
+
+if (import.meta.env.PROD) {
+  return Astro.redirect('/', 302)
+}
 ---
 
 <BaseLayout
