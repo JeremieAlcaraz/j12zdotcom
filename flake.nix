@@ -37,11 +37,26 @@
           "shared"
         ];
 
-        isCoreWorkspacePackagePath = rel:
+        webWorkspacePackages = [
+          "auth"
+          "db"
+          "domain"
+          "mailing"
+          "ntfy"
+          "sdk"
+          "shared"
+          "tokens"
+          "ui"
+        ];
+
+        isWorkspacePackagePath = packages: rel:
           lib.any (pkg:
             rel == "packages/${pkg}"
             || lib.hasPrefix "packages/${pkg}/" rel
-          ) coreWorkspacePackages;
+          ) packages;
+
+        isCoreWorkspacePackagePath = isWorkspacePackagePath coreWorkspacePackages;
+        isWebWorkspacePackagePath = isWorkspacePackagePath webWorkspacePackages;
 
         # Source minimale du runtime Core. Important: ne pas dépendre de apps/web,
         # sinon une micro-modification UI invalide le backend et relance une copie
@@ -69,6 +84,62 @@
               || isCoreWorkspacePackagePath rel;
         };
 
+        # Source des dépendances du site. Elle contient les manifests, le lockfile
+        # et les workspaces réellement résolus par @jeremie/web, mais pas le code
+        # applicatif du site. Ainsi, changer un footer Astro ne reconstruit plus
+        # l'installation PNPM; seule la dérivation `site` rebuild.
+        webDepsSrc = lib.cleanSourceWith {
+          src = ./.;
+          filter = path: type:
+            let
+              root = toString ./.;
+              pathString = toString path;
+              rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
+            in
+              rel == "."
+              || rel == "package.json"
+              || rel == "pnpm-lock.yaml"
+              || rel == "pnpm-workspace.yaml"
+              || rel == "tsconfig.base.json"
+              || rel == "tsconfig.build.json"
+              || rel == "scripts"
+              || rel == "scripts/enforce-package-manager.sh"
+              || rel == "apps"
+              || rel == "apps/web"
+              || rel == "apps/web/package.json"
+              || rel == "apps/core"
+              || lib.hasPrefix "apps/core/" rel
+              || rel == "packages"
+              || isWebWorkspacePackagePath rel;
+        };
+
+        # Source de build du site. Elle exclut le backend runtime et l'infra non
+        # nécessaires, mais garde les workspaces importés par Astro.
+        siteSrc = lib.cleanSourceWith {
+          src = ./.;
+          filter = path: type:
+            let
+              root = toString ./.;
+              pathString = toString path;
+              rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
+            in
+              rel == "."
+              || rel == "package.json"
+              || rel == "pnpm-lock.yaml"
+              || rel == "pnpm-workspace.yaml"
+              || rel == "tsconfig.base.json"
+              || rel == "tsconfig.build.json"
+              || rel == "scripts"
+              || rel == "scripts/enforce-package-manager.sh"
+              || rel == "apps"
+              || rel == "apps/web"
+              || lib.hasPrefix "apps/web/" rel
+              || rel == "apps/core"
+              || lib.hasPrefix "apps/core/" rel
+              || rel == "packages"
+              || isWebWorkspacePackagePath rel;
+        };
+
         # Snapshot PNPM offline pour build pur Nix
         pnpmDeps = pkgs.pnpm_9.fetchDeps {
           pname = "j12zdotcom";
@@ -84,20 +155,18 @@
           NODE_EXTRA_CA_CERTS = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
         };
 
-        # Build du site Astro
-        site = pkgs.stdenv.mkDerivation {
-          pname = "j12zdotcom";
+        # Installation PNPM du site, isolée du code applicatif web. Le premier
+        # build peut être lent, mais cette dérivation reste cachée tant que le
+        # lockfile/manifests/workspaces partagés ne changent pas.
+        webRuntimeDeps = pkgs.stdenv.mkDerivation {
+          pname = "j12zdotcom-web-deps";
           version = "1.0.0";
-          src = ./.;
+          src = webDepsSrc;
 
-          # Expose pnpmDeps au hook
           inherit pnpmDeps;
 
-          # Le hook configure PNPM pour utiliser pnpmDeps en offline
           nativeBuildInputs = buildInputs ++ [ pkgs.pnpm_9.configHook ];
 
-          # Env
-          # On veut que sharp utilise la libvips système (et non les binaires téléchargés)
           SHARP_IGNORE_GLOBAL_LIBVIPS = "0";
 
           buildPhase = ''
@@ -105,11 +174,62 @@
             export HOME=$TMPDIR
             export PNPM_HOME=$TMPDIR/.pnpm-home
 
-            # Installer AVEC devDependencies pour que les plugins Astro (ex: @astrojs/mdx) soient présents
             unset NODE_ENV
             pnpm install --offline --frozen-lockfile
+          '';
 
-            # Build en mode production (uniquement apps/web)
+          installPhase = ''
+            set -ex
+            mkdir -p "$out"
+            cp package.json pnpm-workspace.yaml "$out/"
+            cp -r node_modules apps packages "$out/"
+
+            test -e "$out/apps/web/node_modules/astro"
+            test -e "$out/apps/web/node_modules/@astrojs/node"
+            test -e "$out/apps/web/node_modules/@jeremie/ui/src/atoms/Button.astro"
+          '';
+
+          meta = with pkgs.lib; {
+            description = "Cached PNPM install for the J12z Astro site";
+            homepage = "https://jeremiealcaraz.com";
+            license = licenses.mit;
+            platforms = platforms.linux ++ platforms.darwin;
+          };
+        };
+
+        # Build du site Astro. Il réutilise `webRuntimeDeps` par symlinks au lieu
+        # de réinstaller/copier/déréférencer node_modules à chaque micro-changement.
+        site = pkgs.stdenv.mkDerivation {
+          pname = "j12zdotcom";
+          version = "1.0.0";
+          src = siteSrc;
+
+          nativeBuildInputs = buildInputs;
+
+          SHARP_IGNORE_GLOBAL_LIBVIPS = "0";
+
+          buildPhase = ''
+            set -ex
+            export HOME=$TMPDIR
+            export PNPM_HOME=$TMPDIR/.pnpm-home
+
+            depsRoot="${webRuntimeDeps}"
+            # Build sandbox uniquement: copier le magasin PNPM localement évite
+            # les bugs Astro/Vite liés aux realpaths /nix/store, sans le recopier
+            # dans l'output runtime.
+            cp -R -P "$depsRoot/node_modules" node_modules
+
+            for workspaceNodeModules in "$depsRoot"/apps/*/node_modules "$depsRoot"/packages/*/node_modules; do
+              if [ -e "$workspaceNodeModules" ]; then
+                rel="''${workspaceNodeModules#$depsRoot/}"
+                mkdir -p "$rel"
+                # Vite/Svelte créent apps/web/node_modules/.vite pendant le build.
+                # On copie donc seulement l'arborescence de symlinks PNPM dans un
+                # répertoire writable, sans déréférencer les dépendances.
+                cp -R -P "$workspaceNodeModules"/. "$rel"/
+              fi
+            done
+
             export NODE_ENV=production
             pnpm --filter @jeremie/web build
           '';
@@ -118,7 +238,6 @@
             set -ex
             mkdir -p "$out"
 
-            # Copier le build de apps/web
             if [ -d "apps/web/dist" ]; then
               cp -r apps/web/dist/* "$out/"
             else
@@ -126,12 +245,13 @@
               exit 1
             fi
 
-            # Supprimer les devDependencies (plus rapide que reinstall)
-            export NODE_ENV=production
-            pnpm prune --prod
+            # Runtime SSR: pointer vers le node_modules web déjà caché. Ne jamais
+            # utiliser `cp -rL`: cela duplique tout le graphe PNPM à chaque build.
+            ln -s ${webRuntimeDeps}/apps/web/node_modules "$out/node_modules"
 
-            # Copier node_modules avec -L pour déféréencer les symlinks pnpm workspace
-            cp -rL apps/web/node_modules "$out/"
+            test -e "$out/server/entry.mjs"
+            test -e "$out/node_modules/astro"
+            test -e "$out/node_modules/@astrojs/node"
           '';
 
           meta = with pkgs.lib; {
@@ -202,6 +322,7 @@
         packages = {
           default = site;
           site = site;
+          site-deps = webRuntimeDeps;
           core-runtime = coreRuntime;
           deps = pnpmDeps;   # expose uniquement pour recalculer le hash rapidement
         };
