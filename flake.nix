@@ -178,7 +178,14 @@
             mkdir -p "$out"
             cp package.json pnpm-workspace.yaml "$out/"
             cp -r apps packages "$out/"
-            cp -rL node_modules "$out/"
+
+            # Préserver les symlinks pnpm relatifs vers node_modules/.pnpm et les
+            # packages workspace copiés ci-dessus. Ne pas utiliser -L: cela
+            # déréférence et duplique massivement le graphe de dépendances.
+            cp -r node_modules "$out/"
+
+            test -e "$out/node_modules/hono"
+            test -e "$out/node_modules/@jeremie/db/src/index.ts"
           '';
 
           meta = with pkgs.lib; {
