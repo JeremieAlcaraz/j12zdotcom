@@ -172,7 +172,7 @@
 
             # pnpm deploy produit une sortie prunée pour @jeremie/core et évite
             # de copier/déréférencer le node_modules racine complet du monorepo.
-            pnpm --filter @jeremie/core deploy --prod "$out"
+            pnpm --offline --filter @jeremie/core deploy --prod "$out"
           '';
 
           meta = with pkgs.lib; {
