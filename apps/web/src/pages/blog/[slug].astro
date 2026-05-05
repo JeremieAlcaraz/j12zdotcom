@@ -14,6 +14,7 @@ import FabSpeedDial from '@jeremie/ui/molecules/FabSpeedDial.astro'
 import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
+import { isPublicContent } from '@/content/visibility'
 
 type BlogPost = Awaited<ReturnType<typeof getSinglePage<'articles'>>>[number]
 
@@ -25,7 +26,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   }
 
   const posts = await getSinglePage('articles')
-  return posts.map(post => ({
+  return posts.filter(post => isPublicContent({ editorialStatus: post.data.editorialStatus })).map(post => ({
     params: { slug: post.id.replace(/^_demos\//, '') },
     props: { post },
   }))

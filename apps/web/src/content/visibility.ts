@@ -1,11 +1,23 @@
 type EditorialStatus = 'dev' | 'draft' | 'review' | 'published'
 type LifecycleStatus = 'upcoming' | 'past' | 'archived' | 'active'
 
+const PREVIEW_EDITORIAL_STATUSES: EditorialStatus[] = ['dev', 'draft', 'review', 'published']
+
+function canPreviewEditorialContent(): boolean {
+  return import.meta.env.DEV
+}
+
 export function isPublicContent(params: {
   editorialStatus?: EditorialStatus
   lifecycleStatus?: LifecycleStatus
 }): boolean {
   if (params.lifecycleStatus === 'archived') return false
+
+  if (canPreviewEditorialContent()) {
+    return params.editorialStatus !== undefined
+      && PREVIEW_EDITORIAL_STATUSES.includes(params.editorialStatus)
+  }
+
   return params.editorialStatus === 'published'
 }
 
