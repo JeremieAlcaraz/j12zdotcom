@@ -25,14 +25,32 @@ function formatDisplayPrice(priceValue: number, currency: string): string {
   return `${Number.isInteger(priceValue) ? priceValue : priceValue.toFixed(2)} ${currency}`
 }
 
-export async function loadActiveOfferPriceOverrides(): Promise<Record<string, PriceOverride>> {
-  const db = await createClient()
+async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
+
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timeoutId = setTimeout(() => reject(new Error(label)), ms)
+  })
 
   try {
-    const [rows] = await db.query<[ActiveOfferPriceRow[]]>(
-      `SELECT offer_slug, price_cents, currency
+    return await Promise.race([promise, timeoutPromise])
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId)
+  }
+}
+
+export async function loadActiveOfferPriceOverrides(): Promise<Record<string, PriceOverride>> {
+  const db = await withTimeout(createClient(), 1500, 'shop_price_client_timeout')
+
+  try {
+    const [rows] = await withTimeout(
+      db.query<[ActiveOfferPriceRow[]]>(
+        `SELECT offer_slug, price_cents, currency
        FROM offer_price_version
        WHERE is_active = true`,
+      ),
+      1500,
+      'shop_price_query_timeout',
     )
 
     const overrides: Record<string, PriceOverride> = {}
@@ -53,7 +71,7 @@ export async function loadActiveOfferPriceOverrides(): Promise<Record<string, Pr
 
     return overrides
   } finally {
-    await db.close()
+    await db.close().catch(() => undefined)
   }
 }
 
