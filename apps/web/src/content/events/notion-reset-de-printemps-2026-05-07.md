@@ -1,7 +1,7 @@
 ---
 title: Notion Reset de Printemps
-eventDate: '2026-05-07T12:30:00+02:00'
-eventEndDate: '2026-05-07T13:30:00+02:00'
+eventDate: '2026-05-21T12:30:00+02:00'
+eventEndDate: '2026-05-21T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/notion-reset-de-printemps-2026-05-07.svg

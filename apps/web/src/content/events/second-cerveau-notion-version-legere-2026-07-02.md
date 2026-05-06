@@ -1,7 +1,7 @@
 ---
 title: "Second Cerveau Notion léger"
-eventDate: '2026-07-02T12:30:00+02:00'
-eventEndDate: '2026-07-02T13:30:00+02:00'
+eventDate: '2026-07-16T12:30:00+02:00'
+eventEndDate: '2026-07-16T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/second-cerveau-notion-version-legere-2026-07-02.svg

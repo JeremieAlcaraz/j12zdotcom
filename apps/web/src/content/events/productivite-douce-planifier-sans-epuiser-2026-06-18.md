@@ -1,7 +1,7 @@
 ---
 title: "Productivité douce : planifier"
-eventDate: '2026-06-18T12:30:00+02:00'
-eventEndDate: '2026-06-18T13:30:00+02:00'
+eventDate: '2026-07-02T12:30:00+02:00'
+eventEndDate: '2026-07-02T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/productivite-douce-planifier-sans-epuiser-2026-06-18.svg

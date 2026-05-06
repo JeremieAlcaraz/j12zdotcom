@@ -1,7 +1,7 @@
 ---
 title: "IA + Notion : capturer & clarifier"
-eventDate: '2026-05-21T12:30:00+02:00'
-eventEndDate: '2026-05-21T13:30:00+02:00'
+eventDate: '2026-06-04T12:30:00+02:00'
+eventEndDate: '2026-06-04T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/ia-notion-capturer-clarifier-idees-2026-05-21.svg
