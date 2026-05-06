@@ -160,7 +160,7 @@
 
         # Dépendances PNPM dédiées au build web: doivent rester stables si un
         # changement touche apps/core hors contrat de routes/types.
-        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-r2R5qIII3N2VHnZJLLPCaoCeJoXTBwZ3lyz9TTF4i3c=";
+        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-P/oVo2tSwdQcFRMEsYgH4RAryefv4NnXXwKctlH1ZHw=";
 
         # Dépendances PNPM runtime core: peuvent invalider sur changements backend.
         pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-OAX9CWTPBNa+FUevcp1QAkFuLaqFsJ5cVxWz+juZT/s=";
