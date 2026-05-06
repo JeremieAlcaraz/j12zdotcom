@@ -246,6 +246,13 @@ const TicketCardStack = ({ sections }: { sections: Extract<ProductPageSection, {
   return (
     <div aria-describedby={dragId} className="relative w-full h-[450px] md:h-[400px] flex justify-center">
       <p id={dragId} className="sr-only">Swiper la carte du dessus pour voir plus</p>
+      <img
+        src="/todoux-with-paid-ticket-eyes-stars-no-bg.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-4.85rem] left-[calc(50%-324px)] z-30 w-[14.3rem] max-w-[57vw] origin-bottom-left select-none drop-shadow-[0_24px_40px_color-mix(in_srgb,var(--ds-text)_12%,transparent)] md:bottom-[-6.2rem] md:left-[calc(50%-408px)] md:w-[18.2rem] xl:bottom-[-6.7rem] xl:left-[calc(50%-448px)] xl:w-[20.8rem]"
+        loading="lazy"
+      />
       {cards.map(({ section, originalIndex }, index) => {
         const isTop = index === 0
         const yOffset = index * 20
@@ -361,7 +368,7 @@ export const TicketSalesPageRenderer = ({ product, onBack }: TicketSalesPageRend
       <section className="relative" style={{ backgroundColor: 'var(--ds-bg)', color: 'var(--ds-text)' }}>
         <TicketBackButton onBack={onBack} />
         <main className="relative z-10 max-w-[1200px] mx-auto px-8 pt-10 pb-24 flex flex-col min-h-screen">
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-16 flex-grow">
+          <div className="relative grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-16 flex-grow">
             <div className="xl:col-span-7 flex flex-col justify-center">
               {heroSections.map((section) => (
                 <TicketHeroSection key={section.id} section={section} product={product} />
