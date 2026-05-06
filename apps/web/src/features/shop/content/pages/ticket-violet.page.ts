@@ -8,11 +8,10 @@ export const ticketVioletConfig: ProductPageConfig = {
       id: 'hero_main',
       type: 'hero',
       content: {
-        eyebrow: 'Evenements · Participation',
-        title: 'Ticket Violet : participe a l evenement de ton choix, quand tu veux.',
-        subtitle:
-          'Le Ticket Violet est le ticket payant pour reserver ta place immediatement. 1 ticket = 1 inscription.',
-        microCopy: 'Prix affiche sur cette page = prix checkout Stripe (source DB canonique).',
+        eyebrow: 'Événements · Participation',
+        title: 'Ticket Violet : participe à l’événement de ton choix, quand tu veux.',
+        subtitle: 'Le Ticket Violet est le ticket payant pour réserver ta place immédiatement. 1 ticket = 1 inscription.',
+        microCopy: 'Prix affiché sur cette page = prix checkout Stripe (source DB canonique).',
         ctaPrimary: { label: 'Acheter un Ticket Violet — 25€', action: 'checkout' },
         ctaSecondary: {
           label: 'Acheter avec 100 Love Coins',
@@ -31,10 +30,10 @@ export const ticketVioletConfig: ProductPageConfig = {
       id: 'usage',
       type: 'bulletList',
       content: {
-        title: 'A quoi sert un Ticket Violet ?',
+        title: 'À quoi sert un Ticket Violet ?',
         items: [
-          '1 Ticket Violet = 1 inscription a un evenement en ligne.',
-          'Le ticket est consomme au moment de ton inscription.',
+          '1 Ticket Violet = 1 inscription à un événement en ligne.',
+          'Le ticket est consommé au moment de ton inscription.',
           'Tu gardes ton solde de tickets visible dans ton wallet.',
         ],
       },
@@ -47,7 +46,7 @@ export const ticketVioletConfig: ProductPageConfig = {
         items: [
           'Ticket Rose : 1 ticket gratuit mensuel (non cumulable).',
           'Ticket Violet : ticket payant, achetable en boutique.',
-          'Love Coins : 100 coins = 1 Ticket Violet (echange depuis ton wallet).',
+          'Love Coins : 100 coins = 1 Ticket Violet (échange depuis ton wallet).',
         ],
       },
     },
@@ -55,11 +54,11 @@ export const ticketVioletConfig: ProductPageConfig = {
       id: 'validite',
       type: 'bulletList',
       content: {
-        title: 'Validite et regles',
+        title: 'Validité et règles',
         items: [
-          'Le Ticket Violet ne perime pas tant qu il n est pas utilise.',
-          'Pas de remboursement automatique en cas d annulation.',
-          'Le debit est applique uniquement lors du join.',
+          'Le Ticket Violet ne périme pas tant qu’il n’est pas utilisé.',
+          'Pas de remboursement automatique en cas d’annulation.',
+          'Le débit est appliqué uniquement lors du join.',
         ],
       },
     },
@@ -67,15 +66,15 @@ export const ticketVioletConfig: ProductPageConfig = {
       id: 'faq_main',
       type: 'faq',
       content: {
-        title: 'Questions frequentes',
+        title: 'Questions fréquentes',
         items: [
           {
-            q: 'Pourquoi 2 tickets (Rose et Violet) ? ',
-            a: 'Le Rose couvre la gratuite mensuelle. Le Violet permet de participer immediatement, sans attendre le prochain cycle gratuit.',
+            q: 'Pourquoi 2 tickets (Rose et Violet) ?',
+            a: 'Le Rose couvre la gratuité mensuelle. Le Violet permet de participer immédiatement, sans attendre le prochain cycle gratuit.',
           },
           {
-            q: 'Quand le ticket est-il consomme ?',
-            a: 'Au moment ou tu confirmes ton inscription a un evenement.',
+            q: 'Quand le ticket est-il consommé ?',
+            a: 'Au moment où tu confirmes ton inscription à un événement.',
           },
           {
             q: 'Puis-je acheter plusieurs Tickets Violets ?',
@@ -88,9 +87,9 @@ export const ticketVioletConfig: ProductPageConfig = {
       id: 'final_cta',
       type: 'finalCta',
       content: {
-        title: 'Prete a reserver ta prochaine place ?',
-        description: 'Ton Ticket Violet est credite dans ton wallet apres paiement confirme.',
-        ctaPrimary: { label: 'Passer au checkout securise', action: 'checkout' },
+        title: 'Prête à réserver ta prochaine place ?',
+        description: 'Ton Ticket Violet est crédité dans ton wallet après paiement confirmé.',
+        ctaPrimary: { label: 'Passer au checkout sécurisé', action: 'checkout' },
       },
     },
   ],

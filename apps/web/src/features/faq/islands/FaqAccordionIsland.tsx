@@ -12,19 +12,22 @@ export type FaqAccordionIslandProps = {
 
 const variants = [
   {
-    border: 'border-[#FBCFE8]',
-    iconBase: 'bg-[#FDF2F8] text-[#FB7185]',
-    iconOpen: 'bg-[#FB7185] text-white',
+    accent: 'var(--ds-primary)',
+    accentContent: 'var(--ds-primary-content)',
+    borderMix: 32,
+    surfaceMix: 10,
   },
   {
-    border: 'border-[#DCFCE7]',
-    iconBase: 'bg-[#F0FDF4] text-[#4ADE80]',
-    iconOpen: 'bg-[#4ADE80] text-white',
+    accent: 'var(--ds-secondary)',
+    accentContent: 'var(--ds-secondary-content)',
+    borderMix: 34,
+    surfaceMix: 12,
   },
   {
-    border: 'border-[#E0E7FF]',
-    iconBase: 'bg-[#EEF2FF] text-[#6366F1]',
-    iconOpen: 'bg-[#6366F1] text-white',
+    accent: 'var(--ds-accent)',
+    accentContent: 'var(--ds-accent-content)',
+    borderMix: 36,
+    surfaceMix: 14,
   },
 ]
 
@@ -60,14 +63,17 @@ export function FaqAccordionIsland({
         {items.map((item, index) => {
           const isOpen = openId === item.id
           const variant = variants[index % variants.length]
+          const borderColor = `color-mix(in srgb, ${variant.accent} ${variant.borderMix}%, var(--ds-border))`
+          const iconBaseBackground = `color-mix(in srgb, ${variant.accent} ${variant.surfaceMix}%, var(--ds-bg-muted))`
 
           return (
             <article
               key={item.id}
-              className={`overflow-hidden rounded-3xl border-b-4 border-r-4 transition-all duration-300 will-change-transform hover:-translate-y-1 ${variant.border}`}
+              className="overflow-hidden rounded-3xl border-b-4 border-r-4 transition-all duration-300 will-change-transform hover:-translate-y-1"
               style={{
-                backgroundColor: 'color-mix(in srgb, var(--ds-bg-muted) 22%, white)',
-                boxShadow: '0 10px 24px -18px color-mix(in srgb, var(--ds-primary) 35%, black)',
+                backgroundColor: 'color-mix(in srgb, var(--ds-bg-muted) 22%, var(--ds-card-bg, var(--ds-bg)))',
+                borderColor,
+                boxShadow: '0 10px 24px -18px color-mix(in srgb, var(--ds-primary) 35%, transparent)',
               }}
             >
               <h3 className="m-0">
@@ -83,7 +89,11 @@ export function FaqAccordionIsland({
                   <motion.span
                     animate={{ rotate: isOpen ? 180 : 0 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${isOpen ? variant.iconOpen : variant.iconBase}`}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors"
+                    style={{
+                      backgroundColor: isOpen ? variant.accent : iconBaseBackground,
+                      color: isOpen ? variant.accentContent : variant.accent,
+                    }}
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
