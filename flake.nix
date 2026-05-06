@@ -58,6 +58,14 @@
         isCoreWorkspacePackagePath = isWorkspacePackagePath coreWorkspacePackages;
         isWebWorkspacePackagePath = isWorkspacePackagePath webWorkspacePackages;
 
+        isCoreRoutesPath = rel:
+          rel == "apps/core"
+          || rel == "apps/core/package.json"
+          || rel == "apps/core/tsconfig.json"
+          || rel == "apps/core/src"
+          || rel == "apps/core/src/routes"
+          || lib.hasPrefix "apps/core/src/routes/" rel;
+
         # Source minimale du runtime Core. Important: ne pas dépendre de apps/web,
         # sinon une micro-modification UI invalide le backend et relance une copie
         # coûteuse des dépendances.
@@ -107,8 +115,7 @@
               || rel == "apps"
               || rel == "apps/web"
               || rel == "apps/web/package.json"
-              || rel == "apps/core"
-              || lib.hasPrefix "apps/core/" rel
+              || isCoreRoutesPath rel
               || rel == "packages"
               || isWebWorkspacePackagePath rel;
         };
@@ -134,8 +141,7 @@
               || rel == "apps"
               || rel == "apps/web"
               || lib.hasPrefix "apps/web/" rel
-              || rel == "apps/core"
-              || lib.hasPrefix "apps/core/" rel
+              || isCoreRoutesPath rel
               || rel == "packages"
               || isWebWorkspacePackagePath rel;
         };
