@@ -124,15 +124,13 @@ const {
               required></textarea>
           </div>
 
-          {turnstileSiteKey && (
-            <div class="form-control">
-              <label class="label" for="turnstile-container">
-                <span class="label-text font-medium">Vérification anti-spam</span>
-              </label>
-              <div id="turnstile-container" class="min-h-[65px]"></div>
-              <p id="turnstile-error" class="text-sm text-error mt-2 hidden"></p>
-            </div>
-          )}
+          <div id="turnstile-field" class="form-control hidden">
+            <label class="label" for="turnstile-container">
+              <span class="label-text font-medium">Vérification anti-spam</span>
+            </label>
+            <div id="turnstile-container" class="min-h-[65px]"></div>
+            <p id="turnstile-error" class="text-sm text-error mt-2 hidden"></p>
+          </div>
 
           <!-- Bouton -->
           <div class="mt-4">
@@ -164,11 +162,14 @@ const {
     const email = form.querySelector('#email')
     const message = form.querySelector('#message')
     const submitButton = form.querySelector('button[type="submit"]')
+    const turnstileField = document.getElementById('turnstile-field')
     const turnstileContainer = document.getElementById('turnstile-container')
     const turnstileError = document.getElementById('turnstile-error')
 
     if (!submitButton) return
 
+    let runtimeTurnstileSiteKey = turnstileSiteKey
+    let captchaEnabled = Boolean(runtimeTurnstileSiteKey)
     let captchaToken = ''
     let widgetId = null
 
@@ -183,8 +184,27 @@ const {
       turnstileError.classList.remove('hidden')
     }
 
+    async function loadPublicConfig() {
+      try {
+        const res = await fetch('/api/public/config', {
+          headers: { accept: 'application/json' },
+          cache: 'no-store',
+        })
+        const body = await res.json().catch(() => ({}))
+        if (!res.ok || !body?.success) return
+
+        captchaEnabled = Boolean(body.data?.captchaEnabled)
+        const runtimeSiteKey = typeof body.data?.turnstileSiteKey === 'string' ? body.data.turnstileSiteKey.trim() : ''
+        if (runtimeSiteKey) runtimeTurnstileSiteKey = runtimeSiteKey
+      } catch {
+        // Keep the build-time fallback if the runtime config endpoint is temporarily unavailable.
+      }
+    }
+
+    const publicConfigReady = loadPublicConfig()
+
     function ensureTurnstileScript() {
-      if (!turnstileSiteKey) return Promise.resolve()
+      if (!runtimeTurnstileSiteKey) return Promise.resolve()
       if (window.turnstile) return Promise.resolve()
 
       const existing = document.getElementById('cf-turnstile-script')
@@ -208,12 +228,20 @@ const {
     }
 
     async function mountTurnstile() {
-      if (!turnstileSiteKey || !turnstileContainer) return
+      await publicConfigReady
+      if (!captchaEnabled) return
+      if (!runtimeTurnstileSiteKey) {
+        turnstileField?.classList.remove('hidden')
+        setTurnstileError('Captcha activé, mais clé publique Turnstile absente.')
+        return
+      }
+      if (!turnstileContainer) return
+      turnstileField?.classList.remove('hidden')
       try {
         await ensureTurnstileScript()
         if (!window.turnstile) return
         widgetId = window.turnstile.render(turnstileContainer, {
-          sitekey: turnstileSiteKey,
+          sitekey: runtimeTurnstileSiteKey,
           callback: (token) => {
             captchaToken = token
             setTurnstileError('')
@@ -262,8 +290,11 @@ const {
         return
       }
 
-      if (turnstileSiteKey && !captchaToken) {
-        setTurnstileError('Valide le captcha avant d’envoyer ton message.')
+      await publicConfigReady
+
+      if (captchaEnabled && !captchaToken) {
+        turnstileField?.classList.remove('hidden')
+        setTurnstileError(runtimeTurnstileSiteKey ? 'Valide le captcha avant d’envoyer ton message.' : 'Captcha activé, mais clé publique Turnstile absente.')
         return
       }
 
