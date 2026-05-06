@@ -1,7 +1,7 @@
 ---
 title: "Initiation Codex : les bases"
-eventDate: '2026-06-04T12:30:00+02:00'
-eventEndDate: '2026-06-04T13:30:00+02:00'
+eventDate: '2026-06-18T12:30:00+02:00'
+eventEndDate: '2026-06-18T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/initiation-codex-bases-2026-06-04.svg
