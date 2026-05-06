@@ -146,13 +146,10 @@
               || isWebWorkspacePackagePath rel;
         };
 
-        # Snapshot PNPM offline pour build pur Nix
-        pnpmDeps = pkgs.pnpm_9.fetchDeps {
+        makePnpmDeps = src: hash: pkgs.pnpm_9.fetchDeps {
           pname = "j12zdotcom";
           version = "1.0.0";
-          src = ./.;
-          # Hash correct après optimisations
-          hash = "sha256-9613qZceZSs8t8Eg977DPkDbOH/nngGRwJSJchm0MPs=";
+          inherit src hash;
           # Certificats CA nécessaires pour HTTPS vers npm registry
           nativeBuildInputs = [ pkgs.cacert ];
 
@@ -160,6 +157,13 @@
           SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
           NODE_EXTRA_CA_CERTS = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
         };
+
+        # Dépendances PNPM dédiées au build web: doivent rester stables si un
+        # changement touche apps/core hors contrat de routes/types.
+        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-r2R5qIII3N2VHnZJLLPCaoCeJoXTBwZ3lyz9TTF4i3c=";
+
+        # Dépendances PNPM runtime core: peuvent invalider sur changements backend.
+        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-r2R5qIII3N2VHnZJLLPCaoCeJoXTBwZ3lyz9TTF4i3c=";
 
         # Installation PNPM du site, isolée du code applicatif web. Le premier
         # build peut être lent, mais cette dérivation reste cachée tant que le
@@ -169,7 +173,7 @@
           version = "1.0.0";
           src = webDepsSrc;
 
-          inherit pnpmDeps;
+          pnpmDeps = pnpmDepsWeb;
 
           nativeBuildInputs = buildInputs ++ [ pkgs.pnpm_9.configHook ];
 
@@ -276,7 +280,7 @@
           version = "1.0.0";
           src = coreRuntimeSrc;
 
-          inherit pnpmDeps;
+          pnpmDeps = pnpmDepsCore;
 
           nativeBuildInputs = buildInputs ++ [ pkgs.pnpm_9.configHook ];
 
@@ -330,7 +334,7 @@
           site = site;
           site-deps = webRuntimeDeps;
           core-runtime = coreRuntime;
-          deps = pnpmDeps;   # expose uniquement pour recalculer le hash rapidement
+          deps = pnpmDepsWeb;   # expose le snapshot web pour recalcul hash rapide
         };
 
         # Shell dev
