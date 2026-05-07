@@ -6,7 +6,7 @@ import { getProductPageConfig, type ProductPageCta, type ProductPageSection } fr
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { AuthGateProvider } from '@features/auth'
 import FaqAccordionIsland from '@features/faq/islands/FaqAccordionIsland'
-import { X, CheckCircle2, ArrowRight, Star, Quote, Sparkles, Coins, CircleHelp } from 'lucide-react'
+import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
@@ -473,6 +473,452 @@ const CalInlineEmbed = ({
   return <div id={elementId} style={{ width: '100%', height: minHeight, overflow: 'scroll' }} />
 }
 
+const EditorialCloseButton = ({ onBack }: { onBack: () => void }) => (
+  <div className="pointer-events-none fixed inset-x-0 top-[6.5rem] z-[60]">
+    <div className="mx-auto flex max-w-[1200px] justify-end px-8">
+      <button
+        type="button"
+        onClick={onBack}
+        aria-label="Fermer la fiche"
+        className="group pointer-events-auto rounded-full border p-3 backdrop-blur-md transition-shadow duration-500 hover:shadow-md"
+        style={{
+          borderColor: 'var(--fe-line)',
+          backgroundColor: 'color-mix(in srgb, var(--fe-cream) 82%, transparent)',
+          boxShadow: '0 8px 24px -16px color-mix(in srgb, var(--fe-ink) 42%, transparent)',
+        }}
+      >
+        <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" style={{ color: 'var(--fe-ink-light)' }} />
+      </button>
+    </div>
+  </div>
+)
+
+const EditorialCta = ({
+  cta,
+  product,
+  sections,
+  variant = 'primary',
+}: {
+  cta: ProductPageCta
+  product: ShopProduct
+  sections: ProductPageSection[]
+  variant?: 'primary' | 'secondary' | 'text'
+}) => {
+  const href = resolveCtaHref(cta, product, sections)
+  return (
+    <a className={`formation-editorial-cta formation-editorial-cta--${variant}`} href={href}>
+      {cta.label}
+      {variant !== 'text' && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+    </a>
+  )
+}
+
+const editorialStyles = `
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+.formation-editorial-page {
+  --fe-cream: #fcfbf8;
+  --fe-ink: #3a3a35;
+  --fe-ink-light: #5a5a55;
+  --fe-sage: #e0e5df;
+  --fe-lavender: #e3e1e8;
+  --fe-blush: #f2ebe8;
+  --fe-sand: #f0eae1;
+  --fe-line: color-mix(in srgb, var(--fe-sand) 62%, transparent);
+
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--fe-cream);
+  color: var(--fe-ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.formation-editorial-page,
+.formation-editorial-page * { cursor: auto; box-sizing: border-box; }
+.formation-editorial-page::selection { background: var(--fe-sage); color: var(--fe-ink); }
+
+.formation-editorial-container {
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.formation-editorial-container--narrow { width: min(100%, 48rem); }
+.formation-editorial-container--final { width: min(100%, 42rem); }
+
+.formation-editorial-page h1,
+.formation-editorial-page h2,
+.formation-editorial-page h3,
+.formation-editorial-testimonial blockquote,
+.formation-editorial-faq summary {
+  font-family: 'Lora', ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.formation-editorial-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3.25rem 0 6.5rem;
+}
+
+.formation-editorial-hero::before,
+.formation-editorial-final::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(110px);
+}
+
+.formation-editorial-hero::before {
+  top: -8rem;
+  left: 50%;
+  width: 50rem;
+  height: 50rem;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--fe-lavender) 72%, transparent);
+}
+
+.formation-editorial-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 46rem;
+  margin: 3.5rem auto 0;
+  text-align: center;
+}
+
+.formation-editorial-pill {
+  display: inline-block;
+  margin-bottom: 2rem;
+  border-radius: 999px;
+  background: var(--fe-blush);
+  padding: .45rem 1rem;
+  color: var(--fe-ink-light);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.formation-editorial-hero h1 {
+  margin: 0 0 2rem;
+  color: var(--fe-ink);
+  font-size: clamp(3.1rem, 7vw, 5.6rem);
+  line-height: 1.08;
+}
+
+.formation-editorial-hero p {
+  max-width: 40rem;
+  margin: 0 auto;
+  color: var(--fe-ink-light);
+  font-size: clamp(1.08rem, 2vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.formation-editorial-microcopy {
+  display: block;
+  margin-top: 1.6rem;
+  color: color-mix(in srgb, var(--fe-ink-light) 62%, transparent);
+  font-size: .9rem;
+}
+
+.formation-editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.formation-editorial-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  font-size: .92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.formation-editorial-cta:hover { transform: translateY(-1px); }
+.formation-editorial-cta--primary { background: var(--fe-ink); color: var(--fe-cream); }
+.formation-editorial-cta--primary:hover { background: color-mix(in srgb, var(--fe-ink) 92%, white); }
+.formation-editorial-cta--secondary { border: 1px solid color-mix(in srgb, var(--fe-ink) 24%, transparent); color: var(--fe-ink); background: transparent; }
+.formation-editorial-cta--secondary:hover { border-color: color-mix(in srgb, var(--fe-ink) 45%, transparent); }
+.formation-editorial-cta--text { padding: 0; color: var(--fe-ink); text-decoration: underline; text-underline-offset: .25rem; }
+
+.formation-editorial-band { padding: 6rem 0; }
+.formation-editorial-band--sand { background: color-mix(in srgb, var(--fe-sand) 38%, transparent); }
+.formation-editorial-band--white { background: color-mix(in srgb, white 86%, var(--fe-cream)); border-top: 1px solid var(--fe-line); border-bottom: 1px solid var(--fe-line); }
+.formation-editorial-band--soft { background: color-mix(in srgb, var(--fe-sand) 24%, transparent); }
+
+.formation-editorial-before-after {
+  display: grid;
+  gap: 3rem;
+}
+
+.formation-editorial-kicker {
+  margin: 0 0 1.5rem;
+  color: var(--fe-ink);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.formation-editorial-kicker--muted { color: var(--fe-ink-light); }
+.formation-editorial-list { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.formation-editorial-list li { display: flex; gap: 1rem; color: var(--fe-ink-light); line-height: 1.72; }
+.formation-editorial-list p { margin: 0; }
+.formation-editorial-dot { width: .4rem; height: .4rem; flex: 0 0 auto; margin-top: .65rem; border-radius: 999px; background: color-mix(in srgb, var(--fe-ink) 20%, transparent); }
+.formation-editorial-check { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; margin-top: .1rem; color: color-mix(in srgb, #70806f 78%, var(--fe-sage)); }
+
+.formation-editorial-statement { padding: 8rem 0; text-align: center; }
+.formation-editorial-statement h2 { margin: 0 auto; max-width: 48rem; font-size: clamp(2.05rem, 5vw, 3.5rem); line-height: 1.16; }
+.formation-editorial-statement ul { display: grid; gap: .8rem; max-width: 44rem; margin: 2rem auto 0; padding: 0; list-style: none; color: var(--fe-ink-light); font-size: 1.05rem; font-weight: 300; line-height: 1.75; }
+
+.formation-editorial-section-heading { margin-bottom: 4rem; text-align: center; }
+.formation-editorial-section-heading h2,
+.formation-editorial-faq h2,
+.formation-editorial-final h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.18; }
+
+.formation-editorial-module-grid { display: grid; gap: 2rem; }
+.formation-editorial-module-card { border-radius: 1.5rem; background: var(--fe-cream); padding: 2rem; transition: transform 180ms ease; }
+.formation-editorial-module-card:hover { transform: translateY(-5px); }
+.formation-editorial-module-card h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
+.formation-editorial-module-card p { margin: 0; color: var(--fe-ink-light); font-size: .92rem; line-height: 1.75; }
+.formation-editorial-module-number { display: inline-flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; margin-bottom: 1.4rem; border-radius: 999px; background: color-mix(in srgb, var(--fe-lavender) 54%, transparent); color: var(--fe-ink); font-size: .9rem; font-weight: 500; }
+
+.formation-editorial-testimonial { padding: 6rem 0; text-align: center; }
+.formation-editorial-quote-mark { margin-bottom: 1.5rem; color: var(--fe-lavender); font-family: 'Lora', ui-serif, Georgia, serif; font-size: 3rem; line-height: 1; }
+.formation-editorial-testimonial blockquote { max-width: 56rem; margin: 0 auto 2rem; font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.4; }
+.formation-editorial-testimonial p { margin: 0; color: var(--fe-ink-light); font-size: .8rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
+
+.formation-editorial-calendar { display: grid; gap: 2rem; align-items: start; }
+.formation-editorial-calendar h2 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.18; }
+.formation-editorial-calendar p { color: var(--fe-ink-light); line-height: 1.75; }
+.formation-editorial-calendar ul { display: grid; gap: .75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; color: var(--fe-ink-light); }
+.formation-editorial-calbox { overflow: hidden; border-radius: 1.5rem; background: var(--fe-cream); box-shadow: 0 20px 55px -42px color-mix(in srgb, var(--fe-ink) 70%, transparent); }
+
+.formation-editorial-faq { padding: 6rem 0; }
+.formation-editorial-faq h2 { margin-bottom: 3rem; text-align: center; }
+.formation-editorial-faq-list { display: grid; gap: 1rem; }
+.formation-editorial-faq details { border-radius: .9rem; background: var(--fe-cream); }
+.formation-editorial-faq summary { display: flex; cursor: pointer; list-style: none; padding: 1.25rem 1.5rem; color: var(--fe-ink); font-size: 1.12rem; }
+.formation-editorial-faq summary::-webkit-details-marker { display: none; }
+.formation-editorial-faq details p { margin: 0; padding: 0 1.5rem 1.5rem; color: var(--fe-ink-light); font-weight: 300; line-height: 1.75; }
+
+.formation-editorial-final { position: relative; overflow: hidden; padding: 8rem 0; text-align: center; }
+.formation-editorial-final::before { top: 50%; left: 50%; width: 38rem; height: 38rem; transform: translate(-50%, -50%); background: color-mix(in srgb, var(--fe-sage) 72%, transparent); }
+.formation-editorial-final .formation-editorial-container { position: relative; z-index: 1; }
+.formation-editorial-final p { margin: 1.5rem auto 2.5rem; color: var(--fe-ink-light); font-size: 1.08rem; font-weight: 300; line-height: 1.75; }
+
+@media (min-width: 768px) {
+  .formation-editorial-before-after { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem; }
+  .formation-editorial-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+}
+
+@media (max-width: 767px) {
+  .formation-editorial-hero { padding-top: 2.25rem; }
+  .formation-editorial-actions { align-items: stretch; }
+  .formation-editorial-cta { width: 100%; }
+  .formation-editorial-band, .formation-editorial-testimonial, .formation-editorial-faq { padding: 4.5rem 0; }
+  .formation-editorial-statement, .formation-editorial-final { padding: 6rem 0; }
+}
+`
+
+const renderEditorialSection = (section: ProductPageSection, product: ShopProduct, sections: ProductPageSection[], index: number) => {
+  if (section.enabled === false) return null
+  const delay = index * 70
+
+  if (section.type === 'hero') {
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className="formation-editorial-hero">
+          <div className="formation-editorial-container">
+            <div className="formation-editorial-hero-content">
+              {section.content.eyebrow && <span className="formation-editorial-pill">{section.content.eyebrow}</span>}
+              <h1>{section.content.title}</h1>
+              <p>{section.content.subtitle}</p>
+              {section.content.microCopy && <span className="formation-editorial-microcopy">{section.content.microCopy}</span>}
+              <div className="formation-editorial-actions">
+                {section.content.ctaPrimary && <EditorialCta cta={section.content.ctaPrimary} product={product} sections={sections} />}
+                {section.content.ctaSecondary && <EditorialCta cta={section.content.ctaSecondary} product={product} sections={sections} variant="secondary" />}
+              </div>
+            </div>
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  if (section.type === 'beforeAfter') {
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className="formation-editorial-band formation-editorial-band--sand">
+          <div className="formation-editorial-container formation-editorial-before-after">
+            <div>
+              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">Avant</h2>
+              <ul className="formation-editorial-list">
+                {section.content.items.map(item => (
+                  <li key={item.before}><span className="formation-editorial-dot" aria-hidden="true" /><p>{item.before}</p></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="formation-editorial-kicker">L'approche douce</h2>
+              <ul className="formation-editorial-list">
+                {section.content.items.map(item => (
+                  <li key={item.after}><CheckCircle2 className="formation-editorial-check" aria-hidden="true" /><p>{item.after}</p></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  if (section.type === 'bulletList') {
+    const isPhilosophy = section.id === 'gentle_philosophy'
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : 'formation-editorial-band'}>
+          <div className="formation-editorial-container formation-editorial-container--narrow">
+            {isPhilosophy && <Sparkles className="mx-auto mb-8 h-8 w-8 opacity-20" aria-hidden="true" />}
+            <h2>{section.content.title}</h2>
+            <ul>
+              {section.content.items.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  if (section.type === 'modules') {
+    const isFormat = section.id === 'offer_format'
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className={`formation-editorial-band ${isFormat ? 'formation-editorial-band--soft' : 'formation-editorial-band--white'}`}>
+          <div className="formation-editorial-container">
+            <div className="formation-editorial-section-heading"><h2>{section.content.title}</h2></div>
+            <div className="formation-editorial-module-grid">
+              {section.content.items.map((item, i) => (
+                <article className="formation-editorial-module-card" key={item.title}>
+                  <span className="formation-editorial-module-number">{i + 1}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+            {section.content.ctaInline && (
+              <div className="formation-editorial-actions">
+                <EditorialCta cta={section.content.ctaInline} product={product} sections={sections} />
+              </div>
+            )}
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  if (section.type === 'testimonials') {
+    if (section.content.source.mode === 'manual' && section.content.items?.length) {
+      const item = section.content.items[0]
+      return (
+        <RevealWrapper key={section.id} delay={delay}>
+          <section id={section.id} className="formation-editorial-testimonial">
+            <div className="formation-editorial-container">
+              <div className="formation-editorial-quote-mark" aria-hidden="true">&quot;</div>
+              <blockquote>{item.quote}</blockquote>
+              <p>— {item.author}{item.role ? `, ${item.role}` : ''}</p>
+            </div>
+          </section>
+        </RevealWrapper>
+      )
+    }
+
+    return renderSection(section, product, sections, index)
+  }
+
+  if (section.type === 'calendarCtb') {
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className="formation-editorial-band formation-editorial-band--sand">
+          <div className="formation-editorial-container formation-editorial-calendar">
+            <div>
+              <h2>{section.content.title}</h2>
+              <p>{section.content.description}</p>
+              {section.content.bullets && (
+                <ul>
+                  {section.content.bullets.map(bullet => (
+                    <li key={bullet} className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" /><span>{bullet}</span></li>
+                  ))}
+                </ul>
+              )}
+              {section.content.ctaFallback && <div className="mt-8"><EditorialCta cta={section.content.ctaFallback} product={product} sections={sections} variant="text" /></div>}
+            </div>
+            <div className="formation-editorial-calbox">
+              {section.content.calLink ? (
+                <CalInlineEmbed calLink={section.content.calLink} namespace={section.content.calNamespace} minHeight={section.content.embedMinHeight} />
+              ) : (
+                <div className="flex min-h-[420px] items-center justify-center p-8 text-center text-sm">L’agenda ne peut pas s’afficher ici pour le moment.</div>
+              )}
+            </div>
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  if (section.type === 'faq') {
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className="formation-editorial-faq formation-editorial-band--soft">
+          <div className="formation-editorial-container formation-editorial-container--narrow">
+            <h2>{section.content.title}</h2>
+            <div className="formation-editorial-faq-list">
+              {section.content.items.map(item => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  if (section.type === 'finalCta') {
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className="formation-editorial-final">
+          <div className="formation-editorial-container formation-editorial-container--final">
+            <h2>{section.content.title}</h2>
+            <p>{section.content.description}</p>
+            <EditorialCta cta={section.content.ctaPrimary} product={product} sections={sections} />
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  return renderSection(section, product, sections, index)
+}
+
 const renderSection = (section: ProductPageSection, product: ShopProduct, sections: ProductPageSection[], index: number) => {
   if (section.enabled === false) return null
   const delay = index * 80
@@ -922,6 +1368,20 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
 export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativeProductDetailPageProps) => {
   const config = getProductPageConfig(product)
   if (!config) return null
+
+  const useEditorialFormationRenderer = config.pageId === 'formation-notion-v2'
+
+  if (useEditorialFormationRenderer) {
+    return (
+      <AuthGateProvider>
+        <div className="formation-editorial-page" style={{ cursor: 'auto' }}>
+          <style>{editorialStyles}</style>
+          <EditorialCloseButton onBack={onBack} />
+          {config.sections.map((section, i) => renderEditorialSection(section, product, config.sections, i))}
+        </div>
+      </AuthGateProvider>
+    )
+  }
 
   return (
     <AuthGateProvider>
