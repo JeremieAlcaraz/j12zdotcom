@@ -27,12 +27,17 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
   const imageSrc = image?.trim() || '/og-image.png'
 
   return (
-    <a href={`/events/${id}`} className="block h-full">
+    <div className="group relative h-full">
+      <a
+        href={`/events/${id}`}
+        className="absolute inset-0 z-10 rounded-[32px]"
+        aria-label={`Voir l'événement ${title}`}
+      />
       <motion.div
         whileHover={{ scale: 1.018, y: -6 }}
         whileTap={{ scale: 0.995 }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-        className="group relative aspect-[2/3] h-auto grid grid-rows-2 overflow-hidden rounded-[32px] border border-[var(--card-border)] soft-shadow hover:shadow-[var(--card-shadow-xl)] transition-all duration-300"
+        className="relative aspect-[2/3] h-auto grid grid-rows-2 overflow-hidden rounded-[32px] border border-[var(--card-border)] soft-shadow hover:shadow-[var(--card-shadow-xl)] transition-all duration-300"
         style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
       >
         <div className="relative h-full overflow-hidden">
@@ -117,7 +122,7 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={e => e.stopPropagation()}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm transition-colors"
+                  className="relative z-20 w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm transition-colors"
                   style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}
                 >
                   <PlayCircle className="h-4 w-4" />
@@ -136,6 +141,6 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
           </div>
         </div>
       </motion.div>
-    </a>
+    </div>
   );
 }
