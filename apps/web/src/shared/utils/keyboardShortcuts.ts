@@ -4,6 +4,20 @@
 
 type ShortcutHandler = (event: KeyboardEvent) => void
 
+function isShortcutDebugEnabled(): boolean {
+  if (import.meta.env.DEV) return true
+  if (typeof window === 'undefined') return false
+  return window.localStorage.getItem('j12z:debug:shortcuts') === 'true'
+}
+
+function debugLog(message: string): void {
+  if (isShortcutDebugEnabled()) console.log(message)
+}
+
+function debugWarn(message: string): void {
+  if (isShortcutDebugEnabled()) console.warn(message)
+}
+
 interface Shortcut {
   key: string // Lettre majuscule (ex: 'L', 'K') ou nom de touche (ex: 'Escape')
   meta?: boolean // Cmd (Mac) ou Ctrl (Windows/Linux)
@@ -56,7 +70,7 @@ class KeyboardShortcutManager {
 
     // Prévention des conflits
     if (this.shortcuts.has(key)) {
-      console.warn(`⚠️ Shortcut conflict: ${key} is already registered. Overwriting...`)
+      debugWarn(`⚠️ Shortcut conflict: ${key} is already registered. Overwriting...`)
     }
 
     this.shortcuts.set(key, shortcut)
@@ -66,7 +80,7 @@ class KeyboardShortcutManager {
       this.init()
     }
 
-    console.log(`✅ Registered shortcut: ${key} - ${shortcut.description}`)
+    debugLog(`✅ Registered shortcut: ${key} - ${shortcut.description}`)
   }
 
   /**
@@ -77,7 +91,7 @@ class KeyboardShortcutManager {
 
     // Prévention des conflits
     if (this.sequences.has(key)) {
-      console.warn(`⚠️ Sequence conflict: ${key} is already registered. Overwriting...`)
+      debugWarn(`⚠️ Sequence conflict: ${key} is already registered. Overwriting...`)
     }
 
     this.sequences.set(key, sequence)
@@ -87,7 +101,7 @@ class KeyboardShortcutManager {
       this.init()
     }
 
-    console.log(`✅ Registered sequence: ${key} - ${sequence.description}`)
+    debugLog(`✅ Registered sequence: ${key} - ${sequence.description}`)
   }
 
   /**
@@ -95,7 +109,7 @@ class KeyboardShortcutManager {
    */
   unregister(key: string): void {
     if (this.shortcuts.delete(key)) {
-      console.log(`🗑️ Unregistered shortcut: ${key}`)
+      debugLog(`🗑️ Unregistered shortcut: ${key}`)
     }
   }
 
@@ -105,7 +119,7 @@ class KeyboardShortcutManager {
   unregisterSequence(sequence: string): void {
     const key = sequence.toLowerCase()
     if (this.sequences.delete(key)) {
-      console.log(`🗑️ Unregistered sequence: ${key}`)
+      debugLog(`🗑️ Unregistered sequence: ${key}`)
     }
   }
 
@@ -173,7 +187,7 @@ class KeyboardShortcutManager {
         // Séquence trouvée
         if (this.matchesContext(matchingSequence.context)) {
           event.preventDefault()
-          console.log(`🎯 Sequence triggered: ${currentSequence} - ${matchingSequence.description}`)
+          debugLog(`🎯 Sequence triggered: ${currentSequence} - ${matchingSequence.description}`)
           matchingSequence.handler()
           this.resetSequenceBuffer()
           return
@@ -224,7 +238,7 @@ class KeyboardShortcutManager {
       // Vérifie le contexte
       if (this.matchesContext(shortcut.context)) {
         event.preventDefault()
-        console.log(`🎹 Shortcut triggered: ${shortcutKey} - ${shortcut.description}`)
+        debugLog(`🎹 Shortcut triggered: ${shortcutKey} - ${shortcut.description}`)
         shortcut.handler(event)
       }
     }
@@ -238,7 +252,7 @@ class KeyboardShortcutManager {
 
     document.addEventListener('keydown', this.handleKeyDown)
     this.isInitialized = true
-    console.log('⌨️ Keyboard Shortcut Manager initialized')
+    debugLog('⌨️ Keyboard Shortcut Manager initialized')
   }
 
   /**
@@ -250,7 +264,7 @@ class KeyboardShortcutManager {
     this.sequences.clear()
     this.resetSequenceBuffer()
     this.isInitialized = false
-    console.log('🧹 Keyboard Shortcut Manager destroyed')
+    debugLog('🧹 Keyboard Shortcut Manager destroyed')
   }
 
   /**
@@ -283,13 +297,13 @@ const keyboardShortcuts = new KeyboardShortcutManager()
 
 // Réinitialise après les navigations Astro (View Transitions)
 document.addEventListener('astro:after-swap', () => {
-  console.log('🔄 Reinitializing shortcuts after navigation')
+  debugLog('🔄 Reinitializing shortcuts after navigation')
 })
 
-// Expose dans la console pour debugging (dev only)
-if (import.meta.env.DEV) {
+// Expose dans la console pour debugging (dev ou flag localStorage j12z:debug:shortcuts=true)
+if (isShortcutDebugEnabled()) {
   ;(window as any).__shortcuts = keyboardShortcuts
-  console.log('💡 Tip: Use __shortcuts.list() in console to see all registered shortcuts')
+  debugLog('💡 Tip: Use __shortcuts.list() in console to see all registered shortcuts')
 }
 
 // ==========================================
