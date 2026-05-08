@@ -17,6 +17,7 @@
     "verify:icons": "node scripts/verify-icons.mjs",
     "covers:sync": "rm -rf ~/code/j12zdotcom/dev/apps/web/public/covers/events && pnpm --dir ~/code/j12zdotcom/dev/tools/asset-studio run covers:generate -- --source ~/code/j12zdotcom/dev/apps/web/src/content/events --out ~/code/j12zdotcom/dev/apps/web/public/covers/events --formats og,card",
     "audit:content-taxonomy": "node scripts/audit-content-taxonomy.mjs",
+    "check:public-assets": "node scripts/check-public-assets.mjs",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
     "backfill:offers": "bun run scripts/backfill-offer-catalog.ts",
     "watch:content": "bun run scripts/content-watcher.ts",
