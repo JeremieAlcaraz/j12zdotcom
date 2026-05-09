@@ -13,6 +13,33 @@ type PriceOverride = {
   price: string
 }
 
+const REQUIRED_DB_ENV = [
+  'DATABASE_URL',
+  'DATABASE_NAMESPACE',
+  'DATABASE_NAME',
+  'DATABASE_USER',
+  'DATABASE_PASSWORD',
+] as const
+
+function getMissingDatabaseEnv(): string[] {
+  return REQUIRED_DB_ENV.filter((key) => !process.env[key]?.trim())
+}
+
+function shouldSkipRuntimePriceOverrides(): boolean {
+  const missing = getMissingDatabaseEnv()
+
+  // Local/Astro builds often do not configure SurrealDB. In that expected case,
+  // keep the shop on frontmatter prices without logging noisy DB fallback warnings.
+  return missing.length === REQUIRED_DB_ENV.length
+}
+
+function assertCompleteRuntimePriceConfig(): void {
+  const missing = getMissingDatabaseEnv()
+  if (missing.length === 0) return
+
+  throw new Error(`Incomplete shop runtime price DB config: missing ${missing.join(', ')}`)
+}
+
 function toDisplayCurrency(value?: string | null): string {
   const normalized = String(value ?? 'eur').trim().toLowerCase()
   if (normalized === 'eur') return '€'
@@ -40,6 +67,9 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): P
 }
 
 export async function loadActiveOfferPriceOverrides(): Promise<Record<string, PriceOverride>> {
+  if (shouldSkipRuntimePriceOverrides()) return {}
+  assertCompleteRuntimePriceConfig()
+
   const db = await withTimeout(createClient(), 1500, 'shop_price_client_timeout')
 
   try {
