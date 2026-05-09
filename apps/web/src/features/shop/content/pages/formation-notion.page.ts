@@ -1,38 +1,25 @@
 import type { ProductPageConfig } from '../productPageConfig'
 
 export const formationNotionConfig: ProductPageConfig = {
-  pageId: 'formation-notion-v1',
+  pageId: 'formation-notion-v2',
   offerType: 'formation',
   sections: [
     {
       id: 'hero_main',
       type: 'hero',
       content: {
-        eyebrow: 'Formation · Notion',
-        title: 'Construis un espace Notion simple, fiable et vraiment utile.',
+        eyebrow: 'Formation Notion · Productivité Douce',
+        title: "Moins d'outils. Plus d'espace pour penser.",
         subtitle:
-          'Une formation pratique pour structurer tes bases, créer des vues claires et installer des automatismes légers sans sur-ingénierie.',
-        microCopy: 'Pour indépendants et petites équipes qui veulent un système Notion durable.',
+          "Construis un espace Notion simple, fiable et vraiment utile. Une méthode accompagnée pour t'organiser sans stress, sans culpabilité et retrouver une charge mentale légère.",
+        microCopy: 'À partir de 600 € · cadré après un appel diagnostic',
         ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
-        ctaSecondary: { label: 'Voir le programme', action: 'anchor', target: 'programme_modules' },
+        ctaSecondary: { label: 'Voir l’accompagnement', action: 'anchor', target: 'accompaniment_method' },
       },
       media: {
-        assetKey: 'formation-notion.hero.main',
-        alt: 'Illustration formation Notion',
+        assetKey: 'formation-notion.productivite-douce.hero',
+        alt: 'Illustration douce pour une formation Notion minimaliste',
         placeholder: true,
-      },
-    },
-    {
-      id: 'for_whom',
-      type: 'bulletList',
-      content: {
-        title: 'Cette formation est faite pour toi si :',
-        items: [
-          'Ton workspace Notion devient confus au fil des pages et des bases.',
-          'Tu veux structurer un système lisible sans multiplier les templates inutiles.',
-          'Tu veux des vues utiles pour piloter ton activité au quotidien.',
-          'Tu cherches une méthode simple qui reste maintenable dans le temps.',
-        ],
       },
     },
     {
@@ -41,61 +28,112 @@ export const formationNotionConfig: ProductPageConfig = {
       content: {
         title: 'Ce que ça change concrètement',
         items: [
-          { before: 'Workspace confus', after: 'Architecture claire et navigable' },
-          { before: 'Bases peu fiables', after: 'Système cohérent avec règles simples' },
-          { before: 'Suivi manuel lourd', after: 'Automatismes légers et utiles' },
+          {
+            before: "Tu as essayé de copier des templates complexes qui finissent à l'abandon.",
+            after: "Un système minimaliste qui ne contient que ce qui t'est vraiment utile.",
+          },
+          {
+            before: "L'idée même d'ouvrir ton Notion te crée une légère anxiété.",
+            after: 'Une clarté immédiate : tu sais exactement où trouver et où ranger.',
+          },
+          {
+            before: "Tu passes plus de temps à paramétrer ton outil qu'à avancer sur tes projets.",
+            after: "Un outil qui se fond dans ton quotidien au lieu de t'imposer son rythme.",
+          },
         ],
       },
     },
     {
-      id: 'programme_modules',
+      id: 'gentle_philosophy',
+      type: 'bulletList',
+      content: {
+        title: 'La productivité ne devrait pas ressembler à une punition.',
+        items: [
+          "On ne cherche pas à faire de toi une machine à cocher des cases.",
+          'On construit une fondation invisible qui soutient tes journées et protège ton attention.',
+          'On respecte ton rythme plutôt que de t’imposer une méthode générique.',
+        ],
+      },
+    },
+    {
+      id: 'accompaniment_method',
       type: 'modules',
       content: {
-        title: 'Le programme en 4 modules',
+        title: 'Ce qu’on construit ensemble',
         items: [
           {
-            title: 'Module 1 — Structurer',
-            description: 'Définir une architecture Notion claire adaptée à ton usage réel.',
+            title: "1. L'Épuration",
+            description:
+              "Faire le vide. Identifier ce qui est vraiment essentiel pour toi et laisser partir le reste. La base de la charge mentale allégée.",
           },
           {
-            title: 'Module 2 — Modéliser',
-            description: 'Concevoir des bases simples et évolutives sans complexité inutile.',
+            title: "2. L'Architecture",
+            description:
+              'Construire tes fondations sur Notion : les bases essentielles, structurées de manière logique et connectée, sur ton espace réel.',
           },
           {
-            title: 'Module 3 — Exploiter',
-            description: 'Créer des vues pertinentes pour piloter projets, contenus ou opérations.',
-          },
-          {
-            title: 'Module 4 — Automatiser léger',
-            description: 'Ajouter les bons automatismes pour gagner du temps sans alourdir le système.',
+            title: '3. La Douceur',
+            description:
+              "Rendre l'outil agréable : design, espaces de respiration et routines de maintenance pour que ton système survive au temps.",
           },
         ],
-        ctaInline: { label: 'Je veux ce programme', action: 'booking' },
+        ctaInline: { label: 'Réserver un appel découverte', action: 'booking' },
+      },
+    },
+    {
+      id: 'offer_format',
+      type: 'modules',
+      content: {
+        title: 'Format et tarif',
+        items: [
+          {
+            title: 'Diagnostic initial',
+            description:
+              'On commence par clarifier ta situation, ton espace actuel, tes blocages et le niveau d’accompagnement vraiment utile.',
+          },
+          {
+            title: 'Accompagnement sur mesure',
+            description:
+              'Les sessions se font ensemble, sur ton espace Notion réel, avec des décisions concrètes plutôt qu’une méthode plaquée.',
+          },
+          {
+            title: 'À partir de 600 €',
+            description:
+              'Le tarif final est cadré après échange, selon le périmètre, le nombre de sessions et le niveau de mise en place nécessaire.',
+          },
+        ],
       },
     },
     {
       id: 'testimonials_main',
       type: 'testimonials',
       content: {
-        title: 'Ils ont simplifié et fiabilisé leur Notion',
-        source: {
-          mode: 'autoByProduct',
-          limit: 6,
-          fallbackToOfferType: true,
-        },
+        title: 'Ils ont arrêté de se battre contre leur organisation',
+        source: { mode: 'manual' },
+        items: [
+          {
+            quote:
+              "J'ai enfin arrêté de me battre contre mon système d'organisation. J'ai un Notion qui me ressemble, tout en douceur. C'est un soulagement quotidien.",
+            author: 'Camille',
+            role: 'Créatrice indépendante',
+            rating: 5,
+            offerTypes: ['formation'],
+            offerSlugs: ['formation-notion'],
+          },
+        ],
       },
     },
     {
       id: 'calendar_ctb_main',
       type: 'calendarCtb',
       content: {
-        title: 'Réserve un créneau pour cadrer ton besoin Notion',
+        title: 'Réserve un créneau pour poser les bases',
         description:
-          'Choisis un créneau directement dans mon agenda Cal.com. En 20 minutes, on valide si cette formation correspond à ton contexte.',
+          "Choisis un créneau dans mon agenda Cal.com. En 20 minutes, on clarifie ta situation et on vérifie si cet accompagnement est le bon format pour toi.",
         bullets: [
           'Appel découverte de 20 min, sans engagement',
-          'On clarifie ton système actuel et tes priorités',
-          'Tu repars avec une recommandation claire',
+          'Diagnostic initial de ton espace et de tes blocages',
+          'Recommandation claire sur le format et le tarif adapté',
         ],
         calLink: 'jeremiealcaraz/rdv-decouverte',
         calNamespace: 'rdv-decouverte',
@@ -106,19 +144,19 @@ export const formationNotionConfig: ProductPageConfig = {
       id: 'faq_main',
       type: 'faq',
       content: {
-        title: 'Questions fréquentes',
+        title: 'Quelques précisions',
         items: [
           {
-            q: 'Faut-il déjà bien connaître Notion ?',
-            a: 'Non. La formation s’adapte à ton niveau pour construire des bases solides progressivement.',
+            q: 'Faut-il déjà connaître Notion ?',
+            a: 'Absolument pas. Nous reverrons les bases nécessaires de manière très pragmatique. Aucun jargon inutile.',
           },
           {
-            q: 'Peut-on partir de mon workspace actuel ?',
-            a: 'Oui, c’est même recommandé pour travailler sur un système utile dès maintenant.',
+            q: 'Combien de temps cela va-t-il me prendre ?',
+            a: "L'objectif n'est pas d'y passer tes week-ends. Les sessions sont conçues pour être courtes, digestes et directement applicables sur ton propre espace.",
           },
           {
-            q: 'Le but est-il de tout automatiser ?',
-            a: 'Non. L’approche est “moins mais mieux” : seulement les automatismes qui créent une vraie valeur.',
+            q: "Comment se déroule l'accompagnement ?",
+            a: "Après notre appel découverte pour valider que cette approche te correspond, nous planifions nos sessions. C'est du sur-mesure, adapté à ton cerveau.",
           },
         ],
       },
@@ -127,9 +165,10 @@ export const formationNotionConfig: ProductPageConfig = {
       id: 'final_cta',
       type: 'finalCta',
       content: {
-        title: 'Tu veux un Notion simple, clair et durable ?',
-        description: 'Réserve un appel découverte et clarifions le meilleur format pour toi.',
-        ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
+        title: 'On en discute calmement ?',
+        description:
+          "Réserve un créneau de 20 minutes. C'est sans engagement et sans pression de vente. Juste une conversation pour comprendre tes besoins.",
+        ctaPrimary: { label: 'Réserver mon appel découverte', action: 'booking' },
       },
     },
   ],
