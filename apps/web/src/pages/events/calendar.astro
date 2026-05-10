@@ -33,6 +33,7 @@ const pastEvents = allEvents
 
 const title = 'Calendrier des événements'
 const description = 'Vue calendrier de tous les événements à venir et passés.'
+const iCalFeedUrl = new URL('/events.ics', Astro.url).href
 ---
 
 <BaseLayout title={title} description={description} contentWidth="full">
@@ -49,6 +50,7 @@ const description = 'Vue calendrier de tous les événements à venir et passés
         client:load
         upcomingEvents={upcomingEvents}
         pastEvents={pastEvents}
+        iCalFeedUrl={iCalFeedUrl}
       />
     </div>
   </div>

@@ -7,6 +7,10 @@ type CalendarEventInput = {
   excerpt?: string
 }
 
+type CalendarFeedInput = CalendarEventInput & {
+  pageUrl: string
+}
+
 function toUtcStamp(date: Date): string {
   const yyyy = date.getUTCFullYear()
   const mm = String(date.getUTCMonth() + 1).padStart(2, '0')
@@ -55,20 +59,14 @@ export function buildGoogleCalendarUrl(event: CalendarEventInput, pageUrl: strin
   return `https://calendar.google.com/calendar/render?${params.toString()}`
 }
 
-export function buildIcsContent(event: CalendarEventInput, pageUrl: string): string | null {
+function buildIcsEventLines(event: CalendarFeedInput, nowStamp: string): string[] | null {
   const range = resolveDateRange(event)
   if (!range) return null
 
-  const nowStamp = toUtcStamp(new Date())
   const uid = `${event.id}@events.jeremiealcaraz.com`
-  const description = [event.excerpt, pageUrl].filter(Boolean).join('\n\n')
+  const description = [event.excerpt, event.pageUrl].filter(Boolean).join('\n\n')
 
   return [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//jeremiealcaraz.com//Events//FR',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
     'BEGIN:VEVENT',
     `UID:${escapeIcsValue(uid)}`,
     `DTSTAMP:${nowStamp}`,
@@ -77,8 +75,33 @@ export function buildIcsContent(event: CalendarEventInput, pageUrl: string): str
     `SUMMARY:${escapeIcsValue(event.title)}`,
     `DESCRIPTION:${escapeIcsValue(description)}`,
     `LOCATION:${escapeIcsValue(event.location ?? '')}`,
-    `URL:${escapeIcsValue(pageUrl)}`,
+    `URL:${escapeIcsValue(event.pageUrl)}`,
     'END:VEVENT',
+  ]
+}
+
+export function buildIcsContent(event: CalendarEventInput, pageUrl: string): string | null {
+  return buildIcsFeedContent([{ ...event, pageUrl }])
+}
+
+export function buildIcsFeedContent(events: CalendarFeedInput[]): string {
+  const nowStamp = toUtcStamp(new Date())
+  const eventLines = events
+    .map(event => buildIcsEventLines(event, nowStamp))
+    .filter((lines): lines is string[] => lines !== null)
+    .flat()
+
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//jeremiealcaraz.com//Events//FR',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Jérémie Alcaraz — Events',
+    'X-WR-CALDESC:Upcoming public events from jeremiealcaraz.com',
+    'REFRESH-INTERVAL;VALUE=DURATION:PT1H',
+    'X-PUBLISHED-TTL:PT1H',
+    ...eventLines,
     'END:VCALENDAR',
     '',
   ].join('\r\n')

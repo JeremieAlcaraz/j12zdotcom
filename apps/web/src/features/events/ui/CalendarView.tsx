@@ -14,6 +14,7 @@ export function cn(...inputs: (string | undefined | null | false)[]) {
 interface CalendarViewProps {
   upcomingEvents: EventCardType[];
   pastEvents: EventCardType[];
+  iCalFeedUrl: string;
 }
 
 const getCurrentMonthStart = () => {
@@ -21,7 +22,7 @@ const getCurrentMonthStart = () => {
   return new Date(now.getFullYear(), now.getMonth(), 1);
 };
 
-export default function CalendarView({ upcomingEvents, pastEvents }: CalendarViewProps) {
+export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }: CalendarViewProps) {
   const [view, setView] = useState<'month' | 'list'>('month');
   const [activeFilter, setActiveFilter] = useState('Tous');
   const [isICalModalOpen, setIsICalModalOpen] = useState(false);
@@ -332,6 +333,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
       <ICalModal
         isOpen={isICalModalOpen}
         onClose={() => setIsICalModalOpen(false)}
+        feedUrl={iCalFeedUrl}
       />
     </div>
   );
