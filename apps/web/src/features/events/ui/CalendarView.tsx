@@ -16,17 +16,22 @@ interface CalendarViewProps {
   pastEvents: EventCardType[];
 }
 
+const getCurrentMonthStart = () => {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), 1);
+};
+
 export default function CalendarView({ upcomingEvents, pastEvents }: CalendarViewProps) {
   const [view, setView] = useState<'month' | 'list'>('month');
   const [activeFilter, setActiveFilter] = useState('Tous');
   const [isICalModalOpen, setIsICalModalOpen] = useState(false);
 
-  // Current date state for navigation
-  const [currentDate, setCurrentDate] = useState(new Date(2026, 1, 1)); // Feb 2026
+  // Current date state for navigation. Defaults to the visitor's current month.
+  const [currentDate, setCurrentDate] = useState(getCurrentMonthStart);
 
   const days = ['L', 'M', 'M', 'J', 'V']; // Lun, Mar, Mer, Jeu, Ven
-  const today = new Date().getDate();
-  // const todayDate = new Date(2026, 1, 19);
+  const now = new Date();
+  const today = now.getDate();
 
   const filters = ['Tous', 'Bien-être', 'Art', 'Social', 'Musique', 'Atelier', 'Tech', 'Bénévolat'];
 
@@ -90,8 +95,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
   };
 
   const handleToday = () => {
-    const now = new Date();
-    setCurrentDate(new Date(now.getFullYear(), now.getMonth(), 1));
+    setCurrentDate(getCurrentMonthStart());
   };
 
   const monthName = currentDate.toLocaleString('fr-FR', { month: 'long' });
@@ -205,7 +209,7 @@ export default function CalendarView({ upcomingEvents, pastEvents }: CalendarVie
             <div className="grid grid-cols-5 gap-4">
               {calendarDays.map((day) => {
                 const event = eventsByDay[day];
-                const isToday = day === today && currentMonth === new Date().getMonth() && currentYear === new Date().getFullYear();
+                const isToday = day === today && currentMonth === now.getMonth() && currentYear === now.getFullYear();
 
                 return (
                   <div
