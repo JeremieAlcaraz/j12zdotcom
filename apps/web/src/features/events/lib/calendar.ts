@@ -81,7 +81,11 @@ function buildIcsEventLines(event: CalendarFeedInput, nowStamp: string): string[
 }
 
 export function buildIcsContent(event: CalendarEventInput, pageUrl: string): string | null {
-  return buildIcsFeedContent([{ ...event, pageUrl }])
+  const nowStamp = toUtcStamp(new Date())
+  const eventLines = buildIcsEventLines({ ...event, pageUrl }, nowStamp)
+  if (!eventLines) return null
+
+  return buildIcsCalendarContent(eventLines)
 }
 
 export function buildIcsFeedContent(events: CalendarFeedInput[]): string {
@@ -91,6 +95,10 @@ export function buildIcsFeedContent(events: CalendarFeedInput[]): string {
     .filter((lines): lines is string[] => lines !== null)
     .flat()
 
+  return buildIcsCalendarContent(eventLines)
+}
+
+function buildIcsCalendarContent(eventLines: string[]): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
