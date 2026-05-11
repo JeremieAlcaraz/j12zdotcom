@@ -10,6 +10,7 @@ export const eventsCollection = defineCollection({
     time: z.string().optional(),
     location: z.string(),
     image: z.string(),
+    socialImage: z.string().optional(),
     // Canonical — obligatoires depuis T16
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
     canonicalFormat: z.enum(FORMATS),

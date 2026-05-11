@@ -45,6 +45,8 @@ const ogImageURL = resolveOgImage(image, Astro.site)
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
 <meta property="og:image" content={ogImageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 <meta property="og:locale" content="fr_FR" />
 {contentType === 'article' && publishedTime && (
   <meta property="article:published_time" content={publishedTime} />

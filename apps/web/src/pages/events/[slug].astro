@@ -43,7 +43,7 @@ const title = data.title
 const description = body.substring(0, 160).trim()
 ---
 
-<BaseLayout title={title} description={description} image={event.image}>
+<BaseLayout title={title} description={description} image={data.socialImage ?? event.image}>
   <EventDetailView client:load event={event} body={body} />
   <CuratorCatIsland client:idle={{ timeout: 2000 }} />
 </BaseLayout>

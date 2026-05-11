@@ -45,8 +45,9 @@ just covers
 
 | Fichier | Dimensions | Usage |
 |---|---|---|
-| `{slug}.svg` | 1200 × 630px | OG image (partage réseaux sociaux) |
+| `{slug}.svg` | 1200 × 630px | Source/rendu OG SVG |
 | `{slug}.4x3.svg` | 1200 × 900px | Card cover (page `/events`) |
+| `{slug}.og.jpg` | 1200 × 630px | Image Open Graph/Twitter pour LinkedIn et réseaux sociaux |
 
 ## Shop covers (issue #406)
 
