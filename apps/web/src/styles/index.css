@@ -52,10 +52,12 @@
   @import "./base.css";
   @import '@jeremie/tokens/typography.css';
 
-  /* Custom cursor global — masque le curseur natif sur desktop uniquement */
+  /* Custom cursor global — masque le curseur natif sur desktop uniquement.
+     Les pages dev/audit peuvent opt-out via body.native-cursor. */
   @media (pointer: fine) and (hover: hover) {
-    *,
-    *:hover {
+    body:not(.native-cursor),
+    body:not(.native-cursor) *,
+    body:not(.native-cursor) *:hover {
       cursor: none !important;
     }
   }

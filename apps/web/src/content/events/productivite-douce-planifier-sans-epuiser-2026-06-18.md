@@ -5,6 +5,7 @@ eventEndDate: '2026-07-02T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/productivite-douce-planifier-sans-epuiser-2026-06-18.svg
+socialImage: /covers/events/productivite-douce-planifier-sans-epuiser-2026-06-18.og.jpg
 themes:
   - productivite
   - organisation

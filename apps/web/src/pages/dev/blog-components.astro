@@ -1,0 +1,22 @@
+---
+import '@styles/index.css'
+import BlogComponentsAudit from '@features/blog/components/BlogComponentsAudit'
+
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit composants éditoriaux blog — Dev</title>
+  </head>
+  <body class="blog-components-audit-page native-cursor">
+    <BlogComponentsAudit client:only="react" />
+  </body>
+</html>

@@ -5,6 +5,7 @@ eventEndDate: '2026-07-16T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/second-cerveau-notion-version-legere-2026-07-02.svg
+socialImage: /covers/events/second-cerveau-notion-version-legere-2026-07-02.og.jpg
 themes:
   - notion
   - organisation
