@@ -1,4 +1,4 @@
-import React, { Component, createElement } from 'react'
+import React, { Component, createElement, useEffect, useMemo, useState } from 'react'
 import * as ArchitectureComponents from './ArchitectureComponents'
 import * as AtomComponents from './AtomComponents'
 import * as BlockComponents from './BlockComponents'
@@ -28,6 +28,13 @@ import * as WabiSabiComponents from './WabiSabiComponents'
 
 type ComponentStatus = 'global' | 'legacy/demo'
 type Recommendation = 'keep' | 'refactor' | 'merge' | 'archive' | 'remove' | 'inspect'
+type HumanDecision = 'keep' | 'remove' | 'unsure'
+
+interface ComponentFeedback {
+  decision?: HumanDecision
+  note: string
+  updatedAt?: string
+}
 
 interface AuditEntry {
   name: string
@@ -42,8 +49,26 @@ interface AuditEntry {
   paragraph: string
 }
 
+const STORAGE_KEY = 'j12z.blogComponentsAudit.feedback.v1'
+
 const image =
   'https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80'
+
+function entryKey(entry: Pick<AuditEntry, 'source' | 'name'>) {
+  return `${entry.source}::${entry.name}`
+}
+
+const humanDecisionLabels: Record<HumanDecision, string> = {
+  keep: 'Garder',
+  remove: 'Supprimer',
+  unsure: 'Je ne sais pas encore',
+}
+
+const humanDecisionClasses: Record<HumanDecision, string> = {
+  keep: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+  remove: 'border-red-200 bg-red-50 text-red-900',
+  unsure: 'border-violet-200 bg-violet-50 text-violet-900',
+}
 
 const commonProps: Record<string, Record<string, unknown>> = {
   SoftBadge: { children: 'Badge doux', color: 'salmon' },
@@ -1368,6 +1393,68 @@ function ComponentPreview({ entry }: { entry: AuditEntry }) {
   )
 }
 
+function FeedbackControls({
+  entry,
+  feedback,
+  onChange,
+}: {
+  entry: AuditEntry
+  feedback: ComponentFeedback
+  onChange: (feedback: ComponentFeedback) => void
+}) {
+  const setDecision = (decision: HumanDecision) => {
+    onChange({
+      ...feedback,
+      decision: feedback.decision === decision ? undefined : decision,
+      updatedAt: new Date().toISOString(),
+    })
+  }
+
+  const setNote = (note: string) => {
+    onChange({ ...feedback, note, updatedAt: new Date().toISOString() })
+  }
+
+  return (
+    <div className="mt-5 border-t border-slate-200 pt-5">
+      <h5 className="mb-3 text-sm font-black">Ta décision</h5>
+      <div className="grid gap-2 sm:grid-cols-3">
+        {(['keep', 'remove', 'unsure'] as HumanDecision[]).map(decision => {
+          const checked = feedback.decision === decision
+          return (
+            <label
+              key={decision}
+              className={`flex items-center gap-2 rounded-2xl border p-3 text-sm font-semibold transition ${
+                checked
+                  ? humanDecisionClasses[decision]
+                  : 'border-slate-200 bg-white text-slate-600'
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={checked}
+                onChange={() => setDecision(decision)}
+                className="h-4 w-4 accent-slate-900"
+              />
+              {humanDecisionLabels[decision]}
+            </label>
+          )
+        })}
+      </div>
+      <label className="mt-3 block">
+        <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-slate-500">
+          Note libre
+        </span>
+        <textarea
+          value={feedback.note}
+          onChange={event => setNote(event.target.value)}
+          placeholder={`Pourquoi ${entry.name} est utile, à supprimer ou à revoir ?`}
+          className="min-h-24 w-full rounded-2xl border border-slate-200 bg-white p-3 text-sm leading-relaxed text-slate-800 outline-none transition focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
+        />
+      </label>
+    </div>
+  )
+}
+
 function RecommendationBadge({ recommendation }: { recommendation: Recommendation }) {
   const classes: Record<Recommendation, string> = {
     keep: 'bg-emerald-100 text-emerald-800 border-emerald-200',
@@ -1398,6 +1485,75 @@ const groupedEntries = entries.reduce<Record<string, AuditEntry[]>>((acc, entry)
 }, {})
 
 export default function BlogComponentsAudit() {
+  const [feedbackByEntry, setFeedbackByEntry] = useState<Record<string, ComponentFeedback>>({})
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY)
+      if (raw) setFeedbackByEntry(JSON.parse(raw) as Record<string, ComponentFeedback>)
+    } catch (error) {
+      console.warn('Impossible de charger les réponses audit composants blog', error)
+    }
+  }, [])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(feedbackByEntry))
+    } catch (error) {
+      console.warn('Impossible de persister les réponses audit composants blog', error)
+    }
+  }, [feedbackByEntry])
+
+  const updateFeedback = (entry: AuditEntry, feedback: ComponentFeedback) => {
+    setFeedbackByEntry(current => ({ ...current, [entryKey(entry)]: feedback }))
+  }
+
+  const exportPayload = useMemo(
+    () => ({
+      version: 1,
+      storageKey: STORAGE_KEY,
+      exportedAt: new Date().toISOString(),
+      entries: entries.map(entry => ({
+        name: entry.name,
+        source: entry.source,
+        currentStatus: entry.status,
+        initialRecommendation: entry.recommendation,
+        humanDecision: feedbackByEntry[entryKey(entry)]?.decision ?? null,
+        note: feedbackByEntry[entryKey(entry)]?.note ?? '',
+        updatedAt: feedbackByEntry[entryKey(entry)]?.updatedAt ?? null,
+      })),
+    }),
+    [feedbackByEntry]
+  )
+
+  const exportJson = useMemo(() => JSON.stringify(exportPayload, null, 2), [exportPayload])
+
+  const copyExport = async () => {
+    await navigator.clipboard.writeText(exportJson)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1800)
+  }
+
+  const downloadExport = () => {
+    const blob = new Blob([exportJson], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `blog-components-audit-${new Date().toISOString().slice(0, 10)}.json`
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const feedbackCounts = entries.reduce(
+    (acc, entry) => {
+      const decision = feedbackByEntry[entryKey(entry)]?.decision
+      if (decision) acc[decision] += 1
+      return acc
+    },
+    { keep: 0, remove: 0, unsure: 0 } as Record<HumanDecision, number>
+  )
+
   const counts = entries.reduce(
     (acc, entry) => {
       acc.total += 1
@@ -1449,6 +1605,55 @@ export default function BlogComponentsAudit() {
               </div>
             ))}
           </dl>
+
+          <section className="mt-6 rounded-[1.5rem] border border-slate-200 bg-slate-50 p-5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div>
+                <h2 className="text-lg font-black">Collecte de décisions</h2>
+                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-600">
+                  Les réponses sont persistées dans le navigateur via <code>localStorage</code>.
+                  Pour me les transmettre, copie ou télécharge l’export JSON après ta revue.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
+                  <span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-800">
+                    Garder : {feedbackCounts.keep}
+                  </span>
+                  <span className="rounded-full bg-red-100 px-3 py-1 text-red-800">
+                    Supprimer : {feedbackCounts.remove}
+                  </span>
+                  <span className="rounded-full bg-violet-100 px-3 py-1 text-violet-800">
+                    Je ne sais pas : {feedbackCounts.unsure}
+                  </span>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={copyExport}
+                  className="rounded-full bg-slate-900 px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-700"
+                >
+                  {copied ? 'JSON copié' : 'Copier le JSON'}
+                </button>
+                <button
+                  type="button"
+                  onClick={downloadExport}
+                  className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 transition hover:bg-slate-100"
+                >
+                  Télécharger
+                </button>
+              </div>
+            </div>
+            <details className="mt-4">
+              <summary className="cursor-pointer text-sm font-bold text-slate-700">
+                Voir l’export JSON
+              </summary>
+              <textarea
+                readOnly
+                value={exportJson}
+                className="mt-3 h-64 w-full rounded-2xl border border-slate-200 bg-white p-3 font-mono text-xs text-slate-700"
+              />
+            </details>
+          </section>
         </header>
 
         {Object.entries(groupedEntries).map(([group, groupEntries]) => (
@@ -1490,6 +1695,11 @@ export default function BlogComponentsAudit() {
                       ))}
                     </ul>
                     <p className="text-sm leading-relaxed text-slate-600">{entry.paragraph}</p>
+                    <FeedbackControls
+                      entry={entry}
+                      feedback={feedbackByEntry[entryKey(entry)] ?? { note: '' }}
+                      onChange={feedback => updateFeedback(entry, feedback)}
+                    />
                   </aside>
                 </article>
               ))}
