@@ -11,6 +11,7 @@ export const prerender = false;
   meta_title={`Parametres du compte | ${siteConfig.site.title}`}
   description="Gere ton profil, ta securite et tes sessions de connexion."
   image={siteConfig.metadata.image}
+  noindex={true}
 >
   <section class="mx-auto max-w-7xl px-4 py-8 sm:py-10 lg:px-6">
     <AuthSettingsView client:load />

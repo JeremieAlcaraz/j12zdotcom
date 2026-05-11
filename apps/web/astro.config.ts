@@ -43,6 +43,7 @@ export default defineConfig({
           || page.includes('/categories/')
           || page.includes('/wip/')
           || page.includes('/test-')
+          || page.includes('/auth/')
         )
       },
     }),

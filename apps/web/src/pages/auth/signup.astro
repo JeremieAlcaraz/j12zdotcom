@@ -13,6 +13,7 @@ const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
   meta_title={`Créer un compte | ${siteConfig.site.title}`}
   description="Créer un compte utilisateur pour accéder aux fonctionnalités privées."
   image={siteConfig.metadata.image}
+  noindex={true}
 >
   <section class="mx-auto max-w-xl py-12">
     <SignUpView client:load redirectTo={redirectTo} />
