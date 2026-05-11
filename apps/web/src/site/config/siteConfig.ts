@@ -85,7 +85,7 @@ export const siteConfig: SiteConfig = {
     author: 'Jeremie Alcaraz',
     image: '/og-image.jpg',
     description:
-      'Portfolio et blog de Jeremie Alcaraz - Formations et services en développement web avec Astro, React et Svelte',
+      'Jérémie Alcaraz, formateur en Productivité Douce : événements, formations et ressources pour entrepreneurs et créateurs, avec des systèmes simples, utiles et durables.',
   },
 } as const // « as const » fige les valeurs littérales
 
