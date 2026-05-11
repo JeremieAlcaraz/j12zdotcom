@@ -24,7 +24,7 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
     return Date.now() - endMs < sevenDaysMs ? 'Replay bientôt disponible' : 'Pas de replay 🥺'
   })()
   const truncatedTitle = title.split(/\s+/).slice(0, 4).join(' ') + (title.split(/\s+/).length > 4 ? '…' : '');
-  const imageSrc = image?.trim() || '/og-image.png'
+  const imageSrc = image?.trim() || '/og-image.jpg'
 
   return (
     <div className="group relative h-full">

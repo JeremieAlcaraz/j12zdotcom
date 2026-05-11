@@ -33,7 +33,7 @@ const isPast = isPastEvent({
 const event = {
   id: entry.id,
   ...data,
-  image: data.image?.trim() || '/og-image.png',
+  image: data.image?.trim() || '/og-image.jpg',
   isPast,
   attendees: data.attendees?.map(a => ({ ...a, id: String(a.id) })),
 } as import('@features/events').EventDetail

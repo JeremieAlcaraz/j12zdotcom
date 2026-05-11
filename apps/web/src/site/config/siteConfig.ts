@@ -83,7 +83,7 @@ export const siteConfig: SiteConfig = {
   },
   metadata: {
     author: 'Jeremie Alcaraz',
-    image: '/og-image.png',
+    image: '/og-image.jpg',
     description:
       'Portfolio et blog de Jeremie Alcaraz - Formations et services en développement web avec Astro, React et Svelte',
   },
