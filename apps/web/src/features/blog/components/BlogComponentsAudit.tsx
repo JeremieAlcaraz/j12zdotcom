@@ -160,6 +160,12 @@ const skipPreviewByName: Record<string, string> = {
     'Navigation fixed globale : représentée par ses props, mais preview désactivée pour ne pas polluer la page.',
   Footer:
     'Footer d’infrastructure : preview désactivée ici pour éviter un faux contexte de page complète.',
+  MermaidDiagram:
+    'Preview désactivée : Mermaid n’est pas chargé dans la page d’audit, sinon la syntaxe brute s’affiche.',
+  DoubleDiamondProcess:
+    'Preview désactivée : ce composant encapsule MermaidDiagram et afficherait le diagramme en syntaxe brute.',
+  Flywheel:
+    'Preview désactivée : ce composant encapsule MermaidDiagram et afficherait le diagramme en syntaxe brute.',
 }
 
 const preferredKeep = new Set([
