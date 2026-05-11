@@ -11,6 +11,7 @@ export interface Props {
   publishedTime?: string
   modifiedTime?: string
   author?: string
+  noindex?: boolean
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   publishedTime,
   modifiedTime,
   author,
+  noindex = false,
 } = Astro.props
 
 const pageTitle = meta_title || title
@@ -37,6 +39,7 @@ const ogImageURL = resolveOgImage(image, Astro.site)
 <title>{pageTitle}</title>
 <meta name="description" content={pageDescription} />
 <meta name="author" content={siteConfig.metadata.author} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <!-- Open Graph - Pour Facebook, LinkedIn, etc. -->
 <meta property="og:type" content={contentType} />

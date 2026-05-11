@@ -35,7 +35,15 @@ export default defineConfig({
   integrations: [
     react(),
     svelte(),
-    sitemap(),
+    sitemap({
+      filter: (page) => {
+        return !(
+          page.includes('/search/')
+          || page.includes('/theme/')
+          || page.includes('/categories/')
+        )
+      },
+    }),
     AutoImport({
       // export default requis (ou map explicite, cf. ci-dessous)
       imports: [

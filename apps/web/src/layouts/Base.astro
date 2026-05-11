@@ -19,6 +19,7 @@ const {
   publishedTime,
   modifiedTime,
   author,
+  noindex = false,
   contentWidth = 'contained',
 } = Astro.props
 
@@ -58,6 +59,7 @@ const contentContainerClass =
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
       author={author}
+      noindex={noindex}
     />
 
     <ClientRouter />

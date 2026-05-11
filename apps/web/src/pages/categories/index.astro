@@ -10,7 +10,7 @@ const allCategories = blogEntries.flatMap(entry => entry.data.themes)
 const categories = [...new Set(allCategories)]
 ---
 
-<BaseLayout title="Categories">
+<BaseLayout title="Categories" noindex={true}>
   <section class="section">
     <div class="container text-center">
       <h1 class="h2 mb-8">Toutes les catégories</h1>
