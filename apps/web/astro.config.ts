@@ -44,6 +44,7 @@ export default defineConfig({
           || page.includes('/wip/')
           || page.includes('/test-')
           || page.includes('/auth/')
+          || page.includes('/dev/')
         )
       },
     }),
