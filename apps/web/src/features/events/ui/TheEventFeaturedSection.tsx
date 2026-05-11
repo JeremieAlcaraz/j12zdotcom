@@ -10,7 +10,7 @@ interface TheEventFeaturedSectionProps {
 }
 
 export default function TheEventFeaturedSection({ event }: TheEventFeaturedSectionProps) {
-  const imageSrc = event.image?.trim() || '/og-image.png'
+  const imageSrc = event.image?.trim() || '/og-image.jpg'
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
