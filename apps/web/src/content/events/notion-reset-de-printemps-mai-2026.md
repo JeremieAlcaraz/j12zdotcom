@@ -4,8 +4,8 @@ eventDate: '2026-05-21T12:30:00+02:00'
 eventEndDate: '2026-05-21T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
-image: /covers/events/notion-reset-de-printemps-2026-05-07.svg
-socialImage: /covers/events/notion-reset-de-printemps-2026-05-07.og.jpg
+image: /covers/events/notion-reset-de-printemps-mai-2026.svg
+socialImage: /covers/events/notion-reset-de-printemps-mai-2026.og.jpg
 themes:
   - notion
   - organisation
