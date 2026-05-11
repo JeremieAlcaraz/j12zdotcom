@@ -13,6 +13,7 @@ const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
   meta_title={`Déconnexion | ${siteConfig.site.title}`}
   description="Deconnexion en cours."
   image={siteConfig.metadata.image}
+  noindex={true}
 >
   <section class="mx-auto max-w-xl py-12">
     <SignOutView client:load redirectTo={redirectTo} />
