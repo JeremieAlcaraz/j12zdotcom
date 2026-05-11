@@ -41,6 +41,8 @@ export default defineConfig({
           page.includes('/search/')
           || page.includes('/theme/')
           || page.includes('/categories/')
+          || page.includes('/wip/')
+          || page.includes('/test-')
         )
       },
     }),
