@@ -45,7 +45,7 @@ const items = blogEntries.map((post) => {
 })
 ---
 
-<BaseLayout title={`Category: ${category}`} contentWidth="full">
+<BaseLayout title={`Category: ${category}`} noindex={true} contentWidth="full">
   <section class="shop-pastel-page">
     <AppShell>
       <BlogExperience client:load items={items} />
