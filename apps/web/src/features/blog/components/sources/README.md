@@ -37,7 +37,6 @@ core/editorial-blocks.tsx
 core/editorial-media.tsx
 core/editorial-feedback.tsx
 core/editorial-visuals.tsx
-core/editorial-diagrams.tsx
 ```
 
 Critères : usage éditorial fréquent, composant sobre et réutilisable, robuste mobile/a11y, pas business, pas prototype, pas layout, pas expérimental.

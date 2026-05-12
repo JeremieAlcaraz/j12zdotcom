@@ -32,4 +32,3 @@ export {
 
 export { ReactionButton, SentimentPoll } from './sources/core/editorial-feedback'
 export { WaveDivider, SlowSocialPost } from './sources/core/editorial-visuals'
-export { MermaidDiagram } from './sources/core/editorial-diagrams'
