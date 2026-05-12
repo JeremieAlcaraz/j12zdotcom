@@ -18,8 +18,9 @@ export const formationNotionConfig: ProductPageConfig = {
       },
       media: {
         assetKey: 'formation-notion.productivite-douce.hero',
-        alt: 'Illustration douce pour une formation Notion minimaliste',
-        placeholder: true,
+        src: '/covers/shop/soft-offers/formation-notion-hero-light.webp',
+        alt: 'Jérémie Alcaraz dans un bureau clair et calme, prêt à accompagner une organisation Notion plus douce.',
+        placeholder: false,
       },
     },
     {

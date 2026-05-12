@@ -589,12 +589,56 @@ const editorialStyles = `
   background: color-mix(in srgb, var(--ds-primary) 16%, transparent);
 }
 
-.formation-editorial-hero-content {
+.formation-editorial-hero-shell {
   position: relative;
   z-index: 1;
   max-width: 46rem;
   margin: 3.5rem auto 0;
+}
+
+.formation-editorial-hero-content {
   text-align: center;
+}
+
+.formation-editorial-guide-card {
+  display: grid;
+  width: min(100%, 38rem);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin: 4.25rem auto 0;
+  border: 1px solid color-mix(in srgb, var(--fe-border) 72%, transparent);
+  border-radius: var(--fe-radius-card);
+  background: color-mix(in srgb, var(--fe-surface) 86%, transparent);
+  padding: .85rem;
+  text-align: left;
+  box-shadow: 0 18px 48px -40px color-mix(in srgb, var(--fe-text) 42%, transparent);
+}
+
+.formation-editorial-guide-card img {
+  display: block;
+  width: clamp(4.5rem, 16vw, 6.5rem);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: calc(var(--fe-radius-md) - .25rem);
+  background: var(--fe-surface);
+}
+
+.formation-editorial-guide-card figcaption {
+  display: grid;
+  gap: .25rem;
+}
+
+.formation-editorial-guide-card strong {
+  color: var(--fe-text);
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.formation-editorial-guide-card span {
+  color: var(--fe-text-muted);
+  font-size: .9rem;
+  line-height: 1.55;
 }
 
 .formation-editorial-pill {
@@ -742,6 +786,12 @@ const editorialStyles = `
   .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
 }
 
+@media (min-width: 960px) {
+  .formation-editorial-hero--with-media .formation-editorial-guide-card {
+    transform: translateX(4rem);
+  }
+}
+
 @media (max-width: 767px) {
   .formation-editorial-hero { padding-top: 2.25rem; }
   .formation-editorial-actions { align-items: stretch; }
@@ -756,19 +806,32 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
   const delay = index * 70
 
   if (section.type === 'hero') {
+    const heroMedia = section.media?.src ? section.media : null
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section id={section.id} className="formation-editorial-hero">
+        <section id={section.id} className={`formation-editorial-hero ${heroMedia ? 'formation-editorial-hero--with-media' : ''}`}>
           <div className="formation-editorial-container">
-            <div className="formation-editorial-hero-content">
-              {section.content.eyebrow && <span className="formation-editorial-pill">{section.content.eyebrow}</span>}
-              <h1>{section.content.title}</h1>
-              <p>{section.content.subtitle}</p>
-              {section.content.microCopy && <span className="formation-editorial-microcopy">{section.content.microCopy}</span>}
-              <div className="formation-editorial-actions">
-                {section.content.ctaPrimary && <EditorialCta cta={section.content.ctaPrimary} product={product} sections={sections} />}
-                {section.content.ctaSecondary && <EditorialCta cta={section.content.ctaSecondary} product={product} sections={sections} variant="secondary" />}
+            <div className="formation-editorial-hero-shell">
+              <div className="formation-editorial-hero-content">
+                {section.content.eyebrow && <span className="formation-editorial-pill">{section.content.eyebrow}</span>}
+                <h1>{section.content.title}</h1>
+                <p>{section.content.subtitle}</p>
+                {section.content.microCopy && <span className="formation-editorial-microcopy">{section.content.microCopy}</span>}
+                <div className="formation-editorial-actions">
+                  {section.content.ctaPrimary && <EditorialCta cta={section.content.ctaPrimary} product={product} sections={sections} />}
+                  {section.content.ctaSecondary && <EditorialCta cta={section.content.ctaSecondary} product={product} sections={sections} variant="secondary" />}
+                </div>
               </div>
+              {heroMedia && (
+                <figure className="formation-editorial-guide-card">
+                  <img src={heroMedia.src} alt={heroMedia.alt} width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" />
+                  <figcaption>
+                    <strong>Accompagné par Jérémie</strong>
+                    <span>Une méthode calme pour construire un espace Notion simple, utile et durable.</span>
+                  </figcaption>
+                </figure>
+              )}
             </div>
           </div>
         </section>
