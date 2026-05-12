@@ -21,6 +21,49 @@ Il n’y a volontairement **pas** de dossier `legacy/` ici.
 
 Tout ce qui est legacy, prototype, remove candidate ou needs investigation doit aller dans `_archive/components/` plutôt que rester dans le runtime applicatif.
 
+## Rôle de chaque espace
+
+### `core/`
+
+Implémentations des composants vraiment actifs dans la palette éditoriale.
+
+Ces composants sont candidats à être exposés par `../core-editorial-components.ts`, et donc disponibles automatiquement dans les articles MDX via `../mdx-components.ts`.
+
+Exemples de fichiers futurs :
+
+```txt
+editorial-primitives.tsx
+editorial-blocks.tsx
+editorial-media.tsx
+editorial-feedback.tsx
+```
+
+Critères : usage éditorial fréquent, composant sobre et réutilisable, robuste mobile/a11y, pas business, pas prototype, pas layout, pas expérimental.
+
+### `specific/`
+
+Composants vivants, assumés, mais pas globaux.
+
+Ils ne sont pas disponibles automatiquement dans les articles MDX. Ils peuvent être utilisés ponctuellement via import explicite ou promus plus tard vers `core/` avec une issue dédiée.
+
+Critères : composant apprécié ou utile, usage éditorial réel mais contextuel, pas assez générique pour la palette core, pas un composant à supprimer ni un prototype archivé.
+
+### `business/`
+
+Composants vivants orientés CTA/conversion, en attente d’un futur système unifié.
+
+Exemples de familles :
+
+- card produit ;
+- event CTA ;
+- freebie ;
+- pricing ;
+- booking ;
+- resource/library ;
+- social proof.
+
+Critères : composant encore utile au runtime, intention business claire, potentiel de rationalisation future vers un composant générique à variants.
+
 ## Règle de décision
 
 - composant vraiment actif dans la palette éditoriale → `core/` ;
