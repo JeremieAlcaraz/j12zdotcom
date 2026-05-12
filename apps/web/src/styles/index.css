@@ -17,6 +17,18 @@
   --color-skysoft-300: #95DBC4;
   --color-skysoft-400: #75BBA8;
   --color-skysoft-500: #559B88;
+
+  /* Temporary phase-1 about prototype tokens from _plans/about-me.
+     Tracked by epic #555. To be refactored in #567/#568. */
+  --font-serif: "Instrument Serif", serif;
+  --font-sans: "Outfit", sans-serif;
+  --color-cream: #FAF8F5;
+  --color-ink: #1C2331;
+  --color-peach: #FDECE4;
+  --color-sage: #E2EFE7;
+  --color-lavender: #EBEBFA;
+  --color-coral: #F1A38B;
+  --color-honey: #EBB668;
 }
 /* Better Auth UI preset styles (Tailwind v4) */
 @import '@daveyplate/better-auth-ui/css';
@@ -26,6 +38,9 @@
 
 /* Scan des composants blog (couleurs salmon/skysoft/cream) */
 @source '../features/blog/**/*.{tsx,ts}';
+
+/* Temporary scan for the phase-1 about prototype port. Tracked by epic #555. */
+@source '../features/about/ui/prototype/**/*.{tsx,ts}';
 
 /* Scan des articles MDX du content collection */
 @source '../content/**/*.{md,mdx}';
