@@ -21,6 +21,8 @@
     "mermaid:render": "node scripts/mermaid-static.mjs render",
     "mermaid:check": "node scripts/mermaid-static.mjs check",
     "mermaid:check-staged": "node scripts/mermaid-static.mjs check --staged",
+    "mermaid:article": "node scripts/mermaid-static.mjs article",
+    "mermaid:article-check": "node scripts/mermaid-static.mjs article-check",
     "shop:inventory": "bun run scripts/shop-inventory.ts",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
     "backfill:offers": "bun run scripts/backfill-offer-catalog.ts",
