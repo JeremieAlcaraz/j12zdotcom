@@ -54,6 +54,12 @@ Critères : composant apprécié ou utile, usage éditorial réel mais contextue
 
 Composants vivants orientés CTA/conversion, en attente d’un futur système unifié.
 
+Fichiers actuels :
+
+```txt
+business/business-cards.tsx
+```
+
 Exemples de familles :
 
 - card produit ;
