@@ -151,12 +151,11 @@ const commonProps: Record<string, Record<string, unknown>> = {
     ],
   },
   Navbar: { currentView: 'article1', onNavigate: () => undefined },
+  FloatingActionMenu: { preview: true },
 }
 
 const skipPreviewByName: Record<string, string> = {
   ReadingProgressBar: 'Composant fixed global : il modifierait la page d’audit entière.',
-  FloatingActionMenu:
-    'Composant fixed global : à auditer dans le layout article, pas dans une card.',
   Navbar:
     'Navigation fixed globale : représentée par ses props, mais preview désactivée pour ne pas polluer la page.',
   Footer:

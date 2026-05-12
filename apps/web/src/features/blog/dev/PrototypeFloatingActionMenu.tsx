@@ -8,10 +8,17 @@ import { ArrowUp, MessageCircle, Share2 } from 'lucide-react'
  * dev component audit can classify and review the historical prototype without
  * keeping it in the editorial MDX component sources.
  */
-export const FloatingActionMenu: React.FC = () => {
-  const [visible, setVisible] = useState(false)
+interface FloatingActionMenuProps {
+  /** Render inside the audit card instead of fixed to the viewport. */
+  preview?: boolean
+}
+
+export const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({ preview = false }) => {
+  const [visible, setVisible] = useState(preview)
 
   useEffect(() => {
+    if (preview) return
+
     const toggleVisible = () => {
       const scrolled = document.documentElement.scrollTop
       if (scrolled > 300) setVisible(true)
@@ -19,7 +26,7 @@ export const FloatingActionMenu: React.FC = () => {
     }
     window.addEventListener('scroll', toggleVisible)
     return () => window.removeEventListener('scroll', toggleVisible)
-  }, [])
+  }, [preview])
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -27,7 +34,7 @@ export const FloatingActionMenu: React.FC = () => {
 
   return (
     <div
-      className={`fixed bottom-8 right-8 z-40 flex flex-col gap-3 transition-all duration-500 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
+      className={`${preview ? 'absolute bottom-5 right-5' : 'fixed bottom-8 right-8'} z-40 flex flex-col gap-3 transition-all duration-500 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
     >
       <button className="hover:text-salmon-400 rounded-full border border-slate-50 bg-white p-3 text-slate-400 shadow-md transition-all hover:shadow-lg">
         <Share2 size={20} />
