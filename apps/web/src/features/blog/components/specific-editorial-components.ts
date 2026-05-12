@@ -19,10 +19,11 @@
 export {
   FoundationBricks,
   ToolboxTray,
-  ClientPathGame,
   ArchiveDrawer,
   MaintenanceLog,
-} from './ArchitectureComponents'
+} from './sources/specific/architecture-tools'
+
+export { ClientPathGame } from './ArchitectureComponents'
 
 export { FocusPlaylist, IntentionInput } from './BusinessComponents'
 

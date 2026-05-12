@@ -49,6 +49,7 @@ Composants vivants, assumés, mais pas globaux.
 Fichiers actuels :
 
 ```txt
+specific/architecture-tools.tsx
 specific/cognitive-tools.tsx
 specific/priority-tools.tsx
 ```
