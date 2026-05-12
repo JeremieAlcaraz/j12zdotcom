@@ -72,4 +72,4 @@ export { ConceptConstellation, SignalTuner, EntropySlider } from './StructuralCo
 
 export { PatienceButton, MemoryFader, SlowRevealImage, TimeCapsule } from './TimeComponents'
 
-export { SalamiSlicer, FiveWhysExcavator, DecisionTree } from './ToolboxComponents'
+export { SalamiSlicer, FiveWhysExcavator, DecisionTree } from './sources/specific/cognitive-tools'
