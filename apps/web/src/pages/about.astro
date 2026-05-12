@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/Base.astro'
 import AboutPage from '@/features/about/ui/AboutPage'
 
+// Keep /about dev-only until final branded photos are integrated and validated.
+// Publication is intentionally the last epic step: #595.
 if (import.meta.env.PROD) {
   return Astro.redirect('/', 302)
 }
