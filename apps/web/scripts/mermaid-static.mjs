@@ -50,11 +50,15 @@ function outputPathFor(sourcePath) {
   return join(OUTPUT_DIR, relativeSource)
 }
 
+function readHashFromSvgContent(svg) {
+  const match = svg.match(new RegExp(`${HASH_PREFIX} ([a-f0-9]{64})`))
+  return match?.[1] ?? null
+}
+
 function readSvgHash(svgPath) {
   if (!existsSync(svgPath)) return null
   const svg = readFileSync(svgPath, 'utf8')
-  const match = svg.match(new RegExp(`${HASH_PREFIX} ([a-f0-9]{64})`))
-  return match?.[1] ?? null
+  return readHashFromSvgContent(svg)
 }
 
 function isUpToDate(sourcePath) {
@@ -90,17 +94,27 @@ function selectFiles(names = requestedNames) {
   return selected
 }
 
-function stagedFiles() {
-  const result = spawnSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACMR'], {
+function git(args) {
+  return spawnSync('git', args, {
     cwd: REPO_ROOT,
     encoding: 'utf8',
   })
+}
+
+function stagedFiles() {
+  const result = git(['diff', '--cached', '--name-only', '--diff-filter=ACMR'])
 
   if (result.status !== 0) {
     fail(`Unable to inspect staged files:\n${result.stderr}`)
   }
 
   return result.stdout.split('\n').map((line) => line.trim()).filter(Boolean)
+}
+
+function readStagedFile(repoPath) {
+  const result = git(['show', `:${repoPath}`])
+  if (result.status !== 0) return null
+  return result.stdout
 }
 
 function hasStagedMermaidSignal() {
@@ -188,8 +202,9 @@ function check() {
 
 function resolveArticlePath(input) {
   if (!input) fail('Missing article path. Usage: just mermaid-article apps/web/src/content/blog/example.mdx')
-  const path = resolve(process.cwd(), input)
-  if (!existsSync(path)) fail(`Article not found: ${input}`)
+  const candidates = [resolve(process.cwd(), input), resolve(REPO_ROOT, input)]
+  const path = candidates.find((candidate) => existsSync(candidate))
+  if (!path) fail(`Article not found: ${input}`)
   if (!/\.(md|mdx)$/.test(path)) fail(`Expected a .md or .mdx article, got: ${input}`)
   return path
 }
@@ -255,6 +270,92 @@ function ensureStaticMermaidImport(content) {
   const before = content.slice(0, insertAt)
   const after = content.slice(insertAt).replace(/^\n*/, '')
   return `${before}${before && !before.endsWith('\n') ? '\n' : ''}${STATIC_MERMAID_IMPORT}\n\n${after}`
+}
+
+function repoPathToSourcePath(repoPath) {
+  return resolve(REPO_ROOT, repoPath)
+}
+
+function sourceRepoPathToSvgRepoPath(sourceRepoPath) {
+  const sourcePrefix = 'apps/web/src/content/blog/_diagrams/'
+  const outputPrefix = 'apps/web/public/generated/mermaid/'
+  return `${outputPrefix}${sourceRepoPath.slice(sourcePrefix.length).replace(/\.mmd$/, '.svg')}`
+}
+
+function precommit() {
+  const files = stagedFiles()
+  const articleFiles = files.filter((file) =>
+    file.startsWith('apps/web/src/content/blog/')
+    && !file.startsWith('apps/web/src/content/blog/_diagrams/')
+    && /\.(md|mdx)$/.test(file)
+  )
+  const mmdFiles = files.filter((file) =>
+    file.startsWith('apps/web/src/content/blog/_diagrams/') && file.endsWith('.mmd')
+  )
+
+  const inlineMermaidArticles = articleFiles.filter((file) => {
+    const content = readStagedFile(file)
+    return content ? findMermaidBlocks(content).length > 0 : false
+  })
+
+  const staleSources = mmdFiles.flatMap((file) => {
+    const source = readStagedFile(file)
+    if (!source) return [{ source: file, svg: sourceRepoPathToSvgRepoPath(file), reason: 'source is not readable from the git index' }]
+
+    const expectedHash = hashSource(source)
+    const svgRepoPath = sourceRepoPathToSvgRepoPath(file)
+    const stagedSvg = readStagedFile(svgRepoPath)
+    const stagedSvgHash = stagedSvg ? readHashFromSvgContent(stagedSvg) : null
+
+    if (stagedSvgHash === expectedHash) return []
+
+    const reason = stagedSvgHash
+      ? 'generated SVG is staged but out of date'
+      : 'generated SVG is missing from the staged commit'
+    return [{ source: file, svg: svgRepoPath, reason }]
+  })
+
+  if (inlineMermaidArticles.length === 0 && staleSources.length === 0) {
+    console.log('✓ Blog Mermaid pre-commit check passed.')
+    return
+  }
+
+  console.error('❌ Blog Mermaid assets are not ready for commit.\n')
+
+  if (inlineMermaidArticles.length > 0) {
+    console.error('Inline Mermaid blocks detected in staged blog articles:')
+    for (const file of inlineMermaidArticles) {
+      console.error(`  - ${file}`)
+    }
+    console.error('\nConvert them, then stage the article and generated assets:')
+    for (const file of inlineMermaidArticles) {
+      const slug = articleSlug(repoPathToSourcePath(file))
+      console.error(`  just mermaid-article ${file}`)
+      console.error(`  git add ${file}`)
+      console.error(`  git add apps/web/src/content/blog/_diagrams/${slug}/`)
+      console.error(`  git add apps/web/public/generated/mermaid/${slug}/`)
+    }
+    console.error('')
+  }
+
+  if (staleSources.length > 0) {
+    console.error('Mermaid sources have missing or stale staged SVGs:')
+    for (const item of staleSources) {
+      console.error(`  - ${item.source}`)
+      console.error(`    ${item.reason}`)
+      console.error(`    expected staged SVG: ${item.svg}`)
+    }
+    console.error('\nRegenerate and stage the SVGs:')
+    console.error('  just mermaid')
+    for (const item of staleSources) {
+      console.error(`  git add ${item.source}`)
+      console.error(`  git add ${item.svg}`)
+    }
+    console.error('')
+  }
+
+  console.error('This hook is check-only: it did not modify your files.')
+  process.exit(1)
 }
 
 function convertArticle({ checkOnly = false } = {}) {
@@ -323,4 +424,5 @@ if (mode === 'render') render()
 else if (mode === 'check') check()
 else if (mode === 'article') convertArticle()
 else if (mode === 'article-check') convertArticle({ checkOnly: true })
-else fail(`Unknown mode: ${mode}. Use "render", "check", "article" or "article-check".`)
+else if (mode === 'precommit') precommit()
+else fail(`Unknown mode: ${mode}. Use "render", "check", "article", "article-check" or "precommit".`)
