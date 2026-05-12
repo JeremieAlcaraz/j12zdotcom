@@ -10,6 +10,7 @@ import * as EvenMoreTools from '../components/EvenMoreTools'
 import * as ExtraTools from '../components/ExtraTools'
 import * as HighlightCommentSystem from '../components/HighlightCommentSystem'
 import * as Layout from '../components/Layout'
+import { FloatingActionMenu } from './PrototypeFloatingActionMenu'
 import * as LearningComponents from '../components/LearningComponents'
 import * as MarketingComponents from '../components/MarketingComponents'
 import * as MomentumComponents from '../components/MomentumComponents'
@@ -1079,9 +1080,9 @@ const rawEntries = [
   },
   {
     name: 'FloatingActionMenu',
-    source: 'Layout.tsx',
-    status: 'global' as const,
-    component: Layout.FloatingActionMenu,
+    source: 'dev/PrototypeFloatingActionMenu.tsx',
+    status: 'legacy/demo' as const,
+    component: FloatingActionMenu,
   },
   { name: 'Footer', source: 'Layout.tsx', status: 'global' as const, component: Layout.Footer },
   { name: 'Navbar', source: 'Layout.tsx', status: 'global' as const, component: Layout.Navbar },
