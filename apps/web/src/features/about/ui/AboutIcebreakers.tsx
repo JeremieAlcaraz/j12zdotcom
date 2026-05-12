@@ -1,18 +1,18 @@
 import { motion } from "motion/react";
-import { icebreakers } from "./aboutPageData";
+import { aboutIcebreakersSection } from "./aboutPageData";
 
 export function AboutIcebreakers() {
   return (
     <section className="py-32 px-6 max-w-6xl mx-auto" id="icebreakers">
       <div className="mb-20 text-center md:text-left">
         <span className="inline-block px-4 py-1.5 rounded-full bg-lavender text-ink/70 text-xs tracking-[0.2em] font-bold uppercase mb-6 shadow-sm">
-          Faisons connaissance
+          {aboutIcebreakersSection.eyebrow}
         </span>
-        <h2 className="font-serif text-5xl md:text-7xl text-ink leading-[1.1]">Quelques <span className="text-coral italic">curiosités</span> sur moi</h2>
+        <h2 className="font-serif text-5xl md:text-7xl text-ink leading-[1.1]">{aboutIcebreakersSection.title.beforeHighlight} <span className="text-coral italic">{aboutIcebreakersSection.title.highlight}</span> {aboutIcebreakersSection.title.afterHighlight}</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-min">
-        {icebreakers.map((item, index) => (
+        {aboutIcebreakersSection.items.map((item, index) => (
           <motion.div
             key={item.id}
             initial={{ opacity: 0, y: 30 }}

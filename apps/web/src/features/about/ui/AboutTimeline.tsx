@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
-import { timeline } from "./aboutPageData";
+import { aboutTimelineSection } from "./aboutPageData";
 
 export function AboutTimeline() {
   return (
     <section className="py-32 px-6 max-w-4xl mx-auto" id="parcours">
       <div className="mb-24 text-center">
-        <span className="text-honey font-bold text-xs tracking-[0.3em] uppercase mb-4 block">Les Jalons</span>
-        <h2 className="font-serif text-5xl md:text-6xl text-ink tracking-tight">Un parcours de transmission</h2>
+        <span className="text-honey font-bold text-xs tracking-[0.3em] uppercase mb-4 block">{aboutTimelineSection.eyebrow}</span>
+        <h2 className="font-serif text-5xl md:text-6xl text-ink tracking-tight">{aboutTimelineSection.title}</h2>
       </div>
 
       <div className="relative border-l border-ink/5 pl-10 md:pl-16 space-y-20 max-w-2xl mx-auto">
@@ -19,7 +19,7 @@ export function AboutTimeline() {
           className="absolute left-[-1px] top-0 w-[2px] bg-gradient-to-b from-coral via-honey to-sage origin-top"
         />
 
-        {timeline.map((item, index) => (
+        {aboutTimelineSection.items.map((item, index) => (
           <motion.div
             key={index}
             initial={{ opacity: 0, x: -10 }}
@@ -52,7 +52,7 @@ export function AboutTimeline() {
         className="mt-24 text-center"
       >
         <button className="px-10 py-5 rounded-full bg-white text-ink hover:bg-ink hover:text-white transition-all duration-500 font-bold text-lg border border-ink/5 shadow-xl shadow-ink/5 group italic">
-          Voir mon CV <span className="not-italic inline-block group-hover:translate-x-1 transition-transform ml-2">→</span>
+          {aboutTimelineSection.cta} <span className="not-italic inline-block group-hover:translate-x-1 transition-transform ml-2">→</span>
         </button>
       </motion.div>
     </section>

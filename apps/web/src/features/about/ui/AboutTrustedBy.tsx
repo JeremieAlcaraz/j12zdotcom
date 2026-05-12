@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { trustedBy } from "./aboutPageData";
+import { trustedBySection } from "./aboutPageData";
 
 export function AboutTrustedBy() {
   return (
@@ -9,7 +9,7 @@ export function AboutTrustedBy() {
       <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-cream to-transparent z-10" />
       
       <div className="max-w-7xl mx-auto px-6 mb-8 text-center">
-        <p className="text-sm font-medium tracking-widest text-ink/40 uppercase">Ils m'ont fait confiance (pour certains, chut, c'est sous NDA)</p>
+        <p className="text-sm font-medium tracking-widest text-ink/40 uppercase">{trustedBySection.title}</p>
       </div>
 
       <div className="flex whitespace-nowrap">
@@ -19,7 +19,7 @@ export function AboutTrustedBy() {
           transition={{ ease: "linear", duration: 30, repeat: Infinity }}
           className="flex whitespace-nowrap items-center gap-16 xl:gap-24 px-8"
         >
-          {[...trustedBy, ...trustedBy].map((name, idx) => (
+          {[...trustedBySection.items, ...trustedBySection.items].map((name, idx) => (
             <div key={idx} className="flex-shrink-0">
               <span className="font-serif text-2xl text-ink/30 italic">{name}</span>
             </div>

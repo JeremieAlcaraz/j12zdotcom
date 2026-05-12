@@ -1,6 +1,9 @@
 import { motion } from "motion/react";
+import { aboutHero } from "./aboutPageData";
 
 export function AboutHero() {
+  const [primaryCta, secondaryCta] = aboutHero.ctas;
+
   return (
     <section className="relative px-6 pt-16 pb-20 md:pt-24 md:pb-32 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16 lg:gap-24">
       <div className="flex-[1.2] space-y-10 z-10">
@@ -12,18 +15,18 @@ export function AboutHero() {
         >
           <div className="flex items-center gap-3">
             <span className="inline-block px-4 py-1.5 rounded-full bg-peach text-ink/80 text-xs tracking-[0.1em] font-semibold uppercase">
-              Jérémie Alcaraz
+              {aboutHero.eyebrow}
             </span>
             <div className="h-[1px] w-12 bg-ink/10" />
-            <span className="text-ink/40 text-xs italic font-serif">Formateur & Créateur</span>
+            <span className="text-ink/40 text-xs italic font-serif">{aboutHero.role}</span>
           </div>
           
           <h1 className="font-serif text-6xl md:text-8xl leading-[0.95] text-ink tracking-tight">
-            S'organiser, <span className="italic text-coral">apprendre</span> & créer avec <span className="text-honey">douceur</span>.
+            {aboutHero.title.beforeLearning} <span className="italic text-coral">{aboutHero.title.learning}</span> {aboutHero.title.beforeSoftness} <span className="text-honey">{aboutHero.title.softness}</span>.
           </h1>
           
           <p className="text-lg md:text-2xl font-light text-ink/60 max-w-2xl leading-relaxed">
-            J'aide les esprits curieux à naviguer dans le chaos numérique <span className="text-ink/80 font-normal">sans se transformer en machine</span>. Bienvenue dans mon espace calme.
+            {aboutHero.intro.beforeEmphasis} <span className="text-ink/80 font-normal">{aboutHero.intro.emphasis}</span>. {aboutHero.intro.afterEmphasis}
           </p>
         </motion.div>
 
@@ -33,12 +36,12 @@ export function AboutHero() {
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="flex flex-wrap items-center gap-5 pt-4"
         >
-          <a href="#parcours" className="group relative px-8 py-4 rounded-full bg-ink text-cream transition-all duration-500 overflow-hidden">
-            <span className="relative z-10 font-medium">Découvrir mon parcours</span>
+          <a href={primaryCta.href} className="group relative px-8 py-4 rounded-full bg-ink text-cream transition-all duration-500 overflow-hidden">
+            <span className="relative z-10 font-medium">{primaryCta.label}</span>
             <div className="absolute inset-0 bg-coral translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
           </a>
-          <a href="#pourquoi" className="px-8 py-4 rounded-full bg-sage/40 text-ink hover:bg-sage/70 transition-all duration-300 font-medium border border-transparent hover:border-ink/5">
-            Lire mon manifeste
+          <a href={secondaryCta.href} className="px-8 py-4 rounded-full bg-sage/40 text-ink hover:bg-sage/70 transition-all duration-300 font-medium border border-transparent hover:border-ink/5">
+            {secondaryCta.label}
           </a>
         </motion.div>
       </div>
@@ -62,9 +65,9 @@ export function AboutHero() {
               <div className="w-20 h-20 rounded-full bg-peach/40 mx-auto flex items-center justify-center text-coral shadow-inner">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </div>
-              <p className="text-xs font-bold text-ink/30 uppercase tracking-[0.2em]">Portrait Principal</p>
+              <p className="text-xs font-bold text-ink/30 uppercase tracking-[0.2em]">{aboutHero.portrait.label}</p>
               <p className="text-lg text-ink/70 font-serif italic max-w-xs leading-snug tracking-tight">
-                "Une présence chaleureuse sous une lumière naturelle de fin d'après-midi."
+                "{aboutHero.portrait.description}"
               </p>
             </div>
 
@@ -85,8 +88,8 @@ export function AboutHero() {
               <div key={i} className="w-1.5 h-1.5 rounded-full bg-honey" />
             ))}
           </div>
-          <p className="text-xs font-medium text-ink/60 uppercase tracking-tight mb-1">Impact Apprenants</p>
-          <p className="text-xs text-ink/40 leading-tight">Accompagnement quotidien vers la clarté.</p>
+          <p className="text-xs font-medium text-ink/60 uppercase tracking-tight mb-1">{aboutHero.impact.label}</p>
+          <p className="text-xs text-ink/40 leading-tight">{aboutHero.impact.description}</p>
         </motion.div>
       </motion.div>
     </section>

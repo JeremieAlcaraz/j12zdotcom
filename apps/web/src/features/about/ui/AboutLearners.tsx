@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { learners } from "./aboutPageData";
+import { aboutLearnersSection } from "./aboutPageData";
 
 export function AboutLearners() {
   return (
@@ -7,7 +7,7 @@ export function AboutLearners() {
       
       <div className="flex flex-col items-center gap-10">
         <div className="flex -space-x-5 md:-space-x-6">
-          {learners.map((learner) => (
+          {aboutLearnersSection.learners.map((learner) => (
             <motion.div
               key={learner.id}
               initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
@@ -33,7 +33,7 @@ export function AboutLearners() {
             transition={{ delay: 0.8 }}
             className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-ink/5 border-[6px] border-cream flex items-center justify-center text-ink/30 text-sm font-bold z-0"
           >
-            +100
+            {aboutLearnersSection.extraCount}
           </motion.div>
         </div>
       </div>
@@ -45,11 +45,11 @@ export function AboutLearners() {
         transition={{ delay: 0.4, duration: 0.8 }}
         className="max-w-2xl mx-auto space-y-8"
       >
-        <h2 className="font-serif text-4xl md:text-6xl text-ink tracking-tight">Mes très chers apprenants</h2>
+        <h2 className="font-serif text-4xl md:text-6xl text-ink tracking-tight">{aboutLearnersSection.title}</h2>
         
         <div className="relative">
           <p className="text-xl md:text-3xl text-ink/50 font-serif italic leading-snug tracking-tight">
-            "Derrière chaque session, il y a des <span className="text-ink">déclics</span>, des cafés partagés, des bugs résolus ensemble, et souvent de vraies victoires qui rendent le chemin <span className="text-coral">précieux</span>."
+            "{aboutLearnersSection.quote.beforeFirstEmphasis} <span className="text-ink">{aboutLearnersSection.quote.firstEmphasis}</span>, {aboutLearnersSection.quote.middle} <span className="text-coral">{aboutLearnersSection.quote.secondEmphasis}</span>."
           </p>
           
           {/* Subtle quote markers */}
