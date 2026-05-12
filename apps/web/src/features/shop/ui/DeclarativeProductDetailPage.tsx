@@ -480,14 +480,14 @@ const EditorialCloseButton = ({ onBack }: { onBack: () => void }) => (
         type="button"
         onClick={onBack}
         aria-label="Fermer la fiche"
-        className="group pointer-events-auto rounded-full border p-2 backdrop-blur-md transition-shadow duration-500 hover:shadow-md md:p-3"
+        className="formation-editorial-close-button group pointer-events-auto rounded-full border p-3 backdrop-blur-md transition-shadow duration-500 hover:shadow-md"
         style={{
           borderColor: 'var(--fe-border)',
           backgroundColor: 'color-mix(in srgb, var(--fe-bg) 82%, transparent)',
           boxShadow: '0 8px 24px -16px color-mix(in srgb, var(--fe-text) 42%, transparent)',
         }}
       >
-        <X className="h-4 w-4 transition-transform duration-500 group-hover:rotate-90 md:h-5 md:w-5" style={{ color: 'var(--fe-text-muted)' }} />
+        <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" style={{ color: 'var(--fe-text-muted)' }} />
       </button>
     </div>
   </div>
@@ -653,6 +653,13 @@ const editorialStyles = `
   font-weight: 500;
   text-decoration: none;
   transition: transform var(--fe-motion-fast) var(--fe-ease), background var(--fe-motion-fast) var(--fe-ease), border-color var(--fe-motion-fast) var(--fe-ease);
+}
+
+.formation-editorial-close-button:focus-visible,
+.formation-editorial-cta:focus-visible,
+.formation-editorial-faq summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ds-primary) 70%, transparent);
+  outline-offset: 4px;
 }
 
 .formation-editorial-cta:hover { transform: translateY(-1px); }
