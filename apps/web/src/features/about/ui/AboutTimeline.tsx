@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
-import { timeline } from "./aboutPrototypeData";
+import { timeline } from "./aboutPageData";
 
-export function Timeline() {
+export function AboutTimeline() {
   return (
     <section className="py-32 px-6 max-w-4xl mx-auto" id="parcours">
       <div className="mb-24 text-center">

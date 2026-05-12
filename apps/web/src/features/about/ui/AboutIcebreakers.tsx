@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
-import { icebreakers } from "./aboutPrototypeData";
+import { icebreakers } from "./aboutPageData";
 
-export function Icebreakers() {
+export function AboutIcebreakers() {
   return (
     <section className="py-32 px-6 max-w-6xl mx-auto" id="icebreakers">
       <div className="mb-20 text-center md:text-left">

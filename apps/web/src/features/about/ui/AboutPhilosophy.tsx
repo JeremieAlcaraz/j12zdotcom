@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-export function Philosophy() {
+export function AboutPhilosophy() {
   return (
     <section className="py-32 px-6 max-w-7xl mx-auto" id="pourquoi">
       <div className="flex flex-col md:flex-row-reverse items-center gap-16 lg:gap-32">

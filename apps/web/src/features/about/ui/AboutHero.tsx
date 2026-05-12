@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-export function Hero() {
+export function AboutHero() {
   return (
     <section className="relative px-6 pt-16 pb-20 md:pt-24 md:pb-32 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16 lg:gap-24">
       <div className="flex-[1.2] space-y-10 z-10">

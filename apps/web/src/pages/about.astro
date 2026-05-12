@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import AboutPrototype from '@/features/about/ui/prototype/AboutPrototype'
+import AboutPage from '@/features/about/ui/AboutPage'
 
 if (import.meta.env.PROD) {
   return Astro.redirect('/', 302)
@@ -8,5 +8,5 @@ if (import.meta.env.PROD) {
 ---
 
 <BaseLayout title="Qui suis-je ? – Mon Site" contentWidth="full">
-  <AboutPrototype client:load />
+  <AboutPage client:load />
 </BaseLayout>

@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
-import { learners } from "./aboutPrototypeData";
+import { learners } from "./aboutPageData";
 
-export function Learners() {
+export function AboutLearners() {
   return (
     <section className="py-32 px-6 max-w-4xl mx-auto text-center space-y-16 relative overflow-hidden group">
       

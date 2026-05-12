@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
-import { trustedBy } from "./aboutPrototypeData";
+import { trustedBy } from "./aboutPageData";
 
-export function TrustedBy() {
+export function AboutTrustedBy() {
   return (
     <section className="py-16 overflow-hidden bg-white/40 border-y border-ink/5 relative">
       {/* Gradient masks for smooth edges */}
