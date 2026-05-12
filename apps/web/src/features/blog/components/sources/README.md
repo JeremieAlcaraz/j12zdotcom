@@ -50,6 +50,7 @@ Fichiers actuels :
 
 ```txt
 specific/cognitive-tools.tsx
+specific/priority-tools.tsx
 ```
 
 Ils ne sont pas disponibles automatiquement dans les articles MDX. Ils peuvent être utilisés ponctuellement via import explicite ou promus plus tard vers `core/` avec une issue dédiée.

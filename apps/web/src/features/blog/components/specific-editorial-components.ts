@@ -36,7 +36,8 @@ export { DigitalComposter, NotificationSieve, UnfollowScale, GratitudeSky } from
 
 export { PomodoroPetals, PerspectiveGlass, UnsubSwipe, ExpectationBalloon } from './ExtraTools'
 
-export { ImpactEffortPlot, MindsetFlipper, CommitmentStamp } from './LearningComponents'
+export { ImpactEffortPlot } from './sources/specific/priority-tools'
+export { MindsetFlipper, CommitmentStamp } from './LearningComponents'
 
 export {
   ContentCooker,
@@ -45,7 +46,8 @@ export {
   GratitudeReceipt,
 } from './MarketingComponents'
 
-export { BenefitSlider, MicroStepLadder, DecisionFunnel } from './MomentumComponents'
+export { MicroStepLadder, DecisionFunnel } from './sources/specific/priority-tools'
+export { BenefitSlider } from './MomentumComponents'
 
 export { ParetoProgressBar, RealityCheckGrid, SilencePlayer, SocialBattery } from './MoreTools'
 
