@@ -9,8 +9,6 @@ import * as EthicalComponents from '../components/EthicalComponents'
 import * as EvenMoreTools from '../components/EvenMoreTools'
 import * as ExtraTools from '../components/ExtraTools'
 import * as HighlightCommentSystem from '../components/HighlightCommentSystem'
-import * as Layout from '../components/Layout'
-import { FloatingActionMenu } from './PrototypeFloatingActionMenu'
 import * as LearningComponents from '../components/LearningComponents'
 import * as MarketingComponents from '../components/MarketingComponents'
 import * as MomentumComponents from '../components/MomentumComponents'
@@ -150,16 +148,9 @@ const commonProps: Record<string, Record<string, unknown>> = {
       },
     ],
   },
-  Navbar: { currentView: 'article1', onNavigate: () => undefined },
-  FloatingActionMenu: { preview: true },
 }
 
 const skipPreviewByName: Record<string, string> = {
-  ReadingProgressBar: 'Composant fixed global : il modifierait la page d’audit entière.',
-  Navbar:
-    'Navigation fixed globale : représentée par ses props, mais preview désactivée pour ne pas polluer la page.',
-  Footer:
-    'Footer d’infrastructure : preview désactivée ici pour éviter un faux contexte de page complète.',
   MermaidDiagram:
     'Preview désactivée : Mermaid n’est pas chargé dans la page d’audit, sinon la syntaxe brute s’affiche.',
   DoubleDiamondProcess:
@@ -1071,20 +1062,6 @@ const rawEntries = [
     status: 'legacy/demo' as const,
     component: HighlightCommentSystem.CommentSection,
   },
-  {
-    name: 'ReadingProgressBar',
-    source: 'Layout.tsx',
-    status: 'global' as const,
-    component: Layout.ReadingProgressBar,
-  },
-  {
-    name: 'FloatingActionMenu',
-    source: 'dev/PrototypeFloatingActionMenu.tsx',
-    status: 'legacy/demo' as const,
-    component: FloatingActionMenu,
-  },
-  { name: 'Footer', source: 'Layout.tsx', status: 'global' as const, component: Layout.Footer },
-  { name: 'Navbar', source: 'Layout.tsx', status: 'global' as const, component: Layout.Navbar },
   {
     name: 'DoubleDiamondProcess',
     source: 'LearningComponents.tsx',
