@@ -33,11 +33,22 @@ function resolvePostImage(slug: string, image: string | undefined) {
 
 function themeLabel(themes: string[] | undefined) {
   const map: Record<string, string> = {
-    creativite: 'Créativité', numerique: 'Numérique', 'prendre-soin': 'Prendre soin',
-    productivite: 'Productivité', notion: 'Notion', automatisation: 'Automatisation',
-    ai: 'IA', organisation: 'Organisation', freelance: 'Freelance', sante: 'Santé',
-    design: 'Design', systemes: 'Systèmes', lenteur: 'Lenteur',
-    pensee: 'Pensée', rituels: 'Rituels', outils: 'Outils',
+    creativite: 'Créativité',
+    numerique: 'Numérique',
+    'prendre-soin': 'Prendre soin',
+    productivite: 'Productivité',
+    notion: 'Notion',
+    automatisation: 'Automatisation',
+    ai: 'IA',
+    organisation: 'Organisation',
+    freelance: 'Freelance',
+    sante: 'Santé',
+    design: 'Design',
+    systemes: 'Systèmes',
+    lenteur: 'Lenteur',
+    pensee: 'Pensée',
+    rituels: 'Rituels',
+    outils: 'Outils',
   }
   return themes?.[0] ? (map[themes[0]] ?? themes[0]) : 'Article'
 }
@@ -48,16 +59,16 @@ function formatDate(d: Date | string | undefined) {
 }
 
 const mdxArticles: ArticleItem[] = published.map(post => {
-  const slug = post.id.replace(/^_demos\//, '')
+  const slug = post.id
   return {
-    id:       slug,
-    title:    post.data.title ?? '',
-    desc:     post.data.excerpt ?? post.data.description ?? '',
-    img:      resolvePostImage(slug, post.data.image),
-    date:     formatDate(post.data.publishedAt ?? post.data.date),
-    time:     '5 min',
+    id: slug,
+    title: post.data.title ?? '',
+    desc: post.data.excerpt ?? post.data.description ?? '',
+    img: resolvePostImage(slug, post.data.image),
+    date: formatDate(post.data.publishedAt ?? post.data.date),
+    time: '5 min',
     category: themeLabel(post.data.themes),
-    href:     `/blog/${slug}`,
+    href: `/blog/${slug}`,
   }
 })
 
