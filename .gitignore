@@ -67,6 +67,11 @@ inspiration/
 # Local temp workspace
 tmp/
 
+# Local planning/prototype scratchpads.
+# Existing tracked files remain tracked; this only hides new local folders.
+/_factory/*
+/_plans/*
+
 # Secrets
 /run/secrets/
 secrets.yaml
