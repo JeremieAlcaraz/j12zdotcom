@@ -12,11 +12,12 @@ const HASH_PREFIX = 'j12z-mermaid-source-sha256:'
 const DEFAULT_RENDERER = 'mmdr'
 const RENDERER_VERSION = 'mermaid-rs-renderer:0.2.2'
 const RENDER_OPTIONS = ['--width', '1200', '--height', '800']
-const STATIC_MERMAID_IMPORT = "import StaticMermaid from '@/features/blog/ui/StaticMermaid.astro'"
+const STATIC_MERMAID_IMPORT =
+  "import StaticMermaid from '@/features/blog/components/sources/core/editorial-diagrams.astro'"
 
 const mode = process.argv[2] ?? 'render'
-const flags = new Set(process.argv.slice(3).filter((arg) => arg.startsWith('--')))
-const requestedNames = process.argv.slice(3).filter((arg) => !arg.startsWith('--'))
+const flags = new Set(process.argv.slice(3).filter(arg => arg.startsWith('--')))
+const requestedNames = process.argv.slice(3).filter(arg => !arg.startsWith('--'))
 
 function rel(path) {
   return relative(process.cwd(), path)
@@ -37,7 +38,7 @@ function hashSource(source) {
 function listMmdFiles(dir = SOURCE_DIR) {
   if (!existsSync(dir)) return []
 
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const path = join(dir, entry.name)
     if (entry.isDirectory()) return listMmdFiles(path)
     if (entry.isFile() && entry.name.endsWith('.mmd')) return [path]
@@ -76,7 +77,9 @@ function ensureRenderer() {
   const command = rendererCommand()
   const result = spawnSync(command, ['--version'], { encoding: 'utf8' })
   if (result.status !== 0) {
-    fail(`Mermaid renderer not found: ${command}\n\nInstall it with:\n  cargo install mermaid-rs-renderer\n\nOr set MERMAID_RENDERER_CMD to the mmdr binary path.`)
+    fail(
+      `Mermaid renderer not found: ${command}\n\nInstall it with:\n  cargo install mermaid-rs-renderer\n\nOr set MERMAID_RENDERER_CMD to the mmdr binary path.`
+    )
   }
 }
 
@@ -84,8 +87,10 @@ function selectFiles(names = requestedNames) {
   const files = listMmdFiles()
   if (names.length === 0) return files
 
-  const normalized = new Set(names.map((name) => name.endsWith('.mmd') ? name : `${name}.mmd`))
-  const selected = files.filter((file) => normalized.has(relative(SOURCE_DIR, file)) || normalized.has(file.split('/').pop()))
+  const normalized = new Set(names.map(name => (name.endsWith('.mmd') ? name : `${name}.mmd`)))
+  const selected = files.filter(
+    file => normalized.has(relative(SOURCE_DIR, file)) || normalized.has(file.split('/').pop())
+  )
 
   if (selected.length === 0) {
     fail(`No Mermaid source matched: ${names.join(', ')}`)
@@ -108,7 +113,10 @@ function stagedFiles() {
     fail(`Unable to inspect staged files:\n${result.stderr}`)
   }
 
-  return result.stdout.split('\n').map((line) => line.trim()).filter(Boolean)
+  return result.stdout
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean)
 }
 
 function readStagedFile(repoPath) {
@@ -119,16 +127,24 @@ function readStagedFile(repoPath) {
 
 function hasStagedMermaidSignal() {
   const files = stagedFiles()
-  if (files.some((file) => file.startsWith('apps/web/src/content/blog/_diagrams/') && file.endsWith('.mmd'))) {
+  if (
+    files.some(
+      file => file.startsWith('apps/web/src/content/blog/_diagrams/') && file.endsWith('.mmd')
+    )
+  ) {
     return true
   }
 
-  return files.some((file) => {
+  return files.some(file => {
     if (!file.startsWith('apps/web/src/content/blog/') || !/\.(md|mdx)$/.test(file)) return false
     const absolute = resolve(REPO_ROOT, file)
     if (!existsSync(absolute)) return false
     const content = readFileSync(absolute, 'utf8')
-    return content.includes('```mermaid') || content.includes('StaticMermaid') || content.includes('MermaidDiagram')
+    return (
+      content.includes('```mermaid') ||
+      content.includes('StaticMermaid') ||
+      content.includes('MermaidDiagram')
+    )
   })
 }
 
@@ -156,9 +172,13 @@ function renderFiles(files) {
     }
 
     mkdirSync(dirname(svgPath), { recursive: true })
-    const result = spawnSync(rendererCommand(), ['--input', sourcePath, '--output', svgPath, ...RENDER_OPTIONS], {
-      encoding: 'utf8',
-    })
+    const result = spawnSync(
+      rendererCommand(),
+      ['--input', sourcePath, '--output', svgPath, ...RENDER_OPTIONS],
+      {
+        encoding: 'utf8',
+      }
+    )
 
     if (result.status !== 0) {
       fail(`Failed to render ${rel(sourcePath)}:\n${result.stderr || result.stdout}`)
@@ -185,7 +205,7 @@ function check() {
   }
 
   const files = selectFiles()
-  const stale = files.filter((file) => !isUpToDate(file))
+  const stale = files.filter(file => !isUpToDate(file))
 
   if (stale.length === 0) {
     console.log(`✓ Mermaid SVGs are up to date (${files.length} checked).`)
@@ -201,9 +221,10 @@ function check() {
 }
 
 function resolveArticlePath(input) {
-  if (!input) fail('Missing article path. Usage: just mermaid-article apps/web/src/content/blog/example.mdx')
+  if (!input)
+    fail('Missing article path. Usage: just mermaid-article apps/web/src/content/blog/example.mdx')
   const candidates = [resolve(process.cwd(), input), resolve(REPO_ROOT, input)]
-  const path = candidates.find((candidate) => existsSync(candidate))
+  const path = candidates.find(candidate => existsSync(candidate))
   if (!path) fail(`Article not found: ${input}`)
   if (!/\.(md|mdx)$/.test(path)) fail(`Expected a .md or .mdx article, got: ${input}`)
   return path
@@ -216,12 +237,14 @@ function articleSlug(articlePath) {
 }
 
 function slugify(value) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'diagram'
+  return (
+    value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'diagram'
+  )
 }
 
 function parseFenceMeta(rawMeta) {
@@ -284,23 +307,31 @@ function sourceRepoPathToSvgRepoPath(sourceRepoPath) {
 
 function precommit() {
   const files = stagedFiles()
-  const articleFiles = files.filter((file) =>
-    file.startsWith('apps/web/src/content/blog/')
-    && !file.startsWith('apps/web/src/content/blog/_diagrams/')
-    && /\.(md|mdx)$/.test(file)
+  const articleFiles = files.filter(
+    file =>
+      file.startsWith('apps/web/src/content/blog/') &&
+      !file.startsWith('apps/web/src/content/blog/_diagrams/') &&
+      /\.(md|mdx)$/.test(file)
   )
-  const mmdFiles = files.filter((file) =>
-    file.startsWith('apps/web/src/content/blog/_diagrams/') && file.endsWith('.mmd')
+  const mmdFiles = files.filter(
+    file => file.startsWith('apps/web/src/content/blog/_diagrams/') && file.endsWith('.mmd')
   )
 
-  const inlineMermaidArticles = articleFiles.filter((file) => {
+  const inlineMermaidArticles = articleFiles.filter(file => {
     const content = readStagedFile(file)
     return content ? findMermaidBlocks(content).length > 0 : false
   })
 
-  const staleSources = mmdFiles.flatMap((file) => {
+  const staleSources = mmdFiles.flatMap(file => {
     const source = readStagedFile(file)
-    if (!source) return [{ source: file, svg: sourceRepoPathToSvgRepoPath(file), reason: 'source is not readable from the git index' }]
+    if (!source)
+      return [
+        {
+          source: file,
+          svg: sourceRepoPathToSvgRepoPath(file),
+          reason: 'source is not readable from the git index',
+        },
+      ]
 
     const expectedHash = hashSource(source)
     const svgRepoPath = sourceRepoPathToSvgRepoPath(file)
@@ -370,11 +401,15 @@ function convertArticle({ checkOnly = false } = {}) {
   }
 
   if (extension !== '.mdx') {
-    fail(`Inline Mermaid conversion uses StaticMermaid and requires MDX. Rename to .mdx first: ${rel(articlePath)}`)
+    fail(
+      `Inline Mermaid conversion uses StaticMermaid and requires MDX. Rename to .mdx first: ${rel(articlePath)}`
+    )
   }
 
   if (checkOnly) {
-    console.error(`❌ Inline Mermaid blocks need conversion in ${rel(articlePath)} (${blocks.length} found).`)
+    console.error(
+      `❌ Inline Mermaid blocks need conversion in ${rel(articlePath)} (${blocks.length} found).`
+    )
     console.error(`\nRun:\n  just mermaid-article ${rel(articlePath)}\n`)
     process.exit(1)
   }
@@ -402,7 +437,9 @@ function convertArticle({ checkOnly = false } = {}) {
     const svgPath = outputPathFor(sourcePath)
     const svgUrl = `/generated/mermaid/${relative(OUTPUT_DIR, svgPath).split('/').join('/')}`
     const title = block.meta.title ?? ''
-    const alt = block.meta.alt ?? (title ? `Diagramme Mermaid : ${title}` : `Diagramme Mermaid ${block.index}`)
+    const alt =
+      block.meta.alt ??
+      (title ? `Diagramme Mermaid : ${title}` : `Diagramme Mermaid ${block.index}`)
 
     mkdirSync(dirname(sourcePath), { recursive: true })
     writeFileSync(sourcePath, block.chart)
@@ -417,7 +454,9 @@ function convertArticle({ checkOnly = false } = {}) {
   console.log(`✓ updated ${rel(articlePath)}`)
 
   const { rendered, skipped } = renderFiles(sourcesToRender)
-  console.log(`Done: ${blocks.length} block(s) converted, ${rendered} rendered, ${skipped} skipped.`)
+  console.log(
+    `Done: ${blocks.length} block(s) converted, ${rendered} rendered, ${skipped} skipped.`
+  )
 }
 
 if (mode === 'render') render()
@@ -425,4 +464,5 @@ else if (mode === 'check') check()
 else if (mode === 'article') convertArticle()
 else if (mode === 'article-check') convertArticle({ checkOnly: true })
 else if (mode === 'precommit') precommit()
-else fail(`Unknown mode: ${mode}. Use "render", "check", "article", "article-check" or "precommit".`)
+else
+  fail(`Unknown mode: ${mode}. Use "render", "check", "article", "article-check" or "precommit".`)

@@ -37,6 +37,7 @@ core/editorial-blocks.tsx
 core/editorial-media.tsx
 core/editorial-feedback.tsx
 core/editorial-visuals.tsx
+core/editorial-diagrams.astro
 ```
 
 Critères : usage éditorial fréquent, composant sobre et réutilisable, robuste mobile/a11y, pas business, pas prototype, pas layout, pas expérimental.
@@ -64,6 +65,15 @@ Exemples de familles :
 - social proof.
 
 Critères : composant encore utile au runtime, intention business claire, potentiel de rationalisation future vers un composant générique à variants.
+
+## Exposition technique
+
+Les sources core peuvent être de deux types :
+
+- `.tsx` : composants React exportables par `../core-editorial-components.ts`, donc disponibles automatiquement dans les articles MDX via `../mdx-components.ts` ;
+- `.astro` : composants éditoriaux core à import explicite dans les articles MDX, utiles quand Astro est le meilleur runtime ou qu’aucun JavaScript client n’est nécessaire.
+
+`core/editorial-diagrams.astro` suit cette deuxième règle : il rend des SVG Mermaid statiques via un import explicite.
 
 ## Règle de décision
 
