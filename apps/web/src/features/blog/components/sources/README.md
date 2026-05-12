@@ -29,13 +29,15 @@ Implémentations des composants vraiment actifs dans la palette éditoriale.
 
 Ces composants sont candidats à être exposés par `../core-editorial-components.ts`, et donc disponibles automatiquement dans les articles MDX via `../mdx-components.ts`.
 
-Exemples de fichiers futurs :
+Fichiers actuels :
 
 ```txt
-editorial-primitives.tsx
-editorial-blocks.tsx
-editorial-media.tsx
-editorial-feedback.tsx
+core/editorial-primitives.tsx
+core/editorial-blocks.tsx
+core/editorial-media.tsx
+core/editorial-feedback.tsx
+core/editorial-visuals.tsx
+core/editorial-diagrams.tsx
 ```
 
 Critères : usage éditorial fréquent, composant sobre et réutilisable, robuste mobile/a11y, pas business, pas prototype, pas layout, pas expérimental.

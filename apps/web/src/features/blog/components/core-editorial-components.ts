@@ -17,20 +17,19 @@
  * via `mdx-components.ts`.
  */
 
-export { ReactionButton, AudioSnippet, TooltipTerm, SoftLinkButton } from './AtomComponents'
+export { TooltipTerm, SoftLinkButton } from './sources/core/editorial-primitives'
+export { AudioSnippet, SoftCodeBlock } from './sources/core/editorial-media'
 
 export {
   ComparisonTable,
   KeyTakeawayList,
   RelatedPostCard,
   AuthorBio,
-  SoftCodeBlock,
   BeforeAfterSlider,
   VerticalStepper,
-  SentimentPoll,
   GlassCard,
-} from './BlockComponents'
+} from './sources/core/editorial-blocks'
 
-export { WaveDivider } from './NewInteractiveComponents'
-export { MermaidDiagram } from './SystemComponents'
-export { SlowSocialPost } from './MarketingComponents'
+export { ReactionButton, SentimentPoll } from './sources/core/editorial-feedback'
+export { WaveDivider, SlowSocialPost } from './sources/core/editorial-visuals'
+export { MermaidDiagram } from './sources/core/editorial-diagrams'
