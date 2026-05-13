@@ -20,7 +20,7 @@
 
 }
 /* About page theme tokens (Tailwind v4 @theme utilities). */
-@import '../features/about/ui/about-theme.css';
+@import '../ui/about/ui/about-theme.css';
 
 /* Better Auth UI preset styles (Tailwind v4) */
 @import '@daveyplate/better-auth-ui/css';
@@ -32,7 +32,7 @@
 @source '../features/blog/**/*.{tsx,ts}';
 
 /* Scan about React components, including the current phase-2 port. */
-@source '../features/about/ui/**/*.{tsx,ts}';
+@source '../ui/about/ui/**/*.{tsx,ts}';
 
 /* Scan des articles MDX du content collection */
 @source '../content/**/*.{md,mdx}';

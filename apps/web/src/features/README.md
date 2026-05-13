@@ -27,7 +27,7 @@ A top-level folder should pass **at least 4/6**:
 3. Contains local logic (not only decorative UI).
 4. Can evolve independently from other slices.
 5. Exposes a stable public API (`index.ts`).
-6. Is not better placed in `shared/ui`, `lib`, or `dev`.
+6. Is not better placed in `src/ui`, `src/lib`, or `src/dev`.
 
 If it fails:
 - reusable UI primitive/block → `src/ui/...`
@@ -36,26 +36,24 @@ If it fails:
 
 ---
 
-## Required skeleton for every top-level feature
+## Minimum vital for every top-level feature
+
+Required:
 
 ```txt
 features/<name>/
   index.ts              # REQUIRED: public API for external imports
   README.md             # REQUIRED: scope, boundaries, usage
   ui/                   # REQUIRED: feature UI components
-  model/                # OPTIONAL: types/schemas/mappers
-  lib/                  # OPTIONAL: internal pure logic/helpers
-  islands/              # OPTIONAL: hydrated interactive components
 ```
 
-Minimal valid feature:
+And at least one **logic area** in addition to `ui/`:
 
 ```txt
-features/<name>/
-  index.ts
-  README.md
-  ui/
+model/ | lib/ | islands/ | another non-UI feature subfolder (e.g. gate/, presentation/, rss/)
 ```
+
+If a folder has only simple UI without a logic area, it should live in `src/ui` instead of `src/features`.
 
 ---
 
@@ -109,7 +107,7 @@ One-sentence responsibility.
 
 ## Current direction (2026-05)
 
-`features/` is reserved for core product slices (`auth`, `blog`, `events`, `shop`, `search`) and explicit exceptions.
+`features/` is reserved for core product slices (`auth`, `blog`, `events`, `shop`, `search`) that satisfy the minimum vital above.
 
 Move non-core UI slices to:
 - `src/ui/...`
