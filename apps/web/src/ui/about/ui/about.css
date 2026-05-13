@@ -26,6 +26,15 @@
   color: var(--color-ink);
 }
 
+.about-page :is(a, button):focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--color-coral) 82%, white);
+  outline-offset: 4px;
+}
+
+.about-page :is(a, button):focus:not(:focus-visible) {
+  outline: none;
+}
+
 .about-timeline-list {
   --about-timeline-gutter: 2.5rem;
   padding-left: var(--about-timeline-gutter);
