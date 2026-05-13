@@ -52,6 +52,7 @@ Fichiers actuels :
 specific/architecture-tools.tsx
 specific/attention-tools.tsx
 specific/cognitive-tools.tsx
+specific/filtering-tools.tsx
 specific/priority-tools.tsx
 ```
 

@@ -39,7 +39,7 @@ export {
 export { PatternTransformer } from './EthicalComponents'
 
 export { NotificationSieve, GratitudeSky } from './sources/specific/attention-tools'
-export { DigitalComposter, UnfollowScale } from './EvenMoreTools'
+export { DigitalComposter, UnfollowScale } from './sources/specific/filtering-tools'
 
 export { PomodoroPetals, PerspectiveGlass, UnsubSwipe, ExpectationBalloon } from './ExtraTools'
 
@@ -57,7 +57,7 @@ export { MicroStepLadder, DecisionFunnel } from './sources/specific/priority-too
 export { BenefitSlider } from './MomentumComponents'
 
 export { SilencePlayer, SocialBattery } from './sources/specific/attention-tools'
-export { ParetoProgressBar, RealityCheckGrid } from './MoreTools'
+export { ParetoProgressBar, RealityCheckGrid } from './sources/specific/filtering-tools'
 
 export {
   SoftColorPalette,
