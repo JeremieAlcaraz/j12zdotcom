@@ -17,7 +17,7 @@ Handle authentication-related UX and guards (sign-in/up/out, callback, settings,
 - Owns:
   - UI/logic specific to `auth`.
 - Does not own:
-  - Generic shared primitives (`src/shared/ui`).
+  - Generic shared primitives (`src/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

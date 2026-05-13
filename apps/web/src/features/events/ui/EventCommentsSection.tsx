@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { AuthRequiredAction } from '@features/auth'
-import TurnstileField from '@shared/ui/turnstile/TurnstileField'
+import TurnstileField from '@/ui/turnstile/TurnstileField'
 
 type EventComment = {
   id: string

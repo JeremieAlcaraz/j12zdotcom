@@ -17,7 +17,7 @@ Provide site search UI and search index querying behavior.
 - Owns:
   - UI/logic specific to `search`.
 - Does not own:
-  - Generic shared primitives (`src/shared/ui`).
+  - Generic shared primitives (`src/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

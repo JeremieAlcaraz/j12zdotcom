@@ -4,7 +4,7 @@
  * Version pleine page : barre de recherche + résultats groupés par kind.
  */
 
-import { useOramaSearch } from './useOramaSearch'
+import { useOramaSearch } from '../lib/useOramaSearch'
 
 // ---------------------------------------------------------------------------
 // UI helpers

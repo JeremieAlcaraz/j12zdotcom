@@ -17,7 +17,7 @@ Own the branded 404 experience UI.
 - Owns:
   - UI/logic specific to `not-found`.
 - Does not own:
-  - Generic shared primitives (`src/shared/ui`).
+  - Generic shared primitives (`src/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

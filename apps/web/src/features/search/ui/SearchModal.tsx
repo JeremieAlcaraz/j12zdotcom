@@ -6,7 +6,7 @@
  */
 
 import { useRef, useEffect, useCallback } from 'react'
-import { useOramaSearch } from './useOramaSearch'
+import { useOramaSearch } from '../lib/useOramaSearch'
 import { KIND_LABEL, KIND_BADGE, KIND_ORDER } from './SearchIsland'
 
 export default function SearchModal() {

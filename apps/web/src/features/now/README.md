@@ -17,7 +17,7 @@ Own the /now page experience (current snapshot + archive/history).
 - Owns:
   - UI/logic specific to `now`.
 - Does not own:
-  - Generic shared primitives (`src/shared/ui`).
+  - Generic shared primitives (`src/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

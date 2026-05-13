@@ -30,7 +30,7 @@ A top-level folder should pass **at least 4/6**:
 6. Is not better placed in `shared/ui`, `lib`, or `dev`.
 
 If it fails:
-- reusable UI primitive/block → `src/shared/ui/...`
+- reusable UI primitive/block → `src/ui/...`
 - technical service/integration/provider → `src/lib/...`
 - internal tooling/showcase/debug helpers → `src/dev/...`
 
@@ -111,6 +111,6 @@ One-sentence responsibility.
 
 Keep rich page features in `features/`.
 Only move technical/shared/tooling "intruders" to:
-- `src/shared/ui/...`
+- `src/ui/...`
 - `src/lib/...`
 - `src/dev/...`

@@ -17,7 +17,7 @@ Own the contact page form experience and submission UX.
 - Owns:
   - UI/logic specific to `contact`.
 - Does not own:
-  - Generic shared primitives (`src/shared/ui`).
+  - Generic shared primitives (`src/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

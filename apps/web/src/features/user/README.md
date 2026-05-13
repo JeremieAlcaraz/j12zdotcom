@@ -17,7 +17,7 @@ Provide user-facing account presentation components currently consumed by auth f
 - Owns:
   - UI/logic specific to `user`.
 - Does not own:
-  - Generic shared primitives (`src/shared/ui`).
+  - Generic shared primitives (`src/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

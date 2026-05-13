@@ -38,3 +38,27 @@
   --color-coral: #F4A08C;
   --color-honey: #E7B768;
 }
+
+:root[data-theme='night'] .about-page,
+[data-theme='night'] .about-page,
+:root[data-theme='douceurDark'] .about-page,
+[data-theme='douceurDark'] .about-page {
+  /* Accessibility polish for dark mode: improve contrast and avoid white cards with pale text. */
+
+  .text-ink\/30 { color: color-mix(in oklab, var(--color-ink) 62%, transparent) !important; }
+  .text-ink\/40 { color: color-mix(in oklab, var(--color-ink) 72%, transparent) !important; }
+  .text-ink\/50 { color: color-mix(in oklab, var(--color-ink) 80%, transparent) !important; }
+  .text-ink\/60 { color: color-mix(in oklab, var(--color-ink) 86%, transparent) !important; }
+  .text-ink\/70 { color: color-mix(in oklab, var(--color-ink) 90%, transparent) !important; }
+
+  .border-ink\/5 { border-color: color-mix(in oklab, var(--color-ink) 20%, transparent) !important; }
+  .border-ink\/10 { border-color: color-mix(in oklab, var(--color-ink) 26%, transparent) !important; }
+  .bg-ink\/5 { background-color: color-mix(in oklab, var(--color-ink) 12%, transparent) !important; }
+  .bg-ink\/10 { background-color: color-mix(in oklab, var(--color-ink) 18%, transparent) !important; }
+
+  .bg-white { background-color: rgba(27, 33, 47, 0.9) !important; }
+  .bg-white\/60 { background-color: rgba(30, 36, 52, 0.68) !important; }
+  .bg-white\/40 { background-color: rgba(29, 35, 50, 0.56) !important; }
+  .bg-white\/10 { background-color: rgba(255, 255, 255, 0.08) !important; }
+  .border-white\/80 { border-color: rgba(255, 255, 255, 0.16) !important; }
+}

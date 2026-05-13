@@ -8,21 +8,15 @@ Required for conformity: `index.ts`, `README.md`, `ui/`.
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `about` | ✅ Conforme | ✅ | ✅ | ✅ | ✅ | — | — | — |
 | `auth` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
-| `blog` | ❌ Non conforme | — | ✅ | ✅ | — | — | ✅ | index.ts |
+| `blog` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | ✅ | — |
 | `contact` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
 | `events` | ✅ Conforme | ✅ | ✅ | ✅ | ✅ | ✅ | — | — |
-| `faq` | ❌ Non conforme | — | ✅ | ✅ | — | — | ✅ | index.ts |
-| `not-found` | ❌ Non conforme | — | ✅ | ✅ | — | — | — | index.ts |
+| `faq` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | ✅ | — |
+| `not-found` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
 | `now` | ✅ Conforme | ✅ | ✅ | ✅ | ✅ | — | — | — |
-| `search` | ❌ Non conforme | — | ✅ | — | — | — | — | index.ts, ui/ |
+| `search` | ✅ Conforme | ✅ | ✅ | ✅ | — | ✅ | — | — |
 | `shop` | ✅ Conforme | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| `testimonials` | ❌ Non conforme | — | ✅ | ✅ | — | — | — | index.ts |
+| `testimonials` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
 | `user` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
 
-**Summary:** 7/12 conformes, 5/12 non conformes.
-
-## Recommended next normalization steps
-
-1. Add `index.ts` for non-conforming features (`blog`, `faq`, `not-found`, `search`, `testimonials`).
-2. Add `ui/` folder to `search` (move current files under `search/ui` and keep hooks under `search/lib` or `search/model`).
-3. Keep optional folders (`model`, `lib`, `islands`) only when they add value.
+**Summary:** 12/12 conformes, 0/12 non conformes.

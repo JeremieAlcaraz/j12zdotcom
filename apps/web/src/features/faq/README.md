@@ -17,7 +17,7 @@ Provide reusable FAQ accordion/SEO experience used across pages and flows.
 - Owns:
   - UI/logic specific to `faq`.
 - Does not own:
-  - Generic shared primitives (`src/shared/ui`).
+  - Generic shared primitives (`src/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 
