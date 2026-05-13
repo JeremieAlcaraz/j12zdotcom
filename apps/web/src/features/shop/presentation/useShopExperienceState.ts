@@ -121,6 +121,11 @@ export const useShopExperienceState = ({
       runViewTransition(() => {
         setSelectedSlug(product.slug)
         pushUrl(`${detailPathBase}/${encodeURIComponent(product.slug)}`)
+        if (typeof window !== 'undefined') {
+          window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+          document.documentElement.scrollTop = 0
+          document.body.scrollTop = 0
+        }
         dispatchCatMessage('Ohhh, tres joli choix ✨', 2000)
       })
     },
