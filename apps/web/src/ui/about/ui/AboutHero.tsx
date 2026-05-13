@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { aboutHero } from "./aboutPageData";
+import { AboutPill } from './AboutPrimitives'
 
 export function AboutHero() {
   const [primaryCta, secondaryCta] = aboutHero.ctas;
@@ -14,9 +15,7 @@ export function AboutHero() {
           className="space-y-6"
         >
           <div className="flex items-center gap-3">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-peach text-ink/80 text-xs tracking-[0.1em] font-semibold uppercase">
-              {aboutHero.eyebrow}
-            </span>
+            <AboutPill tone="peach">{aboutHero.eyebrow}</AboutPill>
             <div className="h-[1px] w-12 bg-ink/10" />
             <span className="text-ink/40 text-xs italic font-serif">{aboutHero.role}</span>
           </div>

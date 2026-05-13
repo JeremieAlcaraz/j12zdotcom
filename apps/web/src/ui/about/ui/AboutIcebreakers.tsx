@@ -1,13 +1,14 @@
 import { motion } from "motion/react";
 import { aboutIcebreakersSection } from "./aboutPageData";
+import { AboutPill } from './AboutPrimitives'
 
 export function AboutIcebreakers() {
   return (
     <section className="py-32 px-6 max-w-6xl mx-auto" id="icebreakers">
       <div className="mb-20 text-center md:text-left">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-lavender text-ink/70 text-xs tracking-[0.2em] font-bold uppercase mb-6 shadow-sm">
+        <AboutPill tone="lavender">
           {aboutIcebreakersSection.eyebrow}
-        </span>
+        </AboutPill>
         <h2 className="font-serif text-5xl md:text-7xl text-ink leading-[1.1]">{aboutIcebreakersSection.title.beforeHighlight} <span className="text-coral italic">{aboutIcebreakersSection.title.highlight}</span> {aboutIcebreakersSection.title.afterHighlight}</h2>
       </div>
 
