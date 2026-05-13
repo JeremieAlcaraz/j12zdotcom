@@ -8,7 +8,6 @@ import * as LearningComponents from '../components/LearningComponents'
 import * as MarketingComponents from '../components/MarketingComponents'
 import * as MomentumComponents from '../components/MomentumComponents'
 import * as MoreTools from '../components/MoreTools'
-import * as NewInteractiveComponents from '../components/NewInteractiveComponents'
 import * as ProductivityComponents from '../components/ProductivityComponents'
 import * as ResilienceComponents from '../components/ResilienceComponents'
 import * as SensoryComponents from '../components/SensoryComponents'
@@ -987,126 +986,6 @@ const rawEntries = [
     source: 'MoreTools.tsx',
     status: 'legacy/demo' as const,
     component: MoreTools.SocialBattery,
-  },
-  {
-    name: 'SoftColorPalette',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.SoftColorPalette,
-  },
-  {
-    name: 'FontPlayground',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.FontPlayground,
-  },
-  {
-    name: 'SoftSwitch',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.SoftSwitch,
-  },
-  {
-    name: 'GlassModal',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.GlassModal,
-  },
-  {
-    name: 'SkeletonSoft',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.SkeletonSoft,
-  },
-  {
-    name: 'MagneticButton',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.MagneticButton,
-  },
-  {
-    name: 'TiltCard',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.TiltCard,
-  },
-  {
-    name: 'WaveDivider',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.WaveDivider,
-  },
-  {
-    name: 'SoundBoard',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.SoundBoard,
-  },
-  {
-    name: 'ImageReveal',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.ImageReveal,
-  },
-  {
-    name: 'CursorFollower',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.CursorFollower,
-  },
-  {
-    name: 'ScrollProgressCircular',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.ScrollProgressCircular,
-  },
-  {
-    name: 'NotificationToast',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.NotificationToast,
-  },
-  {
-    name: 'ConfettiButton',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.ConfettiButton,
-  },
-  {
-    name: 'AccordionGallery',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.AccordionGallery,
-  },
-  {
-    name: 'TypingIndicator',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.TypingIndicator,
-  },
-  {
-    name: 'GentleChart',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.GentleChart,
-  },
-  {
-    name: 'DragDropZone',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.DragDropZone,
-  },
-  {
-    name: 'TextTexture',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.TextTexture,
-  },
-  {
-    name: 'FocusTimer',
-    source: 'NewInteractiveComponents.tsx',
-    status: 'global' as const,
-    component: NewInteractiveComponents.FocusTimer,
   },
   {
     name: 'DailyEnergyFlow',
