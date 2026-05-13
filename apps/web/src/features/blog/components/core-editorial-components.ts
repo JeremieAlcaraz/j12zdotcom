@@ -24,6 +24,7 @@ export {
   SoftLinkButton,
 } from './sources/core/editorial-primitives'
 export { AudioSnippet, SoftCodeBlock } from './sources/core/editorial-media'
+export { default as FAQ } from '@/ui/faq/ui/FaqSection.astro'
 
 export {
   ComparisonTable,
