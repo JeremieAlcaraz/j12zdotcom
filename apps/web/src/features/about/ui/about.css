@@ -25,3 +25,16 @@
   background-color: var(--color-peach);
   color: var(--color-ink);
 }
+
+:root[data-theme='night'] .about-page,
+[data-theme='night'] .about-page,
+:root[data-theme='douceurDark'] .about-page,
+[data-theme='douceurDark'] .about-page {
+  --color-cream: #171B26;
+  --color-ink: #F4F0EA;
+  --color-peach: #3A252A;
+  --color-sage: #20332B;
+  --color-lavender: #29283F;
+  --color-coral: #F4A08C;
+  --color-honey: #E7B768;
+}

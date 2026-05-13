@@ -1,36 +1,34 @@
-# FAQ feature
+# faq
 
-Architecture actuelle (phase 2) :
-- `ui/FaqSection.astro` → orchestrateur Astro (section plug-and-play)
-- `islands/FaqAccordionIsland.tsx` → interaction/animations Motion + a11y
-- `types.ts` → contrat de données FAQ (`FaqItem`)
+## Kind
 
-Compatibilité phase 1 conservée :
-- `ui/SmoothSeoFaqSection.tsx` (wrapper de compat vers l'island)
+`capability-feature`
 
-## Usage Astro
+## Responsibility
 
-```astro
----
-import FaqSection from '@features/faq/ui/FaqSection.astro'
+Provide reusable FAQ accordion/SEO experience used across pages and flows.
 
-const items = [
-  { id: 'q1', question: 'Question ?', answer: 'Réponse.' },
-]
----
+## Public API
 
-<FaqSection title="FAQ" items={items} />
-```
+- No `index.ts` yet (direct imports currently used).
 
-## Usage React (ex: shop)
+## Boundaries
 
-```tsx
-import FaqAccordionIsland from '@features/faq/islands/FaqAccordionIsland'
+- Owns:
+  - UI/logic specific to `faq`.
+- Does not own:
+  - Generic shared primitives (`src/shared/ui`).
+  - Low-level technical services (`src/lib`).
+  - Internal tooling (`src/dev`).
 
-<FaqAccordionIsland title="FAQ" items={items} withJsonLd />
-```
+## Dependencies
 
-## SEO
+- Depends on:
+  - Shared UI/libs as needed.
+- Used by:
+  - One or more routes/layouts/features (see imports in codebase).
 
-Le JSON-LD est centralisé via `buildFaqPageSchema` dans:
-- `apps/web/src/site/seo/structuredData.ts`
+## Notes
+
+- Keep external imports stable through `index.ts` when available.
+- If this feature grows, prefer adding `model/`, `lib/`, `islands/` rather than leaking logic elsewhere.

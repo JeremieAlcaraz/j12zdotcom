@@ -1,13 +1,8 @@
 import React, { Component, createElement, useEffect, useMemo, useState } from 'react'
-import * as ArchitectureComponents from '../components/ArchitectureComponents'
 import * as AtomComponents from '../components/AtomComponents'
 import * as BlockComponents from '../components/BlockComponents'
-import * as BusinessComponents from '../components/BusinessComponents'
-import * as ConnectionComponents from '../components/ConnectionComponents'
 import * as EcologyComponents from '../components/EcologyComponents'
-import * as EthicalComponents from '../components/EthicalComponents'
 import * as EvenMoreTools from '../components/EvenMoreTools'
-import * as ExtraTools from '../components/ExtraTools'
 import * as HighlightCommentSystem from '../components/HighlightCommentSystem'
 import * as LearningComponents from '../components/LearningComponents'
 import * as MarketingComponents from '../components/MarketingComponents'
@@ -194,13 +189,8 @@ interface AuditProfile {
 }
 
 const sourceThemes: Record<string, string> = {
-  'ArchitectureComponents.tsx': 'métaphore d’architecture business',
-  'BusinessComponents.tsx': 'conversion ou offre commerciale',
-  'ConnectionComponents.tsx': 'relation humaine et présence numérique',
   'EcologyComponents.tsx': 'écologie de l’attention',
-  'EthicalComponents.tsx': 'design éthique',
   'EvenMoreTools.tsx': 'hygiène numérique',
-  'ExtraTools.tsx': 'outil bonus de réflexion',
   'LearningComponents.tsx': 'apprentissage ou modèle mental',
   'MarketingComponents.tsx': 'marketing doux',
   'MoreTools.tsx': 'outil cognitif complémentaire',
@@ -603,66 +593,6 @@ function paragraphFor(
 
 const rawEntries = [
   {
-    name: 'FoundationBricks',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.FoundationBricks,
-  },
-  {
-    name: 'ServiceMenuCard',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.ServiceMenuCard,
-  },
-  {
-    name: 'BlueprintMap',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.BlueprintMap,
-  },
-  {
-    name: 'ToolboxTray',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.ToolboxTray,
-  },
-  {
-    name: 'IncomeStreamFountain',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.IncomeStreamFountain,
-  },
-  {
-    name: 'ClientPathGame',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.ClientPathGame,
-  },
-  {
-    name: 'ArchiveDrawer',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.ArchiveDrawer,
-  },
-  {
-    name: 'MoodBoardCollage',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.MoodBoardCollage,
-  },
-  {
-    name: 'MaintenanceLog',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.MaintenanceLog,
-  },
-  {
-    name: 'KeyRingAccess',
-    source: 'ArchitectureComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ArchitectureComponents.KeyRingAccess,
-  },
-  {
     name: 'SoftBadge',
     source: 'AtomComponents.tsx',
     status: 'global' as const,
@@ -837,96 +767,6 @@ const rawEntries = [
     component: BlockComponents.GlassCard,
   },
   {
-    name: 'ZenBundleCard',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.ZenBundleCard,
-  },
-  {
-    name: 'SerenityBooking',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.SerenityBooking,
-  },
-  {
-    name: 'FocusPlaylist',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.FocusPlaylist,
-  },
-  {
-    name: 'KindnessWall',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.KindnessWall,
-  },
-  {
-    name: 'FreebieMagnet',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.FreebieMagnet,
-  },
-  {
-    name: 'IntentionInput',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.IntentionInput,
-  },
-  {
-    name: 'WorkshopCircle',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.WorkshopCircle,
-  },
-  {
-    name: 'TaskBloom',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.TaskBloom,
-  },
-  {
-    name: 'TemplateGallery',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.TemplateGallery,
-  },
-  {
-    name: 'ResourceLibrary',
-    source: 'BusinessComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: BusinessComponents.ResourceLibrary,
-  },
-  {
-    name: 'ActiveListening',
-    source: 'ConnectionComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ConnectionComponents.ActiveListening,
-  },
-  {
-    name: 'DigitalWarmth',
-    source: 'ConnectionComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ConnectionComponents.DigitalWarmth,
-  },
-  {
-    name: 'SharedPresence',
-    source: 'ConnectionComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ConnectionComponents.SharedPresence,
-  },
-  {
-    name: 'KindnessRipple',
-    source: 'ConnectionComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ConnectionComponents.KindnessRipple,
-  },
-  {
-    name: 'EmpathyBridge',
-    source: 'ConnectionComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: ConnectionComponents.EmpathyBridge,
-  },
-  {
     name: 'AttentionBattery',
     source: 'EcologyComponents.tsx',
     status: 'legacy/demo' as const,
@@ -957,36 +797,6 @@ const rawEntries = [
     component: EcologyComponents.MindfulBreathing,
   },
   {
-    name: 'ConsentSlider',
-    source: 'EthicalComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: EthicalComponents.ConsentSlider,
-  },
-  {
-    name: 'NoiseCancelingSwitch',
-    source: 'EthicalComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: EthicalComponents.NoiseCancelingSwitch,
-  },
-  {
-    name: 'DigitalGardenPlant',
-    source: 'EthicalComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: EthicalComponents.DigitalGardenPlant,
-  },
-  {
-    name: 'PatternTransformer',
-    source: 'EthicalComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: EthicalComponents.PatternTransformer,
-  },
-  {
-    name: 'TimeWellSpentGauge',
-    source: 'EthicalComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: EthicalComponents.TimeWellSpentGauge,
-  },
-  {
     name: 'DigitalComposter',
     source: 'EvenMoreTools.tsx',
     status: 'legacy/demo' as const,
@@ -1015,36 +825,6 @@ const rawEntries = [
     source: 'EvenMoreTools.tsx',
     status: 'legacy/demo' as const,
     component: EvenMoreTools.GratitudeSky,
-  },
-  {
-    name: 'PomodoroPetals',
-    source: 'ExtraTools.tsx',
-    status: 'legacy/demo' as const,
-    component: ExtraTools.PomodoroPetals,
-  },
-  {
-    name: 'PerspectiveGlass',
-    source: 'ExtraTools.tsx',
-    status: 'legacy/demo' as const,
-    component: ExtraTools.PerspectiveGlass,
-  },
-  {
-    name: 'UnsubSwipe',
-    source: 'ExtraTools.tsx',
-    status: 'legacy/demo' as const,
-    component: ExtraTools.UnsubSwipe,
-  },
-  {
-    name: 'ExpectationBalloon',
-    source: 'ExtraTools.tsx',
-    status: 'legacy/demo' as const,
-    component: ExtraTools.ExpectationBalloon,
-  },
-  {
-    name: 'EmpathyTranslator',
-    source: 'ExtraTools.tsx',
-    status: 'legacy/demo' as const,
-    component: ExtraTools.EmpathyTranslator,
   },
   {
     name: 'HighlightableArticle',

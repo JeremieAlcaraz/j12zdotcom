@@ -12,3 +12,18 @@
   --color-coral: #F1A38B;
   --color-honey: #EBB668;
 }
+
+:root[data-theme='night'],
+[data-theme='night'],
+:root[data-theme='douceurDark'],
+[data-theme='douceurDark'] {
+  /* Dark variant for the About page palette.
+     Keep the prototype's soft/editorial identity while following the site dark toggle. */
+  --color-cream: #171B26;
+  --color-ink: #F4F0EA;
+  --color-peach: #3A252A;
+  --color-sage: #20332B;
+  --color-lavender: #29283F;
+  --color-coral: #F4A08C;
+  --color-honey: #E7B768;
+}
