@@ -6,10 +6,10 @@ price: 600
 priceType: from
 currency: €
 isNew: false
-cover: 'https://picsum.photos/id/148/400/400'
+cover: '/covers/shop/soft-offers/formation-notion.webp'
 gallery:
-  - 'https://picsum.photos/id/149/400/400'
-  - 'https://picsum.photos/id/150/400/400'
+  - '/covers/shop/soft-offers/formation-notion-hero-light.webp'
+  - '/covers/shop/soft-offers/formation-notion.webp'
 ctaLabel: Acceder a la formation
 themes:
   - notion

@@ -1394,9 +1394,9 @@ export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativePro
   const config = getProductPageConfig(product)
   if (!config) return null
 
-  const useEditorialFormationRenderer = config.pageId === 'formation-notion-v2'
+  const useFormationRenderer = config.offerType === 'formation'
 
-  if (useEditorialFormationRenderer) {
+  if (useFormationRenderer) {
     return (
       <AuthGateProvider>
         <div className="formation-editorial-page" style={{ cursor: 'auto' }}>
