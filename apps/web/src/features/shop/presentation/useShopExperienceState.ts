@@ -88,8 +88,9 @@ export const useShopExperienceState = ({
   }, [])
 
   useEffect(() => {
+    if (initialSlug) return
     dispatchCatMessage("Bienvenue 🌸 Moi c'est Purr, ton petit curateur.", 4000)
-  }, [])
+  }, [initialSlug])
 
   useEffect(() => {
     if (!syncUrl) return

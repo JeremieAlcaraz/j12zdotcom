@@ -178,8 +178,8 @@ const TicketCtaButton = ({ cta, product, tone = 'primary' }: { cta: ProductPageC
 }
 
 const TicketBackButton = ({ onBack }: { onBack: () => void }) => (
-  <div className="pointer-events-none fixed inset-x-0 top-[6.5rem] z-[60]">
-    <div className="mx-auto flex max-w-[1200px] justify-end px-8">
+  <div className="pointer-events-none fixed inset-x-0 top-[5.25rem] z-[60] md:top-[6.5rem]">
+    <div className="mx-auto flex max-w-[1200px] justify-end px-5 md:px-8">
       <button
         type="button"
         onClick={onBack}
@@ -208,9 +208,9 @@ const TicketHeroSection = ({ section, product }: { section: Extract<ProductPageS
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: 'easeOut' }}>
         <span className="text-xs font-bold tracking-[0.2em] uppercase mb-4 block" style={{ color: 'var(--ds-primary)' }}>{eyebrow}</span>
 
-        <h1 className="text-5xl md:text-6xl font-bold leading-[1.1] mb-6 tracking-tight" style={{ color: 'var(--ds-text)' }}>{title}</h1>
+        <h1 className="text-[2.8rem] sm:text-5xl md:text-6xl font-bold leading-[1.08] mb-6 tracking-tight" style={{ color: 'var(--ds-text)' }}>{title}</h1>
 
-        <p className="text-lg max-w-lg mb-8 font-medium leading-relaxed" style={{ color: 'color-mix(in srgb, var(--ds-text) 70%, transparent)' }}>{subtitle}</p>
+        <p className="text-base md:text-lg max-w-lg mb-8 font-medium leading-relaxed" style={{ color: 'color-mix(in srgb, var(--ds-text) 70%, transparent)' }}>{subtitle}</p>
 
         <div className="flex flex-col gap-4 max-w-md">
           {ctaPrimary && <TicketCtaButton cta={ctaPrimary} product={product} tone="primary" />}
@@ -251,7 +251,7 @@ const TicketCardStack = ({ sections }: { sections: Extract<ProductPageSection, {
         src="/todoux-with-paid-ticket-eyes-stars-no-bg.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-4.85rem] left-[calc(50%-324px)] z-30 w-[14.3rem] max-w-[57vw] origin-bottom-left select-none drop-shadow-[0_24px_40px_color-mix(in_srgb,var(--ds-text)_12%,transparent)] md:bottom-[-6.2rem] md:left-[calc(50%-408px)] md:w-[18.2rem] xl:bottom-[-6.7rem] xl:left-[calc(50%-448px)] xl:w-[20.8rem]"
+        className="pointer-events-none absolute bottom-[-6.7rem] left-[calc(50%-448px)] z-30 hidden w-[20.8rem] origin-bottom-left select-none drop-shadow-[0_24px_40px_color-mix(in_srgb,var(--ds-text)_12%,transparent)] xl:block"
         loading="lazy"
       />
       {cards.map(({ section, originalIndex }, index) => {
