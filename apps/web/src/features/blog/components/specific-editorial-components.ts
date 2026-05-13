@@ -36,13 +36,6 @@ export { DigitalComposter, UnfollowScale } from './sources/specific/filtering-to
 export { ImpactEffortPlot } from './sources/specific/priority-tools'
 export { MindsetFlipper, BenefitSlider } from './sources/specific/learning-tools'
 
-export {
-  ContentCooker,
-  IdealClientRadar,
-  NurtureSequence,
-  GratitudeReceipt,
-} from './sources/business/marketing-tools'
-
 export { MicroStepLadder, DecisionFunnel } from './sources/specific/priority-tools'
 export { SilencePlayer, SocialBattery } from './sources/specific/attention-tools'
 export { ParetoProgressBar, RealityCheckGrid } from './sources/specific/filtering-tools'

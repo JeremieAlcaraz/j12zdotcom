@@ -6,7 +6,8 @@ Il ne remplace pas les registres d’exposition :
 
 - `../mdx-components.ts` reste le contrat technique injecté dans les articles MDX ;
 - `../core-editorial-components.ts` reste la palette exposée par défaut ;
-- `../specific-editorial-components.ts` reste le registre code des composants vivants mais non globaux.
+- `../specific-editorial-components.ts` reste le registre code des composants vivants mais non globaux ;
+- `../business-editorial-components.ts` reste le registre code des composants business/conversion vivants mais non globaux.
 
 ## Structure visée
 
@@ -101,3 +102,9 @@ Les sources core peuvent être de deux types :
 - composant vivant, assumé, mais non global → `specific/` ;
 - composant vivant orienté CTA/conversion → `business/` ;
 - composant retiré, prototype, legacy ou non décidé → `_archive/components/`.
+
+## Registre business
+
+`../business-editorial-components.ts` expose explicitement les composants de `business/` pour les usages business/conversion ponctuels.
+
+Il ne doit pas être exporté par `../mdx-components.ts` : les articles MDX ne reçoivent automatiquement que la palette core. Les composants business restent à import explicite et doivent garder une intention claire : offre, booking, ressource, marketing doux, CTA ou preuve sociale.
