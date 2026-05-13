@@ -13,7 +13,6 @@ ctaLabel: Acheter un Ticket Violet
 themes:
   - numerique
 offerType: ticket
-status: published
 excerpt: 'Participe a un evenement en ligne. 1 Ticket Violet = 1 inscription.'
 editorialStatus: published
 lifecycleStatus: active

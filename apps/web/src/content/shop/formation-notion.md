@@ -7,14 +7,10 @@ priceType: from
 currency: €
 isNew: false
 cover: '/covers/shop/soft-offers/formation-notion.webp'
-gallery:
-  - '/covers/shop/soft-offers/formation-notion-hero-light.webp'
-  - '/covers/shop/soft-offers/formation-notion.webp'
 ctaLabel: Acceder a la formation
 themes:
   - notion
 offerType: formation
-status: published
 excerpt: 'Modules clairs, cas pratiques et support pour deployer ton espace.'
 editorialStatus: published
 lifecycleStatus: active

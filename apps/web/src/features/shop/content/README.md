@@ -1,5 +1,16 @@
 # Declarative product pages (Formation/Coaching/Ticket)
 
+## Visibility model
+
+Shop offers use the canonical split status model from the content schema:
+
+- `editorialStatus: published` → visible in production.
+- `editorialStatus: dev | draft | review` → preview/dev only.
+- `lifecycleStatus: archived` → hidden everywhere, even in dev preview.
+- `lifecycleStatus: active` → active offer lifecycle state.
+
+Do not add a legacy `status` field to shop frontmatter. Visibility is decided by `editorialStatus` + `lifecycleStatus` through `isPublicContent`.
+
 Files:
 - `productPageConfig.ts` → schema Zod + resolver
 - `pages/*.page.ts` (ex: formation, coaching, ticket)
