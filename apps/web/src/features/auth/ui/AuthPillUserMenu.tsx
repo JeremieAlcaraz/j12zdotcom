@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import type { MenuItem, UserProfile } from '@jeremie/shared'
 import { authClient } from '@/lib/auth-client'
-import UserMenu from '@features/user/ui/UserMenu'
+import UserMenu from './UserMenu'
 import { resolveAuthAvatarUrl } from './avatar.utils'
 
 function mapSessionUserToProfile(sessionUser: Record<string, unknown>): UserProfile {

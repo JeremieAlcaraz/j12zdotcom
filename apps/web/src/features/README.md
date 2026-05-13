@@ -10,11 +10,11 @@ A top-level feature is an **isolable user-facing slice**:
 `features/` is **not** limited to "pure business domains".
 
 Accepted kinds:
-- `page-feature` (ex: `about`, `contact`, `now`, `not-found`)
 - `domain-feature` (ex: `auth`, `shop`, `events`)
 - `content-feature` (ex: `blog`)
-- `capability-feature` (ex: `search`, `faq`)
-- `flow-feature` (ex: `testimonials`)
+- `capability-feature` (ex: `search`)
+- `page-feature` (exception when explicitly justified)
+- `flow-feature` (exception when explicitly justified)
 
 ---
 
@@ -75,7 +75,7 @@ features/<name>/
 
 ## Kind
 
-`page-feature | domain-feature | content-feature | capability-feature | flow-feature`
+`domain-feature | content-feature | capability-feature | page-feature (exception) | flow-feature (exception)`
 
 ## Responsibility
 
@@ -109,8 +109,11 @@ One-sentence responsibility.
 
 ## Current direction (2026-05)
 
-Keep rich page features in `features/`.
-Only move technical/shared/tooling "intruders" to:
+`features/` is reserved for core product slices (`auth`, `blog`, `events`, `shop`, `search`) and explicit exceptions.
+
+Move non-core UI slices to:
 - `src/ui/...`
+Move technical services to:
 - `src/lib/...`
+Move internal tooling to:
 - `src/dev/...`

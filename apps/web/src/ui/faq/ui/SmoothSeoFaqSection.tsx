@@ -1,4 +1,4 @@
-import FaqAccordionIsland, { type FaqAccordionIslandProps } from '@features/faq/islands/FaqAccordionIsland'
+import FaqAccordionIsland, { type FaqAccordionIslandProps } from '../islands/FaqAccordionIsland'
 
 export type SmoothSeoFaqItem = FaqAccordionIslandProps['items'][number]
 export type SmoothSeoFaqSectionProps = FaqAccordionIslandProps

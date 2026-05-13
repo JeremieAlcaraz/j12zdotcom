@@ -5,7 +5,7 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { AuthGateProvider } from '@features/auth'
-import FaqAccordionIsland from '@features/faq/islands/FaqAccordionIsland'
+import FaqAccordionIsland from '@/ui/faq/islands/FaqAccordionIsland'
 import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {

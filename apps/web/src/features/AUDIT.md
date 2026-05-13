@@ -9,14 +9,8 @@ Required for conformity: `index.ts`, `README.md`, `ui/`.
 | `about` | ✅ Conforme | ✅ | ✅ | ✅ | ✅ | — | — | — |
 | `auth` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
 | `blog` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | ✅ | — |
-| `contact` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
 | `events` | ✅ Conforme | ✅ | ✅ | ✅ | ✅ | ✅ | — | — |
-| `faq` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | ✅ | — |
-| `not-found` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
-| `now` | ✅ Conforme | ✅ | ✅ | ✅ | ✅ | — | — | — |
 | `search` | ✅ Conforme | ✅ | ✅ | ✅ | — | ✅ | — | — |
 | `shop` | ✅ Conforme | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| `testimonials` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
-| `user` | ✅ Conforme | ✅ | ✅ | ✅ | — | — | — | — |
 
-**Summary:** 12/12 conformes, 0/12 non conformes.
+**Summary:** 6/6 conformes, 0/6 non conformes.

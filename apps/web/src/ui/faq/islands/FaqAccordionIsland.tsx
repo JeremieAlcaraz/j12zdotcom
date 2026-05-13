@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { buildFaqPageSchema } from '@site/seo/structuredData'
-import type { FaqItem } from '@features/faq/types'
+import type { FaqItem } from '../types'
 
 export type FaqAccordionIslandProps = {
   title?: string
