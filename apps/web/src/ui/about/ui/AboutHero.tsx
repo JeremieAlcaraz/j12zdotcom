@@ -59,16 +59,16 @@ export function AboutHero() {
           <div className="absolute inset-0 bg-neutral-100/50" />
           <div className="absolute inset-0 bg-gradient-to-br from-peach/20 via-transparent to-lavender/10" />
           
-          <div className="w-full h-full rounded-[2rem] border border-ink/5 flex items-center justify-center relative bg-white/40 backdrop-blur-sm shadow-inner group overflow-hidden">
-            <div className="text-center space-y-4 relative z-10 p-10">
-              <div className="w-20 h-20 rounded-full bg-peach/40 mx-auto flex items-center justify-center text-coral shadow-inner">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </div>
-              <p className="text-xs font-bold text-ink/30 uppercase tracking-[0.2em]">{aboutHero.portrait.label}</p>
-              <p className="text-lg text-ink/70 font-serif italic max-w-xs leading-snug tracking-tight">
-                "{aboutHero.portrait.description}"
-              </p>
-            </div>
+          <div className="w-full h-full rounded-[2rem] border border-ink/5 relative bg-white/40 backdrop-blur-sm shadow-inner group overflow-hidden">
+            <img
+              src={aboutHero.portrait.src}
+              alt={aboutHero.portrait.alt}
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/10 via-transparent to-white/10" aria-hidden="true" />
 
             {/* Decorative corners */}
             <div className="absolute top-8 left-8 w-6 h-6 border-t-2 border-l-2 border-ink/5 rounded-tl-lg" />

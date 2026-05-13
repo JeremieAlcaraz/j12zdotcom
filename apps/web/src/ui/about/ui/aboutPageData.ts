@@ -19,6 +19,8 @@ export const aboutHero = {
     { label: "Lire mon manifeste", href: "#pourquoi", variant: "secondary" },
   ],
   portrait: {
+    src: "/images/about/jeremie-hero.webp",
+    alt: "Portrait de Jérémie Alcaraz assis à un bureau dans une lumière douce.",
     label: "Portrait Principal",
     description: "Une présence chaleureuse sous une lumière naturelle de fin d'après-midi.",
   },
