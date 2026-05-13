@@ -1,7 +1,7 @@
 // App-native about page components, originally ported from _plans/about-me.
 // Tracked by epic #555. Animation/design-system cleanup continues in #564/#567.
 import { MotionConfig } from 'motion/react'
-import './about-page.css'
+import './about.css'
 import { AboutHero } from './AboutHero'
 import { AboutTrustedBy } from './AboutTrustedBy'
 import { AboutPhilosophy } from './AboutPhilosophy'
