@@ -29,11 +29,17 @@ export { FocusPlaylist, IntentionInput } from './BusinessComponents'
 
 export { ActiveListening } from './ConnectionComponents'
 
-export { AttentionBattery, FocusBubble, DigitalSunset, MindfulBreathing } from './EcologyComponents'
+export {
+  AttentionBattery,
+  FocusBubble,
+  DigitalSunset,
+  MindfulBreathing,
+} from './sources/specific/attention-tools'
 
 export { PatternTransformer } from './EthicalComponents'
 
-export { DigitalComposter, NotificationSieve, UnfollowScale, GratitudeSky } from './EvenMoreTools'
+export { NotificationSieve, GratitudeSky } from './sources/specific/attention-tools'
+export { DigitalComposter, UnfollowScale } from './EvenMoreTools'
 
 export { PomodoroPetals, PerspectiveGlass, UnsubSwipe, ExpectationBalloon } from './ExtraTools'
 
@@ -50,7 +56,8 @@ export {
 export { MicroStepLadder, DecisionFunnel } from './sources/specific/priority-tools'
 export { BenefitSlider } from './MomentumComponents'
 
-export { ParetoProgressBar, RealityCheckGrid, SilencePlayer, SocialBattery } from './MoreTools'
+export { SilencePlayer, SocialBattery } from './sources/specific/attention-tools'
+export { ParetoProgressBar, RealityCheckGrid } from './MoreTools'
 
 export {
   SoftColorPalette,
