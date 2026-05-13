@@ -69,17 +69,6 @@ export {
 
 export { DailyEnergyFlow, CourseModulePath } from './ProductivityComponents'
 
-export {
-  DailyRitualStack,
-  TeaBrewTimer,
-  VisionBoardGrid,
-  JournalPrompt,
-  HabitWatercolor,
-  WorkModeToggle,
-} from './RitualComponents'
-
 export { ConceptConstellation, SignalTuner, EntropySlider } from './StructuralComponents'
-
-export { PatienceButton, MemoryFader, SlowRevealImage, TimeCapsule } from './TimeComponents'
 
 export { SalamiSlicer, FiveWhysExcavator, DecisionTree } from './sources/specific/cognitive-tools'

@@ -16,11 +16,9 @@ import * as MoreTools from '../components/MoreTools'
 import * as NewInteractiveComponents from '../components/NewInteractiveComponents'
 import * as ProductivityComponents from '../components/ProductivityComponents'
 import * as ResilienceComponents from '../components/ResilienceComponents'
-import * as RitualComponents from '../components/RitualComponents'
 import * as SensoryComponents from '../components/SensoryComponents'
 import * as StructuralComponents from '../components/StructuralComponents'
 import * as SystemComponents from '../components/SystemComponents'
-import * as TimeComponents from '../components/TimeComponents'
 import * as ToolboxComponents from '../components/ToolboxComponents'
 import * as VisualComponents from '../components/VisualComponents'
 import * as WabiSabiComponents from '../components/WabiSabiComponents'
@@ -207,10 +205,8 @@ const sourceThemes: Record<string, string> = {
   'MarketingComponents.tsx': 'marketing doux',
   'MoreTools.tsx': 'outil cognitif complémentaire',
   'ProductivityComponents.tsx': 'productivité douce',
-  'RitualComponents.tsx': 'rituel personnel',
   'SensoryComponents.tsx': 'expérience sensorielle',
   'StructuralComponents.tsx': 'schéma de pensée ou structure',
-  'TimeComponents.tsx': 'rapport au temps',
   'VisualComponents.tsx': 'exploration visuelle',
 }
 
@@ -1393,66 +1389,6 @@ const rawEntries = [
     component: ResilienceComponents.PerspectiveShifter,
   },
   {
-    name: 'MoonPhaseTracker',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.MoonPhaseTracker,
-  },
-  {
-    name: 'AffirmationCard',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.AffirmationCard,
-  },
-  {
-    name: 'DailyRitualStack',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.DailyRitualStack,
-  },
-  {
-    name: 'TeaBrewTimer',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.TeaBrewTimer,
-  },
-  {
-    name: 'VisionBoardGrid',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.VisionBoardGrid,
-  },
-  {
-    name: 'JournalPrompt',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.JournalPrompt,
-  },
-  {
-    name: 'EnergyAligner',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.EnergyAligner,
-  },
-  {
-    name: 'HabitWatercolor',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.HabitWatercolor,
-  },
-  {
-    name: 'WorkModeToggle',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.WorkModeToggle,
-  },
-  {
-    name: 'BreathingGuide',
-    source: 'RitualComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: RitualComponents.BreathingGuide,
-  },
-  {
     name: 'ColorPiano',
     source: 'SensoryComponents.tsx',
     status: 'legacy/demo' as const,
@@ -1541,36 +1477,6 @@ const rawEntries = [
     source: 'SystemComponents.tsx',
     status: 'global' as const,
     component: SystemComponents.LayeredContextMap,
-  },
-  {
-    name: 'HourglassLoader',
-    source: 'TimeComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: TimeComponents.HourglassLoader,
-  },
-  {
-    name: 'PatienceButton',
-    source: 'TimeComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: TimeComponents.PatienceButton,
-  },
-  {
-    name: 'MemoryFader',
-    source: 'TimeComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: TimeComponents.MemoryFader,
-  },
-  {
-    name: 'SlowRevealImage',
-    source: 'TimeComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: TimeComponents.SlowRevealImage,
-  },
-  {
-    name: 'TimeCapsule',
-    source: 'TimeComponents.tsx',
-    status: 'legacy/demo' as const,
-    component: TimeComponents.TimeCapsule,
   },
   {
     name: 'SalamiSlicer',
