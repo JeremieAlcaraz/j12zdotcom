@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
 import AboutPage from '@/ui/about/ui/AboutPage'
+import '@/ui/about/ui/about.css'
 
 // Keep /about dev-only until final branded photos are integrated and validated.
 // Publication is intentionally the last epic step: #595.
@@ -11,5 +12,5 @@ if (import.meta.env.PROD) {
 
 <BaseLayout title="Qui suis-je ? – Mon Site" contentWidth="full">
   <!-- Keep client:load for the above-the-fold Motion hero; reduced-motion is handled in AboutPage. -->
-  <AboutPage client:load />
+  <AboutPage slot="hero" client:load />
 </BaseLayout>
