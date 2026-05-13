@@ -17,7 +17,12 @@
  * via `mdx-components.ts`.
  */
 
-export { TooltipTerm, SoftLinkButton } from './sources/core/editorial-primitives'
+export {
+  SoftBadge,
+  InteractiveHighlight,
+  TooltipTerm,
+  SoftLinkButton,
+} from './sources/core/editorial-primitives'
 export { AudioSnippet, SoftCodeBlock } from './sources/core/editorial-media'
 
 export {
@@ -31,4 +36,4 @@ export {
 } from './sources/core/editorial-blocks'
 
 export { ReactionButton, SentimentPoll } from './sources/core/editorial-feedback'
-export { WaveDivider, SlowSocialPost } from './sources/core/editorial-visuals'
+export { MoodDivider, WaveDivider, SlowSocialPost } from './sources/core/editorial-visuals'

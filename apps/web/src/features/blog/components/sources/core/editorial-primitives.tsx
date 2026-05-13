@@ -1,6 +1,56 @@
 import React from 'react'
 import { ExternalLink } from 'lucide-react'
 
+export const SoftBadge: React.FC<{ children: React.ReactNode; color?: 'salmon' | 'sky' }> = ({
+  children,
+  color = 'salmon',
+}) => {
+  const style =
+    color === 'salmon'
+      ? {
+          backgroundColor: 'var(--blog-salmon-bg)',
+          color: 'var(--blog-salmon)',
+          border: '1px solid var(--blog-salmon-border)',
+        }
+      : {
+          backgroundColor: 'var(--blog-sky-bg)',
+          color: 'var(--blog-sky)',
+          border: '1px solid var(--blog-sky-border)',
+        }
+
+  return (
+    <span
+      style={style}
+      className="mx-1 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide transition-transform hover:scale-105"
+    >
+      {children}
+    </span>
+  )
+}
+
+export const InteractiveHighlight: React.FC<{ children: React.ReactNode; tooltip: string }> = ({
+  children,
+  tooltip,
+}) => {
+  return (
+    <span className="group relative inline-block cursor-help">
+      <span className="bg-salmon-200/50 group-hover:bg-salmon-200/30 absolute bottom-0 left-0 -z-10 h-2 w-full rounded-md transition-all duration-300 group-hover:h-full" />
+      <span className="relative z-10 font-semibold text-slate-700">{children}</span>
+      <span className="absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-3 py-1 text-xs text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        {tooltip}
+        <svg
+          className="absolute left-0 top-full h-2 w-full text-slate-800"
+          x="0px"
+          y="0px"
+          viewBox="0 0 255 255"
+        >
+          <polygon className="fill-current" points="0,0 127.5,127.5 255,0" />
+        </svg>
+      </span>
+    </span>
+  )
+}
+
 export const TooltipTerm: React.FC<{ term: string; definition: string }> = ({
   term,
   definition,
