@@ -23,12 +23,6 @@ export {
   MaintenanceLog,
 } from './sources/specific/architecture-tools'
 
-export { ClientPathGame } from './ArchitectureComponents'
-
-export { FocusPlaylist, IntentionInput } from './BusinessComponents'
-
-export { ActiveListening } from './ConnectionComponents'
-
 export {
   AttentionBattery,
   FocusBubble,
@@ -36,15 +30,11 @@ export {
   MindfulBreathing,
 } from './sources/specific/attention-tools'
 
-export { PatternTransformer } from './EthicalComponents'
-
 export { NotificationSieve, GratitudeSky } from './sources/specific/attention-tools'
 export { DigitalComposter, UnfollowScale } from './sources/specific/filtering-tools'
 
-export { PomodoroPetals, PerspectiveGlass, UnsubSwipe, ExpectationBalloon } from './ExtraTools'
-
 export { ImpactEffortPlot } from './sources/specific/priority-tools'
-export { MindsetFlipper, CommitmentStamp } from './LearningComponents'
+export { MindsetFlipper, BenefitSlider } from './sources/specific/learning-tools'
 
 export {
   ContentCooker,
@@ -54,21 +44,15 @@ export {
 } from './sources/business/marketing-tools'
 
 export { MicroStepLadder, DecisionFunnel } from './sources/specific/priority-tools'
-export { BenefitSlider } from './MomentumComponents'
-
 export { SilencePlayer, SocialBattery } from './sources/specific/attention-tools'
 export { ParetoProgressBar, RealityCheckGrid } from './sources/specific/filtering-tools'
 
+export { DailyEnergyFlow, CourseModulePath } from './sources/specific/productivity-tools'
+
 export {
-  SoftColorPalette,
-  MagneticButton,
-  SoundBoard,
-  ImageReveal,
-  CursorFollower,
-} from './NewInteractiveComponents'
-
-export { DailyEnergyFlow, CourseModulePath } from './ProductivityComponents'
-
-export { ConceptConstellation, SignalTuner, EntropySlider } from './StructuralComponents'
+  ConceptConstellation,
+  SignalTuner,
+  EntropySlider,
+} from './sources/specific/structural-tools'
 
 export { SalamiSlicer, FiveWhysExcavator, DecisionTree } from './sources/specific/cognitive-tools'
