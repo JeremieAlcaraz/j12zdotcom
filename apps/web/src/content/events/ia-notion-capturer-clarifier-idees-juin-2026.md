@@ -18,7 +18,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: Transforme tes idées brutes en notes claires et directement actionnables avec IA + Notion.
 editorialStatus: published

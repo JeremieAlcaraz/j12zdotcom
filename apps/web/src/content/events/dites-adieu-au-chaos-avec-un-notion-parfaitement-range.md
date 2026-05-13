@@ -16,7 +16,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "\U0001F389 Bonne année 2025 ! \U0001F942"
 editorialStatus: published

@@ -16,7 +16,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "\U0001F9D9♂️ À l’approche d’Halloween, il est temps d’invoquer les pouvoirs magiques de l'IA pour donner vie à tes projets sur Notion !"
 editorialStatus: published

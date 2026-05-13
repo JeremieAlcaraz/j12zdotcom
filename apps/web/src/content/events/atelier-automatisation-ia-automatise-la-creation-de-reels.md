@@ -16,7 +16,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: >-
   Découvre comment utiliser l'IA et l’automatisation pour créer des réels

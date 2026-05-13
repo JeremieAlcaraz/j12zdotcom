@@ -27,13 +27,11 @@ export const eventsCollection = defineCollection({
     eventEndDate: z.string().optional(),
     excerpt: z.string().optional(),
     // UI display — restent dans Astro, non synchronisés en DB
-    host: z
-      .object({
-        name: z.string(),
-        avatar: z.string(),
-        role: z.string(),
-      })
-      .optional(),
+    host: z.object({
+      name: z.literal('Jérémie Alcaraz'),
+      avatar: z.literal('/images/jeremie-avatar.webp'),
+      role: z.literal('Organisateur'),
+    }),
     group: z
       .object({
         name: z.string(),

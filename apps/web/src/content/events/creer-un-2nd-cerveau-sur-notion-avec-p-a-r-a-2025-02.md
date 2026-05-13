@@ -16,7 +16,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: >-
   Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de

@@ -15,7 +15,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "\U0001F4CD Vous découvrez ce qu’est de gérer des projets et à quel point c’est essentiel pour ne pas partir dans tous les sens ?"
 editorialStatus: published

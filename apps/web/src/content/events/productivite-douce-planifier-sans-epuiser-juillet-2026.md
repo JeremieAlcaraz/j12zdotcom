@@ -18,7 +18,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: Apprends à planifier tes semaines avec clarté, sans surcharge ni culpabilité.
 editorialStatus: published

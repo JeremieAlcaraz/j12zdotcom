@@ -15,7 +15,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "\U0001F680 Découvre l'automatisation de demain avec n8n !"
 editorialStatus: published

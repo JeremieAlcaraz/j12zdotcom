@@ -16,7 +16,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "\U0001F4CD Vous débutez dans la gestion de projet et cherchez un moyen simple d’organiser vos tâches et priorités ? Cet atelier pratique vous montrera comment utilise..."
 editorialStatus: published

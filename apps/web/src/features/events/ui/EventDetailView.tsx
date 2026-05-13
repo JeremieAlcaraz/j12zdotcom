@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, Clock, Video, Share2, ArrowRight, ArrowLeft, Check, PlayCircle } from 'lucide-react';
 import type { EventDetail } from '../model/types';
+import { DEFAULT_EVENT_HOST_AVATAR } from '../model/defaultHost';
 import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
 import NoTicketModal from './NoTicketModal';
@@ -31,6 +32,23 @@ import confetti from 'canvas-confetti';
 interface EventDetailViewProps {
   event: EventDetail;
   body: string;
+}
+
+function EventHostAvatar({ name, className }: { name: string; className: string }) {
+  return (
+    <picture>
+      <source srcSet={DEFAULT_EVENT_HOST_AVATAR.webp} type="image/webp" />
+      <source srcSet={DEFAULT_EVENT_HOST_AVATAR.jpg} type="image/jpeg" />
+      <img
+        src={DEFAULT_EVENT_HOST_AVATAR.png}
+        alt={name}
+        className={className}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+      />
+    </picture>
+  )
 }
 
 export default function EventDetailView({ event, body }: EventDetailViewProps) {
@@ -345,11 +363,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
             {event.host && (
               <div className="flex items-center gap-4 mb-8">
-                <img
-                  src={event.host.avatar}
-                  alt={event.host.name}
-                  className="h-12 w-12 rounded-full border-2 border-white shadow-sm"
-                  referrerPolicy="no-referrer"
+                <EventHostAvatar
+                  name={event.host.name}
+                  className="h-12 w-12 rounded-full border-2 border-white shadow-sm object-cover"
                 />
                 <div>
                   <p className="text-base font-medium uppercase tracking-wide" style={{ color: 'var(--card-text-muted)' }}>Organisé par</p>
@@ -443,11 +459,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                       {event.host && (
                         <div className="flex flex-col items-center gap-2">
                           <div className="relative">
-                            <img
-                              src={event.host.avatar}
-                              alt={event.host.name}
+                            <EventHostAvatar
+                              name={event.host.name}
                               className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
-                              referrerPolicy="no-referrer"
                             />
                             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
                               Hôte
@@ -463,11 +477,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                       {event.host && (
                         <div className="flex flex-col items-center gap-2">
                           <div className="relative">
-                            <img
-                              src={event.host.avatar}
-                              alt={event.host.name}
+                            <EventHostAvatar
+                              name={event.host.name}
                               className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
-                              referrerPolicy="no-referrer"
                             />
                             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
                               Hôte

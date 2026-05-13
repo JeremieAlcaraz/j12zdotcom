@@ -15,7 +15,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "\U0001F5D3️ Atelier Notion - Structurer Votre Emploi du Temps"
 editorialStatus: published

@@ -15,7 +15,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "\U0001F510 Accès exclusif en petit groupe (6 participants max) pour un accompagnement le personnalisé possible !"
 editorialStatus: published

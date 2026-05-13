@@ -17,7 +17,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "Découvre comment utiliser Notion, l’IA et l’automatisation pour analyser et scorer les feedbacks clients de manière simple et efficace GRATUITEMENT ! \U0001F604"
 editorialStatus: published

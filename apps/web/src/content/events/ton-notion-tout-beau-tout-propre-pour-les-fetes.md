@@ -16,7 +16,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "Oh Oh Oh ! \U0001F385\_ Il est temps de faire le ménage avant Noël ! \U0001F384\_Offre-toi 30 minutes\_pour épurer ton espace Notion et dire adieu au bazar numérique."
 editorialStatus: published

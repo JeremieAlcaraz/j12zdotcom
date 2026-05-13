@@ -46,7 +46,7 @@ export interface EventDetail extends EventCard {
   description?: string
   meetingUrl?: string | null
   replayUrl?: string
-  host?: EventHost
+  host: EventHost
   group?: {
     name: string
     rating?: number

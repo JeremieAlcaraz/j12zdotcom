@@ -18,7 +18,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: Crée un second cerveau Notion simple et léger pour capturer, organiser et retrouver l’essentiel.
 editorialStatus: published

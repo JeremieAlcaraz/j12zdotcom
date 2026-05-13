@@ -15,7 +15,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "\U0001F4CD\_Vous avez du mal à structurer votre emploi du temps et à gérer vos priorités ?"
 editorialStatus: published

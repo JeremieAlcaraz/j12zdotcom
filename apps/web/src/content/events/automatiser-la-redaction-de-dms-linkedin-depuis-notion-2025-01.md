@@ -17,7 +17,7 @@ coverStyle: event-hero-v1
 coverGenerated: false
 host:
   name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.jpg
+  avatar: /images/jeremie-avatar.webp
   role: Organisateur
 excerpt: "Découvre comment automatiser la rédaction DMs LinkedIn personnalisés depuis Notion – simplement et efficacement ! \U0001F680"
 editorialStatus: published
