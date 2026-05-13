@@ -51,7 +51,7 @@ export {
   IdealClientRadar,
   NurtureSequence,
   GratitudeReceipt,
-} from './MarketingComponents'
+} from './sources/business/marketing-tools'
 
 export { MicroStepLadder, DecisionFunnel } from './sources/specific/priority-tools'
 export { BenefitSlider } from './MomentumComponents'
