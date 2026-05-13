@@ -16,3 +16,11 @@ type AboutPillProps = {
 export function AboutPill({ tone, children, className = '' }: AboutPillProps) {
   return <span className={`${PILL_CLASS_BY_TONE[tone]} ${className}`.trim()}>{children}</span>
 }
+
+type AboutBackgroundBlobProps = {
+  className: string
+}
+
+export function AboutBackgroundBlob({ className }: AboutBackgroundBlobProps) {
+  return <div className={`fixed rounded-full pointer-events-none -z-10 ${className}`.trim()} />
+}
