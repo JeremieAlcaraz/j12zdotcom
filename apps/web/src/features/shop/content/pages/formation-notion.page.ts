@@ -148,16 +148,19 @@ export const formationNotionConfig: ProductPageConfig = {
         title: 'Quelques précisions',
         items: [
           {
-            q: 'Faut-il déjà connaître Notion ?',
-            a: 'Absolument pas. Nous reverrons les bases nécessaires de manière très pragmatique. Aucun jargon inutile.',
+            id: 'faut-il-deja-connaitre-notion',
+            question: 'Faut-il déjà connaître Notion ?',
+            answer: 'Absolument pas. Nous reverrons les bases nécessaires de manière très pragmatique. Aucun jargon inutile.',
           },
           {
-            q: 'Combien de temps cela va-t-il me prendre ?',
-            a: "L'objectif n'est pas d'y passer tes week-ends. Les sessions sont conçues pour être courtes, digestes et directement applicables sur ton propre espace.",
+            id: 'combien-de-temps-cela-va-t-il-me-prendre',
+            question: 'Combien de temps cela va-t-il me prendre ?',
+            answer: "L'objectif n'est pas d'y passer tes week-ends. Les sessions sont conçues pour être courtes, digestes et directement applicables sur ton propre espace.",
           },
           {
-            q: "Comment se déroule l'accompagnement ?",
-            a: "Après notre appel découverte pour valider que cette approche te correspond, nous planifions nos sessions. C'est du sur-mesure, adapté à ton cerveau.",
+            id: 'comment-se-deroule-l-accompagnement',
+            question: "Comment se déroule l'accompagnement ?",
+            answer: "Après notre appel découverte pour valider que cette approche te correspond, nous planifions nos sessions. C'est du sur-mesure, adapté à ton cerveau.",
           },
         ],
       },

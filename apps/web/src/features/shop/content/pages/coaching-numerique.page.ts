@@ -126,20 +126,24 @@ export const coachingNumeriqueConfig: ProductPageConfig = {
         title: 'Questions fréquentes',
         items: [
           {
-            q: 'C\'est quoi exactement le "coaching numérique" ?',
-            a: 'On travaille sur ton environnement numérique au sens large : outils, apps, organisation, habitudes. L\'objectif est de simplifier ce qui te complique la vie et de consolider ce qui te soutient.',
+            id: 'c-est-quoi-exactement-le-coaching-numerique',
+            question: 'C\'est quoi exactement le "coaching numérique" ?',
+            answer: 'On travaille sur ton environnement numérique au sens large : outils, apps, organisation, habitudes. L\'objectif est de simplifier ce qui te complique la vie et de consolider ce qui te soutient.',
           },
           {
-            q: 'Formation ou coaching : lequel me faut-il ?',
-            a: 'La formation si tu veux apprendre une méthode applicable en autonomie. Le coaching si tu veux un regard externe sur ta situation spécifique et un accompagnement direct pour débloquer vite.',
+            id: 'formation-ou-coaching-lequel-me-faut-il',
+            question: 'Formation ou coaching : lequel me faut-il ?',
+            answer: 'La formation si tu veux apprendre une méthode applicable en autonomie. Le coaching si tu veux un regard externe sur ta situation spécifique et un accompagnement direct pour débloquer vite.',
           },
           {
-            q: 'Et si je manque déjà de temps ?',
-            a: 'C\'est souvent le signe qu\'une simplification s\'impose. On construit un cadre proportionné à ta réalité — l\'objectif est de te faire gagner du temps, pas d\'en ajouter.',
+            id: 'et-si-je-manque-deja-de-temps',
+            question: 'Et si je manque déjà de temps ?',
+            answer: 'C\'est souvent le signe qu\'une simplification s\'impose. On construit un cadre proportionné à ta réalité — l\'objectif est de te faire gagner du temps, pas d\'en ajouter.',
           },
           {
-            q: 'Une seule session peut-elle suffire ?',
-            a: 'Oui, selon ta situation. La session diagnostic peut déjà débloquer l\'essentiel. On fait le point ensemble et on décide de la suite sans engagement.',
+            id: 'une-seule-session-peut-elle-suffire',
+            question: 'Une seule session peut-elle suffire ?',
+            answer: 'Oui, selon ta situation. La session diagnostic peut déjà débloquer l\'essentiel. On fait le point ensemble et on décide de la suite sans engagement.',
           },
         ],
       },

@@ -69,16 +69,19 @@ export const ticketVioletConfig: ProductPageConfig = {
         title: 'Questions fréquentes',
         items: [
           {
-            q: 'Pourquoi 2 tickets (Rose et Violet) ?',
-            a: 'Le Rose couvre la gratuité mensuelle. Le Violet permet de participer immédiatement, sans attendre le prochain cycle gratuit.',
+            id: 'pourquoi-2-tickets-rose-et-violet',
+            question: 'Pourquoi 2 tickets (Rose et Violet) ?',
+            answer: 'Le Rose couvre la gratuité mensuelle. Le Violet permet de participer immédiatement, sans attendre le prochain cycle gratuit.',
           },
           {
-            q: 'Quand le ticket est-il consommé ?',
-            a: 'Au moment où tu confirmes ton inscription à un événement.',
+            id: 'quand-le-ticket-est-il-consomme',
+            question: 'Quand le ticket est-il consommé ?',
+            answer: 'Au moment où tu confirmes ton inscription à un événement.',
           },
           {
-            q: 'Puis-je acheter plusieurs Tickets Violets ?',
-            a: 'Oui. Les tickets payants sont cumulables dans ton wallet.',
+            id: 'puis-je-acheter-plusieurs-tickets-violets',
+            question: 'Puis-je acheter plusieurs Tickets Violets ?',
+            answer: 'Oui. Les tickets payants sont cumulables dans ton wallet.',
           },
         ],
       },

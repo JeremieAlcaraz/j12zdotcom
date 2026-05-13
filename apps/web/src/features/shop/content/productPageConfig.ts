@@ -73,7 +73,7 @@ const faqSectionSchema = z.object({
   enabled: z.boolean().default(true),
   content: z.object({
     title: z.string().min(1),
-    items: z.array(z.object({ q: z.string().min(1), a: z.string().min(1) })).min(1),
+    items: z.array(z.object({ id: z.string().min(1), question: z.string().min(1), answer: z.string().min(1) })).min(1),
   }),
 })
 

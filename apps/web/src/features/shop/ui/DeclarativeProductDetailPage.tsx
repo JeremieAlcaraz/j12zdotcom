@@ -769,11 +769,6 @@ const editorialStyles = `
 
 .formation-editorial-faq { padding: 6rem 0; }
 .formation-editorial-faq h2 { margin-bottom: 3rem; text-align: center; }
-.formation-editorial-faq-list { display: grid; gap: 1rem; }
-.formation-editorial-faq details { border: 1px solid var(--fe-border); border-radius: var(--fe-radius-md); background: var(--fe-surface); }
-.formation-editorial-faq summary { display: flex; cursor: pointer; list-style: none; padding: 1.25rem 1.5rem; color: var(--fe-text); font-size: 1.12rem; }
-.formation-editorial-faq summary::-webkit-details-marker { display: none; }
-.formation-editorial-faq details p { margin: 0; padding: 0 1.5rem 1.5rem; color: var(--fe-text-muted); font-weight: 300; line-height: 1.75; }
 
 .formation-editorial-final { position: relative; overflow: hidden; padding: 8rem 0; text-align: center; }
 .formation-editorial-final::before { top: 50%; left: 50%; width: 38rem; height: 38rem; transform: translate(-50%, -50%); background: color-mix(in srgb, var(--ds-secondary) 18%, transparent); }
@@ -964,15 +959,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="formation-editorial-faq formation-editorial-band--soft">
           <div className="formation-editorial-container formation-editorial-container--narrow">
-            <h2>{section.content.title}</h2>
-            <div className="formation-editorial-faq-list">
-              {section.content.items.map(item => (
-                <details key={item.q}>
-                  <summary>{item.q}</summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordionIsland title={section.content.title} items={section.content.items} withJsonLd />
           </div>
         </section>
       </RevealWrapper>
@@ -1243,53 +1230,14 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
 
   // ─── FAQ ─────────────────────────────────────────────────────────────────
   if (section.type === 'faq') {
-    const faqItems = section.content.items.map((item, index) => ({
-      id: `${section.id}-${index + 1}`,
-      question: item.q,
-      answer: item.a,
-    }))
-
-    const isTicketViolet = product.slug === 'ticket-violet'
-
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="py-14 md:py-20">
-          {isTicketViolet ? (
-            <FaqAccordionIsland
-              title={section.content.title}
-              items={faqItems}
-              withJsonLd
-            />
-          ) : (
-            <>
-              <SectionHeading title={section.content.title} />
-              <div className="mt-8 space-y-2">
-                {section.content.items.map((item) => (
-                  <details
-                    key={item.q}
-                    className="group rounded-2xl border px-6 py-4"
-                    style={{
-                      borderColor: 'var(--shop-border-subtle)',
-                      backgroundColor: 'var(--shop-surface-1)',
-                    }}
-                  >
-                    <summary
-                      className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold"
-                      style={{ color: 'var(--shop-text-primary)' }}
-                    >
-                      {item.q}
-                    </summary>
-                    <p
-                      className="mt-4 text-sm leading-relaxed"
-                      style={{ color: 'var(--shop-text-muted)' }}
-                    >
-                      {item.a}
-                    </p>
-                  </details>
-                ))}
-              </div>
-            </>
-          )}
+          <FaqAccordionIsland
+            title={section.content.title}
+            items={section.content.items}
+            withJsonLd
+          />
         </section>
       </RevealWrapper>
     )

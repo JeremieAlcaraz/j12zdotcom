@@ -2,10 +2,11 @@ import { useEffect, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'motion/react'
 import type { PanInfo } from 'motion/react'
-import { ArrowRight, CircleHelp, Coins, Plus, X } from 'lucide-react'
+import { ArrowRight, CircleHelp, Coins, X } from 'lucide-react'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { AuthGateProvider } from '@features/auth'
+import FaqAccordionIsland from '@/ui/faq/islands/FaqAccordionIsland'
 
 type TicketSalesPageRendererProps = {
   product: ShopProduct
@@ -307,35 +308,11 @@ const TicketBulletListCard = ({ section, index, isTop }: { section: Extract<Prod
   )
 }
 
-const TicketFaqSection = ({ section }: { section: Extract<ProductPageSection, { type: 'faq' }> }) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
-
-  return (
-    <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="flex flex-col justify-center">
-      <h4 className="text-xs font-bold uppercase tracking-widest mb-6 opacity-50" style={{ color: 'var(--ds-text)' }}>{section.content.title}</h4>
-      <div className="flex flex-col gap-3">
-        {section.content.items.map((item, i) => {
-          const isOpen = openIndex === i
-          return (
-            <div key={`${section.id}-${i}`} className="rounded-2xl border transition-colors duration-300 overflow-hidden" style={{ backgroundColor: isOpen ? 'var(--ds-bg)' : 'color-mix(in srgb, var(--ds-bg) 60%, transparent)', borderColor: isOpen ? 'color-mix(in srgb, var(--ds-primary) 20%, transparent)' : 'color-mix(in srgb, var(--ds-text) 8%, transparent)', boxShadow: isOpen ? '0 10px 30px -10px color-mix(in srgb, var(--ds-text) 15%, transparent)' : 'none' }}>
-              <button onClick={() => setOpenIndex(isOpen ? null : i)} className="w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-                <span className="font-bold text-sm md:text-base" style={{ color: 'var(--ds-text)' }}>{item.q}</span>
-                <motion.div animate={{ rotate: isOpen ? 45 : 0 }} className="flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-full transition-colors" style={{ backgroundColor: isOpen ? 'var(--ds-primary)' : 'var(--ds-bg-muted)', color: isOpen ? 'var(--ds-primary-content)' : 'color-mix(in srgb, var(--ds-text) 50%, transparent)' }}>
-                  <Plus size={16} />
-                </motion.div>
-              </button>
-              {isOpen && (
-                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeInOut' }}>
-                  <div className="px-6 pb-6 text-sm md:text-base leading-relaxed" style={{ color: 'color-mix(in srgb, var(--ds-text) 70%, transparent)' }}>{item.a}</div>
-                </motion.div>
-              )}
-            </div>
-          )
-        })}
-      </div>
-    </motion.section>
-  )
-}
+const TicketFaqSection = ({ section }: { section: Extract<ProductPageSection, { type: 'faq' }> }) => (
+  <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="flex flex-col justify-center">
+    <FaqAccordionIsland title={section.content.title} items={section.content.items} withJsonLd />
+  </motion.div>
+)
 
 type TicketFinalCtaSection = Extract<ProductPageSection, { type: 'booking' | 'finalCta' }>
 

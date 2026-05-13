@@ -109,16 +109,19 @@ export const formationClarteNumeriqueConfig: ProductPageConfig = {
         title: 'Questions fréquentes',
         items: [
           {
-            q: 'Je dois changer tous mes outils ?',
-            a: 'Non. L’objectif est de simplifier, pas de repartir de zéro. On garde ce qui fonctionne.',
+            id: 'je-dois-changer-tous-mes-outils',
+            question: 'Je dois changer tous mes outils ?',
+            answer: 'Non. L’objectif est de simplifier, pas de repartir de zéro. On garde ce qui fonctionne.',
           },
           {
-            q: 'Faut-il un niveau technique ?',
-            a: 'Non. La formation est conçue pour rester accessible et orientée usages concrets.',
+            id: 'faut-il-un-niveau-technique',
+            question: 'Faut-il un niveau technique ?',
+            answer: 'Non. La formation est conçue pour rester accessible et orientée usages concrets.',
           },
           {
-            q: 'Combien de temps faut-il prévoir ?',
-            a: 'Environ 2 à 3 heures par semaine pour appliquer progressivement la méthode.',
+            id: 'combien-de-temps-faut-il-prevoir',
+            question: 'Combien de temps faut-il prévoir ?',
+            answer: 'Environ 2 à 3 heures par semaine pour appliquer progressivement la méthode.',
           },
         ],
       },

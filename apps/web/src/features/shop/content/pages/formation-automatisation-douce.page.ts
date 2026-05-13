@@ -135,20 +135,24 @@ export const formationAutomationDouceConfig: ProductPageConfig = {
         title: 'Questions fréquentes',
         items: [
           {
-            q: 'Faut-il savoir coder ?',
-            a: 'Non. Tous les outils utilisés dans la formation sont no-code ou low-code. Aucune compétence technique préalable requise.',
+            id: 'faut-il-savoir-coder',
+            question: 'Faut-il savoir coder ?',
+            answer: 'Non. Tous les outils utilisés dans la formation sont no-code ou low-code. Aucune compétence technique préalable requise.',
           },
           {
-            q: "Quel outil d'automatisation utilise-t-on ?",
-            a: "Ça dépend de ton contexte. On t'aide à choisir le bon outil dès le module 2 — Zapier, Make ou n8n selon ta situation.",
+            id: 'quel-outil-d-automatisation-utilise-t-on',
+            question: "Quel outil d'automatisation utilise-t-on ?",
+            answer: "Ça dépend de ton contexte. On t'aide à choisir le bon outil dès le module 2 — Zapier, Make ou n8n selon ta situation.",
           },
           {
-            q: 'Combien de temps faut-il prévoir ?',
-            a: '2 à 3 heures par semaine. Les premiers résultats sont visibles dès la fin du module 1.',
+            id: 'combien-de-temps-faut-il-prevoir',
+            question: 'Combien de temps faut-il prévoir ?',
+            answer: '2 à 3 heures par semaine. Les premiers résultats sont visibles dès la fin du module 1.',
           },
           {
-            q: 'Formation ou coaching : comment choisir ?',
-            a: 'Formation si tu veux une méthode à appliquer en autonomie. Coaching si tu veux un accompagnement sur mesure sur tes enjeux spécifiques.',
+            id: 'formation-ou-coaching-comment-choisir',
+            question: 'Formation ou coaching : comment choisir ?',
+            answer: 'Formation si tu veux une méthode à appliquer en autonomie. Coaching si tu veux un accompagnement sur mesure sur tes enjeux spécifiques.',
           },
         ],
       },
