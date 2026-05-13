@@ -6,6 +6,7 @@ price: 600
 priceType: from
 currency: €
 isNew: false
+featured: true
 cover: '/covers/shop/soft-offers/formation-notion.webp'
 ctaLabel: Acceder a la formation
 themes:
