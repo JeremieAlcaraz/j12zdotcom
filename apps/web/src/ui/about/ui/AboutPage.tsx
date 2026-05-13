@@ -13,7 +13,7 @@ export default function AboutPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="about-page min-h-screen selection:bg-peach selection:text-ink relative overflow-x-hidden">
-        <div className="grain-overlay" />
+        <div className="grain-overlay" aria-hidden="true" />
 
         {/* Decorative background blobs */}
         <AboutBackgroundBlob className="top-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-peach/30 blur-[120px] animate-pulse" />

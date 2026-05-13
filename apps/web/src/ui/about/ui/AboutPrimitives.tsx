@@ -22,5 +22,5 @@ type AboutBackgroundBlobProps = {
 }
 
 export function AboutBackgroundBlob({ className }: AboutBackgroundBlobProps) {
-  return <div className={`fixed rounded-full pointer-events-none -z-10 ${className}`.trim()} />
+  return <div aria-hidden="true" className={`fixed rounded-full pointer-events-none -z-10 ${className}`.trim()} />
 }

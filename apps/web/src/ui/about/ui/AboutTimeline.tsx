@@ -51,7 +51,7 @@ export function AboutTimeline() {
         transition={{ delay: 0.5 }}
         className="mt-24 text-center"
       >
-        <button className="px-10 py-5 rounded-full bg-white text-ink hover:bg-ink hover:text-white transition-all duration-500 font-bold text-lg border border-ink/5 shadow-xl shadow-ink/5 group italic">
+        <button type="button" className="px-10 py-5 rounded-full bg-white text-ink hover:bg-ink hover:text-white transition-all duration-500 font-bold text-lg border border-ink/5 shadow-xl shadow-ink/5 group italic">
           {aboutTimelineSection.cta} <span className="not-italic inline-block group-hover:translate-x-1 transition-transform ml-2">→</span>
         </button>
       </motion.div>
