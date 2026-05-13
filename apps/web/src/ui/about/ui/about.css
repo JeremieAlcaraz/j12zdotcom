@@ -26,6 +26,21 @@
   color: var(--color-ink);
 }
 
+.about-timeline-list {
+  --about-timeline-gutter: 2.5rem;
+  padding-left: var(--about-timeline-gutter);
+}
+
+.about-timeline-marker {
+  left: calc(-1 * var(--about-timeline-gutter) - 1.25rem);
+}
+
+@media (min-width: 768px) {
+  .about-timeline-list {
+    --about-timeline-gutter: 4rem;
+  }
+}
+
 :root[data-theme='night'] .about-page,
 [data-theme='night'] .about-page,
 :root[data-theme='douceurDark'] .about-page,

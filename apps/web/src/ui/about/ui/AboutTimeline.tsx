@@ -9,7 +9,7 @@ export function AboutTimeline() {
         <h2 className="font-serif text-5xl md:text-6xl text-ink tracking-tight">{aboutTimelineSection.title}</h2>
       </div>
 
-      <div className="relative border-l border-ink/5 pl-10 md:pl-16 space-y-20 max-w-2xl mx-auto">
+      <div className="about-timeline-list relative border-l border-ink/5 space-y-20 max-w-2xl mx-auto">
         {/* Animated Line Cover */}
         <motion.div 
           initial={{ height: 0 }}
@@ -29,7 +29,7 @@ export function AboutTimeline() {
             className="relative group"
           >
             {/* Timeline Marker */}
-            <div className="absolute -left-[50px] md:-left-[74px] top-1 w-10 h-10 rounded-full bg-cream border border-ink/5 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:border-coral transition-all duration-500 z-10">
+            <div className="about-timeline-marker absolute top-1 w-10 h-10 rounded-full bg-cream border border-ink/5 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:border-coral transition-all duration-500 z-10">
               <div className="w-2 h-2 rounded-full bg-ink/10 group-hover:bg-coral transition-colors" />
             </div>
             
