@@ -67,8 +67,6 @@ export const aboutPhilosophy = {
   visual: {
     src: "/images/about/jeremie-manifesto.webp",
     alt: "Jérémie Alcaraz tenant une tasse de café avec un cœur, dans une pause lumineuse et apaisée.",
-    label: "Pause consciente",
-    description: "Un moment calme pour préserver l'énergie avant de reprendre le fil.",
     note: "L'humain d'abord",
   },
 };

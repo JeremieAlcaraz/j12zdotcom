@@ -74,13 +74,6 @@ export function AboutPhilosophy() {
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-sage/10 via-transparent to-lavender/5 opacity-60 group-hover:opacity-35 transition-opacity duration-700" aria-hidden="true" />
               
-              <div className="absolute bottom-6 left-6 right-6 z-10 space-y-2 rounded-[2rem] bg-white/70 p-6 backdrop-blur-md border border-white/80 shadow-sm">
-                <p className="text-xs font-bold text-ink/40 uppercase tracking-[0.2em]">{aboutPhilosophy.visual.label}</p>
-                <p className="text-lg text-ink/70 font-serif italic leading-snug">
-                  {aboutPhilosophy.visual.description}
-                </p>
-              </div>
-              
               {/* Floating "Note" element */}
               <div className="absolute top-6 right-6 px-4 py-2 bg-honey text-cream text-[10px] uppercase font-bold tracking-widest rounded-lg rotate-12 shadow-md">
                 {aboutPhilosophy.visual.note}
