@@ -12,6 +12,8 @@ export type EventLifecycleDefinition = {
   introNode: (eventTitle: string) => React.ReactNode
   closing: string
   includeTestimonialCta: boolean
+  includeEventDetails: boolean
+  includeCalendarActions: boolean
 }
 
 export const lifecycleDefinitions: Record<EventLifecycleTemplate, EventLifecycleDefinition> = {
@@ -23,6 +25,8 @@ export const lifecycleDefinitions: Record<EventLifecycleTemplate, EventLifecycle
     introNode: eventTitle => <>Votre inscription à l'événement <strong>{eventTitle}</strong> est bien confirmée ✅</>,
     closing: "À très vite,",
     includeTestimonialCta: false,
+    includeEventDetails: true,
+    includeCalendarActions: true,
   },
   event_reminder_d1: {
     template: "event_reminder_d1",
@@ -32,6 +36,8 @@ export const lifecycleDefinitions: Record<EventLifecycleTemplate, EventLifecycle
     introNode: eventTitle => <>Petit rappel : l'événement <strong>{eventTitle}</strong> a lieu demain 📌</>,
     closing: "On se retrouve demain !",
     includeTestimonialCta: false,
+    includeEventDetails: true,
+    includeCalendarActions: true,
   },
   event_reminder_h1: {
     template: "event_reminder_h1",
@@ -41,6 +47,8 @@ export const lifecycleDefinitions: Record<EventLifecycleTemplate, EventLifecycle
     introNode: eventTitle => <>Rappel : l'événement <strong>{eventTitle}</strong> commence dans 1 heure ⏰</>,
     closing: "À tout de suite !",
     includeTestimonialCta: false,
+    includeEventDetails: true,
+    includeCalendarActions: true,
   },
   event_post_event_h1: {
     template: "event_post_event_h1",
@@ -50,6 +58,8 @@ export const lifecycleDefinitions: Record<EventLifecycleTemplate, EventLifecycle
     introNode: eventTitle => <>Merci d'avoir participé à <strong>{eventTitle}</strong> 🙏</>,
     closing: "À très vite pour le prochain événement !",
     includeTestimonialCta: true,
+    includeEventDetails: false,
+    includeCalendarActions: false,
   },
 }
 
@@ -59,14 +69,16 @@ export function EventLifecycleEmail({ definition, context }: { definition: Event
       <Text style={styles.body}>{context.greeting}</Text>
       <Text style={styles.body}>{definition.introNode(context.eventTitle)}</Text>
 
-      <Section style={styles.detailsCard}>
-        <Text style={context.eventDate ? styles.detail : styles.mutedDetail}>📆 Date : {context.eventDate ?? "à confirmer"}</Text>
-        {context.eventLocation ? <Text style={styles.detail}>📍 Lieu : {context.eventLocation}</Text> : null}
-        {context.eventMeetingUrl ? <Text style={styles.detail}>📹 Visio : <a href={context.eventMeetingUrl} style={styles.link}>Rejoindre Google Meet</a></Text> : null}
-        {context.eventUrl ? <Text style={styles.detail}>🔗 Lien : <a href={context.eventUrl} style={styles.link}>{context.eventUrl}</a></Text> : null}
-      </Section>
+      {definition.includeEventDetails ? (
+        <Section style={styles.detailsCard}>
+          <Text style={context.eventDate ? styles.detail : styles.mutedDetail}>📆 Date : {context.eventDate ?? "à confirmer"}</Text>
+          {context.eventLocation ? <Text style={styles.detail}>📍 Lieu : {context.eventLocation}</Text> : null}
+          {context.eventMeetingUrl ? <Text style={styles.detail}>📹 Visio : <a href={context.eventMeetingUrl} style={styles.link}>Rejoindre Google Meet</a></Text> : null}
+          {context.eventUrl ? <Text style={styles.detail}>🔗 Lien : <a href={context.eventUrl} style={styles.link}>{context.eventUrl}</a></Text> : null}
+        </Section>
+      ) : null}
 
-      <CalendarActions gcalUrl={context.gcalUrl} outlookUrl={context.outlookUrl} hasIcs={Boolean(context.icsContent)} />
+      {definition.includeCalendarActions ? <CalendarActions gcalUrl={context.gcalUrl} outlookUrl={context.outlookUrl} hasIcs={Boolean(context.icsContent)} /> : null}
 
       {definition.includeTestimonialCta && context.testimonialUrl ? (
         <Section style={styles.ctaSection}>

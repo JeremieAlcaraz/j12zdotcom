@@ -19,7 +19,7 @@ const cases = [
   { template: "event_confirmation", data: eventData, expectAttachment: true },
   { template: "event_reminder_d1", data: eventData, expectAttachment: true },
   { template: "event_reminder_h1", data: eventData, expectAttachment: true },
-  { template: "event_post_event_h1", data: eventData, expectAttachment: true },
+  { template: "event_post_event_h1", data: eventData, expectAttachment: false },
   { template: "event_meeting_fallback", data: eventData, expectAttachment: false },
   {
     template: "order_confirmation",

@@ -31,6 +31,6 @@ export async function renderEventLifecycleEmail({
     subject: lifecycleDefinitions[template].subject(context.eventTitle),
     html,
     text,
-    attachments: context.attachments,
+    attachments: lifecycleDefinitions[template].includeCalendarActions ? context.attachments : [],
   }
 }
