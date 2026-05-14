@@ -99,4 +99,5 @@ export type {
   GamificationRewardCategory,
   GamificationRewardRule,
   GamificationTicketRedemptionRule,
+  GamificationWalletDto,
 } from "./gamification"

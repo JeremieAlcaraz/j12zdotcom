@@ -31,3 +31,12 @@ export interface GamificationMonthlyFreeTicketRule {
   readonly cumulative: false
   readonly label: string
 }
+
+export interface GamificationWalletDto {
+  readonly freeBalance: number
+  readonly paidBalance: number
+  readonly coinBalance: number
+  readonly canRedeemTicket: boolean
+  readonly coinsPerTicket: number
+  readonly nextTicketCoinsRemaining: number
+}
