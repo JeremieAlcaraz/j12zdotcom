@@ -8,6 +8,7 @@ import { AboutPhilosophy } from './AboutPhilosophy'
 import { AboutIcebreakers } from './AboutIcebreakers'
 import { AboutLearners } from './AboutLearners'
 import { AboutTimeline } from './AboutTimeline'
+import { AboutContactCta } from './AboutContactCta'
 
 export default function AboutPage() {
   return (
@@ -26,6 +27,7 @@ export default function AboutPage() {
         <AboutIcebreakers />
         <AboutLearners />
         <AboutTimeline />
+        <AboutContactCta />
       </div>
     </MotionConfig>
   )

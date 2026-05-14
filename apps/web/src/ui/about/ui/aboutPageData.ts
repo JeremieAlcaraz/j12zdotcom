@@ -25,13 +25,13 @@ export const aboutHero = {
     description: "Une présence chaleureuse sous une lumière naturelle de fin d'après-midi.",
   },
   impact: {
-    label: "Impact Apprenants",
-    description: "Accompagnement quotidien vers la clarté.",
+    label: "Productivité douce",
+    description: "Des outils pour respirer un peu mieux.",
   },
 };
 
 export const trustedBySection = {
-  title: "Ils m'ont fait confiance (pour certains, chut, c'est sous NDA)",
+  title: "Ils m'ont fait confiance",
   items: [
     "Centre de Formation A",
     "École Supérieure B",
@@ -136,9 +136,19 @@ export const aboutLearnersSection = {
   },
 };
 
+export const aboutContactCta = {
+  eyebrow: "Et maintenant ?",
+  title: "Envie d’y voir plus clair ?",
+  description: "Si tu veux parler organisation, outils, énergie ou productivité douce, on peut prendre un moment ensemble et voir ce qui te ferait du bien.",
+  cta: {
+    label: "Réserver un échange",
+    href: "https://cal.com/jeremiealcaraz/rdv-decouverte",
+  },
+};
+
 export const aboutTimelineSection = {
   eyebrow: "Les jalons",
-  title: "Un parcours de transmission",
+  title: "Mon petit parcours",
   items: [
     {
       year: "2023 à aujourd’hui",
