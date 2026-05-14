@@ -163,11 +163,6 @@ export const aboutTimelineSection = {
       title: "Me chercher, longtemps",
       desc: "Voyages, reprises d’études, expériences diverses, petits boulots par-ci par-là… j’ai exploré beaucoup de chemins avant de comprendre ce qui me nourrissait vraiment.",
     },
-    {
-      year: "Le fil rouge",
-      title: "Le besoin de clarté",
-      desc: "Petit à petit, j’ai compris que mon envie profonde était d’aider les autres à remettre de l’ordre dans leurs idées, leurs outils et leur énergie.",
-    },
   ],
   cta: "Voir mon CV",
 };
