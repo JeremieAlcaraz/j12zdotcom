@@ -1,0 +1,7 @@
+export { fetchWallet, redeemCoinsForTicket } from './api/wallet'
+export { useWallet, type UseWalletResult } from './hooks/useWallet'
+export { useRedeemCoins, type RedeemCoinsStatus, type UseRedeemCoinsResult } from './hooks/useRedeemCoins'
+export { WalletSummary, type WalletSummaryProps } from './ui/WalletSummary'
+export { RedeemCoinsButton, type RedeemCoinsButtonProps } from './ui/RedeemCoinsButton'
+export type { WalletDto, WalletLoadStatus, ApiResult, ApiSuccess, ApiFailure } from './model/types'
+export { GamificationApiError } from './model/types'
