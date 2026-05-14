@@ -1,0 +1,21 @@
+{
+  "name": "@jeremie/email-templates",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "smoke": "bun run scripts/smoke-render.ts"
+  },
+  "dependencies": {
+    "@jeremie/mailing": "workspace:*",
+    "@react-email/components": "^1.0.8",
+    "react": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,53 @@
+import type { EmailAttachment, EmailTemplateKey } from "@jeremie/mailing"
+
+export type RenderedTransactionalEmail = {
+  subject: string
+  text: string
+  html: string
+  attachments?: EmailAttachment[]
+}
+
+export type RenderTemplateEmailInput<TData = Record<string, unknown>> = {
+  to: string
+  template: EmailTemplateKey
+  data: TData
+}
+
+export type ResetPasswordEmailData = {
+  userName?: string | null
+  resetUrl: string
+}
+
+export type OrderConfirmationEmailData = {
+  customerEmail?: string
+  productName?: string
+  amountTotal?: number
+  currency?: string
+  stripeSessionId?: string
+  productImageUrl?: string
+  downloadUrl?: string
+  testimonialUrl?: string
+}
+
+export type EventEmailData = {
+  userName?: string | null
+  eventSlug: string
+  eventTitle?: string | null
+  eventUrl?: string | null
+  testimonialUrl?: string | null
+  eventStartAt?: string | null
+  eventEndAt?: string | null
+  eventLocation?: string | null
+  eventMeetingUrl?: string | null
+  reservationNumber?: string | null
+  incidentTitle?: string | null
+  incidentBody?: string | null
+  incidentReason?: string | null
+  fallbackUntil?: string | null
+}
+
+export type EventLifecycleTemplate =
+  | "event_confirmation"
+  | "event_reminder_d1"
+  | "event_reminder_h1"
+  | "event_post_event_h1"

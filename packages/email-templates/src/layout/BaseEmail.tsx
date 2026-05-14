@@ -1,32 +1,27 @@
 import { Body, Container, Head, Html, Preview, Section, Text } from "@react-email/components"
 import * as React from "react"
 
-interface BaseProps {
+type BaseEmailProps = {
   preview: string
   children: React.ReactNode
+  footerReason?: string
+  jsonLd?: string | null
 }
 
-export function Base({ preview, children }: BaseProps) {
+export function BaseEmail({ preview, children, footerReason, jsonLd }: BaseEmailProps) {
   return (
     <Html lang="fr">
-      <Head />
+      <Head>{jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /> : null}</Head>
       <Preview>{preview}</Preview>
       <Body style={styles.body}>
         <Container style={styles.container}>
-          {/* Header */}
           <Section style={styles.header}>
             <Text style={styles.logo}>✦ Jérémie Alcaraz</Text>
           </Section>
-
-          {/* Content */}
           <Section style={styles.content}>{children}</Section>
-
-          {/* Footer */}
           <Section style={styles.footer}>
-            <Text style={styles.footerText}>Jérémie Alcaraz · Produits numériques</Text>
-            <Text style={styles.footerText}>
-              Vous recevez cet email car vous avez effectué un achat.
-            </Text>
+            <Text style={styles.footerText}>Jérémie Alcaraz · j12z</Text>
+            <Text style={styles.footerText}>{footerReason ?? "Vous recevez cet email suite à une action sur jeremiealcaraz.com."}</Text>
           </Section>
         </Container>
       </Body>
@@ -37,7 +32,7 @@ export function Base({ preview, children }: BaseProps) {
 const styles = {
   body: {
     backgroundColor: "#fdf8f4",
-    fontFamily: "'Outfit', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    fontFamily: "Inter, Arial, sans-serif",
     margin: "0",
     padding: "40px 0",
   },

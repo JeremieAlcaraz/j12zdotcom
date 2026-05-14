@@ -1,0 +1,62 @@
+import type { EmailTemplateRenderer, RenderedTemplate, SendTemplateEmailInput } from "@jeremie/mailing"
+import { renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
+import { renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
+import { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
+import { renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
+import type {
+  EventEmailData,
+  EventLifecycleTemplate,
+  OrderConfirmationEmailData,
+  ResetPasswordEmailData,
+} from "./types"
+
+export type {
+  EventEmailData,
+  EventLifecycleTemplate,
+  OrderConfirmationEmailData,
+  RenderedTransactionalEmail,
+  RenderTemplateEmailInput,
+  ResetPasswordEmailData,
+} from "./types"
+
+export { renderReactEmail } from "./render"
+export { OrderConfirmationEmail, renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
+export { ResetPasswordEmail, renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
+export { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
+export { EventMeetingFallbackEmail, renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
+
+const eventLifecycleTemplates = new Set<string>([
+  "event_confirmation",
+  "event_reminder_d1",
+  "event_reminder_h1",
+  "event_post_event_h1",
+])
+
+export class TransactionalEmailTemplateRenderer implements EmailTemplateRenderer {
+  async render(input: SendTemplateEmailInput): Promise<RenderedTemplate> {
+    if (eventLifecycleTemplates.has(input.template)) {
+      return renderEventLifecycleEmail({
+        to: input.to,
+        template: input.template as EventLifecycleTemplate,
+        data: (input.data ?? {}) as EventEmailData,
+      })
+    }
+
+    if (input.template === "event_meeting_fallback") {
+      return renderEventMeetingFallbackEmail({
+        to: input.to,
+        data: (input.data ?? {}) as EventEmailData,
+      })
+    }
+
+    if (input.template === "order_confirmation") {
+      return renderOrderConfirmationEmail((input.data ?? {}) as OrderConfirmationEmailData)
+    }
+
+    if (input.template === "reset_password") {
+      return renderResetPasswordEmail((input.data ?? {}) as ResetPasswordEmailData)
+    }
+
+    throw new Error(`[email/template] Unsupported template: ${input.template}`)
+  }
+}
