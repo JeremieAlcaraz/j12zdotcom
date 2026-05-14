@@ -16,7 +16,7 @@ export const aboutHero = {
   },
   ctas: [
     { label: "Découvrir mon parcours", href: "#parcours", variant: "primary" },
-    { label: "Lire mon manifeste", href: "#pourquoi", variant: "secondary" },
+    { label: "Lire ma philosophie", href: "#pourquoi", variant: "secondary" },
   ],
   portrait: {
     src: "/images/about/jeremie-hero.webp",
@@ -44,7 +44,7 @@ export const trustedBySection = {
 };
 
 export const aboutPhilosophy = {
-  eyebrow: "Mon Manifeste",
+  eyebrow: "Ma philosophie",
   title: {
     beforeHighlight: "Revoir notre rapport à",
     highlight: "l'énergie",
