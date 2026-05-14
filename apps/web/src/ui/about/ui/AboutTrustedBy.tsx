@@ -19,9 +19,15 @@ export function AboutTrustedBy() {
           transition={{ ease: "linear", duration: 30, repeat: Infinity }}
           className="flex whitespace-nowrap items-center gap-16 xl:gap-24 px-8"
         >
-          {[...trustedBySection.items, ...trustedBySection.items].map((name, idx) => (
-            <div key={idx} className="flex-shrink-0">
-              <span className="font-serif text-2xl text-ink/30 italic">{name}</span>
+          {[...trustedBySection.items, ...trustedBySection.items].map((item, idx) => (
+            <div key={`${item.name}-${idx}`} className="flex h-16 w-44 flex-shrink-0 items-center justify-center px-6">
+              <img
+                src={item.logoSrc}
+                alt={item.alt}
+                className="about-brand-logo max-h-10 max-w-full object-contain opacity-45 transition-opacity duration-300 hover:opacity-75"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           ))}
         </motion.div>

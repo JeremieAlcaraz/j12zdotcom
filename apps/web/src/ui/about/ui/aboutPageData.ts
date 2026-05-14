@@ -33,13 +33,12 @@ export const aboutHero = {
 export const trustedBySection = {
   title: "Ils m'ont fait confiance",
   items: [
-    "Centre de Formation A",
-    "École Supérieure B",
-    "Studio Créatif C",
-    "Collectif D",
-    "Entreprises sous NDA",
-    "Organisme Partenaire",
-    "Association E",
+    { name: "Notion", logoSrc: "/images/about/logos/notion.svg", alt: "Logo Notion" },
+    { name: "Docaposte", logoSrc: "/images/about/logos/docaposte.svg", alt: "Logo Docaposte" },
+    { name: "Groupama", logoSrc: "/images/about/logos/groupama.svg", alt: "Logo Groupama" },
+    { name: "Skillco", logoSrc: "/images/about/logos/skillco.svg", alt: "Logo Skillco" },
+    { name: "Le Village by CA", logoSrc: "/images/about/logos/le-village-by-ca.svg", alt: "Logo Le Village by CA" },
+    { name: "Yadulink", logoSrc: "/images/about/logos/yadulink.svg", alt: "Logo Yadulink" },
   ],
 };
 
@@ -119,12 +118,11 @@ export const aboutIcebreakersSection = {
 
 export const aboutLearnersSection = {
   learners: [
-    { id: 1, initials: "ML", bg: "bg-peach", delay: 0 },
-    { id: 2, initials: "JD", bg: "bg-sage", delay: 0.1 },
-    { id: 3, initials: "AK", bg: "bg-lavender", delay: 0.2 },
-    { id: 4, initials: "PR", bg: "bg-honey", delay: 0.3 },
-    { id: 5, initials: "SO", bg: "bg-peach", delay: 0.4 },
-    { id: 6, initials: "EB", bg: "bg-sage", delay: 0.5 },
+    { id: 1, name: "Ann Baudoin", initials: "AB", imageSrc: "/images/about/learners/ann-baudoin.webp", alt: "Portrait d’Ann Baudoin", bg: "bg-peach", delay: 0 },
+    { id: 2, name: "Cécile Jorus", initials: "CJ", imageSrc: "/images/about/learners/cecile-jorus.webp", alt: "Portrait de Cécile Jorus", bg: "bg-sage", delay: 0.1 },
+    { id: 3, name: "Delphine Deschamp", initials: "DD", imageSrc: "/images/about/learners/delphine-deschamp.webp", alt: "Portrait de Delphine Deschamp", bg: "bg-lavender", delay: 0.2 },
+    { id: 4, name: "Joëlle Hoarau", initials: "JH", imageSrc: "/images/about/learners/joelle-hoarau.webp", alt: "Portrait de Joëlle Hoarau", bg: "bg-honey", delay: 0.3 },
+    { id: 5, name: "Judith Azkienazy", initials: "JA", imageSrc: "/images/about/learners/judith-azkienazy.webp", alt: "Portrait de Judith Azkienazy", bg: "bg-peach", delay: 0.4 },
   ],
   extraCount: "+100",
   title: "Celles et ceux que j’accompagne",

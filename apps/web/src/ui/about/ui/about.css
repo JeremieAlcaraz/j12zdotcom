@@ -50,6 +50,10 @@
   }
 }
 
+.about-brand-logo {
+  filter: grayscale(1);
+}
+
 :root[data-theme='night'] .about-page,
 [data-theme='night'] .about-page,
 :root[data-theme='douceurDark'] .about-page,
@@ -86,4 +90,9 @@
   .bg-white\/40 { background-color: rgba(29, 35, 50, 0.56) !important; }
   .bg-white\/10 { background-color: rgba(255, 255, 255, 0.08) !important; }
   .border-white\/80 { border-color: rgba(255, 255, 255, 0.16) !important; }
+
+  .about-brand-logo {
+    filter: grayscale(1) invert(1);
+    opacity: 0.72;
+  }
 }

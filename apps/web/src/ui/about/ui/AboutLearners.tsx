@@ -21,9 +21,20 @@ export function AboutLearners() {
                 rotate: 5,
                 transition: { duration: 0.2 } 
               }}
-              className={`w-16 h-16 md:w-20 md:h-20 rounded-full ${learner.bg} border-[6px] border-cream flex items-center justify-center text-ink/70 font-bold md:text-xl relative z-10 shadow-xl shadow-ink/5 cursor-pointer select-none`}
+              className={`w-16 h-16 md:w-20 md:h-20 rounded-full ${learner.bg} border-[6px] border-cream flex items-center justify-center text-ink/70 font-bold md:text-xl relative z-10 shadow-xl shadow-ink/5 cursor-pointer select-none overflow-hidden`}
+              title={learner.name}
             >
-              {learner.initials}
+              {learner.imageSrc ? (
+                <img
+                  src={learner.imageSrc}
+                  alt={learner.alt}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                learner.initials
+              )}
             </motion.div>
           ))}
           <motion.div
