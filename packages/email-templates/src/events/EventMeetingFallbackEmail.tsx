@@ -29,7 +29,7 @@ export function EventMeetingFallbackEmail({
       </Section>
       {eventMeetingUrl ? <Button href={eventMeetingUrl} style={styles.primaryButton}>Rejoindre la visio →</Button> : null}
       {eventUrl ? <Text style={styles.body}>🔗 Page événement : <a href={eventUrl} style={styles.link}>{eventUrl}</a></Text> : null}
-      <Text style={styles.signature}>À tout de suite,<br /><strong>L'équipe j12z</strong></Text>
+      <Text style={styles.signature}>À tout de suite,<br /><strong>Jérémie</strong></Text>
     </EventEmailLayout>
   )
 }

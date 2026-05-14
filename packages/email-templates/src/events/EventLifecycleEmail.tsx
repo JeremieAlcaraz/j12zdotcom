@@ -74,7 +74,7 @@ export function EventLifecycleEmail({ definition, context }: { definition: Event
         </Section>
       ) : null}
 
-      <Text style={styles.signature}>{definition.closing}<br /><strong>L'équipe j12z</strong></Text>
+      <Text style={styles.signature}>{definition.closing}<br /><strong>Jérémie</strong></Text>
     </EventEmailLayout>
   )
 }

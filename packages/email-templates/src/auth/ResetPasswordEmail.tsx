@@ -13,7 +13,7 @@ export function ResetPasswordEmail({ userName, resetUrl }: ResetPasswordEmailDat
       <Text style={styles.body}>Vous avez demandé à réinitialiser votre mot de passe.</Text>
       <Button href={resetUrl} style={styles.button}>Réinitialiser mon mot de passe →</Button>
       <Text style={styles.muted}>Ce lien est valable 1 heure. Si vous n'avez pas fait cette demande, ignorez cet email.</Text>
-      <Text style={styles.signature}>L'équipe j12z</Text>
+      <Text style={styles.signature}>Jérémie</Text>
     </BaseEmail>
   )
 }

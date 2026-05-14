@@ -81,7 +81,7 @@ export function createEventRenderContext({
       endAt: endAt && !Number.isNaN(endAt.getTime()) ? endAt : null,
       timezone: "Europe/Paris",
       organizerEmail: process.env.EMAIL_FROM ?? null,
-      organizerName: "j12z",
+      organizerName: "Jérémie",
       attendeeEmail: to,
       attendeeName: userName || "Participant",
     }
