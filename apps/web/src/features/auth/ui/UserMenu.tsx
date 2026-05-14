@@ -18,6 +18,7 @@ import { useState, useRef, useEffect } from 'react'
 import { ChevronDown, Heart, LogOut, Settings, User as UserIcon, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import type { UserProfile, MenuItem } from '@jeremie/shared'
+import { useRedeemCoins, type WalletDto } from '@features/gamification'
 
 interface UserMenuProps {
   user: UserProfile
@@ -26,10 +27,11 @@ interface UserMenuProps {
   onMenuItemClick?: (item: MenuItem) => void
   subtitle?: string
   className?: string
+  wallet?: WalletDto | null
   coinBalance?: number | null
   freeTicketBalance?: number | null
   paidTicketBalance?: number | null
-  onRedeem?: (wallet: { coinBalance: number; freeBalance: number; paidBalance: number }) => void
+  onRedeem?: (wallet: WalletDto) => void
 }
 
 // Composant interne : DropdownMenuItem
@@ -88,6 +90,7 @@ export default function UserMenu({
   onMenuItemClick,
   subtitle = 'Pro Member',
   className = '',
+  wallet,
   coinBalance,
   freeTicketBalance,
   paidTicketBalance,
@@ -95,8 +98,22 @@ export default function UserMenu({
 }: UserMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isRedeemConfirmOpen, setIsRedeemConfirmOpen] = useState(false)
-  const [isRedeeming, setIsRedeeming] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+  const displayedCoinBalance = wallet?.coinBalance ?? coinBalance
+  const displayedFreeTicketBalance = wallet?.freeBalance ?? freeTicketBalance
+  const displayedPaidTicketBalance = wallet?.paidBalance ?? paidTicketBalance
+  const coinsPerTicket = wallet?.coinsPerTicket
+  const canRedeemTicket = Boolean(onRedeem && wallet?.canRedeemTicket)
+  const redeemCoins = useRedeemCoins({
+    onSuccess: nextWallet => {
+      toast.success(`✨ 1 ticket gagné ! Tu as échangé ${nextWallet.coinsPerTicket} Love Coins.`)
+      onRedeem?.(nextWallet)
+    },
+    onError: message => {
+      toast.error(message || "Échec de l'échange")
+    },
+  })
+  const isRedeeming = redeemCoins.isRedeeming
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -133,38 +150,8 @@ export default function UserMenu({
   const toggleMenu = () => setIsOpen(!isOpen)
 
   const executeRedeem = async () => {
-    setIsRedeeming(true)
-    try {
-      const res = await fetch('/api/me/coins/redeem', {
-        method: 'POST',
-        credentials: 'include',
-      })
-      const data = (await res.json()) as {
-        success: boolean
-        data?: { coinBalance?: number; freeBalance?: number; paidBalance?: number }
-        error?: string
-      }
-      if (
-        data.success &&
-        data.data?.coinBalance !== undefined &&
-        data.data?.freeBalance !== undefined &&
-        data.data?.paidBalance !== undefined
-      ) {
-        toast.success('✨ 1 ticket gagné ! Tu as échangé 100 Love Coins.')
-        onRedeem?.({
-          coinBalance: data.data.coinBalance,
-          freeBalance: data.data.freeBalance,
-          paidBalance: data.data.paidBalance,
-        })
-      } else {
-        toast.error(data.error ?? "Échec de l'échange")
-      }
-    } catch {
-      toast.error("Erreur lors de l'échange")
-    } finally {
-      setIsRedeeming(false)
-      setIsRedeemConfirmOpen(false)
-    }
+    await redeemCoins.redeem()
+    setIsRedeemConfirmOpen(false)
   }
 
   // Menu items par défaut si non fournis
@@ -231,31 +218,31 @@ export default function UserMenu({
             <span className="text-base-content/50 text-[10px] font-medium">{subtitle}</span>
           </div>
 
-          {freeTicketBalance !== null &&
-          freeTicketBalance !== undefined &&
-          paidTicketBalance !== null &&
-          paidTicketBalance !== undefined &&
-          coinBalance !== null &&
-          coinBalance !== undefined ? (
+          {displayedFreeTicketBalance !== null &&
+          displayedFreeTicketBalance !== undefined &&
+          displayedPaidTicketBalance !== null &&
+          displayedPaidTicketBalance !== undefined &&
+          displayedCoinBalance !== null &&
+          displayedCoinBalance !== undefined ? (
             <div className="ml-1 origin-right scale-[0.69] text-[7px] font-semibold leading-none text-base-content/60">
               <div className="grid grid-cols-3 items-center gap-x-0 gap-y-0">
                 <span className="inline-flex h-3 w-3 items-center justify-center">
                   <img src="/ticket-free.svg" alt="Ticket gratuit" className="h-3 w-3" />
                 </span>
                 <span className="inline-flex w-2 items-center justify-end">x</span>
-                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{freeTicketBalance}</span>
+                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{displayedFreeTicketBalance}</span>
 
                 <span className="inline-flex h-3 w-3 items-center justify-center">
                   <img src="/ticket-paid.svg" alt="Ticket payant" className="h-3 w-3" />
                 </span>
                 <span className="inline-flex w-2 items-center justify-end">x</span>
-                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{paidTicketBalance}</span>
+                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{displayedPaidTicketBalance}</span>
 
                 <span className="inline-flex h-3 w-3 items-center justify-center">
                   <img src="/love-coin.svg" alt="Love coin" className="h-3 w-3" />
                 </span>
                 <span className="inline-flex w-2 items-center justify-end">x</span>
-                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{coinBalance}</span>
+                <span className="inline-flex w-3.5 items-center justify-end tabular-nums">{displayedCoinBalance}</span>
               </div>
             </div>
           ) : null}
@@ -301,13 +288,13 @@ export default function UserMenu({
             />
           ))}
 
-          {onRedeem && coinBalance !== null && coinBalance !== undefined && coinBalance >= 100 && (
+          {canRedeemTicket && coinsPerTicket !== undefined && (
             <>
               <div className="bg-base-300 mx-1.5 my-0.5 h-px" />
               <DropdownMenuItem
                 label={
                   <span className="flex items-center gap-1.5">
-                    <span>Échanger 100</span>
+                    <span>Échanger {coinsPerTicket}</span>
                     <img src="/love-coin.svg" alt="Love coin" className="h-4 w-4" />
                     <span>contre</span>
                     <img src="/ticket-paid.svg" alt="Ticket payant" className="h-4 w-4" />
@@ -349,7 +336,7 @@ export default function UserMenu({
           <div className="relative w-[min(92vw,420px)] rounded-2xl border border-base-300/70 bg-base-100 p-5 shadow-2xl">
             <h3 className="text-base font-bold text-base-content">Confirmer l'échange ?</h3>
             <p className="mt-2 text-sm text-base-content/70">
-              Tu vas échanger <strong>100 Love Coins</strong> contre <strong>1 ticket événement</strong>.
+              Tu vas échanger <strong>{coinsPerTicket} Love Coins</strong> contre <strong>1 ticket événement</strong>.
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button

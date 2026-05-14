@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import type { MenuItem, UserProfile } from '@jeremie/shared'
+import { useWallet } from '@features/gamification'
 import { authClient } from '@/lib/auth-client'
 import UserMenu from './UserMenu'
 import { resolveAuthAvatarUrl } from './avatar.utils'
@@ -22,19 +23,14 @@ function mapSessionUserToProfile(sessionUser: Record<string, unknown>): UserProf
 
 export default function AuthPillUserMenu() {
   const [user, setUser] = useState<UserProfile | null>(null)
-  const [coinBalance, setCoinBalance] = useState<number | null>(null)
-  const [freeTicketBalance, setFreeTicketBalance] = useState<number | null>(null)
-  const [paidTicketBalance, setPaidTicketBalance] = useState<number | null>(null)
+  const { wallet, setWallet } = useWallet()
 
   useEffect(() => {
     let mounted = true
 
     async function loadUserState() {
       try {
-        const [sessionResult, walletResponse] = await Promise.all([
-          authClient.getSession(),
-          fetch('/api/me/wallet', { credentials: 'include' }).catch(() => null),
-        ])
+        const sessionResult = await authClient.getSession()
 
         const payload =
           sessionResult && typeof sessionResult === 'object' && 'data' in sessionResult
@@ -48,19 +44,6 @@ export default function AuthPillUserMenu() {
         }
 
         setUser(mapSessionUserToProfile(sessionUser))
-
-        if (walletResponse?.ok) {
-          const walletData = (await walletResponse.json()) as {
-            data?: { coinBalance?: number; freeBalance?: number; paidBalance?: number }
-          }
-          if (mounted) {
-            const freeBalance = walletData?.data?.freeBalance ?? 0
-            const paidBalance = walletData?.data?.paidBalance ?? 0
-            setCoinBalance(walletData?.data?.coinBalance ?? null)
-            setFreeTicketBalance(freeBalance)
-            setPaidTicketBalance(paidBalance)
-          }
-        }
       } catch {
         if (mounted) {
           setUser(null)
@@ -88,9 +71,7 @@ export default function AuthPillUserMenu() {
   return (
     <UserMenu
       user={user}
-      coinBalance={coinBalance}
-      freeTicketBalance={freeTicketBalance}
-      paidTicketBalance={paidTicketBalance}
+      wallet={wallet}
       menuItems={menuItems}
       subtitle={user.email}
       onMenuItemClick={item => {
@@ -105,11 +86,7 @@ export default function AuthPillUserMenu() {
         if (result?.error) return
         window.location.reload()
       }}
-      onRedeem={wallet => {
-        setCoinBalance(wallet.coinBalance)
-        setFreeTicketBalance(wallet.freeBalance)
-        setPaidTicketBalance(wallet.paidBalance)
-      }}
+      onRedeem={setWallet}
     />
   )
 }
