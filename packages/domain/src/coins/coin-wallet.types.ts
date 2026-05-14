@@ -1,4 +1,5 @@
 import type { GamificationReason } from "../gamification"
+import type { TicketWallet } from "../ticket"
 
 export type CoinTransactionType = "credit" | "debit"
 export type CoinTransactionReason = GamificationReason
@@ -38,6 +39,17 @@ export interface DebitCoinsInput {
   reason: CoinTransactionReason
 }
 
+export interface RedeemCoinsForPaidTicketInput {
+  userId: string
+  coinsPerTicket: number
+  reason: CoinTransactionReason
+}
+
+export interface RedeemCoinsForPaidTicketResult {
+  coinWallet: CoinWallet
+  ticketWallet: TicketWallet
+}
+
 export interface CoinWalletRepository {
   /** Returns the wallet, creating it with balance=0 if it doesn't exist. */
   getOrCreate(userId: string): Promise<CoinWallet>
@@ -52,6 +64,11 @@ export interface CoinWalletRepository {
    * Throws if the current balance is insufficient.
    */
   debit(input: DebitCoinsInput): Promise<CoinWallet>
+  /**
+   * Atomically debits coins and credits paid tickets in one DB transaction.
+   * Throws if the current coin balance is insufficient or either wallet is missing.
+   */
+  redeemForPaidTicket(input: RedeemCoinsForPaidTicketInput): Promise<RedeemCoinsForPaidTicketResult>
   /** Returns all ledger entries for a user in ascending chronological order. */
   getLedger(userId: string): Promise<LoveCoinLedgerEntry[]>
   /**

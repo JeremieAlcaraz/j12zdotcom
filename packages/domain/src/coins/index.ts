@@ -5,5 +5,7 @@ export type {
   CoinTransactionReason,
   CreditCoinsInput,
   DebitCoinsInput,
+  RedeemCoinsForPaidTicketInput,
+  RedeemCoinsForPaidTicketResult,
   CoinWalletRepository,
 } from "./coin-wallet.types"
