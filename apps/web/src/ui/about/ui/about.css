@@ -81,6 +81,7 @@
   .bg-ink\/10 { background-color: color-mix(in oklab, var(--color-ink) 18%, transparent) !important; }
 
   .bg-white { background-color: rgba(27, 33, 47, 0.9) !important; }
+  .bg-white\/70 { background-color: rgba(30, 36, 52, 0.78) !important; }
   .bg-white\/60 { background-color: rgba(30, 36, 52, 0.68) !important; }
   .bg-white\/40 { background-color: rgba(29, 35, 50, 0.56) !important; }
   .bg-white\/10 { background-color: rgba(255, 255, 255, 0.08) !important; }

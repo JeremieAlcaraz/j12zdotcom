@@ -64,14 +64,18 @@ export function AboutPhilosophy() {
             {/* Background decorative frame */}
             <div className="absolute -inset-4 border border-ink/5 rounded-[3rem] -rotate-3 pointer-events-none" />
             
-            <div className="aspect-square rounded-[2.5rem] bg-white p-6 shadow-2xl shadow-ink/5 border border-ink/5 flex flex-col items-center justify-center relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-tr from-sage/10 to-lavender/5 opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+            <div className="aspect-square rounded-[2.5rem] bg-white p-6 shadow-2xl shadow-ink/5 border border-ink/5 relative overflow-hidden group">
+              <img
+                src={aboutPhilosophy.visual.src}
+                alt={aboutPhilosophy.visual.alt}
+                className="absolute inset-0 h-full w-full object-cover object-center"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-sage/10 via-transparent to-lavender/5 opacity-60 group-hover:opacity-35 transition-opacity duration-700" aria-hidden="true" />
               
-              <div className="text-center space-y-4 relative z-10 p-10 rounded-[2rem] bg-white/60 backdrop-blur-md border border-white/80 shadow-sm max-w-sm">
-                <div className="w-16 h-16 bg-sage/40 rounded-full mx-auto flex items-center justify-center text-ink/40 mb-2">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h.01"/><path d="M7 10v4a5 5 0 0 1 10 0v-4"/><path d="M12 4v2"/><path d="M18 7l-1 1"/><path d="M6 7l1 1"/></svg>
-                </div>
-                <p className="text-xs font-bold text-ink/30 uppercase tracking-[0.2em]">{aboutPhilosophy.visual.label}</p>
+              <div className="absolute bottom-6 left-6 right-6 z-10 space-y-2 rounded-[2rem] bg-white/70 p-6 backdrop-blur-md border border-white/80 shadow-sm">
+                <p className="text-xs font-bold text-ink/40 uppercase tracking-[0.2em]">{aboutPhilosophy.visual.label}</p>
                 <p className="text-lg text-ink/70 font-serif italic leading-snug">
                   {aboutPhilosophy.visual.description}
                 </p>
