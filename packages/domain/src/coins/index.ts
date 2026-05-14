@@ -3,6 +3,7 @@ export type {
   LoveCoinLedgerEntry,
   CoinTransactionType,
   CoinTransactionReason,
+  CoinTransactionMetadata,
   CreditCoinsInput,
   DebitCoinsInput,
   RedeemCoinsForPaidTicketInput,

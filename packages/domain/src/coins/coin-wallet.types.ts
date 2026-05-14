@@ -3,6 +3,7 @@ import type { TicketWallet } from "../ticket"
 
 export type CoinTransactionType = "credit" | "debit"
 export type CoinTransactionReason = GamificationReason
+export type CoinTransactionMetadata = Record<string, unknown>
 
 export interface CoinWallet {
   id: string
@@ -22,6 +23,8 @@ export interface LoveCoinLedgerEntry {
   idempotencyKey: string | null
   /** Balance snapshot at the time of this transaction. */
   balanceAfter: number
+  /** Optional business source details for audit/support/analytics. */
+  metadata: CoinTransactionMetadata
   createdAt: Date
 }
 
@@ -31,18 +34,24 @@ export interface CreditCoinsInput {
   reason: CoinTransactionReason
   /** Optional idempotency key. If a ledger entry with this key already exists for this user, the operation is a no-op. */
   idempotencyKey?: string
+  /** Optional business source details for audit/support/analytics. */
+  metadata?: CoinTransactionMetadata
 }
 
 export interface DebitCoinsInput {
   userId: string
   amount: number
   reason: CoinTransactionReason
+  /** Optional business source details for audit/support/analytics. */
+  metadata?: CoinTransactionMetadata
 }
 
 export interface RedeemCoinsForPaidTicketInput {
   userId: string
   coinsPerTicket: number
   reason: CoinTransactionReason
+  /** Optional business source details for audit/support/analytics. */
+  metadata?: CoinTransactionMetadata
 }
 
 export interface RedeemCoinsForPaidTicketResult {

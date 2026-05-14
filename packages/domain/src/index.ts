@@ -80,7 +80,7 @@ export type {
 
 
 // Coins domain (Love Coins wallet + ledger)
-export type { CoinWallet, LoveCoinLedgerEntry, CoinTransactionType, CoinTransactionReason, CreditCoinsInput, DebitCoinsInput, RedeemCoinsForPaidTicketInput, RedeemCoinsForPaidTicketResult, CoinWalletRepository } from "./coins"
+export type { CoinWallet, LoveCoinLedgerEntry, CoinTransactionType, CoinTransactionReason, CoinTransactionMetadata, CreditCoinsInput, DebitCoinsInput, RedeemCoinsForPaidTicketInput, RedeemCoinsForPaidTicketResult, CoinWalletRepository } from "./coins"
 
 // Gamification domain (Love Coins rules + ticket policies)
 export {
