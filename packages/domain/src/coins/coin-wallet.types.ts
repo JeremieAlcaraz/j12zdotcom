@@ -1,4 +1,7 @@
+import type { GamificationReason } from "../gamification"
+
 export type CoinTransactionType = "credit" | "debit"
+export type CoinTransactionReason = GamificationReason
 
 export interface CoinWallet {
   id: string
@@ -13,7 +16,7 @@ export interface LoveCoinLedgerEntry {
   userId: string
   type: CoinTransactionType
   amount: number
-  reason: string
+  reason: CoinTransactionReason
   /** Deterministic key supplied by the caller to prevent double-crediting on retry. */
   idempotencyKey: string | null
   /** Balance snapshot at the time of this transaction. */
@@ -24,7 +27,7 @@ export interface LoveCoinLedgerEntry {
 export interface CreditCoinsInput {
   userId: string
   amount: number
-  reason: string
+  reason: CoinTransactionReason
   /** Optional idempotency key. If a ledger entry with this key already exists for this user, the operation is a no-op. */
   idempotencyKey?: string
 }
@@ -32,7 +35,7 @@ export interface CreditCoinsInput {
 export interface DebitCoinsInput {
   userId: string
   amount: number
-  reason: string
+  reason: CoinTransactionReason
 }
 
 export interface CoinWalletRepository {
@@ -55,5 +58,5 @@ export interface CoinWalletRepository {
    * Counts ledger entries of type 'credit' for a user with a specific reason
    * created after `since`. Used for rate/cap enforcement (e.g. weekly caps).
    */
-  countRecentCredits(userId: string, reason: string, since: Date): Promise<number>
+  countRecentCredits(userId: string, reason: CoinTransactionReason, since: Date): Promise<number>
 }
