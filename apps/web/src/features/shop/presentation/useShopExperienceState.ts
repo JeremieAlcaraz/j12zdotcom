@@ -31,11 +31,26 @@ export const useShopExperienceState = ({
       update()
       return
     }
-    ;(
-      document as Document & {
-        startViewTransition: (callback: () => void) => unknown
-      }
-    ).startViewTransition(update)
+    try {
+      const transition = (
+        document as Document & {
+          startViewTransition: (callback: () => void) => {
+            ready?: Promise<unknown>
+            updateCallbackDone?: Promise<unknown>
+            finished?: Promise<unknown>
+          }
+        }
+      ).startViewTransition(update)
+
+      // Browser view transitions can be aborted by rapid navigation or an
+      // invalid document state. Those aborts are cosmetic; keep them from
+      // surfacing as uncaught promise rejections in the console.
+      transition.ready?.catch(() => undefined)
+      transition.updateCallbackDone?.catch(() => undefined)
+      transition.finished?.catch(() => undefined)
+    } catch {
+      update()
+    }
   }, [])
 
   useEffect(() => {

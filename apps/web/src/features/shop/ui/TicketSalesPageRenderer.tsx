@@ -37,14 +37,18 @@ const TicketCtaButton = ({ cta, product, tone = 'primary' }: { cta: ProductPageC
     const loadWallet = async () => {
       setWalletStatus('loading')
       try {
-        const res = await fetch('/api/me/wallet', { credentials: 'include' })
-        if (res.status === 401) {
+        const sessionRes = await fetch('/api/auth/get-session', { credentials: 'include' })
+        const sessionJson = await sessionRes.json().catch(() => null)
+        if (!sessionRes.ok) throw new Error('session_failed')
+        if (!sessionJson?.user) {
           if (isMounted) {
             setWalletStatus('unauth')
             setCoinBalance(null)
           }
           return
         }
+
+        const res = await fetch('/api/me/wallet', { credentials: 'include' })
         const json = await res.json().catch(() => ({}))
         if (!res.ok) throw new Error(json?.error ?? 'wallet_failed')
 

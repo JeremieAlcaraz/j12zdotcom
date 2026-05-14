@@ -46,6 +46,7 @@ export function FaqAccordionIsland({
       {schema ? (
         <script
           type="application/ld+json"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ) : null}
