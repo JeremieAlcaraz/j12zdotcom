@@ -3,11 +3,6 @@ import BaseLayout from '@/layouts/Base.astro'
 import AboutPage from '@/ui/about/ui/AboutPage'
 import '@/ui/about/ui/about.css'
 
-// Keep /about dev-only until final branded photos are integrated and validated.
-// Publication is intentionally the last epic step: #595.
-if (import.meta.env.PROD) {
-  return Astro.redirect('/', 302)
-}
 ---
 
 <BaseLayout title="Qui suis-je ? – Mon Site" contentWidth="full">
