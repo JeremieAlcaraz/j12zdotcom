@@ -28,6 +28,8 @@ export function AboutLearners() {
                 <img
                   src={learner.imageSrc}
                   alt={learner.alt}
+                  width={128}
+                  height={128}
                   className="h-full w-full object-cover"
                   loading="lazy"
                   decoding="async"

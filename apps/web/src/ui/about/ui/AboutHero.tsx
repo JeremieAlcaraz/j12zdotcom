@@ -63,6 +63,8 @@ export function AboutHero() {
             <img
               src={aboutHero.portrait.src}
               alt={aboutHero.portrait.alt}
+              width={1122}
+              height={1402}
               className="absolute inset-0 h-full w-full object-cover object-center"
               loading="eager"
               decoding="async"

@@ -68,6 +68,8 @@ export function AboutPhilosophy() {
               <img
                 src={aboutPhilosophy.visual.src}
                 alt={aboutPhilosophy.visual.alt}
+                width={1254}
+                height={1254}
                 className="absolute inset-0 h-full w-full object-cover object-center"
                 loading="lazy"
                 decoding="async"
