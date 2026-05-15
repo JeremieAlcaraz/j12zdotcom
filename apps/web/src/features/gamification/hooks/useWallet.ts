@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { fetchWallet } from '../api/wallet'
 import { GamificationApiError, type WalletDto, type WalletLoadStatus } from '../model/types'
+import { WALLET_UPDATED_EVENT } from './useRedeemCoins'
 
 type UseWalletOptions = {
   autoLoad?: boolean
@@ -37,6 +38,21 @@ export function useWallet(options: UseWalletOptions = {}): UseWalletResult {
       setError(message)
       setStatus(cause instanceof GamificationApiError && cause.status === 401 ? 'unauth' : 'error')
       return null
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleWalletUpdated = (event: Event) => {
+      const nextWallet = (event as CustomEvent<WalletDto>).detail
+      if (!nextWallet) return
+      setWallet(nextWallet)
+      setStatus('ready')
+      setError(null)
+    }
+
+    window.addEventListener(WALLET_UPDATED_EVENT, handleWalletUpdated)
+    return () => {
+      window.removeEventListener(WALLET_UPDATED_EVENT, handleWalletUpdated)
     }
   }, [])
 

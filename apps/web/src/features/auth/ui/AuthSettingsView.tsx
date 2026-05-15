@@ -10,6 +10,7 @@ import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
 import { authViewLocalization } from './auth-ui.localization'
 import { authSettingsCardsClassNames } from './auth-ui.theme'
+import { useWallet } from '@features/gamification'
 import { authClient } from '@/lib/auth-client'
 import { buildAuthAvatarSeed, buildAuthAvatarUrl, resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthSettingsViewProps } from './auth-ui.types'
@@ -135,7 +136,7 @@ export default function AuthSettingsView({
   fallback,
   withProvider = true,
 }: AuthSettingsViewProps) {
-  const [wallet, setWallet] = useState<{ freeBalance: number; paidBalance: number; coinBalance: number } | null>(null)
+  const { wallet } = useWallet()
   const [profile, setProfile] = useState<{ name: string; email: string; image?: string; avatarUrl?: string; id?: string } | null>(null)
 
   const freeTicketExpiryLabel = (() => {
@@ -175,20 +176,9 @@ export default function AuthSettingsView({
 
     async function loadState() {
       try {
-        const res = await fetch('/api/me/wallet', { credentials: 'include' })
-        if (res.ok && mounted) {
-          const payload = (await res.json()) as {
-            data?: { freeBalance?: number; paidBalance?: number; coinBalance?: number }
-          }
-          setWallet({
-            freeBalance: payload?.data?.freeBalance ?? 0,
-            paidBalance: payload?.data?.paidBalance ?? 0,
-            coinBalance: payload?.data?.coinBalance ?? 0,
-          })
-        }
         if (mounted) await loadSessionProfile()
       } catch {
-        if (mounted) setWallet(null)
+        if (mounted) setProfile(null)
       }
     }
 

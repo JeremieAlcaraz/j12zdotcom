@@ -3,6 +3,13 @@ import { useCallback, useState } from 'react'
 import { redeemCoinsForTicket } from '../api/wallet'
 import { GamificationApiError, type WalletDto } from '../model/types'
 
+export const WALLET_UPDATED_EVENT = 'gamification:wallet-updated'
+
+export function notifyWalletUpdated(wallet: WalletDto) {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new CustomEvent<WalletDto>(WALLET_UPDATED_EVENT, { detail: wallet }))
+}
+
 export type RedeemCoinsStatus = 'idle' | 'loading' | 'success' | 'unauth' | 'error'
 
 type UseRedeemCoinsOptions = {
@@ -33,6 +40,7 @@ export function useRedeemCoins(options: UseRedeemCoinsOptions = {}): UseRedeemCo
       const nextWallet = await redeemCoinsForTicket()
       setWallet(nextWallet)
       setStatus('success')
+      notifyWalletUpdated(nextWallet)
       onSuccess?.(nextWallet)
       return nextWallet
     } catch (cause) {
