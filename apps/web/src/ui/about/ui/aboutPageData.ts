@@ -1,5 +1,3 @@
-import { Coffee, Anchor, NotebookPen, Map, Smile } from "lucide-react";
-
 export const aboutHero = {
   eyebrow: "Jérémie Alcaraz",
   role: "Formateur & Créateur",
@@ -82,35 +80,35 @@ export const aboutIcebreakersSection = {
       id: 1,
       text: "J’ai longtemps créé des dossiers, des sous-dossiers et des conventions parfaites… avant de tout ranger dans “Archive” ou “À trier”.",
       color: "bg-peach",
-      icon: NotebookPen,
+      iconName: "notebook" as const,
       span: "col-span-1 md:col-span-2",
     },
     {
       id: 2,
       text: "J’ai l’air calme, mais dans ma tête il y a parfois un petit comité de chats qui court à 200 km/h.",
       color: "bg-sage",
-      icon: Anchor,
+      iconName: "anchor" as const,
       span: "col-span-1",
     },
     {
       id: 3,
       text: "Je ne crois plus au système parfait. Je préfère les rituels vivants, ceux qu’on ajuste avec son énergie du moment.",
       color: "bg-lavender",
-      icon: Coffee,
+      iconName: "coffee" as const,
       span: "col-span-1",
     },
     {
       id: 4,
       text: "J’aime profondément les gens. J’aime aussi disparaître un peu, le temps de recharger mes batteries en silence.",
       color: "bg-cream border border-ink/10",
-      icon: Smile,
+      iconName: "smile" as const,
       span: "col-span-1 md:col-span-2",
     },
     {
       id: 5,
       text: "Je voyage souvent : entre les idées, les outils, les villes, les musiques… et quelques mondes intérieurs difficiles à cartographier.",
       color: "bg-honey/40",
-      icon: Map,
+      iconName: "map" as const,
       span: "col-span-1 md:col-span-3",
     },
   ],

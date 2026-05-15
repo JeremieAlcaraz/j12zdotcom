@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import AboutPage from '@/ui/about/ui/AboutPage'
+import AboutPage from '@/ui/about/ui/AboutPage.astro'
 import '@/ui/about/ui/about.css'
 ---
 
 <BaseLayout title="Qui suis-je ? – Mon Site" contentWidth="full">
-  <!-- Server-render the full About page and defer hydration until the browser is idle; reduced-motion is handled in AboutPage. -->
-  <AboutPage slot="hero" client:idle />
+  <!-- About is rendered as static Astro/HTML/CSS so the page no longer hydrates one large React island. -->
+  <AboutPage slot="hero" />
 </BaseLayout>
