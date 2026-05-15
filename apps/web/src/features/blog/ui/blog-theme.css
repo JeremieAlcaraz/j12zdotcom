@@ -3,9 +3,8 @@
    Scoped to body.blog-page to avoid affecting other pages
 ═══════════════════════════════════════════════════════════════ */
 
-/* ── Tokens: afternoon (default) ───────────────────────────── */
-:root,
-[data-theme='afternoon'] {
+/* ── Tokens: default ───────────────────────────────────────── */
+:root {
   --blog-card-bg: #ffffff;
   --blog-card-bg-subtle: #FAF9F7;
   --blog-card-border: #F0ECEB;

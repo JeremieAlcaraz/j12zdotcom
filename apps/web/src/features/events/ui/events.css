@@ -21,8 +21,7 @@
 
 /* ── Theme-aware tokens ─────────────────────────────────────────────────── */
 /* Card background: white in light, base-200 in dark */
-:root,
-[data-theme='afternoon'] {
+:root {
   --event-page-bg: var(--color-base-100);
   --event-card-bg: var(--color-base-white);
   --event-replay-color: var(--ds-primary); /* pink in light */

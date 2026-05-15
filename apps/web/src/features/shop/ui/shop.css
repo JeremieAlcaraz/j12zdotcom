@@ -221,8 +221,7 @@ body:has(.shop-pastel-page) {
 
 /* === Product Card (new design) === */
 
-:root,
-[data-theme='afternoon'] {
+:root {
   /* Fond légèrement teinté = padding autour de l'image visible (comme dark mode) */
   --shop-new-card-bg: color-mix(in srgb, black 6%, var(--color-base-white));
   --shop-new-card-glow: none;
@@ -279,7 +278,6 @@ body:has(.shop-pastel-page) {
 
 /* Border en light mode — outline évite les problèmes de stacking context columns */
 :root .shop-new-card,
-[data-theme='afternoon'] .shop-new-card,
 [data-theme='morning'] .shop-new-card {
   outline: 1.5px solid color-mix(in srgb, black 11%, transparent);
   outline-offset: -1px;

@@ -18,7 +18,7 @@ import '@styles/index.css';
         const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const initialThemeIsDark = savedTheme === 'night' || (!savedTheme && prefersDark);
-        document.documentElement.setAttribute('data-theme', initialThemeIsDark ? 'night' : 'afternoon');
+        document.documentElement.setAttribute('data-theme', initialThemeIsDark ? 'night' : 'morning');
       }
       initTheme();
       document.addEventListener('astro:after-swap', initTheme);

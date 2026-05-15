@@ -48,6 +48,40 @@ const outlineHeadings = hasMarkdownTitle
       ...markdownHeadings.filter(heading => heading.depth === 2),
     ]
 const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
+
+const themeLabels: Record<string, string> = {
+  creativite: 'Créativité',
+  numerique: 'Numérique',
+  'prendre-soin': 'Prendre soin',
+  productivite: 'Productivité',
+  notion: 'Notion',
+  automatisation: 'Automatisation',
+  ai: 'IA',
+  organisation: 'Organisation',
+  freelance: 'Freelance',
+  sante: 'Santé',
+  design: 'Design',
+  systemes: 'Systèmes',
+  lenteur: 'Lenteur',
+  pensee: 'Pensée',
+  rituels: 'Rituels',
+  outils: 'Outils',
+}
+
+function formatArticleDate(date: Date | string | undefined) {
+  if (!date) return ''
+  return new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+const articleThemes = post?.data.themes ?? []
+const articleImageSource = post?.data.heroImage ?? post?.data.image
+const articleImage = articleImageSource && articleImageSource !== '/img_opt/image-placeholder.png'
+  ? articleImageSource
+  : `https://picsum.photos/seed/blog-new-${post?.id ?? 'article'}/1200/800`
+const articleDate = formatArticleDate(post?.data.publishedAt ?? post?.data.date)
+const articleReadingTime = post?.data.readingTime ?? '5 min'
+const articleAuthor = post?.data.author ?? 'Jérémie Alcaraz'
+const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
 ---
 
 <BlogLayout
@@ -62,6 +96,43 @@ const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer
     </aside>
 
     <div class="blog-article-shell__content">
+      <header class="article-standard-header">
+        <div class="article-standard-badges">
+          {articleThemes.slice(0, 2).map((theme, index) => (
+            <span class={`article-standard-badge article-standard-badge--${index % 2 === 0 ? 'salmon' : 'sky'}`}>
+              {themeLabels[theme] ?? theme}
+            </span>
+          ))}
+        </div>
+
+        <div class="article-standard-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+            <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"></path>
+          </svg>
+        </div>
+
+        <h1 class="article-standard-title">{post?.data.title}</h1>
+
+        <div class="article-standard-cover group">
+          <img src={articleImage} alt={post?.data.title ?? ''} loading="eager" decoding="async" />
+        </div>
+
+        <div class="article-standard-byline">
+          <div class="article-standard-author">
+            <img src="https://picsum.photos/100/100?grayscale" alt="" class="article-standard-avatar" />
+            <span>{articleAuthor}</span>
+          </div>
+          <div class="article-standard-meta">
+            <span>{articleDate}</span>
+            <span aria-hidden="true" class="article-standard-dot">•</span>
+            <span>{articleReadingTime} de lecture</span>
+          </div>
+        </div>
+      </header>
+
+      {articleDescription && <p class="article-standard-lead">{articleDescription}</p>}
+
       <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
         {Content && <Content components={components} />}
       </article>
@@ -402,6 +473,166 @@ const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer
     width: 100%;
     max-width: 48rem;
     margin-inline: auto;
+  }
+
+  .article-standard-header {
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+
+  .article-standard-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .article-standard-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.38rem 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .article-standard-badge--salmon {
+    background: var(--blog-salmon-bg);
+    border: 1px solid var(--blog-salmon-border);
+    color: var(--blog-salmon);
+  }
+
+  .article-standard-badge--sky {
+    background: var(--blog-sky-bg);
+    border: 1px solid var(--blog-sky-border);
+    color: var(--blog-sky);
+  }
+
+  .article-standard-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--blog-salmon);
+  }
+
+  .article-standard-icon svg {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .article-standard-title {
+    margin: 0 auto 2rem;
+    max-width: 46rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--blog-text);
+  }
+
+  .article-standard-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-width: 48rem;
+    margin: 0 auto 2.5rem;
+    overflow: hidden;
+    border-radius: clamp(2rem, 4vw, 3rem);
+    box-shadow: 0 24px 60px -12px rgba(14, 46, 78, 0.18);
+  }
+
+  .article-standard-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s ease-in-out;
+  }
+
+  .article-standard-cover:hover img {
+    transform: scale(1.03);
+  }
+
+  .article-standard-byline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--blog-text-light);
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+  }
+
+  .article-standard-author,
+  .article-standard-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .article-standard-author {
+    color: var(--blog-text-muted);
+    font-weight: 700;
+  }
+
+  .article-standard-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--blog-card-bg);
+    object-fit: cover;
+  }
+
+  .article-standard-dot {
+    opacity: 0.45;
+  }
+
+  .article-standard-lead {
+    margin: -1rem auto 3.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--blog-card-border);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.18rem, 2vw, 1.45rem);
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--blog-text-muted);
+  }
+
+  :global(.blog-article-shell__content article > header:first-child) {
+    display: none;
+  }
+
+  :global(.blog-article-shell__content article > .lead:first-child),
+  :global(.blog-article-shell__content article > header:first-child + .lead) {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .article-standard-byline {
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .article-standard-header {
+      margin-bottom: 3rem;
+    }
+
+    .article-standard-title {
+      font-size: clamp(2.15rem, 11vw, 3.1rem);
+    }
+
+    .article-standard-cover {
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+    }
   }
 
   @media (min-width: 1280px) {

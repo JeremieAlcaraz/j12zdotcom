@@ -22,10 +22,10 @@ const { title, description, image, isArticle = false } = Astro.props
     <ClientRouter />
     <script is:inline>
       function initTheme() {
-        const VALID_THEMES = ['morning', 'afternoon', 'night']
+        const VALID_THEMES = ['morning', 'night']
         const saved = localStorage.getItem('theme')
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const theme = VALID_THEMES.includes(saved) ? saved : (prefersDark ? 'night' : 'afternoon')
+        const theme = VALID_THEMES.includes(saved) ? saved : (prefersDark ? 'night' : 'morning')
         document.documentElement.setAttribute('data-theme', theme)
       }
       initTheme()
