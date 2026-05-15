@@ -24,6 +24,7 @@
     "mermaid:article": "node scripts/mermaid-static.mjs article",
     "mermaid:article-check": "node scripts/mermaid-static.mjs article-check",
     "mermaid:precommit": "node scripts/mermaid-static.mjs precommit",
+    "e2e:gamification-wallet-redeem": "bun run e2e/gamification-wallet-redeem.e2e.ts",
     "shop:inventory": "bun run scripts/shop-inventory.ts",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
     "backfill:offers": "bun run scripts/backfill-offer-catalog.ts",
