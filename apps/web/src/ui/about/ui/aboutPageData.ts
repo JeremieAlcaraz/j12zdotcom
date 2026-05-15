@@ -59,7 +59,7 @@ export const aboutPhilosophy = {
   ],
   cta: {
     label: "Comprendre la productivité douce",
-    href: "#",
+    href: "/blog/productivite-douce",
   },
   visual: {
     src: "/images/about/jeremie-manifesto.webp",
