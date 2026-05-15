@@ -164,7 +164,7 @@
         pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-P/oVo2tSwdQcFRMEsYgH4RAryefv4NnXXwKctlH1ZHw=";
 
         # Dépendances PNPM runtime core: peuvent invalider sur changements backend.
-        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-OAX9CWTPBNa+FUevcp1QAkFuLaqFsJ5cVxWz+juZT/s=";
+        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-iUxschFatC5PgkrFwxTZgd6opVBTvmK0f0Q5LyHEkiA=";
 
         # Installation PNPM du site, isolée du code applicatif web. Le premier
         # build peut être lent, mais cette dérivation reste cachée tant que le
