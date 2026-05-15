@@ -27,6 +27,7 @@ function randomJoinHoverMessage() {
   return JOIN_HOVER_MESSAGES[Math.floor(Math.random() * JOIN_HOVER_MESSAGES.length)]
 };
 import { AuthGateProvider, AuthRequiredAction } from '@features/auth'
+import { useWallet as useGamificationWallet } from '@features/gamification'
 import confetti from 'canvas-confetti';
 
 interface EventDetailViewProps {
@@ -183,28 +184,6 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
   return { ...data, isLoading, refetch, optimisticJoin, optimisticUnregister }
 }
 
-interface WalletData {
-  freeBalance: number
-  paidBalance: number
-}
-
-function useWallet(): { wallet: WalletData | null; isLoading: boolean } {
-  const [wallet, setWallet] = useState<WalletData | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    fetch('/api/me/wallet', { credentials: 'include' })
-      .then(res => res.ok ? res.json() : null)
-      .then(json => {
-        if (json?.success) setWallet(json.data)
-      })
-      .catch(() => {})
-      .finally(() => setIsLoading(false))
-  }, [])
-
-  return { wallet, isLoading }
-}
-
 function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle', onJoinSuccess?: () => void, onUnregisterSuccess?: () => void) {
   const [status, setStatus] = useState<JoinStatus>('idle')
   const initialized = React.useRef(false)
@@ -295,7 +274,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     dispatchCatMessage("Cet événement a l'air super ! 🎉", 4000)
   }, []);
 
-  const { wallet, isLoading: walletLoading } = useWallet()
+  const { wallet, isLoading: walletLoading } = useGamificationWallet()
   const hasTicket = wallet !== null && (wallet.freeBalance + wallet.paidBalance) > 0
 
   const isEventPast = event.eventDate
