@@ -14,9 +14,9 @@ export const ticketVioletConfig: ProductPageConfig = {
         microCopy: 'Prix affiché sur cette page = prix checkout Stripe (source DB canonique).',
         ctaPrimary: { label: 'Acheter un Ticket Violet — 25€', action: 'checkout' },
         ctaSecondary: {
-          label: 'Acheter avec 100 Love Coins',
+          label: 'Acheter avec mes Love Coins',
           action: 'redeemCoins',
-          helper: '100 Love Coins = 1 Ticket Violet. Le bouton est actif si ton solde est suffisant.',
+          helper: 'Le bouton est actif si ton solde respecte la règle actuelle.',
         },
       },
       media: {
@@ -46,7 +46,7 @@ export const ticketVioletConfig: ProductPageConfig = {
         items: [
           'Ticket Rose : 1 ticket gratuit mensuel (non cumulable).',
           'Ticket Violet : ticket payant, achetable en boutique.',
-          'Love Coins : 100 coins = 1 Ticket Violet (échange depuis ton wallet).',
+          'Love Coins : échange possible depuis ton wallet selon la règle actuelle.',
         ],
       },
     },
