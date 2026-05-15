@@ -97,26 +97,11 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
 
     <div class="blog-article-shell__content">
       <header class="article-standard-header">
-        <div class="article-standard-badges">
-          {articleThemes.slice(0, 2).map((theme, index) => (
-            <span class={`article-standard-badge article-standard-badge--${index % 2 === 0 ? 'salmon' : 'sky'}`}>
-              {themeLabels[theme] ?? theme}
-            </span>
-          ))}
-        </div>
-
-        <div class="article-standard-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
-            <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"></path>
-          </svg>
-        </div>
-
-        <h1 class="article-standard-title">{post?.data.title}</h1>
-
         <div class="article-standard-cover group">
           <img src={articleImage} alt={post?.data.title ?? ''} loading="eager" decoding="async" />
         </div>
+
+        <h1 class="article-standard-title">{post?.data.title}</h1>
 
         <div class="article-standard-byline">
           <div class="article-standard-author">
@@ -127,13 +112,30 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
             <span>{articleDate}</span>
             <span aria-hidden="true" class="article-standard-dot">•</span>
             <span>{articleReadingTime} de lecture</span>
+            <span class="article-standard-meta-badges" aria-label="Thèmes de l’article">
+              {articleThemes.slice(0, 2).map((theme, index) => (
+                <span class={`article-standard-badge article-standard-badge--${index % 2 === 0 ? 'salmon' : 'sky'}`}>
+                  {themeLabels[theme] ?? theme}
+                </span>
+              ))}
+            </span>
           </div>
         </div>
       </header>
 
-      {articleDescription && <p class="article-standard-lead">{articleDescription}</p>}
+      {articleDescription && (
+        <>
+          <p class="article-standard-lead">{articleDescription}</p>
+          <div class="article-standard-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+              <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"></path>
+            </svg>
+          </div>
+        </>
+      )}
 
-      <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
+      <article lang="fr" class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
         {Content && <Content components={components} />}
       </article>
 
@@ -471,12 +473,12 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
   .blog-article-shell__content {
     min-width: 0;
     width: 100%;
-    max-width: 48rem;
+    max-width: 36rem;
     margin-inline: auto;
   }
 
   .article-standard-header {
-    margin-bottom: 4rem;
+    margin-bottom: 1.9rem;
     text-align: center;
   }
 
@@ -485,16 +487,16 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
+    gap: 0.55rem;
+    margin-bottom: 0.95rem;
   }
 
   .article-standard-badge {
     display: inline-flex;
     align-items: center;
     border-radius: 999px;
-    padding: 0.38rem 0.9rem;
-    font-size: 0.72rem;
+    padding: 0.32rem 0.78rem;
+    font-size: 0.66rem;
     font-weight: 800;
     letter-spacing: 0.11em;
     line-height: 1;
@@ -516,34 +518,36 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
   .article-standard-icon {
     display: flex;
     justify-content: center;
-    margin-bottom: 1rem;
+    margin: 0 0 1.5rem;
     color: var(--blog-salmon);
+    opacity: 0.48;
   }
 
   .article-standard-icon svg {
-    width: 3rem;
-    height: 3rem;
+    width: 2.16rem;
+    height: 2.16rem;
   }
 
   .article-standard-title {
-    margin: 0 auto 2rem;
-    max-width: 46rem;
+    margin: 0 auto 1.55rem;
+    max-width: 42rem;
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-size: clamp(1.66rem, 2.93vw, 2.38rem);
     font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.035em;
+    line-height: 1.12;
+    letter-spacing: -0.032em;
+    text-align: left;
     color: var(--blog-text);
   }
 
   .article-standard-cover {
     position: relative;
-    aspect-ratio: 16 / 9;
-    max-width: 48rem;
-    margin: 0 auto 2.5rem;
+    aspect-ratio: 2.2 / 1;
+    max-width: 44rem;
+    margin: 0 auto 1.35rem;
     overflow: hidden;
-    border-radius: clamp(2rem, 4vw, 3rem);
-    box-shadow: 0 24px 60px -12px rgba(14, 46, 78, 0.18);
+    border-radius: clamp(1.65rem, 3vw, 2.35rem);
+    box-shadow: 0 18px 44px -18px rgba(14, 46, 78, 0.2);
   }
 
   .article-standard-cover img {
@@ -560,30 +564,51 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
   .article-standard-byline {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.55rem;
     color: var(--blog-text-light);
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     letter-spacing: 0.02em;
+    text-align: left;
   }
 
   .article-standard-author,
   .article-standard-meta {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.5rem;
+  }
+
+  .article-standard-meta {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .article-standard-meta-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 0.1rem;
+  }
+
+  .article-standard-meta-badges .article-standard-badge {
+    padding: 0.16rem 0.4rem;
+    font-size: 0.41rem;
+    letter-spacing: 0.08em;
+    font-weight: 800;
   }
 
   .article-standard-author {
     color: var(--blog-text-muted);
+    font-size: 0.92rem;
     font-weight: 700;
   }
 
   .article-standard-avatar {
-    width: 2rem;
-    height: 2rem;
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 999px;
     border: 1.5px solid var(--blog-card-bg);
     object-fit: cover;
@@ -594,14 +619,30 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
   }
 
   .article-standard-lead {
-    margin: -1rem auto 3.5rem;
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--blog-card-border);
+    margin: 0 auto 1.5rem;
+    padding-bottom: 0;
+    border-bottom: 0;
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(1.18rem, 2vw, 1.45rem);
+    font-size: clamp(1.08rem, 1.55vw, 1.25rem);
     font-style: italic;
-    line-height: 1.65;
+    line-height: 1.62;
     color: var(--blog-text-muted);
+  }
+
+  :global(.blog-article-shell__content article > p),
+  :global(.blog-article-shell__content article > li),
+  :global(.blog-article-shell__content article > ul li),
+  :global(.blog-article-shell__content article > ol li) {
+    text-wrap: pretty;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 768px) {
+    :global(.blog-article-shell__content article > p) {
+      text-align: justify;
+      text-align-last: left;
+    }
   }
 
   :global(.blog-article-shell__content article > header:first-child) {
@@ -615,29 +656,55 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
 
   @media (min-width: 640px) {
     .article-standard-byline {
-      flex-direction: row;
-      gap: 1.5rem;
+      gap: 0.45rem;
     }
   }
 
   @media (max-width: 640px) {
     .article-standard-header {
-      margin-bottom: 3rem;
+      margin-bottom: 1.55rem;
+    }
+
+    .article-standard-icon {
+      margin: 0 0 1.35rem;
+    }
+
+    .article-standard-icon svg {
+      width: 1.97rem;
+      height: 1.97rem;
     }
 
     .article-standard-title {
-      font-size: clamp(2.15rem, 11vw, 3.1rem);
+      font-size: clamp(1.34rem, 5.95vw, 1.57rem);
+      line-height: 1.14;
+      margin-bottom: 1.25rem;
+    }
+
+    .article-standard-meta-badges {
+      margin-left: 0;
+    }
+
+    .article-standard-meta-badges .article-standard-badge {
+      padding: 0.15rem 0.36rem;
+      font-size: 0.38rem;
     }
 
     .article-standard-cover {
-      border-radius: 2rem;
-      margin-bottom: 2rem;
+      border-radius: 1.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .article-standard-lead {
+      margin-bottom: 1.35rem;
+      padding-bottom: 0;
+      font-size: clamp(0.95rem, 4.3vw, 1.05rem);
+      line-height: 1.58;
     }
   }
 
   @media (min-width: 1280px) {
     .blog-article-shell {
-      grid-template-columns: minmax(10rem, 14rem) minmax(0, 48rem) minmax(10rem, 14rem);
+      grid-template-columns: minmax(10rem, 14rem) minmax(0, 36rem) minmax(10rem, 14rem);
       align-items: start;
       column-gap: 2.5rem;
     }
