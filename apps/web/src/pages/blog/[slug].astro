@@ -14,6 +14,7 @@ import FabSpeedDial from '@jeremie/ui/molecules/FabSpeedDial.astro'
 import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
+import BlogArticleOutline from '@/features/blog/ui/BlogArticleOutline.astro'
 import { isPublicContent } from '@/content/visibility'
 
 type BlogPost = Awaited<ReturnType<typeof getSinglePage<'articles'>>>[number]
@@ -38,6 +39,14 @@ const { post } = Astro.props as { post: BlogPost }
 
 const rendered = post ? await render(post) : null
 const Content = rendered?.Content
+const markdownHeadings = rendered?.headings.filter(heading => heading.depth === 1 || heading.depth === 2) ?? []
+const hasMarkdownTitle = markdownHeadings.some(heading => heading.depth === 1)
+const outlineHeadings = hasMarkdownTitle
+  ? markdownHeadings
+  : [
+      { depth: 1, slug: 'article-start', text: post?.data.title ?? 'Article' },
+      ...markdownHeadings.filter(heading => heading.depth === 2),
+    ]
 const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
 ---
 
@@ -47,12 +56,18 @@ const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer
   image={post?.data.image}
   isArticle={true}
 >
-  <main class="mx-auto max-w-3xl px-6 pb-20 pt-[2.618rem]">
-    <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
-      {Content && <Content components={components} />}
-    </article>
+  <main id="article-start" class="blog-article-shell px-6 pb-20 pt-[2.618rem]">
+    <aside class="blog-article-shell__outline" aria-label="Navigation de l’article">
+      <BlogArticleOutline headings={outlineHeadings} />
+    </aside>
 
-    <BlogCommentsSection client:load slug={post?.id ?? ''} />
+    <div class="blog-article-shell__content">
+      <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
+        {Content && <Content components={components} />}
+      </article>
+
+      <BlogCommentsSection client:load slug={post?.id ?? ''} />
+    </div>
   </main>
 
   <FabSpeedDial class="!bottom-[5.5rem]" />
@@ -370,6 +385,53 @@ const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer
 </BlogLayout>
 
 <style>
+  .blog-article-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-inline: auto;
+    max-width: 84rem;
+  }
+
+  .blog-article-shell__outline {
+    display: none;
+  }
+
+  .blog-article-shell__content {
+    min-width: 0;
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 1280px) {
+    .blog-article-shell {
+      grid-template-columns: minmax(10rem, 14rem) minmax(0, 48rem) minmax(10rem, 14rem);
+      align-items: start;
+      column-gap: 2.5rem;
+    }
+
+    .blog-article-shell__outline {
+      position: sticky;
+      top: 5rem;
+      display: block;
+      grid-column: 1;
+      align-self: start;
+      min-width: 0;
+      max-height: calc(100vh - 6rem);
+      overflow: hidden;
+    }
+
+    .blog-article-shell__content {
+      grid-column: 2;
+    }
+
+    .blog-article-shell__content :global(h1[id]),
+    .blog-article-shell__content :global(h2[id]) {
+      scroll-margin-top: 5.5rem;
+    }
+  }
+
   /* ── Layout racine ───────────────────────────────────────────────────────── */
   .article-root {
     max-width: 960px;
