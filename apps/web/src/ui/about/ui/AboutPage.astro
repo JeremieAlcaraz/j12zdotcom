@@ -223,7 +223,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
     </div>
 
     <div class="about-timeline-list relative mx-auto max-w-2xl space-y-20 border-l border-ink/5">
-      <div class="about-timeline-line absolute left-[-1px] top-0 w-[2px] origin-top bg-gradient-to-b from-coral via-honey to-sage" aria-hidden="true"></div>
+      <div class="about-timeline-line absolute left-[-1px] top-0 w-[2px] origin-top bg-gradient-to-b from-coral via-honey to-sage" aria-hidden="true" data-about-reveal></div>
       {aboutTimelineSection.items.map((item, index) => (
         <div class={`about-reveal about-card-reveal about-delay-${index + 1} group relative`} data-about-reveal>
           <div class="about-timeline-marker absolute top-1 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-ink/5 bg-cream shadow-lg transition-all duration-500 group-hover:scale-110 group-hover:border-coral">
@@ -261,33 +261,83 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
   </section>
 </div>
 
-<script is:inline>
+<script is:inline data-astro-rerun>
   (() => {
-    const page = document.querySelector('.about-page')
-    const revealItems = Array.from(document.querySelectorAll('[data-about-reveal]'))
+    const state = (window.__aboutRevealState = window.__aboutRevealState || {
+      observer: null,
+      catSeenObserver: null,
+    })
 
-    if (!page || revealItems.length === 0) return
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      revealItems.forEach((item) => item.classList.add('is-visible'))
-      return
+    function disconnectObservers() {
+      if (state.observer) state.observer.disconnect()
+      if (state.catSeenObserver) state.catSeenObserver.disconnect()
+      state.observer = null
+      state.catSeenObserver = null
     }
 
-    page.classList.add('about-reveal-ready')
+    function revealAll(revealItems) {
+      revealItems.forEach((item) => item.classList.add('is-visible'))
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        })
-      },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.16 },
-    )
+    function initAboutReveal() {
+      const page = document.querySelector('.about-page')
+      const revealItems = Array.from(document.querySelectorAll('[data-about-reveal]'))
 
-    revealItems.forEach((item) => observer.observe(item))
+      if (!page || revealItems.length === 0) return
+
+      disconnectObservers()
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealAll(revealItems)
+        return
+      }
+
+      page.classList.add('about-reveal-ready')
+
+      state.observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+            entry.target.classList.add('is-visible')
+            state.observer?.unobserve(entry.target)
+          })
+        },
+        { rootMargin: '0px 0px -12% 0px', threshold: 0.16 },
+      )
+
+      revealItems.forEach((item) => state.observer.observe(item))
+    }
+
+    function initWhenPageIsVisible() {
+      const hasCatLoader = document.querySelector('.wrapper-cat-loading')
+      const hasSeenCat = document.documentElement.classList.contains('cat-seen')
+
+      if (!hasCatLoader || hasSeenCat) {
+        requestAnimationFrame(initAboutReveal)
+        return
+      }
+
+      if (state.catSeenObserver) state.catSeenObserver.disconnect()
+
+      state.catSeenObserver = new MutationObserver(() => {
+        if (!document.documentElement.classList.contains('cat-seen')) return
+        state.catSeenObserver?.disconnect()
+        state.catSeenObserver = null
+        requestAnimationFrame(initAboutReveal)
+      })
+
+      state.catSeenObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
+      })
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initWhenPageIsVisible, { once: true })
+    } else {
+      initWhenPageIsVisible()
+    }
   })()
 </script>

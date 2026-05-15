@@ -125,6 +125,15 @@
   animation: about-timeline-draw 1.5s ease-in-out both;
 }
 
+.about-reveal-ready .about-timeline-line[data-about-reveal] {
+  animation: none;
+  height: 0;
+}
+
+.about-reveal-ready .about-timeline-line[data-about-reveal].is-visible {
+  animation: about-timeline-draw 1.5s ease-in-out both;
+}
+
 @keyframes about-fade-left {
   from { opacity: 0; transform: translateX(-30px); }
   to { opacity: 1; transform: translateX(0); }
