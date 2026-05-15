@@ -55,7 +55,7 @@
 }
 
 .about-animate,
-.about-card-reveal,
+.about-reveal,
 .about-learner-avatar {
   animation-duration: 800ms;
   animation-fill-mode: both;
@@ -71,12 +71,29 @@
 }
 
 .about-animate-up,
-.about-card-reveal,
 .about-learner-avatar {
   animation-name: about-fade-up;
 }
 
 .about-animate-scale {
+  animation-name: about-fade-scale;
+}
+
+.about-reveal-ready .about-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+}
+
+.about-reveal-ready .about-reveal-scale {
+  transform: scale(0.92) rotate(-2deg);
+}
+
+.about-reveal-ready .about-reveal.is-visible,
+.about-reveal-ready .about-card-reveal.is-visible {
+  animation-name: about-fade-up;
+}
+
+.about-reveal-ready .about-reveal-scale.is-visible {
   animation-name: about-fade-scale;
 }
 

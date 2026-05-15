@@ -114,7 +114,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
 
   <section class="mx-auto max-w-7xl px-6 py-32" id="pourquoi">
     <div class="flex flex-col items-center gap-16 md:flex-row-reverse lg:gap-32">
-      <div class="about-animate about-animate-up flex-1 space-y-10">
+      <div class="about-reveal about-reveal-up flex-1 space-y-10" data-about-reveal>
         <div class="space-y-4">
           <span class="text-sm font-bold uppercase tracking-widest text-coral">{aboutPhilosophy.eyebrow}</span>
           <h2 class="font-serif text-5xl leading-tight text-ink md:text-6xl">
@@ -143,7 +143,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
         </div>
       </div>
 
-      <div class="about-animate about-animate-scale relative w-full max-w-lg flex-1">
+      <div class="about-reveal about-reveal-scale relative w-full max-w-lg flex-1" data-about-reveal>
         <div class="relative">
           <div class="pointer-events-none absolute -inset-4 -rotate-3 rounded-[3rem] border border-ink/5" aria-hidden="true"></div>
           <div class="group relative aspect-square overflow-hidden rounded-[2.5rem] border border-ink/5 bg-white p-6 shadow-2xl shadow-ink/5">
@@ -165,14 +165,14 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
   </section>
 
   <section class="mx-auto max-w-6xl px-6 py-32" id="icebreakers">
-    <div class="mb-20 text-center md:text-left">
+    <div class="about-reveal about-reveal-up mb-20 text-center md:text-left" data-about-reveal>
       <span class="mb-6 inline-block rounded-full bg-lavender px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-ink/70 shadow-sm">{aboutIcebreakersSection.eyebrow}</span>
       <h2 class="font-serif text-5xl leading-[1.1] text-ink md:text-7xl">{aboutIcebreakersSection.title.beforeHighlight} <span class="italic text-coral">{aboutIcebreakersSection.title.highlight}</span> {aboutIcebreakersSection.title.afterHighlight}</h2>
     </div>
 
     <div class="grid auto-rows-min grid-cols-1 gap-8 md:grid-cols-3">
       {aboutIcebreakersSection.items.map((item, index) => (
-        <div class={`about-card-reveal about-delay-${index + 1} group relative flex cursor-default flex-col items-start gap-8 overflow-hidden rounded-[2.5rem] border border-ink/5 p-10 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.1)] ${item.color} ${item.span}`}>
+        <div class={`about-reveal about-card-reveal about-delay-${index + 1} group relative flex cursor-default flex-col items-start gap-8 overflow-hidden rounded-[2.5rem] border border-ink/5 p-10 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.1)] ${item.color} ${item.span}`} data-about-reveal>
           <div class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-white/10 blur-2xl transition-transform duration-700 group-hover:scale-150" aria-hidden="true"></div>
           <div class="relative rounded-2xl border border-white/80 bg-white/60 p-4 text-ink/80 shadow-sm transition-transform duration-500 group-hover:rotate-12">
             <AboutIcon name={item.iconName} />
@@ -187,7 +187,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
   </section>
 
   <section class="group relative mx-auto max-w-4xl space-y-16 overflow-hidden px-6 py-32 text-center">
-    <div class="flex flex-col items-center gap-10">
+    <div class="about-reveal about-reveal-up flex flex-col items-center gap-10" data-about-reveal>
       <div class="flex -space-x-5 md:-space-x-6">
         {aboutLearnersSection.learners.map((learner, index) => (
           <div class={`about-learner-avatar about-delay-${index + 1} relative z-10 flex h-16 w-16 select-none items-center justify-center overflow-hidden rounded-full border-[6px] border-cream ${learner.bg} font-bold text-ink/70 shadow-xl shadow-ink/5 transition-transform duration-200 hover:z-50 hover:-translate-y-3 hover:rotate-[5deg] hover:scale-110 md:h-20 md:w-20 md:text-xl`} title={learner.name}>
@@ -204,7 +204,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
       </div>
     </div>
 
-    <div class="about-animate about-animate-up about-delay-3 mx-auto max-w-2xl space-y-8">
+    <div class="about-reveal about-reveal-up about-delay-3 mx-auto max-w-2xl space-y-8" data-about-reveal>
       <h2 class="font-serif text-4xl tracking-tight text-ink md:text-6xl">{aboutLearnersSection.title}</h2>
       <div class="relative">
         <p class="font-serif text-xl italic leading-snug tracking-tight text-ink/50 md:text-3xl">
@@ -217,7 +217,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
   </section>
 
   <section class="mx-auto max-w-4xl px-6 py-32" id="parcours">
-    <div class="mb-24 text-center">
+    <div class="about-reveal about-reveal-up mb-24 text-center" data-about-reveal>
       <span class="mb-4 block text-xs font-bold uppercase tracking-[0.3em] text-honey">{aboutTimelineSection.eyebrow}</span>
       <h2 class="font-serif text-5xl tracking-tight text-ink md:text-6xl">{aboutTimelineSection.title}</h2>
     </div>
@@ -225,7 +225,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
     <div class="about-timeline-list relative mx-auto max-w-2xl space-y-20 border-l border-ink/5">
       <div class="about-timeline-line absolute left-[-1px] top-0 w-[2px] origin-top bg-gradient-to-b from-coral via-honey to-sage" aria-hidden="true"></div>
       {aboutTimelineSection.items.map((item, index) => (
-        <div class={`about-card-reveal about-delay-${index + 1} group relative`}>
+        <div class={`about-reveal about-card-reveal about-delay-${index + 1} group relative`} data-about-reveal>
           <div class="about-timeline-marker absolute top-1 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-ink/5 bg-cream shadow-lg transition-all duration-500 group-hover:scale-110 group-hover:border-coral">
             <div class="h-2 w-2 rounded-full bg-ink/10 transition-colors group-hover:bg-coral"></div>
           </div>
@@ -240,7 +240,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
   </section>
 
   <section class="px-6 pb-32 pt-10" id="contact-about">
-    <div class="about-animate about-animate-up relative mx-auto max-w-4xl overflow-hidden rounded-[3rem] border border-ink/5 bg-white/60 px-8 py-14 text-center shadow-2xl shadow-ink/5 md:px-16 md:py-20">
+    <div class="about-reveal about-reveal-up relative mx-auto max-w-4xl overflow-hidden rounded-[3rem] border border-ink/5 bg-white/60 px-8 py-14 text-center shadow-2xl shadow-ink/5 md:px-16 md:py-20" data-about-reveal>
       <div class="absolute inset-0 bg-gradient-to-br from-peach/20 via-transparent to-sage/20" aria-hidden="true"></div>
       <div class="absolute -left-20 -top-20 h-48 w-48 rounded-full bg-lavender/25 blur-3xl" aria-hidden="true"></div>
       <div class="absolute -bottom-24 -right-20 h-56 w-56 rounded-full bg-honey/20 blur-3xl" aria-hidden="true"></div>
@@ -260,3 +260,34 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
     </div>
   </section>
 </div>
+
+<script is:inline>
+  (() => {
+    const page = document.querySelector('.about-page')
+    const revealItems = Array.from(document.querySelectorAll('[data-about-reveal]'))
+
+    if (!page || revealItems.length === 0) return
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-visible'))
+      return
+    }
+
+    page.classList.add('about-reveal-ready')
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.16 },
+    )
+
+    revealItems.forEach((item) => observer.observe(item))
+  })()
+</script>
