@@ -32,6 +32,7 @@
           "auth"
           "db"
           "domain"
+          "email-templates"
           "mailing"
           "ntfy"
           "shared"
@@ -316,6 +317,8 @@
 
             test -e "$out/apps/core/node_modules/hono"
             test -e "$out/apps/core/node_modules/@jeremie/db/src/index.ts"
+            test -e "$out/apps/core/node_modules/@jeremie/email-templates"
+            test -e "$out/packages/email-templates/package.json"
           '';
 
           meta = with pkgs.lib; {
