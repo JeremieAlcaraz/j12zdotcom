@@ -2,6 +2,12 @@
 import '@styles/index.css'
 import FaqSection from '@/ui/faq/ui/FaqSection.astro'
 
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
+
 const faqItems = [
   {
     id: 'seo-jsonld',
@@ -29,9 +35,10 @@ const faqItems = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>FAQ Benchmark — SEO + Motion</title>
   </head>
-  <body class="min-h-screen bg-base-100 text-base-content">
+  <body class="bg-base-100 text-base-content min-h-screen">
     <main class="mx-auto min-h-screen w-full max-w-5xl px-6 py-14">
       <FaqSection
         title="FAQ SEO + Motion (Phase 2)"

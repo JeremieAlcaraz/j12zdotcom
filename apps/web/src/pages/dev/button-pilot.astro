@@ -1,6 +1,12 @@
 ---
 import Button from '@jeremie/ui/atoms/Button.astro'
 import '@styles/index.css'
+
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
 ---
 
 <!doctype html>
@@ -8,16 +14,17 @@ import '@styles/index.css'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Button Pilot - Uno Ready</title>
   </head>
-  <body class="min-h-screen bg-base-100 text-base-content">
+  <body class="bg-base-100 text-base-content min-h-screen">
     <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
       <h1 class="mb-3 text-3xl font-bold">Button Pilot</h1>
-      <p class="mb-8 text-base-content/70">
+      <p class="text-base-content/70 mb-8">
         Démo du bouton token-driven (sans classes Daisy `btn*`), prêt pour migration UnoCSS.
       </p>
 
-      <section class="rounded-box border border-base-300 bg-base-200/40 p-6">
+      <section class="rounded-box border-base-300 bg-base-200/40 border p-6">
         <h2 class="mb-4 text-lg font-semibold">Variantes</h2>
         <div class="flex flex-wrap items-center">
           <Button label="Solid (default)" link="#" />
@@ -28,4 +35,3 @@ import '@styles/index.css'
     </main>
   </body>
 </html>
-

@@ -1,0 +1,106 @@
+---
+import '@styles/index.css'
+
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
+
+const mainSections = [
+  {
+    href: '/dev/ds/morning',
+    title: 'Design system · Morning',
+    description: 'Palette, arrondis, espacements, ombres et exemples UI du thème clair.',
+    badge: 'DS',
+  },
+  {
+    href: '/dev/ds/night',
+    title: 'Design system · Night',
+    description: 'Palette, contrastes, composants et états UI du thème sombre.',
+    badge: 'DS',
+  },
+  {
+    href: '/dev/core-components',
+    title: 'Components',
+    description: 'Voir les components du site.',
+    badge: 'Components',
+  },
+]
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dev UI audit — Jérémie Alcaraz</title>
+  </head>
+  <body class="native-cursor bg-base-100 text-base-content min-h-screen">
+    <main class="mx-auto flex min-h-screen w-full max-w-7xl flex-col gap-10 px-6 py-10 lg:px-10">
+      <header class="rounded-box border-base-300 bg-base-200/60 border p-6 shadow-sm lg:p-8">
+        <p class="text-primary mb-3 font-mono text-xs font-bold uppercase tracking-[0.24em]">
+          DEV MODE · UI
+        </p>
+        <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <h1 class="text-4xl font-black tracking-tight md:text-5xl">
+              Hub dev pour auditer l’interface
+            </h1>
+            <p class="text-base-content/70 mt-4 max-w-3xl text-lg">
+              Une page non référencée et disponible uniquement en développement. Elle sert de
+              sommaire vers les pages d’audit design system et composants.
+            </p>
+          </div>
+          <a href="/" class="btn btn-outline btn-sm md:btn-md">Retour au site</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="main-sections-title" class="grid gap-4 lg:grid-cols-3">
+        <div class="lg:col-span-3">
+          <p class="text-primary mb-2 font-mono text-xs font-bold uppercase tracking-[0.2em]">
+            Entrées principales
+          </p>
+          <h2 id="main-sections-title" class="text-3xl font-black tracking-tight">Audits dédiés</h2>
+          <p class="text-base-content/65 mt-2 max-w-3xl">
+            Chaque thème et chaque famille de composants vit sur sa propre page pour éviter une
+            preview mélangée et faciliter les captures d’audit.
+          </p>
+        </div>
+        {
+          mainSections.map(section => (
+            <a
+              href={section.href}
+              class="card border-base-300 bg-base-100 border shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div class="card-body">
+                <span class="badge badge-primary badge-outline w-fit">{section.badge}</span>
+                <h3 class="card-title">{section.title}</h3>
+                <p class="text-base-content/65 text-sm">{section.description}</p>
+                <div class="card-actions justify-end">
+                  <span class="btn btn-primary btn-sm">Ouvrir ↗</span>
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </section>
+
+      <section aria-labelledby="audit-title" class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-box border-base-300 bg-base-100 border p-5 shadow-sm md:col-span-1">
+          <h2 id="audit-title" class="text-xl font-bold">Règle d’indexation</h2>
+          <p class="text-base-content/65 mt-2 text-sm">
+            Toutes les pages `/dev/*` ajoutées ici sont dev-only et déclarées en noindex.
+          </p>
+        </div>
+        <ul class="rounded-box border-base-300 bg-base-100 border p-5 shadow-sm md:col-span-2">
+          <li class="border-base-300 border-b py-3 first:pt-0">Garde `import.meta.env.DEV`.</li>
+          <li class="border-base-300 border-b py-3">Redirection `/404` hors mode dev.</li>
+          <li class="border-base-300 border-b py-3">Meta robots `noindex, nofollow`.</li>
+          <li class="py-3 last:pb-0">Aucun lien dans la navigation publique.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

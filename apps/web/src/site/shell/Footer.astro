@@ -5,54 +5,69 @@ const disabledInProd = new Set(['/now'])
 const isProd = import.meta.env.PROD
 ---
 
-<footer class="footer footer-horizontal footer-center bg-base-300 text-base-content rounded p-10 relative">
-  {import.meta.env.DEV && (
-    <div class="absolute bottom-4 left-4 flex items-center gap-2 text-xs opacity-50 hover:opacity-100 transition-opacity">
-      <span class="font-mono font-bold">
-        {process.env.PREVIEW_PROD_MODE === 'true' ? '⚠️ PREVIEW PROD:' : 'DEV MODE:'}
-      </span>
-      {process.env.PREVIEW_PROD_MODE === 'true' ? (
-        <span class="text-warning font-mono">flags prod activés</span>
-      ) : (
-        <a class="link link-hover" href="/style-guide">UI</a>
-      )}
-      {process.env.BLOG_ENABLED === 'false' && (
-        <span class="badge badge-xs badge-warning">blog off</span>
-      )}
-    </div>
-  )}
+<footer
+  class="footer footer-horizontal footer-center bg-base-300 text-base-content relative rounded p-10"
+>
+  {
+    import.meta.env.DEV && (
+      <div class="absolute bottom-4 left-4 flex items-center gap-2 text-xs opacity-50 transition-opacity hover:opacity-100">
+        <span class="font-mono font-bold">
+          {process.env.PREVIEW_PROD_MODE === 'true' ? '⚠️ PREVIEW PROD:' : 'DEV MODE:'}
+        </span>
+        {process.env.PREVIEW_PROD_MODE === 'true' ? (
+          <span class="text-warning font-mono">flags prod activés</span>
+        ) : (
+          <a class="link link-hover" href="/dev">
+            UI
+          </a>
+        )}
+        {process.env.BLOG_ENABLED === 'false' && (
+          <span class="badge badge-xs badge-warning">blog off</span>
+        )}
+      </div>
+    )
+  }
   <nav>
-    <div class="flex flex-wrap justify-center gap-6 mb-2">
-      {footerLinks.map(link => {
-        const isComingSoon = typeof link.href === 'string' && disabledInProd.has(link.href)
-        const disabled = isProd && isComingSoon
+    <div class="mb-2 flex flex-wrap justify-center gap-6">
+      {
+        footerLinks.map(link => {
+          const isComingSoon = typeof link.href === 'string' && disabledInProd.has(link.href)
+          const disabled = isProd && isComingSoon
 
-        return (
-          <div class="relative inline-flex items-center">
-            {isComingSoon && (
-              <span class="absolute -right-2 -top-2 z-10 rounded-full border border-base-content/10 bg-base-content/10 px-1 py-0 text-[7px] font-semibold leading-none tracking-wide text-base-content/50 backdrop-blur-sm">
-                Bientôt
-              </span>
-            )}
-            {disabled ? (
-              <span
-                aria-disabled="true"
-                title="Bientôt disponible"
-                class="text-base font-medium opacity-35 cursor-not-allowed"
-              >
-                {link.label}
-              </span>
-            ) : (
-              <a href={link.href} class="link link-hover text-base font-medium">{link.label}</a>
-            )}
-          </div>
-        )
-      })}
+          return (
+            <div class="relative inline-flex items-center">
+              {isComingSoon && (
+                <span class="border-base-content/10 bg-base-content/10 text-base-content/50 absolute -right-2 -top-2 z-10 rounded-full border px-1 py-0 text-[7px] font-semibold leading-none tracking-wide backdrop-blur-sm">
+                  Bientôt
+                </span>
+              )}
+              {disabled ? (
+                <span
+                  aria-disabled="true"
+                  title="Bientôt disponible"
+                  class="cursor-not-allowed text-base font-medium opacity-35"
+                >
+                  {link.label}
+                </span>
+              ) : (
+                <a href={link.href} class="link link-hover text-base font-medium">
+                  {link.label}
+                </a>
+              )}
+            </div>
+          )
+        })
+      }
     </div>
   </nav>
   <nav>
     <div class="grid grid-flow-col gap-4">
-      <a href="https://www.linkedin.com/in/jeremie-alcaraz/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <a
+        href="https://www.linkedin.com/in/jeremie-alcaraz/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -65,7 +80,12 @@ const isProd = import.meta.env.PROD
           ></path>
         </svg>
       </a>
-      <a href="https://www.youtube.com/@jeremiealcaraz" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+      <a
+        href="https://www.youtube.com/@jeremiealcaraz"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="YouTube"
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -78,7 +98,12 @@ const isProd = import.meta.env.PROD
           ></path>
         </svg>
       </a>
-      <a href="https://www.facebook.com/profile.php?id=61569363116102" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <a
+        href="https://www.facebook.com/profile.php?id=61569363116102"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -96,9 +121,19 @@ const isProd = import.meta.env.PROD
   <aside>
     <p>
       Designed And Developed With Looooooove By {' '}
-      <a href="https://www.claude.com/product/claude-code" class="link link-hover text-secondary font-bold" target="_blank" rel="noopener noreferrer">Claude</a>
+      <a
+        href="https://www.claude.com/product/claude-code"
+        class="link link-hover text-secondary font-bold"
+        target="_blank"
+        rel="noopener noreferrer">Claude</a
+      >
       {' & '}
-      <a href="https://github.com/JeremieAlcaraz" class="link link-hover text-primary" target="_blank" rel="noopener noreferrer">Jeremie</a>
+      <a
+        href="https://github.com/JeremieAlcaraz"
+        class="link link-hover text-primary"
+        target="_blank"
+        rel="noopener noreferrer">Jeremie</a
+      >
       {' 🤝💜'}
     </p>
   </aside>
