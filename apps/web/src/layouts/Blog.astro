@@ -34,7 +34,7 @@ const { title, description, image, isArticle = false } = Astro.props
   </head>
 
   <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
-    <div class="blog-header-shell sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
+    <div class="app-header-shell blog-header-shell sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
       <Header />
     </div>
     <slot />
@@ -107,18 +107,6 @@ const { title, description, image, isArticle = false } = Astro.props
    */
   body.blog-page .blog-header-shell {
     background-color: var(--color-base-100);
-    isolation: isolate;
-  }
-
-  body.blog-page .blog-header-shell::before {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: 100%;
-    height: 100vh;
-    background-color: var(--color-base-100);
-    pointer-events: none;
-    z-index: -1;
   }
 
   /* max-width none pour les articles prose */

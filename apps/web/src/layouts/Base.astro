@@ -262,7 +262,7 @@ const contentContainerClass =
     <div class="grid min-h-screen grid-rows-[auto_1fr_auto]">
       {import.meta.env.DEV && <TwSizeIndicator />}
       <!-- HEADER fixe -->
-      <header class="site-header-shell fixed top-0 right-0 left-0 z-50 bg-transparent">
+      <header class="app-header-shell site-header-shell fixed top-0 right-0 left-0 z-50 bg-transparent">
         <Header />
       </header>
 
@@ -325,15 +325,5 @@ const contentContainerClass =
     100% {
       opacity: 1;
     }
-  }
-
-  /* Dark-mode bottom delimiter for fixed header (subtle white glow on lower edge only). */
-  :root[data-theme='night'] .site-header-shell,
-  [data-theme='night'] .site-header-shell,
-  :root[data-theme='douceurDark'] .site-header-shell,
-  [data-theme='douceurDark'] .site-header-shell {
-    box-shadow:
-      inset 0 -1px 0 rgb(255 255 255 / 0.14),
-      0 14px 24px -22px rgb(255 255 255 / 0.45);
   }
 </style>
