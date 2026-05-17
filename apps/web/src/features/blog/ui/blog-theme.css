@@ -44,9 +44,9 @@
   --blog-card-bg: oklch(30% 0.018 252);
   --blog-card-bg-subtle: oklch(27% 0.016 252);
   --blog-card-border: oklch(37% 0.015 252);
-  --blog-text: oklch(90% 0.010 55);
-  --blog-text-muted: oklch(72% 0.014 55);
-  --blog-text-light: oklch(58% 0.012 55);
+  --blog-text: oklch(96% 0.003 255);
+  --blog-text-muted: oklch(80% 0.006 255);
+  --blog-text-light: oklch(68% 0.008 255);
   --blog-salmon: #FF9AA2;
   --blog-salmon-bg: rgba(255, 154, 162, 0.14);
   --blog-salmon-border: rgba(255, 154, 162, 0.28);

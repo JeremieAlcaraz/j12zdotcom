@@ -226,9 +226,9 @@
 /* ── Dark mode ──────────────────────────────────────────────────────────────── */
 [data-theme="night"] .prose,
 .dark .prose {
-  --prose-body:    oklch(78% 0.018 55);
-  --prose-heading: oklch(93% 0.010 55);
-  --prose-muted:   oklch(60% 0.015 55);
+  --prose-body:    oklch(91% 0.004 255);
+  --prose-heading: oklch(98% 0.002 255);
+  --prose-muted:   oklch(76% 0.006 255);
   --prose-border:  oklch(30% 0.015 55);
   --prose-code-bg: oklch(25% 0.035 20);
   --prose-pre-bg:  oklch(18% 0.015 55);
