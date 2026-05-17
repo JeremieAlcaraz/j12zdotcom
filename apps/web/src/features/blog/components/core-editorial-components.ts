@@ -25,7 +25,7 @@ export {
   TooltipTerm as ArticleTooltipTerm,
   SoftLinkButton as ArticleLinkButton,
 } from '@/shared/ui/rich-content'
-export { Strong, Emphasis, Term } from './sources/core/editorial-typography'
+export { Strong, Emphasis, Term, Heading, Paragraph, Text } from './sources/core/editorial-typography'
 export { ArticleCopyBlock } from './sources/core/editorial-media'
 export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
 export { default as RichText } from './sources/core/rich-text.astro'

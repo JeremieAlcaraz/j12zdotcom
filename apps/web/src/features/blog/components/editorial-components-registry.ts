@@ -58,9 +58,37 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
+<<<<<<< Updated upstream
     component: 'ArticleLinkButton',
     role: 'Lien bouton doux intégré au flux article.',
     source: '@/shared/ui/rich-content',
+||||||| Stash base
+    component: 'SoftLinkButton',
+    role: 'Lien CTA léger intégré au flux éditorial.',
+    source: './sources/core/editorial-primitives',
+=======
+    component: 'Heading',
+    role: 'Titre éditorial contrôlé pour les contenus MDX composés.',
+    source: './sources/core/editorial-typography',
+    type: 'core',
+  },
+  {
+    component: 'Paragraph',
+    role: 'Paragraphe éditorial contrôlé pour le corps de lecture ou les leads composés.',
+    source: './sources/core/editorial-typography',
+    type: 'core',
+  },
+  {
+    component: 'Text',
+    role: 'Texte court ou secondaire pour captions, notes et méta-informations éditoriales.',
+    source: './sources/core/editorial-typography',
+    type: 'core',
+  },
+  {
+    component: 'SoftLinkButton',
+    role: 'Lien CTA léger intégré au flux éditorial.',
+    source: './sources/core/editorial-primitives',
+>>>>>>> Stashed changes
     type: 'core',
   },
   {

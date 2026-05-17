@@ -4,11 +4,20 @@ type InlineTypographyProps = {
   children: ReactNode
 }
 
+type BlockTypographyProps = {
+  children: ReactNode
+}
+
 type StrongVariant = 'default' | 'key' | 'warning'
 type EmphasisVariant = 'default' | 'soft' | 'marker'
 type TermVariant = 'default' | 'subtle'
+type HeadingVariant = 'hero' | 'section' | 'subsection'
+type ParagraphVariant = 'body' | 'lead' | 'muted'
+type TextVariant = 'body' | 'caption' | 'muted'
 
+type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 type EmphasisTag = 'em' | 'i' | 'span'
+type TextTag = 'span' | 'p' | 'small'
 
 const strongStyles: Record<StrongVariant, CSSProperties> = {
   default: {
@@ -71,6 +80,77 @@ const termStyles: Record<TermVariant, CSSProperties> = {
   },
 }
 
+const headingStyles: Record<HeadingVariant, CSSProperties> = {
+  hero: {
+    margin: 0,
+    color: 'var(--prose-heading)',
+    fontFamily: 'Playfair Display, Georgia, serif',
+    fontSize: 'clamp(2.5rem, 6vw, 3.6rem)',
+    fontWeight: 800,
+    letterSpacing: '-0.035em',
+    lineHeight: 1.08,
+  },
+  section: {
+    margin: 0,
+    color: 'var(--prose-heading)',
+    fontFamily: 'Playfair Display, Georgia, serif',
+    fontSize: 'clamp(1.8rem, 3.5vw, 2.35rem)',
+    fontWeight: 750,
+    letterSpacing: '-0.025em',
+    lineHeight: 1.16,
+  },
+  subsection: {
+    margin: 0,
+    color: 'var(--blog-text)',
+    fontFamily: 'Nunito, Inter, sans-serif',
+    fontSize: 'clamp(1.25rem, 2.4vw, 1.55rem)',
+    fontWeight: 800,
+    letterSpacing: '-0.015em',
+    lineHeight: 1.28,
+  },
+}
+
+const paragraphStyles: Record<ParagraphVariant, CSSProperties> = {
+  body: {
+    margin: 0,
+    color: 'var(--prose-body)',
+    fontSize: '1rem',
+    lineHeight: 1.75,
+  },
+  lead: {
+    margin: 0,
+    color: 'var(--prose-muted)',
+    fontFamily: 'Playfair Display, Georgia, serif',
+    fontSize: 'clamp(1.18rem, 2.4vw, 1.45rem)',
+    lineHeight: 1.62,
+  },
+  muted: {
+    margin: 0,
+    color: 'var(--blog-text-muted)',
+    fontSize: '0.95rem',
+    lineHeight: 1.7,
+  },
+}
+
+const textStyles: Record<TextVariant, CSSProperties> = {
+  body: {
+    color: 'var(--blog-text)',
+    fontSize: '0.95em',
+    lineHeight: 1.6,
+  },
+  caption: {
+    color: 'var(--blog-text-light)',
+    fontSize: '0.82em',
+    fontStyle: 'italic',
+    lineHeight: 1.5,
+  },
+  muted: {
+    color: 'var(--blog-text-muted)',
+    fontSize: '0.9em',
+    lineHeight: 1.55,
+  },
+}
+
 export const Strong = ({ children, variant = 'default' }: InlineTypographyProps & { variant?: StrongVariant }) => {
   return <strong style={strongStyles[variant]}>{children}</strong>
 }
@@ -86,4 +166,26 @@ export const Emphasis = ({
 
 export const Term = ({ children, variant = 'default' }: InlineTypographyProps & { variant?: TermVariant }) => {
   return <span style={termStyles[variant]}>{children}</span>
+}
+
+export const Heading = ({
+  children,
+  level = 2,
+  variant = 'section',
+}: BlockTypographyProps & { level?: HeadingLevel; variant?: HeadingVariant }) => {
+  const Tag = `h${level}` as ElementType
+  return <Tag style={headingStyles[variant]}>{children}</Tag>
+}
+
+export const Paragraph = ({ children, variant = 'body' }: BlockTypographyProps & { variant?: ParagraphVariant }) => {
+  return <p style={paragraphStyles[variant]}>{children}</p>
+}
+
+export const Text = ({
+  children,
+  variant = 'body',
+  as = 'span',
+}: BlockTypographyProps & { variant?: TextVariant; as?: TextTag }) => {
+  const Tag = as as ElementType
+  return <Tag style={textStyles[variant]}>{children}</Tag>
 }
