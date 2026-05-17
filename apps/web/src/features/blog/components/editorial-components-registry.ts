@@ -22,21 +22,21 @@ export type EditorialComponentRegistryItem = {
  */
 export const editorialComponentsRegistry = [
   {
-    component: 'SoftBadge',
-    role: 'Badge éditorial doux pour qualifier une notion courte.',
-    source: './sources/core/editorial-primitives',
+    component: 'ArticleBadge',
+    role: 'Badge article doux pour qualifier une notion courte.',
+    source: '@/shared/ui/rich-content',
     type: 'core',
   },
   {
-    component: 'InteractiveHighlight',
-    role: 'Surlignage interactif pour attirer l’attention sur un passage.',
-    source: './sources/core/editorial-primitives',
+    component: 'ArticleHighlight',
+    role: 'Surlignage article interactif pour attirer l’attention sur un passage.',
+    source: '@/shared/ui/rich-content',
     type: 'core',
   },
   {
-    component: 'TooltipTerm',
-    role: 'Terme expliqué inline avec une définition courte.',
-    source: './sources/core/editorial-primitives',
+    component: 'ArticleTooltipTerm',
+    role: 'Terme article expliqué inline avec une définition courte.',
+    source: '@/shared/ui/rich-content',
     type: 'core',
   },
   {
@@ -58,9 +58,9 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
-    component: 'SoftLinkButton',
-    role: 'Lien CTA léger intégré au flux éditorial.',
-    source: './sources/core/editorial-primitives',
+    component: 'ArticleLinkButton',
+    role: 'Lien bouton doux intégré au flux article.',
+    source: '@/shared/ui/rich-content',
     type: 'core',
   },
   {

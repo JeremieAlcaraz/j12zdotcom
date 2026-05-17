@@ -8,14 +8,14 @@ export const SoftBadge: React.FC<{ children: React.ReactNode; color?: 'salmon' |
   const style =
     color === 'salmon'
       ? {
-          backgroundColor: 'var(--blog-salmon-bg)',
-          color: 'var(--blog-salmon)',
-          border: '1px solid var(--blog-salmon-border)',
+          backgroundColor: 'var(--blog-salmon-bg, rgba(255, 154, 162, 0.14))',
+          color: 'var(--blog-salmon, #FF9AA2)',
+          border: '1px solid var(--blog-salmon-border, rgba(255, 154, 162, 0.30))',
         }
       : {
-          backgroundColor: 'var(--blog-sky-bg)',
-          color: 'var(--blog-sky)',
-          border: '1px solid var(--blog-sky-border)',
+          backgroundColor: 'var(--blog-sky-bg, rgba(125, 211, 252, 0.14))',
+          color: 'var(--blog-sky, #7DD3FC)',
+          border: '1px solid var(--blog-sky-border, rgba(125, 211, 252, 0.30))',
         }
 
   return (
@@ -36,9 +36,9 @@ export const InteractiveHighlight: React.FC<{ children: React.ReactNode; tooltip
     <span
       className="group relative inline rounded-md box-decoration-clone px-1 font-semibold transition-colors duration-300"
       style={{
-        color: 'var(--blog-text)',
-        backgroundColor: 'var(--blog-salmon-bg)',
-        boxShadow: 'inset 0 -0.18em 0 var(--blog-salmon-border)',
+        color: 'var(--blog-text, currentColor)',
+        backgroundColor: 'var(--blog-salmon-bg, rgba(255, 154, 162, 0.14))',
+        boxShadow: 'inset 0 -0.18em 0 var(--blog-salmon-border, rgba(255, 154, 162, 0.30))',
       }}
     >
       <span className="relative z-10">{children}</span>
@@ -62,7 +62,8 @@ export const TooltipTerm: React.FC<{ term: string; definition: string }> = ({
   definition,
 }) => {
   return (
-    <span className="border-skysoft-400 hover:text-skysoft-500 group relative cursor-pointer border-b border-dashed text-slate-700 transition-colors">
+    <span className="group relative cursor-pointer border-b border-dashed transition-colors"
+      style={{ borderColor: 'var(--blog-sky, #7DD3FC)', color: 'var(--blog-text, rgb(51 65 85))' }}>
       {term}
       <span className="invisible absolute bottom-full left-1/2 z-50 mb-2 block w-48 -translate-x-1/2 rounded-xl border border-slate-100 bg-white p-3 text-center text-xs text-slate-500 opacity-0 shadow-xl transition-all duration-300 group-hover:visible group-hover:opacity-100">
         {definition}
@@ -78,7 +79,8 @@ export const SoftLinkButton: React.FC<{ href: string; children: React.ReactNode 
   return (
     <a
       href={href}
-      className="bg-skysoft-100 text-skysoft-500 hover:bg-skysoft-200 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors"
+      className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors hover:brightness-95"
+      style={{ backgroundColor: 'var(--blog-sky-bg, #E0F2FE)', color: 'var(--blog-sky, #0284C7)' }}
     >
       {children}
       <ExternalLink size={14} />
