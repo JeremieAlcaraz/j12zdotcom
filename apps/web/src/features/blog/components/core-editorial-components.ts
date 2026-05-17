@@ -34,7 +34,7 @@ export {
 export { ArticleCopyBlock } from './sources/core/editorial-media'
 export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
 export { default as RichText } from './sources/core/rich-text.astro'
-export { default as ArticleFAQ } from '@shared/ui/faq/ui/FaqSection.astro'
+export { default as ArticleFAQ } from '@/ui/faq/ui/FaqSection.astro'
 
 export {
   ArticleCallout,
