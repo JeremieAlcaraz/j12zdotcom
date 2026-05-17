@@ -64,6 +64,12 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
+    component: 'RichText',
+    role: 'Wrapper du contenu Markdown/HTML généré automatiquement, basé sur le système .prose existant.',
+    source: './sources/core/rich-text.astro',
+    type: 'core',
+  },
+  {
     component: 'ArticleFAQ',
     role: 'Section FAQ réutilisable dans un article, alias éditorial du composant partagé FaqSection.',
     source: '@/ui/faq/ui/FaqSection.astro',

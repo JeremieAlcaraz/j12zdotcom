@@ -1,0 +1,33 @@
+---
+type RichTextTag = 'article' | 'div' | 'section'
+
+type RichTextProps = {
+  /**
+   * Semantic wrapper used by the caller.
+   * Use `article` for a full article body, `div` for embedded generated content.
+   */
+  as?: RichTextTag
+  /** Optional language when the wrapper is semantic content, e.g. article body. */
+  lang?: string
+  /** Additional classes for layout-only adjustments. */
+  class?: string
+}
+
+const {
+  as = 'div',
+  lang,
+  class: className = '',
+} = Astro.props as RichTextProps
+
+const Tag = as
+---
+
+<Tag
+  lang={lang}
+  class:list={[
+    'prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

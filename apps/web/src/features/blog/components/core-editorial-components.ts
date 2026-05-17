@@ -27,6 +27,7 @@ export {
 } from './sources/core/editorial-primitives'
 export { SoftCodeBlock } from './sources/core/editorial-media'
 export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
+export { default as RichText } from './sources/core/rich-text.astro'
 export { default as ArticleFAQ } from '@/ui/faq/ui/FaqSection.astro'
 
 export {
