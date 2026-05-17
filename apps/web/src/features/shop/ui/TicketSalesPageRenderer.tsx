@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { toast } from 'sonner'
 import { motion } from 'motion/react'
 import type { PanInfo } from 'motion/react'
 import { ArrowRight, CircleHelp, Coins, X } from 'lucide-react'
@@ -29,10 +30,10 @@ const TicketCtaButton = ({ cta, product, tone = 'primary' }: { cta: ProductPageC
   const redeemCoins = useRedeemCoins({
     onSuccess: nextWallet => {
       setIsRedeemConfirmOpen(false)
-      window.alert(`✨ 1 Ticket Violet ajouté à ton wallet (${nextWallet.coinsPerTicket} Love Coins échangés).`)
+      toast.success(`✨ 1 ticket gagné ! Tu as échangé ${nextWallet.coinsPerTicket} Love Coins.`)
     },
     onError: message => {
-      window.alert(message || 'Impossible d’échanger tes Love Coins pour le moment.')
+      toast.error(message || 'Impossible d’échanger tes Love Coins pour le moment.')
     },
   })
 

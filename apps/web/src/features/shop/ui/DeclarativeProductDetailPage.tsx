@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { toast } from 'sonner'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
@@ -75,10 +76,10 @@ const CtaButton = ({
   const redeemCoins = useRedeemCoins({
     onSuccess: nextWallet => {
       setIsRedeemConfirmOpen(false)
-      window.alert(`✨ 1 Ticket Violet ajouté à ton wallet (${nextWallet.coinsPerTicket} Love Coins échangés).`)
+      toast.success(`✨ 1 ticket gagné ! Tu as échangé ${nextWallet.coinsPerTicket} Love Coins.`)
     },
     onError: message => {
-      window.alert(message || 'Impossible d\'échanger tes Love Coins pour le moment.')
+      toast.error(message || 'Impossible d\'échanger tes Love Coins pour le moment.')
     },
   })
 
