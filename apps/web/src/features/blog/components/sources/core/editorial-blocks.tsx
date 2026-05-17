@@ -290,22 +290,49 @@ export const ArticleRelatedPosts: React.FC<{
 }> = ({ title = 'À lire aussi', posts = DEFAULT_RELATED_POSTS }) => {
   return (
     <section className="not-prose my-12">
-      <h2 className="mb-5 font-serif text-[clamp(1.45rem,2.4vw,2rem)] leading-tight" style={{ color: 'var(--blog-text)' }}>
+      <h2
+        className="mb-4 font-serif text-[clamp(1.35rem,2vw,1.7rem)] leading-tight"
+        style={{ color: 'var(--blog-text)' }}
+      >
         {title}
       </h2>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-3">
         {posts.slice(0, 3).map(post => (
-          <a key={post.href} href={post.href} className="group block no-underline">
-            <div className="mb-3 aspect-[4/3] overflow-hidden rounded-2xl" style={{ backgroundColor: 'var(--blog-card-bg-subtle)' }}>
+          <a
+            key={post.href}
+            href={post.href}
+            className="group block rounded-[1.35rem] p-3 no-underline transition duration-300 hover:-translate-y-0.5"
+            style={{
+              backgroundColor: 'var(--blog-card-bg)',
+              border: '1px solid var(--blog-card-border)',
+              boxShadow: '0 14px 42px -34px rgba(45,35,55,0.38)',
+            }}
+          >
+            <div
+              className="mb-3 aspect-[16/10] overflow-hidden rounded-[1rem]"
+              style={{ backgroundColor: 'var(--blog-card-bg-subtle)' }}
+            >
               <img
                 src={post.image}
                 alt=""
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                 loading="lazy"
               />
             </div>
-            <CategoryBadge color="sky">{post.category}</CategoryBadge>
-            <h3 className="mt-2 font-serif text-lg font-bold leading-tight transition-colors" style={{ color: 'var(--blog-text)' }}>
+            <span
+              className="inline-flex w-fit rounded-full px-2.5 py-1 text-[0.58rem] font-extrabold uppercase tracking-[0.09em]"
+              style={{
+                backgroundColor: 'var(--blog-sky-bg)',
+                border: '1px solid var(--blog-sky-border)',
+                color: 'var(--blog-sky)',
+              }}
+            >
+              {post.category}
+            </span>
+            <h3
+              className="mb-0 mt-2 font-serif text-[clamp(1.02rem,1.5vw,1.15rem)] font-bold leading-[1.18] transition-colors"
+              style={{ color: 'var(--blog-text)' }}
+            >
               {post.title}
             </h3>
           </a>
