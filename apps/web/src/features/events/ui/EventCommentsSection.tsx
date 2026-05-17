@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { AuthRequiredAction } from '@features/auth'
+import { usePublicCaptchaConfig } from '@shared/captcha/usePublicCaptchaConfig'
 import TurnstileField from '@/ui/turnstile/TurnstileField'
 
 type EventComment = {
@@ -53,7 +54,8 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
   const [submitting, setSubmitting] = useState(false)
   const [submitMessage, setSubmitMessage] = useState<string | null>(null)
 
-  const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined)?.trim()
+  const captchaConfig = usePublicCaptchaConfig()
+  const turnstileSiteKey = captchaConfig.enabled ? captchaConfig.siteKey : undefined
 
   const fetchComments = useCallback(async () => {
     setLoading(true)
@@ -90,7 +92,7 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
       return
     }
 
-    if (turnstileSiteKey && !captchaToken) {
+    if (captchaConfig.enabled && !captchaToken) {
       const msg = 'Valide le captcha avant d’envoyer ton commentaire.'
       setSubmitMessage(msg)
       toast.error(msg)
@@ -111,7 +113,7 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
           targetType: 'event',
           targetRef,
           content: trimmed,
-          captchaToken: captchaToken || undefined,
+          captchaToken: captchaConfig.enabled ? captchaToken || undefined : undefined,
         }),
       })
 
@@ -162,11 +164,17 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
     } finally {
       setSubmitting(false)
     }
-  }, [captchaToken, content, draftStorageKey, fetchComments, submitting, targetRef, turnstileSiteKey])
+  }, [captchaConfig.enabled, captchaToken, content, draftStorageKey, fetchComments, submitting, targetRef])
 
   useEffect(() => {
     void fetchComments()
   }, [fetchComments])
+
+  useEffect(() => {
+    if (!captchaConfig.enabled) {
+      setCaptchaToken(null)
+    }
+  }, [captchaConfig.enabled])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -272,12 +280,14 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
           className="textarea textarea-bordered min-h-28 w-full"
         />
 
-        <TurnstileField
-          className="mt-3"
-          siteKey={turnstileSiteKey}
-          onTokenChange={setCaptchaToken}
-          resetSignal={captchaResetSignal}
-        />
+        {captchaConfig.enabled && (
+          <TurnstileField
+            className="mt-3"
+            siteKey={turnstileSiteKey}
+            onTokenChange={setCaptchaToken}
+            resetSignal={captchaResetSignal}
+          />
+        )}
 
         <div className="mt-3 flex items-center justify-end">
           <AuthRequiredAction
