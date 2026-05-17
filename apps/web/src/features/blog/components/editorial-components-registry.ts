@@ -64,8 +64,8 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
-    component: 'FAQ',
-    role: 'Section FAQ réutilisable dans un article.',
+    component: 'ArticleFAQ',
+    role: 'Section FAQ réutilisable dans un article, alias éditorial du composant partagé FaqSection.',
     source: '@/ui/faq/ui/FaqSection.astro',
     type: 'core',
   },
