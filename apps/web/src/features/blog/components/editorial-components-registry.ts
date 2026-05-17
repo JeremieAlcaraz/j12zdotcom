@@ -58,6 +58,12 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
+    component: 'ArticleDiagram',
+    role: 'Diagramme statique éditorial pour afficher une image Mermaid/SVG/PNG pré-générée.',
+    source: './sources/core/article-diagram.astro',
+    type: 'core',
+  },
+  {
     component: 'FAQ',
     role: 'Section FAQ réutilisable dans un article.',
     source: '@/ui/faq/ui/FaqSection.astro',

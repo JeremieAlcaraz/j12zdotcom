@@ -39,7 +39,7 @@ core/editorial-blocks.tsx
 core/editorial-media.tsx
 core/editorial-feedback.tsx
 core/editorial-visuals.tsx
-core/editorial-diagrams.astro
+core/article-diagram.astro
 ```
 
 Critères : usage éditorial fréquent, composant sobre et réutilisable, robuste mobile/a11y, pas business, pas prototype, pas layout, pas expérimental.
@@ -93,9 +93,9 @@ Critères : composant encore utile au runtime, intention business claire, potent
 Les sources core peuvent être de deux types :
 
 - `.tsx` : composants React exportables par `../core-editorial-components.ts`, donc disponibles automatiquement dans les articles MDX via `../article-mdx-components.ts` ;
-- `.astro` : composants éditoriaux core à import explicite dans les articles MDX, utiles quand Astro est le meilleur runtime ou qu’aucun JavaScript client n’est nécessaire.
+- `.astro` : composants éditoriaux core exportables par `../core-editorial-components.ts` quand Astro est le meilleur runtime ou qu’aucun JavaScript client n’est nécessaire.
 
-`core/editorial-diagrams.astro` suit cette deuxième règle : il rend des SVG Mermaid statiques via un import explicite.
+`core/article-diagram.astro` rend des images de diagrammes statiques via `src` : SVG/PNG/WebP Mermaid déjà générés ailleurs, sans rendu Mermaid runtime.
 
 ## Règle de décision
 

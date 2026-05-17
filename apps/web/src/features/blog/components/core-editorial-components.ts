@@ -26,6 +26,7 @@ export {
   SoftLinkButton,
 } from './sources/core/editorial-primitives'
 export { AudioSnippet, SoftCodeBlock } from './sources/core/editorial-media'
+export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
 export { default as FAQ } from '@/ui/faq/ui/FaqSection.astro'
 
 export {
