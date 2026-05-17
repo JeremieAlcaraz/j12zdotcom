@@ -17,7 +17,7 @@ const { links = defaultLinks } = Astro.props
 <!-- ==========================================
      SECTION TEMPLATE (HTML + COMPOSANTS)
      ========================================== --><!-- Cette section définit la structure HTML du composant --><!-- CONTENEUR PRINCIPAL DE LA NAVBAR --><!-- Utilise les classes DaisyUI pour le styling (navbar, bg-base-100, shadow-md) -->
-<nav class="navbar bg-base-100 shadow-md min-h-20">
+<nav class="navbar bg-base-100 min-h-20 shadow-md">
   <!-- PARTIE GAUCHE DE LA NAVBAR (logo + nom) -->
   <div class="navbar-start">
     <!-- LIEN LOGO - Retour à l'accueil -->
@@ -71,14 +71,17 @@ const { links = defaultLinks } = Astro.props
             <li class="overflow-visible">
               <a
                 href={link.href}
-                class="nav-link-with-tooltip rounded-full px-4 py-2 font-medium transition-all hover:bg-primary/15 hover:text-primary relative"
+                class="nav-link-with-tooltip hover:bg-primary/15 hover:text-primary relative rounded-full px-4 py-2 font-medium transition-all"
                 data-tooltip={link.tooltip}
                 data-tooltip-position="bottom"
               >
-                {link.icon && <Icon name={link.icon} size={18} class="opacity-70" />}
+                {link.icon && <Icon name={link.icon} size={23} class="opacity-70" />}
                 {link.label}
                 {link.disabled && (
-                  <span class="absolute -bottom-1 left-2 text-[9px] font-semibold tracking-wide leading-none px-1.5 py-0.5 rounded-full pointer-events-none" style="background: color-mix(in oklch, var(--color-primary) 12%, transparent); color: var(--color-primary); opacity: 0.85;">
+                  <span
+                    class="pointer-events-none absolute -bottom-1 left-2 rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none tracking-wide"
+                    style="background: color-mix(in oklch, var(--color-primary) 12%, transparent); color: var(--color-primary); opacity: 0.85;"
+                  >
                     bientôt
                   </span>
                 )}
@@ -104,7 +107,11 @@ const { links = defaultLinks } = Astro.props
     <SearchModal client:load />
 
     <!-- CONTRÔLE THÈME : toggle cycle simple -->
-    <button id="theme-toggle" class="btn btn-ghost btn-circle" title="Changer le thème (Cmd+Shift+L)">
+    <button
+      id="theme-toggle"
+      class="btn btn-ghost btn-circle"
+      title="Changer le thème (Cmd+Shift+L)"
+    >
       <Icon name="sun" id="sun-icon" size={20} class="inline-block" />
       <Icon name="moon" id="moon-icon" size={20} class="inline-block hidden" />
     </button>
@@ -187,7 +194,7 @@ const { links = defaultLinks } = Astro.props
                   data-tooltip={link.tooltip}
                   data-tooltip-position="right"
                 >
-                  {link.icon && <Icon name={link.icon} size={16} class="opacity-75" />}
+                  {link.icon && <Icon name={link.icon} size={20} class="opacity-75" />}
                   {link.label}
                   {link.tooltip && (
                     <span class="tooltip-bubble" data-position="right">
@@ -245,8 +252,8 @@ const { links = defaultLinks } = Astro.props
   }
 
   /* Neutralise l'espace de ligne du wrapper <span> de l'Icon */
-  .nav-link-with-tooltip > span[role="presentation"],
-  .nav-link-with-tooltip > span[role="img"] {
+  .nav-link-with-tooltip > span[role='presentation'],
+  .nav-link-with-tooltip > span[role='img'] {
     display: flex !important;
     align-items: center;
     line-height: 0;

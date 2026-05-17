@@ -24,24 +24,24 @@ export const blogEnabled = process.env.BLOG_ENABLED !== 'false'
 export const defaultLinks: NavLink[] = [
   {
     href: blogEnabled ? '/blog' : '/blog/coming-soon',
-    label: 'Blog ✦',
-    icon: 'bookmark',
+    label: 'Blog',
+    icon: 'book-open-text',
     tooltip: blogEnabled
       ? "Le petit blog - où l'on parle organisation & productivité douce 🌸"
-      : "Blog bientôt disponible 🌸",
+      : 'Blog bientôt disponible 🌸',
     disabled: !blogEnabled,
   },
   {
     href: '/events',
-    label: 'Événements ✶',
-    icon: 'hand-raised',
-    tooltip: "Des moments pour se retrouver et grandir ensemble 🌱",
+    label: 'Événements',
+    icon: 'calendar-heart',
+    tooltip: 'Des moments pour se retrouver et grandir ensemble 🌱',
   },
   {
     href: '/shop',
-    label: "S'équiper ◈",
-    icon: 'sliders-horizontal',
-    tooltip: "Mes meilleurs outils et systèmes pour gagner du temps en douceur 🫶🌸",
+    label: "S'équiper",
+    icon: 'shopping-bag',
+    tooltip: 'Mes meilleurs outils et systèmes pour gagner du temps en douceur 🫶🌸',
   },
 ] satisfies NavLink[]
 
@@ -50,7 +50,7 @@ export const footerLinks: NavLink[] = [
   {
     href: '/about',
     label: 'Qui suis-je ?',
-    tooltip: "Apprends à me connaître et découvre mon parcours 💜",
+    tooltip: 'Apprends à me connaître et découvre mon parcours 💜',
   },
   {
     href: '/now',
