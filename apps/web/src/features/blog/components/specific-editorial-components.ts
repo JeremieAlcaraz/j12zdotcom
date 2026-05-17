@@ -49,3 +49,7 @@ export {
 } from './sources/specific/structural-tools'
 
 export { SalamiSlicer, FiveWhysExcavator, DecisionTree } from './sources/specific/cognitive-tools'
+
+export { AuthorBio, BeforeAfterSlider } from './sources/specific/article-extras'
+export { AudioSnippet } from './sources/specific/media-widgets'
+export { ReactionButton, SentimentPoll } from './sources/specific/feedback-widgets'

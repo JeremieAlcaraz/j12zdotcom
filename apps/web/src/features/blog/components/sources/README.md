@@ -37,7 +37,6 @@ Fichiers actuels :
 core/editorial-primitives.tsx
 core/editorial-blocks.tsx
 core/editorial-media.tsx
-core/editorial-feedback.tsx
 core/editorial-visuals.tsx
 core/article-diagram.astro
 ```
@@ -59,6 +58,9 @@ specific/structural-tools.tsx
 specific/productivity-tools.tsx
 specific/learning-tools.tsx
 specific/priority-tools.tsx
+specific/article-extras.tsx
+specific/media-widgets.tsx
+specific/feedback-widgets.tsx
 ```
 
 Ils ne sont pas disponibles automatiquement dans les articles MDX. Ils peuvent être utilisés ponctuellement via import explicite ou promus plus tard vers `core/` avec une issue dédiée.

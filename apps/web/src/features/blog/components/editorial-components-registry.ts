@@ -47,9 +47,9 @@ export const editorialComponentsRegistry = [
   },
   {
     component: 'AudioSnippet',
-    role: 'Bloc audio court avec titre et durée.',
-    source: './sources/core/editorial-media',
-    type: 'core',
+    role: 'Bloc audio court avec titre et durée, conservé pour les articles laboratoire.',
+    source: './sources/specific/media-widgets',
+    type: 'specific',
   },
   {
     component: 'SoftCodeBlock',
@@ -107,15 +107,15 @@ export const editorialComponentsRegistry = [
   },
   {
     component: 'AuthorBio',
-    role: 'Bloc bio auteur pour contextualiser la signature.',
-    source: './sources/core/editorial-blocks',
-    type: 'core',
+    role: 'Bloc bio auteur placeholder, conservé pour les articles laboratoire.',
+    source: './sources/specific/article-extras',
+    type: 'specific',
   },
   {
     component: 'BeforeAfterSlider',
-    role: 'Comparaison visuelle avant/après.',
-    source: './sources/core/editorial-blocks',
-    type: 'core',
+    role: 'Comparaison visuelle avant/après, utile ponctuellement mais hors palette core.',
+    source: './sources/specific/article-extras',
+    type: 'specific',
   },
   {
     component: 'ArticleVerticalStepper',
@@ -131,15 +131,15 @@ export const editorialComponentsRegistry = [
   },
   {
     component: 'ReactionButton',
-    role: 'Bouton de réaction simple à un contenu.',
-    source: './sources/core/editorial-feedback',
-    type: 'core',
+    role: 'Bouton de réaction simple à un contenu, expérimental et non persisté.',
+    source: './sources/specific/feedback-widgets',
+    type: 'specific',
   },
   {
     component: 'SentimentPoll',
-    role: 'Sondage de ressenti léger dans un article.',
-    source: './sources/core/editorial-feedback',
-    type: 'core',
+    role: 'Sondage de ressenti léger dans un article, expérimental et non persisté.',
+    source: './sources/specific/feedback-widgets',
+    type: 'specific',
   },
   {
     component: 'MoodDivider',

@@ -25,7 +25,7 @@ export {
   TooltipTerm,
   SoftLinkButton,
 } from './sources/core/editorial-primitives'
-export { AudioSnippet, SoftCodeBlock } from './sources/core/editorial-media'
+export { SoftCodeBlock } from './sources/core/editorial-media'
 export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
 export { default as ArticleFAQ } from '@/ui/faq/ui/FaqSection.astro'
 
@@ -37,10 +37,7 @@ export {
   ArticleTable,
   ArticleVerticalStepper,
   KeyTakeawayList,
-  AuthorBio,
-  BeforeAfterSlider,
   GlassCard,
 } from './sources/core/editorial-blocks'
 
-export { ReactionButton, SentimentPoll } from './sources/core/editorial-feedback'
 export { MoodDivider, WaveDivider } from './sources/core/editorial-visuals'
