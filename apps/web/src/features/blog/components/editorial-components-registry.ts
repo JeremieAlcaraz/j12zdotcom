@@ -40,55 +40,45 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
-    component: 'Strong',
+    component: 'ArticleStrong',
     role: 'Accent inline fort pour signaler une idée importante dans une phrase.',
-    source: './sources/core/editorial-typography',
+    source: '@/shared/ui/rich-content',
     type: 'core',
   },
   {
-    component: 'Emphasis',
+    component: 'ArticleEmphasis',
     role: 'Emphase inline douce pour nuancer une phrase ou changer légèrement la voix éditoriale.',
-    source: './sources/core/editorial-typography',
+    source: '@/shared/ui/rich-content',
     type: 'core',
   },
   {
-    component: 'Term',
+    component: 'ArticleTerm',
     role: 'Terme pédagogique inline non interactif pour repérer une notion ou un concept.',
-    source: './sources/core/editorial-typography',
+    source: '@/shared/ui/rich-content',
     type: 'core',
   },
   {
-<<<<<<< Updated upstream
+    component: 'ArticleHeading',
+    role: 'Titre article contrôlé pour les contenus MDX composés.',
+    source: '@/shared/ui/rich-content',
+    type: 'core',
+  },
+  {
+    component: 'ArticleParagraph',
+    role: 'Paragraphe article contrôlé pour le corps de lecture ou les leads composés.',
+    source: '@/shared/ui/rich-content',
+    type: 'core',
+  },
+  {
+    component: 'ArticleText',
+    role: 'Texte article court ou secondaire pour captions, notes et méta-informations éditoriales.',
+    source: '@/shared/ui/rich-content',
+    type: 'core',
+  },
+  {
     component: 'ArticleLinkButton',
     role: 'Lien bouton doux intégré au flux article.',
     source: '@/shared/ui/rich-content',
-||||||| Stash base
-    component: 'SoftLinkButton',
-    role: 'Lien CTA léger intégré au flux éditorial.',
-    source: './sources/core/editorial-primitives',
-=======
-    component: 'Heading',
-    role: 'Titre éditorial contrôlé pour les contenus MDX composés.',
-    source: './sources/core/editorial-typography',
-    type: 'core',
-  },
-  {
-    component: 'Paragraph',
-    role: 'Paragraphe éditorial contrôlé pour le corps de lecture ou les leads composés.',
-    source: './sources/core/editorial-typography',
-    type: 'core',
-  },
-  {
-    component: 'Text',
-    role: 'Texte court ou secondaire pour captions, notes et méta-informations éditoriales.',
-    source: './sources/core/editorial-typography',
-    type: 'core',
-  },
-  {
-    component: 'SoftLinkButton',
-    role: 'Lien CTA léger intégré au flux éditorial.',
-    source: './sources/core/editorial-primitives',
->>>>>>> Stashed changes
     type: 'core',
   },
   {
@@ -118,7 +108,7 @@ export const editorialComponentsRegistry = [
   {
     component: 'ArticleFAQ',
     role: 'Section FAQ réutilisable dans un article, alias éditorial du composant partagé FaqSection.',
-    source: '@/ui/faq/ui/FaqSection.astro',
+    source: '@shared/ui/faq/ui/FaqSection.astro',
     type: 'core',
   },
   {

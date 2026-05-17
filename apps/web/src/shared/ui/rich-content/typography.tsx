@@ -151,11 +151,11 @@ const textStyles: Record<TextVariant, CSSProperties> = {
   },
 }
 
-export const Strong = ({ children, variant = 'default' }: InlineTypographyProps & { variant?: StrongVariant }) => {
+export const ContentStrong = ({ children, variant = 'default' }: InlineTypographyProps & { variant?: StrongVariant }) => {
   return <strong style={strongStyles[variant]}>{children}</strong>
 }
 
-export const Emphasis = ({
+export const ContentEmphasis = ({
   children,
   variant = 'default',
   as = 'em',
@@ -164,11 +164,11 @@ export const Emphasis = ({
   return <Tag style={emphasisStyles[variant]}>{children}</Tag>
 }
 
-export const Term = ({ children, variant = 'default' }: InlineTypographyProps & { variant?: TermVariant }) => {
+export const ContentTerm = ({ children, variant = 'default' }: InlineTypographyProps & { variant?: TermVariant }) => {
   return <span style={termStyles[variant]}>{children}</span>
 }
 
-export const Heading = ({
+export const ContentHeading = ({
   children,
   level = 2,
   variant = 'section',
@@ -177,11 +177,11 @@ export const Heading = ({
   return <Tag style={headingStyles[variant]}>{children}</Tag>
 }
 
-export const Paragraph = ({ children, variant = 'body' }: BlockTypographyProps & { variant?: ParagraphVariant }) => {
+export const ContentParagraph = ({ children, variant = 'body' }: BlockTypographyProps & { variant?: ParagraphVariant }) => {
   return <p style={paragraphStyles[variant]}>{children}</p>
 }
 
-export const Text = ({
+export const ContentText = ({
   children,
   variant = 'body',
   as = 'span',

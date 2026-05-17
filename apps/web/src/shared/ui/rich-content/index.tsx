@@ -87,3 +87,12 @@ export const SoftLinkButton: React.FC<{ href: string; children: React.ReactNode 
     </a>
   )
 }
+
+export {
+  ContentStrong,
+  ContentEmphasis,
+  ContentTerm,
+  ContentHeading,
+  ContentParagraph,
+  ContentText,
+} from './typography'
