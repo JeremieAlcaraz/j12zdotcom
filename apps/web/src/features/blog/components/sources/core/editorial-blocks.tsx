@@ -186,7 +186,7 @@ export const ArticleTable: React.FC<{
   caption?: string
 }> = ({ columns, rows, caption }) => {
   return (
-    <figure className="not-prose my-10 overflow-hidden rounded-[1.5rem] shadow-sm" style={{ border: '1px solid var(--blog-card-border)' }}>
+    <figure className="article-table not-prose my-10 overflow-hidden rounded-[1.5rem] shadow-sm" style={{ border: '1px solid var(--blog-card-border)' }}>
       <div className="overflow-x-auto" style={{ backgroundColor: 'var(--blog-card-bg)' }}>
         <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}

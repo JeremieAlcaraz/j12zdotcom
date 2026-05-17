@@ -177,6 +177,11 @@
   color: var(--blog-text-light) !important;
 }
 
+/* ── Core editorial tables ─────────────────────────────────────── */
+[data-theme='night'] body.blog-page .article-table tbody tr:hover {
+  background-color: var(--blog-card-bg-subtle) !important;
+}
+
 /* ── Borders ──────────────────────────────────────────────────── */
 [data-theme='night'] body.blog-page .border-white {
   border-color: var(--blog-card-border) !important;
