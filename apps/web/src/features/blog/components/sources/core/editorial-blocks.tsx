@@ -1,5 +1,5 @@
 import React from 'react'
-import { Check, Sparkles, Star } from 'lucide-react'
+import { Sparkles, Star } from 'lucide-react'
 type ArticleTone = 'salmon' | 'sky' | 'neutral'
 
 const getToneVars = (tone: ArticleTone = 'salmon') => {
@@ -231,35 +231,44 @@ export const ArticleTable: React.FC<{
   )
 }
 
-export const KeyTakeawayList: React.FC<{ points: string[] }> = ({ points }) => {
+export const ArticleKeyPoints: React.FC<{ points: string[]; title?: string }> = ({
+  points,
+  title = "L'essentiel à retenir",
+}) => {
   return (
-    <div className="my-8 rounded-3xl p-8" style={{ backgroundColor: 'var(--blog-sky-bg)' }}>
+    <aside
+      className="not-prose my-10 rounded-[1.75rem] p-6 md:p-7"
+      style={{
+        backgroundColor: 'var(--blog-card-bg)',
+        border: '1px solid var(--blog-sky-border)',
+        boxShadow: '0 18px 54px -40px rgba(45,35,55,0.36)',
+      }}
+    >
       <h3
-        className="mb-6 flex items-center gap-2 font-serif text-xl font-bold"
+        className="mb-5 font-serif text-[clamp(1.2rem,1.8vw,1.45rem)] font-bold leading-tight"
         style={{ color: 'var(--blog-text)' }}
       >
-        <Star size={24} className="fill-current" style={{ color: 'var(--blog-sky)' }} />
-        L'essentiel à retenir
+        {title}
       </h3>
-      <ul className="space-y-4">
+      <ul className="m-0 grid list-none gap-3 p-0">
         {points.map((point, i) => (
-          <li key={i} className="flex items-start gap-3">
-            <div
-              className="mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
-              style={{
-                backgroundColor: 'var(--blog-card-bg)',
-                border: '1px solid var(--blog-sky-border)',
-              }}
-            >
-              <Check size={12} style={{ color: 'var(--blog-sky)' }} />
-            </div>
-            <span className="text-sm leading-relaxed" style={{ color: 'var(--blog-text-muted)' }}>
+          <li
+            key={i}
+            className="grid grid-cols-[1.15rem_minmax(0,1fr)] gap-3 !pl-0 before:!hidden before:!content-none"
+          >
+            <Star
+              size={14}
+              className="mt-1 fill-current"
+              style={{ color: 'var(--blog-sky)' }}
+              aria-hidden="true"
+            />
+            <span className="text-sm leading-6" style={{ color: 'var(--blog-text-muted)' }}>
               {point}
             </span>
           </li>
         ))}
       </ul>
-    </div>
+    </aside>
   )
 }
 

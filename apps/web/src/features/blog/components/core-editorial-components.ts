@@ -38,8 +38,8 @@ export {
   ArticleRelatedPosts,
   ArticleTable,
   ArticleVerticalStepper,
-  KeyTakeawayList,
+  ArticleKeyPoints,
   GlassCard,
 } from './sources/core/editorial-blocks'
 
-export { MoodDivider, WaveDivider } from './sources/core/editorial-visuals'
+export { ArticleDivider } from './sources/core/editorial-visuals'

@@ -118,8 +118,8 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
-    component: 'KeyTakeawayList',
-    role: 'Liste de points clés à retenir.',
+    component: 'ArticleKeyPoints',
+    role: 'Liste de points clés à retenir dans un article.',
     source: './sources/core/editorial-blocks',
     type: 'core',
   },
@@ -166,14 +166,8 @@ export const editorialComponentsRegistry = [
     type: 'specific',
   },
   {
-    component: 'MoodDivider',
-    role: 'Séparateur visuel doux entre deux sections.',
-    source: './sources/core/editorial-visuals',
-    type: 'core',
-  },
-  {
-    component: 'WaveDivider',
-    role: 'Séparateur visuel en vague pour rythmer l’article.',
+    component: 'ArticleDivider',
+    role: 'Séparateur éditorial doux entre deux sections d’article.',
     source: './sources/core/editorial-visuals',
     type: 'core',
   },
