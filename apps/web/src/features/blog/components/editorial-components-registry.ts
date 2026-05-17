@@ -40,6 +40,24 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
+    component: 'Strong',
+    role: 'Accent inline fort pour signaler une idée importante dans une phrase.',
+    source: './sources/core/editorial-typography',
+    type: 'core',
+  },
+  {
+    component: 'Emphasis',
+    role: 'Emphase inline douce pour nuancer une phrase ou changer légèrement la voix éditoriale.',
+    source: './sources/core/editorial-typography',
+    type: 'core',
+  },
+  {
+    component: 'Term',
+    role: 'Terme pédagogique inline non interactif pour repérer une notion ou un concept.',
+    source: './sources/core/editorial-typography',
+    type: 'core',
+  },
+  {
     component: 'SoftLinkButton',
     role: 'Lien CTA léger intégré au flux éditorial.',
     source: './sources/core/editorial-primitives',

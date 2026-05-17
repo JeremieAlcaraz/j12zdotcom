@@ -25,6 +25,7 @@ export {
   TooltipTerm,
   SoftLinkButton,
 } from './sources/core/editorial-primitives'
+export { Strong, Emphasis, Term } from './sources/core/editorial-typography'
 export { SoftCodeBlock } from './sources/core/editorial-media'
 export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
 export { default as RichText } from './sources/core/rich-text.astro'
