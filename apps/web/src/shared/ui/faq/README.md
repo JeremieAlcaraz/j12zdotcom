@@ -2,7 +2,7 @@
 
 ## Kind
 
-`capability-feature`
+`shared-ui-capability`
 
 ## Responsibility
 
@@ -10,14 +10,15 @@ Provide reusable FAQ accordion/SEO experience used across pages and flows.
 
 ## Public API
 
-- No `index.ts` yet (direct imports currently used).
+- `@shared/ui/faq`
+- Direct subpath imports remain available for Astro/React islands when needed.
 
 ## Boundaries
 
 - Owns:
-  - UI/logic specific to `faq`.
+  - Shared UI/logic specific to FAQ rendering and FAQPage JSON-LD integration.
 - Does not own:
-  - Generic shared primitives (`src/ui`).
+  - Domain-specific FAQ content (`features/*/content`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

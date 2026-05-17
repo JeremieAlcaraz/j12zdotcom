@@ -8,7 +8,7 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
-import FaqAccordionIsland from '@/ui/faq/islands/FaqAccordionIsland'
+import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
 
 type TicketSalesPageRendererProps = {
   product: ShopProduct

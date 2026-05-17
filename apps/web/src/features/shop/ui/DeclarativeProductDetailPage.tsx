@@ -7,7 +7,7 @@ import { getProductPageConfig, type ProductPageCta, type ProductPageSection } fr
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
-import FaqAccordionIsland from '@/ui/faq/islands/FaqAccordionIsland'
+import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
 import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {

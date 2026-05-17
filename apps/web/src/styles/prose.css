@@ -207,7 +207,8 @@
 .prose :where(tbody tr:hover) { background: #FDFCFB; }
 
 /* ── Images ─────────────────────────────────────────────────────────────────── */
-.prose :where(img) {
+/* Keep prose image defaults out of autonomous editorial components. */
+.prose :where(img):not(:where(.not-prose, .not-prose *)) {
   border-radius: 1.25rem;
   box-shadow: 0 8px 32px -8px rgba(0,0,0,0.12);
   display: block;
@@ -215,8 +216,8 @@
   margin-right: auto;
   max-width: 100%;
 }
-.prose :where(figure) { text-align: center; }
-.prose :where(figcaption) {
+.prose :where(figure):not(:where(.not-prose, .not-prose *)) { text-align: center; }
+.prose :where(figcaption):not(:where(.not-prose, .not-prose *)) {
   font-size: 0.8em;
   color: var(--prose-muted);
   margin-top: 0.75em;
