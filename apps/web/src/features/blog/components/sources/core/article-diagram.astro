@@ -18,7 +18,7 @@ const { src, title, alt = title ?? 'Diagramme statique', caption } = Astro.props
 <figure class="article-diagram not-prose">
   {title && <h4 class="article-diagram__title">{title}</h4>}
   <div class="article-diagram__media">
-    <img src={src} alt={alt} loading="lazy" decoding="async" />
+    <img src={src} alt={alt} decoding="async" />
   </div>
   {caption && <figcaption class="article-diagram__caption">{caption}</figcaption>}
 </figure>
@@ -54,8 +54,12 @@ const { src, title, alt = title ?? 'Diagramme statique', caption } = Astro.props
   }
 
   .article-diagram__media img {
-    height: auto;
+    display: block;
+    width: auto;
     max-width: 100%;
+    max-height: 32rem;
+    height: auto;
+    min-width: 0;
   }
 
   .article-diagram__caption {

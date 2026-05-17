@@ -95,7 +95,7 @@ Les sources core peuvent être de deux types :
 - `.tsx` : composants React exportables par `../core-editorial-components.ts`, donc disponibles automatiquement dans les articles MDX via `../article-mdx-components.ts` ;
 - `.astro` : composants éditoriaux core exportables par `../core-editorial-components.ts` quand Astro est le meilleur runtime ou qu’aucun JavaScript client n’est nécessaire.
 
-`core/article-diagram.astro` rend des images de diagrammes statiques via `src` : SVG/PNG/WebP Mermaid déjà générés ailleurs, sans rendu Mermaid runtime.
+`core/article-diagram.astro` rend des images de diagrammes statiques via `src` : SVG/PNG/WebP Mermaid déjà générés ailleurs, sans rendu Mermaid runtime. Les SVG Mermaid générés par le workflow `just mermaid*` utilisent le thème statique j12z `apps/web/scripts/mermaid-j12z-theme.json` pour rester cohérents avec les thèmes blog.
 
 ## Règle de décision
 

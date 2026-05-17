@@ -11,9 +11,11 @@ const OUTPUT_DIR = join(ROOT, 'public/generated/mermaid')
 const HASH_PREFIX = 'j12z-mermaid-source-sha256:'
 const DEFAULT_RENDERER = 'mmdr'
 const RENDERER_VERSION = 'mermaid-rs-renderer:0.2.2'
-const RENDER_OPTIONS = ['--width', '1200', '--height', '800']
-const STATIC_MERMAID_IMPORT =
-  "import StaticMermaid from '@/features/blog/components/sources/core/editorial-diagrams.astro'"
+const MERMAID_THEME_CONFIG = join(ROOT, 'scripts/mermaid-j12z-theme.json')
+const RENDER_OPTIONS = ['--width', '1200', '--height', '800', '--configFile', MERMAID_THEME_CONFIG]
+const RENDER_HASH_OPTIONS = ['--width', '1200', '--height', '800', '--configFile', 'scripts/mermaid-j12z-theme.json']
+const ARTICLE_DIAGRAM_IMPORT =
+  "import ArticleDiagram from '@/features/blog/components/sources/core/article-diagram.astro'"
 
 const mode = process.argv[2] ?? 'render'
 const flags = new Set(process.argv.slice(3).filter(arg => arg.startsWith('--')))
@@ -29,8 +31,14 @@ function fail(message) {
 }
 
 function hashSource(source) {
+  const themeConfig = existsSync(MERMAID_THEME_CONFIG)
+    ? readFileSync(MERMAID_THEME_CONFIG, 'utf8')
+    : ''
+
   return createHash('sha256')
-    .update(`${RENDERER_VERSION}\n${RENDER_OPTIONS.join(' ')}\n`)
+    .update(`${RENDERER_VERSION}\n${RENDER_HASH_OPTIONS.join(' ')}\n`)
+    .update(themeConfig)
+    .update('\n')
     .update(source)
     .digest('hex')
 }
@@ -142,6 +150,7 @@ function hasStagedMermaidSignal() {
     const content = readFileSync(absolute, 'utf8')
     return (
       content.includes('```mermaid') ||
+      content.includes('ArticleDiagram') ||
       content.includes('StaticMermaid') ||
       content.includes('MermaidDiagram')
     )
@@ -278,21 +287,21 @@ function escapeMdx(value) {
 }
 
 function componentFor({ svgUrl, title, alt }) {
-  const lines = ['<StaticMermaid', `  src="${svgUrl}"`]
+  const lines = ['<ArticleDiagram', `  src="${svgUrl}"`]
   if (title) lines.push(`  title="${escapeMdx(title)}"`)
   if (alt) lines.push(`  alt="${escapeMdx(alt)}"`)
   lines.push('/>')
   return lines.join('\n')
 }
 
-function ensureStaticMermaidImport(content) {
-  if (content.includes(STATIC_MERMAID_IMPORT)) return content
+function ensureArticleDiagramImport(content) {
+  if (content.includes(ARTICLE_DIAGRAM_IMPORT)) return content
 
   const frontmatterMatch = content.match(/^---\n[\s\S]*?\n---\n?/)
   const insertAt = frontmatterMatch ? frontmatterMatch[0].length : 0
   const before = content.slice(0, insertAt)
   const after = content.slice(insertAt).replace(/^\n*/, '')
-  return `${before}${before && !before.endsWith('\n') ? '\n' : ''}${STATIC_MERMAID_IMPORT}\n\n${after}`
+  return `${before}${before && !before.endsWith('\n') ? '\n' : ''}${ARTICLE_DIAGRAM_IMPORT}\n\n${after}`
 }
 
 function repoPathToSourcePath(repoPath) {
@@ -402,7 +411,7 @@ function convertArticle({ checkOnly = false } = {}) {
 
   if (extension !== '.mdx') {
     fail(
-      `Inline Mermaid conversion uses StaticMermaid and requires MDX. Rename to .mdx first: ${rel(articlePath)}`
+      `Inline Mermaid conversion uses ArticleDiagram and requires MDX. Rename to .mdx first: ${rel(articlePath)}`
     )
   }
 
@@ -449,7 +458,7 @@ function convertArticle({ checkOnly = false } = {}) {
     console.log(`✓ extracted ${rel(sourcePath)}`)
   }
 
-  rewritten = ensureStaticMermaidImport(rewritten)
+  rewritten = ensureArticleDiagramImport(rewritten)
   writeFileSync(articlePath, rewritten)
   console.log(`✓ updated ${rel(articlePath)}`)
 
