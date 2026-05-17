@@ -26,7 +26,7 @@ export {
   SoftLinkButton,
 } from './sources/core/editorial-primitives'
 export { Strong, Emphasis, Term } from './sources/core/editorial-typography'
-export { SoftCodeBlock } from './sources/core/editorial-media'
+export { ArticleCopyBlock } from './sources/core/editorial-media'
 export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
 export { default as RichText } from './sources/core/rich-text.astro'
 export { default as ArticleFAQ } from '@/ui/faq/ui/FaqSection.astro'
@@ -39,7 +39,7 @@ export {
   ArticleTable,
   ArticleVerticalStepper,
   ArticleKeyPoints,
-  GlassCard,
+  ArticleDefinition,
 } from './sources/core/editorial-blocks'
 
 export { ArticleDivider } from './sources/core/editorial-visuals'

@@ -70,8 +70,8 @@ export const editorialComponentsRegistry = [
     type: 'specific',
   },
   {
-    component: 'SoftCodeBlock',
-    role: 'Bloc code éditorialisé et adouci visuellement.',
+    component: 'ArticleCopyBlock',
+    role: 'Bloc de contenu copiable pour code, texte brut ou Markdown.',
     source: './sources/core/editorial-media',
     type: 'core',
   },
@@ -148,8 +148,8 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
-    component: 'GlassCard',
-    role: 'Carte glossaire pour présenter un mot et sa définition.',
+    component: 'ArticleDefinition',
+    role: 'Carte définition avec rendu glass pour présenter une notion éditoriale.',
     source: './sources/core/editorial-blocks',
     type: 'core',
   },

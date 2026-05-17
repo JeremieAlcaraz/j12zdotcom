@@ -388,10 +388,14 @@ export const ArticleVerticalStepper: React.FC<{ steps: { title: string; desc: st
   )
 }
 
-export const GlassCard: React.FC<{ word: string; def: string }> = ({ word, def }) => {
+export const ArticleDefinition: React.FC<{
+  term: string
+  definition?: string
+  children?: React.ReactNode
+}> = ({ term, definition, children }) => {
   return (
-    <div
-      className="relative my-6 overflow-hidden rounded-2xl p-6 shadow-sm backdrop-blur-md"
+    <aside
+      className="not-prose relative my-6 overflow-hidden rounded-2xl p-6 shadow-sm backdrop-blur-md"
       style={{
         backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 70%, transparent)',
         border: '1px solid var(--blog-card-border)',
@@ -400,19 +404,20 @@ export const GlassCard: React.FC<{ word: string; def: string }> = ({ word, def }
       <div
         className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-2xl"
         style={{ backgroundColor: 'var(--blog-salmon)' }}
+        aria-hidden="true"
       />
       <h4
         className="relative z-10 mb-2 font-serif text-lg font-bold"
         style={{ color: 'var(--blog-text)' }}
       >
-        {word}
+        {term}
       </h4>
-      <p
-        className="relative z-10 text-sm leading-relaxed"
+      <div
+        className="relative z-10 text-sm leading-relaxed [&>*:last-child]:mb-0 [&>*:first-child]:mt-0"
         style={{ color: 'var(--blog-text-muted)' }}
       >
-        {def}
-      </p>
-    </div>
+        {children ?? <p className="m-0">{definition}</p>}
+      </div>
+    </aside>
   )
 }
