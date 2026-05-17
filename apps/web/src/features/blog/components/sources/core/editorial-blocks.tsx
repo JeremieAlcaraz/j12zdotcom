@@ -1,6 +1,32 @@
 import React, { useState } from 'react'
-import { Check, Star } from 'lucide-react'
+import { ArrowRight, Check, Sparkles, Star } from 'lucide-react'
 import type { TableRow } from '../../types'
+
+type ArticleTone = 'salmon' | 'sky' | 'neutral'
+
+const getToneVars = (tone: ArticleTone = 'salmon') => {
+  if (tone === 'sky') {
+    return {
+      accent: 'var(--blog-sky)',
+      accentBg: 'var(--blog-sky-bg)',
+      accentBorder: 'var(--blog-sky-border)',
+    }
+  }
+
+  if (tone === 'neutral') {
+    return {
+      accent: 'var(--blog-text-muted)',
+      accentBg: 'var(--blog-card-bg-subtle)',
+      accentBorder: 'var(--blog-card-border)',
+    }
+  }
+
+  return {
+    accent: 'var(--blog-salmon)',
+    accentBg: 'var(--blog-salmon-bg)',
+    accentBorder: 'var(--blog-salmon-border)',
+  }
+}
 
 const CategoryBadge: React.FC<{ children: React.ReactNode; color?: 'salmon' | 'sky' }> = ({
   children,
@@ -26,6 +52,167 @@ const CategoryBadge: React.FC<{ children: React.ReactNode; color?: 'salmon' | 's
     >
       {children}
     </span>
+  )
+}
+
+export const ArticleCallout: React.FC<{
+  title?: string
+  eyebrow?: string
+  tone?: ArticleTone
+  icon?: React.ReactNode
+  children: React.ReactNode
+}> = ({ title, eyebrow, tone = 'salmon', icon = '✦', children }) => {
+  const toneVars = getToneVars(tone)
+
+  return (
+    <aside
+      className="not-prose my-10 overflow-hidden rounded-[1.75rem] p-6 shadow-[0_18px_54px_-38px_rgba(45,35,55,0.38)] md:p-7"
+      style={{
+        backgroundColor: 'var(--blog-card-bg)',
+        border: `1px solid ${toneVars.accentBorder}`,
+      }}
+    >
+      {(eyebrow || title) && (
+        <div className="mb-4 flex items-center gap-3">
+          <span
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl text-base"
+            style={{ backgroundColor: toneVars.accentBg, color: toneVars.accent }}
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+          <div>
+            {eyebrow && (
+              <p
+                className="m-0 text-[0.66rem] font-extrabold uppercase tracking-[0.16em]"
+                style={{ color: toneVars.accent }}
+              >
+                {eyebrow}
+              </p>
+            )}
+            {title && (
+              <h3 className="m-0 font-serif text-[1.15rem] leading-tight" style={{ color: 'var(--blog-text)' }}>
+                {title}
+              </h3>
+            )}
+          </div>
+        </div>
+      )}
+      <div
+        className="font-serif text-[clamp(1.12rem,1.65vw,1.38rem)] leading-[1.58] [&>*:last-child]:mb-0 [&>*:first-child]:mt-0"
+        style={{ color: 'var(--blog-text)' }}
+      >
+        {children}
+      </div>
+    </aside>
+  )
+}
+
+export const ArticleQuote: React.FC<{
+  by?: string
+  label?: string
+  avatarSrc?: string
+  children: React.ReactNode
+}> = ({ by, label = 'Note du jour', avatarSrc = 'https://picsum.photos/100/100?grayscale', children }) => {
+  return (
+    <figure
+      className="not-prose my-10 rounded-xl border-l-4 p-8 text-left font-serif text-lg italic leading-relaxed shadow-sm"
+      style={{
+        backgroundColor: 'var(--blog-card-bg-subtle)',
+        borderColor: 'var(--blog-salmon-border)',
+        color: 'var(--blog-text)',
+      }}
+    >
+      <div className="m-0 border-0 bg-transparent p-0 [&_p]:m-0 [&_p]:inline">
+        <span aria-hidden="true">&quot;</span>
+        {children}
+        <span aria-hidden="true">&quot;</span>
+      </div>
+      <figcaption className="mt-4 flex items-center gap-3 not-italic">
+        <div className="h-8 w-8 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--blog-card-border)' }}>
+          <img src={avatarSrc} alt="" className="h-full w-full object-cover" />
+        </div>
+        <span
+          className="text-xs font-bold uppercase tracking-wider"
+          style={{ color: 'var(--blog-text-light)' }}
+        >
+          {by ?? label}
+        </span>
+      </figcaption>
+    </figure>
+  )
+}
+
+export const ArticleNextStep: React.FC<{
+  title: string
+  href?: string
+  label?: string
+  eyebrow?: string
+  children?: React.ReactNode
+}> = ({ title, href, label = 'Continuer la lecture', eyebrow = 'Prochain pas simple', children }) => {
+  return (
+    <aside
+      className="not-prose my-14 overflow-hidden rounded-[2rem] p-7 shadow-[0_22px_70px_-48px_rgba(45,35,55,0.46)] md:p-9"
+      style={{
+        backgroundColor: 'var(--blog-card-bg)',
+        border: '1px solid var(--blog-salmon-border)',
+      }}
+    >
+      <p
+        className="mb-3 w-fit rounded-full px-3 py-1 text-[0.64rem] font-extrabold uppercase tracking-[0.16em]"
+        style={{ backgroundColor: 'var(--blog-salmon-bg)', color: 'var(--blog-salmon)' }}
+      >
+        {eyebrow}
+      </p>
+      <h2 className="m-0 font-serif text-[clamp(1.55rem,2.6vw,2.2rem)] leading-[1.12]" style={{ color: 'var(--blog-text)' }}>
+        {title}
+      </h2>
+      {children && (
+        <div className="mt-4 max-w-xl text-base leading-7 md:text-lg" style={{ color: 'var(--blog-text-muted)' }}>
+          {children}
+        </div>
+      )}
+      {href && (
+        <a
+          href={href}
+          className="mt-6 inline-flex items-center gap-2 text-sm font-bold no-underline transition-transform hover:translate-x-0.5"
+          style={{ color: 'var(--blog-salmon)' }}
+        >
+          {label}
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      )}
+    </aside>
+  )
+}
+
+export const ArticleGrid: React.FC<{
+  items: { title: string; desc: string }[]
+  tone?: ArticleTone
+}> = ({ items, tone = 'salmon' }) => {
+  const toneVars = getToneVars(tone)
+
+  return (
+    <div className="not-prose my-10 grid gap-3 sm:grid-cols-2">
+      {items.map((item, index) => (
+        <article
+          key={`${item.title}-${index}`}
+          className="rounded-[1.5rem] p-5"
+          style={{
+            backgroundColor: 'var(--blog-card-bg-subtle)',
+            border: '1px solid var(--blog-card-border)',
+          }}
+        >
+          <Sparkles size={18} className="mb-3" style={{ color: toneVars.accent }} aria-hidden="true" />
+          <h3 className="m-0 mb-2 font-serif text-lg leading-tight" style={{ color: 'var(--blog-text)' }}>
+            {item.title}
+          </h3>
+          <p className="m-0 text-sm leading-6" style={{ color: 'var(--blog-text-muted)' }}>
+            {item.desc}
+          </p>
+        </article>
+      ))}
+    </div>
   )
 }
 
@@ -198,25 +385,33 @@ export const VerticalStepper: React.FC<{ steps: { title: string; desc: string }[
   steps,
 }) => {
   return (
-    <div className="my-10 border-l-2 pl-4" style={{ borderColor: 'var(--blog-card-border)' }}>
+    <div className="not-prose relative my-10 space-y-8">
+      <div
+        className="absolute bottom-6 left-6 top-6 w-px"
+        style={{ backgroundColor: 'var(--blog-card-border)' }}
+        aria-hidden="true"
+      />
       {steps.map((step, i) => (
-        <div key={i} className="relative pb-8 pl-8 last:pb-0">
+        <div key={i} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-5">
           <div
-            className="absolute -left-[21px] top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
+            className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full text-base font-bold"
             style={{
-              backgroundColor: 'var(--blog-card-bg-subtle)',
+              backgroundColor: 'var(--blog-card-bg)',
               border: '2px solid var(--blog-salmon-border)',
               color: 'var(--blog-salmon)',
+              boxShadow: '0 0 0 6px var(--blog-bg)',
             }}
           >
             {i + 1}
           </div>
-          <h4 className="mb-2 text-lg font-bold" style={{ color: 'var(--blog-text)' }}>
-            {step.title}
-          </h4>
-          <p className="text-sm leading-relaxed" style={{ color: 'var(--blog-text-muted)' }}>
-            {step.desc}
-          </p>
+          <div className="pt-1">
+            <h4 className="m-0 mb-2 font-serif text-[clamp(1.3rem,2vw,1.65rem)] leading-tight" style={{ color: 'var(--blog-text)' }}>
+              {step.title}
+            </h4>
+            <p className="m-0 text-base leading-7" style={{ color: 'var(--blog-text-muted)' }}>
+              {step.desc}
+            </p>
+          </div>
         </div>
       ))}
     </div>

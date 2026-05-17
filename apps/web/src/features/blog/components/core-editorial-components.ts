@@ -27,6 +27,10 @@ export { AudioSnippet, SoftCodeBlock } from './sources/core/editorial-media'
 export { default as FAQ } from '@/ui/faq/ui/FaqSection.astro'
 
 export {
+  ArticleCallout,
+  ArticleNextStep,
+  ArticleGrid,
+  ArticleQuote,
   ComparisonTable,
   KeyTakeawayList,
   RelatedPostCard,
@@ -37,4 +41,4 @@ export {
 } from './sources/core/editorial-blocks'
 
 export { ReactionButton, SentimentPoll } from './sources/core/editorial-feedback'
-export { MoodDivider, WaveDivider, SlowSocialPost } from './sources/core/editorial-visuals'
+export { MoodDivider, WaveDivider } from './sources/core/editorial-visuals'
