@@ -34,7 +34,7 @@ const { title, description, image, isArticle = false } = Astro.props
   </head>
 
   <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
-    <div class="sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
+    <div class="blog-header-shell sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
       <Header />
     </div>
     <slot />
@@ -87,12 +87,38 @@ const { title, description, image, isArticle = false } = Astro.props
   }
 
   /* ── Shell blog : fond et texte depuis les tokens DaisyUI ── */
+  html:has(body.blog-page),
   body.blog-page {
     background-color: var(--color-base-100);
+    overscroll-behavior-y: none;
+  }
+
+  body.blog-page {
     color: var(--color-base-content);
     margin: 0;
     padding: 0;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /*
+   * Le listing blog a un fond décoratif fixed. Pendant le rubber-band scroll
+   * au-dessus de la page, on prolonge le fond solide du header vers le haut
+   * pour éviter un flash de gradient derrière la navbar sticky.
+   */
+  body.blog-page .blog-header-shell {
+    background-color: var(--color-base-100);
+    isolation: isolate;
+  }
+
+  body.blog-page .blog-header-shell::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 100vh;
+    background-color: var(--color-base-100);
+    pointer-events: none;
+    z-index: -1;
   }
 
   /* max-width none pour les articles prose */
