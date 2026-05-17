@@ -320,7 +320,7 @@ export const ArticleRelatedPosts: React.FC<{
               />
             </div>
             <span
-              className="inline-flex w-fit rounded-full px-2.5 py-1 text-[0.58rem] font-extrabold uppercase tracking-[0.09em]"
+              className="inline-flex w-fit rounded-full px-2 py-0.5 text-[0.5rem] font-extrabold uppercase tracking-[0.08em]"
               style={{
                 backgroundColor: 'var(--blog-sky-bg)',
                 border: '1px solid var(--blog-sky-border)',
