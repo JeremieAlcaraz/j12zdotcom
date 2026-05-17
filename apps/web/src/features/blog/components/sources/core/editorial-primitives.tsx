@@ -33,9 +33,15 @@ export const InteractiveHighlight: React.FC<{ children: React.ReactNode; tooltip
   tooltip,
 }) => {
   return (
-    <span className="group relative inline-block cursor-help">
-      <span className="bg-salmon-200/50 group-hover:bg-salmon-200/30 absolute bottom-0 left-0 -z-10 h-2 w-full rounded-md transition-all duration-300 group-hover:h-full" />
-      <span className="relative z-10 font-semibold text-slate-700">{children}</span>
+    <span
+      className="group relative inline rounded-md box-decoration-clone px-1 font-semibold transition-colors duration-300"
+      style={{
+        color: 'var(--blog-text)',
+        backgroundColor: 'var(--blog-salmon-bg)',
+        boxShadow: 'inset 0 -0.18em 0 var(--blog-salmon-border)',
+      }}
+    >
+      <span className="relative z-10">{children}</span>
       <span className="absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-800 px-3 py-1 text-xs text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
         {tooltip}
         <svg

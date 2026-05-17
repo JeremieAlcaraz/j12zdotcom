@@ -2,9 +2,10 @@
 
 Ce dossier est l’espace cible pour les **implémentations actives** des composants éditoriaux blog.
 
-Il ne remplace pas les registres d’exposition :
+Il ne remplace pas les registres d’exposition ni l’inventaire déclaratif :
 
-- `../mdx-components.ts` reste le contrat technique injecté dans les articles MDX ;
+- `../editorial-components-registry.ts` reste la matrice lisible des composants vivants (`component`, `role`, `source`, `type`) ;
+- `../article-mdx-components.ts` reste le contrat technique injecté dans les articles MDX ;
 - `../core-editorial-components.ts` reste la palette exposée par défaut ;
 - `../specific-editorial-components.ts` reste le registre code des composants vivants mais non globaux ;
 - `../business-editorial-components.ts` reste le registre code des composants business/conversion vivants mais non globaux.
@@ -28,7 +29,7 @@ Tout ce qui est legacy, prototype, remove candidate ou needs investigation doit 
 
 Implémentations des composants vraiment actifs dans la palette éditoriale.
 
-Ces composants sont candidats à être exposés par `../core-editorial-components.ts`, et donc disponibles automatiquement dans les articles MDX via `../mdx-components.ts`.
+Ces composants sont candidats à être exposés par `../core-editorial-components.ts`, et donc disponibles automatiquement dans les articles MDX via `../article-mdx-components.ts`.
 
 Fichiers actuels :
 
@@ -91,7 +92,7 @@ Critères : composant encore utile au runtime, intention business claire, potent
 
 Les sources core peuvent être de deux types :
 
-- `.tsx` : composants React exportables par `../core-editorial-components.ts`, donc disponibles automatiquement dans les articles MDX via `../mdx-components.ts` ;
+- `.tsx` : composants React exportables par `../core-editorial-components.ts`, donc disponibles automatiquement dans les articles MDX via `../article-mdx-components.ts` ;
 - `.astro` : composants éditoriaux core à import explicite dans les articles MDX, utiles quand Astro est le meilleur runtime ou qu’aucun JavaScript client n’est nécessaire.
 
 `core/editorial-diagrams.astro` suit cette deuxième règle : il rend des SVG Mermaid statiques via un import explicite.
@@ -107,4 +108,4 @@ Les sources core peuvent être de deux types :
 
 `../business-editorial-components.ts` expose explicitement les composants de `business/` pour les usages business/conversion ponctuels.
 
-Il ne doit pas être exporté par `../mdx-components.ts` : les articles MDX ne reçoivent automatiquement que la palette core. Les composants business restent à import explicite et doivent garder une intention claire : offre, booking, ressource, marketing doux, CTA ou preuve sociale.
+Il ne doit pas être exporté par `../article-mdx-components.ts` : les articles MDX ne reçoivent automatiquement que la palette core. Les composants business restent à import explicite et doivent garder une intention claire : offre, booking, ressource, marketing doux, CTA ou preuve sociale.

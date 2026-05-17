@@ -1,0 +1,375 @@
+export type EditorialComponentType = 'core' | 'specific' | 'business'
+
+export type EditorialComponentRegistryItem = {
+  component: string
+  role: string
+  source: string
+  type: EditorialComponentType
+}
+
+/**
+ * Inventaire déclaratif des composants éditoriaux blog vivants.
+ *
+ * Ce registre est une matrice de lecture et de gouvernance : il dit quels
+ * composants existent, à quoi ils servent, d'où ils viennent et dans quelle
+ * famille éditoriale ils vivent.
+ *
+ * Il ne pilote pas les exports runtime. Les contrats d'exposition restent :
+ * - `core-editorial-components.ts` pour la palette disponible par défaut ;
+ * - `specific-editorial-components.ts` pour les imports ponctuels ;
+ * - `business-editorial-components.ts` pour les imports conversion/business ;
+ * - `article-mdx-components.ts` pour l'injection automatique dans les articles.
+ */
+export const editorialComponentsRegistry = [
+  {
+    component: 'SoftBadge',
+    role: 'Badge éditorial doux pour qualifier une notion courte.',
+    source: './sources/core/editorial-primitives',
+    type: 'core',
+  },
+  {
+    component: 'InteractiveHighlight',
+    role: 'Surlignage interactif pour attirer l’attention sur un passage.',
+    source: './sources/core/editorial-primitives',
+    type: 'core',
+  },
+  {
+    component: 'TooltipTerm',
+    role: 'Terme expliqué inline avec une définition courte.',
+    source: './sources/core/editorial-primitives',
+    type: 'core',
+  },
+  {
+    component: 'SoftLinkButton',
+    role: 'Lien CTA léger intégré au flux éditorial.',
+    source: './sources/core/editorial-primitives',
+    type: 'core',
+  },
+  {
+    component: 'AudioSnippet',
+    role: 'Bloc audio court avec titre et durée.',
+    source: './sources/core/editorial-media',
+    type: 'core',
+  },
+  {
+    component: 'SoftCodeBlock',
+    role: 'Bloc code éditorialisé et adouci visuellement.',
+    source: './sources/core/editorial-media',
+    type: 'core',
+  },
+  {
+    component: 'FAQ',
+    role: 'Section FAQ réutilisable dans un article.',
+    source: '@/ui/faq/ui/FaqSection.astro',
+    type: 'core',
+  },
+  {
+    component: 'ArticleCallout',
+    role: 'Encadré éditorial pour signaler une idée importante.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'ArticleGrid',
+    role: 'Grille de cartes éditoriales pour comparer ou structurer des idées.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'ArticleQuote',
+    role: 'Citation éditoriale mise en valeur.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'ArticleTable',
+    role: 'Tableau éditorial typé pour comparer des informations.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'KeyTakeawayList',
+    role: 'Liste de points clés à retenir.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'ArticleRelatedPosts',
+    role: 'Section de recommandations éditoriales vers trois articles liés.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'AuthorBio',
+    role: 'Bloc bio auteur pour contextualiser la signature.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'BeforeAfterSlider',
+    role: 'Comparaison visuelle avant/après.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'ArticleVerticalStepper',
+    role: 'Étapes verticales pour dérouler une méthode ou un processus dans un article.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'GlassCard',
+    role: 'Carte glossaire pour présenter un mot et sa définition.',
+    source: './sources/core/editorial-blocks',
+    type: 'core',
+  },
+  {
+    component: 'ReactionButton',
+    role: 'Bouton de réaction simple à un contenu.',
+    source: './sources/core/editorial-feedback',
+    type: 'core',
+  },
+  {
+    component: 'SentimentPoll',
+    role: 'Sondage de ressenti léger dans un article.',
+    source: './sources/core/editorial-feedback',
+    type: 'core',
+  },
+  {
+    component: 'MoodDivider',
+    role: 'Séparateur visuel doux entre deux sections.',
+    source: './sources/core/editorial-visuals',
+    type: 'core',
+  },
+  {
+    component: 'WaveDivider',
+    role: 'Séparateur visuel en vague pour rythmer l’article.',
+    source: './sources/core/editorial-visuals',
+    type: 'core',
+  },
+  {
+    component: 'FoundationBricks',
+    role: 'Métaphore de fondations pour expliquer une architecture d’idées.',
+    source: './sources/specific/architecture-tools',
+    type: 'specific',
+  },
+  {
+    component: 'ToolboxTray',
+    role: 'Plateau d’outils pour regrouper des ressources ou leviers.',
+    source: './sources/specific/architecture-tools',
+    type: 'specific',
+  },
+  {
+    component: 'ArchiveDrawer',
+    role: 'Tiroir d’archive pour illustrer le tri ou la conservation.',
+    source: './sources/specific/architecture-tools',
+    type: 'specific',
+  },
+  {
+    component: 'MaintenanceLog',
+    role: 'Journal de maintenance pour suivre des ajustements récurrents.',
+    source: './sources/specific/architecture-tools',
+    type: 'specific',
+  },
+  {
+    component: 'AttentionBattery',
+    role: 'Visualisation d’un niveau d’attention ou d’énergie mentale.',
+    source: './sources/specific/attention-tools',
+    type: 'specific',
+  },
+  {
+    component: 'FocusBubble',
+    role: 'Bulle de focus pour représenter un espace de concentration.',
+    source: './sources/specific/attention-tools',
+    type: 'specific',
+  },
+  {
+    component: 'DigitalSunset',
+    role: 'Rituel visuel de ralentissement numérique.',
+    source: './sources/specific/attention-tools',
+    type: 'specific',
+  },
+  {
+    component: 'MindfulBreathing',
+    role: 'Exercice visuel de respiration ou de pause consciente.',
+    source: './sources/specific/attention-tools',
+    type: 'specific',
+  },
+  {
+    component: 'NotificationSieve',
+    role: 'Tamis à notifications pour illustrer le filtrage attentionnel.',
+    source: './sources/specific/attention-tools',
+    type: 'specific',
+  },
+  {
+    component: 'GratitudeSky',
+    role: 'Visualisation poétique d’un exercice de gratitude.',
+    source: './sources/specific/attention-tools',
+    type: 'specific',
+  },
+  {
+    component: 'SilencePlayer',
+    role: 'Lecteur métaphorique pour introduire une pause ou du silence.',
+    source: './sources/specific/attention-tools',
+    type: 'specific',
+  },
+  {
+    component: 'SocialBattery',
+    role: 'Indicateur de batterie sociale ou relationnelle.',
+    source: './sources/specific/attention-tools',
+    type: 'specific',
+  },
+  {
+    component: 'DigitalComposter',
+    role: 'Composteur numérique pour transformer ou éliminer des contenus.',
+    source: './sources/specific/filtering-tools',
+    type: 'specific',
+  },
+  {
+    component: 'UnfollowScale',
+    role: 'Échelle de décision pour se désabonner ou réduire un flux.',
+    source: './sources/specific/filtering-tools',
+    type: 'specific',
+  },
+  {
+    component: 'ParetoProgressBar',
+    role: 'Barre de progression inspirée du principe de Pareto.',
+    source: './sources/specific/filtering-tools',
+    type: 'specific',
+  },
+  {
+    component: 'RealityCheckGrid',
+    role: 'Grille de vérification pour confronter une intuition au réel.',
+    source: './sources/specific/filtering-tools',
+    type: 'specific',
+  },
+  {
+    component: 'ImpactEffortPlot',
+    role: 'Matrice impact/effort pour prioriser des actions.',
+    source: './sources/specific/priority-tools',
+    type: 'specific',
+  },
+  {
+    component: 'MicroStepLadder',
+    role: 'Échelle de micro-pas pour rendre une action plus accessible.',
+    source: './sources/specific/priority-tools',
+    type: 'specific',
+  },
+  {
+    component: 'DecisionFunnel',
+    role: 'Entonnoir de décision pour réduire des options.',
+    source: './sources/specific/priority-tools',
+    type: 'specific',
+  },
+  {
+    component: 'MindsetFlipper',
+    role: 'Bascule de perspective pour reformuler une croyance.',
+    source: './sources/specific/learning-tools',
+    type: 'specific',
+  },
+  {
+    component: 'BenefitSlider',
+    role: 'Curseur de bénéfices pour comparer deux perceptions.',
+    source: './sources/specific/learning-tools',
+    type: 'specific',
+  },
+  {
+    component: 'DailyEnergyFlow',
+    role: 'Flux d’énergie quotidienne pour visualiser des moments clés.',
+    source: './sources/specific/productivity-tools',
+    type: 'specific',
+  },
+  {
+    component: 'CourseModulePath',
+    role: 'Parcours de modules pour structurer une progression.',
+    source: './sources/specific/productivity-tools',
+    type: 'specific',
+  },
+  {
+    component: 'ConceptConstellation',
+    role: 'Constellation de concepts pour relier des idées.',
+    source: './sources/specific/structural-tools',
+    type: 'specific',
+  },
+  {
+    component: 'SignalTuner',
+    role: 'Réglage de signal pour illustrer le filtrage ou l’accordage.',
+    source: './sources/specific/structural-tools',
+    type: 'specific',
+  },
+  {
+    component: 'EntropySlider',
+    role: 'Curseur d’entropie pour visualiser ordre et dispersion.',
+    source: './sources/specific/structural-tools',
+    type: 'specific',
+  },
+  {
+    component: 'SalamiSlicer',
+    role: 'Découpage salami pour fragmenter une tâche complexe.',
+    source: './sources/specific/cognitive-tools',
+    type: 'specific',
+  },
+  {
+    component: 'FiveWhysExcavator',
+    role: 'Exploration des cinq pourquoi pour remonter à une cause.',
+    source: './sources/specific/cognitive-tools',
+    type: 'specific',
+  },
+  {
+    component: 'DecisionTree',
+    role: 'Arbre de décision pour guider un choix.',
+    source: './sources/specific/cognitive-tools',
+    type: 'specific',
+  },
+  {
+    component: 'ZenBundleCard',
+    role: 'Carte d’offre bundle orientée conversion douce.',
+    source: './sources/business/business-cards',
+    type: 'business',
+  },
+  {
+    component: 'SerenityBooking',
+    role: 'Bloc de réservation ou prise de rendez-vous.',
+    source: './sources/business/business-cards',
+    type: 'business',
+  },
+  {
+    component: 'KindnessWall',
+    role: 'Mur de preuve sociale ou témoignages bienveillants.',
+    source: './sources/business/business-cards',
+    type: 'business',
+  },
+  {
+    component: 'FreebieMagnet',
+    role: 'Aimant à ressource gratuite pour capter l’intérêt.',
+    source: './sources/business/business-cards',
+    type: 'business',
+  },
+  {
+    component: 'ContentCooker',
+    role: 'Outil métaphorique pour préparer ou recycler du contenu.',
+    source: './sources/business/marketing-tools',
+    type: 'business',
+  },
+  {
+    component: 'IdealClientRadar',
+    role: 'Radar de client idéal pour clarifier une cible.',
+    source: './sources/business/marketing-tools',
+    type: 'business',
+  },
+  {
+    component: 'NurtureSequence',
+    role: 'Séquence de nurturing ou relation avant conversion.',
+    source: './sources/business/marketing-tools',
+    type: 'business',
+  },
+  {
+    component: 'GratitudeReceipt',
+    role: 'Reçu de gratitude pour matérialiser une preuve ou un merci.',
+    source: './sources/business/marketing-tools',
+    type: 'business',
+  },
+] as const satisfies readonly EditorialComponentRegistryItem[]
+
+export type EditorialComponentRegistryEntry = (typeof editorialComponentsRegistry)[number]
+export type EditorialComponentName = EditorialComponentRegistryEntry['component']

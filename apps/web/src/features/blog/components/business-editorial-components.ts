@@ -6,7 +6,7 @@
  * marketing doux, CTA ou preuve sociale.
  *
  * Règles :
- * - ne pas exporter ce fichier depuis `mdx-components.ts` ;
+ * - ne pas exporter ce fichier depuis `article-mdx-components.ts` ;
  * - ne pas mélanger avec `specific-editorial-components.ts` ;
  * - promotion vers la palette core interdite sans décision explicite ;
  * - rationalisation future possible vers un système CTA/card à variants.

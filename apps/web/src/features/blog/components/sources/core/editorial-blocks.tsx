@@ -1,7 +1,5 @@
 import React, { useState } from 'react'
-import { ArrowRight, Check, Sparkles, Star } from 'lucide-react'
-import type { TableRow } from '../../types'
-
+import { Check, Sparkles, Star } from 'lucide-react'
 type ArticleTone = 'salmon' | 'sky' | 'neutral'
 
 const getToneVars = (tone: ArticleTone = 'salmon') => {
@@ -143,49 +141,6 @@ export const ArticleQuote: React.FC<{
   )
 }
 
-export const ArticleNextStep: React.FC<{
-  title: string
-  href?: string
-  label?: string
-  eyebrow?: string
-  children?: React.ReactNode
-}> = ({ title, href, label = 'Continuer la lecture', eyebrow = 'Prochain pas simple', children }) => {
-  return (
-    <aside
-      className="not-prose my-14 overflow-hidden rounded-[2rem] p-7 shadow-[0_22px_70px_-48px_rgba(45,35,55,0.46)] md:p-9"
-      style={{
-        backgroundColor: 'var(--blog-card-bg)',
-        border: '1px solid var(--blog-salmon-border)',
-      }}
-    >
-      <p
-        className="mb-3 w-fit rounded-full px-3 py-1 text-[0.64rem] font-extrabold uppercase tracking-[0.16em]"
-        style={{ backgroundColor: 'var(--blog-salmon-bg)', color: 'var(--blog-salmon)' }}
-      >
-        {eyebrow}
-      </p>
-      <h2 className="m-0 font-serif text-[clamp(1.55rem,2.6vw,2.2rem)] leading-[1.12]" style={{ color: 'var(--blog-text)' }}>
-        {title}
-      </h2>
-      {children && (
-        <div className="mt-4 max-w-xl text-base leading-7 md:text-lg" style={{ color: 'var(--blog-text-muted)' }}>
-          {children}
-        </div>
-      )}
-      {href && (
-        <a
-          href={href}
-          className="mt-6 inline-flex items-center gap-2 text-sm font-bold no-underline transition-transform hover:translate-x-0.5"
-          style={{ color: 'var(--blog-salmon)' }}
-        >
-          {label}
-          <ArrowRight size={16} aria-hidden="true" />
-        </a>
-      )}
-    </aside>
-  )
-}
-
 export const ArticleGrid: React.FC<{
   items: { title: string; desc: string }[]
   tone?: ArticleTone
@@ -216,30 +171,63 @@ export const ArticleGrid: React.FC<{
   )
 }
 
-export const ComparisonTable: React.FC<{ rows: TableRow[] }> = ({ rows }) => {
+export type ArticleTableColumn = {
+  key: string
+  label: string
+  align?: 'left' | 'center' | 'right'
+  tone?: ArticleTone
+}
+
+export type ArticleTableRow = Record<string, React.ReactNode>
+
+export const ArticleTable: React.FC<{
+  columns: ArticleTableColumn[]
+  rows: ArticleTableRow[]
+  caption?: string
+}> = ({ columns, rows, caption }) => {
   return (
-    <div className="my-8 overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
-      <table className="w-full border-collapse text-left">
-        <thead>
-          <tr className="bg-cream-100 text-xs uppercase tracking-wider text-slate-500">
-            <th className="p-4 font-bold">Critère</th>
-            <th className="p-4 font-bold text-slate-400">Avant</th>
-            <th className="text-salmon-400 p-4 font-bold">Maintenant (La méthode douce)</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className="hover:bg-cream-50 border-t border-slate-50 transition-colors">
-              <td className="p-4 text-sm font-semibold text-slate-700">{row.feature}</td>
-              <td className="p-4 text-sm text-slate-400">{row.oldWay}</td>
-              <td className="bg-salmon-100/20 p-4 text-sm font-medium text-slate-600">
-                {row.newWay}
-              </td>
+    <figure className="not-prose my-10 overflow-hidden rounded-[1.5rem] shadow-sm" style={{ border: '1px solid var(--blog-card-border)' }}>
+      <div className="overflow-x-auto" style={{ backgroundColor: 'var(--blog-card-bg)' }}>
+        <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+          {caption && <caption className="sr-only">{caption}</caption>}
+          <thead>
+            <tr style={{ backgroundColor: 'var(--blog-card-bg-subtle)' }}>
+              {columns.map(column => (
+                <th
+                  key={column.key}
+                  className="px-4 py-3 text-xs font-extrabold uppercase tracking-[0.11em]"
+                  style={{
+                    color: column.tone ? getToneVars(column.tone).accent : 'var(--blog-text-light)',
+                    textAlign: column.align ?? 'left',
+                  }}
+                >
+                  {column.label}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((row, rowIndex) => (
+              <tr key={rowIndex} style={{ borderTop: '1px solid var(--blog-card-border)' }}>
+                {columns.map((column, columnIndex) => (
+                  <td
+                    key={column.key}
+                    className={`px-4 py-4 align-top leading-relaxed ${columnIndex === 0 ? 'font-semibold' : ''}`}
+                    style={{
+                      backgroundColor: column.tone ? getToneVars(column.tone).accentBg : undefined,
+                      color: columnIndex === 0 ? 'var(--blog-text)' : 'var(--blog-text-muted)',
+                      textAlign: column.align ?? 'left',
+                    }}
+                  >
+                    {row[column.key]}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
   )
 }
 
@@ -275,25 +263,55 @@ export const KeyTakeawayList: React.FC<{ points: string[] }> = ({ points }) => {
   )
 }
 
-export const RelatedPostCard: React.FC<{ title: string; category: string; image: string }> = ({
-  title,
-  category,
-  image,
-}) => {
+const DEFAULT_RELATED_POSTS = [
+  {
+    title: 'La productivité douce : travailler mieux sans se brûler',
+    category: 'Productivité',
+    image: '/covers/blog/productivite-douce-todoux-cozy.webp',
+    href: '/blog/productivite-douce',
+  },
+  {
+    title: 'Boîte à Outils Cognitive',
+    category: 'Outils',
+    image: 'https://picsum.photos/seed/boite-outils-cognitive/1200/800',
+    href: '/blog/boite-outils-cognitive',
+  },
+  {
+    title: "L'Esthétique de la Lenteur",
+    category: 'Design',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    href: '/blog/esthetique-lenteur',
+  },
+]
+
+export const ArticleRelatedPosts: React.FC<{
+  title?: string
+  posts?: { title: string; category: string; image: string; href: string }[]
+}> = ({ title = 'À lire aussi', posts = DEFAULT_RELATED_POSTS }) => {
   return (
-    <div className="group cursor-pointer">
-      <div className="mb-3 aspect-[4/3] overflow-hidden rounded-2xl">
-        <img
-          src={image}
-          alt={title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
-      <CategoryBadge color="sky">{category}</CategoryBadge>
-      <h4 className="group-hover:text-salmon-400 mt-2 font-serif font-bold text-slate-700 transition-colors">
+    <section className="not-prose my-12">
+      <h2 className="mb-5 font-serif text-[clamp(1.45rem,2.4vw,2rem)] leading-tight" style={{ color: 'var(--blog-text)' }}>
         {title}
-      </h4>
-    </div>
+      </h2>
+      <div className="grid gap-4 md:grid-cols-3">
+        {posts.slice(0, 3).map(post => (
+          <a key={post.href} href={post.href} className="group block no-underline">
+            <div className="mb-3 aspect-[4/3] overflow-hidden rounded-2xl" style={{ backgroundColor: 'var(--blog-card-bg-subtle)' }}>
+              <img
+                src={post.image}
+                alt=""
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <CategoryBadge color="sky">{post.category}</CategoryBadge>
+            <h3 className="mt-2 font-serif text-lg font-bold leading-tight transition-colors" style={{ color: 'var(--blog-text)' }}>
+              {post.title}
+            </h3>
+          </a>
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -381,7 +399,7 @@ export const BeforeAfterSlider: React.FC<{ beforeImg: string; afterImg: string }
   )
 }
 
-export const VerticalStepper: React.FC<{ steps: { title: string; desc: string }[] }> = ({
+export const ArticleVerticalStepper: React.FC<{ steps: { title: string; desc: string }[] }> = ({
   steps,
 }) => {
   return (

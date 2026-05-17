@@ -13,8 +13,10 @@
  * - robustes mobile/a11y ou explicitement suivis par une issue dédiée ;
  * - pas de composant business, layout, expérimental ou spécifique sans décision explicite.
  *
+ * Le registre déclaratif global vit dans `editorial-components-registry.ts`.
+ *
  * Tout export ajouté ici devient disponible automatiquement dans les articles MDX
- * via `mdx-components.ts`.
+ * via `article-mdx-components.ts`.
  */
 
 export {
@@ -28,15 +30,14 @@ export { default as FAQ } from '@/ui/faq/ui/FaqSection.astro'
 
 export {
   ArticleCallout,
-  ArticleNextStep,
   ArticleGrid,
   ArticleQuote,
-  ComparisonTable,
+  ArticleRelatedPosts,
+  ArticleTable,
+  ArticleVerticalStepper,
   KeyTakeawayList,
-  RelatedPostCard,
   AuthorBio,
   BeforeAfterSlider,
-  VerticalStepper,
   GlassCard,
 } from './sources/core/editorial-blocks'
 
