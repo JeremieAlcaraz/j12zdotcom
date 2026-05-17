@@ -15,6 +15,9 @@ level: debutant
 readingTime: "7 min"
 ---
 
+import { ArticleTable } from '@/features/blog/components/core-editorial-components'
+import { loveCoinsPerTicket, loveCoinsRedemptionRows, loveCoinsRewardRows } from '@features/gamification/model/loveCoinsGuideRules'
+
 # Love Coins : comment gagner des tickets sans payer
 
 Les **Love Coins** sont la monnaie d'engagement de la communauté.
@@ -24,7 +27,7 @@ Le principe est simple :
 - certaines actions validées te rapportent des coins,
 - tu peux ensuite échanger tes coins contre un Ticket Violet.
 
-> **Règle actuelle : 100 Love Coins = 1 Ticket Violet**.
+> **Règle actuelle : {loveCoinsPerTicket} Love Coins = 1 Ticket Violet**.
 
 Cette règle est affichée dans ton wallet et dans la boutique. Si elle évolue un jour, l'interface du site indiquera toujours le seuil actuel avant l'échange.
 
@@ -55,13 +58,16 @@ Tu peux aussi acheter directement un Ticket Violet ici : [Boutique Ticket Violet
 
 ## Tableau des actions récompensées
 
-| Action | Coins | Validation | Limite |
-|---|---:|---|---|
-| Commentaire approuvé, blog ou event | +5 | Automatique après validation | Max **3 commentaires récompensés sur 7 jours** |
-| Participation confirmée à un event | +10 | Automatique après l'event | 1 fois par event |
-| Profil complété, nom + photo | +15 | Automatique | 1 seule fois |
-| Témoignage écrit approuvé | +30 | Après modération | 1 fois par témoignage |
-| Témoignage vidéo approuvé | +60 | Après modération | 1 fois par témoignage |
+<ArticleTable
+  caption="Actions récompensées en Love Coins"
+  columns={[
+    { key: 'action', label: 'Action' },
+    { key: 'coins', label: 'Coins', align: 'right', tone: 'salmon' },
+    { key: 'validation', label: 'Validation' },
+    { key: 'limit', label: 'Limite' },
+  ]}
+  rows={loveCoinsRewardRows}
+/>
 
 ### Disponibilité actuelle
 
@@ -75,9 +81,14 @@ Elles peuvent être déclenchées automatiquement ou après modération selon l'
 
 La règle actuelle est :
 
-| Échange | Résultat |
-|---|---|
-| 100 Love Coins | 1 Ticket Violet |
+<ArticleTable
+  caption="Conversion Love Coins vers Ticket Violet"
+  columns={[
+    { key: 'exchange', label: 'Échange', tone: 'salmon' },
+    { key: 'result', label: 'Résultat' },
+  ]}
+  rows={loveCoinsRedemptionRows}
+/>
 
 Quand tu confirmes l'échange :
 
@@ -132,7 +143,7 @@ Non. Les Love Coins n'expirent pas.
 
 ### Quand puis-je échanger mes coins ?
 
-Dès que ton solde atteint le seuil actuel affiché dans ton wallet. Aujourd'hui, ce seuil est de **100 Love Coins** pour 1 Ticket Violet.
+Dès que ton solde atteint le seuil actuel affiché dans ton wallet. Aujourd'hui, ce seuil est de **{loveCoinsPerTicket} Love Coins** pour 1 Ticket Violet.
 
 ### Que se passe-t-il après l'échange ?
 
