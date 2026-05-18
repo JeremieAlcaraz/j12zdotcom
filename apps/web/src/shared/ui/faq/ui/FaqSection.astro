@@ -8,9 +8,10 @@ interface Props {
   intro?: string
   items: FaqItem[]
   withJsonLd?: boolean
+  variant?: 'default' | 'article'
 }
 
-const { id, title, intro, items, withJsonLd = true } = Astro.props
+const { id, title, intro, items, withJsonLd = true, variant = 'default' } = Astro.props
 ---
 
 <section id={id}>
@@ -20,5 +21,6 @@ const { id, title, intro, items, withJsonLd = true } = Astro.props
     intro={intro}
     items={items}
     withJsonLd={withJsonLd}
+    variant={variant}
   />
 </section>
