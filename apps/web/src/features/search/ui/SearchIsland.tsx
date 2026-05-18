@@ -29,17 +29,19 @@ export function isPastEventResult(item: { kind: string; lifecycleStatus: string 
   return item.kind === 'event' && item.lifecycleStatus === 'past'
 }
 
+const eventSearchDateFormatter = new Intl.DateTimeFormat('fr-FR', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+})
+
 export function formatEventSearchDate(item: { kind: string; eventDate: string }) {
   if (item.kind !== 'event' || !item.eventDate) return null
 
   const date = new Date(item.eventDate)
   if (Number.isNaN(date.getTime())) return null
 
-  return `📆 ${new Intl.DateTimeFormat('fr-FR', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-  }).format(date)}`
+  return `📆 ${eventSearchDateFormatter.format(date)}`
 }
 
 // ---------------------------------------------------------------------------
@@ -87,40 +89,44 @@ export default function SearchIsland() {
                 {KIND_LABEL[kind] ?? kind}
               </h2>
               <ul className="space-y-2">
-                {items.map(item => (
-                  <li key={item.id}>
-                    <a
-                      href={item.url}
-                      className="group flex flex-col gap-1 rounded-xl border border-base-300 bg-base-100 px-4 py-3 transition hover:border-primary hover:shadow-sm"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="font-semibold leading-snug text-base-content group-hover:text-primary line-clamp-1">
-                            {item.title}
-                          </p>
-                          {formatEventSearchDate(item) && (
-                            <p className="mt-0.5 text-xs font-medium text-base-content/50">
-                              {formatEventSearchDate(item)}
+                {items.map(item => {
+                  const formattedEventDate = formatEventSearchDate(item)
+
+                  return (
+                    <li key={item.id}>
+                      <a
+                        href={item.url}
+                        className="group flex flex-col gap-1 rounded-xl border border-base-300 bg-base-100 px-4 py-3 transition hover:border-primary hover:shadow-sm"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="font-semibold leading-snug text-base-content group-hover:text-primary line-clamp-1">
+                              {item.title}
                             </p>
-                          )}
+                            {formattedEventDate && (
+                              <p className="mt-0.5 text-xs font-medium text-base-content/50">
+                                {formattedEventDate}
+                              </p>
+                            )}
+                          </div>
+                          <div className="flex shrink-0 items-center gap-2">
+                            {isPastEventResult(item) && (
+                              <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">
+                                Terminé
+                              </SoftBadge>
+                            )}
+                            <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
+                              {KIND_LABEL[item.kind] ?? item.kind}
+                            </span>
+                          </div>
                         </div>
-                        <div className="flex shrink-0 items-center gap-2">
-                          {isPastEventResult(item) && (
-                            <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">
-                              Terminé
-                            </SoftBadge>
-                          )}
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
-                            {KIND_LABEL[item.kind] ?? item.kind}
-                          </span>
-                        </div>
-                      </div>
-                      {item.excerpt && (
-                        <p className="text-sm text-base-content/60 line-clamp-1">{item.excerpt}</p>
-                      )}
-                    </a>
-                  </li>
-                ))}
+                        {item.excerpt && (
+                          <p className="text-sm text-base-content/60 line-clamp-1">{item.excerpt}</p>
+                        )}
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             </section>
           ))}

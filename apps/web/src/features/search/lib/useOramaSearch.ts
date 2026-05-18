@@ -37,6 +37,10 @@ const SCHEMA = {
 
 export type OramaStatus = 'idle' | 'loading' | 'ready' | 'error'
 
+const SEARCH_RESULT_LIMIT = 12
+// Larger candidate pool lets upcoming events survive Orama ranking before final display slicing.
+const SEARCH_CANDIDATE_LIMIT = 36
+
 function eventStatusRank(item: SearchDocument) {
   return item.lifecycleStatus === 'upcoming' ? 0 : 1
 }
@@ -113,11 +117,11 @@ export function useOramaSearch() {
       term,
       properties: ['title', 'excerpt', 'themes'],
       tolerance: 1,
-      limit: 12,
+      limit: SEARCH_CANDIDATE_LIMIT,
     })
 
     const documents = result.hits.map(h => h.document as unknown as SearchDocument)
-    setResults(sortSearchResults(documents))
+    setResults(sortSearchResults(documents).slice(0, SEARCH_RESULT_LIMIT))
   }, [])
 
   useEffect(() => {

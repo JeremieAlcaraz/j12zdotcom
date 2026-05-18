@@ -128,39 +128,43 @@ export default function SearchModal() {
                       {KIND_LABEL[kind] ?? kind}
                     </h3>
                     <ul className="space-y-1">
-                      {items.map(item => (
-                        <li key={item.id}>
-                          <a
-                            href={item.url}
-                            onClick={close}
-                            className="group flex items-start justify-between gap-3 rounded-lg px-3 py-2 transition hover:bg-base-200"
-                          >
-                            <div className="min-w-0">
-                              <p className="font-medium leading-snug text-base-content group-hover:text-primary line-clamp-1 text-sm">
-                                {item.title}
-                              </p>
-                              {formatEventSearchDate(item) && (
-                                <p className="mt-0.5 text-xs font-medium text-base-content/50">
-                                  {formatEventSearchDate(item)}
+                      {items.map(item => {
+                        const formattedEventDate = formatEventSearchDate(item)
+
+                        return (
+                          <li key={item.id}>
+                            <a
+                              href={item.url}
+                              onClick={close}
+                              className="group flex items-start justify-between gap-3 rounded-lg px-3 py-2 transition hover:bg-base-200"
+                            >
+                              <div className="min-w-0">
+                                <p className="font-medium leading-snug text-base-content group-hover:text-primary line-clamp-1 text-sm">
+                                  {item.title}
                                 </p>
-                              )}
-                              {item.excerpt && (
-                                <p className="text-xs text-base-content/50 line-clamp-1 mt-0.5">{item.excerpt}</p>
-                              )}
-                            </div>
-                            <div className="mt-0.5 flex shrink-0 items-center gap-2">
-                              {isPastEventResult(item) && (
-                                <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">
-                                  Terminé
-                                </SoftBadge>
-                              )}
-                              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
-                                {KIND_LABEL[item.kind] ?? item.kind}
-                              </span>
-                            </div>
-                          </a>
-                        </li>
-                      ))}
+                                {formattedEventDate && (
+                                  <p className="mt-0.5 text-xs font-medium text-base-content/50">
+                                    {formattedEventDate}
+                                  </p>
+                                )}
+                                {item.excerpt && (
+                                  <p className="text-xs text-base-content/50 line-clamp-1 mt-0.5">{item.excerpt}</p>
+                                )}
+                              </div>
+                              <div className="mt-0.5 flex shrink-0 items-center gap-2">
+                                {isPastEventResult(item) && (
+                                  <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">
+                                    Terminé
+                                  </SoftBadge>
+                                )}
+                                <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
+                                  {KIND_LABEL[item.kind] ?? item.kind}
+                                </span>
+                              </div>
+                            </a>
+                          </li>
+                        )
+                      })}
                     </ul>
                   </section>
                 ))}
