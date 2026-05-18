@@ -18,10 +18,10 @@ export const loveCoinsRewardRows = [
       : 'Selon la règle actuelle',
   },
   {
-    action: rewards.eventAttended.label,
+    action: 'Participation événement confirmée',
     coins: `+${rewards.eventAttended.amount}`,
-    validation: "Automatique après l'event",
-    limit: '1 fois par event',
+    validation: "Automatique après l'événement",
+    limit: '1 fois par événement',
   },
   {
     action: rewards.profileCompleted.label,

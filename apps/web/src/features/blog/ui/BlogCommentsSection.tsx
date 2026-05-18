@@ -36,17 +36,6 @@ function formatDate(value: string) {
   }).format(date)
 }
 
-async function getSessionUserId(): Promise<string | null> {
-  try {
-    const res = await fetch('/api/auth/get-session', { credentials: 'include' })
-    if (!res.ok) return null
-    const json = (await res.json()) as { user?: { id?: string } }
-    return json.user?.id ?? null
-  } catch {
-    return null
-  }
-}
-
 export default function BlogCommentsSection({ slug }: { slug: string }) {
   const targetRef = useMemo(() => `blog/${slug}`, [slug])
   const draftStorageKey = useMemo(() => `${DRAFT_STORAGE_PREFIX}${targetRef}`, [targetRef])
@@ -62,8 +51,6 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
   const [displayCount, setDisplayCount] = useState(5)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [userId, setUserId] = useState<string | null>(null)
-
   const [content, setContent] = useState('')
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaResetSignal, setCaptchaResetSignal] = useState(0)
@@ -183,7 +170,6 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
 
   useEffect(() => {
     void fetchApprovedComments()
-    void getSessionUserId().then(setUserId)
   }, [fetchApprovedComments])
 
   useEffect(() => {
@@ -224,9 +210,8 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
   return (
     <AuthGateProvider>
       <section id="comments-section" className="mx-auto mt-12 max-w-3xl rounded-3xl border border-base-300 bg-base-100/90 p-6 shadow-sm md:p-8">
-        <div className="mb-6 flex items-center justify-between gap-3">
+        <div className="mb-6">
           <h2 className="text-2xl font-semibold">Commentaires ({comments.length})</h2>
-          <span className="text-xs text-base-content/60">Blog · client-only MVP</span>
         </div>
 
         <div className="mb-6 space-y-4">
@@ -240,7 +225,7 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
 
           {!loading && !error && comments.length === 0 && (
             <p className="rounded-xl border border-base-300 bg-base-200/40 px-3 py-3 text-sm text-base-content/70">
-              Aucun commentaire approuvé pour le moment. Tu peux être le/la premier·e à écrire ✨
+              Aucun commentaire pour le moment.
             </p>
           )}
 
@@ -296,13 +281,7 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
             />
           )}
 
-          <div className="mt-3 flex items-center justify-between gap-3">
-            <p className="text-xs text-base-content/60">
-              {userId
-                ? 'Connecté(e) : ton commentaire sera publié après validation.'
-                : 'Connexion requise pour commenter.'}
-            </p>
-
+          <div className="mt-3 flex justify-end">
             <AuthRequiredAction
               reason="comment_create"
               onUnauthenticated="modal"

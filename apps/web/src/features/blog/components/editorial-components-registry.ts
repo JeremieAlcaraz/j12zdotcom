@@ -131,7 +131,7 @@ export const editorialComponentsRegistry = [
   },
   {
     component: 'ArticleTable',
-    role: 'Tableau éditorial typé pour comparer des informations.',
+    role: 'Tableau éditorial typé pour comparer des informations, rendu en cartes lisibles sur mobile.',
     source: './sources/core/editorial-blocks',
     type: 'core',
   },
