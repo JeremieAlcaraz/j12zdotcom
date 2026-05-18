@@ -1,5 +1,6 @@
 import type { CollectionEntry } from 'astro:content'
 import { isPublicContent } from '@/content/visibility'
+import { getBlogThemeLabel } from '@/features/blog/model/theme-labels'
 
 type ArticleEntry = CollectionEntry<'articles'>
 
@@ -16,23 +17,12 @@ type RelatedPostOptions = {
   limit?: number
 }
 
-const THEME_LABELS: Record<string, string> = {
-  creativite: 'Créativité',
-  numerique: 'Numérique',
-  'prendre-soin': 'Prendre soin',
-  productivite: 'Productivité',
-  notion: 'Notion',
-  automatisation: 'Automatisation',
-  ai: 'IA',
-  organisation: 'Organisation',
-  freelance: 'Freelance',
-  sante: 'Santé',
-  design: 'Design',
-  systemes: 'Systèmes',
-  lenteur: 'Lenteur',
-  pensee: 'Pensée',
-  rituels: 'Rituels',
-  outils: 'Outils',
+const DEFAULT_RELATED_POST_IMAGE = '/covers/blog/productivite-douce-todoux-cozy.webp'
+
+const THEME_FALLBACK_IMAGES: Record<string, string> = {
+  productivite: DEFAULT_RELATED_POST_IMAGE,
+  organisation: DEFAULT_RELATED_POST_IMAGE,
+  'prendre-soin': DEFAULT_RELATED_POST_IMAGE,
 }
 
 function articleDateValue(post: ArticleEntry) {
@@ -53,15 +43,34 @@ function dedupeById(posts: ArticleEntry[]) {
   })
 }
 
+function getRelatedPostImage(post: ArticleEntry) {
+  const primaryTheme = post.data.themes[0]
+
+  return post.data.image
+    ?? post.data.heroImage
+    ?? (primaryTheme ? THEME_FALLBACK_IMAGES[primaryTheme] : undefined)
+    ?? DEFAULT_RELATED_POST_IMAGE
+}
+
 function toRelatedPostCard(post: ArticleEntry): ArticleRelatedPostCard {
   const category = post.data.themes[0]
 
   return {
     title: post.data.title,
-    category: category ? THEME_LABELS[category] ?? category : 'Article',
-    image: post.data.image ?? post.data.heroImage ?? `https://picsum.photos/seed/${post.id}/1200/800`,
+    category: getBlogThemeLabel(category),
+    image: getRelatedPostImage(post),
     href: `/blog/${post.id}`,
   }
+}
+
+export function getInvalidRelatedPostSlugs(currentPost: ArticleEntry, posts: ArticleEntry[]): string[] {
+  const availableSlugs = new Set(posts
+    .filter(post => !post.id.startsWith('demo-'))
+    .map(post => post.id))
+
+  return (currentPost.data.relatedPosts ?? []).filter(slug =>
+    slug === currentPost.id || !availableSlugs.has(slug),
+  )
 }
 
 export function getRelatedPostsForArticle({
