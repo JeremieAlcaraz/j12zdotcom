@@ -23,5 +23,7 @@ export const articleCollection = defineCollection({
     level: z.enum(LEVELS).optional(),
     // Temps de lecture estimé (ex: '8 min') — blog
     readingTime: z.string().optional(),
+    // Slugs éditoriaux optionnels pour prioriser les articles liés.
+    relatedPosts: z.array(z.string()).optional(),
   }),
 })

@@ -16,6 +16,7 @@ import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
 import BlogArticleOutline from '@/features/blog/ui/BlogArticleOutline.astro'
+import BlogRelatedPosts from '@/features/blog/ui/BlogRelatedPosts.astro'
 import { isPublicContent } from '@/content/visibility'
 
 type BlogPost = Awaited<ReturnType<typeof getSinglePage<'articles'>>>[number]
@@ -139,6 +140,8 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
       <ArticleRichText as="article" lang="fr">
         {Content && <Content components={components} />}
       </ArticleRichText>
+
+      {post && <BlogRelatedPosts post={post} />}
 
       <BlogCommentsSection client:load slug={post?.id ?? ''} />
     </div>
