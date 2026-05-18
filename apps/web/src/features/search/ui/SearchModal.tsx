@@ -12,9 +12,21 @@ import { KIND_LABEL, KIND_BADGE, KIND_ORDER } from './SearchIsland'
 export default function SearchModal() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const addedNativeCursorRef = useRef(false)
   const { query, setQuery, results, status, reset } = useOramaSearch()
 
+  const restoreGlobalCursor = useCallback(() => {
+    if (!addedNativeCursorRef.current) return
+    document.body.classList.remove('native-cursor')
+    addedNativeCursorRef.current = false
+  }, [])
+
   const open = useCallback(() => {
+    if (!document.body.classList.contains('native-cursor')) {
+      document.body.classList.add('native-cursor')
+      addedNativeCursorRef.current = true
+    }
+
     dialogRef.current?.showModal()
     // Focus l'input après l'animation d'ouverture
     setTimeout(() => inputRef.current?.focus(), 50)
@@ -22,13 +34,19 @@ export default function SearchModal() {
 
   const close = useCallback(() => {
     dialogRef.current?.close()
+    restoreGlobalCursor()
     reset()
-  }, [reset])
+  }, [reset, restoreGlobalCursor])
 
   // Fermeture sur clic backdrop (click sur la modale hors du contenu)
   const handleBackdropClick = useCallback((e: React.MouseEvent<HTMLDialogElement>) => {
     if (e.target === dialogRef.current) close()
   }, [close])
+
+  const handleDialogClose = useCallback(() => {
+    restoreGlobalCursor()
+    reset()
+  }, [reset, restoreGlobalCursor])
 
   // Raccourci clavier global : Cmd/Ctrl+K
   useEffect(() => {
@@ -39,8 +57,11 @@ export default function SearchModal() {
       }
     }
     document.addEventListener('keydown', handler)
-    return () => document.removeEventListener('keydown', handler)
-  }, [open, close])
+    return () => {
+      document.removeEventListener('keydown', handler)
+      restoreGlobalCursor()
+    }
+  }, [open, close, restoreGlobalCursor])
 
   const grouped = KIND_ORDER.reduce<Record<string, typeof results>>((acc, kind) => {
     const items = results.filter(r => r.kind === kind)
@@ -69,6 +90,7 @@ export default function SearchModal() {
       <dialog
         ref={dialogRef}
         onClick={handleBackdropClick}
+        onClose={handleDialogClose}
         className="modal"
       >
         <div className="modal-box w-full max-w-xl p-0 overflow-hidden">
