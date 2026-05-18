@@ -43,7 +43,8 @@ const forbiddenImportRules = [
     test: (source) =>
       source.startsWith('@/features/blog/components/') &&
       source !== coreImportPath &&
-      (source.includes('editorial-components') || source.includes('/sources/')),
+      !source.startsWith('@/features/blog/components/sources/') &&
+      source.includes('editorial-components'),
     message: 'Editorial components in blog MDX should come from core-editorial-components unless explicitly documented as a legacy exception.',
   },
 ]
@@ -159,8 +160,10 @@ function auditFile(filePath, coreArticleExports) {
     }
   }
 
-  for (const match of source.matchAll(/className\s*=\s*(['"])([\s\S]*?)\1/g)) {
-    const classValue = match[2]
+  const classAttributePattern = /\b(className|class)\s*=\s*(?:(["'`])([\s\S]*?)\2|\{\s*(["'`])([\s\S]*?)\4\s*\})/g
+  for (const match of source.matchAll(classAttributePattern)) {
+    const attributeName = match[1]
+    const classValue = match[3] ?? match[5] ?? ''
     if (typographyClassPattern.test(classValue)) {
       pushFinding(
         findings,
@@ -168,7 +171,7 @@ function auditFile(filePath, coreArticleExports) {
         match.index ?? 0,
         'raw-typography-classname',
         'Avoid direct typography Tailwind classes in blog MDX; prefer Markdown, Article* components, or a governed component.',
-        classValue.trim().replace(/\s+/g, ' '),
+        `${attributeName}=${classValue.trim().replace(/\s+/g, ' ')}`,
       )
     }
   }
