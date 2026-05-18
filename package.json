@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "arch:check-urls": "bash ./scripts/check-web-no-direct-core.sh",
+    "arch:check-gamification": "node ./scripts/check-gamification-architecture.mjs",
     "typecheck:workspace": "NODE_OPTIONS='--max-old-space-size=8192' tsc -b tsconfig.build.json"
   },
   "dependencies": {

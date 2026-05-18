@@ -42,8 +42,8 @@ const style = hasSizeClass
       ? `width:${size}px;height:${size}px;`
       : `width:${size};height:${size};`)
 
-// 3) L'SVG interne occupe toute la place du conteneur quand on utilise des classes de taille
-const svgSizingClass = hasSizeClass ? 'block w-full h-full' : 'block'
+// 3) L'SVG interne occupe toujours toute la place du conteneur (classe ou style inline)
+const svgSizingClass = 'block w-full h-full'
 ---
 
 {IconComponent ? (

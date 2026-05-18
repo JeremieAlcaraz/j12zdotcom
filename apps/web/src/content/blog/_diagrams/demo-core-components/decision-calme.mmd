@@ -1,0 +1,11 @@
+graph LR
+  A([Signal])
+  B{Utile maintenant ?}
+  C([Capturer])
+  D([Différer])
+  E([Action douce])
+  A --> B
+  B -->|Oui| C
+  B -->|Pas encore| D
+  C --> E
+  D --> E

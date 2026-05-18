@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { X, Link2, Facebook, Linkedin, Mail } from 'lucide-react'
+import { X, Link2, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 
 type ShareAction = 'copy' | 'facebook' | 'linkedin' | 'email'
@@ -30,7 +30,8 @@ async function copyTextToClipboard(value: string) {
     textarea.style.opacity = '0'
     document.body.appendChild(textarea)
     textarea.select()
-    document.execCommand('copy')
+    const legacyDocument = document as unknown as { execCommand: (command: string) => boolean }
+    legacyDocument.execCommand('copy')
     document.body.removeChild(textarea)
     return
   }
@@ -52,8 +53,8 @@ export default function ShareModal({ isOpen, onClose, event }: ShareModalProps) 
 
   const shareOptions: Array<{ name: string; action: ShareAction; icon: React.ComponentType<{ className?: string }>; color: string }> = [
     { name: 'Copier le lien', action: 'copy', icon: Link2, color: 'text-gray-700' },
-    { name: 'Facebook', action: 'facebook', icon: Facebook, color: 'text-blue-600' },
-    { name: 'LinkedIn', action: 'linkedin', icon: Linkedin, color: 'text-blue-700' },
+    { name: 'Facebook', action: 'facebook', icon: Link2, color: 'text-blue-600' },
+    { name: 'LinkedIn', action: 'linkedin', icon: Link2, color: 'text-blue-700' },
     { name: 'Email', action: 'email', icon: Mail, color: 'text-gray-600' },
   ]
 

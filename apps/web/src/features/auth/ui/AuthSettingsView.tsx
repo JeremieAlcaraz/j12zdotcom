@@ -10,7 +10,7 @@ import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
 import { authViewLocalization } from './auth-ui.localization'
 import { authSettingsCardsClassNames } from './auth-ui.theme'
-import { useWallet } from '@features/gamification'
+import { useWallet, WalletSummary } from '@features/gamification'
 import { authClient } from '@/lib/auth-client'
 import { buildAuthAvatarSeed, buildAuthAvatarUrl, resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthSettingsViewProps } from './auth-ui.types'
@@ -136,7 +136,7 @@ export default function AuthSettingsView({
   fallback,
   withProvider = true,
 }: AuthSettingsViewProps) {
-  const { wallet } = useWallet()
+  const { wallet, status: walletStatus, error: walletError } = useWallet()
   const [profile, setProfile] = useState<{ name: string; email: string; image?: string; avatarUrl?: string; id?: string } | null>(null)
 
   const freeTicketExpiryLabel = (() => {
@@ -393,63 +393,50 @@ export default function AuthSettingsView({
             <aside className="space-y-4 lg:col-span-4 xl:col-span-1">
               <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Wallet</h3>
-                {wallet ? (
-                  <>
-                    <div className="mt-3 grid gap-2">
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
-                          <div className="flex items-center gap-3">
-                            <p className="text-3xl font-bold leading-none text-base-content">{wallet.freeBalance}</p>
-                            <img src="/ticket-free.svg" alt="Ticket gratuit" className="h-14 w-14" />
-                          </div>
-                          <p className="mt-1 text-xs text-base-content/55">Expire le {freeTicketExpiryLabel}</p>
-                        </div>
-                        <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
-                          <div className="flex items-center gap-3">
-                            <p className="text-3xl font-bold leading-none text-base-content">{wallet.paidBalance}</p>
-                            <img src="/ticket-paid.svg" alt="Ticket payant" className="h-14 w-14" />
-                          </div>
-                          <p className="mt-1 text-xs text-base-content/55">Permanent</p>
-                        </div>
-                      </div>
-                      <div className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2.5">
-                        <div className="flex items-center gap-3">
-                          <p className="text-3xl font-bold leading-none text-base-content">{wallet.coinBalance}</p>
-                          <img src="/love-coin.svg" alt="Love Coin" className="h-10 w-10" />
-                        </div>
-                      </div>
-                    </div>
+                <WalletSummary
+                  wallet={wallet}
+                  status={walletStatus}
+                  error={walletError}
+                  className="mt-3 border-base-200/70 bg-base-100 p-0 shadow-none"
+                />
 
-                    <ul className="mt-3 grid gap-1.5 text-xs text-base-content/65">
-                      <li className="flex items-start gap-2">
-                        <img src="/ticket-free.svg" alt="Ticket rose gratuit" className="mt-0.5 h-4 w-4" />
-                        <span>1 ticket rose est offert au debut de chaque mois a tous les comptes.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <img src="/ticket-paid.svg" alt="Ticket payant" className="mt-0.5 h-4 w-4" />
-                        <span>
-                          Un ticket payant peut s'acheter sur la{' '}
-                          <a href="/shop/ticket-violet" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
-                            boutique (Ticket Violet)
-                          </a>{' '}
-                          (en € ou en Love Coins).
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <img src="/love-coin.svg" alt="Love Coin" className="mt-0.5 h-4 w-4" />
-                        <span>
-                          Un Love Coin est une monnaie du site. Les Love Coins peuvent s'obtenir de plusieurs facons ({' '}
-                          <a href="/blog/love-coins" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
-                            en savoir plus
-                          </a>
-                          ).
-                        </span>
-                      </li>
-                    </ul>
-                  </>
-                ) : (
-                  <p className="mt-2 text-xs text-base-content/60">Chargement du wallet...</p>
+                {wallet && (
+                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-base-content/55">
+                    <p className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2">
+                      Ticket Rose : expire le {freeTicketExpiryLabel}
+                    </p>
+                    <p className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2">
+                      Ticket Violet : permanent
+                    </p>
+                  </div>
                 )}
+
+                <ul className="mt-3 grid gap-1.5 text-xs text-base-content/65">
+                  <li className="flex items-start gap-2">
+                    <img src="/ticket-free.svg" alt="Ticket rose gratuit" className="mt-0.5 h-4 w-4" />
+                    <span>1 ticket rose est offert au debut de chaque mois a tous les comptes.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <img src="/ticket-paid.svg" alt="Ticket payant" className="mt-0.5 h-4 w-4" />
+                    <span>
+                      Un ticket payant peut s'acheter sur la{' '}
+                      <a href="/shop/ticket-violet" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
+                        boutique (Ticket Violet)
+                      </a>{' '}
+                      (en € ou en Love Coins).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <img src="/love-coin.svg" alt="Love Coin" className="mt-0.5 h-4 w-4" />
+                    <span>
+                      Un Love Coin est une monnaie du site. Les Love Coins peuvent s'obtenir de plusieurs facons ({' '}
+                      <a href="/blog/love-coins" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
+                        en savoir plus
+                      </a>
+                      ).
+                    </span>
+                  </li>
+                </ul>
               </section>
 
             </aside>

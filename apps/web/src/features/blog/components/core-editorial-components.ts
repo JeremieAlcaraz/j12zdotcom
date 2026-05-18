@@ -13,28 +13,38 @@
  * - robustes mobile/a11y ou explicitement suivis par une issue dédiée ;
  * - pas de composant business, layout, expérimental ou spécifique sans décision explicite.
  *
+ * Le registre déclaratif global vit dans `editorial-components-registry.ts`.
+ *
  * Tout export ajouté ici devient disponible automatiquement dans les articles MDX
- * via `mdx-components.ts`.
+ * via `article-mdx-components.ts`.
  */
 
 export {
-  SoftBadge,
-  InteractiveHighlight,
-  TooltipTerm,
-  SoftLinkButton,
-} from './sources/core/editorial-primitives'
-export { AudioSnippet, SoftCodeBlock } from './sources/core/editorial-media'
-export { default as FAQ } from '@/ui/faq/ui/FaqSection.astro'
+  SoftBadge as ArticleBadge,
+  InteractiveHighlight as ArticleHighlight,
+  TooltipTerm as ArticleTooltipTerm,
+  SoftLinkButton as ArticleLinkButton,
+  ContentStrong as ArticleStrong,
+  ContentEmphasis as ArticleEmphasis,
+  ContentTerm as ArticleTerm,
+  ContentHeading as ArticleHeading,
+  ContentParagraph as ArticleParagraph,
+  ContentText as ArticleText,
+} from '@/shared/ui/rich-content'
+export { ArticleCopyBlock } from './sources/core/editorial-media'
+export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
+export { default as ArticleRichText } from '@/shared/ui/rich-content/RichText.astro'
+export { default as ArticleFAQ } from './sources/core/article-faq.astro'
 
 export {
-  ComparisonTable,
-  KeyTakeawayList,
-  RelatedPostCard,
-  AuthorBio,
-  BeforeAfterSlider,
-  VerticalStepper,
-  GlassCard,
+  ArticleCallout,
+  ArticleGrid,
+  ArticleQuote,
+  ArticleRelatedPosts,
+  ArticleTable,
+  ArticleVerticalStepper,
+  ArticleKeyPoints,
+  ArticleDefinition,
 } from './sources/core/editorial-blocks'
 
-export { ReactionButton, SentimentPoll } from './sources/core/editorial-feedback'
-export { MoodDivider, WaveDivider, SlowSocialPost } from './sources/core/editorial-visuals'
+export { ArticleDivider } from './sources/core/editorial-visuals'

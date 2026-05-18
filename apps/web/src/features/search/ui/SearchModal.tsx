@@ -6,15 +6,28 @@
  */
 
 import { useRef, useEffect, useCallback } from 'react'
+import { SoftBadge } from '../../../shared/ui/rich-content'
 import { useOramaSearch } from '../lib/useOramaSearch'
-import { KIND_LABEL, KIND_BADGE, KIND_ORDER } from './SearchIsland'
+import { KIND_LABEL, KIND_BADGE, KIND_ORDER, formatEventSearchDate, isPastEventResult } from './SearchIsland'
 
 export default function SearchModal() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const addedNativeCursorRef = useRef(false)
   const { query, setQuery, results, status, reset } = useOramaSearch()
 
+  const restoreGlobalCursor = useCallback(() => {
+    if (!addedNativeCursorRef.current) return
+    document.body.classList.remove('native-cursor')
+    addedNativeCursorRef.current = false
+  }, [])
+
   const open = useCallback(() => {
+    if (!document.body.classList.contains('native-cursor')) {
+      document.body.classList.add('native-cursor')
+      addedNativeCursorRef.current = true
+    }
+
     dialogRef.current?.showModal()
     // Focus l'input après l'animation d'ouverture
     setTimeout(() => inputRef.current?.focus(), 50)
@@ -22,13 +35,19 @@ export default function SearchModal() {
 
   const close = useCallback(() => {
     dialogRef.current?.close()
+    restoreGlobalCursor()
     reset()
-  }, [reset])
+  }, [reset, restoreGlobalCursor])
 
   // Fermeture sur clic backdrop (click sur la modale hors du contenu)
   const handleBackdropClick = useCallback((e: React.MouseEvent<HTMLDialogElement>) => {
     if (e.target === dialogRef.current) close()
   }, [close])
+
+  const handleDialogClose = useCallback(() => {
+    restoreGlobalCursor()
+    reset()
+  }, [reset, restoreGlobalCursor])
 
   // Raccourci clavier global : Cmd/Ctrl+K
   useEffect(() => {
@@ -39,8 +58,11 @@ export default function SearchModal() {
       }
     }
     document.addEventListener('keydown', handler)
-    return () => document.removeEventListener('keydown', handler)
-  }, [open, close])
+    return () => {
+      document.removeEventListener('keydown', handler)
+      restoreGlobalCursor()
+    }
+  }, [open, close, restoreGlobalCursor])
 
   const grouped = KIND_ORDER.reduce<Record<string, typeof results>>((acc, kind) => {
     const items = results.filter(r => r.kind === kind)
@@ -69,6 +91,7 @@ export default function SearchModal() {
       <dialog
         ref={dialogRef}
         onClick={handleBackdropClick}
+        onClose={handleDialogClose}
         className="modal"
       >
         <div className="modal-box w-full max-w-xl p-0 overflow-hidden">
@@ -105,27 +128,43 @@ export default function SearchModal() {
                       {KIND_LABEL[kind] ?? kind}
                     </h3>
                     <ul className="space-y-1">
-                      {items.map(item => (
-                        <li key={item.id}>
-                          <a
-                            href={item.url}
-                            onClick={close}
-                            className="group flex items-start justify-between gap-3 rounded-lg px-3 py-2 transition hover:bg-base-200"
-                          >
-                            <div className="min-w-0">
-                              <p className="font-medium leading-snug text-base-content group-hover:text-primary line-clamp-1 text-sm">
-                                {item.title}
-                              </p>
-                              {item.excerpt && (
-                                <p className="text-xs text-base-content/50 line-clamp-1 mt-0.5">{item.excerpt}</p>
-                              )}
-                            </div>
-                            <span className={`shrink-0 mt-0.5 rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
-                              {KIND_LABEL[item.kind] ?? item.kind}
-                            </span>
-                          </a>
-                        </li>
-                      ))}
+                      {items.map(item => {
+                        const formattedEventDate = formatEventSearchDate(item)
+
+                        return (
+                          <li key={item.id}>
+                            <a
+                              href={item.url}
+                              onClick={close}
+                              className="group flex items-start justify-between gap-3 rounded-lg px-3 py-2 transition hover:bg-base-200"
+                            >
+                              <div className="min-w-0">
+                                <p className="font-medium leading-snug text-base-content group-hover:text-primary line-clamp-1 text-sm">
+                                  {item.title}
+                                </p>
+                                {formattedEventDate && (
+                                  <p className="mt-0.5 text-xs font-medium text-base-content/50">
+                                    {formattedEventDate}
+                                  </p>
+                                )}
+                                {item.excerpt && (
+                                  <p className="text-xs text-base-content/50 line-clamp-1 mt-0.5">{item.excerpt}</p>
+                                )}
+                              </div>
+                              <div className="mt-0.5 flex shrink-0 items-center gap-2">
+                                {isPastEventResult(item) && (
+                                  <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">
+                                    Terminé
+                                  </SoftBadge>
+                                )}
+                                <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
+                                  {KIND_LABEL[item.kind] ?? item.kind}
+                                </span>
+                              </div>
+                            </a>
+                          </li>
+                        )
+                      })}
                     </ul>
                   </section>
                 ))}

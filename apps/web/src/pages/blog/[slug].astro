@@ -9,11 +9,13 @@ import Notice from '@shared/shortcodes/Notice.shortcode.astro'
 import PodcastPlayer from '@shared/shortcodes/PodcastPlayer.shortcode.astro'
 import Video from '@shared/shortcodes/Video.shortcode.astro'
 import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
-import * as BlogComponents from '@/features/blog/components/mdx-components'
+import * as BlogComponents from '@/features/blog/components/article-mdx-components'
+import { ArticleRichText } from '@/features/blog/components/core-editorial-components'
 import FabSpeedDial from '@jeremie/ui/molecules/FabSpeedDial.astro'
 import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
+import BlogArticleOutline from '@/features/blog/ui/BlogArticleOutline.astro'
 import { isPublicContent } from '@/content/visibility'
 
 type BlogPost = Awaited<ReturnType<typeof getSinglePage<'articles'>>>[number]
@@ -38,7 +40,49 @@ const { post } = Astro.props as { post: BlogPost }
 
 const rendered = post ? await render(post) : null
 const Content = rendered?.Content
+const markdownHeadings = rendered?.headings.filter(heading => heading.depth === 1 || heading.depth === 2) ?? []
+const hasMarkdownTitle = markdownHeadings.some(heading => heading.depth === 1)
+const outlineHeadings = hasMarkdownTitle
+  ? markdownHeadings
+  : [
+      { depth: 1, slug: 'article-start', text: post?.data.title ?? 'Article' },
+      ...markdownHeadings.filter(heading => heading.depth === 2),
+    ]
 const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
+
+const themeLabels: Record<string, string> = {
+  creativite: 'Créativité',
+  numerique: 'Numérique',
+  'prendre-soin': 'Prendre soin',
+  productivite: 'Productivité',
+  notion: 'Notion',
+  automatisation: 'Automatisation',
+  ai: 'IA',
+  organisation: 'Organisation',
+  freelance: 'Freelance',
+  sante: 'Santé',
+  design: 'Design',
+  systemes: 'Systèmes',
+  lenteur: 'Lenteur',
+  pensee: 'Pensée',
+  rituels: 'Rituels',
+  outils: 'Outils',
+}
+
+function formatArticleDate(date: Date | string | undefined) {
+  if (!date) return ''
+  return new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+const articleThemes = post?.data.themes ?? []
+const articleImageSource = post?.data.heroImage ?? post?.data.image
+const articleImage = articleImageSource && articleImageSource !== '/img_opt/image-placeholder.png'
+  ? articleImageSource
+  : `https://picsum.photos/seed/blog-new-${post?.id ?? 'article'}/1200/800`
+const articleDate = formatArticleDate(post?.data.publishedAt ?? post?.data.date)
+const articleReadingTime = post?.data.readingTime ?? '5 min'
+const articleAuthor = post?.data.author ?? 'Jérémie Alcaraz'
+const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
 ---
 
 <BlogLayout
@@ -47,12 +91,57 @@ const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer
   image={post?.data.image}
   isArticle={true}
 >
-  <main class="mx-auto max-w-3xl px-6 pb-20 pt-[2.618rem]">
-    <article class="prose prose-slate prose-lg md:prose-xl animate-fade-in mx-auto max-w-none">
-      {Content && <Content components={components} />}
-    </article>
+  <main id="article-start" class="blog-article-shell px-6 pb-20 pt-[2.618rem]">
+    <aside class="blog-article-shell__outline" aria-label="Navigation de l’article">
+      <BlogArticleOutline headings={outlineHeadings} />
+    </aside>
 
-    <BlogCommentsSection client:load slug={post?.id ?? ''} />
+    <div class="blog-article-shell__content">
+      <header class="article-standard-header">
+        <div class="article-standard-cover group">
+          <img src={articleImage} alt={post?.data.title ?? ''} loading="eager" decoding="async" />
+        </div>
+
+        <h1 class="article-standard-title">{post?.data.title}</h1>
+
+        <div class="article-standard-byline">
+          <div class="article-standard-author">
+            <img src="https://picsum.photos/100/100?grayscale" alt="" class="article-standard-avatar" />
+            <span>{articleAuthor}</span>
+          </div>
+          <div class="article-standard-meta">
+            <span>{articleDate}</span>
+            <span aria-hidden="true" class="article-standard-dot">•</span>
+            <span>{articleReadingTime} de lecture</span>
+            <span class="article-standard-meta-badges" aria-label="Thèmes de l’article">
+              {articleThemes.slice(0, 2).map((theme, index) => (
+                <span class={`article-standard-badge article-standard-badge--${index % 2 === 0 ? 'salmon' : 'sky'}`}>
+                  {themeLabels[theme] ?? theme}
+                </span>
+              ))}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {articleDescription && (
+        <>
+          <p class="article-standard-lead">{articleDescription}</p>
+          <div class="article-standard-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+              <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"></path>
+            </svg>
+          </div>
+        </>
+      )}
+
+      <ArticleRichText as="article" lang="fr">
+        {Content && <Content components={components} />}
+      </ArticleRichText>
+
+      <BlogCommentsSection client:load slug={post?.id ?? ''} />
+    </div>
   </main>
 
   <FabSpeedDial class="!bottom-[5.5rem]" />
@@ -370,6 +459,271 @@ const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer
 </BlogLayout>
 
 <style>
+  .blog-article-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-inline: auto;
+    max-width: 84rem;
+  }
+
+  .blog-article-shell__outline {
+    display: none;
+  }
+
+  .blog-article-shell__content {
+    min-width: 0;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  .article-standard-header {
+    margin-bottom: 1.9rem;
+    text-align: center;
+  }
+
+  .article-standard-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .article-standard-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.32rem 0.78rem;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .article-standard-badge--salmon {
+    background: var(--blog-salmon-bg);
+    border: 1px solid var(--blog-salmon-border);
+    color: var(--blog-salmon);
+  }
+
+  .article-standard-badge--sky {
+    background: var(--blog-sky-bg);
+    border: 1px solid var(--blog-sky-border);
+    color: var(--blog-sky);
+  }
+
+  .article-standard-icon {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 1.5rem;
+    color: var(--blog-salmon);
+    opacity: 0.48;
+  }
+
+  .article-standard-icon svg {
+    width: 2.16rem;
+    height: 2.16rem;
+  }
+
+  .article-standard-title {
+    margin: 0 auto 1.55rem;
+    max-width: 42rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.66rem, 2.93vw, 2.38rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.032em;
+    text-align: left;
+    color: var(--blog-text);
+  }
+
+  .article-standard-cover {
+    position: relative;
+    aspect-ratio: 2.2 / 1;
+    max-width: 44rem;
+    margin: 0 auto 1.35rem;
+    overflow: hidden;
+    border-radius: clamp(1.65rem, 3vw, 2.35rem);
+    box-shadow: 0 18px 44px -18px rgba(14, 46, 78, 0.2);
+  }
+
+  .article-standard-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s ease-in-out;
+  }
+
+  .article-standard-cover:hover img {
+    transform: scale(1.03);
+  }
+
+  .article-standard-byline {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    color: var(--blog-text-light);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    text-align: left;
+  }
+
+  .article-standard-author,
+  .article-standard-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
+  .article-standard-meta {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .article-standard-meta-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 0.1rem;
+  }
+
+  .article-standard-meta-badges .article-standard-badge {
+    padding: 0.16rem 0.4rem;
+    font-size: 0.41rem;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+  }
+
+  .article-standard-author {
+    color: var(--blog-text-muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .article-standard-avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--blog-card-bg);
+    object-fit: cover;
+  }
+
+  .article-standard-dot {
+    opacity: 0.45;
+  }
+
+  .article-standard-lead {
+    margin: 0 auto 1.5rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.08rem, 1.55vw, 1.25rem);
+    font-style: italic;
+    line-height: 1.62;
+    color: var(--blog-text-muted);
+  }
+
+  :global(.blog-article-shell__content article > p),
+  :global(.blog-article-shell__content article > li),
+  :global(.blog-article-shell__content article > ul li),
+  :global(.blog-article-shell__content article > ol li) {
+    text-wrap: pretty;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  :global(.blog-article-shell__content article > header:first-child) {
+    display: none;
+  }
+
+  :global(.blog-article-shell__content article > .lead:first-child),
+  :global(.blog-article-shell__content article > header:first-child + .lead) {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .article-standard-byline {
+      gap: 0.45rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .article-standard-header {
+      margin-bottom: 1.55rem;
+    }
+
+    .article-standard-icon {
+      margin: 0 0 1.35rem;
+    }
+
+    .article-standard-icon svg {
+      width: 1.97rem;
+      height: 1.97rem;
+    }
+
+    .article-standard-title {
+      font-size: clamp(1.34rem, 5.95vw, 1.57rem);
+      line-height: 1.14;
+      margin-bottom: 1.25rem;
+    }
+
+    .article-standard-meta-badges {
+      margin-left: 0;
+    }
+
+    .article-standard-meta-badges .article-standard-badge {
+      padding: 0.15rem 0.36rem;
+      font-size: 0.38rem;
+    }
+
+    .article-standard-cover {
+      border-radius: 1.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .article-standard-lead {
+      margin-bottom: 1.35rem;
+      padding-bottom: 0;
+      font-size: clamp(0.95rem, 4.3vw, 1.05rem);
+      line-height: 1.58;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .blog-article-shell {
+      grid-template-columns: minmax(10rem, 14rem) minmax(0, 36rem) minmax(10rem, 14rem);
+      align-items: start;
+      column-gap: 2.5rem;
+    }
+
+    .blog-article-shell__outline {
+      position: sticky;
+      top: 5rem;
+      display: block;
+      grid-column: 1;
+      align-self: start;
+      min-width: 0;
+      max-height: calc(100vh - 6rem);
+      overflow: hidden;
+    }
+
+    .blog-article-shell__content {
+      grid-column: 2;
+    }
+
+    .blog-article-shell__content :global(h1[id]),
+    .blog-article-shell__content :global(h2[id]) {
+      scroll-margin-top: 5.5rem;
+    }
+  }
+
   /* ── Layout racine ───────────────────────────────────────────────────────── */
   .article-root {
     max-width: 960px;

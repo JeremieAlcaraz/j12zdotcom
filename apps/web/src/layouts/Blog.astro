@@ -3,6 +3,7 @@ import '@/styles/index.css'
 import '@/features/blog/ui/blog-theme.css'
 import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
+import BetaAlert from '@site/shell/BetaAlert'
 import { ClientRouter } from 'astro:transitions'
 import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
@@ -22,10 +23,10 @@ const { title, description, image, isArticle = false } = Astro.props
     <ClientRouter />
     <script is:inline>
       function initTheme() {
-        const VALID_THEMES = ['morning', 'afternoon', 'night']
+        const VALID_THEMES = ['morning', 'night']
         const saved = localStorage.getItem('theme')
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const theme = VALID_THEMES.includes(saved) ? saved : (prefersDark ? 'night' : 'afternoon')
+        const theme = VALID_THEMES.includes(saved) ? saved : (prefersDark ? 'night' : 'morning')
         document.documentElement.setAttribute('data-theme', theme)
       }
       initTheme()
@@ -34,9 +35,10 @@ const { title, description, image, isArticle = false } = Astro.props
   </head>
 
   <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
-    <div class="sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
+    <div class="app-header-shell blog-header-shell sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
       <Header />
     </div>
+    <BetaAlert client:load />
     <slot />
     <CustomCursor client:only="react" />
     {!isArticle && <BlogCatIsland client:idle />}
@@ -87,12 +89,26 @@ const { title, description, image, isArticle = false } = Astro.props
   }
 
   /* ── Shell blog : fond et texte depuis les tokens DaisyUI ── */
+  html:has(body.blog-page),
   body.blog-page {
     background-color: var(--color-base-100);
+    overscroll-behavior-y: none;
+  }
+
+  body.blog-page {
     color: var(--color-base-content);
     margin: 0;
     padding: 0;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /*
+   * Le listing blog a un fond décoratif fixed. Pendant le rubber-band scroll
+   * au-dessus de la page, on prolonge le fond solide du header vers le haut
+   * pour éviter un flash de gradient derrière la navbar sticky.
+   */
+  body.blog-page .blog-header-shell {
+    background-color: var(--color-base-100);
   }
 
   /* max-width none pour les articles prose */

@@ -207,7 +207,8 @@
 .prose :where(tbody tr:hover) { background: #FDFCFB; }
 
 /* ── Images ─────────────────────────────────────────────────────────────────── */
-.prose :where(img) {
+/* Keep prose image defaults out of autonomous editorial components. */
+.prose :where(img):not(:where(.not-prose, .not-prose *)) {
   border-radius: 1.25rem;
   box-shadow: 0 8px 32px -8px rgba(0,0,0,0.12);
   display: block;
@@ -215,8 +216,8 @@
   margin-right: auto;
   max-width: 100%;
 }
-.prose :where(figure) { text-align: center; }
-.prose :where(figcaption) {
+.prose :where(figure):not(:where(.not-prose, .not-prose *)) { text-align: center; }
+.prose :where(figcaption):not(:where(.not-prose, .not-prose *)) {
   font-size: 0.8em;
   color: var(--prose-muted);
   margin-top: 0.75em;
@@ -226,9 +227,9 @@
 /* ── Dark mode ──────────────────────────────────────────────────────────────── */
 [data-theme="night"] .prose,
 .dark .prose {
-  --prose-body:    oklch(78% 0.018 55);
-  --prose-heading: oklch(93% 0.010 55);
-  --prose-muted:   oklch(60% 0.015 55);
+  --prose-body:    oklch(91% 0.004 255);
+  --prose-heading: oklch(98% 0.002 255);
+  --prose-muted:   oklch(76% 0.006 255);
   --prose-border:  oklch(30% 0.015 55);
   --prose-code-bg: oklch(25% 0.035 20);
   --prose-pre-bg:  oklch(18% 0.015 55);

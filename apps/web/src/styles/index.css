@@ -20,7 +20,7 @@
 
 }
 /* About page theme tokens (Tailwind v4 @theme utilities). */
-@import '../ui/about/ui/about-theme.css';
+@import '../site/about/ui/about-theme.css';
 
 /* Better Auth UI preset styles (Tailwind v4) */
 @import '@daveyplate/better-auth-ui/css';
@@ -32,7 +32,7 @@
 @source '../features/blog/**/*.{tsx,ts}';
 
 /* Scan about React components, including the current phase-2 port. */
-@source '../ui/about/ui/**/*.{tsx,ts}';
+@source '../site/about/ui/**/*.{tsx,ts}';
 
 /* Scan des articles MDX du content collection */
 @source '../content/**/*.{md,mdx}';
@@ -76,6 +76,37 @@
   /* @import "./navigation.css"; */
   /* @import "./buttons.css"; */
   /* @import "./search.css"; */
+
+  /* Shared header shell protections used by layouts rendering the global Header. */
+  .app-header-shell {
+    isolation: isolate;
+  }
+
+  /*
+   * During rubber-band/overscroll above the page, extend the solid theme
+   * surface above every header shell so decorative page backgrounds cannot
+   * flash behind the navbar.
+   */
+  .app-header-shell::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 100vh;
+    background-color: var(--color-base-100);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Dark-mode bottom delimiter for shared header shells (subtle white glow on lower edge only). */
+  :root[data-theme='night'] .app-header-shell,
+  [data-theme='night'] .app-header-shell,
+  :root[data-theme='douceurDark'] .app-header-shell,
+  [data-theme='douceurDark'] .app-header-shell {
+    box-shadow:
+      inset 0 -1px 0 rgb(255 255 255 / 0.14),
+      0 14px 24px -22px rgb(255 255 255 / 0.45);
+  }
 
   /* Highlight styles – héritent de la couleur .prose */
   .prose :where(.hl, mark) {

@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "tsc --noEmit",
-    "dev": "tsc --noEmit --watch"
+    "dev": "tsc --noEmit --watch",
+    "test": "bun test src/**/*.test.ts"
   },
   "dependencies": {
     "@jeremie/shared": "workspace:*",

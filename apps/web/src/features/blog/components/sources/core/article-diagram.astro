@@ -1,0 +1,74 @@
+---
+/**
+ * ArticleDiagram displays a pre-rendered static diagram image.
+ *
+ * It intentionally does not render Mermaid at runtime: generate Mermaid/SVG/PNG
+ * elsewhere, then pass the static asset path via `src`.
+ */
+interface Props {
+  src: string
+  title?: string
+  alt?: string
+  caption?: string
+}
+
+const { src, title, alt = title ?? 'Diagramme statique', caption } = Astro.props
+---
+
+<figure class="article-diagram not-prose">
+  {title && <h4 class="article-diagram__title">{title}</h4>}
+  <div class="article-diagram__media">
+    <img src={src} alt={alt} decoding="async" />
+  </div>
+  {caption && <figcaption class="article-diagram__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .article-diagram {
+    margin-block: 2.5rem;
+    overflow: hidden;
+    border: 1px solid var(--blog-card-border);
+    border-radius: 1.5rem;
+    background: var(--blog-card-bg);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    box-shadow: 0 18px 54px -40px rgba(45, 35, 55, 0.42);
+  }
+
+  .article-diagram__title {
+    margin: 0 0 1rem;
+    color: var(--blog-text);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .article-diagram__media {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    border-radius: 1rem;
+    background: var(--blog-card-bg-subtle);
+    padding: 1rem;
+  }
+
+  .article-diagram__media img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 32rem;
+    height: auto;
+    min-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .article-diagram__caption {
+    margin-top: 1rem;
+    color: var(--blog-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    text-align: center;
+  }
+</style>

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { Calendar, ChevronLeft } from 'lucide-react';
 import type { EventCard as EventCardType } from '../model/types';
 import EventCard from './EventCard';
 import { HandDrawnArrow, HandDrawnUnderline } from './HandDrawnIcons';

@@ -1,0 +1,10 @@
+graph TD
+  A([Entrée])
+  B{Filtre}
+  C([Traitement doux])
+  D([Rejet bienveillant])
+  E([Sortie calme])
+  A --> B
+  B -->|Oui| C
+  B -->|Non| D
+  C --> E

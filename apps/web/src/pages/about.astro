@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import AboutPage from '@/ui/about/ui/AboutPage'
-import '@/ui/about/ui/about.css'
-
+import AboutPage from '@site/about/ui/AboutPage.astro'
+import '@site/about/ui/about.css'
 ---
 
 <BaseLayout title="Qui suis-je ? – Mon Site" contentWidth="full">
-  <!-- Keep client:load for the above-the-fold Motion hero; reduced-motion is handled in AboutPage. -->
-  <AboutPage slot="hero" client:load />
+  <!-- About is rendered as static Astro/HTML/CSS so the page no longer hydrates one large React island. -->
+  <AboutPage slot="hero" />
 </BaseLayout>

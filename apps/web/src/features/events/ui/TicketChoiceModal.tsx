@@ -65,7 +65,7 @@ export default function TicketChoiceModal({ isOpen, onClose }: TicketChoiceModal
                     <div>
                       <p className="font-bold text-base">Utiliser mes Love Coins</p>
                       <p className="text-sm mt-0.5" style={{ color: 'var(--card-text-muted)' }}>
-                        Echange 100 Love Coins contre 1 Ticket Violet depuis ton wallet.
+                        Échange tes Love Coins contre 1 Ticket Violet depuis ton wallet, selon la règle actuelle.
                       </p>
                     </div>
                   </div>

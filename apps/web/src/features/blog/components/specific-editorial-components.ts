@@ -9,7 +9,7 @@
  * automatiquement à tous les articles ?”.
  *
  * Règles :
- * - ne pas exporter ce fichier depuis `mdx-components.ts` ;
+ * - ne pas exporter ce fichier depuis `article-mdx-components.ts` ;
  * - usage public uniquement via issue dédiée ;
  * - promotion vers `core-editorial-components.ts` seulement après validation.
  *
@@ -49,3 +49,7 @@ export {
 } from './sources/specific/structural-tools'
 
 export { SalamiSlicer, FiveWhysExcavator, DecisionTree } from './sources/specific/cognitive-tools'
+
+export { AuthorBio, BeforeAfterSlider } from './sources/specific/article-extras'
+export { AudioSnippet } from './sources/specific/media-widgets'
+export { ReactionButton, SentimentPoll } from './sources/specific/feedback-widgets'

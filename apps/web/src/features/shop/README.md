@@ -17,7 +17,7 @@ Own shop catalog/product/ticketing experiences and shop-specific UI/model/presen
 - Owns:
   - UI/logic specific to `shop`.
 - Does not own:
-  - Generic shared primitives (`src/ui`).
+  - Generic shared primitives (`packages/ui` or `src/shared/ui/primitives`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

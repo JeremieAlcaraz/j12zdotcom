@@ -2,6 +2,12 @@ import type { CalendarEventInput, EmailAttachment } from "@jeremie/mailing"
 import { generateIcs, googleCalendarUrl, outlookWebUrl } from "@jeremie/mailing"
 import type { EventEmailData, EventLifecycleTemplate } from "../types"
 
+declare const process: {
+  env: {
+    EMAIL_FROM?: string
+  }
+}
+
 export type EventRenderContext = {
   eventTitle: string
   userName: string

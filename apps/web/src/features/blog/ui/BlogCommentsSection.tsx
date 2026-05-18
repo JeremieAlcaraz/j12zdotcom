@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { AuthGateProvider, AuthRequiredAction } from '@features/auth'
-import TurnstileField from '@/ui/turnstile/TurnstileField'
+import { usePublicCaptchaConfig } from '@shared/captcha/usePublicCaptchaConfig'
+import TurnstileField from '@shared/ui/turnstile/TurnstileField'
 
 type BlogComment = {
   id: string
@@ -69,7 +70,8 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
   const [submitting, setSubmitting] = useState(false)
   const [submitMessage, setSubmitMessage] = useState<string | null>(null)
 
-  const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined)?.trim()
+  const captchaConfig = usePublicCaptchaConfig()
+  const turnstileSiteKey = captchaConfig.enabled ? captchaConfig.siteKey : undefined
 
   const fetchApprovedComments = useCallback(async () => {
     setLoading(true)
@@ -104,7 +106,7 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
       return
     }
 
-    if (turnstileSiteKey && !captchaToken) {
+    if (captchaConfig.enabled && !captchaToken) {
       const msg = 'Valide le captcha avant d’envoyer ton commentaire.'
       setSubmitMessage(msg)
       toast.error(msg)
@@ -125,7 +127,7 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
           targetType: 'blog',
           targetRef,
           content: trimmed,
-          captchaToken: captchaToken || undefined,
+          captchaToken: captchaConfig.enabled ? captchaToken || undefined : undefined,
         }),
       })
 
@@ -177,12 +179,18 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
     } finally {
       setSubmitting(false)
     }
-  }, [captchaToken, content, draftStorageKey, fetchApprovedComments, submitting, targetRef, turnstileSiteKey])
+  }, [captchaConfig.enabled, captchaToken, content, draftStorageKey, fetchApprovedComments, submitting, targetRef])
 
   useEffect(() => {
     void fetchApprovedComments()
     void getSessionUserId().then(setUserId)
   }, [fetchApprovedComments])
+
+  useEffect(() => {
+    if (!captchaConfig.enabled) {
+      setCaptchaToken(null)
+    }
+  }, [captchaConfig.enabled])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -279,12 +287,14 @@ export default function BlogCommentsSection({ slug }: { slug: string }) {
           />
           <p className="mt-1 text-xs text-base-content/60">{content.trim().length}/2000 caractères</p>
 
-          <TurnstileField
-            className="mt-3"
-            siteKey={turnstileSiteKey}
-            onTokenChange={setCaptchaToken}
-            resetSignal={captchaResetSignal}
-          />
+          {captchaConfig.enabled && (
+            <TurnstileField
+              className="mt-3"
+              siteKey={turnstileSiteKey}
+              onTokenChange={setCaptchaToken}
+              resetSignal={captchaResetSignal}
+            />
+          )}
 
           <div className="mt-3 flex items-center justify-between gap-3">
             <p className="text-xs text-base-content/60">

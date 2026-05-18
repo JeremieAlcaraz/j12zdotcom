@@ -17,7 +17,7 @@ Own event discovery/detail experiences and event-specific UI flows (calendar, co
 - Owns:
   - UI/logic specific to `events`.
 - Does not own:
-  - Generic shared primitives (`src/ui`).
+  - Generic shared primitives (`packages/ui` or `src/shared/ui/primitives`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

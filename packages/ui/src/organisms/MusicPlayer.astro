@@ -19,7 +19,7 @@
   border="default"
   shadow="xl"
   padding="none"
-  class="ring-base-300/40 ring-1"
+  class="music-player ring-base-300/40 ring-1"
   data-player-id={playerId}
 >
   <!-- Élément audio caché -->
@@ -27,17 +27,17 @@
     <source src="https://media.jeremiealcaraz.com/pixel-purr-lullaby-retro.webm" type="audio/webm" />
     Votre navigateur ne supporte pas l'élément audio.
   </audio>
-  <div class="card-body my-2">
-    <div class="flex items-center justify-around">
+  <div class="music-player__body">
+    <div class="music-player__primary-controls">
       <button class="btn btn-sm btn-square btn-neutral" data-action="prev" title="Précédent">
-        <Icon name="heroicons:backward" class="size-3.5 shrink-0" title="Précédent" />
+        <Icon name="heroicons:backward" class="size-3 shrink-0" title="Précédent" />
       </button>
-      <button class="btn btn-square btn-primary" data-action="play" title="Lecture/Pause">
+      <button class="btn btn-square btn-primary music-player__play" data-action="play" title="Lecture/Pause">
         <span class="relative inline-flex items-center justify-center">
-          <Icon name="heroicons:play" class="size-5 shrink-0" data-icon="play" title="Lecture" />
+          <Icon name="heroicons:play" class="size-[1.125rem] shrink-0" data-icon="play" title="Lecture" />
           <Icon
             name="heroicons:pause"
-            class="size-5 shrink-0"
+            class="size-[1.125rem] shrink-0"
             data-icon="pause"
             title="Pause"
             hidden
@@ -45,21 +45,21 @@
         </span>
       </button>
       <button class="btn btn-sm btn-square btn-neutral" data-action="next" title="Suivant">
-        <Icon name="heroicons:forward" class="size-3.5 shrink-0" title="Suivant" />
+        <Icon name="heroicons:forward" class="size-3 shrink-0" title="Suivant" />
       </button>
     </div>
-    <div class="mt-2 text-center">
-      <h6 class="text-sm font-bold">Pixel Purr Lullaby</h6>
-      <p class="text-xs opacity-50">Retro chiptune vibes</p>
+    <div class="music-player__meta">
+      <h6>Pixel Purr Lullaby</h6>
+      <p>Retro chiptune vibes</p>
     </div>
   </div>
-  <div class="border-base-300 flex flex-col border-t px-6 py-4">
+  <div class="music-player__timeline border-base-300 border-t">
     <ProgressBar
       id={playerId}
       value={0}
       max={100}
       showTooltip={true}
-      wrapperClass="mt-6"
+      wrapperClass="mt-4"
       progressClass="w-full"
       tooltip={{
         label: '0:00',
@@ -67,12 +67,12 @@
         style: 'inset-inline-start:0%;',
       }}
     />
-    <div class="flex justify-between text-xs opacity-70">
+    <div class="music-player__time-row">
       <span data-time="current">0:00</span>
       <span data-time="duration">4:00</span>
     </div>
   </div>
-  <div class="flex items-center justify-around px-2 pb-6">
+  <div class="music-player__secondary-controls">
     <button
       class="btn btn-sm btn-square btn-neutral btn-volume"
       data-action="volume"
@@ -82,13 +82,15 @@
       <span class="relative inline-flex items-center justify-center">
         <Icon
           name="heroicons:speaker-wave"
-          class="size-3.5"
+          size="17px"
+          class="music-player__secondary-icon"
           data-icon="volume-on"
           title="Volume activé"
         />
         <Icon
           name="heroicons:speaker-x-mark"
-          class="size-3.5"
+          size="17px"
+          class="music-player__secondary-icon"
           data-icon="volume-off"
           title="Sourdine"
           hidden
@@ -101,7 +103,10 @@
       title="Aléatoire"
       aria-pressed="false"
     >
-      <Icon name="heroicons:arrows-right-left" class="size-3.5" title="Aléatoire" />
+      <span class="relative inline-flex items-center justify-center">
+        <Icon name="heroicons:arrows-right-left" size="18px" class="music-player__secondary-icon" title="Aléatoire" />
+        <span hidden aria-hidden="true"></span>
+      </span>
     </button>
     <button
       class="btn btn-sm btn-square btn-neutral btn-repeat"
@@ -109,13 +114,122 @@
       title="Répéter"
       aria-pressed="false"
     >
-      <Icon name="heroicons:arrow-path" class="size-3.5" title="Répéter" />
+      <span class="relative inline-flex items-center justify-center">
+        <Icon name="heroicons:arrow-path" size="18px" class="music-player__secondary-icon" title="Répéter" />
+        <span hidden aria-hidden="true"></span>
+      </span>
     </button>
     <button class="btn btn-sm btn-square btn-neutral" title="Radio">
-      <Icon name="heroicons:rss" class="size-3.5" title="Radio" />
+      <span class="relative inline-flex items-center justify-center">
+        <Icon name="heroicons:rss" size="18px" class="music-player__secondary-icon" title="Radio" />
+        <span hidden aria-hidden="true"></span>
+      </span>
     </button>
   </div>
 </BaseCard>
+
+<style>
+  :global(.music-player) {
+    min-width: 0;
+  }
+
+  :global(.music-player__body) {
+    display: grid;
+    gap: 0.65rem;
+    padding: 1rem 0.9rem 0.85rem;
+  }
+
+  :global(.music-player__primary-controls) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+
+  :global(.music-player__primary-controls .btn) {
+    min-height: 2rem;
+    height: 2rem;
+    width: 2rem;
+  }
+
+  :global(.music-player__primary-controls .music-player__play) {
+    min-height: 2.55rem;
+    height: 2.55rem;
+    width: 2.55rem;
+  }
+
+  :global(.music-player__meta) {
+    display: grid;
+    gap: 0.12rem;
+    min-width: 0;
+    text-align: center;
+  }
+
+  :global(.music-player__meta h6) {
+    margin: 0;
+    overflow: hidden;
+    color: var(--ds-text);
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.music-player__meta p) {
+    margin: 0;
+    overflow: hidden;
+    color: color-mix(in srgb, var(--ds-text) 58%, transparent);
+    font-size: 0.66rem;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.music-player__timeline) {
+    display: flex;
+    flex-direction: column;
+    padding: 0.65rem 0.95rem 0.7rem;
+  }
+
+  :global(.music-player__time-row) {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.15rem;
+    color: color-mix(in srgb, var(--ds-text) 70%, transparent);
+    font-size: 0.66rem;
+    line-height: 1.2;
+  }
+
+  :global(.music-player__secondary-controls) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+    padding: 0.75rem 0.9rem 1rem;
+  }
+
+  :global(.music-player__secondary-controls .btn) {
+    justify-self: center;
+    min-height: 1.85rem;
+    height: 1.85rem;
+    width: 1.85rem;
+  }
+
+  :global(.music-player .music-player__secondary-controls .music-player__secondary-icon) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 18px !important;
+    height: 18px !important;
+    line-height: 1;
+  }
+
+  :global(.music-player .music-player__secondary-controls .music-player__secondary-icon svg) {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+</style>
 
 <script define:vars={{ playerId }} is:inline>
   class MusicPlayer {

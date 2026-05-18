@@ -11,6 +11,7 @@ export const articleCollection = defineCollection({
     description: z.string().optional(),
     date: z.date(),
     image: z.string().optional(),
+    heroImage: z.string().optional(),
     author: z.string().default('Admin'),
     // Canonical — obligatoires depuis T16
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),

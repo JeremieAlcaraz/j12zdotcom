@@ -20,7 +20,6 @@ import { join } from 'node:path'
 
 // ── Config ──────────────────────────────────────────────────────────────────
 const CONTENT_DIR = join(import.meta.dirname, '../src/content')
-const WATCH_GLOB = '**/*.md'
 const DEBOUNCE_MS = Number(process.env.CONTENT_WATCHER_DEBOUNCE_MS ?? 1500)
 const DRY_RUN = process.env.CONTENT_WATCHER_DRY_RUN === 'true'
 

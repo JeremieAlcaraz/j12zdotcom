@@ -209,7 +209,7 @@ body.focus-mode .prose img {
 
 /* Godzilla illustration — themed filters per design system */
 .godzilla-themed {
-  /* afternoon (default): couleurs naturelles, légère saturation */
+  /* default light: couleurs naturelles, légère saturation */
   filter: saturate(1.1) brightness(1.0);
   transition: filter 0.4s ease;
 }

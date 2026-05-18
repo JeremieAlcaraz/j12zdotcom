@@ -80,6 +80,11 @@ export default defineConfig({
     css: {
       devSourcemap: true,
     },
+    build: {
+      // Better Auth UI remains a large but isolated auth/gated-flow chunk after #733.
+      // Keep the limit close to Vite's default so genuinely larger chunks still surface.
+      chunkSizeWarningLimit: 600,
+    },
     // Optimisation : ne pas pré-bundler Tailwind en dev
     optimizeDeps: {
       exclude: ['@tailwindcss/vite'],

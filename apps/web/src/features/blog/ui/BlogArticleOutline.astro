@@ -1,0 +1,177 @@
+---
+import type { MarkdownHeading } from 'astro'
+
+interface Props {
+  headings: MarkdownHeading[]
+}
+
+const { headings } = Astro.props
+const outlineHeadings = headings.filter(heading => heading.depth === 1 || heading.depth === 2)
+---
+
+{outlineHeadings.length > 1 && (
+  <div class="blog-article-outline" role="navigation" aria-label="Plan de l’article" data-blog-article-outline>
+    <p class="blog-article-outline__eyebrow">Dans cet article</p>
+    <ol class="blog-article-outline__list">
+      {outlineHeadings.map(heading => (
+        <li class={`blog-article-outline__item blog-article-outline__item--depth-${heading.depth}`}>
+          <a class="blog-article-outline__link" href={`#${heading.slug}`} data-outline-link={heading.slug}>
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}
+
+<script is:inline>
+  ;(() => {
+    function initArticleOutline() {
+      document.querySelectorAll('[data-blog-article-outline]').forEach(outline => {
+        if (outline.__blogArticleOutlineBound) return
+        outline.__blogArticleOutlineBound = true
+
+        const links = Array.from(outline.querySelectorAll('[data-outline-link]'))
+        const targets = links
+          .map(link => {
+            const id = link.getAttribute('data-outline-link')
+            return id ? document.getElementById(id) : null
+          })
+          .filter(Boolean)
+
+        if (!links.length) return
+
+        const setCurrent = id => {
+          links.forEach(link => {
+            const isCurrent = link.getAttribute('data-outline-link') === id
+            if (isCurrent) link.setAttribute('aria-current', 'location')
+            else link.removeAttribute('aria-current')
+          })
+        }
+
+        let clickLockTimeout
+
+        const lockObserverAfterClick = () => {
+          window.clearTimeout(clickLockTimeout)
+          outline.__blogArticleOutlineClickLocked = true
+          clickLockTimeout = window.setTimeout(() => {
+            outline.__blogArticleOutlineClickLocked = false
+          }, 900)
+          outline.__blogArticleOutlineClickLockTimeout = clickLockTimeout
+        }
+
+        links.forEach(link => {
+          link.addEventListener('click', () => {
+            const id = link.getAttribute('data-outline-link')
+            if (!id) return
+            setCurrent(id)
+            lockObserverAfterClick()
+          })
+        })
+
+        if (!targets.length || !('IntersectionObserver' in window)) return
+
+        setCurrent(targets[0].id)
+
+        const observer = new IntersectionObserver(
+          entries => {
+            if (outline.__blogArticleOutlineClickLocked) return
+            const visible = entries
+              .filter(entry => entry.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+            if (visible[0]?.target?.id) setCurrent(visible[0].target.id)
+          },
+          { rootMargin: '-20% 0px -65% 0px', threshold: [0, 1] }
+        )
+
+        targets.forEach(target => observer.observe(target))
+        outline.__blogArticleOutlineObserver = observer
+        outline.__blogArticleOutlineClickLockTimeout = clickLockTimeout
+      })
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initArticleOutline, { once: true })
+    else initArticleOutline()
+    document.addEventListener('astro:page-load', initArticleOutline)
+    document.addEventListener('astro:after-swap', initArticleOutline)
+    document.addEventListener('astro:before-swap', () => {
+      document.querySelectorAll('[data-blog-article-outline]').forEach(outline => {
+        outline.__blogArticleOutlineObserver?.disconnect?.()
+        window.clearTimeout(outline.__blogArticleOutlineClickLockTimeout)
+        outline.__blogArticleOutlineClickLocked = false
+        outline.__blogArticleOutlineBound = false
+      })
+    })
+  })()
+</script>
+
+<style>
+  .blog-article-outline {
+    height: 100%;
+    overflow: auto;
+    padding: 0.9rem 0.85rem;
+    border-inline-start: 1px solid color-mix(in srgb, var(--ds-border) 72%, transparent);
+    color: color-mix(in srgb, var(--ds-text) 68%, transparent);
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  :global(body.focus-mode) .blog-article-outline {
+    display: block !important;
+  }
+
+  .blog-article-outline__eyebrow {
+    margin: 0 0 0.75rem;
+    color: color-mix(in srgb, var(--ds-text) 48%, transparent);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .blog-article-outline__list {
+    display: grid;
+    gap: 0.18rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blog-article-outline__item--depth-2 {
+    padding-inline-start: 0.7rem;
+  }
+
+  .blog-article-outline__link {
+    display: block;
+    border-radius: var(--ds-radius-sm);
+    padding: 0.26rem 0.35rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .blog-article-outline__item--depth-1 .blog-article-outline__link {
+    color: var(--ds-text);
+    font-weight: 750;
+  }
+
+  .blog-article-outline__link:hover,
+  .blog-article-outline__link[aria-current='location'] {
+    background: color-mix(in srgb, var(--ds-primary) 12%, transparent);
+    color: var(--ds-primary);
+  }
+
+  .blog-article-outline__link[aria-current='location'] {
+    transform: translateX(0.12rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-article-outline__link {
+      transition: none;
+    }
+
+    .blog-article-outline__link[aria-current='location'] {
+      transform: none;
+    }
+  }
+</style>

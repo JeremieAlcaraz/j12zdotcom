@@ -1,0 +1,27 @@
+---
+import '@styles/index.css'
+import DesignSystemThemePage from '@/dev/design-system/DesignSystemThemePage.astro'
+
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Design system Morning — Dev</title>
+  </head>
+  <body class="native-cursor">
+    <DesignSystemThemePage
+      themeId="morning"
+      themeLabel="Morning"
+      description="Thème clair doux, lisible et chaleureux. Sert à vérifier les surfaces claires, les contrastes subtils et la palette signature."
+    />
+  </body>
+</html>
