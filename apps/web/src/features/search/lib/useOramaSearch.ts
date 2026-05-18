@@ -21,6 +21,7 @@ export type SearchDocument = {
   themes: string[]
   url: string
   lifecycleStatus: string
+  eventDate: string
 }
 
 const SCHEMA = {
@@ -31,9 +32,39 @@ const SCHEMA = {
   themes: 'string[]',
   url: 'string',
   lifecycleStatus: 'string',
+  eventDate: 'string',
 } as const
 
 export type OramaStatus = 'idle' | 'loading' | 'ready' | 'error'
+
+function eventStatusRank(item: SearchDocument) {
+  return item.lifecycleStatus === 'upcoming' ? 0 : 1
+}
+
+function eventTime(item: SearchDocument) {
+  const time = Date.parse(item.eventDate)
+  return Number.isNaN(time) ? Number.POSITIVE_INFINITY : time
+}
+
+function sortSearchResults(documents: SearchDocument[]) {
+  const sortedEvents = documents
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => item.kind === 'event')
+    .sort((a, b) => {
+      const statusDelta = eventStatusRank(a.item) - eventStatusRank(b.item)
+      if (statusDelta !== 0) return statusDelta
+
+      if (a.item.lifecycleStatus === 'upcoming' && b.item.lifecycleStatus === 'upcoming') {
+        const dateDelta = eventTime(a.item) - eventTime(b.item)
+        if (dateDelta !== 0) return dateDelta
+      }
+
+      return a.index - b.index
+    })
+    .map(({ item }) => item)
+
+  return documents.map(item => item.kind === 'event' ? sortedEvents.shift()! : item)
+}
 
 // ---------------------------------------------------------------------------
 // Hook
@@ -85,7 +116,8 @@ export function useOramaSearch() {
       limit: 12,
     })
 
-    setResults(result.hits.map(h => h.document as unknown as SearchDocument))
+    const documents = result.hits.map(h => h.document as unknown as SearchDocument)
+    setResults(sortSearchResults(documents))
   }, [])
 
   useEffect(() => {

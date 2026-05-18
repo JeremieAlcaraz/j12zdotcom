@@ -22,6 +22,7 @@ export type SearchDocument = {
   themes: string[]
   url: string
   lifecycleStatus: string
+  eventDate: string
 }
 
 export async function GET() {
@@ -43,12 +44,15 @@ export async function GET() {
     ),
   ])
 
+  const articleRecords = articles.map(normalizeArticle)
+  const offerRecords = offers.map(normalizeOffer)
+  const eventRecords = events.map(entry => ({
+    ...normalizeEvent(entry),
+    eventDate: entry.data.eventDate,
+  }))
+
   const records: SearchDocument[] = [
-    ...articles.map(normalizeArticle),
-    ...offers.map(normalizeOffer),
-    ...events.map(normalizeEvent),
-  ]
-    .map(r => ({
+    ...articleRecords.map(r => ({
       id: r.id,
       title: r.title,
       excerpt: r.excerpt ?? '',
@@ -56,7 +60,29 @@ export async function GET() {
       themes: r.themes,
       url: r.url,
       lifecycleStatus: r.lifecycleStatus ?? '',
-    }))
+      eventDate: '',
+    })),
+    ...offerRecords.map(r => ({
+      id: r.id,
+      title: r.title,
+      excerpt: r.excerpt ?? '',
+      kind: r.kind,
+      themes: r.themes,
+      url: r.url,
+      lifecycleStatus: r.lifecycleStatus ?? '',
+      eventDate: '',
+    })),
+    ...eventRecords.map(r => ({
+      id: r.id,
+      title: r.title,
+      excerpt: r.excerpt ?? '',
+      kind: r.kind,
+      themes: r.themes,
+      url: r.url,
+      lifecycleStatus: r.lifecycleStatus ?? '',
+      eventDate: r.eventDate,
+    })),
+  ]
 
   return new Response(JSON.stringify(records), {
     headers: { 'Content-Type': 'application/json' },
