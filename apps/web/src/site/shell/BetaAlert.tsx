@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 
 const STORAGE_KEY = 'j12z-beta-alert-dismissed'
 const message = "Site encore en bêta — sortie le 18 mai 2026. Des bugs peuvent survenir : merci de ta patience !"
-const marqueeItems = [0, 1, 2, 3]
+const marqueeItems = [0, 1, 2]
 
 export default function BetaAlert() {
   const [isVisible, setIsVisible] = useState(true)
@@ -23,7 +23,7 @@ export default function BetaAlert() {
     <aside
       id="beta-alert-container"
       aria-label="Information beta du site"
-      className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center border-y border-base-content/35 bg-base-100/95 text-base-content shadow-[0_1px_0_color-mix(in_oklch,var(--color-base-content)_12%,transparent)] backdrop-blur"
+      className="relative z-[60] grid w-full grid-cols-[minmax(0,1fr)_auto] items-center border-y border-base-content/35 bg-base-100/95 text-base-content shadow-[0_1px_0_color-mix(in_oklch,var(--color-base-content)_12%,transparent)] backdrop-blur"
     >
       <div className="overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,black_2rem,black_calc(100%-2rem),transparent)]">
         <motion.div
@@ -35,15 +35,19 @@ export default function BetaAlert() {
             ease: 'linear',
             repeat: Infinity,
           }}
-          className="flex w-max items-center gap-16 whitespace-nowrap px-4 md:gap-24"
+          className="flex w-max items-center whitespace-nowrap"
         >
-          {marqueeItems.map((item) => (
-            <span
-              key={item}
-              className="text-xs font-semibold tracking-wide md:text-sm"
-            >
-              <span aria-hidden="true">⚠️</span> {message}
-            </span>
+          {[0, 1].map((group) => (
+            <div key={group} className="flex shrink-0 items-center gap-16 pr-16 md:gap-24 md:pr-24">
+              {marqueeItems.map((item) => (
+                <span
+                  key={`${group}-${item}`}
+                  className="text-xs font-semibold tracking-wide md:text-sm"
+                >
+                  <span aria-hidden="true">⚠️</span> {message}
+                </span>
+              ))}
+            </div>
           ))}
         </motion.div>
       </div>
