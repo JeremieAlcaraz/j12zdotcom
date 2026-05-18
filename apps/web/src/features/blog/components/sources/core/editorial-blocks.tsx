@@ -245,31 +245,12 @@ export const ArticleKeyPoints: React.FC<{ points: string[]; title?: string }> = 
   )
 }
 
-const DEFAULT_RELATED_POSTS = [
-  {
-    title: 'La productivité douce : travailler mieux sans se brûler',
-    category: 'Productivité',
-    image: '/covers/blog/productivite-douce-todoux-cozy.webp',
-    href: '/blog/productivite-douce',
-  },
-  {
-    title: 'Boîte à Outils Cognitive',
-    category: 'Outils',
-    image: 'https://picsum.photos/seed/boite-outils-cognitive/1200/800',
-    href: '/blog/boite-outils-cognitive',
-  },
-  {
-    title: "L'Esthétique de la Lenteur",
-    category: 'Design',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-    href: '/blog/esthetique-lenteur',
-  },
-]
-
 export const ArticleRelatedPosts: React.FC<{
   title?: string
-  posts?: { title: string; category: string; image: string; href: string }[]
-}> = ({ title = 'À lire aussi', posts = DEFAULT_RELATED_POSTS }) => {
+  posts: { title: string; category: string; image: string; href: string }[]
+}> = ({ title = 'À lire aussi', posts }) => {
+  if (posts.length === 0) return null
+
   return (
     <section className="not-prose my-12">
       <h2

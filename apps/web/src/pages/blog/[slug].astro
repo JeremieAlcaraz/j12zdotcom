@@ -16,6 +16,8 @@ import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
 import BlogArticleOutline from '@/features/blog/ui/BlogArticleOutline.astro'
+import BlogRelatedPosts from '@/features/blog/ui/BlogRelatedPosts.astro'
+import { getBlogThemeLabel } from '@/features/blog/model/theme-labels'
 import { isPublicContent } from '@/content/visibility'
 
 type BlogPost = Awaited<ReturnType<typeof getSinglePage<'articles'>>>[number]
@@ -49,25 +51,6 @@ const outlineHeadings = hasMarkdownTitle
       ...markdownHeadings.filter(heading => heading.depth === 2),
     ]
 const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
-
-const themeLabels: Record<string, string> = {
-  creativite: 'Créativité',
-  numerique: 'Numérique',
-  'prendre-soin': 'Prendre soin',
-  productivite: 'Productivité',
-  notion: 'Notion',
-  automatisation: 'Automatisation',
-  ai: 'IA',
-  organisation: 'Organisation',
-  freelance: 'Freelance',
-  sante: 'Santé',
-  design: 'Design',
-  systemes: 'Systèmes',
-  lenteur: 'Lenteur',
-  pensee: 'Pensée',
-  rituels: 'Rituels',
-  outils: 'Outils',
-}
 
 function formatArticleDate(date: Date | string | undefined) {
   if (!date) return ''
@@ -116,7 +99,7 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
             <span class="article-standard-meta-badges" aria-label="Thèmes de l’article">
               {articleThemes.slice(0, 2).map((theme, index) => (
                 <span class={`article-standard-badge article-standard-badge--${index % 2 === 0 ? 'salmon' : 'sky'}`}>
-                  {themeLabels[theme] ?? theme}
+                  {getBlogThemeLabel(theme)}
                 </span>
               ))}
             </span>
@@ -139,6 +122,8 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
       <ArticleRichText as="article" lang="fr">
         {Content && <Content components={components} />}
       </ArticleRichText>
+
+      {post && <BlogRelatedPosts post={post} />}
 
       <BlogCommentsSection client:load slug={post?.id ?? ''} />
     </div>

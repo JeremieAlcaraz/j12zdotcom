@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { getSinglePage } from '@shared/utils/contentParser'
+import { ArticleRelatedPosts } from '@/features/blog/components/core-editorial-components'
+import { getInvalidRelatedPostSlugs, getRelatedPostsForArticle } from '@/features/blog/lib/related-posts'
+import { isPublicContent } from '@/content/visibility'
+
+type Props = {
+  post: CollectionEntry<'articles'>
+  title?: string
+}
+
+const { post, title = 'À lire aussi' } = Astro.props
+const allPosts = (await getSinglePage('articles')).filter(entry =>
+  isPublicContent({ editorialStatus: entry.data.editorialStatus }),
+)
+const invalidRelatedSlugs = getInvalidRelatedPostSlugs(post, allPosts)
+const relatedPosts = getRelatedPostsForArticle({ currentPost: post, posts: allPosts })
+
+if (invalidRelatedSlugs.length > 0) {
+  console.warn(
+    `[blog] ${post.id} has invalid relatedPosts slug(s): ${invalidRelatedSlugs.join(', ')}`,
+  )
+}
+---
+
+{relatedPosts.length > 0 && <ArticleRelatedPosts title={title} posts={relatedPosts} />}
