@@ -29,6 +29,19 @@ export function isPastEventResult(item: { kind: string; lifecycleStatus: string 
   return item.kind === 'event' && item.lifecycleStatus === 'past'
 }
 
+export function formatEventSearchDate(item: { kind: string; eventDate: string }) {
+  if (item.kind !== 'event' || !item.eventDate) return null
+
+  const date = new Date(item.eventDate)
+  if (Number.isNaN(date.getTime())) return null
+
+  return `📆 ${new Intl.DateTimeFormat('fr-FR', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  }).format(date)}`
+}
+
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
@@ -81,9 +94,16 @@ export default function SearchIsland() {
                       className="group flex flex-col gap-1 rounded-xl border border-base-300 bg-base-100 px-4 py-3 transition hover:border-primary hover:shadow-sm"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <p className="font-semibold leading-snug text-base-content group-hover:text-primary line-clamp-1">
-                          {item.title}
-                        </p>
+                        <div className="min-w-0">
+                          <p className="font-semibold leading-snug text-base-content group-hover:text-primary line-clamp-1">
+                            {item.title}
+                          </p>
+                          {formatEventSearchDate(item) && (
+                            <p className="mt-0.5 text-xs font-medium text-base-content/50">
+                              {formatEventSearchDate(item)}
+                            </p>
+                          )}
+                        </div>
                         <div className="flex shrink-0 items-center gap-2">
                           {isPastEventResult(item) && (
                             <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">

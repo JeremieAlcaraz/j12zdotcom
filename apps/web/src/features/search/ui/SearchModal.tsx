@@ -8,7 +8,7 @@
 import { useRef, useEffect, useCallback } from 'react'
 import { SoftBadge } from '../../../shared/ui/rich-content'
 import { useOramaSearch } from '../lib/useOramaSearch'
-import { KIND_LABEL, KIND_BADGE, KIND_ORDER, isPastEventResult } from './SearchIsland'
+import { KIND_LABEL, KIND_BADGE, KIND_ORDER, formatEventSearchDate, isPastEventResult } from './SearchIsland'
 
 export default function SearchModal() {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -139,6 +139,11 @@ export default function SearchModal() {
                               <p className="font-medium leading-snug text-base-content group-hover:text-primary line-clamp-1 text-sm">
                                 {item.title}
                               </p>
+                              {formatEventSearchDate(item) && (
+                                <p className="mt-0.5 text-xs font-medium text-base-content/50">
+                                  {formatEventSearchDate(item)}
+                                </p>
+                              )}
                               {item.excerpt && (
                                 <p className="text-xs text-base-content/50 line-clamp-1 mt-0.5">{item.excerpt}</p>
                               )}
