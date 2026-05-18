@@ -3,6 +3,7 @@ import '@/styles/index.css'
 import '@/features/blog/ui/blog-theme.css'
 import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
+import BetaAlert from '@site/shell/BetaAlert'
 import { ClientRouter } from 'astro:transitions'
 import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
@@ -37,6 +38,7 @@ const { title, description, image, isArticle = false } = Astro.props
     <div class="app-header-shell blog-header-shell sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
       <Header />
     </div>
+    <BetaAlert client:load />
     <slot />
     <CustomCursor client:only="react" />
     {!isArticle && <BlogCatIsland client:idle />}

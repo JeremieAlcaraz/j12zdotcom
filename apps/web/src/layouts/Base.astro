@@ -6,6 +6,7 @@ import Seo from '@site/seo/Seo.astro'
 import TwSizeIndicator from '@/dev/ui/TwSizeIndicator.astro'
 import { ClientRouter } from 'astro:transitions'
 import FocusModeController from '@site/shell/FocusModeController.astro'
+import BetaAlert from '@site/shell/BetaAlert'
 import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
 import AuthToaster from '@features/auth/ui/AuthToaster'
 import CustomCursor from '@/features/blog/ui/CustomCursor'
@@ -267,7 +268,8 @@ const contentContainerClass =
       </header>
 
       <!-- MAIN avec Hero full-width -->
-      <main class="min-w-0 overflow-x-clip pt-16">
+      <main class="min-w-0 overflow-x-clip pt-20">
+        <BetaAlert client:load />
         <!-- Hero full-width -->
         <div id="hero-container" class="relative">
           <slot name="hero" />

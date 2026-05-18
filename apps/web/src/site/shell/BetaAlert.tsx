@@ -1,0 +1,61 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
+
+const STORAGE_KEY = 'j12z-beta-alert-dismissed'
+const message = "Site encore en bêta — sortie le 18 mai 2026. Des bugs peuvent survenir : merci de ta patience !"
+const marqueeItems = [0, 1, 2, 3]
+
+export default function BetaAlert() {
+  const [isVisible, setIsVisible] = useState(true)
+
+  useEffect(() => {
+    setIsVisible(localStorage.getItem(STORAGE_KEY) !== 'true')
+  }, [])
+
+  const dismiss = () => {
+    localStorage.setItem(STORAGE_KEY, 'true')
+    setIsVisible(false)
+  }
+
+  if (!isVisible) return null
+
+  return (
+    <aside
+      id="beta-alert-container"
+      aria-label="Information beta du site"
+      className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center border-y border-base-content/35 bg-base-100/95 text-base-content shadow-[0_1px_0_color-mix(in_oklch,var(--color-base-content)_12%,transparent)] backdrop-blur"
+    >
+      <div className="overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,black_2rem,black_calc(100%-2rem),transparent)]">
+        <motion.div
+          id="beta-alert-marquee"
+          initial={{ x: '0%' }}
+          animate={{ x: '-50%' }}
+          transition={{
+            duration: 36,
+            ease: 'linear',
+            repeat: Infinity,
+          }}
+          className="flex w-max items-center gap-16 whitespace-nowrap px-4 md:gap-24"
+        >
+          {marqueeItems.map((item) => (
+            <span
+              key={item}
+              className="text-xs font-semibold tracking-wide md:text-sm"
+            >
+              <span aria-hidden="true">⚠️</span> {message}
+            </span>
+          ))}
+        </motion.div>
+      </div>
+
+      <button
+        type="button"
+        aria-label="Masquer l'alerte beta"
+        className="mr-3 grid size-7 place-items-center rounded-full border border-base-content/35 bg-base-100/80 text-base leading-none font-bold text-base-content shadow-sm transition hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content"
+        onClick={dismiss}
+      >
+        ×
+      </button>
+    </aside>
+  )
+}
