@@ -21,6 +21,7 @@ export type SearchDocument = {
   kind: string
   themes: string[]
   url: string
+  lifecycleStatus: string
 }
 
 export async function GET() {
@@ -54,6 +55,7 @@ export async function GET() {
       kind: r.kind,
       themes: r.themes,
       url: r.url,
+      lifecycleStatus: r.lifecycleStatus ?? '',
     }))
 
   return new Response(JSON.stringify(records), {

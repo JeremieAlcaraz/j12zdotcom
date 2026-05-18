@@ -4,6 +4,7 @@
  * Version pleine page : barre de recherche + résultats groupés par kind.
  */
 
+import { SoftBadge } from '../../../shared/ui/rich-content'
 import { useOramaSearch } from '../lib/useOramaSearch'
 
 // ---------------------------------------------------------------------------
@@ -23,6 +24,10 @@ export const KIND_BADGE: Record<string, string> = {
 }
 
 export const KIND_ORDER = ['article', 'offer', 'event']
+
+export function isPastEventResult(item: { kind: string; lifecycleStatus: string }) {
+  return item.kind === 'event' && item.lifecycleStatus === 'past'
+}
 
 // ---------------------------------------------------------------------------
 // Component
@@ -79,9 +84,16 @@ export default function SearchIsland() {
                         <p className="font-semibold leading-snug text-base-content group-hover:text-primary line-clamp-1">
                           {item.title}
                         </p>
-                        <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
-                          {KIND_LABEL[item.kind] ?? item.kind}
-                        </span>
+                        <div className="flex shrink-0 items-center gap-2">
+                          {isPastEventResult(item) && (
+                            <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">
+                              Terminé
+                            </SoftBadge>
+                          )}
+                          <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
+                            {KIND_LABEL[item.kind] ?? item.kind}
+                          </span>
+                        </div>
                       </div>
                       {item.excerpt && (
                         <p className="text-sm text-base-content/60 line-clamp-1">{item.excerpt}</p>

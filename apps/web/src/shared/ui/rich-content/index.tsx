@@ -1,27 +1,38 @@
 import React from 'react'
 import { ExternalLink } from 'lucide-react'
 
-export const SoftBadge: React.FC<{ children: React.ReactNode; color?: 'salmon' | 'sky' }> = ({
+type SoftBadgeColor = 'primary' | 'salmon' | 'sky'
+
+const softBadgeBaseClass = 'mx-1 inline-block rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wide transition-transform hover:scale-105'
+
+const softBadgeClassByColor: Record<SoftBadgeColor, string> = {
+  primary: 'border-primary/20 bg-primary/10 text-primary',
+  salmon: '',
+  sky: '',
+}
+
+const softBadgeStyleByColor: Partial<Record<SoftBadgeColor, React.CSSProperties>> = {
+  salmon: {
+    backgroundColor: 'var(--blog-salmon-bg)',
+    color: 'var(--blog-salmon)',
+    borderColor: 'var(--blog-salmon-border)',
+  },
+  sky: {
+    backgroundColor: 'var(--blog-sky-bg)',
+    color: 'var(--blog-sky)',
+    borderColor: 'var(--blog-sky-border)',
+  },
+}
+
+export const SoftBadge: React.FC<{ children: React.ReactNode; color?: SoftBadgeColor; className?: string }> = ({
   children,
   color = 'salmon',
+  className = '',
 }) => {
-  const style =
-    color === 'salmon'
-      ? {
-          backgroundColor: 'var(--blog-salmon-bg, rgba(255, 154, 162, 0.14))',
-          color: 'var(--blog-salmon, #FF9AA2)',
-          border: '1px solid var(--blog-salmon-border, rgba(255, 154, 162, 0.30))',
-        }
-      : {
-          backgroundColor: 'var(--blog-sky-bg, rgba(125, 211, 252, 0.14))',
-          color: 'var(--blog-sky, #7DD3FC)',
-          border: '1px solid var(--blog-sky-border, rgba(125, 211, 252, 0.30))',
-        }
-
   return (
     <span
-      style={style}
-      className="mx-1 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide transition-transform hover:scale-105"
+      style={softBadgeStyleByColor[color]}
+      className={`${softBadgeBaseClass} ${softBadgeClassByColor[color]} ${className}`.trim()}
     >
       {children}
     </span>

@@ -23,7 +23,7 @@ export type EditorialComponentRegistryItem = {
 export const editorialComponentsRegistry = [
   {
     component: 'ArticleBadge',
-    role: 'Badge article doux pour qualifier une notion courte.',
+    role: 'Badge doux token-aware pour qualifier une notion courte, avec variantes éditoriales et design-system.',
     source: '@/shared/ui/rich-content',
     type: 'core',
   },

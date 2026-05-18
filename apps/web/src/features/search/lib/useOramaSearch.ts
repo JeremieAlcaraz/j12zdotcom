@@ -20,6 +20,7 @@ export type SearchDocument = {
   kind: string
   themes: string[]
   url: string
+  lifecycleStatus: string
 }
 
 const SCHEMA = {
@@ -29,6 +30,7 @@ const SCHEMA = {
   kind: 'string',
   themes: 'string[]',
   url: 'string',
+  lifecycleStatus: 'string',
 } as const
 
 export type OramaStatus = 'idle' | 'loading' | 'ready' | 'error'

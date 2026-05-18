@@ -6,8 +6,9 @@
  */
 
 import { useRef, useEffect, useCallback } from 'react'
+import { SoftBadge } from '../../../shared/ui/rich-content'
 import { useOramaSearch } from '../lib/useOramaSearch'
-import { KIND_LABEL, KIND_BADGE, KIND_ORDER } from './SearchIsland'
+import { KIND_LABEL, KIND_BADGE, KIND_ORDER, isPastEventResult } from './SearchIsland'
 
 export default function SearchModal() {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -142,9 +143,16 @@ export default function SearchModal() {
                                 <p className="text-xs text-base-content/50 line-clamp-1 mt-0.5">{item.excerpt}</p>
                               )}
                             </div>
-                            <span className={`shrink-0 mt-0.5 rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
-                              {KIND_LABEL[item.kind] ?? item.kind}
-                            </span>
+                            <div className="mt-0.5 flex shrink-0 items-center gap-2">
+                              {isPastEventResult(item) && (
+                                <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">
+                                  Terminé
+                                </SoftBadge>
+                              )}
+                              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
+                                {KIND_LABEL[item.kind] ?? item.kind}
+                              </span>
+                            </div>
                           </a>
                         </li>
                       ))}
