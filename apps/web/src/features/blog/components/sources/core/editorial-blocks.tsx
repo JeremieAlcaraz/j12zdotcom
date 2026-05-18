@@ -87,7 +87,7 @@ export const ArticleQuote: React.FC<{
 }> = ({ by, label = 'Note du jour', avatarSrc = 'https://picsum.photos/100/100?grayscale', children }) => {
   return (
     <figure
-      className="not-prose my-10 rounded-xl border-l-4 p-8 text-left font-serif text-lg italic leading-relaxed shadow-sm"
+      className="not-prose my-10 rounded-[1.5rem] border-l-4 p-6 text-left font-serif text-[clamp(1.05rem,1.55vw,1.25rem)] italic leading-relaxed shadow-sm md:p-7"
       style={{
         backgroundColor: 'var(--blog-card-bg-subtle)',
         borderColor: 'var(--blog-salmon-border)',
@@ -328,30 +328,30 @@ export const ArticleVerticalStepper: React.FC<{ steps: { title: string; desc: st
   steps,
 }) => {
   return (
-    <div className="not-prose relative my-10 space-y-8">
+    <div className="not-prose relative my-10 space-y-6">
       <div
-        className="absolute bottom-6 left-6 top-6 w-px"
+        className="absolute bottom-5 left-5 top-5 w-px"
         style={{ backgroundColor: 'var(--blog-card-border)' }}
         aria-hidden="true"
       />
       {steps.map((step, i) => (
-        <div key={i} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-5">
+        <div key={i} className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4">
           <div
-            className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full text-base font-bold"
+            className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
             style={{
               backgroundColor: 'var(--blog-card-bg)',
               border: '2px solid var(--blog-salmon-border)',
               color: 'var(--blog-salmon)',
-              boxShadow: '0 0 0 6px var(--blog-bg)',
+              boxShadow: '0 0 0 5px var(--blog-bg)',
             }}
           >
             {i + 1}
           </div>
           <div className="pt-1">
-            <h4 className="m-0 mb-2 font-serif text-[clamp(1.3rem,2vw,1.65rem)] leading-tight" style={{ color: 'var(--blog-text)' }}>
+            <h4 className="m-0 mb-2 font-serif text-[clamp(1.18rem,1.8vw,1.45rem)] leading-tight" style={{ color: 'var(--blog-text)' }}>
               {step.title}
             </h4>
-            <p className="m-0 text-base leading-7" style={{ color: 'var(--blog-text-muted)' }}>
+            <p className="m-0 text-sm leading-6 md:text-base md:leading-7" style={{ color: 'var(--blog-text-muted)' }}>
               {step.desc}
             </p>
           </div>
