@@ -147,12 +147,7 @@ const { links = defaultLinks } = Astro.props
         tabindex="0"
         class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
       >
-        <li class="sm:hidden">
-          <a href="/auth/signin" class="font-medium">Connexion</a>
-        </li>
-        <li class="sm:hidden">
-          <a href="/auth/signup" class="font-medium">Inscription</a>
-        </li>
+        <AuthNavControls variant="mobile-menu" client:only="react" />
         {
           /* MÊME BOUCLE que pour le menu desktop mais adapté pour mobile */
           links.map((link: NavLink) => {

@@ -22,7 +22,11 @@ function mapSessionUserToProfile(sessionUser: Record<string, unknown>): UserProf
   }
 }
 
-export default function AuthNavControls() {
+interface AuthNavControlsProps {
+  variant?: 'navbar' | 'mobile-menu'
+}
+
+export default function AuthNavControls({ variant = 'navbar' }: AuthNavControlsProps) {
   const session = authClient.useSession()
   const { wallet, setWallet } = useWallet()
 
@@ -37,10 +41,29 @@ export default function AuthNavControls() {
   const sessionUser = session.data?.user as Record<string, unknown> | undefined
 
   if (session.isPending) {
+    if (variant === 'mobile-menu') return null
+
     return <div className="hidden h-8 w-32 sm:block" aria-hidden="true" />
   }
 
   if (!sessionUser) {
+    if (variant === 'mobile-menu') {
+      return (
+        <>
+          <li className="sm:hidden">
+            <a href="/auth/signin" className="font-medium">
+              Connexion
+            </a>
+          </li>
+          <li className="sm:hidden">
+            <a href="/auth/signup" className="font-medium">
+              Inscription
+            </a>
+          </li>
+        </>
+      )
+    }
+
     return (
       <div className="flex items-center gap-2">
         <a href="/auth/signin" className="btn btn-sm btn-primary hidden sm:inline-flex">
@@ -52,6 +75,8 @@ export default function AuthNavControls() {
       </div>
     )
   }
+
+  if (variant === 'mobile-menu') return null
 
   const user = mapSessionUserToProfile(sessionUser)
 
