@@ -82,28 +82,28 @@ const termStyles: Record<TermVariant, CSSProperties> = {
 
 const headingStyles: Record<HeadingVariant, CSSProperties> = {
   hero: {
-    margin: 0,
+    margin: '2.2rem 0 1rem',
     color: 'var(--prose-heading)',
     fontFamily: 'Playfair Display, Georgia, serif',
-    fontSize: 'clamp(2.5rem, 6vw, 3.6rem)',
+    fontSize: 'clamp(2.15rem, 5vw, 3.2rem)',
     fontWeight: 800,
     letterSpacing: '-0.035em',
     lineHeight: 1.08,
   },
   section: {
-    margin: 0,
+    margin: '2.1rem 0 0.85rem',
     color: 'var(--prose-heading)',
     fontFamily: 'Playfair Display, Georgia, serif',
-    fontSize: 'clamp(1.8rem, 3.5vw, 2.35rem)',
+    fontSize: 'clamp(1.45rem, 3vw, 2.1rem)',
     fontWeight: 750,
     letterSpacing: '-0.025em',
     lineHeight: 1.16,
   },
   subsection: {
-    margin: 0,
+    margin: '1.55rem 0 0.65rem',
     color: 'var(--blog-text)',
     fontFamily: 'Nunito, Inter, sans-serif',
-    fontSize: 'clamp(1.25rem, 2.4vw, 1.55rem)',
+    fontSize: 'clamp(1.15rem, 2.2vw, 1.45rem)',
     fontWeight: 800,
     letterSpacing: '-0.015em',
     lineHeight: 1.28,
@@ -112,20 +112,20 @@ const headingStyles: Record<HeadingVariant, CSSProperties> = {
 
 const paragraphStyles: Record<ParagraphVariant, CSSProperties> = {
   body: {
-    margin: 0,
+    margin: '0 0 1rem',
     color: 'var(--prose-body)',
     fontSize: '1rem',
     lineHeight: 1.75,
   },
   lead: {
-    margin: 0,
+    margin: '0 0 1.15rem',
     color: 'var(--prose-muted)',
     fontFamily: 'Playfair Display, Georgia, serif',
     fontSize: 'clamp(1.18rem, 2.4vw, 1.45rem)',
     lineHeight: 1.62,
   },
   muted: {
-    margin: 0,
+    margin: '0 0 0.9rem',
     color: 'var(--blog-text-muted)',
     fontSize: '0.95rem',
     lineHeight: 1.7,
@@ -134,17 +134,20 @@ const paragraphStyles: Record<ParagraphVariant, CSSProperties> = {
 
 const textStyles: Record<TextVariant, CSSProperties> = {
   body: {
+    margin: '0 0 0.8rem',
     color: 'var(--blog-text)',
     fontSize: '0.95em',
     lineHeight: 1.6,
   },
   caption: {
+    margin: '0 0 0.8rem',
     color: 'var(--blog-text-light)',
     fontSize: '0.82em',
     fontStyle: 'italic',
     lineHeight: 1.5,
   },
   muted: {
+    margin: '0 0 0.8rem',
     color: 'var(--blog-text-muted)',
     fontSize: '0.9em',
     lineHeight: 1.55,
