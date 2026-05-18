@@ -1,6 +1,15 @@
 import React from 'react'
 import { Sparkles, Star } from 'lucide-react'
+import { toJpegFallback } from '@/features/blog/lib/image-fallback'
 type ArticleTone = 'salmon' | 'sky' | 'neutral'
+
+const applyImageFallback = (event: React.SyntheticEvent<HTMLImageElement>, fallback: string | null) => {
+  if (!fallback) return
+  const img = event.currentTarget
+  if (img.dataset.fallbackApplied === '1') return
+  img.dataset.fallbackApplied = '1'
+  img.src = fallback
+}
 
 const getToneVars = (tone: ArticleTone = 'salmon') => {
   if (tone === 'sky') {
@@ -314,6 +323,7 @@ export const ArticleRelatedPosts: React.FC<{
               <img
                 src={post.image}
                 alt=""
+                onError={event => applyImageFallback(event, toJpegFallback(post.image))}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                 loading="lazy"
               />
