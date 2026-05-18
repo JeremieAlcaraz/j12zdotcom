@@ -67,13 +67,13 @@ export function FaqAccordionIsland({
       <div className={isArticleVariant ? 'space-y-3' : 'space-y-4'}>
         {items.map((item, index) => {
           const isOpen = openId === item.id
-          const variant = variants[index % variants.length]
+          const toneVariant = variants[index % variants.length]
           const borderColor = isArticleVariant
             ? 'var(--blog-card-border)'
-            : `color-mix(in srgb, ${variant.accent} ${variant.borderMix}%, var(--ds-border))`
+            : `color-mix(in srgb, ${toneVariant.accent} ${toneVariant.borderMix}%, var(--ds-border))`
           const iconBaseBackground = isArticleVariant
             ? 'var(--blog-card-bg-subtle)'
-            : `color-mix(in srgb, ${variant.accent} ${variant.surfaceMix}%, var(--ds-bg-muted))`
+            : `color-mix(in srgb, ${toneVariant.accent} ${toneVariant.surfaceMix}%, var(--ds-bg-muted))`
           const articleAccent = index % 2 === 0 ? 'var(--blog-salmon)' : 'var(--blog-sky)'
 
           return (
@@ -105,8 +105,8 @@ export function FaqAccordionIsland({
                     transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                     className={isArticleVariant ? 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors' : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors'}
                     style={{
-                      backgroundColor: isOpen ? (isArticleVariant ? 'var(--blog-salmon-bg)' : variant.accent) : iconBaseBackground,
-                      color: isArticleVariant ? articleAccent : (isOpen ? variant.accentContent : variant.accent),
+                      backgroundColor: isOpen ? (isArticleVariant ? 'var(--blog-salmon-bg)' : toneVariant.accent) : iconBaseBackground,
+                      color: isArticleVariant ? articleAccent : (isOpen ? toneVariant.accentContent : toneVariant.accent),
                     }}
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
