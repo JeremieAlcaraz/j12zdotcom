@@ -27,11 +27,12 @@ A top-level folder should pass **at least 4/6**:
 3. Contains local logic (not only decorative UI).
 4. Can evolve independently from other slices.
 5. Exposes a stable public API (`index.ts`).
-6. Is not better placed in `src/ui`, `src/lib`, or `src/dev`.
+6. Is not better placed in `src/site`, `src/shared`, or `src/dev`.
 
 If it fails:
-- reusable UI primitive/block → `src/ui/...`
-- technical service/integration/provider → `src/lib/...`
+- site-specific page/surface UI → `src/site/<surface>/...`
+- reusable app UI capability/block → `src/shared/ui/...`
+- generic design-system primitive → `packages/ui` (or `src/shared/ui/primitives` if still app-local)
 - internal tooling/showcase/debug helpers → `src/dev/...`
 
 ---
@@ -53,7 +54,7 @@ And at least one **logic area** in addition to `ui/`:
 model/ | lib/ | islands/ | another non-UI feature subfolder (e.g. gate/, presentation/, rss/)
 ```
 
-If a folder has only simple UI without a logic area, it should live in `src/ui` instead of `src/features`.
+If a folder has only simple UI without a logic area, it should usually live in `src/site/<surface>` when page-specific, or `src/shared/ui` when truly transverse.
 
 ---
 
@@ -107,11 +108,12 @@ One-sentence responsibility.
 
 ## Current direction (2026-05)
 
-`features/` is reserved for core product slices (`auth`, `blog`, `events`, `shop`, `search`) that satisfy the minimum vital above.
+`features/` is reserved for core product slices (`auth`, `blog`, `events`, `shop`, `search`) and justified standalone flows (`testimonials`) that satisfy the minimum vital above.
 
 Move non-core UI slices to:
-- `src/ui/...`
-Move technical services to:
-- `src/lib/...`
+- `src/site/<surface>/...` for institutional/global page surfaces (`about`, `home`, `now`, `contact`, `not-found`, `theme`)
+- `src/shared/ui/...` for stabilized transverse app UI (`faq`, `rich-content`, `turnstile`)
 Move internal tooling to:
 - `src/dev/...`
+
+Do not create a root `src/ui`; it is intentionally retired to avoid becoming an ambiguous parking area.

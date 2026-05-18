@@ -17,7 +17,7 @@ Own testimonial collection wizard flow and step-specific UI.
 - Owns:
   - UI/logic specific to `testimonials`.
 - Does not own:
-  - Generic shared primitives (`src/ui`).
+  - Reusable transverse app UI (`src/shared/ui`) and design-system primitives (`packages/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

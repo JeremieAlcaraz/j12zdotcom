@@ -2,7 +2,7 @@
 
 ## Kind
 
-`page-feature`
+`site-surface`
 
 ## Responsibility
 
@@ -17,18 +17,18 @@ Present the /about experience (story, positioning, credibility sections) as a co
 - Owns:
   - UI/logic specific to `about`.
 - Does not own:
-  - Generic shared primitives (`src/ui`).
+  - Reusable transverse app UI (`src/shared/ui`) and design-system primitives (`packages/ui`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 
 ## Dependencies
 
 - Depends on:
-  - Shared UI/libs as needed.
+  - Shared app UI/libs as needed.
 - Used by:
-  - One or more routes/layouts/features (see imports in codebase).
+  - The owning route or layout (see imports in codebase).
 
 ## Notes
 
 - Keep external imports stable through `index.ts` when available.
-- If this feature grows, prefer adding `model/`, `lib/`, `islands/` rather than leaking logic elsewhere.
+- If this surface grows, keep its page-specific code colocated here; promote only genuinely transverse pieces to `src/shared/ui`.

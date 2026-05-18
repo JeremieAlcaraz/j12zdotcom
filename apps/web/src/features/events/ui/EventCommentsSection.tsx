@@ -3,7 +3,7 @@ import { toast } from 'sonner'
 
 import { AuthRequiredAction } from '@features/auth'
 import { usePublicCaptchaConfig } from '@shared/captcha/usePublicCaptchaConfig'
-import TurnstileField from '@/ui/turnstile/TurnstileField'
+import TurnstileField from '@shared/ui/turnstile/TurnstileField'
 
 type EventComment = {
   id: string

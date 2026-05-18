@@ -17,7 +17,7 @@ Own blog listing/detail experience, MDX component surface, comments entrypoint, 
 - Owns:
   - UI/logic specific to `blog`.
 - Does not own:
-  - Generic shared primitives (`src/ui`).
+  - Generic shared primitives (`packages/ui` or `src/shared/ui/primitives`).
   - Low-level technical services (`src/lib`).
   - Internal tooling (`src/dev`).
 

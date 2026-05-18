@@ -1,7 +1,7 @@
 /**
- * Contact Feature - Public API
+ * Contact site surface - Public API
  *
- * Contact form and messaging functionality
+ * Contact page form and messaging experience
  */
 
 // UI Components
