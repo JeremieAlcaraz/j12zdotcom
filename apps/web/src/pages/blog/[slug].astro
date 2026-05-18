@@ -10,7 +10,7 @@ import PodcastPlayer from '@shared/shortcodes/PodcastPlayer.shortcode.astro'
 import Video from '@shared/shortcodes/Video.shortcode.astro'
 import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
 import * as BlogComponents from '@/features/blog/components/article-mdx-components'
-import { RichText } from '@/features/blog/components/core-editorial-components'
+import { ArticleRichText } from '@/features/blog/components/core-editorial-components'
 import FabSpeedDial from '@jeremie/ui/molecules/FabSpeedDial.astro'
 import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
@@ -136,9 +136,9 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
         </>
       )}
 
-      <RichText as="article" lang="fr">
+      <ArticleRichText as="article" lang="fr">
         {Content && <Content components={components} />}
-      </RichText>
+      </ArticleRichText>
 
       <BlogCommentsSection client:load slug={post?.id ?? ''} />
     </div>

@@ -100,9 +100,9 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
-    component: 'RichText',
-    role: 'Wrapper du contenu Markdown/HTML généré automatiquement, basé sur le système .prose existant.',
-    source: './sources/core/rich-text.astro',
+    component: 'ArticleRichText',
+    role: 'Wrapper article du contenu Markdown/HTML généré automatiquement, basé sur le système .prose partagé.',
+    source: '@/shared/ui/rich-content/RichText.astro',
     type: 'core',
   },
   {
