@@ -31,7 +31,7 @@ export {
   ContentParagraph as ArticleParagraph,
   ContentText as ArticleText,
 } from '@/shared/ui/rich-content'
-export { ArticleCopyBlock } from './sources/core/editorial-media'
+export { ArticleCopyBlock, ArticleCopySnippet } from './sources/core/editorial-media'
 export { default as ArticleDiagram } from './sources/core/article-diagram.astro'
 export { default as ArticleRichText } from '@/shared/ui/rich-content/RichText.astro'
 export { default as ArticleFAQ } from './sources/core/article-faq.astro'
