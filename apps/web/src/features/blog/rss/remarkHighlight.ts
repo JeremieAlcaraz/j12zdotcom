@@ -2,7 +2,7 @@
  * Remark plugin: transforms ==highlighted text== into <mark> HTML elements.
  */
 import { visit } from 'unist-util-visit'
-import type { Root, Text } from 'mdast'
+import type { Html, Root, Text } from 'mdast'
 
 const HIGHLIGHT_RE = /==([^=]+)==/g
 
@@ -24,7 +24,7 @@ export default function remarkHighlight() {
         children.push({
           type: 'html',
           value: `<mark>${match[1]}</mark>`,
-        } as import('mdast').HTML)
+        } as Html)
         lastIndex = HIGHLIGHT_RE.lastIndex
       }
 

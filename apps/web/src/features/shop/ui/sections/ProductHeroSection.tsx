@@ -20,7 +20,6 @@ export type ProductHeroSectionProps = {
 
 export const ProductHeroSection = ({
   product,
-  entered,
   revealStyle,
   onBuy,
   isLoading,

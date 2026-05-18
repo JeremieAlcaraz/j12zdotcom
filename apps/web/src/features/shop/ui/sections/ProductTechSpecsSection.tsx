@@ -1,4 +1,4 @@
-import { Heart, Layers, ShieldCheck, Zap } from 'lucide-react'
+import { Heart, Layers, Zap } from 'lucide-react'
 import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
 
 type RevealStyle = (delayMs: number, fromTransform: string, durationMs?: number) => React.CSSProperties

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Heart, Instagram, Leaf, Scale, Sprout, Star, Trash } from 'lucide-react'
+import { Heart, Leaf, Scale, Sprout, Star, Trash } from 'lucide-react'
 
 export const DigitalComposter: React.FC = () => {
   const [input, setInput] = useState('')
@@ -250,7 +250,7 @@ export const RealityCheckGrid: React.FC = () => {
   return (
     <div className="my-12">
       <h4 className="mb-8 flex items-center justify-center gap-2 text-center font-bold text-slate-700">
-        <Instagram size={18} className="text-salmon-400" /> Flipboard de Réalité
+        <Heart size={18} className="text-salmon-400" /> Flipboard de Réalité
       </h4>
 
       <div className="flex flex-col justify-center gap-4 md:flex-row">

@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "references": [{ "path": "../mailing/tsconfig.refs.json" }],
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": false,
+    "emitDeclarationOnly": true,
+    "incremental": true,
+    "outDir": "./dist/refs",
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo/email-templates.refs.tsbuildinfo"
+  }
+}

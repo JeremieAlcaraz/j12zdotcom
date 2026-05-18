@@ -1,4 +1,3 @@
-import { getCollection } from 'astro:content'
 import type { APIRoute } from 'astro'
 import { generateAtomFeed, createAtomResponse, type AtomEntry } from '@features/blog/rss/atomFeed'
 

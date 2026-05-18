@@ -55,7 +55,7 @@ export function useOramaSearch() {
         if (!res.ok) throw new Error('Failed to load search index')
         const documents: SearchDocument[] = await res.json()
 
-        const db = await create({ schema: SCHEMA })
+        const db = create({ schema: SCHEMA })
         await insertMultiple(db, documents as any)
 
         if (!cancelled) {

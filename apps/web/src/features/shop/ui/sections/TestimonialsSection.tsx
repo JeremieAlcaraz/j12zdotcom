@@ -62,7 +62,7 @@ export function TestimonialsSection({
 
   if (loading) {
     return (
-      <div className="py-12 md:py-16">
+      <div id={sectionId} className="py-12 md:py-16">
         <div className="rounded-[2rem] px-6 py-10 md:px-10" style={{ backgroundColor: 'var(--shop-page-bg-muted)' }}>
           <div className="mx-auto max-w-6xl">
             <div className="mb-12 text-center">
@@ -84,7 +84,7 @@ export function TestimonialsSection({
   }
 
   return (
-    <div className="py-12 md:py-16">
+    <div id={sectionId} className="py-12 md:py-16">
       <div className="rounded-[2rem] px-6 py-10 md:px-10" style={{ backgroundColor: 'var(--shop-page-bg-muted)' }}>
         <div className="mx-auto max-w-6xl overflow-hidden">
           <div className="mb-12 text-center">

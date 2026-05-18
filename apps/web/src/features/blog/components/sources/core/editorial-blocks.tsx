@@ -26,33 +26,6 @@ const getToneVars = (tone: ArticleTone = 'salmon') => {
   }
 }
 
-const CategoryBadge: React.FC<{ children: React.ReactNode; color?: 'salmon' | 'sky' }> = ({
-  children,
-  color = 'salmon',
-}) => {
-  const style =
-    color === 'salmon'
-      ? {
-          backgroundColor: 'var(--blog-salmon-bg)',
-          color: 'var(--blog-salmon)',
-          border: '1px solid var(--blog-salmon-border)',
-        }
-      : {
-          backgroundColor: 'var(--blog-sky-bg)',
-          color: 'var(--blog-sky)',
-          border: '1px solid var(--blog-sky-border)',
-        }
-
-  return (
-    <span
-      style={style}
-      className="mx-1 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide transition-transform hover:scale-105"
-    >
-      {children}
-    </span>
-  )
-}
-
 export const ArticleCallout: React.FC<{
   title?: string
   eyebrow?: string

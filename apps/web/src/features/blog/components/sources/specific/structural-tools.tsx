@@ -2,12 +2,12 @@ import React, { useState } from 'react'
 import { Grid, Radio, Share2 } from 'lucide-react'
 
 export const ConceptConstellation: React.FC = () => {
-  const [nodes, setNodes] = useState([
+  const nodes = [
     { id: 1, x: 20, y: 30, label: 'Idée A' },
     { id: 2, x: 50, y: 70, label: 'Projet B' },
     { id: 3, x: 80, y: 40, label: 'Note C' },
     { id: 4, x: 40, y: 20, label: 'Source D' },
-  ])
+  ]
   const [connections, setConnections] = useState<[number, number][]>([])
   const [selected, setSelected] = useState<number | null>(null)
 
