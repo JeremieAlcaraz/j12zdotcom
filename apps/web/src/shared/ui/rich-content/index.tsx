@@ -101,8 +101,13 @@ export const SoftLinkButton: React.FC<{ href: string; children: React.ReactNode 
   return (
     <a
       href={href}
-      className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors hover:brightness-95"
-      style={{ backgroundColor: 'var(--blog-sky-bg, #E0F2FE)', color: 'var(--blog-sky, #0284C7)' }}
+      className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold no-underline transition-colors hover:brightness-95"
+      style={{
+        backgroundColor: 'var(--blog-sky-bg, #E0F2FE)',
+        color: 'var(--blog-sky, #0284C7)',
+        fontFamily: 'Nunito, Inter, sans-serif',
+        textDecoration: 'none',
+      }}
     >
       {children}
       <ExternalLink size={14} />

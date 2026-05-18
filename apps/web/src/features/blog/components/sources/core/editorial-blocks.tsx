@@ -160,7 +160,43 @@ export const ArticleTable: React.FC<{
 }> = ({ columns, rows, caption }) => {
   return (
     <figure className="article-table not-prose my-10 overflow-hidden rounded-[1.5rem] shadow-sm" style={{ border: '1px solid var(--blog-card-border)' }}>
-      <div className="overflow-x-auto" style={{ backgroundColor: 'var(--blog-card-bg)' }}>
+      {caption && <figcaption className="sr-only">{caption}</figcaption>}
+      <div className="grid gap-3 p-3 md:hidden" style={{ backgroundColor: 'var(--blog-card-bg)' }}>
+        {rows.map((row, rowIndex) => (
+          <article
+            key={rowIndex}
+            className="rounded-[1.1rem] p-4"
+            style={{
+              backgroundColor: 'var(--blog-card-bg-subtle)',
+              border: '1px solid var(--blog-card-border)',
+            }}
+          >
+            <dl className="m-0 grid gap-3">
+              {columns.map((column, columnIndex) => {
+                const toneVars = column.tone ? getToneVars(column.tone) : null
+
+                return (
+                  <div key={column.key} className="grid gap-1">
+                    <dt
+                      className="text-[0.66rem] font-extrabold uppercase tracking-[0.11em]"
+                      style={{ color: toneVars?.accent ?? 'var(--blog-text-light)' }}
+                    >
+                      {column.label}
+                    </dt>
+                    <dd
+                      className={`m-0 text-sm leading-6 ${columnIndex === 0 ? 'font-semibold' : ''}`}
+                      style={{ color: columnIndex === 0 ? 'var(--blog-text)' : 'var(--blog-text-muted)' }}
+                    >
+                      {row[column.key]}
+                    </dd>
+                  </div>
+                )
+              })}
+            </dl>
+          </article>
+        ))}
+      </div>
+      <div className="hidden overflow-x-auto md:block" style={{ backgroundColor: 'var(--blog-card-bg)' }}>
         <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
           <thead>
