@@ -1,25 +1,79 @@
-import AuthProviderBridge from './AuthProviderBridge'
-import AuthPillUserMenu from './AuthPillUserMenu'
-import AuthSignedIn from './AuthSignedIn'
-import AuthSignedOut from './AuthSignedOut'
+import { useMemo } from 'react'
+
+import type { MenuItem, UserProfile } from '@jeremie/shared'
+import { useWallet } from '@features/gamification'
+import { authClient } from '@/lib/auth-client'
+
+import UserMenu from './UserMenu'
+import { resolveAuthAvatarUrl } from './avatar.utils'
+
+function mapSessionUserToProfile(sessionUser: Record<string, unknown>): UserProfile {
+  const userId = String(sessionUser.id ?? '')
+  const name = String(sessionUser.name ?? 'Utilisateur')
+  const email = String(sessionUser.email ?? '')
+  const avatarUrl = resolveAuthAvatarUrl(sessionUser)
+
+  return {
+    userId,
+    name,
+    email,
+    avatarUrl,
+    status: 'online',
+  }
+}
 
 export default function AuthNavControls() {
-  return (
-    <AuthProviderBridge>
-      <div className="flex items-center gap-2">
-        <AuthSignedIn withProvider={false}>
-          <AuthPillUserMenu />
-        </AuthSignedIn>
+  const session = authClient.useSession()
+  const { wallet, setWallet } = useWallet()
 
-        <AuthSignedOut withProvider={false}>
-          <a href="/auth/signin" className="btn btn-sm btn-primary hidden sm:inline-flex">
-            Connexion
-          </a>
-          <a href="/auth/signup" className="btn btn-sm btn-outline hidden sm:inline-flex">
-            Inscription
-          </a>
-        </AuthSignedOut>
+  const menuItems: MenuItem[] = useMemo(
+    () => [
+      { label: 'Mon profil', icon: 'user', variant: 'default', highlight: false },
+      { label: 'Partager un témoignage', icon: 'heart', variant: 'default', highlight: false },
+    ],
+    [],
+  )
+
+  const sessionUser = session.data?.user as Record<string, unknown> | undefined
+
+  if (session.isPending) {
+    return <div className="hidden h-8 w-32 sm:block" aria-hidden="true" />
+  }
+
+  if (!sessionUser) {
+    return (
+      <div className="flex items-center gap-2">
+        <a href="/auth/signin" className="btn btn-sm btn-primary hidden sm:inline-flex">
+          Connexion
+        </a>
+        <a href="/auth/signup" className="btn btn-sm btn-outline hidden sm:inline-flex">
+          Inscription
+        </a>
       </div>
-    </AuthProviderBridge>
+    )
+  }
+
+  const user = mapSessionUserToProfile(sessionUser)
+
+  return (
+    <UserMenu
+      user={user}
+      wallet={wallet}
+      menuItems={menuItems}
+      subtitle={user.email}
+      onMenuItemClick={item => {
+        if (item.icon === 'user') {
+          window.location.href = '/auth/settings'
+        } else if (item.icon === 'heart') {
+          window.location.href = '/testimonial'
+        }
+      }}
+      onLogout={async () => {
+        const result = await authClient.signOut()
+        if (result?.error) return
+        window.location.reload()
+      }}
+      onRedeem={setWallet}
+    />
   )
 }
