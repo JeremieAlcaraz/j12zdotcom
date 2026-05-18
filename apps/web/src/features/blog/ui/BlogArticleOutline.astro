@@ -39,7 +39,7 @@ const outlineHeadings = headings.filter(heading => heading.depth === 1 || headin
           })
           .filter(Boolean)
 
-        if (!links.length || !targets.length || !('IntersectionObserver' in window)) return
+        if (!links.length) return
 
         const setCurrent = id => {
           links.forEach(link => {
@@ -49,10 +49,33 @@ const outlineHeadings = headings.filter(heading => heading.depth === 1 || headin
           })
         }
 
+        let clickLockTimeout
+
+        const lockObserverAfterClick = () => {
+          window.clearTimeout(clickLockTimeout)
+          outline.__blogArticleOutlineClickLocked = true
+          clickLockTimeout = window.setTimeout(() => {
+            outline.__blogArticleOutlineClickLocked = false
+          }, 900)
+          outline.__blogArticleOutlineClickLockTimeout = clickLockTimeout
+        }
+
+        links.forEach(link => {
+          link.addEventListener('click', () => {
+            const id = link.getAttribute('data-outline-link')
+            if (!id) return
+            setCurrent(id)
+            lockObserverAfterClick()
+          })
+        })
+
+        if (!targets.length || !('IntersectionObserver' in window)) return
+
         setCurrent(targets[0].id)
 
         const observer = new IntersectionObserver(
           entries => {
+            if (outline.__blogArticleOutlineClickLocked) return
             const visible = entries
               .filter(entry => entry.isIntersecting)
               .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
@@ -63,6 +86,7 @@ const outlineHeadings = headings.filter(heading => heading.depth === 1 || headin
 
         targets.forEach(target => observer.observe(target))
         outline.__blogArticleOutlineObserver = observer
+        outline.__blogArticleOutlineClickLockTimeout = clickLockTimeout
       })
     }
 
@@ -73,6 +97,8 @@ const outlineHeadings = headings.filter(heading => heading.depth === 1 || headin
     document.addEventListener('astro:before-swap', () => {
       document.querySelectorAll('[data-blog-article-outline]').forEach(outline => {
         outline.__blogArticleOutlineObserver?.disconnect?.()
+        window.clearTimeout(outline.__blogArticleOutlineClickLockTimeout)
+        outline.__blogArticleOutlineClickLocked = false
         outline.__blogArticleOutlineBound = false
       })
     })
