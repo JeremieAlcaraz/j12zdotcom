@@ -89,7 +89,13 @@ export const editorialComponentsRegistry = [
   },
   {
     component: 'ArticleCopyBlock',
-    role: 'Bloc de contenu copiable pour code, texte brut ou Markdown.',
+    role: 'Bloc de contenu copiable pour code, texte brut ou Markdown long.',
+    source: './sources/core/editorial-media',
+    type: 'core',
+  },
+  {
+    component: 'ArticleCopySnippet',
+    role: 'Bloc copiable court pour URL, phrase, prompt ou mini-snippet non-code.',
     source: './sources/core/editorial-media',
     type: 'core',
   },

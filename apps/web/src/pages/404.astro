@@ -1,5 +1,6 @@
 ---
 import NotFoundPage from '@site/not-found/ui/NotFoundPage';
+import CustomCursor from '@/features/blog/ui/CustomCursor';
 import '@styles/index.css';
 ---
 
@@ -27,5 +28,6 @@ import '@styles/index.css';
 
   <body>
     <NotFoundPage client:load />
+    <CustomCursor client:only="react" />
   </body>
 </html>

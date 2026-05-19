@@ -76,7 +76,8 @@ export type User = {
   id: string
   email: string
   name: string
-  role: "user" | "admin"
+  role: "user" | "moderator" | "admin"
+  image?: string | null
   createdAt: string
   updatedAt: string
 }
@@ -84,7 +85,7 @@ export type User = {
 export type CreateUserInput = {
   email: string
   name: string
-  role?: "user" | "admin"
+  role?: "user" | "moderator" | "admin"
 }
 ```
 

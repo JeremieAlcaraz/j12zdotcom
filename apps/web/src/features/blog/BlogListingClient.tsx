@@ -3,6 +3,7 @@ import { Clock, Calendar, ArrowRight, Heart, Loader2 } from 'lucide-react'
 
 const CARDS_PER_PAGE = 4
 import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus'
+import { toJpegFallback } from '@features/blog/lib/image-fallback'
 
 const CAT_MESSAGES = [
   "Un bel article à découvrir ✨",
@@ -17,6 +18,14 @@ const CAT_MESSAGES = [
 
 const pickCatMessage = (seed: string) =>
   CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % CAT_MESSAGES.length, 0)]
+
+const applyImageFallback = (event: React.SyntheticEvent<HTMLImageElement>, fallback: string | null) => {
+  if (!fallback) return
+  const img = event.currentTarget
+  if (img.dataset.fallbackApplied === '1') return
+  img.dataset.fallbackApplied = '1'
+  img.src = fallback
+}
 
 export type ArticleItem = {
   id: string
@@ -125,7 +134,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
         </h1>
 
         <p className="text-lg text-slate-500 max-w-xl font-light leading-relaxed">
-          Une collection d'essais sur le design éthique, la pleine conscience et la création d'espaces virtuels qui respectent notre humanité.
+          Un blog pour t’aider à mieux t’organiser sans te durcir — entre productivité douce, systèmes simples et automatisations utiles.
         </p>
       </section>
 
@@ -169,6 +178,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
                 <img
                   src={featured.img}
                   alt={featured.title}
+                  onError={event => applyImageFallback(event, toJpegFallback(featured.img))}
                   className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/8 transition-colors duration-700" />
@@ -224,6 +234,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
                     src={article.img}
                     alt={article.title}
                     loading="lazy"
+                    onError={event => applyImageFallback(event, toJpegFallback(article.img))}
                     className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/4 transition-colors duration-500" />
