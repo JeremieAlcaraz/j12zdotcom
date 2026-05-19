@@ -1,0 +1,143 @@
+---
+import BlogLayout from '@/layouts/Blog.astro'
+import { getEntry, render } from 'astro:content'
+import Accordion from '@shared/shortcodes/Accordion.shortcode.astro'
+import Button from '@shared/shortcodes/Button.shortcode.astro'
+import Notice from '@shared/shortcodes/Notice.shortcode.astro'
+import PodcastPlayer from '@shared/shortcodes/PodcastPlayer.shortcode.astro'
+import Video from '@shared/shortcodes/Video.shortcode.astro'
+import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
+import * as BlogComponents from '@/features/blog/components/article-mdx-components'
+import { ArticleRichText } from '@/features/blog/components/core-editorial-components'
+import BlogArticleOutline from '@/features/blog/ui/BlogArticleOutline.astro'
+import { getBlogThemeLabel } from '@/features/blog/model/theme-labels'
+
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
+
+const post = await getEntry('articles', 'demo-core-components')
+
+if (!post) {
+  return Astro.redirect('/404')
+}
+
+const rendered = await render(post)
+const Content = rendered.Content
+const markdownHeadings = rendered.headings.filter(heading => heading.depth === 1 || heading.depth === 2)
+const hasMarkdownTitle = markdownHeadings.some(heading => heading.depth === 1)
+const outlineHeadings = hasMarkdownTitle
+  ? markdownHeadings
+  : [
+      { depth: 1, slug: 'article-start', text: post.data.title },
+      ...markdownHeadings.filter(heading => heading.depth === 2),
+    ]
+const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
+
+function formatArticleDate(date: Date | string | undefined) {
+  if (!date) return ''
+  return new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+const articleThemes = post.data.themes ?? []
+const articleImageSource = post.data.heroImage ?? post.data.image
+const articleImage = articleImageSource && articleImageSource !== '/img_opt/image-placeholder.png'
+  ? articleImageSource
+  : `https://picsum.photos/seed/dev-core-components/1200/800`
+const articleDate = formatArticleDate(post.data.publishedAt ?? post.data.date)
+const articleReadingTime = post.data.readingTime ?? '5 min'
+const articleAuthor = post.data.author ?? 'Jérémie Alcaraz'
+const articleDescription = post.data.excerpt ?? post.data.description ?? ''
+---
+
+<BlogLayout
+  title={`${post.data.title} | Dev core components`}
+  description={post.data.description ?? post.data.excerpt ?? ''}
+  image={post.data.image}
+  isArticle={true}
+>
+  <main id="article-start" class="blog-article-shell px-6 pb-20 pt-[2.618rem]">
+    <aside class="blog-article-shell__outline" aria-label="Navigation de l’article">
+      <BlogArticleOutline headings={outlineHeadings} />
+    </aside>
+
+    <div class="blog-article-shell__content">
+      <a href="/dev/core-components" class="dev-back-link">← Core components</a>
+
+      <header class="article-standard-header">
+        <div class="article-standard-cover group">
+          <img src={articleImage} alt={post.data.title} loading="eager" decoding="async" />
+        </div>
+
+        <p class="dev-kicker">DEV · PALETTE CORE</p>
+        <h1 class="article-standard-title">{post.data.title}</h1>
+
+        <div class="article-standard-byline">
+          <div class="article-standard-author">
+            <img src="https://picsum.photos/100/100?grayscale" alt="" class="article-standard-avatar" />
+            <span>{articleAuthor}</span>
+          </div>
+          <div class="article-standard-meta">
+            <span>{articleDate}</span>
+            <span aria-hidden="true" class="article-standard-dot">•</span>
+            <span>{articleReadingTime} de lecture</span>
+            <span class="article-standard-meta-badges" aria-label="Thèmes de l’article">
+              {articleThemes.slice(0, 2).map((theme, index) => (
+                <span class={`article-standard-badge article-standard-badge--${index % 2 === 0 ? 'salmon' : 'sky'}`}>
+                  {getBlogThemeLabel(theme)}
+                </span>
+              ))}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {articleDescription && (
+        <>
+          <p class="article-standard-lead">{articleDescription}</p>
+          <div class="article-standard-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path>
+              <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"></path>
+            </svg>
+          </div>
+        </>
+      )}
+
+      <ArticleRichText as="article" lang="fr">
+        <Content components={components} />
+      </ArticleRichText>
+    </div>
+  </main>
+
+  <style>
+    .dev-back-link {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--blog-card-border);
+      padding: 0.45rem 0.85rem;
+      color: var(--blog-text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--blog-card-bg-subtle);
+    }
+
+    .dev-back-link:hover {
+      color: var(--blog-text);
+    }
+
+    .dev-kicker {
+      margin: 1.5rem 0 -0.5rem;
+      color: var(--blog-sky);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+  </style>
+</BlogLayout>

@@ -14,17 +14,52 @@ if (!import.meta.env.DEV) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Components — Dev</title>
+    <title>Core components — Dev</title>
   </head>
   <body class="native-cursor bg-base-100 text-base-content min-h-screen">
     <main class="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-6 py-10 lg:px-10">
       <header class="rounded-box border-base-300 bg-base-200/60 border p-6 shadow-sm lg:p-8">
         <a href="/dev" class="btn btn-ghost btn-sm mb-6">← Dev</a>
         <p class="text-primary mb-3 font-mono text-xs font-bold uppercase tracking-[0.24em]">
-          COMPONENTS
+          CORE COMPONENTS
         </p>
-        <h1 class="text-4xl font-black tracking-tight md:text-5xl">Voir les components du site</h1>
+        <h1 class="text-4xl font-black tracking-tight md:text-5xl">Voir les composants core du blog</h1>
+        <p class="text-base-content/70 mt-4 max-w-3xl text-base leading-7">
+          Espace de validation pour inspecter la palette éditoriale exposée aux articles MDX : blocs, médias,
+          typographie riche, FAQ, snippets copiables et composants responsives.
+        </p>
       </header>
+
+      <section aria-labelledby="core-components-demos" class="grid gap-5 md:grid-cols-2">
+        <h2 id="core-components-demos" class="sr-only">Démos disponibles</h2>
+
+        <article class="rounded-box border-base-300 bg-base-100 overflow-hidden border shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <div class="bg-base-200 aspect-[16/9] overflow-hidden">
+            <img
+              src="/covers/blog/productivite-douce-header.webp"
+              alt=""
+              class="h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="space-y-4 p-6">
+            <div>
+              <p class="text-primary mb-2 font-mono text-xs font-bold uppercase tracking-[0.18em]">
+                Article démo
+              </p>
+              <h3 class="text-2xl font-black leading-tight">Palette core blog en contexte article</h3>
+            </div>
+            <p class="text-base-content/70 leading-7">
+              Ouvre une vraie page article qui rend les composants exposés via
+              <code class="bg-base-200 rounded px-1 py-0.5 text-sm">core-editorial-components</code>.
+            </p>
+            <a href="/dev/core-components/article-demo-core-components" class="btn btn-primary">
+              Voir un article
+            </a>
+          </div>
+        </article>
+      </section>
     </main>
   </body>
 </html>
