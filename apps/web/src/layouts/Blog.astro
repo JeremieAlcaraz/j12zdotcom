@@ -10,7 +10,7 @@ import FocusModeController from '@site/shell/FocusModeController.astro'
 import HeartScrollProgress from '@/features/blog/ui/HeartScrollProgress'
 import CustomCursor from '@/features/blog/ui/CustomCursor'
 
-const { title, description, image, isArticle = false } = Astro.props
+const { title, description, image, isArticle = false, noindex = false } = Astro.props
 ---
 
 <!doctype html>
@@ -19,7 +19,7 @@ const { title, description, image, isArticle = false } = Astro.props
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <Seo title={title} description={description} image={image} />
+    <Seo title={title} description={description} image={image} noindex={noindex} />
     <ClientRouter />
     <script is:inline>
       function initTheme() {

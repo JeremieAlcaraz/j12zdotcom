@@ -57,6 +57,7 @@ const articleDescription = post.data.excerpt ?? post.data.description ?? ''
   description={post.data.description ?? post.data.excerpt ?? ''}
   image={post.data.image}
   isArticle={true}
+  noindex={true}
 >
   <main id="article-start" class="blog-article-shell px-6 pb-20 pt-[2.618rem]">
     <aside class="blog-article-shell__outline" aria-label="Navigation de l’article">
