@@ -168,6 +168,9 @@ export function makeUserService(deps: UserServiceDeps) {
       if (patch.role !== undefined) {
         normalized.role = patch.role
       }
+      if (patch.image !== undefined) {
+        normalized.image = patch.image === null ? null : patch.image.trim()
+      }
 
       return deps.users.update(id, normalized)
     },

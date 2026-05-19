@@ -42,4 +42,5 @@ export type UpdateUserInput = {
   name?: string
   email?: string
   role?: "user" | "moderator" | "admin"
+  image?: string | null
 }
