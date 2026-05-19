@@ -134,7 +134,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
         </h1>
 
         <p className="text-lg text-slate-500 max-w-xl font-light leading-relaxed">
-          Une collection d'essais sur le design éthique, la pleine conscience et la création d'espaces virtuels qui respectent notre humanité.
+          Un blog pour t’aider à mieux t’organiser sans te durcir — entre productivité douce, systèmes simples et automatisations utiles.
         </p>
       </section>
 
