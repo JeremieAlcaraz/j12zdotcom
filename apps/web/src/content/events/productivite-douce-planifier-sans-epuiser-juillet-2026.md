@@ -1,7 +1,7 @@
 ---
 title: "Productivité douce : planifier"
-eventDate: '2026-07-02T12:30:00+02:00'
-eventEndDate: '2026-07-02T13:30:00+02:00'
+eventDate: '2026-07-30T12:30:00+02:00'
+eventEndDate: '2026-07-30T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/productivite-douce-planifier-sans-epuiser-juillet-2026.svg
@@ -37,7 +37,7 @@ Planifier ne devrait pas être une source de stress. Dans cet atelier, on va con
 - Mettre en place un rituel simple de planification hebdomadaire.
 
 ## Les petites infos pratiques
-- **Date** : Jeudi 18 juin 2026
+- **Date** : Jeudi 30 juillet 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 

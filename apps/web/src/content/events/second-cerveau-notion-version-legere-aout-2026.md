@@ -1,11 +1,11 @@
 ---
 title: "Second Cerveau Notion léger"
-eventDate: '2026-07-16T12:30:00+02:00'
-eventEndDate: '2026-07-16T13:30:00+02:00'
+eventDate: '2026-08-13T12:30:00+02:00'
+eventEndDate: '2026-08-13T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
-image: /covers/events/second-cerveau-notion-version-legere-juillet-2026.svg
-socialImage: /covers/events/second-cerveau-notion-version-legere-juillet-2026.og.jpg
+image: /covers/events/second-cerveau-notion-version-legere-aout-2026.svg
+socialImage: /covers/events/second-cerveau-notion-version-legere-aout-2026.og.jpg
 themes:
   - notion
   - organisation
@@ -37,7 +37,7 @@ Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couch
 - Poser une routine hebdomadaire courte pour garder ton système vivant.
 
 ## Les petites infos pratiques
-- **Date** : Jeudi 2 juillet 2026
+- **Date** : Jeudi 13 août 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 

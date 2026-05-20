@@ -1,11 +1,11 @@
 ---
 title: Notion Reset de Printemps
-eventDate: '2026-05-21T12:30:00+02:00'
-eventEndDate: '2026-05-21T13:30:00+02:00'
+eventDate: '2026-06-18T12:30:00+02:00'
+eventEndDate: '2026-06-18T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
-image: /covers/events/notion-reset-de-printemps-mai-2026.svg
-socialImage: /covers/events/notion-reset-de-printemps-mai-2026.og.jpg
+image: /covers/events/notion-reset-de-printemps-juin-2026.svg
+socialImage: /covers/events/notion-reset-de-printemps-juin-2026.og.jpg
 themes:
   - notion
   - organisation
@@ -37,7 +37,7 @@ Ton espace Notion s’est peut-être rempli petit à petit, jusqu’à devenir m
 - Poser une routine simple pour garder ton Notion clair chaque semaine.
 
 ## Les petites infos pratiques
-- **Date** : Jeudi 7 mai 2026
+- **Date** : Jeudi 18 juin 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 
