@@ -1,11 +1,11 @@
 ---
 title: "Initiation Codex : les bases"
-eventDate: '2026-06-18T12:30:00+02:00'
-eventEndDate: '2026-06-18T13:30:00+02:00'
+eventDate: '2026-07-16T12:30:00+02:00'
+eventEndDate: '2026-07-16T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
-image: /covers/events/initiation-codex-bases-juin-2026.svg
-socialImage: /covers/events/initiation-codex-bases-juin-2026.og.jpg
+image: /covers/events/initiation-codex-bases-juillet-2026.svg
+socialImage: /covers/events/initiation-codex-bases-juillet-2026.og.jpg
 themes:
   - ai
   - automatisation
@@ -37,7 +37,7 @@ Cette masterclass est pensée pour te donner des repères simples sur Codex comm
 - Une manière simple de tester et d’améliorer tes essais dans la durée.
 
 ## Les petites infos pratiques
-- **Date** : Jeudi 18 juin 2026
+- **Date** : Jeudi 16 juillet 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 

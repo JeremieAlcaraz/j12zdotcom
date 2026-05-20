@@ -1,11 +1,11 @@
 ---
 title: "IA + Notion : capturer & clarifier"
-eventDate: '2026-06-04T12:30:00+02:00'
-eventEndDate: '2026-06-04T13:30:00+02:00'
+eventDate: '2026-07-02T12:30:00+02:00'
+eventEndDate: '2026-07-02T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
-image: /covers/events/ia-notion-capturer-clarifier-idees-juin-2026.svg
-socialImage: /covers/events/ia-notion-capturer-clarifier-idees-juin-2026.og.jpg
+image: /covers/events/ia-notion-capturer-clarifier-idees-juillet-2026.svg
+socialImage: /covers/events/ia-notion-capturer-clarifier-idees-juillet-2026.og.jpg
 themes:
   - ai
   - notion
@@ -37,7 +37,7 @@ Quand les idées s’accumulent, il devient difficile de savoir quoi garder, quo
 - Transformer chaque idée utile en action concrète dans Notion.
 
 ## Les petites infos pratiques
-- **Date** : Jeudi 21 mai 2026
+- **Date** : Jeudi 2 juillet 2026
 - **Heure** : 12h30 à 13h30
 - **Lieu** : En ligne (lien envoyé après inscription)
 
