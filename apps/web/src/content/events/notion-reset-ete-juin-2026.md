@@ -1,11 +1,11 @@
 ---
-title: Notion Reset de Printemps
+title: "Notion Reset d’été"
 eventDate: '2026-06-18T12:30:00+02:00'
 eventEndDate: '2026-06-18T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
-image: /covers/events/notion-reset-de-printemps-juin-2026.svg
-socialImage: /covers/events/notion-reset-de-printemps-juin-2026.og.jpg
+image: /covers/events/notion-reset-ete-juin-2026.svg
+socialImage: /covers/events/notion-reset-ete-juin-2026.og.jpg
 themes:
   - notion
   - organisation
@@ -24,7 +24,7 @@ excerpt: Repars avec un espace Notion simplifié, trié et prêt à l’usage qu
 editorialStatus: published
 lifecycleStatus: upcoming
 ---
-Ton espace Notion s’est peut-être rempli petit à petit, jusqu’à devenir moins agréable à utiliser. Pendant cet atelier, on va revenir à l’essentiel pour retrouver un système simple, clair et agréable à maintenir.
+Avant l’été, ton espace Notion s’est peut-être rempli petit à petit, jusqu’à devenir moins agréable à utiliser. Pendant cet atelier, on va revenir à l’essentiel pour retrouver un système simple, clair et agréable à maintenir.
 
 ## Est-ce pour toi ?
 - Tu débutes sur Notion et tu veux repartir sur une base saine.
