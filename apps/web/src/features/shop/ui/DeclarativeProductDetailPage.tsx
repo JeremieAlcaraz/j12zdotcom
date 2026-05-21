@@ -668,6 +668,13 @@ const editorialStyles = `
 .formation-editorial-cta--secondary:hover { border-color: color-mix(in srgb, var(--ds-primary) 52%, var(--ds-border)); background: color-mix(in srgb, var(--ds-primary) 11%, transparent); }
 .formation-editorial-cta--text { padding: 0; color: var(--ds-primary); text-decoration: underline; text-underline-offset: .25rem; }
 
+.formation-editorial-page--formation-notion-v2 .formation-editorial-hero::before {
+  top: -10rem;
+  width: 42rem;
+  height: 42rem;
+  background: color-mix(in srgb, var(--ds-primary) 7%, transparent);
+}
+
 .formation-editorial-page--formation-notion-v2 .formation-editorial-pill {
   color: color-mix(in srgb, var(--fe-text) 82%, transparent);
   font-size: .875rem;
@@ -706,6 +713,19 @@ const editorialStyles = `
 .formation-editorial-page--formation-notion-v2 .formation-editorial-cta {
   min-height: 2.75rem;
   font-size: 1.125rem;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-cta--secondary {
+  border-color: color-mix(in srgb, var(--ds-primary) 44%, var(--fe-border));
+  background: color-mix(in srgb, var(--fe-surface) 86%, var(--ds-primary) 14%);
+  color: color-mix(in srgb, var(--fe-text) 90%, var(--ds-primary));
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fe-text) 10%, transparent);
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-cta--secondary:hover {
+  border-color: color-mix(in srgb, var(--ds-primary) 60%, var(--fe-border));
+  background: color-mix(in srgb, var(--fe-surface) 78%, var(--ds-primary) 22%);
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-cta--text {
