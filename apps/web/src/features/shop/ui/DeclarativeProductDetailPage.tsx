@@ -1,10 +1,11 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
+import { CalScriptBooker } from './CalScriptBooker'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
 import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
@@ -343,90 +344,6 @@ const BleedBand = ({ children, className = '', style = {} }: { children: ReactNo
     {children}
   </div>
 )
-
-const CalInlineEmbed = ({
-  calLink,
-  namespace,
-  minHeight,
-}: {
-  calLink: string
-  namespace: string
-  minHeight: number
-}) => {
-  const reactId = useId()
-  const elementId = `cal-inline-${reactId.replace(/[:]/g, '')}`
-
-  useEffect(() => {
-    const w = window as Window & { Cal?: any }
-
-    ;((C: any, A: string, L: string) => {
-      const push = (target: any, args: any[]) => {
-        target.q.push(args)
-      }
-      const d = C.document
-
-      C.Cal =
-        C.Cal ||
-        ((...calArgs: any[]) => {
-          const cal = C.Cal
-          const ar = calArgs
-
-          if (!cal.loaded) {
-            cal.ns = {}
-            cal.q = cal.q || []
-            const script = d.createElement('script')
-            script.src = A
-            script.async = true
-            script.dataset.calEmbed = '1'
-            d.head.appendChild(script)
-            cal.loaded = true
-          }
-
-          if (ar[0] === L) {
-            const api: any = (...apiArgs: any[]) => {
-              push(api, apiArgs)
-            }
-            const namespaceArg = ar[1]
-            api.q = api.q || []
-
-            if (typeof namespaceArg === 'string') {
-              cal.ns[namespaceArg] = cal.ns[namespaceArg] || api
-              push(cal.ns[namespaceArg], ar)
-              push(cal, ['initNamespace', namespaceArg])
-            } else {
-              push(cal, ar)
-            }
-            return
-          }
-
-          push(cal, ar)
-        })
-    })(window, 'https://app.cal.com/embed/embed.js', 'init')
-
-    if (!w.Cal) return
-
-    const css = getComputedStyle(document.documentElement)
-    const brandLight = css.getPropertyValue('--ds-primary').trim() || '#6366f1'
-    const brandDark = css.getPropertyValue('--ds-secondary').trim() || brandLight
-
-    w.Cal('init', namespace, { origin: 'https://app.cal.com' })
-    w.Cal.ns?.[namespace]?.('inline', {
-      elementOrSelector: `#${elementId}`,
-      config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
-      calLink,
-    })
-    w.Cal.ns?.[namespace]?.('ui', {
-      cssVarsPerTheme: {
-        light: { 'cal-brand': brandLight },
-        dark: { 'cal-brand': brandDark },
-      },
-      hideEventTypeDetails: false,
-      layout: 'month_view',
-    })
-  }, [calLink, namespace, elementId])
-
-  return <div id={elementId} style={{ width: '100%', height: minHeight, overflow: 'scroll' }} />
-}
 
 const EditorialCloseButton = ({ onBack }: { onBack: () => void }) => (
   <div className="pointer-events-none fixed inset-x-0 top-[5.25rem] z-[60] md:top-[6.5rem]">
@@ -905,7 +822,7 @@ const editorialStyles = `
 .formation-editorial-calendar h2 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.18; }
 .formation-editorial-calendar p { color: var(--fe-text-muted); line-height: 1.75; }
 .formation-editorial-calendar ul { display: grid; gap: .75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; color: var(--fe-text-muted); }
-.formation-editorial-calbox { overflow: hidden; border: 1px solid var(--fe-border); border-radius: var(--fe-radius-card); background: var(--fe-surface); box-shadow: var(--fe-shadow-soft); }
+.formation-editorial-calbox { overflow: hidden; border: 0; border-radius: var(--fe-radius-card); background: var(--fe-surface); box-shadow: var(--fe-shadow-soft); }
 
 .formation-editorial-faq { padding: 6rem 0; }
 .formation-editorial-faq h2 { margin-bottom: 3rem; text-align: center; }
@@ -1096,6 +1013,13 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
   }
 
   if (section.type === 'calendarCtb') {
+    const hasEmbed = !!section.content.calEmbedUrl?.trim()
+    const embedSrc = hasEmbed
+      ? section.content.calEmbedUrl!.includes('?')
+        ? `${section.content.calEmbedUrl}&embed=1`
+        : `${section.content.calEmbedUrl}?embed=1`
+      : null
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="formation-editorial-band formation-editorial-band--sand">
@@ -1114,7 +1038,15 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
             </div>
             <div className="formation-editorial-calbox">
               {section.content.calLink ? (
-                <CalInlineEmbed calLink={section.content.calLink} namespace={section.content.calNamespace} minHeight={section.content.embedMinHeight} />
+                <CalScriptBooker calLink={section.content.calLink} namespace={section.content.calNamespace} minHeight={section.content.embedMinHeight} fallbackHref={section.content.ctaFallback?.action === 'url' ? section.content.ctaFallback.href : undefined} />
+              ) : embedSrc ? (
+                <iframe
+                  src={embedSrc}
+                  title={section.content.embedTitle}
+                  className="w-full"
+                  style={{ minHeight: section.content.embedMinHeight, border: 0 }}
+                  loading="lazy"
+                />
               ) : (
                 <div className="flex min-h-[420px] items-center justify-center p-8 text-center text-sm">L’agenda ne peut pas s’afficher ici pour le moment.</div>
               )}
@@ -1484,15 +1416,16 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
               className="overflow-hidden rounded-3xl"
               style={{
                 backgroundColor: 'var(--shop-surface-1)',
-                border: '1px solid var(--shop-border-subtle)',
+                border: 0,
                 boxShadow: 'var(--shop-shadow-card)',
               }}
             >
               {hasCalLink ? (
-                <CalInlineEmbed
+                <CalScriptBooker
                   calLink={section.content.calLink!}
                   namespace={section.content.calNamespace}
                   minHeight={section.content.embedMinHeight}
+                  fallbackHref={section.content.ctaFallback?.action === 'url' ? section.content.ctaFallback.href : undefined}
                 />
               ) : embedSrc ? (
                 <iframe
