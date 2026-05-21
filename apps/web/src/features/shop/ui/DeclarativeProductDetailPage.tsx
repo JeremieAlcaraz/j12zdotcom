@@ -734,51 +734,92 @@ const editorialStyles = `
   padding: .5rem 0;
 }
 
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement {
+  --fe-ornament-top: 5.25rem;
+  position: relative;
+}
+
 .formation-editorial-page--formation-notion-v2 .formation-editorial-statement h2 {
   max-width: 42rem;
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout {
   display: grid;
-  gap: 2.25rem;
-  align-items: center;
-  max-width: 50rem;
-  margin: 2.75rem auto 0;
+  gap: 1.9rem;
+  align-items: start;
+  max-width: 41rem;
+  margin: 2.25rem auto 0;
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual {
-  position: relative;
-  width: min(72vw, 17rem);
-  margin: 0 auto;
-  overflow: hidden;
+  position: absolute;
+  top: var(--fe-ornament-top);
+  right: clamp(1rem, 6vw, 4.5rem);
+  z-index: 1;
+  width: clamp(5.25rem, 18vw, 7rem);
+  margin: 0;
+  overflow: visible;
   border-radius: 42% 58% 46% 54% / 52% 45% 55% 48%;
   background: color-mix(in srgb, var(--fe-surface) 76%, transparent);
-  box-shadow: 0 26px 58px -44px color-mix(in srgb, var(--fe-text) 52%, transparent);
+  box-shadow: 0 20px 44px -36px color-mix(in srgb, var(--fe-text) 44%, transparent);
   isolation: isolate;
+  transform-origin: 50% calc(-1 * var(--fe-ornament-top));
+  animation: formation-editorial-ornament-sway 9s ease-in-out infinite;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - .2rem);
+  left: 50%;
+  width: 1px;
+  height: calc(var(--fe-ornament-top) + .2rem);
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--fe-text) 12%, transparent), color-mix(in srgb, var(--fe-text) 20%, transparent));
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 2;
+  border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 50%, transparent 54%, var(--fe-bg) 96%);
-  opacity: .58;
+  background: radial-gradient(circle at 50% 50%, transparent 50%, var(--fe-bg) 96%);
+  opacity: .64;
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
   aspect-ratio: 1;
   object-fit: cover;
   object-position: 50% 60%;
-  opacity: .88;
+  opacity: .82;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual-ring {
+  position: absolute;
+  bottom: calc(100% - .35rem);
+  left: 50%;
+  z-index: 3;
+  width: .72rem;
+  height: .72rem;
+  transform: translateX(-50%);
+  border: 1px solid color-mix(in srgb, var(--fe-text) 20%, transparent);
+  border-radius: var(--fe-radius-pill);
+  background: color-mix(in srgb, var(--fe-bg) 92%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fe-bg) 72%, transparent);
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-statement ul {
   gap: 1.25rem;
   max-width: 41rem;
-  margin-top: 0;
+  margin-top: .15rem;
   color: color-mix(in srgb, var(--fe-text) 80%, transparent);
   font-size: clamp(1.125rem, 2.6vw, 1.22rem);
   line-height: 1.72;
@@ -834,6 +875,15 @@ const editorialStyles = `
 .formation-editorial-principle strong { color: var(--fe-text); font-family: var(--font-family-sans, 'Nunito', ui-sans-serif, system-ui, sans-serif); font-size: 1.05em; font-weight: 700; letter-spacing: -.01em; }
 .formation-editorial-principle span { color: inherit; }
 
+@keyframes formation-editorial-ornament-sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { animation: none; }
+}
+
 .formation-editorial-section-heading { margin-bottom: 4rem; text-align: center; }
 .formation-editorial-section-heading h2,
 .formation-editorial-faq h2,
@@ -869,8 +919,9 @@ const editorialStyles = `
   .formation-editorial-before-after { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem; }
   .formation-editorial-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout { grid-template-columns: minmax(12rem, .72fr) minmax(0, 1fr); gap: 3.5rem; text-align: left; }
-  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { width: min(26vw, 19rem); }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout { text-align: left; }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 3rem; }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { right: max(2rem, calc((100vw - 64rem) / 2 + 1rem)); width: clamp(7rem, 10vw, 9rem); }
 }
 
 @media (min-width: 960px) {
@@ -885,6 +936,9 @@ const editorialStyles = `
   .formation-editorial-cta { width: 100%; }
   .formation-editorial-band, .formation-editorial-testimonial, .formation-editorial-faq { padding: 4.5rem 0; }
   .formation-editorial-statement, .formation-editorial-final { padding: 6rem 0; }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { padding-top: 7.75rem; }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 4.15rem; }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { right: 1.25rem; }
 }
 `
 
@@ -964,6 +1018,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
             {isPhilosophy ? (
               <div className="formation-editorial-statement-layout">
                 <figure className="formation-editorial-statement-visual" aria-hidden="true">
+                  <span className="formation-editorial-statement-visual-ring" />
                   <img src="/covers/shop/soft-offers/formation-notion-philosophy.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
                 </figure>
                 <ul>
