@@ -668,6 +668,53 @@ const editorialStyles = `
 .formation-editorial-cta--secondary:hover { border-color: color-mix(in srgb, var(--ds-primary) 52%, var(--ds-border)); background: color-mix(in srgb, var(--ds-primary) 11%, transparent); }
 .formation-editorial-cta--text { padding: 0; color: var(--ds-primary); text-decoration: underline; text-underline-offset: .25rem; }
 
+.formation-editorial-page--formation-notion-v2 .formation-editorial-pill {
+  color: color-mix(in srgb, var(--fe-text) 82%, transparent);
+  font-size: .875rem;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-guide-card strong,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-guide-card span,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-microcopy,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-list li,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-module-card p,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-calendar p,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-calendar li,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-final p {
+  font-size: 1rem;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-kicker,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-testimonial p {
+  font-size: .95rem;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-guide-card span,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-microcopy,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-list li,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-module-card p,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-calendar p,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-calendar ul,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-final p {
+  color: color-mix(in srgb, var(--fe-text) 82%, transparent);
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-cta {
+  min-height: 2.75rem;
+  font-size: 1rem;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-cta--text {
+  min-height: 2.75rem;
+  align-items: center;
+  padding: .5rem 0;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-calbox .text-sm {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
 .formation-editorial-band { padding: 6rem 0; }
 .formation-editorial-band--sand { background: color-mix(in srgb, var(--fe-bg-muted) 38%, transparent); }
 .formation-editorial-band--white { background: var(--fe-surface); border-top: 1px solid var(--fe-border); border-bottom: 1px solid var(--fe-border); }
@@ -1354,7 +1401,7 @@ export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativePro
   if (useFormationRenderer) {
     return (
       <AuthGateProvider>
-        <div className="formation-editorial-page" style={{ cursor: 'auto' }}>
+        <div className={`formation-editorial-page formation-editorial-page--${config.pageId}`} style={{ cursor: 'auto' }}>
           <style>{editorialStyles}</style>
           <EditorialCloseButton onBack={onBack} />
           {config.sections.map((section, i) => renderEditorialSection(section, product, config.sections, i))}
