@@ -150,7 +150,7 @@ export const formationNotionConfig: ProductPageConfig = {
           {
             id: 'faut-il-deja-connaitre-notion',
             question: 'Faut-il déjà connaître Notion ?',
-            answer: 'Absolument pas. Nous reverrons les bases nécessaires de manière très pragmatique. Aucun jargon inutile.',
+            answer: 'Absolument pas. On reverra les bases nécessaires de manière très pragmatique. Aucun jargon inutile.',
           },
           {
             id: 'combien-de-temps-cela-va-t-il-me-prendre',
@@ -160,7 +160,7 @@ export const formationNotionConfig: ProductPageConfig = {
           {
             id: 'comment-se-deroule-l-accompagnement',
             question: "Comment se déroule l'accompagnement ?",
-            answer: "Après notre appel découverte pour valider que cette approche te correspond, nous planifions nos sessions. C'est du sur-mesure, adapté à ton cerveau.",
+            answer: "Après l’appel découverte pour valider que cette approche te correspond, on planifie les sessions. C'est du sur-mesure, adapté à ton cerveau.",
           },
         ],
       },
