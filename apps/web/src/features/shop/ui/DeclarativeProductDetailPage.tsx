@@ -738,10 +738,47 @@ const editorialStyles = `
   max-width: 42rem;
 }
 
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+  max-width: 50rem;
+  margin: 2.75rem auto 0;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual {
+  position: relative;
+  width: min(72vw, 17rem);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 42% 58% 46% 54% / 52% 45% 55% 48%;
+  background: color-mix(in srgb, var(--fe-surface) 76%, transparent);
+  box-shadow: 0 26px 58px -44px color-mix(in srgb, var(--fe-text) 52%, transparent);
+  isolation: isolate;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 54%, var(--fe-bg) 96%);
+  opacity: .58;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 60%;
+  opacity: .88;
+}
+
 .formation-editorial-page--formation-notion-v2 .formation-editorial-statement ul {
   gap: 1.25rem;
   max-width: 41rem;
-  margin-top: 2.5rem;
+  margin-top: 0;
   color: color-mix(in srgb, var(--fe-text) 80%, transparent);
   font-size: clamp(1.125rem, 2.6vw, 1.22rem);
   line-height: 1.72;
@@ -832,6 +869,8 @@ const editorialStyles = `
   .formation-editorial-before-after { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem; }
   .formation-editorial-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout { grid-template-columns: minmax(12rem, .72fr) minmax(0, 1fr); gap: 3.5rem; text-align: left; }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { width: min(26vw, 19rem); }
 }
 
 @media (min-width: 960px) {
@@ -922,22 +961,33 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
           <div className="formation-editorial-container formation-editorial-container--narrow">
             {isPhilosophy && <Sparkles className="mx-auto mb-8 h-8 w-8 opacity-20" aria-hidden="true" />}
             <h2>{section.content.title}</h2>
-            <ul>
-              {section.content.items.map(item => {
-                const [principle, detail] = isPhilosophy ? item.split(' — ') : [item]
+            {isPhilosophy ? (
+              <div className="formation-editorial-statement-layout">
+                <figure className="formation-editorial-statement-visual" aria-hidden="true">
+                  <img src="/covers/shop/soft-offers/formation-notion-philosophy.webp" alt="" width="720" height="900" loading="lazy" decoding="async" />
+                </figure>
+                <ul>
+                  {section.content.items.map(item => {
+                    const [principle, detail] = item.split(' — ')
 
-                return (
-                  <li className={isPhilosophy ? 'formation-editorial-principle' : undefined} key={item}>
-                    {isPhilosophy && detail ? (
-                      <>
-                        <strong>{principle}</strong>
-                        <span>{detail}</span>
-                      </>
-                    ) : item}
-                  </li>
-                )
-              })}
-            </ul>
+                    return (
+                      <li className="formation-editorial-principle" key={item}>
+                        {detail ? (
+                          <>
+                            <strong>{principle}</strong>
+                            <span>{detail}</span>
+                          </>
+                        ) : item}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ) : (
+              <ul>
+                {section.content.items.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            )}
           </div>
         </section>
       </RevealWrapper>
