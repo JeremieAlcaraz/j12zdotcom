@@ -50,9 +50,9 @@ export const formationNotionConfig: ProductPageConfig = {
       content: {
         title: 'La productivité ne devrait pas ressembler à une punition.',
         items: [
-          "On ne cherche pas à faire de toi une machine à cocher des cases.",
-          'On construit une fondation invisible qui soutient tes journées et protège ton attention.',
-          'On respecte ton rythme plutôt que de t’imposer une méthode générique.',
+          'Pas une machine à cocher des cases. — Ici, l’organisation reste au service de ton attention.',
+          'Une base qui soutient tes journées. — On construit une fondation discrète, fiable, qui allège ta charge mentale.',
+          'Ton rythme avant la méthode. — On avance avec ton fonctionnement réel, sans t’imposer une recette générique.',
         ],
       },
     },
