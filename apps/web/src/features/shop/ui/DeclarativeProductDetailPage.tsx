@@ -673,6 +673,10 @@ const editorialStyles = `
   font-size: .875rem;
 }
 
+.formation-editorial-page--formation-notion-v2 .formation-editorial-hero h1 {
+  font-size: clamp(2.35rem, 5.25vw, 4.2rem);
+}
+
 .formation-editorial-page--formation-notion-v2 .formation-editorial-guide-card strong,
 .formation-editorial-page--formation-notion-v2 .formation-editorial-guide-card span,
 .formation-editorial-page--formation-notion-v2 .formation-editorial-microcopy,
@@ -681,7 +685,7 @@ const editorialStyles = `
 .formation-editorial-page--formation-notion-v2 .formation-editorial-calendar p,
 .formation-editorial-page--formation-notion-v2 .formation-editorial-calendar li,
 .formation-editorial-page--formation-notion-v2 .formation-editorial-final p {
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-kicker,
@@ -701,7 +705,7 @@ const editorialStyles = `
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-cta {
   min-height: 2.75rem;
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-cta--text {
@@ -711,7 +715,7 @@ const editorialStyles = `
 }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-calbox .text-sm {
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.6;
 }
 
