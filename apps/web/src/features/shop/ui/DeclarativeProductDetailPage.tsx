@@ -734,6 +734,30 @@ const editorialStyles = `
   padding: .5rem 0;
 }
 
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement h2 {
+  max-width: 42rem;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-statement ul {
+  gap: 1.25rem;
+  max-width: 41rem;
+  margin-top: 2.5rem;
+  color: color-mix(in srgb, var(--fe-text) 80%, transparent);
+  font-size: clamp(1.125rem, 2.6vw, 1.22rem);
+  line-height: 1.72;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-principle {
+  position: relative;
+  border-left: 2px solid color-mix(in srgb, var(--ds-primary) 36%, transparent);
+  padding-left: 1.25rem;
+  text-align: left;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-principle strong {
+  font-size: 1.05em;
+}
+
 .formation-editorial-page--formation-notion-v2 .formation-editorial-calbox .text-sm {
   font-size: 1.125rem;
   line-height: 1.6;
@@ -769,6 +793,9 @@ const editorialStyles = `
 .formation-editorial-statement { padding: 8rem 0; text-align: center; }
 .formation-editorial-statement h2 { margin: 0 auto; max-width: 48rem; font-size: clamp(2.05rem, 5vw, 3.5rem); line-height: 1.16; }
 .formation-editorial-statement ul { display: grid; gap: .8rem; max-width: 44rem; margin: 2rem auto 0; padding: 0; list-style: none; color: var(--fe-text-muted); font-size: 1.05rem; font-weight: 300; line-height: 1.75; }
+.formation-editorial-principle { display: grid; gap: .35rem; }
+.formation-editorial-principle strong { color: var(--fe-text); font-family: var(--font-family-sans, 'Nunito', ui-sans-serif, system-ui, sans-serif); font-size: 1.05em; font-weight: 700; letter-spacing: -.01em; }
+.formation-editorial-principle span { color: inherit; }
 
 .formation-editorial-section-heading { margin-bottom: 4rem; text-align: center; }
 .formation-editorial-section-heading h2,
@@ -896,7 +923,20 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
             {isPhilosophy && <Sparkles className="mx-auto mb-8 h-8 w-8 opacity-20" aria-hidden="true" />}
             <h2>{section.content.title}</h2>
             <ul>
-              {section.content.items.map(item => <li key={item}>{item}</li>)}
+              {section.content.items.map(item => {
+                const [principle, detail] = isPhilosophy ? item.split(' — ') : [item]
+
+                return (
+                  <li className={isPhilosophy ? 'formation-editorial-principle' : undefined} key={item}>
+                    {isPhilosophy && detail ? (
+                      <>
+                        <strong>{principle}</strong>
+                        <span>{detail}</span>
+                      </>
+                    ) : item}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </section>
