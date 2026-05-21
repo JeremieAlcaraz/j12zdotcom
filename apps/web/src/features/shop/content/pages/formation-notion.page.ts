@@ -169,7 +169,7 @@ export const formationNotionConfig: ProductPageConfig = {
       id: 'final_cta',
       type: 'finalCta',
       content: {
-        title: 'On en discute calmement ?',
+        title: 'Prendre le temps d’en parler',
         description:
           "Réserve un créneau de 20 minutes. C'est sans engagement et sans pression de vente. Juste une conversation pour comprendre tes besoins.",
         ctaPrimary: { label: 'Réserver mon appel découverte', action: 'booking' },
