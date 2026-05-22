@@ -90,17 +90,17 @@ export const formationNotionConfig: ProductPageConfig = {
           {
             title: 'Diagnostic initial',
             description:
-              'On commence par clarifier ta situation, ton espace actuel, tes blocages et le niveau d’accompagnement vraiment utile.',
+              'On clarifie ta situation, ton espace actuel, tes blocages et ce que tu veux vraiment obtenir avec Notion.',
           },
           {
-            title: 'Accompagnement sur mesure',
+            title: 'Cadrage de l’accompagnement',
             description:
-              'Les sessions se font ensemble, sur ton espace Notion réel, avec des décisions concrètes plutôt qu’une méthode plaquée.',
+              'On choisit le périmètre, le rythme et les priorités, pour avancer sans surcharger ton agenda ni plaquer une méthode toute faite.',
           },
           {
-            title: 'Un cadre clair avant de commencer',
+            title: 'Sessions sur ton espace réel',
             description:
-              'On définit ensemble le périmètre, le rythme et le niveau de mise en place nécessaire, pour que l’accompagnement reste simple, utile et réaliste.',
+              'On travaille ensemble dans ton Notion, avec des décisions concrètes, des ajustements en direct et une base utilisable après chaque session.',
           },
         ],
       },
