@@ -6,6 +6,7 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { CalScriptBooker } from './CalScriptBooker'
+import { EditorialVerticalStepper } from './EditorialVerticalStepper'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
 import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
@@ -813,6 +814,74 @@ const editorialStyles = `
 .formation-editorial-module-card p { margin: 0; color: var(--fe-text-muted); font-size: .92rem; line-height: 1.75; }
 .formation-editorial-module-number { display: inline-flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; margin-bottom: 1.4rem; border-radius: var(--fe-radius-pill); background: color-mix(in srgb, var(--ds-primary) 14%, var(--ds-bg)); color: var(--ds-primary); font-size: .9rem; font-weight: 500; }
 
+.formation-editorial-stepper {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.formation-editorial-stepper::before {
+  content: '';
+  position: absolute;
+  bottom: 2.25rem;
+  left: 1.55rem;
+  top: 2.25rem;
+  width: 1px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--ds-primary) 16%, transparent), color-mix(in srgb, var(--ds-primary) 36%, transparent), color-mix(in srgb, var(--ds-primary) 16%, transparent));
+}
+
+.formation-editorial-stepper-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.formation-editorial-stepper-marker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: 3.1rem;
+  height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 30%, var(--fe-border));
+  border-radius: var(--fe-radius-pill);
+  background: color-mix(in srgb, var(--fe-surface) 90%, var(--ds-primary) 10%);
+  box-shadow: 0 0 0 .45rem color-mix(in srgb, var(--fe-bg-muted) 74%, var(--fe-bg));
+  color: var(--ds-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.formation-editorial-stepper-content {
+  border: 1px solid color-mix(in srgb, var(--fe-border) 74%, transparent);
+  border-radius: calc(var(--fe-radius-card) - .45rem);
+  background: color-mix(in srgb, var(--fe-surface) 72%, transparent);
+  padding: 1.35rem 1.5rem;
+  text-align: left;
+  box-shadow: 0 16px 42px -38px color-mix(in srgb, var(--fe-text) 42%, transparent);
+}
+
+.formation-editorial-stepper-content h3 {
+  margin: 0 0 .55rem;
+  color: var(--fe-text);
+  font-size: clamp(1.12rem, 1.7vw, 1.35rem);
+  line-height: 1.25;
+}
+
+.formation-editorial-stepper-content p {
+  margin: 0;
+  color: color-mix(in srgb, var(--fe-text) 82%, transparent);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
 .formation-editorial-testimonial { padding: 6rem 0; text-align: center; }
 .formation-editorial-quote-mark { margin-bottom: 1.5rem; color: color-mix(in srgb, var(--ds-primary) 28%, var(--ds-text)); font-family: var(--font-family-heading, 'Playfair Display', ui-serif, Georgia, serif); font-size: 3rem; line-height: 1; }
 .formation-editorial-testimonial blockquote { max-width: 56rem; margin: 0 auto 2rem; font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.4; }
@@ -1010,20 +1079,25 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
 
   if (section.type === 'modules') {
     const isFormat = section.id === 'offer_format'
+    const useVerticalStepper = product.slug === 'formation-notion' && isFormat
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className={`formation-editorial-band ${isFormat ? 'formation-editorial-band--soft' : 'formation-editorial-band--white'}`}>
           <div className="formation-editorial-container">
             <div className="formation-editorial-section-heading"><h2>{section.content.title}</h2></div>
-            <div className="formation-editorial-module-grid">
-              {section.content.items.map((item, i) => (
-                <article className="formation-editorial-module-card" key={item.title}>
-                  <span className="formation-editorial-module-number">{i + 1}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
+            {useVerticalStepper ? (
+              <EditorialVerticalStepper items={section.content.items} />
+            ) : (
+              <div className="formation-editorial-module-grid">
+                {section.content.items.map((item, i) => (
+                  <article className="formation-editorial-module-card" key={item.title}>
+                    <span className="formation-editorial-module-number">{i + 1}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            )}
             {section.content.ctaInline && (
               <div className="formation-editorial-actions">
                 <EditorialCta cta={section.content.ctaInline} product={product} sections={sections} />
