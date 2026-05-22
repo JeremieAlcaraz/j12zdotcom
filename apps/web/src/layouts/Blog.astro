@@ -22,6 +22,20 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
     <Seo title={title} description={description} image={image} noindex={noindex} />
     <ClientRouter />
     <script is:inline>
+      // Immédiatement masquer la bannière déjà fermée pour éviter le FOUC avant hydratation React
+      try {
+        if (localStorage.getItem('j12z-beta-alert-dismissed') === 'true') {
+          document.documentElement.classList.add('beta-alert-dismissed')
+        }
+      } catch {}
+    </script>
+    <style is:inline>
+      html.beta-alert-dismissed #beta-alert-container {
+        display: none;
+      }
+    </style>
+
+    <script is:inline>
       function initTheme() {
         const VALID_THEMES = ['morning', 'night']
         const saved = localStorage.getItem('theme')

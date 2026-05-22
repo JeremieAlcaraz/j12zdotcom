@@ -78,6 +78,20 @@ const contentContainerClass =
     </script>
 
     <script is:inline>
+      // Immédiatement masquer la bannière déjà fermée pour éviter le FOUC avant hydratation React
+      try {
+        if (localStorage.getItem('j12z-beta-alert-dismissed') === 'true') {
+          document.documentElement.classList.add('beta-alert-dismissed')
+        }
+      } catch {}
+    </script>
+    <style is:inline>
+      html.beta-alert-dismissed #beta-alert-container {
+        display: none;
+      }
+    </style>
+
+    <script is:inline>
       // Immédiatement vérifier si l'animation a été vue pour éviter le FOUC
       const hasSeenAnimation = localStorage.getItem('catAnimationSeen')
       if (hasSeenAnimation === 'true') {
