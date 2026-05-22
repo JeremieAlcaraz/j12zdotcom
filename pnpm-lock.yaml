@@ -176,9 +176,6 @@ importers:
       '@astrojs/svelte':
         specifier: ^7.1.0
         version: 7.1.1(@types/node@24.5.2)(astro@5.7.8(@types/node@24.5.2)(jiti@2.6.1)(lightningcss@1.32.0)(rollup@4.52.0)(sass@1.93.0)(typescript@5.9.2)(yaml@2.8.1))(jiti@2.6.1)(lightningcss@1.32.0)(sass@1.93.0)(svelte@5.39.4)(typescript@5.9.2)(yaml@2.8.1)
-      '@aws-sdk/client-ses':
-        specifier: ^3.995.0
-        version: 3.995.0
       '@daveyplate/better-auth-ui':
         specifier: ^3.3.15
         version: 3.3.15(5101aceb5878cfdf2e7ebbbd82a041da)
@@ -212,9 +209,6 @@ importers:
       '@jeremie/ui':
         specifier: workspace:^0.1.0
         version: link:../../packages/ui
-      '@justinribeiro/lite-youtube':
-        specifier: ^1.8.0
-        version: 1.8.2
       '@orama/orama':
         specifier: ^3.1.18
         version: 3.1.18
@@ -290,9 +284,6 @@ importers:
       gray-matter:
         specifier: 4.0.3
         version: 4.0.3
-      gsap:
-        specifier: ^3.13.0
-        version: 3.13.0
       hono:
         specifier: ^4.7.14
         version: 4.11.8
@@ -308,9 +299,6 @@ importers:
       motion:
         specifier: ^12.34.3
         version: 12.34.3(@emotion/is-prop-valid@1.4.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
-      nodemailer:
-        specifier: ^8.0.1
-        version: 8.0.1
       react:
         specifier: 19.2.4
         version: 19.2.4
