@@ -8,6 +8,8 @@ export { CuratorCat } from './ui/CuratorCat'
 export { ParticleButton } from './ui/ParticleButton'
 export { ProductCard } from './ui/ProductCard'
 export { ProductDetailPage } from './ui/ProductDetailPage'
+export { EditorialVerticalStepper } from './ui/EditorialVerticalStepper'
+export type { EditorialVerticalStepperItem } from './ui/EditorialVerticalStepper'
 export { ShopListingView } from './ui/ShopListingView'
 export { StatBar } from './ui/StatBar'
 
