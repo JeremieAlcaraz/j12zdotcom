@@ -85,7 +85,7 @@ export const formationNotionConfig: ProductPageConfig = {
       id: 'offer_format',
       type: 'modules',
       content: {
-        title: 'Format et tarif',
+        title: 'Le déroulé de l’accompagnement',
         items: [
           {
             title: 'Diagnostic initial',
@@ -98,9 +98,9 @@ export const formationNotionConfig: ProductPageConfig = {
               'Les sessions se font ensemble, sur ton espace Notion réel, avec des décisions concrètes plutôt qu’une méthode plaquée.',
           },
           {
-            title: 'À partir de 600 €',
+            title: 'Un cadre clair avant de commencer',
             description:
-              'Le tarif final est cadré après échange, selon le périmètre, le nombre de sessions et le niveau de mise en place nécessaire.',
+              'On définit ensemble le périmètre, le rythme et le niveau de mise en place nécessaire, pour que l’accompagnement reste simple, utile et réaliste.',
           },
         ],
       },
@@ -156,6 +156,16 @@ export const formationNotionConfig: ProductPageConfig = {
             id: 'combien-de-temps-cela-va-t-il-me-prendre',
             question: 'Combien de temps cela va-t-il me prendre ?',
             answer: "L'objectif n'est pas d'y passer tes week-ends. Les sessions sont conçues pour être courtes, digestes et directement applicables sur ton propre espace.",
+          },
+          {
+            id: 'quels-sont-tes-tarifs',
+            question: 'Quels sont tes tarifs ?',
+            answer: "L’accompagnement commence à partir de 600 €. Le tarif final dépend du périmètre, du nombre de sessions et du niveau de mise en place souhaité. On le clarifie ensemble après l’appel découverte, avant de commencer.",
+          },
+          {
+            id: 'opco-cpf-financement',
+            question: 'Est-ce que je peux utiliser un financement OPCO ou CPF ?',
+            answer: "Selon ton statut et le format retenu, certains financements peuvent être étudiés, notamment OPCO ou CPF. On en parle pendant l’appel découverte pour vérifier ce qui est possible dans ton cas.",
           },
           {
             id: 'comment-se-deroule-l-accompagnement',
