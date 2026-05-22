@@ -829,8 +829,47 @@ const editorialStyles = `
 
 .formation-editorial-final { position: relative; overflow: hidden; padding: 8rem 0; text-align: center; }
 .formation-editorial-final::before { top: 50%; left: 50%; width: 38rem; height: 38rem; transform: translate(-50%, -50%); background: color-mix(in srgb, var(--ds-secondary) 18%, transparent); }
-.formation-editorial-final .formation-editorial-container { position: relative; z-index: 1; }
+.formation-editorial-final .formation-editorial-container { position: relative; z-index: 2; }
 .formation-editorial-final p { margin: 1.5rem auto 2.5rem; color: var(--fe-text-muted); font-size: 1.08rem; font-weight: 300; line-height: 1.75; }
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-final--with-phone {
+  min-height: 30rem;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-final-phone {
+  position: absolute;
+  right: -5px;
+  bottom: -1.35rem;
+  z-index: 1;
+  width: clamp(10rem, 28vw, 18rem);
+  margin: 0;
+  pointer-events: none;
+  opacity: .9;
+  transform: rotate(-2deg);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 24px 34px color-mix(in srgb, var(--fe-text) 18%, transparent));
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-final-phone::before {
+  content: '';
+  position: absolute;
+  inset: -8% -12% 18% -10%;
+  z-index: 0;
+  border-radius: 48% 52% 44% 56% / 38% 44% 56% 62%;
+  background:
+    radial-gradient(circle at 38% 24%, color-mix(in srgb, var(--fe-surface) 72%, transparent), transparent 58%),
+    radial-gradient(circle at 54% 50%, color-mix(in srgb, var(--ds-primary) 14%, transparent), transparent 64%);
+  opacity: .76;
+}
+
+.formation-editorial-page--formation-notion-v2 .formation-editorial-final-phone picture,
+.formation-editorial-page--formation-notion-v2 .formation-editorial-final-phone img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 @media (min-width: 768px) {
   .formation-editorial-before-after { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem; }
@@ -856,6 +895,9 @@ const editorialStyles = `
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { padding-top: 7.75rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 4.15rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { right: 1.25rem; }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-final--with-phone { min-height: 32rem; padding-bottom: 12rem; }
+  .formation-editorial-page--formation-notion-v2 .formation-editorial-final-phone { right: -5px; bottom: -1rem; width: min(48vw, 12.5rem); opacity: .82; }
+}
 }
 `
 
@@ -1070,14 +1112,24 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
   }
 
   if (section.type === 'finalCta') {
+    const hasFormationNotionPhone = product.slug === 'formation-notion' && section.id === 'final_cta'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section id={section.id} className="formation-editorial-final">
+        <section id={section.id} className={`formation-editorial-final ${hasFormationNotionPhone ? 'formation-editorial-final--with-phone' : ''}`}>
           <div className="formation-editorial-container formation-editorial-container--final">
             <h2>{section.content.title}</h2>
             <p>{section.content.description}</p>
             <EditorialCta cta={section.content.ctaPrimary} product={product} sections={sections} />
           </div>
+          {hasFormationNotionPhone && (
+            <figure className="formation-editorial-final-phone" aria-hidden="true">
+              <picture>
+                <source srcSet="/covers/shop/soft-offers/formation-notion-final-jeremie-phone.webp" type="image/webp" />
+                <img src="/covers/shop/soft-offers/formation-notion-final-jeremie-phone.jpg" alt="" width="620" height="775" loading="lazy" decoding="async" />
+              </picture>
+            </figure>
+          )}
         </section>
       </RevealWrapper>
     )
