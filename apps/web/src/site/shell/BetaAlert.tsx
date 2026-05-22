@@ -14,6 +14,7 @@ export default function BetaAlert() {
 
   const dismiss = () => {
     localStorage.setItem(STORAGE_KEY, 'true')
+    document.documentElement.classList.add('beta-alert-dismissed')
     setIsVisible(false)
   }
 
