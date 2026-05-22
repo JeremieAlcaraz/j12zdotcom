@@ -8,6 +8,7 @@ export const CustomCursor = () => {
   const pointerPos = useRef({ x: -100, y: -100 })
   const [clicked, setClicked] = useState(false)
   const [hovering, setHovering] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [enabled, setEnabled] = useState(false)
 
   useEffect(() => {
@@ -43,7 +44,9 @@ export const CustomCursor = () => {
     const up = () => setClicked(false)
     const over = (e: MouseEvent) => {
       const t = e.target as HTMLElement
-      const next = t.tagName === 'BUTTON' || t.tagName === 'A' || t.closest('a') !== null || t.closest('button') !== null || t.closest('[data-hoverable="true"]') !== null
+      const nextHidden = t.closest('[data-hide-custom-cursor="true"]') !== null
+      const next = !nextHidden && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.closest('a') !== null || t.closest('button') !== null || t.closest('[data-hoverable="true"]') !== null)
+      setHidden(prev => prev === nextHidden ? prev : nextHidden)
       setHovering(prev => prev === next ? prev : next)
     }
 
@@ -76,7 +79,8 @@ export const CustomCursor = () => {
           style={{
             backgroundColor: 'var(--blog-salmon, var(--color-salmon-300, #FF9AA2))',
             mixBlendMode: 'multiply',
-            transform: `scale(${clicked ? 0.7 : hovering ? 2.2 : 1})`,
+            opacity: hidden ? 0 : 1,
+            transform: `scale(${hidden ? 0.2 : clicked ? 0.7 : hovering ? 2.2 : 1})`,
           }}
         />
       </div>
@@ -90,7 +94,7 @@ export const CustomCursor = () => {
           style={{
             border: '1px solid var(--blog-salmon, var(--color-salmon-300, #FF9AA2))',
             transform: `scale(${clicked ? 1.5 : hovering ? 3.5 : 1.5})`,
-            opacity: hovering ? 0.6 : 0.25,
+            opacity: hidden ? 0 : hovering ? 0.6 : 0.25,
           }}
         />
       </div>
