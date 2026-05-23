@@ -370,10 +370,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
 
-              {/* Floating Badge */}
-              <div className="absolute bottom-6 left-6 backdrop-blur-md px-4 py-2 rounded-full shadow-lg" style={{ backgroundColor: 'var(--event-card-bg)' }}>
-                 <span className="font-display font-bold" style={{ color: 'var(--ds-primary)' }}>Participation avec ticket</span>
-              </div>
             </div>
           </motion.div>
         </div>
@@ -511,8 +507,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
               {/* Action Card */}
               <div className="rounded-[32px] p-6 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
-                <div className="flex items-center justify-between mb-6">
-                   <p className="text-base font-medium" style={{ color: 'var(--card-text-muted)' }}>Ticket requis pour participer</p>
+                <div className="mb-6 flex justify-end">
                    <div className="flex gap-2">
                       <button
                         onClick={() => { setIsShareModalOpen(true); dispatchCatMessage("Partage la bonne nouvelle ! ✨", 2500) }}
@@ -717,7 +712,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
               <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mr-2">
                 <div className="hidden sm:flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700 uppercase">Ticket requis</span>
                   {participantsLabel && (
                     <span className="px-3 py-1 rounded-full bg-orange-50 text-xs font-bold text-orange-600 uppercase">{participantsLabel}</span>
                   )}
