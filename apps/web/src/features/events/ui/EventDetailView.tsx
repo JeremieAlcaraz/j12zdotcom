@@ -16,10 +16,10 @@ const JOIN_HOVER_MESSAGES = [
   "Psst... clique, je te juge pas si tu hésites 🐾",
   "Oh oh, quelqu'un s'intéresse... 👀",
   "T'as l'air intéressé(e)... vas-y ! 😏",
-  "C'est gratuit en plus ! Qu'est-ce que t'attends ? 🐱",
+  "Ton ticket t’attend peut-être déjà 🎟️",
   "Je sens que tu vas adorer ça... 🔮",
   "Mon instinct de chat dit : fonce ! 🚀",
-  "Allez, un petit clic ça coûte rien 😺",
+  "Un petit clic pour voir si tu peux participer 😺",
   "Tu survoles depuis un moment là... 🙈",
 ]
 
@@ -372,7 +372,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
               {/* Floating Badge */}
               <div className="absolute bottom-6 left-6 backdrop-blur-md px-4 py-2 rounded-full shadow-lg" style={{ backgroundColor: 'var(--event-card-bg)' }}>
-                 <span className="font-display font-bold" style={{ color: 'var(--ds-primary)' }}>Événement gratuit</span>
+                 <span className="font-display font-bold" style={{ color: 'var(--ds-primary)' }}>Participation avec ticket</span>
               </div>
             </div>
           </motion.div>
@@ -512,7 +512,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               {/* Action Card */}
               <div className="rounded-[32px] p-6 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
                 <div className="flex items-center justify-between mb-6">
-                   <p className="text-base font-medium" style={{ color: 'var(--card-text-muted)' }}>Événement gratuit</p>
+                   <p className="text-base font-medium" style={{ color: 'var(--card-text-muted)' }}>Ticket requis pour participer</p>
                    <div className="flex gap-2">
                       <button
                         onClick={() => { setIsShareModalOpen(true); dispatchCatMessage("Partage la bonne nouvelle ! ✨", 2500) }}
@@ -717,7 +717,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
               <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mr-2">
                 <div className="hidden sm:flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700 uppercase">Gratuit</span>
+                  <span className="px-3 py-1 rounded-full bg-gray-100 text-xs font-bold text-gray-700 uppercase">Ticket requis</span>
                   {participantsLabel && (
                     <span className="px-3 py-1 rounded-full bg-orange-50 text-xs font-bold text-orange-600 uppercase">{participantsLabel}</span>
                   )}
