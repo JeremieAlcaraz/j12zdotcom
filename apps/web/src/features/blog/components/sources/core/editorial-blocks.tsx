@@ -64,7 +64,7 @@ export const ArticleCallout: React.FC<{
           <div>
             {eyebrow && (
               <p
-                className="m-0 text-[0.66rem] font-extrabold uppercase tracking-[0.16em]"
+                className="m-0 text-xs font-extrabold uppercase tracking-[0.16em]"
                 style={{ color: toneVars.accent }}
               >
                 {eyebrow}
@@ -113,7 +113,7 @@ export const ArticleQuote: React.FC<{
           <img src={avatarSrc} alt="" className="h-full w-full object-cover" />
         </div>
         <span
-          className="text-xs font-bold uppercase tracking-wider"
+          className="text-sm font-bold uppercase tracking-wider"
           style={{ color: 'var(--blog-text-light)' }}
         >
           {by ?? label}
@@ -187,7 +187,7 @@ export const ArticleTable: React.FC<{
                 return (
                   <div key={column.key} className="grid gap-1">
                     <dt
-                      className="text-[0.66rem] font-extrabold uppercase tracking-[0.11em]"
+                      className="text-xs font-extrabold uppercase tracking-[0.11em]"
                       style={{ color: toneVars?.accent ?? 'var(--blog-text-light)' }}
                     >
                       {column.label}
@@ -213,7 +213,7 @@ export const ArticleTable: React.FC<{
               {columns.map(column => (
                 <th
                   key={column.key}
-                  className="px-4 py-3 text-xs font-extrabold uppercase tracking-[0.11em]"
+                  className="px-4 py-3 text-sm font-extrabold uppercase tracking-[0.11em]"
                   style={{
                     color: column.tone ? getToneVars(column.tone).accent : 'var(--blog-text-light)',
                     textAlign: column.align ?? 'left',

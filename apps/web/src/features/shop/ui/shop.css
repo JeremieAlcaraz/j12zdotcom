@@ -318,7 +318,7 @@ body:has(.shop-pastel-page) {
   margin: 0;
   padding-block: 0.618em;     /* φ⁻¹ */
   padding-inline: 1em;        /* φ⁰  — ratio inline/block = φ */
-  font-size: 0.764rem;        /* φ⁻¹ × 1.236 ≈ 0.764, taille harmonieuse */
+  font-size: 0.875rem;        /* label utile lisible, 14px minimum */
   font-weight: 700;
   color: var(--ds-primary);
   text-transform: uppercase;
@@ -409,7 +409,7 @@ body:has(.shop-pastel-page) {
   border-radius: calc(infinity * 1px);
   background-color: color-mix(in srgb, var(--ds-secondary) 15%, transparent);
   color: var(--ds-secondary-content);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -425,6 +425,7 @@ body:has(.shop-pastel-page) {
   justify-content: center;
   align-items: center;
   gap: 0.5ch;
+  min-height: 2.75rem;
   padding: 0.618em 1em;       /* φ⁻¹ / φ⁰ — ratio φ */
   border: 1px solid transparent;
   border-radius: calc(infinity * 1px);

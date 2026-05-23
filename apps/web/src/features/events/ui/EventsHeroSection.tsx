@@ -36,10 +36,10 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
 
   return (
     <section
-      className="pt-12 pb-12 relative overflow-visible"
+      className="relative overflow-visible pt-10 pb-8 md:pt-12 md:pb-10"
       style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex items-end justify-between relative z-10 gap-8">
+      <div className="relative z-10 mx-auto mb-6 flex max-w-7xl items-end justify-between gap-8 px-4 sm:px-6 lg:px-8">
         <div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -69,7 +69,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           </div>
         </div>
 
-        <a href="/events/calendar" className="hidden md:flex items-center gap-2 font-medium transition-colors cursor-pointer group" style={{ color: 'var(--ds-primary)' }}>
+        <a href="/events/calendar" className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 font-semibold transition-colors group md:flex" style={{ color: 'var(--ds-primary)' }}>
           <span>Tout voir</span>
           <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
         </a>
@@ -84,7 +84,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
         >
           <div className="relative flex flex-col items-center">
             <HandDrawnArrow className="w-24 h-12 -scale-y-100 -rotate-12" style={{ color: 'var(--card-text-muted)' }} />
-            <span className="text-xs font-handwriting mt-2 whitespace-nowrap" style={{ color: 'var(--card-text-muted)' }}>
+            <span className="mt-2 whitespace-nowrap font-handwriting text-sm font-semibold" style={{ color: 'var(--card-text-muted)' }}>
               Scrollez pour explorer
             </span>
           </div>
@@ -92,7 +92,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
 
         <div
           ref={scrollRef}
-          className="flex overflow-x-auto gap-6 pb-12 pt-4 snap-x snap-mandatory no-scrollbar"
+          className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-10 pt-2"
           style={{ paddingLeft: 'max(1rem, calc((100vw - 80rem) / 2 + 2rem))', paddingRight: '1rem' }}
         >
           {upcomingEvents.map((event, index) => (

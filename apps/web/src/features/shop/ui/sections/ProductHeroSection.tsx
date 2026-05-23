@@ -66,7 +66,7 @@ export const ProductHeroSection = ({
         >
           <div>
             <div
-              className="mb-4 inline-block rounded-full px-3 py-1 text-xs font-bold tracking-widest uppercase"
+              className="mb-4 inline-flex min-h-11 items-center rounded-full px-4 py-1.5 text-sm font-bold tracking-widest uppercase"
               style={{ backgroundColor: 'var(--shop-surface-2)', color: 'var(--shop-text-muted)' }}
             >
               {typeLabel}
@@ -80,7 +80,7 @@ export const ProductHeroSection = ({
           <div className="text-4xl font-medium" style={{ color: 'var(--shop-text-primary)' }}>{product.price}</div>
 
           <div
-            className="mt-12 hidden animate-bounce items-center gap-2 text-xs font-medium tracking-widest uppercase md:flex"
+            className="mt-12 hidden animate-bounce items-center gap-2 text-sm font-semibold tracking-widest uppercase md:flex"
             style={{ color: 'var(--shop-text-subtle)' }}
           >
             <div

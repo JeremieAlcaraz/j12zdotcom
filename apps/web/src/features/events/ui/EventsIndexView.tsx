@@ -19,8 +19,8 @@ export default function EventsIndexView({ upcomingEvents, pastEvents }: EventsIn
   return (
     <div className="min-h-screen bg-pastel-bg pb-20 overflow-x-hidden">
       {/* Hero / Upcoming Section */}
-      <section className="pt-12 pb-12 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex items-end justify-between relative z-10">
+      <section className="relative overflow-hidden pt-10 pb-8 md:pt-12 md:pb-10">
+        <div className="relative z-10 mx-auto mb-6 flex max-w-7xl items-end justify-between px-4 sm:px-6 lg:px-8">
           <div>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -37,7 +37,7 @@ export default function EventsIndexView({ upcomingEvents, pastEvents }: EventsIn
             </p>
           </div>
 
-          <a href="/events/calendar" className="hidden md:flex items-center gap-2 text-purple-600 font-medium hover:text-purple-700 transition-colors cursor-pointer group">
+          <a href="/events/calendar" className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 font-semibold text-purple-600 transition-colors hover:text-purple-700 group md:flex">
             <span>Tout voir</span>
             <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </a>
@@ -52,7 +52,7 @@ export default function EventsIndexView({ upcomingEvents, pastEvents }: EventsIn
           >
             <div className="relative flex flex-col items-center">
               <HandDrawnArrow className="w-24 h-12 text-gray-400 -scale-y-100 -rotate-12" />
-              <span className="text-xs font-handwriting text-gray-400 mt-2 whitespace-nowrap">
+              <span className="mt-2 whitespace-nowrap font-handwriting text-sm font-semibold text-gray-500">
                 Scrollez pour explorer
               </span>
             </div>
@@ -60,7 +60,7 @@ export default function EventsIndexView({ upcomingEvents, pastEvents }: EventsIn
 
           <div
             ref={scrollRef}
-            className="flex overflow-x-auto gap-6 px-4 sm:px-6 lg:px-8 pb-12 pt-4 snap-x snap-mandatory no-scrollbar"
+            className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-10 pt-2 sm:px-6 lg:px-8"
           >
             {upcomingEvents.map((event, index) => (
               <motion.div
