@@ -123,7 +123,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
 
       {/* ── Hero ──────────────────────────────────────────── */}
       <section className="pt-16 pb-20 px-8 md:px-16 max-w-5xl mx-auto flex flex-col items-center text-center dc-fade-up">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-md text-xs font-medium mb-12 shadow-sm" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 70%, transparent)', border: '1px solid var(--blog-card-border)', color: 'var(--blog-text-muted)' }}>
+        <div className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold shadow-sm backdrop-blur-md" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 70%, transparent)', border: '1px solid var(--blog-card-border)', color: 'var(--blog-text)' }}>
           <Heart size={13} style={{ color: 'var(--blog-salmon)' }} />
           <span>Pensé avec douceur</span>
         </div>
@@ -151,7 +151,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
           >
             {/* Texte */}
             <div className="flex-1 order-2 lg:order-1 space-y-7">
-              <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--blog-sky)' }}>
+              <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-widest" style={{ color: 'var(--blog-sky)' }}>
                 <span>À la une</span>
                 <span className="w-8 h-px inline-block" style={{ backgroundColor: 'var(--blog-sky-border)' }} />
                 <span style={{ color: 'var(--blog-text-light)' }}>{featured.category}</span>
@@ -199,7 +199,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
             <button
               key={cat}
               onClick={() => handleFilter(cat)}
-              className="px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap"
+              className="min-h-11 rounded-full px-5 py-2 text-sm font-semibold whitespace-nowrap transition-all duration-300"
               style={activeFilter === cat
                 ? { backgroundColor: 'var(--blog-text)', color: 'var(--blog-card-bg)' }
                 : { color: 'var(--blog-text-muted)' }}
@@ -239,7 +239,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/4 transition-colors duration-500" />
                   <div className="absolute top-5 left-5">
-                    <span className="px-3.5 py-1.5 rounded-full backdrop-blur-md text-[0.65rem] font-bold tracking-widest uppercase shadow-sm" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 90%, transparent)', color: 'var(--blog-text)' }}>
+                    <span className="rounded-full px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase shadow-sm backdrop-blur-md" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 92%, transparent)', color: 'var(--blog-text)' }}>
                       {article.category}
                     </span>
                   </div>
@@ -247,7 +247,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
 
                 {/* Texte */}
                 <div className="px-1">
-                  <div className="flex items-center gap-2.5 text-xs mb-2.5 font-medium uppercase tracking-wider" style={{ color: 'var(--blog-text-light)' }}>
+                  <div className="mb-2.5 flex items-center gap-2.5 text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--blog-text-muted)' }}>
                     <span>{article.date}</span>
                     <span className="w-1 h-1 rounded-full inline-block" style={{ backgroundColor: 'var(--blog-card-border)' }} />
                     <span>{article.time}</span>
@@ -256,7 +256,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
                     <h3 className="blog-listing-title font-serif text-2xl leading-snug transition-colors duration-300" style={{ color: 'var(--blog-text)' }}>
                       {article.title}
                     </h3>
-                    <div className="blog-listing-arrow flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full mb-1" style={{ backgroundColor: 'var(--blog-salmon-bg)' }}>
+                    <div className="blog-listing-arrow mb-1 flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: 'var(--blog-salmon-bg)' }}>
                       <ArrowRight size={15} style={{ color: 'var(--blog-salmon)' }} />
                     </div>
                   </div>
@@ -298,7 +298,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
       </div>
 
       {/* ── Footer doux ─────────────────────────────────── */}
-      <footer className="text-center mt-16 pb-8 text-xs tracking-widest uppercase" style={{ color: 'var(--blog-text-light)' }}>
+      <footer className="mt-16 pb-8 text-center text-sm font-semibold tracking-widest uppercase" style={{ color: 'var(--blog-text-muted)' }}>
         Fait avec soin · <span style={{ color: 'var(--blog-salmon)' }}>Jérémie Alcaraz</span>
       </footer>
     </div>

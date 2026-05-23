@@ -59,7 +59,7 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
           />
           {category && !isPast && (
             <div
-              className="absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm"
+              className="absolute top-4 right-4 rounded-full px-3 py-1.5 text-sm font-bold uppercase tracking-wider shadow-sm backdrop-blur-sm"
               style={{ backgroundColor: 'var(--event-card-bg)', color: 'var(--ds-text)' }}
             >
               {category}
@@ -73,10 +73,10 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
 
         <div className="flex h-full min-h-0 flex-col p-6">
           <div
-            className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider"
+            className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider"
             style={{ color: 'var(--ds-primary)' }}
           >
-            <Calendar className="h-3 w-3" />
+            <Calendar className="h-4 w-4" />
             <span>{formatEventDate(eventDate)}</span>
           </div>
 
@@ -107,7 +107,7 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
 
               {!isPast && (
                 <div
-                  className="flex h-8 w-8 items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:opacity-100"
+                  className="flex h-11 w-11 items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:opacity-100"
                   style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary)' }}
                 >
                   <ArrowRight className="h-4 w-4" />
