@@ -58,7 +58,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
         </div>
 
         <div className="hidden md:flex flex-1 justify-center">
-          <div style={{ transform: 'translateY(20%) translateX(-62%) scale(1.7)' }}>
+          <div style={{ transform: 'translateY(calc(20% - 60px)) translateX(-62%) scale(1.7)' }}>
             <motion.img
               src={GodzillaLazyMode}
               alt="Godzilla lazy mode"
