@@ -109,19 +109,12 @@ export const formationNotionConfig: ProductPageConfig = {
       id: 'testimonials_main',
       type: 'testimonials',
       content: {
-        title: 'Ils ont arrêté de se battre contre leur organisation',
-        source: { mode: 'manual' },
-        items: [
-          {
-            quote:
-              "J'ai enfin arrêté de me battre contre mon système d'organisation. J'ai un Notion qui me ressemble, tout en douceur. C'est un soulagement quotidien.",
-            author: 'Camille',
-            role: 'Créatrice indépendante',
-            rating: 5,
-            offerTypes: ['formation'],
-            offerSlugs: ['formation-notion'],
-          },
-        ],
+        title: 'Avis clients',
+        source: {
+          mode: 'autoByProduct',
+          limit: 6,
+          fallbackToOfferType: true,
+        },
       },
     },
     {
