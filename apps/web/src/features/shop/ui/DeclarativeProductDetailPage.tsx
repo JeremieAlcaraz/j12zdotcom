@@ -780,6 +780,13 @@ const editorialStyles = `
 }
 
 .formation-editorial-kicker--muted { color: var(--fe-text-muted); }
+.formation-editorial-before-after .formation-editorial-kicker {
+  margin-bottom: 1.65rem;
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  font-weight: 850;
+  letter-spacing: .08em;
+  line-height: 1.35;
+}
 .formation-editorial-list { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
 .formation-editorial-list li { display: flex; gap: 1rem; color: var(--fe-text-muted); line-height: 1.72; }
 .formation-editorial-list p { margin: 0; }
@@ -1118,7 +1125,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
         <section id={section.id} className="formation-editorial-band formation-editorial-band--sand">
           <div className="formation-editorial-container formation-editorial-before-after">
             <div>
-              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">Avant</h2>
+              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">Avant : ça chauffe dans Notion</h2>
               <ul className="formation-editorial-list">
                 {section.content.items.map(item => (
                   <li key={item.before}><span className="formation-editorial-dot" aria-hidden="true" /><p>{item.before}</p></li>
@@ -1126,7 +1133,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
               </ul>
             </div>
             <div>
-              <h2 className="formation-editorial-kicker">L'approche douce</h2>
+              <h2 className="formation-editorial-kicker">Après : ça respire enfin</h2>
               <ul className="formation-editorial-list">
                 {section.content.items.map(item => (
                   <li key={item.after}><CheckCircle2 className="formation-editorial-check" aria-hidden="true" /><p>{item.after}</p></li>
