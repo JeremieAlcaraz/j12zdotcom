@@ -1108,7 +1108,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
                   <img src={heroMedia.src} alt={heroMedia.alt} width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" />
                   <figcaption>
                     <strong>Accompagné par Jérémie</strong>
-                    <span>Une méthode calme pour construire un espace Notion simple, utile et durable.</span>
+                    <span>Formateur &amp; Ambassadeur Notion · Une méthode calme pour construire un espace Notion simple, utile et durable.</span>
                   </figcaption>
                 </figure>
               )}
