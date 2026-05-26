@@ -138,6 +138,8 @@ const testimonialItemSchema = z.object({
   role: z.string().optional(),
   rating: z.number().int().min(1).max(5).default(5),
   photo: z.string().optional(),
+  sourceLabel: z.string().optional(),
+  sourceUrl: z.url().optional(),
   offerTypes: z.array(z.enum(['formation', 'coaching', 'ateliers'])).min(1),
   offerSlugs: z.array(z.string().min(1)).optional(),
 })

@@ -1,5 +1,11 @@
 export const shopComponentsRegistry = [
   {
+    component: 'EditorialClientReview',
+    role: 'Carte avis client éditoriale et sourcée pour les pages shop déclaratives.',
+    source: './EditorialClientReview',
+    type: 'editorial',
+  },
+  {
     component: 'ProductCard',
     role: 'Carte produit de listing shop avec labels, tags et CTA accessibles pour explorer les offres.',
     source: './ProductCard',
