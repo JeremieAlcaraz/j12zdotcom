@@ -31,6 +31,38 @@ export {
 export type { User, CreateUserInput, UpdateUserInput, UserRepository } from "./user"
 export { makeUserService, type UserService, type UserServiceDeps, UserCreateSchema, UserUpdateSchema } from "./user"
 
+// Public profile domain
+export type {
+  CreatePublicUserProfileInput,
+  PublicProfileBadge,
+  PublicProfileSocialLink,
+  PublicProfileSocialLinkType,
+  PublicProfileVisibility,
+  PublicUserProfile,
+  PublicUserProfileDto,
+  PublicUserProfileRepository,
+  UpdatePublicUserProfileInput,
+} from "./public-profile"
+export {
+  CreatePublicUserProfileSchema,
+  DEFAULT_PUBLIC_PROFILE_VISIBILITY,
+  PUBLIC_PROFILE_NAME_MAX_LENGTH,
+  PUBLIC_PROFILE_NAME_MIN_LENGTH,
+  PUBLIC_PROFILE_RESERVED_NAMES,
+  PUBLIC_PROFILE_SOCIAL_LINKS_MAX,
+  PublicProfileBadgeSchema,
+  PublicProfileNameSchema,
+  PublicProfileSocialLinkSchema,
+  PublicProfileSocialLinkTypeSchema,
+  PublicProfileVisibilitySchema,
+  PublicUserProfileSchema,
+  UpdatePublicUserProfileSchema,
+  isReservedPublicProfileName,
+  makeDefaultPublicProfileVisibility,
+  normalizePublicProfileName,
+  toPublicUserProfileDto,
+} from "./public-profile"
+
 // Offer domain (canonical commerce naming)
 export type { Offer, OfferKind, UpsertOfferInput, CreateOfferInput, UpdateOfferInput, OfferRepository } from "./offer"
 export {
