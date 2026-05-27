@@ -1,0 +1,101 @@
+import { z } from "zod"
+
+import {
+  DEFAULT_PUBLIC_PROFILE_VISIBILITY,
+  PUBLIC_PROFILE_NAME_MAX_LENGTH,
+  PUBLIC_PROFILE_NAME_MIN_LENGTH,
+  PUBLIC_PROFILE_SOCIAL_LINKS_MAX,
+  isReservedPublicProfileName,
+  normalizePublicProfileName,
+} from "./public-profile.rules"
+
+const httpsUrlSchema = z.url().refine(
+  value => value.startsWith("https://") || value.startsWith("http://"),
+  "URL must start with http:// or https://"
+)
+
+export const PublicProfileNameSchema = z
+  .string()
+  .trim()
+  .min(PUBLIC_PROFILE_NAME_MIN_LENGTH, "Profile name too short")
+  .max(PUBLIC_PROFILE_NAME_MAX_LENGTH, "Profile name too long")
+  .transform(normalizePublicProfileName)
+  .pipe(
+    z
+      .string()
+      .min(PUBLIC_PROFILE_NAME_MIN_LENGTH, "Profile name too short")
+      .max(PUBLIC_PROFILE_NAME_MAX_LENGTH, "Profile name too long")
+      .regex(
+        /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])$/,
+        "Profile name must contain only lowercase letters, numbers and hyphens"
+      )
+      .refine(value => !isReservedPublicProfileName(value), "Profile name is reserved")
+  )
+
+export const PublicProfileSocialLinkTypeSchema = z.enum([
+  "website",
+  "linkedin",
+  "instagram",
+  "youtube",
+  "github",
+  "x",
+  "other",
+])
+
+export const PublicProfileSocialLinkSchema = z.object({
+  type: PublicProfileSocialLinkTypeSchema,
+  label: z.string().trim().min(1, "Label is required").max(60, "Label too long"),
+  url: httpsUrlSchema,
+})
+
+export const PublicProfileVisibilitySchema = z.object({
+  showBadges: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showBadges),
+  showCommunitySince: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showCommunitySince),
+  showPublicEvents: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showPublicEvents),
+  showTestimonials: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showTestimonials),
+  showGamificationSummary: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showGamificationSummary),
+})
+
+export const PublicProfileBadgeSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1).max(80),
+  description: z.string().min(1).max(240),
+  icon: z.string().min(1).optional(),
+  earnedAt: z.date().optional(),
+})
+
+export const PublicUserProfileSchema = z.object({
+  id: z.string().min(1),
+  userId: z.string().min(1),
+  profileName: PublicProfileNameSchema,
+  displayName: z.string().trim().min(1, "Display name is required").max(100, "Display name too long"),
+  avatarUrl: httpsUrlSchema.nullable().optional(),
+  headline: z.string().trim().max(120, "Headline too long").nullable().optional(),
+  bio: z.string().trim().max(500, "Bio too long").nullable().optional(),
+  isPublic: z.boolean().default(false),
+  socialLinks: z.array(PublicProfileSocialLinkSchema).max(PUBLIC_PROFILE_SOCIAL_LINKS_MAX).default([]),
+  visibility: PublicProfileVisibilitySchema.default(DEFAULT_PUBLIC_PROFILE_VISIBILITY),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+
+export const CreatePublicUserProfileSchema = PublicUserProfileSchema.omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+}).extend({
+  isPublic: z.boolean().default(false),
+  socialLinks: z.array(PublicProfileSocialLinkSchema).max(PUBLIC_PROFILE_SOCIAL_LINKS_MAX).default([]),
+  visibility: PublicProfileVisibilitySchema.partial().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY),
+})
+
+export const UpdatePublicUserProfileSchema = z.object({
+  profileName: PublicProfileNameSchema.optional(),
+  displayName: z.string().trim().min(1, "Display name is required").max(100, "Display name too long").optional(),
+  avatarUrl: httpsUrlSchema.nullable().optional(),
+  headline: z.string().trim().max(120, "Headline too long").nullable().optional(),
+  bio: z.string().trim().max(500, "Bio too long").nullable().optional(),
+  isPublic: z.boolean().optional(),
+  socialLinks: z.array(PublicProfileSocialLinkSchema).max(PUBLIC_PROFILE_SOCIAL_LINKS_MAX).optional(),
+  visibility: PublicProfileVisibilitySchema.partial().optional(),
+})

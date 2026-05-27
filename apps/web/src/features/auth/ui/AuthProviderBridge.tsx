@@ -19,6 +19,7 @@ export default function AuthProviderBridge({
   basePath = '/auth',
   redirectTo = '/',
   socialProviders = defaultSocialProviders,
+  navigate,
 }: AuthProviderBridgeProps) {
   const hooks = {
     useSession: () => {
@@ -54,11 +55,12 @@ export default function AuthProviderBridge({
       redirectTo={redirectTo}
       viewPaths={webAuthViewPaths}
       hooks={hooks}
+      navigate={navigate}
       avatar={true}
       deleteUser={true}
       social={{ providers: socialProviders }}
       credentials={{ forgotPassword: true }}
-      signUp={{ fields: ['name'] }}
+      signUp={{ fields: [] }}
     >
       {children}
     </AuthUIProvider>
