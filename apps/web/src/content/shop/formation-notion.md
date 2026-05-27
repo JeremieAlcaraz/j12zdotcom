@@ -2,7 +2,7 @@
 title: Formation Notion
 description: Une formation pour maitriser Notion et construire un systeme fiable.
 type: service
-price: 600
+price: 1000
 priceType: from
 currency: €
 isNew: false
