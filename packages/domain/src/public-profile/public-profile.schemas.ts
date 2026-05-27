@@ -48,13 +48,23 @@ export const PublicProfileSocialLinkSchema = z.object({
   url: httpsUrlSchema,
 })
 
+const publicProfileVisibilityShape = {
+  showBadges: z.boolean(),
+  showCommunitySince: z.boolean(),
+  showPublicEvents: z.boolean(),
+  showTestimonials: z.boolean(),
+  showGamificationSummary: z.boolean(),
+}
+
 export const PublicProfileVisibilitySchema = z.object({
-  showBadges: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showBadges),
-  showCommunitySince: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showCommunitySince),
-  showPublicEvents: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showPublicEvents),
-  showTestimonials: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showTestimonials),
-  showGamificationSummary: z.boolean().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showGamificationSummary),
+  showBadges: publicProfileVisibilityShape.showBadges.default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showBadges),
+  showCommunitySince: publicProfileVisibilityShape.showCommunitySince.default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showCommunitySince),
+  showPublicEvents: publicProfileVisibilityShape.showPublicEvents.default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showPublicEvents),
+  showTestimonials: publicProfileVisibilityShape.showTestimonials.default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showTestimonials),
+  showGamificationSummary: publicProfileVisibilityShape.showGamificationSummary.default(DEFAULT_PUBLIC_PROFILE_VISIBILITY.showGamificationSummary),
 })
+
+export const UpdatePublicProfileVisibilitySchema = z.object(publicProfileVisibilityShape).partial()
 
 export const PublicProfileBadgeSchema = z.object({
   id: z.string().min(1),
@@ -97,5 +107,5 @@ export const UpdatePublicUserProfileSchema = z.object({
   bio: z.string().trim().max(500, "Bio too long").nullable().optional(),
   isPublic: z.boolean().optional(),
   socialLinks: z.array(PublicProfileSocialLinkSchema).max(PUBLIC_PROFILE_SOCIAL_LINKS_MAX).optional(),
-  visibility: PublicProfileVisibilitySchema.partial().optional(),
+  visibility: UpdatePublicProfileVisibilitySchema.optional(),
 })

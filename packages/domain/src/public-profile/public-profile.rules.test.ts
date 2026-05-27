@@ -84,6 +84,12 @@ describe("public profile update schema", () => {
       bio: "Nouvelle bio",
     })
   })
+
+  it("keeps nested visibility patches partial too", () => {
+    expect(UpdatePublicUserProfileSchema.parse({ visibility: { showBadges: true } })).toEqual({
+      visibility: { showBadges: true },
+    })
+  })
 })
 
 describe("public profile DTO", () => {

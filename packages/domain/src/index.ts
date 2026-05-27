@@ -56,6 +56,7 @@ export {
   PublicProfileSocialLinkTypeSchema,
   PublicProfileVisibilitySchema,
   PublicUserProfileSchema,
+  UpdatePublicProfileVisibilitySchema,
   UpdatePublicUserProfileSchema,
   isReservedPublicProfileName,
   makeDefaultPublicProfileVisibility,

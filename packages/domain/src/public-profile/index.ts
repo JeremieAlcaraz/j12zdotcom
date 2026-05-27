@@ -28,5 +28,6 @@ export {
   PublicProfileSocialLinkTypeSchema,
   PublicProfileVisibilitySchema,
   PublicUserProfileSchema,
+  UpdatePublicProfileVisibilitySchema,
   UpdatePublicUserProfileSchema,
 } from "./public-profile.schemas"
