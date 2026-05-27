@@ -30,4 +30,5 @@ export interface AuthProviderBridgeProps {
   basePath?: string
   redirectTo?: string
   socialProviders?: SocialProvider[]
+  navigate?: (href: string) => void
 }

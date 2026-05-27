@@ -1,8 +1,10 @@
 import { AuthView } from '@daveyplate/better-auth-ui'
+import { useState } from 'react'
 
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
+import WelcomeModal from './WelcomeModal'
 import { authViewLocalization } from './auth-ui.localization'
 import { authViewClassNames } from './auth-ui.theme'
 import type { AuthEntryViewProps } from './auth-ui.types'
@@ -22,6 +24,19 @@ export default function SignUpView({
   fallback,
   withProvider = true,
 }: AuthEntryViewProps) {
+  const [welcomeModalOpen, setWelcomeModalOpen] = useState(false)
+  const [afterWelcomeRedirectTo, setAfterWelcomeRedirectTo] = useState(redirectTo)
+
+  const handleSignupNavigate = (href: string) => {
+    setAfterWelcomeRedirectTo(href)
+    setWelcomeModalOpen(true)
+  }
+
+  const handleWelcomeComplete = () => {
+    setWelcomeModalOpen(false)
+    window.location.href = afterWelcomeRedirectTo
+  }
+
   const content = (
     <AuthUiErrorBoundary
       fallback={
@@ -37,14 +52,17 @@ export default function SignUpView({
         )
       }
     >
-      <AuthView
-        className={className ?? 'mx-auto w-full max-w-[44rem]'}
-        classNames={signUpAuthViewClassNames}
-        localization={authViewLocalization}
-        view="SIGN_UP"
-        redirectTo={redirectTo}
-        socialLayout="horizontal"
-      />
+      <>
+        <AuthView
+          className={className ?? 'mx-auto w-full max-w-[44rem]'}
+          classNames={signUpAuthViewClassNames}
+          localization={authViewLocalization}
+          view="SIGN_UP"
+          redirectTo={redirectTo}
+          socialLayout="horizontal"
+        />
+        <WelcomeModal isOpen={welcomeModalOpen} onComplete={handleWelcomeComplete} />
+      </>
     </AuthUiErrorBoundary>
   )
 
@@ -52,5 +70,9 @@ export default function SignUpView({
     return content
   }
 
-  return <AuthProviderBridge redirectTo={redirectTo}>{content}</AuthProviderBridge>
+  return (
+    <AuthProviderBridge redirectTo={redirectTo} navigate={handleSignupNavigate}>
+      {content}
+    </AuthProviderBridge>
+  )
 }
