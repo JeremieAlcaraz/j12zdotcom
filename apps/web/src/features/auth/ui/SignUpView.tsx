@@ -1,5 +1,6 @@
 import { AuthView } from '@daveyplate/better-auth-ui'
 import { useState } from 'react'
+import { authClient } from '@/lib/auth-client'
 
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
@@ -8,6 +9,7 @@ import WelcomeModal from './welcome/WelcomeModal'
 import { authViewLocalization } from './auth-ui.localization'
 import { authViewClassNames } from './auth-ui.theme'
 import type { AuthEntryViewProps } from './auth-ui.types'
+import type { WelcomeSettings } from './welcome/welcome-modal.types'
 
 const isWelcomePreviewEnabled = () =>
   import.meta.env.DEV &&
@@ -39,7 +41,20 @@ export default function SignUpView({
     setWelcomeModalOpen(true)
   }
 
-  const handleWelcomeComplete = () => {
+  const handleWelcomeComplete = async ({ nickname }: WelcomeSettings) => {
+    const trimmedNickname = nickname.trim()
+
+    if (!welcomePreviewMode && trimmedNickname.length > 0) {
+      const maybeUpdateUser = (authClient as unknown as {
+        updateUser?: (data: { name: string }) => Promise<{ error?: unknown }>
+      }).updateUser
+
+      if (maybeUpdateUser) {
+        const result = await maybeUpdateUser({ name: trimmedNickname })
+        if (result?.error) throw new Error('welcome_name_update_failed')
+      }
+    }
+
     setWelcomeModalOpen(false)
 
     if (welcomePreviewMode) {
@@ -47,7 +62,7 @@ export default function SignUpView({
       return
     }
 
-    window.location.href = afterWelcomeRedirectTo
+    window.location.href = afterWelcomeRedirectTo === '/' ? '/events' : afterWelcomeRedirectTo
   }
 
   const content = (

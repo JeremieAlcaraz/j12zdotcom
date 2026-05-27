@@ -1,31 +1,16 @@
 import { AnimatePresence, motion } from 'motion/react'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Compass,
-  Heart,
-  Sparkles,
-  Sunset,
-  User,
-  Volume2,
-  VolumeX,
-} from 'lucide-react'
+import { ArrowRight, Gift, Ticket, User, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useState, type CSSProperties } from 'react'
 
 import { playChime, playPop } from './welcome-modal.audio'
-import { AVATARS, INTENTIONS, SVG_CLOUD, SVG_HEART, SVG_STAR, THEMES } from './welcome-modal.data'
-import type { FloatingShape, WelcomeElementsType, WelcomeModalProps, WelcomeTheme } from './welcome-modal.types'
+import { LOVE_COINS_GUIDE_HREF, SVG_HEART, TODOUX_TICKET_FREE_IMAGE, WELCOME_THEME_VARS } from './welcome-modal.data'
+import type { FloatingShape, WelcomeModalProps } from './welcome-modal.types'
 
 export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) {
   const [step, setStep] = useState(1)
   const [nickname, setNickname] = useState('')
-  const [avatar, setAvatar] = useState('🧸')
-  const [themeId, setThemeId] = useState<WelcomeTheme>('marshmallow')
-  const [elementsType, setElementsType] = useState<WelcomeElementsType>('hearts')
-  const [intention, setIntention] = useState<string>(INTENTIONS[1])
-  const [customIntention, setCustomIntention] = useState('')
   const [audioEnabled, setAudioEnabled] = useState(true)
+  const [isCompleting, setIsCompleting] = useState(false)
   const [modalShapes, setModalShapes] = useState<FloatingShape[]>([])
 
   useEffect(() => {
@@ -40,36 +25,30 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
       rotation: Math.random() * 360,
     }))
     setModalShapes(list)
-  }, [elementsType])
+  }, [])
 
   if (!isOpen) return null
 
-  const activeTheme = THEMES[themeId]
-  const welcomeThemeStyle = activeTheme.vars as CSSProperties
+  const welcomeThemeStyle = WELCOME_THEME_VARS as CSSProperties
+  const displayNickname = nickname.trim() || 'Ami doux'
 
   const handleNextStep = () => {
-    if (step < 3) {
-      if (audioEnabled) playChime(440 + step * 100, 554.37 + step * 100, 0.6)
-      setStep(step + 1)
-      return
+    if (step === 1) {
+      if (audioEnabled) playChime(440, 554.37, 0.6)
+      setStep(2)
     }
-
-    if (audioEnabled) playChime(523.25, 659.25, 1.2)
-    onComplete({
-      nickname: nickname.trim() || 'Ami Doux',
-      avatar,
-      theme: themeId,
-      intention: customIntention.trim() || intention,
-      elementsType,
-      audioEnabled,
-    })
   }
 
-  const handlePrevStep = () => {
-    if (step > 1) {
-      if (audioEnabled) playPop()
-      setStep(step - 1)
-    }
+  const handleComplete = async () => {
+    setIsCompleting(true)
+    if (audioEnabled) playChime(523.25, 659.25, 1.2)
+
+    await onComplete({
+      nickname: displayNickname,
+      audioEnabled,
+    })
+
+    setIsCompleting(false)
   }
 
   const renderBackgroundShape = (shape: FloatingShape) => {
@@ -84,54 +63,16 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
       opacity: shape.opacity,
     }
 
-    if (elementsType === 'hearts') {
-      return (
-        <svg
-          key={shape.id}
-          className="pointer-events-none absolute transition-colors duration-1000"
-          style={animationStyle}
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d={SVG_HEART} />
-        </svg>
-      )
-    }
-
-    if (elementsType === 'stars') {
-      return (
-        <svg
-          key={shape.id}
-          className="pointer-events-none absolute transition-colors duration-1000"
-          style={animationStyle}
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d={SVG_STAR} />
-        </svg>
-      )
-    }
-
-    if (elementsType === 'clouds') {
-      return (
-        <svg
-          key={shape.id}
-          className="pointer-events-none absolute transition-colors duration-1000"
-          style={animationStyle}
-          viewBox="0 0 24 24"
-          fill="currentColor"
-        >
-          <path d={SVG_CLOUD} />
-        </svg>
-      )
-    }
-
     return (
-      <div
+      <svg
         key={shape.id}
-        className="pointer-events-none absolute rounded-full border border-current transition-colors duration-1000"
-        style={{ ...animationStyle, backgroundColor: 'rgba(255,255,255,0.05)' }}
-      />
+        className="pointer-events-none absolute transition-colors duration-1000"
+        style={animationStyle}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d={SVG_HEART} />
+      </svg>
     )
   }
 
@@ -143,18 +84,12 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
           0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
           50% { transform: translateY(-20px) rotate(10deg) scale(1.05); }
         }
-        @keyframes welcome-modal-float-medium {
-          0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-          50% { transform: translateY(-15px) rotate(-8deg) scale(1.03); }
-        }
         @keyframes welcome-modal-pulse-gentle {
           0%, 100% { transform: scale(1); opacity: 0.9; }
           50% { transform: scale(1.04); opacity: 1; }
         }
         .welcome-modal-font { font-family: 'Quicksand', sans-serif; }
         .welcome-modal-display-font { font-family: 'Fredoka', 'Quicksand', sans-serif; }
-        .welcome-modal-animate-float-slow { animation: welcome-modal-float-slow 8s ease-in-out infinite; }
-        .welcome-modal-animate-float-medium { animation: welcome-modal-float-medium 6s ease-in-out infinite; }
         .welcome-modal-animate-pulse-gentle { animation: welcome-modal-pulse-gentle 3s ease-in-out infinite; }
         .welcome-modal-surface {
           background: color-mix(in srgb, var(--ds-bg) 86%, white 14%);
@@ -194,9 +129,7 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
         id="welcome-modal-container"
         style={welcomeThemeStyle}
       >
-        <div
-          className="pointer-events-none absolute inset-0 overflow-hidden text-[var(--welcome-shape)] select-none transition-colors duration-1000"
-        >
+        <div className="pointer-events-none absolute inset-0 overflow-hidden text-[var(--welcome-shape)] select-none transition-colors duration-1000">
           {modalShapes.map(renderBackgroundShape)}
         </div>
 
@@ -222,7 +155,7 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
           </button>
 
           <div className="mb-8 mt-1 flex justify-center gap-2">
-            {[1, 2, 3].map(num => (
+            {[1, 2].map(num => (
               <div
                 key={num}
                 className={`h-2 rounded-full bg-current transition-all duration-500 ${
@@ -246,53 +179,25 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
                   <User className="size-10" />
                 </div>
 
-                <h2 className="welcome-modal-display-font mb-3 text-3xl font-bold tracking-tight md:text-4xl">Coucou toi 🧸</h2>
+                <h2 className="welcome-modal-display-font mb-3 text-3xl font-bold tracking-tight md:text-4xl">
+                  Ton petit nom ici ✨
+                </h2>
                 <p className="welcome-modal-muted mx-auto mb-8 max-w-md text-base">
-                  Entre dans un monde de calme. Pour commencer ce voyage doux, comment aimerais-tu que je
-                  t&apos;appelle ?
+                  Choisis le surnom que les autres verront sur ton profil.
                 </p>
 
                 <div className="w-full max-w-sm space-y-6">
-                  <div className="relative">
-                    <input
-                      type="text"
-                      placeholder="Ton joli prénom ou surnom..."
-                      value={nickname}
-                      onChange={event => setNickname(event.target.value)}
-                      maxLength={18}
-                      id="nickname-input-field"
-                      className={`welcome-modal-focus w-full rounded-2xl border-2 px-6 py-4 text-center text-lg font-medium outline-none transition-all placeholder-current/40 ${
-                        nickname ? 'welcome-modal-selected' : 'welcome-modal-control'
-                      }`}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="mb-3 block text-xs font-semibold uppercase tracking-wider opacity-60">
-                      Choisis ta petite icône de douceur :
-                    </label>
-                    <div className="grid grid-cols-5 gap-2 px-1">
-                      {AVATARS.map(av => (
-                        <button
-                          key={av.char}
-                          type="button"
-                          onClick={() => {
-                            setAvatar(av.char)
-                            if (audioEnabled) playPop()
-                          }}
-                          id={`avatar-selector-${av.label}`}
-                          className={`welcome-modal-focus rounded-2xl p-3 text-2xl transition-all duration-300 hover:scale-110 ${
-                            avatar === av.char
-                              ? 'welcome-modal-selected scale-110 border-2'
-                              : 'welcome-modal-control border opacity-60 hover:opacity-100'
-                          }`}
-                          title={av.label}
-                        >
-                          {av.char}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                  <input
+                    type="text"
+                    placeholder="Ton surnom"
+                    value={nickname}
+                    onChange={event => setNickname(event.target.value)}
+                    maxLength={18}
+                    id="nickname-input-field"
+                    className={`welcome-modal-focus w-full rounded-2xl border-2 px-6 py-4 text-center text-lg font-medium outline-none transition-all placeholder-current/40 ${
+                      nickname ? 'welcome-modal-selected' : 'welcome-modal-control'
+                    }`}
+                  />
                 </div>
               </motion.div>
             )}
@@ -306,175 +211,60 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
                 transition={{ duration: 0.4 }}
                 className="flex flex-col items-center"
               >
-                <div className="welcome-modal-animate-float-medium welcome-modal-icon-soft mb-4 inline-flex rounded-3xl p-4">
-                  <Sunset className="size-10" />
+                <div className="mb-5 flex w-full justify-center">
+                  <img
+                    src={TODOUX_TICKET_FREE_IMAGE}
+                    alt="Todoux tient un ticket rose offert"
+                    className="h-auto w-full max-w-[15rem] drop-shadow-[0_18px_34px_color-mix(in_srgb,var(--welcome-accent)_24%,transparent)] md:max-w-[17rem]"
+                    loading="eager"
+                  />
                 </div>
 
-                <h2 className="welcome-modal-display-font mb-3 text-3xl font-bold tracking-tight md:text-4xl">Crée ton cocon parfait</h2>
-                <p className="welcome-modal-muted mx-auto mb-8 max-w-md text-base">
-                  Quelle couleur pastel et quels motifs de fond apaisent le plus ton esprit en ce moment ?
-                </p>
-
-                <div className="w-full max-w-md space-y-6">
-                  <div>
-                    <span className="mb-3 block text-xs font-semibold uppercase tracking-wider opacity-60">
-                      Teinte de l&apos;ambiance :
-                    </span>
-                    <div className="flex flex-wrap justify-center gap-3">
-                      {Object.values(THEMES).map(theme => (
-                        <button
-                          key={theme.id}
-                          onClick={() => {
-                            setThemeId(theme.id)
-                            if (audioEnabled) playChime(400, 500, 0.4)
-                          }}
-                          id={`theme-btn-${theme.id}`}
-                          className={`welcome-modal-focus flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 active:scale-95 ${
-                            themeId === theme.id
-                              ? 'welcome-modal-selected scale-105'
-                              : 'welcome-modal-control opacity-70 hover:opacity-100'
-                          }`}
-                          type="button"
-                        >
-                          <span className="size-3.5 rounded-full bg-[var(--welcome-accent)]" style={theme.vars} />
-                          {theme.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <span className="mb-3 block text-xs font-semibold uppercase tracking-wider opacity-60">
-                      Motifs flottants animés en arrière-plan :
-                    </span>
-                    <div className="grid grid-cols-4 gap-2">
-                      {[
-                        { id: 'hearts', label: 'Cœurs ❤️', icon: Heart },
-                        { id: 'stars', label: 'Étoiles ✨', icon: Sparkles },
-                        { id: 'clouds', label: 'Nuages ☁️', icon: Compass },
-                        { id: 'bubbles', label: 'Bulles 🫧', icon: Sunset },
-                      ].map(item => (
-                        <button
-                          key={item.id}
-                          onClick={() => {
-                            setElementsType(item.id as WelcomeElementsType)
-                            if (audioEnabled) playPop()
-                          }}
-                          id={`elements-type-btn-${item.id}`}
-                          className={`welcome-modal-focus flex flex-col items-center justify-center rounded-2xl p-3 transition-all duration-300 ${
-                            elementsType === item.id
-                              ? 'welcome-modal-selected scale-105 border-2'
-                              : 'welcome-modal-control border opacity-60 hover:opacity-100'
-                          }`}
-                          type="button"
-                        >
-                          <item.icon className="mb-1 size-5 text-current" />
-                          <span className="text-xs font-medium">{item.label.split(' ')[0]}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {step === 3 && (
-              <motion.div
-                key="step3"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.4 }}
-                className="flex flex-col items-center"
-              >
-                <div className="welcome-modal-animate-float-slow welcome-modal-icon-soft mb-4 inline-flex rounded-3xl p-4">
-                  <Sparkles className="size-10" />
+                <div className="welcome-modal-icon-soft mb-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold uppercase tracking-[0.12em]">
+                  <Ticket className="size-4" />
+                  Ticket rose offert
                 </div>
 
                 <h2 className="welcome-modal-display-font mb-3 text-3xl font-bold tracking-tight md:text-4xl">
-                  Une petite affirmation rituelle
+                  Todoux t’a gardé un ticket rose 🎟️
                 </h2>
-                <p className="welcome-modal-muted mx-auto mb-6 max-w-md text-base">
-                  Ancre ton esprit avec une intention réconfortante pour cette session calme. Quelle phrase te
-                  parle le plus ?
+                <p className="welcome-modal-muted mx-auto mb-5 max-w-md text-base">
+                  {displayNickname}, tu as reçu un ticket rose pour participer gratuitement à un événement de la communauté.
                 </p>
-
-                <div className="w-full max-w-lg space-y-4">
-                  <div className="flex max-h-[190px] flex-col gap-2 overflow-y-auto pr-2">
-                    {INTENTIONS.map((preset, idx) => (
-                      <button
-                        key={preset}
-                        onClick={() => {
-                          setIntention(preset)
-                          setCustomIntention('')
-                          if (audioEnabled) playPop()
-                        }}
-                        id={`intention-preset-btn-${idx}`}
-                        className={`welcome-modal-focus rounded-xl border px-4 py-3 text-left text-sm transition-all duration-300 ${
-                          intention === preset && !customIntention
-                            ? 'welcome-modal-selected font-medium'
-                            : 'welcome-modal-control opacity-75 hover:opacity-100'
-                        }`}
-                        type="button"
-                      >
-                        {preset}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="relative">
-                    <span className="mb-2 block text-xs font-semibold uppercase tracking-wider opacity-60">
-                      Ou écris ta propre intention personnalisée :
-                    </span>
-                    <input
-                      type="text"
-                      placeholder="Ex: Être tranquille et respirer doucement..."
-                      value={customIntention}
-                      onChange={event => setCustomIntention(event.target.value)}
-                      maxLength={80}
-                      id="custom-intention-input"
-                      className="welcome-modal-focus welcome-modal-control w-full rounded-xl border-2 border-dashed px-4 py-3 text-sm text-current outline-none transition-colors placeholder-current/40 focus:bg-[color-mix(in_srgb,var(--ds-bg)_88%,white_12%)]"
-                    />
-                  </div>
-                </div>
+                <a
+                  href={LOVE_COINS_GUIDE_HREF}
+                  className="welcome-modal-focus inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold underline-offset-4 hover:underline"
+                >
+                  <Gift className="size-4" />
+                  En savoir plus sur les tickets
+                </a>
               </motion.div>
             )}
           </AnimatePresence>
 
-          <div className="mt-10 flex items-center justify-between gap-4 border-t border-current/10 pt-6">
-            <button
-              onClick={handlePrevStep}
-              disabled={step === 1}
-              id="modal-prev-btn"
-              className={`flex select-none items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold transition-all ${
-                step === 1
-                  ? 'pointer-events-none opacity-0'
-                  : 'welcome-modal-control welcome-modal-focus cursor-pointer hover:scale-105 active:scale-95'
-              }`}
-              type="button"
-            >
-              <ArrowLeft className="size-4" />
-              Retour
-            </button>
-
-            <button
-              onClick={handleNextStep}
-              id="modal-next-btn"
-              className="welcome-modal-primary welcome-modal-focus flex cursor-pointer select-none items-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold transition-all hover:scale-105 active:scale-95"
-              type="button"
-            >
-              {step === 3 ? (
-                <>
-                  Commencer
-                  <Check className="size-4" />
-                </>
-              ) : (
-                <>
-                  Continuer
-                  <ArrowRight className="size-4" />
-                </>
-              )}
-            </button>
+          <div className="mt-10 flex items-center justify-end gap-4 border-t border-current/10 pt-6">
+            {step === 1 ? (
+              <button
+                onClick={handleNextStep}
+                id="modal-next-btn"
+                className="welcome-modal-primary welcome-modal-focus flex cursor-pointer select-none items-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold transition-all hover:scale-105 active:scale-95"
+                type="button"
+              >
+                Continuer
+                <ArrowRight className="size-4" />
+              </button>
+            ) : (
+              <button
+                onClick={handleComplete}
+                id="modal-next-btn"
+                className="welcome-modal-primary welcome-modal-focus flex cursor-pointer select-none items-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold transition-all hover:scale-105 active:scale-95 disabled:cursor-wait disabled:opacity-70"
+                disabled={isCompleting}
+                type="button"
+              >
+                Voir les prochains événements
+                <ArrowRight className="size-4" />
+              </button>
+            )}
           </div>
         </div>
       </motion.div>
