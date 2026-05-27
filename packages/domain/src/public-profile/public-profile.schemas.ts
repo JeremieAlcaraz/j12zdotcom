@@ -89,6 +89,13 @@ export const CreatePublicUserProfileSchema = PublicUserProfileSchema.omit({
   visibility: PublicProfileVisibilitySchema.partial().default(DEFAULT_PUBLIC_PROFILE_VISIBILITY),
 })
 
-export const UpdatePublicUserProfileSchema = CreatePublicUserProfileSchema.omit({
-  userId: true,
-}).partial()
+export const UpdatePublicUserProfileSchema = z.object({
+  profileName: PublicProfileNameSchema.optional(),
+  displayName: z.string().trim().min(1, "Display name is required").max(100, "Display name too long").optional(),
+  avatarUrl: httpsUrlSchema.nullable().optional(),
+  headline: z.string().trim().max(120, "Headline too long").nullable().optional(),
+  bio: z.string().trim().max(500, "Bio too long").nullable().optional(),
+  isPublic: z.boolean().optional(),
+  socialLinks: z.array(PublicProfileSocialLinkSchema).max(PUBLIC_PROFILE_SOCIAL_LINKS_MAX).optional(),
+  visibility: PublicProfileVisibilitySchema.partial().optional(),
+})

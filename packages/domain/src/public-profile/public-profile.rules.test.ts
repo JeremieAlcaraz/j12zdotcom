@@ -4,6 +4,7 @@ import {
   CreatePublicUserProfileSchema,
   PublicProfileNameSchema,
   PublicProfileVisibilitySchema,
+  UpdatePublicUserProfileSchema,
   normalizePublicProfileName,
   toPublicUserProfileDto,
 } from "./index"
@@ -69,6 +70,18 @@ describe("public profile privacy defaults", () => {
       showPublicEvents: false,
       showTestimonials: false,
       showGamificationSummary: false,
+    })
+  })
+})
+
+describe("public profile update schema", () => {
+  it("does not apply creation defaults to empty patches", () => {
+    expect(UpdatePublicUserProfileSchema.parse({})).toEqual({})
+  })
+
+  it("only returns the fields explicitly provided by the patch", () => {
+    expect(UpdatePublicUserProfileSchema.parse({ bio: "Nouvelle bio" })).toEqual({
+      bio: "Nouvelle bio",
     })
   })
 })
