@@ -4,10 +4,15 @@ import { useState } from 'react'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
-import WelcomeModal from './WelcomeModal'
+import WelcomeModal from './welcome/WelcomeModal'
 import { authViewLocalization } from './auth-ui.localization'
 import { authViewClassNames } from './auth-ui.theme'
 import type { AuthEntryViewProps } from './auth-ui.types'
+
+const isWelcomePreviewEnabled = () =>
+  import.meta.env.DEV &&
+  typeof window !== 'undefined' &&
+  new URL(window.location.href).searchParams.get('welcomePreview') === '1'
 
 const signUpAuthViewClassNames = {
   ...authViewClassNames,
@@ -24,16 +29,24 @@ export default function SignUpView({
   fallback,
   withProvider = true,
 }: AuthEntryViewProps) {
-  const [welcomeModalOpen, setWelcomeModalOpen] = useState(false)
+  const [welcomePreviewMode, setWelcomePreviewMode] = useState(isWelcomePreviewEnabled)
+  const [welcomeModalOpen, setWelcomeModalOpen] = useState(isWelcomePreviewEnabled)
   const [afterWelcomeRedirectTo, setAfterWelcomeRedirectTo] = useState(redirectTo)
 
   const handleSignupNavigate = (href: string) => {
+    setWelcomePreviewMode(false)
     setAfterWelcomeRedirectTo(href)
     setWelcomeModalOpen(true)
   }
 
   const handleWelcomeComplete = () => {
     setWelcomeModalOpen(false)
+
+    if (welcomePreviewMode) {
+      setWelcomePreviewMode(false)
+      return
+    }
+
     window.location.href = afterWelcomeRedirectTo
   }
 
