@@ -1,5 +1,6 @@
 import type {
   PublicProfileBadge,
+  PublicProfileBadgeDto,
   PublicProfileVisibility,
   PublicUserProfile,
   PublicUserProfileDto,
@@ -61,6 +62,16 @@ export function makeDefaultPublicProfileVisibility(
   return { ...DEFAULT_PUBLIC_PROFILE_VISIBILITY, ...patch }
 }
 
+export function toPublicProfileBadgeDto(badge: PublicProfileBadge): PublicProfileBadgeDto {
+  return {
+    id: badge.id,
+    label: badge.label,
+    description: badge.description,
+    icon: badge.icon,
+    earnedAt: badge.earnedAt?.toISOString(),
+  }
+}
+
 export function toPublicUserProfileDto(input: {
   profile: PublicUserProfile
   badges?: PublicProfileBadge[]
@@ -76,7 +87,7 @@ export function toPublicUserProfileDto(input: {
     headline: profile.headline,
     bio: profile.bio,
     socialLinks: profile.socialLinks,
-    badges: profile.visibility.showBadges ? input.badges ?? [] : undefined,
+    badges: profile.visibility.showBadges ? (input.badges ?? []).map(toPublicProfileBadgeDto) : undefined,
     communitySince: profile.visibility.showCommunitySince
       ? profile.createdAt.toISOString()
       : undefined,

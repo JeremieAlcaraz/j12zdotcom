@@ -36,6 +36,10 @@ export type PublicProfileBadge = {
   earnedAt?: Date
 }
 
+export type PublicProfileBadgeDto = Omit<PublicProfileBadge, "earnedAt"> & {
+  earnedAt?: string
+}
+
 export type PublicUserProfile = {
   id: string
   userId: string
@@ -58,7 +62,7 @@ export type PublicUserProfileDto = {
   headline?: string | null
   bio?: string | null
   socialLinks: PublicProfileSocialLink[]
-  badges?: PublicProfileBadge[]
+  badges?: PublicProfileBadgeDto[]
   communitySince?: string
 }
 

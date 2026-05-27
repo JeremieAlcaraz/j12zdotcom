@@ -103,7 +103,12 @@ describe("public profile DTO", () => {
         ...baseProfile,
         visibility: { ...baseProfile.visibility, showBadges: true },
       },
-      badges: [{ id: "profile-completed", label: "Profil complété", description: "Bio et avatar ajoutés." }],
+      badges: [{
+        id: "profile-completed",
+        label: "Profil complété",
+        description: "Bio et avatar ajoutés.",
+        earnedAt: new Date("2026-05-27T12:00:00.000Z"),
+      }],
     })
 
     expect(dto).toEqual({
@@ -113,7 +118,13 @@ describe("public profile DTO", () => {
       headline: "J'organise mes idées avec douceur",
       bio: "Un petit profil public pour la communauté.",
       socialLinks: [{ type: "website", label: "Site", url: "https://example.com" }],
-      badges: [{ id: "profile-completed", label: "Profil complété", description: "Bio et avatar ajoutés." }],
+      badges: [{
+        id: "profile-completed",
+        label: "Profil complété",
+        description: "Bio et avatar ajoutés.",
+        icon: undefined,
+        earnedAt: "2026-05-27T12:00:00.000Z",
+      }],
       communitySince: undefined,
     })
     expect("userId" in (dto ?? {})).toBe(false)

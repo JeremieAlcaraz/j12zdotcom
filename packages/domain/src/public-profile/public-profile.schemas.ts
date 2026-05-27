@@ -74,6 +74,12 @@ export const PublicProfileBadgeSchema = z.object({
   earnedAt: z.date().optional(),
 })
 
+export const PublicProfileBadgeDtoSchema = PublicProfileBadgeSchema.omit({
+  earnedAt: true,
+}).extend({
+  earnedAt: z.iso.datetime().optional(),
+})
+
 export const PublicUserProfileSchema = z.object({
   id: z.string().min(1),
   userId: z.string().min(1),
