@@ -6,6 +6,7 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { CalScriptBooker } from './CalScriptBooker'
+import { EditorialClientReview } from './EditorialClientReview'
 import { EditorialVerticalStepper } from './EditorialVerticalStepper'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
@@ -613,8 +614,7 @@ const editorialStyles = `
   font-size: 1.125rem;
 }
 
-.formation-editorial-page--formation-notion-v2 .formation-editorial-kicker,
-.formation-editorial-page--formation-notion-v2 .formation-editorial-testimonial p {
+.formation-editorial-page--formation-notion-v2 .formation-editorial-kicker {
   font-size: .95rem;
 }
 
@@ -780,6 +780,13 @@ const editorialStyles = `
 }
 
 .formation-editorial-kicker--muted { color: var(--fe-text-muted); }
+.formation-editorial-before-after .formation-editorial-kicker {
+  margin-bottom: 1.65rem;
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  font-weight: 850;
+  letter-spacing: .08em;
+  line-height: 1.35;
+}
 .formation-editorial-list { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
 .formation-editorial-list li { display: flex; gap: 1rem; color: var(--fe-text-muted); line-height: 1.72; }
 .formation-editorial-list p { margin: 0; }
@@ -883,9 +890,113 @@ const editorialStyles = `
 }
 
 .formation-editorial-testimonial { padding: 6rem 0; text-align: center; }
-.formation-editorial-quote-mark { margin-bottom: 1.5rem; color: color-mix(in srgb, var(--ds-primary) 28%, var(--ds-text)); font-family: var(--font-family-heading, 'Playfair Display', ui-serif, Georgia, serif); font-size: 3rem; line-height: 1; }
-.formation-editorial-testimonial blockquote { max-width: 56rem; margin: 0 auto 2rem; font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.4; }
-.formation-editorial-testimonial p { margin: 0; color: var(--fe-text-muted); font-size: .8rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
+.formation-editorial-container--reviews { width: min(100%, 76rem); }
+.formation-editorial-section-heading--review { margin-bottom: 2.25rem; }
+.formation-editorial-section-heading--review h2 { max-width: min(100%, 42rem); margin-inline: auto; }
+.formation-editorial-review-grid {
+  display: grid;
+  gap: 1.2rem;
+  align-items: stretch;
+}
+.formation-editorial-review-grid--count-1 { max-width: 44rem; margin: 0 auto; }
+.formation-editorial-review-grid--count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.formation-editorial-review-grid--count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.formation-editorial-review-card {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--fe-border) 76%, transparent);
+  border-radius: calc(var(--fe-radius-card) + .15rem);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fe-surface) 96%, transparent), color-mix(in srgb, var(--fe-sand) 34%, var(--fe-surface)));
+  padding: clamp(1.45rem, 3vw, 2rem);
+  text-align: left;
+  box-shadow: 0 20px 58px -50px color-mix(in srgb, var(--fe-text) 36%, transparent);
+}
+.formation-editorial-review-card__header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.35rem;
+}
+.formation-editorial-review-card__avatar {
+  width: 4.75rem;
+  height: 4.75rem;
+  border: 6px solid color-mix(in srgb, var(--fe-surface) 92%, var(--fe-sand));
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 16px 32px -24px color-mix(in srgb, var(--fe-text) 48%, transparent);
+}
+.formation-editorial-review-card__source-row {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: .55rem .85rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.formation-editorial-review-card__source {
+  display: inline-flex;
+  min-height: 2.2rem;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 22%, transparent);
+  border-radius: var(--fe-radius-pill);
+  background: color-mix(in srgb, var(--ds-primary) 6%, var(--fe-surface));
+  padding: .42rem .75rem;
+  color: color-mix(in srgb, var(--ds-primary) 76%, var(--fe-text));
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.formation-editorial-review-card__link {
+  display: inline-flex;
+  min-height: 2.2rem;
+  align-items: center;
+  gap: .36rem;
+  border-radius: var(--fe-radius-pill);
+  color: color-mix(in srgb, var(--fe-text) 70%, transparent);
+  font-size: .9rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.formation-editorial-review-card__link:hover { color: var(--fe-text); text-decoration: underline; text-underline-offset: .22em; }
+.formation-editorial-review-card__link svg { width: .95rem; height: .95rem; }
+.formation-editorial-review-card blockquote {
+  margin: 0;
+  color: color-mix(in srgb, var(--fe-text) 92%, transparent);
+  font-family: var(--font-family-sans, 'Nunito', ui-sans-serif, system-ui, sans-serif);
+  font-size: clamp(1.02rem, 1.35vw, 1.16rem);
+  font-weight: 520;
+  letter-spacing: -0.012em;
+  line-height: 1.72;
+}
+.formation-editorial-review-grid--count-1 .formation-editorial-review-card { text-align: center; }
+.formation-editorial-review-grid--count-1 .formation-editorial-review-card__header { justify-content: center; }
+.formation-editorial-review-grid--count-1 .formation-editorial-review-card__source-row { justify-content: center; }
+.formation-editorial-review-grid--count-1 .formation-editorial-review-card blockquote { max-width: 35rem; margin: 0 auto; font-size: clamp(1.1rem, 1.8vw, 1.35rem); }
+.formation-editorial-review-card blockquote p { margin: 0; }
+.formation-editorial-review-card footer {
+  display: grid;
+  gap: .3rem;
+  margin-top: auto;
+  padding-top: 1.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--fe-border) 62%, transparent);
+}
+.formation-editorial-review-card footer strong {
+  color: var(--fe-text);
+  font-size: 1rem;
+  font-weight: 850;
+}
+.formation-editorial-review-card footer span {
+  color: color-mix(in srgb, var(--fe-text) 70%, transparent);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+@media (max-width: 56rem) {
+  .formation-editorial-section-heading--review h2 { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .formation-editorial-review-grid--count-2,
+  .formation-editorial-review-grid--count-3 { grid-template-columns: 1fr; }
+}
 
 .formation-editorial-calendar { display: grid; gap: 2rem; align-items: start; }
 .formation-editorial-calendar h2 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.18; }
@@ -997,7 +1108,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
                   <img src={heroMedia.src} alt={heroMedia.alt} width="1122" height="1402" loading="eager" decoding="async" fetchPriority="high" />
                   <figcaption>
                     <strong>Accompagné par Jérémie</strong>
-                    <span>Une méthode calme pour construire un espace Notion simple, utile et durable.</span>
+                    <span>Formateur &amp; Ambassadeur Notion · Une méthode calme pour construire un espace Notion simple, utile et durable.</span>
                   </figcaption>
                 </figure>
               )}
@@ -1014,7 +1125,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
         <section id={section.id} className="formation-editorial-band formation-editorial-band--sand">
           <div className="formation-editorial-container formation-editorial-before-after">
             <div>
-              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">Avant</h2>
+              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">Avant : ça chauffe dans Notion</h2>
               <ul className="formation-editorial-list">
                 {section.content.items.map(item => (
                   <li key={item.before}><span className="formation-editorial-dot" aria-hidden="true" /><p>{item.before}</p></li>
@@ -1022,7 +1133,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
               </ul>
             </div>
             <div>
-              <h2 className="formation-editorial-kicker">L'approche douce</h2>
+              <h2 className="formation-editorial-kicker">Après : ça respire enfin</h2>
               <ul className="formation-editorial-list">
                 {section.content.items.map(item => (
                   <li key={item.after}><CheckCircle2 className="formation-editorial-check" aria-hidden="true" /><p>{item.after}</p></li>
@@ -1111,14 +1222,26 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
 
   if (section.type === 'testimonials') {
     if (section.content.source.mode === 'manual' && section.content.items?.length) {
-      const item = section.content.items[0]
+      const items = section.content.items
+      const reviewCount = Math.min(items.length, 3)
       return (
         <RevealWrapper key={section.id} delay={delay}>
           <section id={section.id} className="formation-editorial-testimonial">
-            <div className="formation-editorial-container">
-              <div className="formation-editorial-quote-mark" aria-hidden="true">&quot;</div>
-              <blockquote>{item.quote}</blockquote>
-              <p>— {item.author}{item.role ? `, ${item.role}` : ''}</p>
+            <div className="formation-editorial-container formation-editorial-container--reviews">
+              <div className="formation-editorial-section-heading formation-editorial-section-heading--review"><h2>{section.content.title}</h2></div>
+              <div className={`formation-editorial-review-grid formation-editorial-review-grid--count-${reviewCount}`}>
+                {items.slice(0, 3).map(item => (
+                  <EditorialClientReview
+                    key={`${item.author}-${item.sourceUrl ?? item.quote}`}
+                    quote={item.quote}
+                    author={item.author}
+                    role={item.role}
+                    photo={item.photo}
+                    sourceLabel={item.sourceLabel}
+                    sourceUrl={item.sourceUrl}
+                  />
+                ))}
+              </div>
             </div>
           </section>
         </RevealWrapper>
