@@ -11,4 +11,10 @@ export const publicProfileComponentsRegistry = [
     source: "./PublicProfileState",
     type: "public-page-state",
   },
+  {
+    component: "PublicProfileSettingsCard",
+    role: "Carte de paramètres permettant de créer, modifier, publier ou dépublier son profil public opt-in.",
+    source: "./PublicProfileSettingsCard",
+    type: "settings-card",
+  },
 ] as const

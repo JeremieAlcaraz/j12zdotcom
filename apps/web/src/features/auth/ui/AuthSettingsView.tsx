@@ -11,6 +11,7 @@ import AuthUiFallback from './AuthUiFallback'
 import { authViewLocalization } from './auth-ui.localization'
 import { authSettingsCardsClassNames } from './auth-ui.theme'
 import { useWallet, WalletSummary } from '@features/gamification'
+import { PublicProfileSettingsCard } from '@features/public-profile'
 import { authClient } from '@/lib/auth-client'
 import { buildAuthAvatarSeed, buildAuthAvatarUrl, optimizeAvatarForUpload, resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthSettingsViewProps } from './auth-ui.types'
@@ -321,6 +322,8 @@ export default function AuthSettingsView({
             </section>
 
             <aside className="space-y-4 lg:col-span-4 xl:col-span-1">
+              <PublicProfileSettingsCard defaultDisplayName={profile?.name} />
+
               <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Wallet</h3>
                 <WalletSummary
