@@ -26,6 +26,22 @@ const JOIN_HOVER_MESSAGES = [
 function randomJoinHoverMessage() {
   return JOIN_HOVER_MESSAGES[Math.floor(Math.random() * JOIN_HOVER_MESSAGES.length)]
 };
+
+function buildEventSignupUrl(event: EventDetail): string {
+  const returnTo = `/events/${event.id}`
+  const params = new URLSearchParams({
+    redirect: returnTo,
+    welcomeIntent: 'eventParticipation',
+    eventSlug: event.id,
+    eventTitle: event.title,
+    eventDate: formatEventDate(event.eventDate),
+  })
+
+  if (event.image) params.set('eventImage', event.image.replace('.svg', '.4x3.svg'))
+  if (event.format) params.set('eventFormat', event.format)
+
+  return `/auth/signup?${params.toString()}`
+}
 import { AuthGateProvider, AuthRequiredAction } from '@features/auth'
 import { useWallet as useGamificationWallet } from '@features/gamification'
 import confetti from 'canvas-confetti';
@@ -274,6 +290,31 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     dispatchCatMessage("Cet événement a l'air super ! 🎉", 4000)
   }, []);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const welcomeEventJoin = params.get('welcomeEventJoin')
+    if (!welcomeEventJoin) return
+
+    if (welcomeEventJoin === 'registered' || welcomeEventJoin === 'already_registered') {
+      dispatchCatMessage("Yesss ! Ta participation est validée 🎉", 4000)
+      optimisticJoin()
+      setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
+    } else if (welcomeEventJoin === 'declined') {
+      dispatchCatMessage("Pas de pression, ton ticket reste au chaud 🎟️", 4000)
+    } else if (welcomeEventJoin === 'ticket_unavailable') {
+      dispatchCatMessage("Ton ticket n’est plus disponible, mais tu peux revoir l’événement 💜", 5000)
+    } else if (welcomeEventJoin === 'event_ended') {
+      dispatchCatMessage("Cet événement est déjà terminé, Todoux garde un œil sur les prochains 🐾", 5000)
+    } else if (welcomeEventJoin === 'error') {
+      dispatchCatMessage("Oups, la participation n’a pas pu être validée. Tu peux réessayer ici 💜", 5000)
+    }
+
+    params.delete('welcomeEventJoin')
+    const nextSearch = params.toString()
+    const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`
+    window.history.replaceState({}, '', nextUrl)
+  }, [optimisticJoin, refetchRegistrations]);
+
   const { wallet, isLoading: walletLoading } = useGamificationWallet()
   const hasTicket = wallet !== null && (wallet.freeBalance + wallet.paidBalance) > 0
 
@@ -282,6 +323,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     : (event.isPast ?? false)
 
   const relatedEvents = event.relatedEvents ?? [];
+  const eventSignupUrl = buildEventSignupUrl(event);
+  const eventReturnTo = `/events/${event.id}`;
 
   return (
     <div className="min-h-screen pb-20 bg-pastel-bg">
@@ -574,7 +617,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     ) : (
                       <AuthRequiredAction
                         reason="event_join"
-                        onUnauthenticated="modal"
+                        onUnauthenticated="redirect"
+                        redirectTo={eventReturnTo}
+                        unauthenticatedRedirectUrl={eventSignupUrl}
                         onAllowed={join}
                       >
                         {({ onClick, isPending }) => (
@@ -748,7 +793,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 ) : (
                   <AuthRequiredAction
                     reason="event_join"
-                    onUnauthenticated="modal"
+                    onUnauthenticated="redirect"
+                    redirectTo={eventReturnTo}
+                    unauthenticatedRedirectUrl={eventSignupUrl}
                     onAllowed={join}
                   >
                     {({ onClick, isPending }) => (

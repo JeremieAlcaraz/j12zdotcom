@@ -1,6 +1,7 @@
 export type {
   CreatePublicUserProfileInput,
   PublicProfileBadge,
+  PublicProfileBadgeDto,
   PublicProfileSocialLink,
   PublicProfileSocialLinkType,
   PublicProfileVisibility,
@@ -18,15 +19,18 @@ export {
   isReservedPublicProfileName,
   makeDefaultPublicProfileVisibility,
   normalizePublicProfileName,
+  toPublicProfileBadgeDto,
   toPublicUserProfileDto,
 } from "./public-profile.rules"
 export {
   CreatePublicUserProfileSchema,
+  PublicProfileBadgeDtoSchema,
   PublicProfileBadgeSchema,
   PublicProfileNameSchema,
   PublicProfileSocialLinkSchema,
   PublicProfileSocialLinkTypeSchema,
   PublicProfileVisibilitySchema,
   PublicUserProfileSchema,
+  UpdatePublicProfileVisibilitySchema,
   UpdatePublicUserProfileSchema,
 } from "./public-profile.schemas"

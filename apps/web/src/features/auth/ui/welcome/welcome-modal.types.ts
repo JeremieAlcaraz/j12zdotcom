@@ -1,27 +1,26 @@
-export type WelcomeTheme = 'marshmallow' | 'lavender' | 'peach' | 'mint' | 'honey'
-export type WelcomeElementsType = 'hearts' | 'clouds' | 'stars' | 'bubbles'
+export type WelcomeEventParticipationDecision = 'confirm' | 'decline'
+
+export interface WelcomeEventContext {
+  slug: string
+  title: string
+  dateLabel?: string
+  image?: string
+  format?: string
+  returnTo: string
+}
 
 export interface WelcomeSettings {
   nickname: string
-  avatar: string
-  theme: WelcomeTheme
-  intention: string
-  elementsType: WelcomeElementsType
+  avatarImage?: string
   audioEnabled: boolean
+  eventParticipationDecision?: WelcomeEventParticipationDecision
 }
 
 export interface WelcomeModalProps {
   isOpen: boolean
-  onComplete: (settings: WelcomeSettings) => void
-}
-
-export type WelcomeThemeVars = Record<`--welcome-${string}`, string>
-
-export interface ThemeConfig {
-  id: WelcomeTheme
-  name: string
-  label: string
-  vars: WelcomeThemeVars
+  initialAvatarUrl?: string
+  eventContext?: WelcomeEventContext | null
+  onComplete: (settings: WelcomeSettings) => void | Promise<void>
 }
 
 export type FloatingShape = {

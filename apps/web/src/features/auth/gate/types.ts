@@ -28,6 +28,7 @@ export interface AuthGateOptions {
   reason: AuthGateReason
   onUnauthenticated?: UnauthenticatedMode
   redirectTo?: string
+  unauthenticatedRedirectUrl?: string
   onBlocked?: (context: AuthGateContext) => void
   onAllowed?: (context: AuthGateContext) => void
 }

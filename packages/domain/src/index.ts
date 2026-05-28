@@ -35,6 +35,7 @@ export { makeUserService, type UserService, type UserServiceDeps, UserCreateSche
 export type {
   CreatePublicUserProfileInput,
   PublicProfileBadge,
+  PublicProfileBadgeDto,
   PublicProfileSocialLink,
   PublicProfileSocialLinkType,
   PublicProfileVisibility,
@@ -50,16 +51,19 @@ export {
   PUBLIC_PROFILE_NAME_MIN_LENGTH,
   PUBLIC_PROFILE_RESERVED_NAMES,
   PUBLIC_PROFILE_SOCIAL_LINKS_MAX,
+  PublicProfileBadgeDtoSchema,
   PublicProfileBadgeSchema,
   PublicProfileNameSchema,
   PublicProfileSocialLinkSchema,
   PublicProfileSocialLinkTypeSchema,
   PublicProfileVisibilitySchema,
   PublicUserProfileSchema,
+  UpdatePublicProfileVisibilitySchema,
   UpdatePublicUserProfileSchema,
   isReservedPublicProfileName,
   makeDefaultPublicProfileVisibility,
   normalizePublicProfileName,
+  toPublicProfileBadgeDto,
   toPublicUserProfileDto,
 } from "./public-profile"
 

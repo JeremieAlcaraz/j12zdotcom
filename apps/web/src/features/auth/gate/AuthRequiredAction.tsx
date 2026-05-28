@@ -20,6 +20,7 @@ export default function AuthRequiredAction({
   onUnauthenticated,
   reason,
   redirectTo,
+  unauthenticatedRedirectUrl,
 }: AuthRequiredActionProps) {
   const { run } = useAuthGate()
   const [isPending, setIsPending] = useState(false)
@@ -36,12 +37,13 @@ export default function AuthRequiredAction({
           onBlocked,
           onUnauthenticated,
           redirectTo,
+          unauthenticatedRedirectUrl,
         })
       } finally {
         setIsPending(false)
       }
     },
-    [isPending, onAllowed, onBlocked, onUnauthenticated, reason, redirectTo, run]
+    [isPending, onAllowed, onBlocked, onUnauthenticated, reason, redirectTo, run, unauthenticatedRedirectUrl]
   )
 
   return <>{children({ isPending, onClick })}</>
