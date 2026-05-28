@@ -312,7 +312,7 @@
 }
 
 .public-profile-page:has(.soft-public-profile) {
-  min-height: calc(100vh - 4rem);
+  min-height: 100vh;
   overflow: clip;
   padding-block: 0;
   background: #faf9f6;
@@ -327,7 +327,7 @@
 .soft-public-profile {
   display: flex;
   width: 100%;
-  min-height: calc(100vh - 4rem);
+  min-height: 100vh;
   overflow: hidden;
   background: #faf9f6;
   color: #3d3d3d;
@@ -346,7 +346,7 @@
   top: 0;
   display: flex;
   width: min(100%, 28rem);
-  height: calc(100vh - 4rem);
+  height: 100vh;
   flex: 0 0 37%;
   flex-direction: column;
   align-items: center;
@@ -535,7 +535,8 @@
   padding: 1rem 0 1.25rem;
 }
 
-.soft-profile-socials a {
+.soft-profile-socials a,
+.soft-profile-socials__placeholder {
   display: grid;
   width: 2.75rem;
   aspect-ratio: 1;
@@ -557,6 +558,10 @@
   transform: translateY(-2px);
 }
 
+.soft-profile-socials__placeholder {
+  opacity: 0.72;
+}
+
 .soft-profile-socials svg {
   width: 1.2rem;
   height: 1.2rem;
@@ -567,7 +572,7 @@
   display: flex;
   min-width: 0;
   flex: 1 1 auto;
-  min-height: calc(100vh - 4rem);
+  min-height: 100vh;
   overflow-y: auto;
   background: rgba(250, 249, 246, 0.4);
   padding: clamp(2rem, 5vw, 5rem);

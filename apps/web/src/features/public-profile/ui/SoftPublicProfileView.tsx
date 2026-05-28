@@ -67,6 +67,8 @@ const SOCIAL_ICONS: Partial<Record<PublicProfileSocialLink["type"], LucideIcon>>
   other: Globe,
 }
 
+const FALLBACK_SOCIAL_ICONS = [BriefcaseBusiness, Code2, Globe, Images] as const
+
 function getInitials(displayName: string): string {
   return displayName
     .split(/\s+/)
@@ -145,7 +147,17 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
 }
 
 function SoftSocialLinks({ links }: { links: PublicProfileSocialLink[] }) {
-  if (links.length === 0) return null
+  if (links.length === 0) {
+    return (
+      <div className="soft-profile-socials" aria-label="Aucun lien public renseigné">
+        {FALLBACK_SOCIAL_ICONS.map((Icon, index) => (
+          <span key={index} className="soft-profile-socials__placeholder" aria-hidden="true">
+            <Icon />
+          </span>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <nav className="soft-profile-socials" aria-label="Liens publics">
