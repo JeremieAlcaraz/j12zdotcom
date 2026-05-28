@@ -21,6 +21,7 @@ import {
   Target,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
+import { motion } from "motion/react"
 import type { PublicProfileBadgeDto, PublicProfileSocialLink, PublicUserProfileDto } from "@jeremie/domain"
 
 type SoftPublicProfileViewProps = {
@@ -153,27 +154,22 @@ function getBadgeIconOffset(shape: SoftBadge["shape"]): string | undefined {
 function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
   const Icon = badge.icon
   return (
-    <li className="soft-profile-badge">
-      <div className={`soft-profile-badge__shape soft-profile-badge__shape--${badge.shape}`} aria-hidden="true">
-        <SoftBadgeShape badge={badge} />
-        <span
-          className="soft-profile-badge__icon-wrap"
-          style={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 1,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            pointerEvents: "none",
-            transform: getBadgeIconOffset(badge.shape),
-          }}
-        >
-          <Icon className="soft-profile-badge__icon" style={{ width: "1.05rem", height: "1.05rem" }} strokeWidth={1.5} />
-        </span>
+    <motion.li
+      whileHover={{ y: -3, scale: 1.05 }}
+      className="group flex cursor-default flex-col items-center justify-start rounded-2xl px-1 py-2 transition-colors hover:bg-[#fcfbf9]"
+    >
+      <div className="relative mb-2 flex h-12 w-12 items-center justify-center filter transition-all duration-300 group-hover:drop-shadow-md sm:h-14 sm:w-14">
+        <div className="absolute inset-0">
+          <SoftBadgeShape badge={badge} />
+        </div>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center" style={{ transform: getBadgeIconOffset(badge.shape) }}>
+          <Icon className="h-4 w-4 text-stone-700/80 transition-colors group-hover:text-stone-800 sm:h-[1.125rem] sm:w-[1.125rem]" strokeWidth={1.5} />
+        </div>
       </div>
-      <span>{badge.label}</span>
-    </li>
+      <span className="text-center text-[9px] font-bold uppercase leading-tight tracking-wider text-[#b5aead] transition-colors group-hover:text-[#4a634e] sm:text-[10px]">
+        {badge.label}
+      </span>
+    </motion.li>
   )
 }
 
@@ -182,9 +178,14 @@ function SoftSocialLinks({ links }: { links: PublicProfileSocialLink[] }) {
     return (
       <div className="soft-profile-socials" aria-label="Aucun lien public renseigné">
         {FALLBACK_SOCIAL_ICONS.map((Icon, index) => (
-          <span key={index} className="soft-profile-socials__placeholder" aria-hidden="true">
-            <Icon />
-          </span>
+          <motion.span
+            key={index}
+            whileHover={{ y: -2 }}
+            className="rounded-full border border-[#eeebe3] bg-white p-3 text-[#9b9287] shadow-sm transition-colors hover:text-[#4a634e]"
+            aria-hidden="true"
+          >
+            <Icon className="h-5 w-5" strokeWidth={1.5} />
+          </motion.span>
         ))}
       </div>
     )
@@ -195,10 +196,18 @@ function SoftSocialLinks({ links }: { links: PublicProfileSocialLink[] }) {
       {links.map(link => {
         const Icon = SOCIAL_ICONS[link.type] ?? Globe
         return (
-          <a key={`${link.type}-${link.url}`} href={link.url} target="_blank" rel="me noopener noreferrer" title={link.label}>
-            <Icon aria-hidden="true" />
+          <motion.a
+            key={`${link.type}-${link.url}`}
+            href={link.url}
+            target="_blank"
+            rel="me noopener noreferrer"
+            title={link.label}
+            whileHover={{ y: -2 }}
+            className="rounded-full border border-[#eeebe3] bg-white p-3 text-[#9b9287] shadow-sm transition-colors hover:text-[#4a634e]"
+          >
+            <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             <span className="sr-only">{link.label}</span>
-          </a>
+          </motion.a>
         )
       })}
     </nav>
