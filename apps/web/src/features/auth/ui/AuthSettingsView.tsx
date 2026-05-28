@@ -248,8 +248,8 @@ export default function AuthSettingsView({
     >
       <div ref={settingsRootRef} className={className ?? 'mx-auto w-full max-w-none'}>
         <AuthSignedIn withProvider={false}>
-          <div className="grid gap-5 xl:grid-cols-[1fr_22rem] xl:items-start">
-            <section className="rounded-2xl border border-transparent bg-transparent p-0 xl:col-start-1">
+          <div className="grid gap-5 xl:grid-cols-3 xl:items-start">
+            <section className="rounded-2xl border border-transparent bg-transparent p-0 xl:col-span-2 xl:col-start-1">
               <h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-base-content">Compte</h3>
 
               <div className="mb-3 rounded-2xl border border-base-content/10 bg-base-200/35 p-4 sm:p-5">
@@ -320,7 +320,7 @@ export default function AuthSettingsView({
               />
             </section>
 
-            <aside className="space-y-4 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+            <aside className="space-y-4 xl:col-span-1 xl:col-start-3 xl:row-span-2 xl:row-start-1">
               <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
                 <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Profil public</h3>
                 <p className="mt-2 text-sm font-medium leading-relaxed text-base-content/80">
@@ -379,7 +379,7 @@ export default function AuthSettingsView({
 
             </aside>
 
-            <section className="rounded-2xl border border-transparent bg-transparent p-0 xl:col-start-1">
+            <section className="rounded-2xl border border-transparent bg-transparent p-0 xl:col-span-2 xl:col-start-1">
               <h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-base-content">Sécurité</h3>
               <SecuritySettingsCards
                 classNames={securityCardClassNames}
