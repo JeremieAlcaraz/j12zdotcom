@@ -11,13 +11,13 @@ export type WalletSummaryProps = {
 function BalanceItem({ icon, label, value, compact = false }: { icon: string; label: string; value: number | string; compact?: boolean }) {
   return (
     <div className={compact
-      ? "flex min-w-0 items-center gap-2"
+      ? "flex min-w-0 items-center gap-3 rounded-2xl bg-base-200/45 px-3 py-3"
       : "flex min-w-0 items-center gap-2 rounded-2xl border border-base-content/10 bg-base-200/55 px-3 py-2"}
     >
-      <img src={icon} alt="" aria-hidden="true" className="h-5 w-5 shrink-0" />
+      <img src={icon} alt="" aria-hidden="true" className={compact ? "h-8 w-8 shrink-0" : "h-5 w-5 shrink-0"} />
       <div className="min-w-0">
-        <p className="truncate text-[11px] font-semibold text-base-content/75">{label}</p>
-        <p className="text-sm font-black tabular-nums text-base-content">{value}</p>
+        <p className={compact ? "truncate text-xs font-bold text-base-content/80" : "truncate text-[11px] font-semibold text-base-content/75"}>{label}</p>
+        <p className={compact ? "text-2xl font-black tabular-nums leading-none text-base-content" : "text-sm font-black tabular-nums text-base-content"}>{value}</p>
       </div>
     </div>
   )
