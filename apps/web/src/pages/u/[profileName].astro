@@ -31,7 +31,6 @@ const description = state.status === "found"
   image={state.status === "found" ? (state.profile.avatarUrl ?? siteConfig.metadata.image) : siteConfig.metadata.image}
   noindex={state.status !== "found"}
   contentWidth="raw"
-  siteChrome={false}
 >
   <section class="public-profile-page" aria-label="Profil public membre">
     {state.status === "found" ? (
