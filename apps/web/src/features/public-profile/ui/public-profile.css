@@ -296,3 +296,17 @@
     align-items: start;
   }
 }
+
+.public-profile-settings-shell {
+  max-width: 64rem;
+}
+
+.public-profile-editor-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .public-profile-editor-layout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+}

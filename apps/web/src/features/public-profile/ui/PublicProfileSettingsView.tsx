@@ -5,6 +5,7 @@ import AuthSignedOut from "@features/auth/ui/AuthSignedOut"
 import { authClient } from "@/lib/auth-client"
 import { useEffect, useState } from "react"
 import PublicProfileSettingsCard from "./PublicProfileSettingsCard"
+import "./public-profile.css"
 
 type SessionProfile = {
   name?: string
@@ -46,7 +47,7 @@ function PublicProfileSettingsContent() {
   const profile = useSessionProfile()
 
   return (
-    <div className="mx-auto grid w-full max-w-3xl gap-5">
+    <div className="public-profile-settings-shell mx-auto grid w-full gap-5">
       <header className="rounded-3xl border border-base-content/10 bg-base-100 p-5 shadow-sm shadow-base-content/5 sm:p-6">
         <p className="text-xs font-bold uppercase tracking-wide text-primary">Profil public</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-base-content sm:text-4xl">

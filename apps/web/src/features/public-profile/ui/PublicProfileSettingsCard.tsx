@@ -285,7 +285,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
         </span>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+      <div className="public-profile-editor-layout mt-5 grid gap-5 lg:items-start">
         <div className="min-w-0">
           <div className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm font-medium leading-relaxed text-base-content/85">
             Prépare ta page publique. Rien n’est publié sans ton accord.
