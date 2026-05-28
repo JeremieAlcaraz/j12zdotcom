@@ -321,13 +321,13 @@ export default function AuthSettingsView({
             </section>
 
             <aside className="space-y-4 lg:col-span-4 xl:col-span-1">
-              <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Profil public</h3>
-                <p className="mt-2 text-sm leading-relaxed text-base-content/65">
-                  Gère ta page publique dans un espace dédié, séparé des paramètres du compte.
+              <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
+                <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Profil public</h3>
+                <p className="mt-2 text-sm font-medium leading-relaxed text-base-content/80">
+                  Ta page publique se gère dans un espace dédié, séparé des réglages du compte.
                 </p>
                 <a className="btn mt-4 h-10 rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" href="/auth/profile">
-                  Modifier mon profil public
+                  Gérer mon profil public
                 </a>
               </section>
 

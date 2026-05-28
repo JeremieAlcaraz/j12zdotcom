@@ -47,13 +47,13 @@ function PublicProfileSettingsContent() {
 
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-5">
-      <header className="rounded-3xl border border-base-300/80 bg-base-100 p-5 sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-primary">Profil public</p>
+      <header className="rounded-3xl border border-base-content/10 bg-base-100 p-5 shadow-sm shadow-base-content/5 sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-wide text-primary">Profil public</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-base-content sm:text-4xl">
           Ton espace public, tranquillement.
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-base-content/65">
-          Prépare ce que les autres peuvent voir sur ta page publique. Rien n'est publié sans ton action explicite.
+        <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-base-content/80">
+          Prépare ta page publique. Rien n’est publié sans ton accord.
         </p>
       </header>
 
@@ -69,7 +69,7 @@ export default function PublicProfileSettingsView() {
         <PublicProfileSettingsContent />
       </AuthSignedIn>
       <AuthSignedOut withProvider={false}>
-        <div className="mx-auto max-w-xl rounded-2xl border border-base-300/80 bg-base-100 p-5 text-sm text-base-content/70">
+        <div className="mx-auto max-w-xl rounded-2xl border border-base-content/10 bg-base-100 p-5 text-sm text-base-content/80">
           Redirection vers la page de connexion...
         </div>
         <AuthRedirectToSignIn withProvider={false} />

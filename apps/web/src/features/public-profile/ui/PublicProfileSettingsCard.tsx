@@ -254,23 +254,26 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
   }
 
   return (
-    <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4" aria-labelledby="public-profile-settings-title">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <section className="rounded-3xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5 sm:p-5" aria-labelledby="public-profile-settings-title">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-base-content/10 pb-4">
         <div>
-          <h3 id="public-profile-settings-title" className="text-xs font-semibold uppercase tracking-wide text-base-content/60">
-            Profil public
+          <h3 id="public-profile-settings-title" className="text-sm font-black uppercase tracking-wide text-base-content">
+            Page publique
           </h3>
-          <p className="mt-1 text-sm text-base-content/65">
-            Choisis exactement ce qui devient visible sur ta page publique.
+          <p className="mt-1 text-sm font-medium leading-relaxed text-base-content/80">
+            Garde la main sur ce que les autres peuvent voir.
           </p>
         </div>
-        <span className={`rounded-full px-3 py-1 text-xs font-bold ${profile?.isPublic ? "bg-success/15 text-success" : "bg-base-200 text-base-content/60"}`}>
-          {profile?.isPublic ? "Actif" : "Désactivé"}
+        <span className={`rounded-full border px-3 py-1 text-xs font-black ${profile?.isPublic ? "border-success/35 bg-success/15 text-success" : "border-base-content/10 bg-base-200/80 text-base-content/80"}`}>
+          {profile?.isPublic ? "Publié" : "Désactivé"}
         </span>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-primary/20 bg-primary/5 p-3 text-xs leading-relaxed text-base-content/70">
-        Public uniquement : nom public, bio, headline, liens et badges si activés. Jamais ton email, ton rôle, ton wallet ou tes tickets.
+      <div className="mt-4 rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm font-medium leading-relaxed text-base-content/85">
+        <strong className="block text-base-content">Ce qui sera public :</strong>
+        ton nom public, ta bio, ta headline, tes liens et tes badges si tu les actives.
+        <strong className="mt-2 block text-base-content">Jamais :</strong>
+        ton email, ton rôle, ton wallet ou tes tickets.
       </div>
 
       <div className="mt-4 grid gap-3">
@@ -284,8 +287,8 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
             autoComplete="off"
             disabled={isBusy}
           />
-          <span className="text-xs font-normal text-base-content/55">
-            Aperçu : <a className="underline underline-offset-2" href={normalizedProfileName ? `/u/${normalizedProfileName}` : "/u/mon-profil"}>{publicUrl}</a>
+          <span className="text-xs font-semibold text-base-content/75">
+            Aperçu : <a className="underline decoration-primary/60 underline-offset-2 hover:text-primary" href={normalizedProfileName ? `/u/${normalizedProfileName}` : "/u/mon-profil"}>{publicUrl}</a>
           </span>
           {form.profileName && !profileNameCheck.success && (
             <span className="text-xs font-medium text-error">URL invalide ou réservée.</span>
@@ -325,10 +328,10 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
             placeholder="Quelques lignes pour te présenter."
             disabled={isBusy}
           />
-          <span className="text-xs font-normal text-base-content/50">{form.bio.length}/500</span>
+          <span className="text-xs font-semibold text-base-content/70">{form.bio.length}/500</span>
         </label>
 
-        <label className="flex items-start gap-3 rounded-xl border border-base-200/80 bg-base-200/35 p-3 text-sm text-base-content">
+        <label className="flex items-start gap-3 rounded-xl border border-base-content/10 bg-base-200/70 p-3 text-sm text-base-content">
           <input
             type="checkbox"
             className="checkbox checkbox-primary mt-0.5"
@@ -338,7 +341,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
           />
           <span>
             <strong className="block">Afficher mes badges publics</strong>
-            <span className="text-xs text-base-content/60">Seulement les badges explicitement publics quand ils seront disponibles.</span>
+            <span className="text-xs font-medium text-base-content/75">Seulement les badges explicitement publics quand ils seront disponibles.</span>
           </span>
         </label>
       </div>
@@ -346,18 +349,18 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
       <div className="mt-5">
         <div className="flex items-center justify-between gap-3">
           <h4 className="text-sm font-bold text-base-content">Liens sociaux</h4>
-          <button type="button" className="btn btn-sm rounded-xl border-base-200 bg-base-100" onClick={addSocialLink} disabled={isBusy || form.socialLinks.length >= 8}>
+          <button type="button" className="btn btn-sm rounded-xl border-base-content/15 bg-base-100 text-base-content disabled:border-base-content/10 disabled:bg-base-200/70 disabled:text-base-content/70" onClick={addSocialLink} disabled={isBusy || form.socialLinks.length >= 8}>
             Ajouter
           </button>
         </div>
 
         <div className="mt-3 grid gap-2">
           {form.socialLinks.length === 0 ? (
-            <p className="rounded-xl border border-base-200/70 bg-base-200/30 p-3 text-xs text-base-content/55">
+            <p className="rounded-xl border border-base-content/10 bg-base-200/70 p-3 text-xs font-medium text-base-content/75">
               Aucun lien pour le moment.
             </p>
           ) : form.socialLinks.map(link => (
-            <div key={link.localId} className="grid gap-2 rounded-xl border border-base-200/80 bg-base-100 p-3">
+            <div key={link.localId} className="grid gap-2 rounded-xl border border-base-content/10 bg-base-200/40 p-3">
               <div className="grid gap-2 sm:grid-cols-[8rem_1fr]">
                 <select
                   value={link.type}
@@ -400,14 +403,14 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
         </p>
       )}
 
-      <div className="mt-4 grid gap-2 sm:grid-cols-3">
-        <button type="button" className="btn rounded-xl border-base-200 bg-base-100" onClick={() => void saveProfile()} disabled={isBusy}>
+      <div className="mt-5 grid gap-2 border-t border-base-content/10 pt-4 sm:grid-cols-3">
+        <button type="button" className="btn rounded-xl border-base-content/15 bg-base-100 text-base-content disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void saveProfile()} disabled={isBusy}>
           {status === "saving" ? "Enregistrement..." : "Enregistrer"}
         </button>
         <button type="button" className="btn rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" onClick={() => void publishProfile()} disabled={!canPublish}>
           {profile?.isPublic ? "Republier" : "Activer"}
         </button>
-        <button type="button" className="btn rounded-xl border-base-200 bg-base-100" onClick={() => void unpublishProfile()} disabled={isBusy || !profile?.isPublic}>
+        <button type="button" className="btn rounded-xl border-base-content/15 bg-base-100 text-base-content disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void unpublishProfile()} disabled={isBusy || !profile?.isPublic}>
           Désactiver
         </button>
       </div>
