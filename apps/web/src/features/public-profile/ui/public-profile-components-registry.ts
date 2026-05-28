@@ -5,6 +5,13 @@ export const publicProfileComponentsRegistry = [
     source: "./PublicProfileView",
     type: "public-page",
   },
+
+  {
+    component: "SoftPublicProfileView",
+    role: "Rendu public expérimental fidèle au design validé dans _inspirations/design-profil-doux pour /u/<profileName>.",
+    source: "./SoftPublicProfileView",
+    type: "public-page-visual-prototype",
+  },
   {
     component: "PublicProfileState",
     role: "État accessible pour profil introuvable, privé ou erreur de chargement.",
