@@ -156,7 +156,7 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
   return (
     <motion.li
       whileHover={{ y: -3, scale: 1.05 }}
-      className="group flex cursor-default flex-col items-center justify-start rounded-2xl px-1 py-2 transition-colors hover:bg-[#fcfbf9]"
+      className="soft-profile-badge group flex cursor-default flex-col items-center justify-start rounded-2xl px-1 py-2 transition-colors hover:bg-[#fcfbf9]"
     >
       <div className="relative mb-2 flex h-12 w-12 items-center justify-center filter transition-all duration-300 group-hover:drop-shadow-md sm:h-14 sm:w-14">
         <div className="absolute inset-0">
