@@ -6,19 +6,19 @@ import {
   CalendarDays,
   Coffee,
   Feather,
-  Code2,
+  Github,
   Globe,
   Heart,
-  Images,
+  Instagram,
   Layers,
-  BriefcaseBusiness,
+  Linkedin,
+  Mail,
   MonitorPlay,
   PenTool,
   Shield,
   Sparkles,
   Star,
   Target,
-  Video,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { PublicProfileBadgeDto, PublicProfileSocialLink, PublicUserProfileDto } from "@jeremie/domain"
@@ -59,15 +59,15 @@ const FALLBACK_EVENTS = [
 
 const SOCIAL_ICONS: Partial<Record<PublicProfileSocialLink["type"], LucideIcon>> = {
   website: Globe,
-  linkedin: BriefcaseBusiness,
-  instagram: Images,
-  youtube: Video,
-  github: Code2,
+  linkedin: Linkedin,
+  instagram: Instagram,
+  youtube: Globe,
+  github: Github,
   x: Globe,
   other: Globe,
 }
 
-const FALLBACK_SOCIAL_ICONS = [BriefcaseBusiness, Code2, Globe, Images] as const
+const FALLBACK_SOCIAL_ICONS = [Linkedin, Github, Globe, Mail] as const
 
 function getInitials(displayName: string): string {
   return displayName
@@ -137,7 +137,7 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
   const Icon = badge.icon
   return (
     <li className="soft-profile-badge">
-      <div className="soft-profile-badge__shape" aria-hidden="true">
+      <div className={`soft-profile-badge__shape soft-profile-badge__shape--${badge.shape}`} aria-hidden="true">
         <SoftBadgeShape badge={badge} />
         <Icon className="soft-profile-badge__icon" strokeWidth={1.5} />
       </div>

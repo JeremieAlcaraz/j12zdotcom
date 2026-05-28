@@ -469,9 +469,9 @@
   display: grid;
   width: min(100%, 20rem);
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem 0.45rem;
+  gap: 1rem 0.5rem;
   margin: 0.5rem auto 1.5rem;
-  padding: 0;
+  padding: 0 0.5rem;
   list-style: none;
 }
 
@@ -489,7 +489,7 @@
 
 .soft-profile-badge:hover {
   background: #fcfbf9;
-  transform: translateY(-3px) scale(1.04);
+  transform: translateY(-3px) scale(1.05);
 }
 
 .soft-profile-badge__shape {
@@ -500,6 +500,7 @@
   place-items: center;
   margin-bottom: 0.5rem;
   filter: drop-shadow(0 0.15rem 0.12rem rgba(45, 58, 49, 0.09));
+  transition: filter 180ms ease;
 }
 
 .soft-profile-badge__shape svg {
@@ -515,6 +516,36 @@
   width: 1.05rem;
   height: 1.05rem;
   color: rgba(68, 64, 60, 0.82);
+  transform: var(--soft-badge-icon-offset, none);
+  transition: color 180ms ease;
+}
+
+.soft-profile-badge__shape--medal {
+  --soft-badge-icon-offset: translateY(15%);
+}
+
+.soft-profile-badge__shape--rosette {
+  --soft-badge-icon-offset: translateY(-10%);
+}
+
+.soft-profile-badge__shape--trophy {
+  --soft-badge-icon-offset: translateY(-8%);
+}
+
+.soft-profile-badge__shape--gem {
+  --soft-badge-icon-offset: translateY(2%);
+}
+
+.soft-profile-badge__shape--shield {
+  --soft-badge-icon-offset: translateY(-5%);
+}
+
+.soft-profile-badge:hover .soft-profile-badge__shape {
+  filter: drop-shadow(0 0.2rem 0.22rem rgba(45, 58, 49, 0.16));
+}
+
+.soft-profile-badge:hover .soft-profile-badge__icon {
+  color: rgba(68, 64, 60, 0.92);
 }
 
 .soft-profile-badge span {
@@ -524,6 +555,11 @@
   letter-spacing: 0.08em;
   line-height: 1.15;
   text-transform: uppercase;
+  transition: color 180ms ease;
+}
+
+.soft-profile-badge:hover span {
+  color: #4a634e;
 }
 
 .soft-profile-socials {
