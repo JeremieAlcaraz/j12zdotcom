@@ -156,7 +156,9 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
     <li className="soft-profile-badge">
       <div className={`soft-profile-badge__shape soft-profile-badge__shape--${badge.shape}`} aria-hidden="true">
         <SoftBadgeShape badge={badge} />
-        <Icon className="soft-profile-badge__icon" style={{ width: "1.05rem", height: "1.05rem", transform: getBadgeIconOffset(badge.shape) }} strokeWidth={1.5} />
+        <span className="soft-profile-badge__icon-wrap" style={{ transform: getBadgeIconOffset(badge.shape) }}>
+          <Icon className="soft-profile-badge__icon" style={{ width: "1.05rem", height: "1.05rem" }} strokeWidth={1.5} />
+        </span>
       </div>
       <span>{badge.label}</span>
     </li>

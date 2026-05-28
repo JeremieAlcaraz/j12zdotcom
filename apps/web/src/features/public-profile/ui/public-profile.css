@@ -511,13 +511,20 @@
   filter: drop-shadow(0 0.08rem 0.08rem rgba(45, 58, 49, 0.08));
 }
 
-.soft-profile-badge__icon {
-  position: relative;
+.soft-profile-badge__icon-wrap {
+  position: absolute;
+  inset: 0;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.soft-profile-badge__icon {
   width: 1.05rem;
   height: 1.05rem;
   color: rgba(68, 64, 60, 0.82);
-  transform: var(--soft-badge-icon-offset, none);
   transition: color 180ms ease;
 }
 
