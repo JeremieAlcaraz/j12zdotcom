@@ -253,86 +253,71 @@ export default function AuthSettingsView({
             <section className="auth-settings-main rounded-2xl border border-transparent bg-transparent p-0">
               <h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-base-content">Compte</h3>
 
-              <div className="mb-3 rounded-2xl border border-base-content/10 bg-base-200/35 p-4 sm:p-5">
-                <input
-                  ref={avatarInputRef}
-                  type="file"
-                  accept="image/png,image/jpeg,image/gif,image/webp"
-                  className="hidden"
-                  onChange={event => {
-                    const file = event.target.files?.[0]
-                    if (file) void uploadAvatar(file)
-                    event.currentTarget.value = ''
-                  }}
-                />
+              <div className="mb-3 grid gap-3 md:grid-cols-3">
+                <div className="rounded-2xl border border-base-content/10 bg-base-200/35 p-4 sm:p-5 md:col-span-1">
+                  <input
+                    ref={avatarInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/gif,image/webp"
+                    className="hidden"
+                    onChange={event => {
+                      const file = event.target.files?.[0]
+                      if (file) void uploadAvatar(file)
+                      event.currentTarget.value = ''
+                    }}
+                  />
 
-                <div className="grid gap-4 xl:grid-cols-1 2xl:grid-cols-[96px_minmax(0,1fr)] 2xl:items-center">
-                  <button
-                    type="button"
-                    onClick={openAvatarPicker}
-                    disabled={isAvatarLoading}
-                    className="group h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-base-200/80 bg-base-200/40 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
-                    title="Importer une photo"
-                  >
-                    <img
-                      src={resolveAuthAvatarUrl({
-                        id: profile?.id,
-                        name: profile?.name,
-                        email: profile?.email,
-                        image: profile?.image,
-                        avatarUrl: profile?.avatarUrl,
-                      })}
-                      alt="Photo de profil"
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
+                  <div className="grid gap-4">
+                    <button
+                      type="button"
+                      onClick={openAvatarPicker}
+                      disabled={isAvatarLoading}
+                      className="group h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-base-200/80 bg-base-200/40 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+                      title="Importer une photo"
+                    >
+                      <img
+                        src={resolveAuthAvatarUrl({
+                          id: profile?.id,
+                          name: profile?.name,
+                          email: profile?.email,
+                          image: profile?.image,
+                          avatarUrl: profile?.avatarUrl,
+                        })}
+                        alt="Photo de profil"
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
 
-                  <div className="min-w-0">
-                    <h4 className="text-xl font-bold leading-tight text-base-content">Photo de profil</h4>
-                    <p className="mt-1 text-sm font-medium text-base-content/75">JPG, PNG, GIF ou WebP</p>
-                    <div className="mt-4 grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={openAvatarPicker}
-                        disabled={isAvatarLoading}
-                        className="btn h-11 w-full justify-center rounded-xl border-0 bg-primary px-3 text-primary-content hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
-                      >
-                        <Upload size={16} />
-                        {isAvatarLoading ? 'Import...' : 'Importer'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void deleteAvatar()}
-                        disabled={isAvatarLoading}
-                        className="btn h-11 w-full justify-center rounded-xl border border-error/35 bg-error/10 px-3 font-semibold text-error hover:bg-error/15 disabled:cursor-not-allowed disabled:opacity-60"
-                      >
-                        <Trash2 strokeWidth={2.25} className="!h-4 !w-4 shrink-0" />
-                        Supprimer
-                      </button>
+                    <div className="min-w-0">
+                      <h4 className="text-xl font-bold leading-tight text-base-content">Photo de profil</h4>
+                      <p className="mt-1 text-sm font-medium text-base-content/75">JPG, PNG, GIF ou WebP</p>
+                      <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-1">
+                        <button
+                          type="button"
+                          onClick={openAvatarPicker}
+                          disabled={isAvatarLoading}
+                          className="btn h-11 w-full justify-center rounded-xl border-0 bg-primary px-3 text-primary-content hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          <Upload size={16} />
+                          {isAvatarLoading ? 'Import...' : 'Importer'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void deleteAvatar()}
+                          disabled={isAvatarLoading}
+                          className="btn h-11 w-full justify-center rounded-xl border border-error/35 bg-error/10 px-3 font-semibold text-error hover:bg-error/15 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          <Trash2 strokeWidth={2.25} className="!h-4 !w-4 shrink-0" />
+                          Supprimer
+                        </button>
+                      </div>
+                      {avatarError && <p className="mt-2 text-xs font-medium text-error">{avatarError}</p>}
                     </div>
-                    {avatarError && <p className="mt-2 text-xs font-medium text-error">{avatarError}</p>}
                   </div>
                 </div>
-              </div>
 
-              <AccountSettingsCards
-                classNames={accountCardClassNames}
-                localization={authViewLocalization}
-              />
-            </section>
-
-            <aside className="auth-settings-side space-y-4">
-              <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
-                <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Profil public</h3>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-base-content/80">
-                  Ta page publique se gère dans un espace dédié, séparé des réglages du compte.
-                </p>
-                <a className="btn mt-4 h-10 rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" href="/auth/profile">
-                  Gérer mon profil public
-                </a>
-              </section>
-
-              <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
+                <div className="md:col-span-2">
+                  <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Wallet</h3>
                   <a href="/shop/ticket-violet" className="text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
@@ -376,7 +361,27 @@ export default function AuthSettingsView({
                     </li>
                   </ul>
                 )}
+                  </section>
+                </div>
+              </div>
+
+              <AccountSettingsCards
+                classNames={accountCardClassNames}
+                localization={authViewLocalization}
+              />
+            </section>
+
+            <aside className="auth-settings-side space-y-4">
+              <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
+                <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Profil public</h3>
+                <p className="mt-2 text-sm font-medium leading-relaxed text-base-content/80">
+                  Ta page publique se gère dans un espace dédié, séparé des réglages du compte.
+                </p>
+                <a className="btn mt-4 h-10 rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" href="/auth/profile">
+                  Gérer mon profil public
+                </a>
               </section>
+
 
             </aside>
 
