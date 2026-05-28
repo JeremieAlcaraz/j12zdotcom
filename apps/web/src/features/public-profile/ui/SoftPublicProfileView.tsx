@@ -176,7 +176,7 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
 function SoftSocialLinks({ links }: { links: PublicProfileSocialLink[] }) {
   if (links.length === 0) {
     return (
-      <div className="soft-profile-socials" aria-label="Aucun lien public renseigné">
+      <div className="soft-profile-socials mt-auto flex gap-6 z-10 pb-4 pt-6 sm:pb-12" aria-label="Aucun lien public renseigné">
         {FALLBACK_SOCIAL_ICONS.map((Icon, index) => (
           <motion.span
             key={index}
@@ -192,7 +192,7 @@ function SoftSocialLinks({ links }: { links: PublicProfileSocialLink[] }) {
   }
 
   return (
-    <nav className="soft-profile-socials" aria-label="Liens publics">
+    <nav className="soft-profile-socials mt-auto flex gap-6 z-10 pb-4 pt-6 sm:pb-12" aria-label="Liens publics">
       {links.map(link => {
         const Icon = SOCIAL_ICONS[link.type] ?? Globe
         return (
