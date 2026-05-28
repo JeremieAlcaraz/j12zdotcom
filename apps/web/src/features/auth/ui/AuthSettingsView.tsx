@@ -248,7 +248,7 @@ export default function AuthSettingsView({
     >
       <div ref={settingsRootRef} className={className ?? 'mx-auto w-full max-w-none'}>
         <AuthSignedIn withProvider={false}>
-          <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+          <div className="grid gap-5 xl:grid-cols-[1fr_22rem] xl:items-start">
             <section className="rounded-2xl border border-transparent bg-transparent p-0 xl:col-start-1">
               <h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-base-content">Compte</h3>
 
