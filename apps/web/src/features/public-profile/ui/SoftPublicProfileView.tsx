@@ -226,7 +226,11 @@ export default function SoftPublicProfileView({ profile }: SoftPublicProfileView
     <article className="soft-public-profile" aria-labelledby="public-profile-title">
       <SvgBadgeDefinitions />
 
-      <aside className="soft-profile-sidebar" aria-label="Identité publique">
+      <aside
+        className="soft-profile-sidebar"
+        aria-label="Identité publique"
+        style={{ position: "relative", height: "auto", minHeight: "calc(100vh - 5rem)", overflow: "visible" }}
+      >
         <div className="soft-profile-sidebar__glow soft-profile-sidebar__glow--sage" aria-hidden="true" />
         <div className="soft-profile-sidebar__glow soft-profile-sidebar__glow--rose" aria-hidden="true" />
 
