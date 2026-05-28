@@ -1,17 +1,26 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, Gift, Ticket, User, Volume2, VolumeX } from 'lucide-react'
-import { useEffect, useState, type CSSProperties } from 'react'
+import { ArrowRight, Camera, Gift, Ticket, Volume2, VolumeX } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
+import { optimizeAvatarForUpload } from '../avatar.utils'
 import { playChime, playPop } from './welcome-modal.audio'
 import { LOVE_COINS_GUIDE_HREF, SVG_HEART, TODOUX_TICKET_FREE_IMAGE, WELCOME_THEME_VARS } from './welcome-modal.data'
 import type { FloatingShape, WelcomeModalProps } from './welcome-modal.types'
 
-export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) {
+export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: WelcomeModalProps) {
+  const avatarInputRef = useRef<HTMLInputElement>(null)
   const [step, setStep] = useState(1)
   const [nickname, setNickname] = useState('')
+  const [avatarImage, setAvatarImage] = useState<string | undefined>(initialAvatarUrl)
+  const [avatarError, setAvatarError] = useState<string | null>(null)
+  const [isAvatarLoading, setIsAvatarLoading] = useState(false)
   const [audioEnabled, setAudioEnabled] = useState(true)
   const [isCompleting, setIsCompleting] = useState(false)
   const [modalShapes, setModalShapes] = useState<FloatingShape[]>([])
+
+  useEffect(() => {
+    setAvatarImage(initialAvatarUrl)
+  }, [initialAvatarUrl])
 
   useEffect(() => {
     const list = Array.from({ length: 14 }).map((_, i) => ({
@@ -32,6 +41,31 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
   const welcomeThemeStyle = WELCOME_THEME_VARS as CSSProperties
   const displayNickname = nickname.trim() || 'Ami doux'
 
+  const handleAvatarSelected = async (file: File | undefined) => {
+    if (!file) return
+
+    setAvatarError(null)
+    setIsAvatarLoading(true)
+
+    try {
+      const image = await optimizeAvatarForUpload(file)
+      setAvatarImage(image)
+      if (audioEnabled) playPop()
+    } catch (error) {
+      if (error instanceof Error && error.message === 'too_large_hard') {
+        setAvatarError('Image trop lourde (max 10 Mo).')
+      } else if (error instanceof Error && error.message === 'gif_too_large') {
+        setAvatarError('GIF trop lourd (max 4 Mo pour conserver l’animation).')
+      } else if (error instanceof Error && error.message === 'invalid_type') {
+        setAvatarError('Format non supporté. Utilise JPG, PNG, GIF ou WebP.')
+      } else {
+        setAvatarError('Impossible de préparer cette image pour le moment.')
+      }
+    } finally {
+      setIsAvatarLoading(false)
+    }
+  }
+
   const handleNextStep = () => {
     if (step === 1) {
       if (audioEnabled) playChime(440, 554.37, 0.6)
@@ -45,6 +79,7 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
 
     await onComplete({
       nickname: displayNickname,
+      avatarImage,
       audioEnabled,
     })
 
@@ -99,6 +134,10 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
         }
         .welcome-modal-muted { color: color-mix(in srgb, var(--welcome-accent-strong) 72%, transparent); }
         .welcome-modal-icon-soft { background: var(--welcome-accent-soft); color: var(--welcome-accent); }
+        .welcome-modal-avatar-ring {
+          background: color-mix(in srgb, var(--ds-bg) 72%, white 28%);
+          box-shadow: 0 18px 34px -24px color-mix(in srgb, var(--welcome-accent) 70%, black);
+        }
         .welcome-modal-control {
           background: color-mix(in srgb, var(--ds-bg) 62%, transparent);
           border-color: color-mix(in srgb, var(--welcome-accent) 24%, var(--ds-border));
@@ -175,16 +214,44 @@ export default function WelcomeModal({ onComplete, isOpen }: WelcomeModalProps) 
                 transition={{ duration: 0.4 }}
                 className="flex flex-col items-center"
               >
-                <div className="welcome-modal-animate-pulse-gentle welcome-modal-icon-soft mb-4 inline-flex rounded-3xl p-4">
-                  <User className="size-10" />
+                <div className="relative mb-5">
+                  <div className="welcome-modal-avatar-ring size-28 overflow-hidden rounded-[2rem] border-2 border-[color-mix(in_srgb,var(--welcome-accent)_22%,var(--ds-border))] p-1">
+                    <img
+                      src={avatarImage}
+                      alt="Ton image de profil"
+                      className="size-full rounded-[1.7rem] object-cover"
+                    />
+                  </div>
+                  <input
+                    ref={avatarInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    className="sr-only"
+                    onChange={event => void handleAvatarSelected(event.target.files?.[0])}
+                  />
+                  <button
+                    type="button"
+                    className="welcome-modal-primary welcome-modal-focus absolute -bottom-2 -right-2 flex size-11 items-center justify-center rounded-2xl transition-all hover:scale-105 active:scale-95 disabled:cursor-wait disabled:opacity-70"
+                    aria-label="Changer l’image de profil"
+                    title="Changer l’image de profil"
+                    disabled={isAvatarLoading}
+                    onClick={() => avatarInputRef.current?.click()}
+                  >
+                    <Camera className="size-5" />
+                  </button>
                 </div>
 
                 <h2 className="welcome-modal-display-font mb-3 text-3xl font-bold tracking-tight md:text-4xl">
                   Ton petit nom ici ✨
                 </h2>
-                <p className="welcome-modal-muted mx-auto mb-8 max-w-md text-base">
+                <p className="welcome-modal-muted mx-auto mb-5 max-w-md text-base">
                   Choisis le surnom que les autres verront sur ton profil.
                 </p>
+                {avatarError ? (
+                  <p className="mb-4 rounded-2xl bg-error/10 px-4 py-2 text-sm font-medium text-error">
+                    {avatarError}
+                  </p>
+                ) : null}
 
                 <div className="w-full max-w-sm space-y-6">
                   <input

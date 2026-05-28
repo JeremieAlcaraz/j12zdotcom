@@ -8,6 +8,7 @@ import AuthUiFallback from './AuthUiFallback'
 import WelcomeModal from './welcome/WelcomeModal'
 import { authViewLocalization } from './auth-ui.localization'
 import { authViewClassNames } from './auth-ui.theme'
+import { resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthEntryViewProps } from './auth-ui.types'
 import type { WelcomeSettings } from './welcome/welcome-modal.types'
 
@@ -15,6 +16,8 @@ const isWelcomePreviewEnabled = () =>
   import.meta.env.DEV &&
   typeof window !== 'undefined' &&
   new URL(window.location.href).searchParams.get('welcomePreview') === '1'
+
+const defaultWelcomeAvatarUrl = resolveAuthAvatarUrl({ id: 'welcome-preview', name: 'Ami doux' })
 
 const signUpAuthViewClassNames = {
   ...authViewClassNames,
@@ -34,24 +37,44 @@ export default function SignUpView({
   const [welcomePreviewMode, setWelcomePreviewMode] = useState(isWelcomePreviewEnabled)
   const [welcomeModalOpen, setWelcomeModalOpen] = useState(isWelcomePreviewEnabled)
   const [afterWelcomeRedirectTo, setAfterWelcomeRedirectTo] = useState(redirectTo)
+  const [welcomeAvatarUrl, setWelcomeAvatarUrl] = useState(defaultWelcomeAvatarUrl)
+
+  const refreshWelcomeAvatar = async () => {
+    try {
+      const sessionResult = await authClient.getSession()
+      const payload =
+        sessionResult && typeof sessionResult === 'object' && 'data' in sessionResult
+          ? (sessionResult as { data?: { user?: Record<string, unknown> } }).data
+          : (sessionResult as { user?: Record<string, unknown> } | null)
+
+      setWelcomeAvatarUrl(resolveAuthAvatarUrl(payload?.user ?? { id: 'welcome-preview', name: 'Ami doux' }))
+    } catch {
+      setWelcomeAvatarUrl(defaultWelcomeAvatarUrl)
+    }
+  }
 
   const handleSignupNavigate = (href: string) => {
     setWelcomePreviewMode(false)
     setAfterWelcomeRedirectTo(href)
     setWelcomeModalOpen(true)
+    void refreshWelcomeAvatar()
   }
 
-  const handleWelcomeComplete = async ({ nickname }: WelcomeSettings) => {
+  const handleWelcomeComplete = async ({ nickname, avatarImage }: WelcomeSettings) => {
     const trimmedNickname = nickname.trim()
 
-    if (!welcomePreviewMode && trimmedNickname.length > 0) {
+    if (!welcomePreviewMode && (trimmedNickname.length > 0 || avatarImage)) {
       const maybeUpdateUser = (authClient as unknown as {
-        updateUser?: (data: { name: string }) => Promise<{ error?: unknown }>
+        updateUser?: (data: { name?: string; image?: string }) => Promise<{ error?: unknown }>
       }).updateUser
 
       if (maybeUpdateUser) {
-        const result = await maybeUpdateUser({ name: trimmedNickname })
-        if (result?.error) throw new Error('welcome_name_update_failed')
+        const updatePayload: { name?: string; image?: string } = {}
+        if (trimmedNickname.length > 0) updatePayload.name = trimmedNickname
+        if (avatarImage) updatePayload.image = avatarImage
+
+        const result = await maybeUpdateUser(updatePayload)
+        if (result?.error) throw new Error('welcome_profile_update_failed')
       }
     }
 
@@ -89,7 +112,11 @@ export default function SignUpView({
           redirectTo={redirectTo}
           socialLayout="horizontal"
         />
-        <WelcomeModal isOpen={welcomeModalOpen} onComplete={handleWelcomeComplete} />
+        <WelcomeModal
+          isOpen={welcomeModalOpen}
+          initialAvatarUrl={welcomeAvatarUrl}
+          onComplete={handleWelcomeComplete}
+        />
       </>
     </AuthUiErrorBoundary>
   )
