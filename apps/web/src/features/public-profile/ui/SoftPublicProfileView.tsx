@@ -133,13 +133,30 @@ function SoftBadgeShape({ badge }: { badge: SoftBadge }) {
   return <svg viewBox="0 0 100 100"><polygon points="50,10 88,32 88,68 50,90 12,68 12,32" fill={rim} /><polygon points="50,18 80,36 80,64 50,82 20,64 20,36" fill={face} /><polygon points="50,10 50,90 12,68 12,32" fill="#fff" opacity="0.15" /></svg>
 }
 
+function getBadgeIconOffset(shape: SoftBadge["shape"]): string | undefined {
+  switch (shape) {
+    case "medal":
+      return "translateY(15%)"
+    case "rosette":
+      return "translateY(-10%)"
+    case "trophy":
+      return "translateY(-8%)"
+    case "gem":
+      return "translateY(2%)"
+    case "shield":
+      return "translateY(-5%)"
+    default:
+      return undefined
+  }
+}
+
 function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
   const Icon = badge.icon
   return (
     <li className="soft-profile-badge">
       <div className={`soft-profile-badge__shape soft-profile-badge__shape--${badge.shape}`} aria-hidden="true">
         <SoftBadgeShape badge={badge} />
-        <Icon className="soft-profile-badge__icon" strokeWidth={1.5} />
+        <Icon className="soft-profile-badge__icon" style={{ transform: getBadgeIconOffset(badge.shape) }} strokeWidth={1.5} />
       </div>
       <span>{badge.label}</span>
     </li>
