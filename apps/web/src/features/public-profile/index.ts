@@ -1,5 +1,3 @@
-export { loadPublicProfile } from "./api/loadPublicProfile"
-export type { PublicProfileLoadState } from "./api/loadPublicProfile"
 export { default as PublicProfileView } from "./ui/PublicProfileView"
 export { default as PublicProfileState } from "./ui/PublicProfileState"
 export { default as PublicProfileSettingsCard } from "./ui/PublicProfileSettingsCard"

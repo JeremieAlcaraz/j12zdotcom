@@ -2,7 +2,8 @@
 export const prerender = false
 
 import BaseLayout from "@/layouts/Base.astro"
-import { loadPublicProfile, PublicProfileState, PublicProfileView } from "@features/public-profile"
+import { PublicProfileState, PublicProfileView } from "@features/public-profile"
+import { loadPublicProfile } from "@features/public-profile/server"
 import "@features/public-profile/ui/public-profile.css"
 import { siteConfig } from "@site/config/siteConfig"
 
