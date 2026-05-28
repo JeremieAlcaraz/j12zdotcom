@@ -19,43 +19,43 @@ const settingsInputGlowClass =
   'input input-bordered h-11 w-full rounded-xl border border-primary/30 bg-base-100 text-base-content shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_0_0_3px_rgba(217,127,149,0.10),0_10px_30px_-18px_rgba(217,127,149,0.45)] transition-all duration-200 placeholder:text-base-content/50 hover:border-primary/40 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_0_0_3px_rgba(217,127,149,0.14),0_12px_32px_-18px_rgba(217,127,149,0.5)] focus:border-primary/60 focus:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_0_0_4px_rgba(217,127,149,0.20),0_14px_34px_-18px_rgba(217,127,149,0.6)] focus:outline-none focus-visible:ring-0'
 
 const accountCardClassNames = {
-  cards: 'grid gap-4 [&>*:first-child]:hidden',
+  cards: 'grid gap-3 [&>*:first-child]:hidden',
   card: {
     ...authSettingsCardsClassNames.card,
-    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none gap-3',
-    header: 'grid gap-1 px-5 pt-5',
-    description: 'text-xs text-base-content/55',
-    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/40',
-    content: 'grid gap-2 px-5 pb-0',
-    footer: 'flex flex-wrap items-start gap-1 border-t border-base-200/70 px-5 !py-1',
-    cell: 'rounded-xl border border-base-200/70 bg-base-200/35 p-3',
+    base: 'overflow-hidden rounded-2xl border border-base-content/10 bg-base-200/35 shadow-none gap-3',
+    header: 'grid gap-1 px-4 pt-4',
+    description: 'text-xs font-medium text-base-content/75',
+    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/65',
+    content: 'grid gap-2 px-4 pb-0',
+    footer: 'flex flex-wrap items-start gap-1 border-t border-base-content/10 px-4 !py-2',
+    cell: 'rounded-xl border border-base-content/10 bg-base-100/55 p-3',
     input: settingsInputGlowClass,
     avatar: {
-      base: 'h-24 w-24 overflow-hidden rounded-xl ring-1 ring-base-200/80',
+      base: 'h-24 w-24 overflow-hidden rounded-xl ring-1 ring-base-content/15',
       image: 'h-full w-full object-cover',
-      fallback: 'h-full w-full rounded-xl bg-base-200 text-base-content/60',
+      fallback: 'h-full w-full rounded-xl bg-base-200 text-base-content/75',
       fallbackIcon: 'h-7 w-7',
     },
     button:
       'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-none transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
     primaryButton:
       'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-none transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
-    secondaryButton: 'btn h-10 rounded-xl border border-base-200 bg-base-100 text-base-content hover:bg-base-200/70',
-    outlineButton: 'btn h-10 rounded-xl border border-base-200 bg-base-100 text-base-content hover:bg-base-200/70',
+    secondaryButton: 'btn h-10 rounded-xl border border-base-content/15 bg-base-100 text-base-content hover:bg-base-200/70',
+    outlineButton: 'btn h-10 rounded-xl border border-base-content/15 bg-base-100 text-base-content hover:bg-base-200/70',
   },
 } as const
 
 const securityCardClassNames = {
-  cards: 'grid gap-4',
+  cards: 'grid gap-3',
   card: {
     ...authSettingsCardsClassNames.card,
-    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none gap-3',
-    header: 'grid gap-1 px-5 pt-5',
-    description: 'text-xs text-base-content/55',
-    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/40',
-    content: 'grid gap-2 px-5 pb-0',
-    footer: 'flex flex-wrap items-start gap-1 border-t border-base-200/70 px-5 !py-1',
-    cell: 'rounded-xl border border-base-200/70 bg-base-200/35 p-3',
+    base: 'overflow-hidden rounded-2xl border border-base-content/10 bg-base-200/35 shadow-none gap-3',
+    header: 'grid gap-1 px-4 pt-4',
+    description: 'text-xs font-medium text-base-content/75',
+    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/65',
+    content: 'grid gap-2 px-4 pb-0',
+    footer: 'flex flex-wrap items-start gap-1 border-t border-base-content/10 px-4 !py-2',
+    cell: 'rounded-xl border border-base-content/10 bg-base-100/55 p-3',
     input: settingsInputGlowClass,
     destructiveButton: 'btn btn-error btn-sm border-0 text-error-content hover:bg-error/90',
   },
@@ -249,10 +249,10 @@ export default function AuthSettingsView({
       <div ref={settingsRootRef} className={className ?? 'mx-auto w-full max-w-none'}>
         <AuthSignedIn withProvider={false}>
           <div className="grid gap-4 lg:grid-cols-12 lg:items-start xl:grid-cols-[25%_35%_40%]">
-            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8 xl:col-span-1">
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/60">Compte</h3>
+            <section className="rounded-2xl border border-transparent bg-transparent p-0 lg:col-span-8 xl:col-span-1">
+              <h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-base-content">Compte</h3>
 
-              <div className="mb-4 rounded-2xl border border-base-200/70 bg-base-100 p-4 sm:p-5">
+              <div className="mb-3 rounded-2xl border border-base-content/10 bg-base-200/35 p-4 sm:p-5">
                 <input
                   ref={avatarInputRef}
                   type="file"
@@ -288,7 +288,7 @@ export default function AuthSettingsView({
 
                   <div className="min-w-0">
                     <h4 className="text-xl font-bold leading-tight text-base-content">Photo de profil</h4>
-                    <p className="mt-1 text-sm text-base-content/60">JPG, PNG, GIF ou WebP</p>
+                    <p className="mt-1 text-sm font-medium text-base-content/75">JPG, PNG, GIF ou WebP</p>
                     <div className="mt-4 grid grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -379,8 +379,8 @@ export default function AuthSettingsView({
 
             </aside>
 
-            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8 xl:col-span-1">
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/60">Securite</h3>
+            <section className="rounded-2xl border border-transparent bg-transparent p-0 lg:col-span-8 xl:col-span-1">
+              <h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-base-content">Sécurité</h3>
               <SecuritySettingsCards
                 classNames={securityCardClassNames}
                 localization={authViewLocalization}
