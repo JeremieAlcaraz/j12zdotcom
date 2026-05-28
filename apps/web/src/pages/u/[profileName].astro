@@ -1,0 +1,87 @@
+---
+export const prerender = false
+
+import BaseLayout from "@/layouts/Base.astro"
+import { PublicProfileState, PublicProfileView } from "@features/public-profile"
+import "@features/public-profile/ui/public-profile.css"
+import type { PublicUserProfileDto } from "@jeremie/domain"
+import { siteConfig } from "@site/config/siteConfig"
+
+const CORE_INTERNAL_BASE_URL = (
+  import.meta.env.CORE_INTERNAL_BASE_URL || "http://127.0.0.1:3000"
+).replace(/\/+$/, "")
+
+const rawProfileName = Astro.params.profileName ?? ""
+const profileName = rawProfileName.trim()
+
+type LoadState =
+  | { status: "found"; profile: PublicUserProfileDto }
+  | { status: "not-found" }
+  | { status: "error" }
+
+async function loadPublicProfile(name: string): Promise<LoadState> {
+  if (!name) return { status: "not-found" }
+
+  try {
+    const response = await fetch(
+      `${CORE_INTERNAL_BASE_URL}/api/public-profiles/${encodeURIComponent(name)}`,
+      { headers: { Accept: "application/json" } }
+    )
+
+    if (response.status === 404) return { status: "not-found" }
+    if (!response.ok) return { status: "error" }
+
+    const payload = await response.json() as {
+      success?: boolean
+      data?: PublicUserProfileDto
+    }
+
+    if (!payload.success || !payload.data) return { status: "error" }
+    return { status: "found", profile: payload.data }
+  } catch (error) {
+    console.error("[u/profileName] failed to load public profile", error)
+    return { status: "error" }
+  }
+}
+
+const state = await loadPublicProfile(profileName)
+
+if (state.status === "not-found") {
+  Astro.response.status = 404
+} else if (state.status === "error") {
+  Astro.response.status = 502
+}
+
+const title = state.status === "found"
+  ? `${state.profile.displayName} | Profil public`
+  : "Profil public indisponible"
+const description = state.status === "found"
+  ? (state.profile.headline || state.profile.bio || `Profil public de ${state.profile.displayName}.`)
+  : "Ce profil public n'est pas disponible ou n'a pas encore été publié."
+---
+
+<BaseLayout
+  title={title}
+  meta_title={`${title} | ${siteConfig.site.title}`}
+  description={description}
+  image={state.status === "found" ? (state.profile.avatarUrl ?? siteConfig.metadata.image) : siteConfig.metadata.image}
+  noindex={state.status !== "found"}
+>
+  <section class="public-profile-page" aria-label="Profil public membre">
+    {state.status === "found" ? (
+      <PublicProfileView profile={state.profile} />
+    ) : state.status === "not-found" ? (
+      <PublicProfileState
+        title="Profil introuvable"
+        message="Ce profil n'existe pas, n'est pas public, ou a été désactivé par son propriétaire."
+        status="not-found"
+      />
+    ) : (
+      <PublicProfileState
+        title="Impossible de charger ce profil"
+        message="Le service des profils publics ne répond pas pour le moment. Tu peux réessayer dans quelques instants."
+        status="error"
+      />
+    )}
+  </section>
+</BaseLayout>
