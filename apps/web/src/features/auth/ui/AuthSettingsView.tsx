@@ -251,10 +251,8 @@ export default function AuthSettingsView({
         <AuthSignedIn withProvider={false}>
           <div className="auth-settings-layout">
             <section className="auth-settings-main rounded-2xl border border-transparent bg-transparent p-0">
-              <h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-base-content">Compte</h3>
-
-              <div className="mb-3 grid gap-3 md:grid-cols-3">
-                <div className="rounded-2xl border border-base-content/10 bg-base-200/35 p-4 sm:p-5 md:col-span-1">
+              <div className="mb-3 grid items-stretch gap-3 md:grid-cols-3">
+                <div className="h-full rounded-2xl border border-base-content/10 bg-base-200/35 p-4 sm:p-5 md:col-span-1">
                   <input
                     ref={avatarInputRef}
                     type="file"
@@ -317,7 +315,7 @@ export default function AuthSettingsView({
                 </div>
 
                 <div className="md:col-span-2">
-                  <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
+                  <section className="h-full rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Wallet</h3>
                   <a href="/shop/ticket-violet" className="text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
@@ -365,28 +363,27 @@ export default function AuthSettingsView({
                 </div>
               </div>
 
+              <section className="mb-3 rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Profil public</h3>
+                    <p className="mt-1 text-sm font-medium leading-relaxed text-base-content/78">
+                      Prépare ta page membre, son adresse et sa preview dans l’éditeur dédié.
+                    </p>
+                  </div>
+                  <a className="btn h-10 shrink-0 rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" href="/auth/profile">
+                    Gérer mon profil public
+                  </a>
+                </div>
+              </section>
+
               <AccountSettingsCards
                 classNames={accountCardClassNames}
                 localization={authViewLocalization}
               />
             </section>
 
-            <aside className="auth-settings-side space-y-4">
-              <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
-                <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Profil public</h3>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-base-content/80">
-                  Ta page publique se gère dans un espace dédié, séparé des réglages du compte.
-                </p>
-                <a className="btn mt-4 h-10 rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" href="/auth/profile">
-                  Gérer mon profil public
-                </a>
-              </section>
-
-
-            </aside>
-
             <section className="auth-settings-main rounded-2xl border border-transparent bg-transparent p-0">
-              <h3 className="mb-3 text-xs font-black uppercase tracking-[0.18em] text-base-content">Sécurité</h3>
               <SecuritySettingsCards
                 classNames={securityCardClassNames}
                 localization={authViewLocalization}
