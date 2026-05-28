@@ -297,25 +297,21 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
   const canOpenPublicProfile = profileNameCheck.success && Boolean(normalizedProfileName)
 
   return (
-    <section className="rounded-3xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5 sm:p-5" aria-labelledby="public-profile-settings-title">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-base-content/10 pb-4">
-        <div>
-          <h3 id="public-profile-settings-title" className="text-sm font-black uppercase tracking-wide text-base-content">
-            Éditeur de profil
-          </h3>
-          <p className="mt-1 text-sm font-medium leading-relaxed text-base-content/80">
-            Remplis à gauche, vérifie le rendu public à droite.
-          </p>
-        </div>
-        <span className={`rounded-full border px-3 py-1 text-xs font-black ${profile?.isPublic ? "border-success/35 bg-success/15 text-success" : "border-base-content/10 bg-base-200/80 text-base-content/80"}`}>
-          {profile?.isPublic ? "Publié" : "Désactivé"}
-        </span>
-      </div>
-
-      <div className="public-profile-editor-layout mt-5 grid gap-5 lg:items-start">
-        <div className="min-w-0">
-          <div className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm font-medium leading-relaxed text-base-content/85">
-            Prépare ta page publique. Rien n’est publié sans ton accord.
+    <section aria-labelledby="public-profile-settings-title">
+      <div className="public-profile-editor-layout grid gap-5 lg:items-start">
+        <div className="min-w-0 rounded-3xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-base-content/10 pb-4">
+            <div>
+              <h3 id="public-profile-settings-title" className="text-sm font-black uppercase tracking-wide text-base-content">
+                Informations publiques
+              </h3>
+              <p className="mt-1 text-sm font-medium text-base-content/75">
+                Ce que les visiteurs verront sur ta page.
+              </p>
+            </div>
+            <span className={`rounded-full border px-3 py-1 text-xs font-black ${profile?.isPublic ? "border-success/35 bg-success/15 text-success" : "border-base-content/10 bg-base-200/80 text-base-content/80"}`}>
+              {profile?.isPublic ? "Publié" : "Brouillon"}
+            </span>
           </div>
 
           <div className="mt-4 grid gap-3">
@@ -324,7 +320,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
               <input value={form.displayName} onChange={event => updateDisplayName(event.target.value)} className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100" maxLength={100} disabled={isBusy} />
             </label>
 
-            <div className="rounded-2xl border border-base-content/10 bg-base-200/55 p-3">
+            <div className="rounded-2xl bg-base-200/55 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-sm font-semibold text-base-content">Adresse publique</p>
@@ -377,7 +373,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
               <span className="text-xs font-semibold text-base-content/70">{form.bio.length}/500</span>
             </label>
 
-            <label className="flex items-start gap-3 rounded-xl border border-base-content/10 bg-base-200/70 p-3 text-sm text-base-content">
+            <label className="flex items-start gap-3 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
               <input type="checkbox" className="checkbox checkbox-primary mt-0.5" checked={form.showBadges} onChange={event => updateForm({ showBadges: event.target.checked })} disabled={isBusy} />
               <span>
                 <strong className="block">Afficher mes badges publics</strong>
@@ -421,12 +417,12 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
         </div>
 
         <aside className="lg:sticky lg:top-24">
-          <div className="rounded-3xl border border-base-content/10 bg-base-200/45 p-4 shadow-sm shadow-base-content/5">
+          <div className="rounded-3xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-black uppercase tracking-wide text-base-content">Preview publique</p>
               <span className={`rounded-full border px-2.5 py-1 text-[11px] font-black ${profile?.isPublic ? "border-success/35 bg-success/15 text-success" : "border-base-content/10 bg-base-100/80 text-base-content/75"}`}>{profile?.isPublic ? "Publié" : "Brouillon"}</span>
             </div>
-            <div className="mt-4 rounded-3xl border border-base-content/10 bg-base-100 p-4">
+            <div className="mt-4 rounded-3xl bg-base-200/45 p-4">
               <div className="flex items-start gap-3">
                 <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-primary/25 bg-primary/15 text-xl font-black text-base-content">{previewInitials}</div>
                 <div className="min-w-0">
@@ -443,7 +439,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
                 </ul>
               ) : <p className="mt-4 rounded-xl border border-base-content/10 bg-base-200/60 p-3 text-xs font-medium text-base-content/70">Tes liens publics apparaîtront ici.</p>}
             </div>
-            <div className="mt-4 rounded-2xl border border-primary/25 bg-primary/10 p-3 text-xs font-medium leading-relaxed text-base-content/80">Email, rôle, wallet et tickets ne sont jamais affichés sur la page publique.</div>
+            <p className="mt-4 text-xs font-medium leading-relaxed text-base-content/70">Email, rôle, wallet et tickets restent privés.</p>
             <div className="mt-4 grid gap-2">
               <p className="truncate rounded-xl border border-base-content/10 bg-base-100 px-3 py-2 text-xs font-semibold text-base-content/75">{publicUrl}</p>
               <a className={`btn h-10 rounded-xl ${canOpenPublicProfile ? "border-0 bg-primary text-primary-content hover:bg-primary/90" : "pointer-events-none border-base-content/10 bg-base-200/70 text-base-content/60"}`} href={canOpenPublicProfile ? `/u/${normalizedProfileName}` : "/auth/profile"} aria-disabled={!canOpenPublicProfile}>Voir le profil public</a>
