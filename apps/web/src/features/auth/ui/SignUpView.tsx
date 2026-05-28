@@ -1,5 +1,5 @@
 import { AuthView } from '@daveyplate/better-auth-ui'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { authClient } from '@/lib/auth-client'
 
 import AuthProviderBridge from './AuthProviderBridge'
@@ -10,14 +10,43 @@ import { authViewLocalization } from './auth-ui.localization'
 import { authViewClassNames } from './auth-ui.theme'
 import { resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthEntryViewProps } from './auth-ui.types'
-import type { WelcomeSettings } from './welcome/welcome-modal.types'
+import type { WelcomeEventContext, WelcomeSettings } from './welcome/welcome-modal.types'
 
-const isWelcomePreviewEnabled = () =>
-  import.meta.env.DEV &&
-  typeof window !== 'undefined' &&
-  new URL(window.location.href).searchParams.get('welcomePreview') === '1'
+const isWelcomePreviewEnabled = () => {
+  if (typeof window === 'undefined') return false
+
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  return (import.meta.env.DEV || isLocalHost) && new URL(window.location.href).searchParams.get('welcomePreview') === '1'
+}
 
 const defaultWelcomeAvatarUrl = resolveAuthAvatarUrl({ id: 'welcome-preview', name: 'Ami doux' })
+
+const readWelcomeEventContext = (redirectTo: string): WelcomeEventContext | null => {
+  if (typeof window === 'undefined') return null
+
+  const params = new URL(window.location.href).searchParams
+  if (params.get('welcomeIntent') !== 'eventParticipation') return null
+
+  const slug = params.get('eventSlug')?.trim()
+  if (!slug) return null
+
+  return {
+    slug,
+    title: params.get('eventTitle')?.trim() || 'Cet événement',
+    dateLabel: params.get('eventDate')?.trim() || undefined,
+    image: params.get('eventImage')?.trim() || undefined,
+    format: params.get('eventFormat')?.trim() || undefined,
+    returnTo: redirectTo || `/events/${slug}`,
+  }
+}
+
+const appendEventJoinState = (href: string, state: string) => {
+  if (typeof window === 'undefined') return href
+
+  const url = new URL(href, window.location.origin)
+  url.searchParams.set('welcomeEventJoin', state)
+  return `${url.pathname}${url.search}${url.hash}`
+}
 
 const signUpAuthViewClassNames = {
   ...authViewClassNames,
@@ -38,6 +67,9 @@ export default function SignUpView({
   const [welcomeModalOpen, setWelcomeModalOpen] = useState(isWelcomePreviewEnabled)
   const [afterWelcomeRedirectTo, setAfterWelcomeRedirectTo] = useState(redirectTo)
   const [welcomeAvatarUrl, setWelcomeAvatarUrl] = useState(defaultWelcomeAvatarUrl)
+  const [welcomeEventContext, setWelcomeEventContext] = useState<WelcomeEventContext | null>(() =>
+    readWelcomeEventContext(redirectTo),
+  )
 
   const refreshWelcomeAvatar = async () => {
     try {
@@ -53,14 +85,23 @@ export default function SignUpView({
     }
   }
 
+  useEffect(() => {
+    if (!isWelcomePreviewEnabled()) return
+
+    setWelcomePreviewMode(true)
+    setWelcomeModalOpen(true)
+    setWelcomeEventContext(readWelcomeEventContext(redirectTo))
+  }, [redirectTo])
+
   const handleSignupNavigate = (href: string) => {
     setWelcomePreviewMode(false)
     setAfterWelcomeRedirectTo(href)
+    setWelcomeEventContext(readWelcomeEventContext(href))
     setWelcomeModalOpen(true)
     void refreshWelcomeAvatar()
   }
 
-  const handleWelcomeComplete = async ({ nickname, avatarImage }: WelcomeSettings) => {
+  const handleWelcomeComplete = async ({ nickname, avatarImage, eventParticipationDecision }: WelcomeSettings) => {
     const trimmedNickname = nickname.trim()
 
     if (!welcomePreviewMode && (trimmedNickname.length > 0 || avatarImage)) {
@@ -82,6 +123,46 @@ export default function SignUpView({
 
     if (welcomePreviewMode) {
       setWelcomePreviewMode(false)
+      return
+    }
+
+    if (welcomeEventContext) {
+      if (eventParticipationDecision === 'confirm') {
+        try {
+          const res = await fetch(`/api/events/${welcomeEventContext.slug}/join`, {
+            method: 'POST',
+            credentials: 'include',
+          })
+
+          if (res.status === 201) {
+            window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'registered')
+            return
+          }
+
+          if (res.status === 409) {
+            window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'already_registered')
+            return
+          }
+
+          if (res.status === 402) {
+            window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'ticket_unavailable')
+            return
+          }
+
+          if (res.status === 410) {
+            window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'event_ended')
+            return
+          }
+        } catch {
+          window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'error')
+          return
+        }
+
+        window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'error')
+        return
+      }
+
+      window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'declined')
       return
     }
 
@@ -115,6 +196,7 @@ export default function SignUpView({
         <WelcomeModal
           isOpen={welcomeModalOpen}
           initialAvatarUrl={welcomeAvatarUrl}
+          eventContext={welcomeEventContext}
           onComplete={handleWelcomeComplete}
         />
       </>

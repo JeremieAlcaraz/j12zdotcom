@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, Camera, Gift, Ticket, Volume2, VolumeX } from 'lucide-react'
+import { ArrowRight, Camera, Calendar, Gift, Ticket, Video, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { optimizeAvatarForUpload } from '../avatar.utils'
@@ -7,7 +7,7 @@ import { playChime, playPop } from './welcome-modal.audio'
 import { LOVE_COINS_GUIDE_HREF, SVG_HEART, TODOUX_TICKET_FREE_IMAGE, WELCOME_THEME_VARS } from './welcome-modal.data'
 import type { FloatingShape, WelcomeModalProps } from './welcome-modal.types'
 
-export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: WelcomeModalProps) {
+export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl, eventContext }: WelcomeModalProps) {
   const avatarInputRef = useRef<HTMLInputElement>(null)
   const [step, setStep] = useState(1)
   const [nickname, setNickname] = useState('')
@@ -40,6 +40,7 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: W
 
   const welcomeThemeStyle = WELCOME_THEME_VARS as CSSProperties
   const displayNickname = nickname.trim() || 'Ami doux'
+  const totalSteps = eventContext ? 3 : 2
 
   const handleAvatarSelected = async (file: File | undefined) => {
     if (!file) return
@@ -73,7 +74,7 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: W
     }
   }
 
-  const handleComplete = async () => {
+  const handleComplete = async (eventParticipationDecision?: 'confirm' | 'decline') => {
     setIsCompleting(true)
     if (audioEnabled) playChime(523.25, 659.25, 1.2)
 
@@ -81,6 +82,7 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: W
       nickname: displayNickname,
       avatarImage,
       audioEnabled,
+      eventParticipationDecision,
     })
 
     setIsCompleting(false)
@@ -194,7 +196,7 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: W
           </button>
 
           <div className="mb-8 mt-1 flex justify-center gap-2">
-            {[1, 2].map(num => (
+            {Array.from({ length: totalSteps }, (_, index) => index + 1).map(num => (
               <div
                 key={num}
                 className={`h-2 rounded-full bg-current transition-all duration-500 ${
@@ -307,9 +309,61 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: W
                 </a>
               </motion.div>
             )}
+
+            {step === 3 && eventContext && (
+              <motion.div
+                key="step3"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.4 }}
+                className="flex flex-col items-center"
+              >
+                <div className="welcome-modal-icon-soft mb-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold uppercase tracking-[0.12em]">
+                  <Ticket className="size-4" />
+                  Ton intention est gardée
+                </div>
+
+                <h2 className="welcome-modal-display-font mb-3 text-3xl font-bold tracking-tight md:text-4xl">
+                  Tu veux utiliser ton ticket maintenant ?
+                </h2>
+                <p className="welcome-modal-muted mx-auto mb-6 max-w-md text-base">
+                  Tu venais pour cet événement. Todoux peut valider ta participation avec ton ticket rose.
+                </p>
+
+                <div className="welcome-modal-selected w-full max-w-md overflow-hidden rounded-[2rem] border-2 p-3 text-left">
+                  {eventContext.image ? (
+                    <img
+                      src={eventContext.image}
+                      alt=""
+                      className="mb-4 aspect-[16/9] w-full rounded-[1.5rem] object-cover"
+                    />
+                  ) : null}
+                  <div className="space-y-3 px-2 pb-2">
+                    <h3 className="welcome-modal-display-font text-xl font-bold leading-tight">
+                      {eventContext.title}
+                    </h3>
+                    <div className="welcome-modal-muted flex flex-wrap gap-3 text-sm font-semibold">
+                      {eventContext.dateLabel ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="size-4" />
+                          {eventContext.dateLabel}
+                        </span>
+                      ) : null}
+                      {eventContext.format ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <Video className="size-4" />
+                          {eventContext.format}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
           </AnimatePresence>
 
-          <div className="mt-10 flex items-center justify-end gap-4 border-t border-current/10 pt-6">
+          <div className="mt-10 flex flex-wrap items-center justify-end gap-3 border-t border-current/10 pt-6">
             {step === 1 ? (
               <button
                 onClick={handleNextStep}
@@ -320,9 +374,23 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: W
                 Continuer
                 <ArrowRight className="size-4" />
               </button>
-            ) : (
+            ) : null}
+
+            {step === 2 && eventContext ? (
               <button
-                onClick={handleComplete}
+                onClick={() => setStep(3)}
+                id="modal-next-btn"
+                className="welcome-modal-primary welcome-modal-focus flex cursor-pointer select-none items-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold transition-all hover:scale-105 active:scale-95"
+                type="button"
+              >
+                Continuer
+                <ArrowRight className="size-4" />
+              </button>
+            ) : null}
+
+            {step === 2 && !eventContext ? (
+              <button
+                onClick={() => void handleComplete()}
                 id="modal-next-btn"
                 className="welcome-modal-primary welcome-modal-focus flex cursor-pointer select-none items-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold transition-all hover:scale-105 active:scale-95 disabled:cursor-wait disabled:opacity-70"
                 disabled={isCompleting}
@@ -331,7 +399,30 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl }: W
                 Voir les prochains événements
                 <ArrowRight className="size-4" />
               </button>
-            )}
+            ) : null}
+
+            {step === 3 && eventContext ? (
+              <>
+                <button
+                  onClick={() => void handleComplete('decline')}
+                  className="welcome-modal-focus rounded-2xl px-5 py-3 text-sm font-semibold transition-all hover:bg-[color-mix(in_srgb,var(--ds-bg)_55%,transparent)] disabled:cursor-wait disabled:opacity-70"
+                  disabled={isCompleting}
+                  type="button"
+                >
+                  Euh non, je vais y réfléchir
+                </button>
+                <button
+                  onClick={() => void handleComplete('confirm')}
+                  id="modal-next-btn"
+                  className="welcome-modal-primary welcome-modal-focus flex cursor-pointer select-none items-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold transition-all hover:scale-105 active:scale-95 disabled:cursor-wait disabled:opacity-70"
+                  disabled={isCompleting}
+                  type="button"
+                >
+                  Oui, je le veux !
+                  <ArrowRight className="size-4" />
+                </button>
+              </>
+            ) : null}
           </div>
         </div>
       </motion.div>

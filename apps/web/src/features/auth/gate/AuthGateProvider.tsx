@@ -45,6 +45,11 @@ const redirectToSignIn = (redirectTo: string) => {
   window.location.href = `/auth/signin?redirect=${encodeURIComponent(redirectTo)}`
 }
 
+const redirectToAuthUrl = (url: string) => {
+  if (typeof window === 'undefined') return
+  window.location.href = url
+}
+
 export default function AuthGateProvider({ children, onEvent }: AuthGateProviderProps) {
   const session = authClient.useSession()
   const isAuthenticated = Boolean(session.data?.session)
@@ -99,7 +104,11 @@ export default function AuthGateProvider({ children, onEvent }: AuthGateProvider
       options.onBlocked?.(context)
 
       if (mode === 'redirect') {
-        redirectToSignIn(redirectTo)
+        if (options.unauthenticatedRedirectUrl) {
+          redirectToAuthUrl(options.unauthenticatedRedirectUrl)
+        } else {
+          redirectToSignIn(redirectTo)
+        }
       } else {
         setLoginPrompt({
           isOpen: true,
