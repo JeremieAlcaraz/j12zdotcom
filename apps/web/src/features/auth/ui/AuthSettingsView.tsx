@@ -331,52 +331,50 @@ export default function AuthSettingsView({
                 </a>
               </section>
 
-              <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Wallet</h3>
+              <section className="rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Wallet</h3>
+                  <a href="/shop/ticket-violet" className="text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                    Acheter un ticket
+                  </a>
+                </div>
+
                 <WalletSummary
                   wallet={wallet}
                   status={walletStatus}
                   error={walletError}
-                  className="mt-3 border-base-200/70 bg-base-100 p-0 shadow-none"
+                  compact={true}
+                  className="mt-3 border-0 bg-transparent p-0 shadow-none"
                 />
 
                 {wallet && (
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-base-content/55">
-                    <p className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2">
-                      Ticket Rose : expire le {freeTicketExpiryLabel}
-                    </p>
-                    <p className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2">
-                      Ticket Violet : permanent
-                    </p>
-                  </div>
+                  <ul className="mt-4 grid gap-2 text-xs font-medium leading-relaxed text-base-content/78">
+                    <li className="flex items-start gap-2">
+                      <img src="/ticket-free.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>Ticket Rose offert chaque mois, expire le {freeTicketExpiryLabel}.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <img src="/ticket-paid.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>
+                        Ticket Violet permanent, disponible sur la{' '}
+                        <a href="/shop/ticket-violet" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                          boutique
+                        </a>
+                        .
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <img src="/love-coin.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>
+                        Love Coins utilisables pour obtenir des Tickets Violet ({' '}
+                        <a href="/blog/love-coins" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                          en savoir plus
+                        </a>
+                        ).
+                      </span>
+                    </li>
+                  </ul>
                 )}
-
-                <ul className="mt-3 grid gap-1.5 text-xs text-base-content/65">
-                  <li className="flex items-start gap-2">
-                    <img src="/ticket-free.svg" alt="Ticket rose gratuit" className="mt-0.5 h-4 w-4" />
-                    <span>1 ticket rose est offert au debut de chaque mois a tous les comptes.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <img src="/ticket-paid.svg" alt="Ticket payant" className="mt-0.5 h-4 w-4" />
-                    <span>
-                      Un ticket payant peut s'acheter sur la{' '}
-                      <a href="/shop/ticket-violet" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
-                        boutique (Ticket Violet)
-                      </a>{' '}
-                      (en € ou en Love Coins).
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <img src="/love-coin.svg" alt="Love Coin" className="mt-0.5 h-4 w-4" />
-                    <span>
-                      Un Love Coin est une monnaie du site. Les Love Coins peuvent s'obtenir de plusieurs facons ({' '}
-                      <a href="/blog/love-coins" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
-                        en savoir plus
-                      </a>
-                      ).
-                    </span>
-                  </li>
-                </ul>
               </section>
 
             </aside>
