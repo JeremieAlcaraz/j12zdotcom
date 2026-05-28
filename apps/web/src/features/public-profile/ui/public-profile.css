@@ -503,11 +503,12 @@
   transition: filter 180ms ease;
 }
 
-.soft-profile-badge__shape svg {
+.soft-profile-badge__shape > svg:not(.soft-profile-badge__icon) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  filter: drop-shadow(0 0.08rem 0.08rem rgba(45, 58, 49, 0.08));
 }
 
 .soft-profile-badge__icon {
@@ -587,7 +588,8 @@
 }
 
 .soft-profile-socials a:hover,
-.soft-profile-socials a:focus-visible {
+.soft-profile-socials a:focus-visible,
+.soft-profile-socials__placeholder:hover {
   border-color: #d4dcd1;
   color: #4a634e;
   outline: none;
