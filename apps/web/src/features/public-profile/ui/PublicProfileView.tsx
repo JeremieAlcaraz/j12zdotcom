@@ -62,7 +62,7 @@ export default function PublicProfileView({ profile }: PublicProfileViewProps) {
 
       <div className="public-profile__grid">
         <section className="public-profile__card public-profile__card--main" aria-labelledby="public-profile-bio-title">
-          <h2 id="public-profile-bio-title">A propos</h2>
+          <h2 id="public-profile-bio-title">À propos</h2>
           {profile.bio ? (
             <p>{profile.bio}</p>
           ) : (
@@ -88,7 +88,7 @@ export default function PublicProfileView({ profile }: PublicProfileViewProps) {
           ) : null}
 
           {profile.communitySince ? (
-            <section className="public-profile__card public-profile__mini-card" aria-label="Anciennete publique">
+            <section className="public-profile__card public-profile__mini-card" aria-label="Ancienneté publique">
               <span className="public-profile__mini-label">Dans la communauté depuis</span>
               <strong>{formatCommunitySince(profile.communitySince)}</strong>
             </section>

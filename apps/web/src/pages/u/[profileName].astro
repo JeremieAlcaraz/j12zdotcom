@@ -2,48 +2,11 @@
 export const prerender = false
 
 import BaseLayout from "@/layouts/Base.astro"
-import { PublicProfileState, PublicProfileView } from "@features/public-profile"
+import { loadPublicProfile, PublicProfileState, PublicProfileView } from "@features/public-profile"
 import "@features/public-profile/ui/public-profile.css"
-import type { PublicUserProfileDto } from "@jeremie/domain"
 import { siteConfig } from "@site/config/siteConfig"
 
-const CORE_INTERNAL_BASE_URL = (
-  import.meta.env.CORE_INTERNAL_BASE_URL || "http://127.0.0.1:3000"
-).replace(/\/+$/, "")
-
-const rawProfileName = Astro.params.profileName ?? ""
-const profileName = rawProfileName.trim()
-
-type LoadState =
-  | { status: "found"; profile: PublicUserProfileDto }
-  | { status: "not-found" }
-  | { status: "error" }
-
-async function loadPublicProfile(name: string): Promise<LoadState> {
-  if (!name) return { status: "not-found" }
-
-  try {
-    const response = await fetch(
-      `${CORE_INTERNAL_BASE_URL}/api/public-profiles/${encodeURIComponent(name)}`,
-      { headers: { Accept: "application/json" } }
-    )
-
-    if (response.status === 404) return { status: "not-found" }
-    if (!response.ok) return { status: "error" }
-
-    const payload = await response.json() as {
-      success?: boolean
-      data?: PublicUserProfileDto
-    }
-
-    if (!payload.success || !payload.data) return { status: "error" }
-    return { status: "found", profile: payload.data }
-  } catch (error) {
-    console.error("[u/profileName] failed to load public profile", error)
-    return { status: "error" }
-  }
-}
-
+const profileName = (Astro.params.profileName ?? "").trim()
 const state = await loadPublicProfile(profileName)
 
 if (state.status === "not-found") {
