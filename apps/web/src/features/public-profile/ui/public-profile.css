@@ -313,7 +313,7 @@
 
 .public-profile-page:has(.soft-public-profile) {
   min-height: 100vh;
-  overflow: clip;
+  overflow: visible;
   padding-block: 0;
   background: #faf9f6;
   color: #3d3d3d;
@@ -327,8 +327,8 @@
 .soft-public-profile {
   display: flex;
   width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
+  min-height: calc(100vh - 5rem);
+  overflow: visible;
   background: #faf9f6;
   color: #3d3d3d;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -342,16 +342,14 @@
 }
 
 .soft-profile-sidebar {
-  position: sticky;
-  top: 0;
+  position: relative;
   display: flex;
   width: min(100%, 28rem);
-  height: 100vh;
+  min-height: calc(100vh - 5rem);
   flex: 0 0 33.333%;
   flex-direction: column;
   align-items: center;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: visible;
   border-right: 1px solid #eeebe3;
   background: #fdfbf9;
   padding: clamp(1.5rem, 3vw, 2rem);
