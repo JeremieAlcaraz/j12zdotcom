@@ -5,6 +5,12 @@ export type EditablePublicProfile = Omit<PublicUserProfile, "createdAt" | "updat
   updatedAt: string
 }
 
+export type PublicProfileMenuTarget = {
+  label: "Mon profil" | "Créer mon profil public"
+  href: string
+  isPublic: boolean
+}
+
 export type PublicProfileSettingsPatch = {
   profileName?: string
   displayName?: string
@@ -41,6 +47,22 @@ export async function getMyPublicProfile(): Promise<EditablePublicProfile | null
   const payload = await response.json() as ApiResult<EditablePublicProfile | null>
   if (!payload.success) throw new Error("Impossible de charger le profil public.")
   return payload.data ?? null
+}
+
+export function publicProfileToMenuTarget(profile: EditablePublicProfile | null): PublicProfileMenuTarget {
+  if (profile?.isPublic && profile.profileName) {
+    return {
+      label: "Mon profil",
+      href: `/u/${profile.profileName}`,
+      isPublic: true,
+    }
+  }
+
+  return {
+    label: "Créer mon profil public",
+    href: "/auth/settings#profil-public",
+    isPublic: false,
+  }
 }
 
 export async function saveMyPublicProfile(patch: PublicProfileSettingsPatch): Promise<EditablePublicProfile> {
