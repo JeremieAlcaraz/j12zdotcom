@@ -35,7 +35,7 @@ const description = state.status === "found"
 >
   <section class="public-profile-page" aria-label="Profil public membre">
     {state.status === "found" ? (
-      <PublicProfileView profile={state.profile} />
+      <PublicProfileView profile={state.profile} client:load />
     ) : state.status === "not-found" ? (
       <PublicProfileState
         title="Profil introuvable"
