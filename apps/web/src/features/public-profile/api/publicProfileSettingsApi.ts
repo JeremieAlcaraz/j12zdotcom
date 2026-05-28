@@ -31,7 +31,7 @@ type ApiResult<T> = {
 
 async function parseApiError(response: Response): Promise<string> {
   const payload = await response.json().catch(() => null) as { error?: unknown } | null
-  if (response.status === 409) return "Ce nom de profil est déjà pris."
+  if (response.status === 409) return "Cette adresse publique est déjà prise."
   if (payload?.error && typeof payload.error === "string") return payload.error
   return "Impossible d'enregistrer le profil public pour le moment."
 }

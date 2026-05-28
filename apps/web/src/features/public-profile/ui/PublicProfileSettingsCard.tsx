@@ -53,9 +53,11 @@ function toDraftLinks(links: PublicProfileSocialLink[] = []): SocialLinkDraft[] 
 
 function toFormState(profile: EditablePublicProfile | null, defaultDisplayName?: string): FormState {
   if (!profile) {
+    const displayName = defaultDisplayName?.trim() || ""
     return {
       ...emptyForm,
-      displayName: defaultDisplayName?.trim() || "",
+      profileName: normalizePublicProfileName(displayName),
+      displayName,
     }
   }
 
@@ -121,6 +123,8 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
   const [status, setStatus] = useState<"idle" | "loading" | "saving" | "publishing">("loading")
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [isEditingSlug, setIsEditingSlug] = useState(false)
+  const [hasCustomProfileName, setHasCustomProfileName] = useState(false)
 
   useEffect(() => {
     let mounted = true
@@ -133,6 +137,8 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
         if (!mounted) return
         setProfile(loaded)
         setForm(toFormState(loaded, defaultDisplayName))
+        setHasCustomProfileName(Boolean(loaded?.profileName))
+        setIsEditingSlug(false)
       } catch (loadError) {
         if (!mounted) return
         setError(loadError instanceof Error ? loadError.message : "Impossible de charger le profil public.")
@@ -161,6 +167,27 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
     setError(null)
   }
 
+  function updateDisplayName(displayName: string) {
+    setForm(current => ({
+      ...current,
+      displayName,
+      profileName: hasCustomProfileName ? current.profileName : normalizePublicProfileName(displayName),
+    }))
+    setMessage(null)
+    setError(null)
+  }
+
+  function updateProfileName(profileName: string) {
+    setHasCustomProfileName(true)
+    updateForm({ profileName })
+  }
+
+  function resetGeneratedProfileName() {
+    setHasCustomProfileName(false)
+    setIsEditingSlug(false)
+    updateForm({ profileName: normalizePublicProfileName(form.displayName) })
+  }
+
   async function saveProfile() {
     setStatus("saving")
     setError(null)
@@ -169,7 +196,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
     const parsedName = PublicProfileNameSchema.safeParse(form.profileName)
     if (!parsedName.success) {
       setStatus("idle")
-      setError("Choisis une URL publique valide avant d'enregistrer.")
+      setError("Choisis une adresse publique valide avant d'enregistrer.")
       return null
     }
 
@@ -293,27 +320,51 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
 
           <div className="mt-4 grid gap-3">
             <label className="grid gap-1 text-sm font-semibold text-base-content">
-              URL publique
-              <input
-                value={form.profileName}
-                onChange={event => updateForm({ profileName: event.target.value })}
-                className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100"
-                placeholder="mon-profil"
-                autoComplete="off"
-                disabled={isBusy}
-              />
-              <span className="text-xs font-semibold text-base-content/75">
-                Aperçu : <a className="underline decoration-primary/60 underline-offset-2 hover:text-primary" href={normalizedProfileName ? `/u/${normalizedProfileName}` : "/u/mon-profil"}>{publicUrl}</a>
-              </span>
-              {form.profileName && !profileNameCheck.success && (
-                <span className="text-xs font-medium text-error">URL invalide ou réservée.</span>
-              )}
+              Nom public
+              <input value={form.displayName} onChange={event => updateDisplayName(event.target.value)} className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100" maxLength={100} disabled={isBusy} />
             </label>
 
-            <label className="grid gap-1 text-sm font-semibold text-base-content">
-              Nom public
-              <input value={form.displayName} onChange={event => updateForm({ displayName: event.target.value })} className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100" maxLength={100} disabled={isBusy} />
-            </label>
+            <div className="rounded-2xl border border-base-content/10 bg-base-200/55 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-sm font-semibold text-base-content">Adresse publique</p>
+                  <a className="mt-1 block break-all text-sm font-black text-primary underline decoration-primary/40 underline-offset-2" href={normalizedProfileName ? `/u/${normalizedProfileName}` : "/u/mon-profil"}>
+                    {publicUrl}
+                  </a>
+                </div>
+                <button type="button" className="btn btn-xs rounded-xl border-base-content/15 bg-base-100 text-base-content" onClick={() => setIsEditingSlug(current => !current)} disabled={isBusy}>
+                  {isEditingSlug ? "Masquer" : "Modifier"}
+                </button>
+              </div>
+
+              {isEditingSlug && (
+                <label className="mt-3 grid gap-1 text-sm font-semibold text-base-content">
+                  Slug personnalisé
+                  <input
+                    value={form.profileName}
+                    onChange={event => updateProfileName(event.target.value)}
+                    className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100"
+                    placeholder="mon-profil"
+                    autoComplete="off"
+                    disabled={isBusy}
+                  />
+                  <span className="text-xs font-medium text-base-content/70">
+                    À modifier seulement si tu veux une adresse différente du nom public.
+                  </span>
+                  {profile?.isPublic && (
+                    <span className="text-xs font-medium text-warning">Changer cette adresse peut casser les liens déjà partagés.</span>
+                  )}
+                  {form.profileName && !profileNameCheck.success && (
+                    <span className="text-xs font-medium text-error">Adresse invalide ou réservée.</span>
+                  )}
+                  {hasCustomProfileName && (
+                    <button type="button" className="justify-self-start text-xs font-bold text-primary underline decoration-primary/50 underline-offset-2" onClick={resetGeneratedProfileName} disabled={isBusy}>
+                      Regénérer depuis le nom public
+                    </button>
+                  )}
+                </label>
+              )}
+            </div>
 
             <label className="grid gap-1 text-sm font-semibold text-base-content">
               Headline
