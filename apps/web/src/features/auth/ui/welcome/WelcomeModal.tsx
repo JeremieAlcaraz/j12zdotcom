@@ -116,7 +116,6 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl, eve
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[color-mix(in_srgb,var(--ds-primary)_10%,transparent)] p-4 backdrop-blur-md">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
         @keyframes welcome-modal-float-slow {
           0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
           50% { transform: translateY(-20px) rotate(10deg) scale(1.05); }
@@ -125,8 +124,8 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl, eve
           0%, 100% { transform: scale(1); opacity: 0.9; }
           50% { transform: scale(1.04); opacity: 1; }
         }
-        .welcome-modal-font { font-family: 'Quicksand', sans-serif; }
-        .welcome-modal-display-font { font-family: 'Fredoka', 'Quicksand', sans-serif; }
+        .welcome-modal-font { font-family: var(--font-family-sans, system-ui, sans-serif); }
+        .welcome-modal-display-font { font-family: var(--font-family-illustration, var(--font-family-heading, system-ui, sans-serif)); }
         .welcome-modal-animate-pulse-gentle { animation: welcome-modal-pulse-gentle 3s ease-in-out infinite; }
         .welcome-modal-surface {
           background: color-mix(in srgb, var(--ds-bg) 86%, white 14%);
@@ -134,7 +133,7 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl, eve
           color: var(--welcome-accent-strong);
           box-shadow: 0 28px 90px -42px color-mix(in srgb, var(--welcome-accent) 55%, black);
         }
-        .welcome-modal-muted { color: color-mix(in srgb, var(--welcome-accent-strong) 72%, transparent); }
+        .welcome-modal-muted { color: color-mix(in srgb, var(--welcome-accent-strong) 84%, var(--ds-bg)); }
         .welcome-modal-icon-soft { background: var(--welcome-accent-soft); color: var(--welcome-accent); }
         .welcome-modal-avatar-ring {
           background: color-mix(in srgb, var(--ds-bg) 72%, white 28%);
@@ -152,7 +151,7 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl, eve
         }
         .welcome-modal-primary {
           background: color-mix(in srgb, var(--welcome-accent) 62%, var(--ds-text));
-          color: var(--ds-bg);
+          color: color-mix(in srgb, var(--ds-bg) 92%, white 8%);
           box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--welcome-accent) 75%, black);
         }
         .welcome-modal-primary:hover { background: color-mix(in srgb, var(--welcome-accent) 52%, var(--ds-text)); }
@@ -263,7 +262,7 @@ export default function WelcomeModal({ onComplete, isOpen, initialAvatarUrl, eve
                     onChange={event => setNickname(event.target.value)}
                     maxLength={18}
                     id="nickname-input-field"
-                    className={`welcome-modal-focus w-full rounded-2xl border-2 px-6 py-4 text-center text-lg font-medium outline-none transition-all placeholder-current/40 ${
+                    className={`welcome-modal-focus w-full rounded-2xl border-2 px-6 py-4 text-center text-lg font-medium outline-none transition-all placeholder-current/60 ${
                       nickname ? 'welcome-modal-selected' : 'welcome-modal-control'
                     }`}
                   />
