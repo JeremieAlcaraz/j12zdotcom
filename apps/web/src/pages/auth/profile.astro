@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@/layouts/Base.astro"
+import { PublicProfileSettingsView } from "@features/public-profile"
+import { siteConfig } from "@site/config/siteConfig"
+
+export const prerender = false
+---
+
+<BaseLayout
+  title="Mon profil public"
+  meta_title={`Mon profil public | ${siteConfig.site.title}`}
+  description="Crée, modifie et publie ton profil public."
+  image={siteConfig.metadata.image}
+  noindex={true}
+>
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:py-10 lg:px-6">
+    <PublicProfileSettingsView client:load />
+  </section>
+</BaseLayout>

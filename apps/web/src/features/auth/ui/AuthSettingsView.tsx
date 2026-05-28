@@ -11,7 +11,6 @@ import AuthUiFallback from './AuthUiFallback'
 import { authViewLocalization } from './auth-ui.localization'
 import { authSettingsCardsClassNames } from './auth-ui.theme'
 import { useWallet, WalletSummary } from '@features/gamification'
-import { PublicProfileSettingsCard } from '@features/public-profile'
 import { authClient } from '@/lib/auth-client'
 import { buildAuthAvatarSeed, buildAuthAvatarUrl, optimizeAvatarForUpload, resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthSettingsViewProps } from './auth-ui.types'
@@ -322,7 +321,15 @@ export default function AuthSettingsView({
             </section>
 
             <aside className="space-y-4 lg:col-span-4 xl:col-span-1">
-              <PublicProfileSettingsCard defaultDisplayName={profile?.name} />
+              <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Profil public</h3>
+                <p className="mt-2 text-sm leading-relaxed text-base-content/65">
+                  Gère ta page publique dans un espace dédié, séparé des paramètres du compte.
+                </p>
+                <a className="btn mt-4 h-10 rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" href="/auth/profile">
+                  Modifier mon profil public
+                </a>
+              </section>
 
               <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Wallet</h3>

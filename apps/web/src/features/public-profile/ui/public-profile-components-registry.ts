@@ -13,8 +13,14 @@ export const publicProfileComponentsRegistry = [
   },
   {
     component: "PublicProfileSettingsCard",
-    role: "Carte de paramètres permettant de créer, modifier, publier ou dépublier son profil public opt-in.",
+    role: "Carte d’édition permettant de créer, modifier, publier ou dépublier son profil public opt-in.",
     source: "./PublicProfileSettingsCard",
-    type: "settings-card",
+    type: "profile-editor-card",
+  },
+  {
+    component: "PublicProfileSettingsView",
+    role: "Page privée dédiée à l’édition du profil public, séparée des paramètres compte.",
+    source: "./PublicProfileSettingsView",
+    type: "profile-editor-page",
   },
 ] as const

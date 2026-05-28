@@ -114,14 +114,6 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (window.location.hash === "#profil-public") {
-      requestAnimationFrame(() => {
-        document.getElementById("profil-public")?.scrollIntoView({ block: "start", behavior: "smooth" })
-      })
-    }
-  }, [])
-
-  useEffect(() => {
     let mounted = true
 
     async function loadProfile() {
@@ -262,7 +254,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
   }
 
   return (
-    <section id="profil-public" className="scroll-mt-24 rounded-2xl border border-base-300/80 bg-base-100 p-4" aria-labelledby="public-profile-settings-title">
+    <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4" aria-labelledby="public-profile-settings-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 id="public-profile-settings-title" className="text-xs font-semibold uppercase tracking-wide text-base-content/60">

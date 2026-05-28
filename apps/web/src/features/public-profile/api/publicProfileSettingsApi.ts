@@ -60,7 +60,7 @@ export function publicProfileToMenuTarget(profile: EditablePublicProfile | null)
 
   return {
     label: "Créer mon profil public",
-    href: "/auth/settings#profil-public",
+    href: "/auth/profile",
     isPublic: false,
   }
 }
