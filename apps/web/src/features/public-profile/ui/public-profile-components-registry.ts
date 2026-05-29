@@ -20,7 +20,7 @@ export const publicProfileComponentsRegistry = [
   },
   {
     component: "PublicProfileSettingsCard",
-    role: "Carte d’édition en deux colonnes desktop avec formulaire, avatar public proposé depuis la photo de compte, adresse publique générée et preview live du profil public opt-in.",
+    role: "Éditeur public unifié en un seul grand cadre avec formulaire 1/3, preview 2/3, avatar public proposé depuis la photo de compte, adresse publique générée et preview live opt-in.",
     source: "./PublicProfileSettingsCard",
     type: "profile-editor-card",
   },

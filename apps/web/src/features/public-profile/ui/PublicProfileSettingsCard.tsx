@@ -323,8 +323,9 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
 
   return (
     <section aria-labelledby="public-profile-settings-title">
-      <div className="public-profile-editor-layout grid gap-5 lg:items-start">
-        <div className="min-w-0 rounded-3xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5 sm:p-5">
+      <div className="overflow-hidden rounded-3xl border border-base-content/10 bg-base-100 shadow-sm shadow-base-content/5">
+        <div className="public-profile-editor-layout grid gap-0 lg:items-stretch">
+        <div className="min-w-0 p-4 sm:p-5 lg:pr-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-base-content/10 pb-4">
             <div>
               <h3 id="public-profile-settings-title" className="text-sm font-black uppercase tracking-wide text-base-content">
@@ -475,8 +476,8 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
           </div>
         </div>
 
-        <aside className="lg:sticky lg:top-24">
-          <div className="rounded-3xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5 sm:p-5">
+        <aside className="border-t border-base-content/10 p-4 sm:p-5 lg:border-l lg:border-t-0 lg:pl-5">
+          <div>
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-black uppercase tracking-wide text-base-content">Preview publique</p>
               <span className={`rounded-full border px-2.5 py-1 text-[11px] font-black ${profile?.isPublic ? "border-success/35 bg-success/15 text-success" : "border-base-content/10 bg-base-100/80 text-base-content/75"}`}>{profile?.isPublic ? "Publié" : "Brouillon"}</span>
@@ -509,6 +510,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
             </div>
           </div>
         </aside>
+        </div>
       </div>
     </section>
   )
