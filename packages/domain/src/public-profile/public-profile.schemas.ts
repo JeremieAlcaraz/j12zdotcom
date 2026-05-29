@@ -14,6 +14,14 @@ const httpsUrlSchema = z.url().refine(
   "URL must start with http:// or https://"
 )
 
+const publicAvatarUrlSchema = z.string().refine(
+  value => {
+    if (value.startsWith("data:image/")) return /^data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);base64,/i.test(value)
+    return httpsUrlSchema.safeParse(value).success
+  },
+  "Avatar must be an http(s) URL or a base64 data image"
+)
+
 export const PublicProfileNameSchema = z
   .string()
   .trim()
@@ -85,7 +93,7 @@ export const PublicUserProfileSchema = z.object({
   userId: z.string().min(1),
   profileName: PublicProfileNameSchema,
   displayName: z.string().trim().min(1, "Display name is required").max(100, "Display name too long"),
-  avatarUrl: httpsUrlSchema.nullable().optional(),
+  avatarUrl: publicAvatarUrlSchema.nullable().optional(),
   headline: z.string().trim().max(120, "Headline too long").nullable().optional(),
   bio: z.string().trim().max(500, "Bio too long").nullable().optional(),
   isPublic: z.boolean().default(false),
@@ -108,7 +116,7 @@ export const CreatePublicUserProfileSchema = PublicUserProfileSchema.omit({
 export const UpdatePublicUserProfileSchema = z.object({
   profileName: PublicProfileNameSchema.optional(),
   displayName: z.string().trim().min(1, "Display name is required").max(100, "Display name too long").optional(),
-  avatarUrl: httpsUrlSchema.nullable().optional(),
+  avatarUrl: publicAvatarUrlSchema.nullable().optional(),
   headline: z.string().trim().max(120, "Headline too long").nullable().optional(),
   bio: z.string().trim().max(500, "Bio too long").nullable().optional(),
   isPublic: z.boolean().optional(),

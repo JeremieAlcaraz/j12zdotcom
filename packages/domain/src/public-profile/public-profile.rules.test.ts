@@ -90,6 +90,11 @@ describe("public profile update schema", () => {
       visibility: { showBadges: true },
     })
   })
+
+  it("accepts explicit data image avatars copied from account profile uploads", () => {
+    const avatarUrl = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+    expect(UpdatePublicUserProfileSchema.parse({ avatarUrl })).toEqual({ avatarUrl })
+  })
 })
 
 describe("public profile DTO", () => {

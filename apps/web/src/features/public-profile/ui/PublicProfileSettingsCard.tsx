@@ -54,8 +54,9 @@ function toDraftLinks(links: PublicProfileSocialLink[] = []): SocialLinkDraft[] 
   return links.map((link, index) => ({ ...link, localId: `${index}-${link.type}-${link.url}` }))
 }
 
-function isHttpUrl(value: string | undefined): value is string {
+function isSupportedAvatarUrl(value: string | undefined): value is string {
   if (!value) return false
+  if (/^data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);base64,/i.test(value)) return true
   try {
     const url = new URL(value)
     return url.protocol === "https:" || url.protocol === "http:"
@@ -71,14 +72,14 @@ function toFormState(profile: EditablePublicProfile | null, defaultDisplayName?:
       ...emptyForm,
       profileName: normalizePublicProfileName(displayName),
       displayName,
-      avatarUrl: isHttpUrl(defaultAvatarUrl) ? defaultAvatarUrl : "",
+      avatarUrl: isSupportedAvatarUrl(defaultAvatarUrl) ? defaultAvatarUrl : "",
     }
   }
 
   return {
     profileName: profile.profileName,
     displayName: profile.displayName,
-    avatarUrl: profile.avatarUrl ?? (isHttpUrl(defaultAvatarUrl) ? defaultAvatarUrl : ""),
+    avatarUrl: profile.avatarUrl ?? (isSupportedAvatarUrl(defaultAvatarUrl) ? defaultAvatarUrl : ""),
     headline: profile.headline ?? "",
     bio: profile.bio ?? "",
     showBadges: profile.visibility.showBadges,
@@ -222,9 +223,9 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
     }
 
     const avatarUrl = form.avatarUrl.trim()
-    if (avatarUrl && !isHttpUrl(avatarUrl)) {
+    if (avatarUrl && !isSupportedAvatarUrl(avatarUrl)) {
       setStatus("idle")
-      setError("L’URL de l’avatar public doit commencer par http:// ou https://.")
+      setError("L’avatar public doit être une URL http(s) ou une image de profil importée valide.")
       return null
     }
 
@@ -403,11 +404,11 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
                 )}
               </div>
               <label className="grid gap-1 font-semibold">
-                URL de l’avatar public
+                URL ou image encodée de l’avatar public
                 <input value={form.avatarUrl} onChange={event => updateForm({ avatarUrl: event.target.value })} className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100" placeholder="https://..." type="url" disabled={isBusy} />
               </label>
               <div className="flex flex-wrap gap-2">
-                {isHttpUrl(defaultAvatarUrl) && (
+                {isSupportedAvatarUrl(defaultAvatarUrl) && (
                   <button type="button" className="btn btn-xs rounded-xl border-base-content/15 bg-base-100 text-base-content" onClick={() => updateForm({ avatarUrl: defaultAvatarUrl })} disabled={isBusy}>
                     Utiliser ma photo de compte
                   </button>
