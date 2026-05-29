@@ -670,30 +670,32 @@
 }
 
 .soft-profile-preview-frame {
-  --soft-profile-preview-scale: 0.72;
-  height: min(72vh, 54rem);
-  overflow: auto;
+  --soft-profile-preview-scale: 0.54;
+  --soft-profile-preview-height: min(68vh, 42rem);
+  height: var(--soft-profile-preview-height);
+  overflow: hidden;
 }
 
 .soft-profile-preview-scale {
   width: calc(100% / var(--soft-profile-preview-scale));
-  min-width: 78rem;
+  min-width: 82rem;
   transform: scale(var(--soft-profile-preview-scale));
   transform-origin: top left;
 }
 
 .soft-public-profile--preview {
-  min-height: calc(min(72vh, 54rem) / var(--soft-profile-preview-scale));
-  overflow: visible;
+  min-height: calc(var(--soft-profile-preview-height) / var(--soft-profile-preview-scale));
+  overflow: hidden;
   border-radius: 2rem;
 }
 
 .soft-public-profile--preview .soft-profile-sidebar {
-  min-height: calc(min(72vh, 54rem) / var(--soft-profile-preview-scale));
+  min-height: calc(var(--soft-profile-preview-height) / var(--soft-profile-preview-scale));
 }
 
 .soft-public-profile--preview .soft-profile-content {
-  min-height: calc(min(72vh, 54rem) / var(--soft-profile-preview-scale));
+  min-height: calc(var(--soft-profile-preview-height) / var(--soft-profile-preview-scale));
+  overflow: hidden;
 }
 
 @media (max-width: 760px) {
