@@ -100,6 +100,19 @@ export default function AuthSettingsView({
     const linkLabels = new Set(['link', 'lier'])
     const unlinkLabels = new Set(['unlink', 'retirer le lien', 'delier'])
 
+    const highlightOptionalPasswordCopy = () => {
+      const description = authViewLocalization.SET_PASSWORD_DESCRIPTION
+      const candidates = Array.from(root.querySelectorAll('p, div, span')) as HTMLElement[]
+
+      for (const candidate of candidates) {
+        if (candidate.dataset.optionalPasswordHighlighted === 'true') continue
+        if (candidate.textContent?.trim() !== description) continue
+
+        candidate.dataset.optionalPasswordHighlighted = 'true'
+        candidate.innerHTML = '<span style="color: color-mix(in srgb, var(--color-primary) 50%, transparent); font-weight: 800;">Optionnel</span> : tu es déjà connecté. Ajoute un mot de passe seulement si tu veux aussi te connecter avec ton email.'
+      }
+    }
+
     const hideRedundantProviderLinkRows = () => {
       const cards = Array.from(root.querySelectorAll('[data-slot="card"]')) as HTMLElement[]
       for (const card of cards) {
@@ -121,8 +134,12 @@ export default function AuthSettingsView({
     }
 
     hideRedundantProviderLinkRows()
+    highlightOptionalPasswordCopy()
 
-    const observer = new MutationObserver(() => hideRedundantProviderLinkRows())
+    const observer = new MutationObserver(() => {
+      hideRedundantProviderLinkRows()
+      highlightOptionalPasswordCopy()
+    })
     observer.observe(root, { childList: true, subtree: true })
 
     return () => observer.disconnect()
