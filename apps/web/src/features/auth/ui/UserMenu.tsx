@@ -88,7 +88,7 @@ export default function UserMenu({
   menuItems,
   onLogout,
   onMenuItemClick,
-  subtitle = 'Pro Member',
+  subtitle = 'Membre Pro',
   className = '',
   wallet,
   coinBalance,
@@ -156,9 +156,9 @@ export default function UserMenu({
 
   // Menu items par défaut si non fournis
   const defaultMenuItems: MenuItem[] = [
-    { label: 'My Profile', icon: 'user', variant: 'default', highlight: false },
-    { label: 'Upgrade Plan', icon: 'sparkles', variant: 'default', highlight: true },
-    { label: 'Settings', icon: 'settings', variant: 'default', highlight: false },
+    { label: 'Mon profil', icon: 'user', variant: 'default', highlight: false },
+    { label: 'Améliorer mon abonnement', icon: 'sparkles', variant: 'default', highlight: true },
+    { label: 'Paramètres', icon: 'settings', variant: 'default', highlight: false },
   ]
 
   const items = menuItems || defaultMenuItems
@@ -180,7 +180,7 @@ export default function UserMenu({
         className={`border-primary/20 bg-base-100 hover:bg-base-100/80 group flex items-center rounded-full border p-1 shadow-md transition-all duration-[1500ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:shadow-lg ${isOpen ? 'ring-primary/30 scale-105 pr-3.5 ring-2 ring-offset-2' : 'pr-1 hover:pr-3.5'} `}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        aria-label="User menu"
+        aria-label="Menu utilisateur"
       >
         <div className="relative shrink-0">
           <img
@@ -199,7 +199,7 @@ export default function UserMenu({
                       ? 'bg-error'
                       : 'bg-base-300'
               }`}
-              aria-label={`Status: ${user.status}`}
+              aria-label={`Statut : ${user.status}`}
             />
           )}
         </div>
@@ -267,7 +267,7 @@ export default function UserMenu({
         {/* Menu Header with User Info */}
         <div className="from-primary/10 to-secondary/10 mb-1.5 rounded-xl bg-gradient-to-r px-3 py-2">
           <p className="text-primary mb-0.5 text-[10px] font-semibold uppercase tracking-wider">
-            Signed in as
+            Connecté en tant que
           </p>
           <p className="text-base-content truncate text-xs font-bold">{user.email}</p>
         </div>
@@ -315,7 +315,7 @@ export default function UserMenu({
 
           <DropdownMenuItem
             icon={<LogOut size={14} />}
-            label="Log Out"
+            label="Se déconnecter"
             onClick={() => {
               onLogout?.()
               setIsOpen(false)
