@@ -9,6 +9,7 @@ import "./public-profile.css"
 
 type SessionProfile = {
   name?: string
+  image?: string
 }
 
 function useSessionProfile(): SessionProfile | null {
@@ -27,7 +28,10 @@ function useSessionProfile(): SessionProfile | null {
 
         const user = payload?.user
         if (!mounted || !user) return
-        setProfile({ name: typeof user.name === "string" ? user.name : undefined })
+        setProfile({
+          name: typeof user.name === "string" ? user.name : undefined,
+          image: typeof user.image === "string" ? user.image : undefined,
+        })
       } catch {
         if (mounted) setProfile(null)
       }
@@ -63,7 +67,7 @@ function PublicProfileSettingsContent() {
         </div>
       </header>
 
-      <PublicProfileSettingsCard defaultDisplayName={profile?.name} />
+      <PublicProfileSettingsCard defaultDisplayName={profile?.name} defaultAvatarUrl={profile?.image} />
     </div>
   )
 }

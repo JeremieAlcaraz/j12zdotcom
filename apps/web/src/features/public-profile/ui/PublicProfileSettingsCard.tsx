@@ -15,6 +15,7 @@ import {
 
 type PublicProfileSettingsCardProps = {
   defaultDisplayName?: string
+  defaultAvatarUrl?: string
 }
 
 type SocialLinkDraft = PublicProfileSocialLink & { localId: string }
@@ -22,6 +23,7 @@ type SocialLinkDraft = PublicProfileSocialLink & { localId: string }
 type FormState = {
   profileName: string
   displayName: string
+  avatarUrl: string
   headline: string
   bio: string
   showBadges: boolean
@@ -41,6 +43,7 @@ const SOCIAL_LINK_TYPES: Array<{ value: PublicProfileSocialLinkType; label: stri
 const emptyForm: FormState = {
   profileName: "",
   displayName: "",
+  avatarUrl: "",
   headline: "",
   bio: "",
   showBadges: false,
@@ -51,19 +54,31 @@ function toDraftLinks(links: PublicProfileSocialLink[] = []): SocialLinkDraft[] 
   return links.map((link, index) => ({ ...link, localId: `${index}-${link.type}-${link.url}` }))
 }
 
-function toFormState(profile: EditablePublicProfile | null, defaultDisplayName?: string): FormState {
+function isHttpUrl(value: string | undefined): value is string {
+  if (!value) return false
+  try {
+    const url = new URL(value)
+    return url.protocol === "https:" || url.protocol === "http:"
+  } catch {
+    return false
+  }
+}
+
+function toFormState(profile: EditablePublicProfile | null, defaultDisplayName?: string, defaultAvatarUrl?: string): FormState {
   if (!profile) {
     const displayName = defaultDisplayName?.trim() || ""
     return {
       ...emptyForm,
       profileName: normalizePublicProfileName(displayName),
       displayName,
+      avatarUrl: isHttpUrl(defaultAvatarUrl) ? defaultAvatarUrl : "",
     }
   }
 
   return {
     profileName: profile.profileName,
     displayName: profile.displayName,
+    avatarUrl: profile.avatarUrl ?? (isHttpUrl(defaultAvatarUrl) ? defaultAvatarUrl : ""),
     headline: profile.headline ?? "",
     bio: profile.bio ?? "",
     showBadges: profile.visibility.showBadges,
@@ -117,9 +132,9 @@ function validateSocialLinks(links: PublicProfileSocialLink[]): string | null {
   return null
 }
 
-export default function PublicProfileSettingsCard({ defaultDisplayName }: PublicProfileSettingsCardProps) {
+export default function PublicProfileSettingsCard({ defaultDisplayName, defaultAvatarUrl }: PublicProfileSettingsCardProps) {
   const [profile, setProfile] = useState<EditablePublicProfile | null>(null)
-  const [form, setForm] = useState<FormState>(() => toFormState(null, defaultDisplayName))
+  const [form, setForm] = useState<FormState>(() => toFormState(null, defaultDisplayName, defaultAvatarUrl))
   const [status, setStatus] = useState<"idle" | "loading" | "saving" | "publishing">("loading")
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -136,7 +151,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
         const loaded = await getMyPublicProfile()
         if (!mounted) return
         setProfile(loaded)
-        setForm(toFormState(loaded, defaultDisplayName))
+        setForm(toFormState(loaded, defaultDisplayName, defaultAvatarUrl))
         setHasCustomProfileName(Boolean(loaded?.profileName))
         setIsEditingSlug(false)
       } catch (loadError) {
@@ -152,7 +167,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
     return () => {
       mounted = false
     }
-  }, [defaultDisplayName])
+  }, [defaultDisplayName, defaultAvatarUrl])
 
   const normalizedProfileName = useMemo(() => normalizePublicProfileName(form.profileName), [form.profileName])
   const profileNameCheck = useMemo(() => PublicProfileNameSchema.safeParse(form.profileName), [form.profileName])
@@ -206,6 +221,13 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
       return null
     }
 
+    const avatarUrl = form.avatarUrl.trim()
+    if (avatarUrl && !isHttpUrl(avatarUrl)) {
+      setStatus("idle")
+      setError("L’URL de l’avatar public doit commencer par http:// ou https://.")
+      return null
+    }
+
     const links = sanitizeSocialLinks(form.socialLinks)
     const linkError = validateSocialLinks(links)
     if (linkError) {
@@ -219,12 +241,13 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
         profileName: parsedName.data,
         displayName: form.displayName.trim(),
         headline: form.headline.trim() || null,
+        avatarUrl: avatarUrl || null,
         bio: form.bio.trim() || null,
         socialLinks: links,
         visibility: { showBadges: form.showBadges },
       })
       setProfile(saved)
-      setForm(toFormState(saved, defaultDisplayName))
+      setForm(toFormState(saved, defaultDisplayName, defaultAvatarUrl))
       setMessage("Profil public enregistré.")
       return saved
     } catch (saveError) {
@@ -245,7 +268,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
     try {
       const published = await publishMyPublicProfile()
       setProfile(published)
-      setForm(toFormState(published, defaultDisplayName))
+      setForm(toFormState(published, defaultDisplayName, defaultAvatarUrl))
       setMessage("Profil public activé. Tu peux partager ton URL.")
     } catch (publishError) {
       setError(publishError instanceof Error ? publishError.message : "Impossible d'activer le profil public.")
@@ -261,7 +284,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
     try {
       const unpublished = await unpublishMyPublicProfile()
       setProfile(unpublished)
-      setForm(toFormState(unpublished, defaultDisplayName))
+      setForm(toFormState(unpublished, defaultDisplayName, defaultAvatarUrl))
       setMessage("Profil public désactivé.")
     } catch (unpublishError) {
       setError(unpublishError instanceof Error ? unpublishError.message : "Impossible de désactiver le profil public.")
@@ -293,6 +316,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
   const previewHeadline = form.headline.trim() || "Ta headline apparaîtra ici."
   const previewBio = form.bio.trim() || "Ta bio publique apparaîtra ici."
   const previewLinks = sanitizeSocialLinks(form.socialLinks).filter(link => link.label && link.url)
+  const previewAvatarUrl = form.avatarUrl.trim()
   const previewInitials = getInitials(previewDisplayName)
   const canOpenPublicProfile = profileNameCheck.success && Boolean(normalizedProfileName)
 
@@ -362,6 +386,40 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
               )}
             </div>
 
+            <div className="grid gap-2 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="font-semibold">Photo publique</p>
+                  <p className="mt-1 text-xs font-medium text-base-content/70">
+                    Proposée depuis ta photo de compte, publiée seulement après enregistrement.
+                  </p>
+                </div>
+                {form.avatarUrl ? (
+                  <img src={form.avatarUrl} alt="" className="h-12 w-12 rounded-2xl border border-primary/20 object-cover" />
+                ) : (
+                  <div className="grid h-12 w-12 rounded-2xl border border-base-content/10 bg-base-100 place-items-center text-sm font-black">
+                    {getInitials(form.displayName || defaultDisplayName || "?")}
+                  </div>
+                )}
+              </div>
+              <label className="grid gap-1 font-semibold">
+                URL de l’avatar public
+                <input value={form.avatarUrl} onChange={event => updateForm({ avatarUrl: event.target.value })} className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100" placeholder="https://..." type="url" disabled={isBusy} />
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {isHttpUrl(defaultAvatarUrl) && (
+                  <button type="button" className="btn btn-xs rounded-xl border-base-content/15 bg-base-100 text-base-content" onClick={() => updateForm({ avatarUrl: defaultAvatarUrl })} disabled={isBusy}>
+                    Utiliser ma photo de compte
+                  </button>
+                )}
+                {form.avatarUrl && (
+                  <button type="button" className="btn btn-xs rounded-xl border-error/30 bg-error/10 text-error" onClick={() => updateForm({ avatarUrl: "" })} disabled={isBusy}>
+                    Retirer du profil public
+                  </button>
+                )}
+              </div>
+            </div>
+
             <label className="grid gap-1 text-sm font-semibold text-base-content">
               Headline
               <input value={form.headline} onChange={event => updateForm({ headline: event.target.value })} className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100" maxLength={120} placeholder="Ce que tu fais, en une phrase douce." disabled={isBusy} />
@@ -424,7 +482,11 @@ export default function PublicProfileSettingsCard({ defaultDisplayName }: Public
             </div>
             <div className="mt-4 rounded-3xl bg-base-200/45 p-4">
               <div className="flex items-start gap-3">
-                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-primary/25 bg-primary/15 text-xl font-black text-base-content">{previewInitials}</div>
+                {previewAvatarUrl ? (
+                  <img src={previewAvatarUrl} alt="" className="h-16 w-16 shrink-0 rounded-2xl border border-primary/25 object-cover" />
+                ) : (
+                  <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-primary/25 bg-primary/15 text-xl font-black text-base-content">{previewInitials}</div>
+                )}
                 <div className="min-w-0">
                   <h4 className="truncate text-xl font-black leading-tight text-base-content">{previewDisplayName}</h4>
                   <p className="mt-1 text-sm font-medium leading-relaxed text-base-content/80">{previewHeadline}</p>
