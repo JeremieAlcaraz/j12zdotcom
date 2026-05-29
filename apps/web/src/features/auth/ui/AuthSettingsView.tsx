@@ -1,4 +1,4 @@
-import { AccountSettingsCards, SecuritySettingsCards } from '@daveyplate/better-auth-ui'
+import { SecuritySettingsCards } from '@daveyplate/better-auth-ui'
 import { useEffect, useRef, useState } from 'react'
 import { Upload, Trash2 } from 'lucide-react'
 
@@ -18,33 +18,6 @@ import type { AuthSettingsViewProps } from './auth-ui.types'
 
 const settingsInputGlowClass =
   'input input-bordered h-11 w-full rounded-xl border border-primary/30 bg-base-100 text-base-content shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_0_0_3px_rgba(217,127,149,0.10),0_10px_30px_-18px_rgba(217,127,149,0.45)] transition-all duration-200 placeholder:text-base-content/50 hover:border-primary/40 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_0_0_3px_rgba(217,127,149,0.14),0_12px_32px_-18px_rgba(217,127,149,0.5)] focus:border-primary/60 focus:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_0_0_4px_rgba(217,127,149,0.20),0_14px_34px_-18px_rgba(217,127,149,0.6)] focus:outline-none focus-visible:ring-0'
-
-const accountCardClassNames = {
-  cards: 'grid gap-3 [&>*:first-child]:hidden',
-  card: {
-    ...authSettingsCardsClassNames.card,
-    base: 'overflow-hidden rounded-2xl border border-base-content/10 bg-base-200/35 shadow-none gap-3',
-    header: 'grid gap-1 px-4 pt-4',
-    description: 'text-xs font-medium text-base-content/75',
-    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/65',
-    content: 'grid gap-2 px-4 pb-0',
-    footer: 'flex flex-wrap items-start gap-1 border-t border-base-content/10 px-4 !py-2',
-    cell: 'rounded-xl border border-base-content/10 bg-base-100/55 p-3',
-    input: settingsInputGlowClass,
-    avatar: {
-      base: 'h-24 w-24 overflow-hidden rounded-xl ring-1 ring-base-content/15',
-      image: 'h-full w-full object-cover',
-      fallback: 'h-full w-full rounded-xl bg-base-200 text-base-content/75',
-      fallbackIcon: 'h-7 w-7',
-    },
-    button:
-      'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-none transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
-    primaryButton:
-      'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-none transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
-    secondaryButton: 'btn h-10 rounded-xl border border-base-content/15 bg-base-100 text-base-content hover:bg-base-200/70',
-    outlineButton: 'btn h-10 rounded-xl border border-base-content/15 bg-base-100 text-base-content hover:bg-base-200/70',
-  },
-} as const
 
 const securityCardClassNames = {
   cards: 'grid gap-3',
@@ -377,10 +350,6 @@ export default function AuthSettingsView({
                 </div>
               </section>
 
-              <AccountSettingsCards
-                classNames={accountCardClassNames}
-                localization={authViewLocalization}
-              />
             </section>
 
             <section className="auth-settings-main rounded-2xl border border-transparent bg-transparent p-0">
