@@ -669,33 +669,31 @@
   padding: 2rem 0;
 }
 
-.soft-public-profile--preview {
-  min-height: 42rem;
-  max-height: min(72vh, 56rem);
+.soft-profile-preview-frame {
+  --soft-profile-preview-scale: 0.72;
+  height: min(72vh, 54rem);
   overflow: auto;
+}
+
+.soft-profile-preview-scale {
+  width: calc(100% / var(--soft-profile-preview-scale));
+  min-width: 78rem;
+  transform: scale(var(--soft-profile-preview-scale));
+  transform-origin: top left;
+}
+
+.soft-public-profile--preview {
+  min-height: calc(min(72vh, 54rem) / var(--soft-profile-preview-scale));
+  overflow: visible;
   border-radius: 2rem;
 }
 
 .soft-public-profile--preview .soft-profile-sidebar {
-  width: min(100%, 18rem);
-  min-height: 42rem;
-  flex-basis: 36%;
-  padding: 1.5rem 1rem;
-}
-
-.soft-public-profile--preview .soft-profile-avatar img,
-.soft-public-profile--preview .soft-profile-avatar > span {
-  width: clamp(7rem, 12vw, 9rem);
-  height: clamp(7rem, 12vw, 9rem);
-}
-
-.soft-public-profile--preview .soft-profile-name {
-  font-size: clamp(1.7rem, 2.5vw, 2.35rem);
+  min-height: calc(min(72vh, 54rem) / var(--soft-profile-preview-scale));
 }
 
 .soft-public-profile--preview .soft-profile-content {
-  min-height: 42rem;
-  padding: clamp(1.5rem, 3vw, 3.25rem);
+  min-height: calc(min(72vh, 54rem) / var(--soft-profile-preview-scale));
 }
 
 @media (max-width: 760px) {

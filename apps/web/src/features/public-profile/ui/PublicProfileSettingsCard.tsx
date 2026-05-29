@@ -494,8 +494,10 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
             <span className={`rounded-full border px-2.5 py-1 text-[11px] font-black ${profile?.isPublic ? "border-success/35 bg-success/15 text-success" : "border-base-content/10 bg-base-100/80 text-base-content/75"}`}>{profile?.isPublic ? "Publié" : "Brouillon"}</span>
           </div>
           <div className="mt-4 grid gap-3">
-            <div className="overflow-hidden rounded-[2rem] border border-base-content/10 bg-[#faf9f6]">
-              <SoftPublicProfileView profile={previewProfile} mode="preview" />
+            <div className="soft-profile-preview-frame overflow-hidden rounded-[2rem] border border-base-content/10 bg-[#faf9f6]">
+              <div className="soft-profile-preview-scale">
+                <SoftPublicProfileView profile={previewProfile} mode="preview" />
+              </div>
             </div>
             <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
               <p className="truncate rounded-xl border border-base-content/10 bg-base-100 px-3 py-2 text-xs font-semibold text-base-content/75">{publicUrl}</p>
