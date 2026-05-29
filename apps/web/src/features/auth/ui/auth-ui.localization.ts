@@ -59,7 +59,7 @@ export const authViewLocalization: AuthLocalization = {
   FORGOT_PASSWORD_LINK: "Mot de passe oublié ?",
   FORGOT_PASSWORD_DESCRIPTION: "Pas de panique, on t'aide à retrouver ton accès 🌸",
   FORGOT_PASSWORD_ACTION: "Envoyer le lien",
-  FORGOT_PASSWORD_EMAIL: "Un email de récupération a été envoyé 💌",
+  FORGOT_PASSWORD_EMAIL: "Email envoyé 💌 Vérifie ta boîte pour continuer.",
 
   DONT_HAVE_AN_ACCOUNT: "Pas encore de compte ?",
   ALREADY_HAVE_AN_ACCOUNT: "Déjà un compte ?",

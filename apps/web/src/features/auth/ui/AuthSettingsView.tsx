@@ -109,7 +109,7 @@ export default function AuthSettingsView({
         if (candidate.textContent?.trim() !== description) continue
 
         candidate.dataset.optionalPasswordHighlighted = 'true'
-        candidate.innerHTML = '<span style="color: color-mix(in srgb, var(--color-primary) 50%, transparent); font-weight: 800;">Optionnel</span> : tu es déjà connecté. Ajoute un mot de passe seulement si tu veux aussi te connecter avec ton email.'
+        candidate.innerHTML = '<span style="display: inline-block; border-radius: 0.45rem; background: color-mix(in srgb, var(--color-primary) 50%, transparent); padding: 0.03rem 0.35rem; font-weight: 800; color: var(--color-base-content);">Optionnel</span> : tu es déjà connecté. Ajoute un mot de passe seulement si tu veux aussi te connecter avec ton email.'
       }
     }
 
