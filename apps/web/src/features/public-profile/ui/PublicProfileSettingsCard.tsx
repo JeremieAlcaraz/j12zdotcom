@@ -4,6 +4,7 @@ import {
   normalizePublicProfileName,
   type PublicProfileSocialLink,
   type PublicProfileSocialLinkType,
+  type PublicUserProfileDto,
 } from "@jeremie/domain"
 import {
   getMyPublicProfile,
@@ -12,6 +13,7 @@ import {
   unpublishMyPublicProfile,
   type EditablePublicProfile,
 } from "../api/publicProfileSettingsApi"
+import SoftPublicProfileView from "./SoftPublicProfileView"
 
 type PublicProfileSettingsCardProps = {
   defaultDisplayName?: string
@@ -314,12 +316,19 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
   }
 
   const previewDisplayName = form.displayName.trim() || defaultDisplayName?.trim() || "Ton nom public"
-  const previewHeadline = form.headline.trim() || "Ta headline apparaîtra ici."
-  const previewBio = form.bio.trim() || "Ta bio publique apparaîtra ici."
+  const previewHeadline = form.headline.trim() || "Designer d'expériences calmes pour mieux travailler sans s'épuiser."
+  const previewBio = form.bio.trim() || "J'explore les rituels, outils et espaces numériques qui aident à avancer avec clarté, attention et douceur."
   const previewLinks = sanitizeSocialLinks(form.socialLinks).filter(link => link.label && link.url)
   const previewAvatarUrl = form.avatarUrl.trim()
-  const previewInitials = getInitials(previewDisplayName)
   const canOpenPublicProfile = profileNameCheck.success && Boolean(normalizedProfileName)
+  const previewProfile: PublicUserProfileDto = {
+    profileName: normalizedProfileName || "mon-profil",
+    displayName: previewDisplayName,
+    avatarUrl: previewAvatarUrl || null,
+    headline: previewHeadline,
+    bio: previewBio,
+    socialLinks: previewLinks,
+  }
 
   return (
     <section aria-labelledby="public-profile-settings-title">
@@ -477,37 +486,22 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
         </div>
 
         <aside className="border-t border-base-content/10 p-4 sm:p-5 lg:border-l lg:border-t-0 lg:pl-5">
-          <div>
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-black uppercase tracking-wide text-base-content">Preview publique</p>
-              <span className={`rounded-full border px-2.5 py-1 text-[11px] font-black ${profile?.isPublic ? "border-success/35 bg-success/15 text-success" : "border-base-content/10 bg-base-100/80 text-base-content/75"}`}>{profile?.isPublic ? "Publié" : "Brouillon"}</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-black uppercase tracking-wide text-base-content">Preview publique réelle</p>
+              <p className="mt-1 text-xs font-medium text-base-content/70">Rendu basé sur la page /u, avec tes modifications en direct.</p>
             </div>
-            <div className="mt-4 rounded-3xl bg-base-200/45 p-4">
-              <div className="flex items-start gap-3">
-                {previewAvatarUrl ? (
-                  <img src={previewAvatarUrl} alt="" className="h-16 w-16 shrink-0 rounded-2xl border border-primary/25 object-cover" />
-                ) : (
-                  <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-primary/25 bg-primary/15 text-xl font-black text-base-content">{previewInitials}</div>
-                )}
-                <div className="min-w-0">
-                  <h4 className="truncate text-xl font-black leading-tight text-base-content">{previewDisplayName}</h4>
-                  <p className="mt-1 text-sm font-medium leading-relaxed text-base-content/80">{previewHeadline}</p>
-                </div>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-base-content/78">{previewBio}</p>
-              {previewLinks.length > 0 ? (
-                <ul className="mt-4 grid gap-2">
-                  {previewLinks.slice(0, 4).map(link => (
-                    <li key={`${link.type}-${link.url}`}><a className="flex items-center justify-between rounded-xl border border-base-content/10 bg-base-200/70 px-3 py-2 text-sm font-bold text-base-content" href={link.url} target="_blank" rel="noreferrer"><span className="truncate">{link.label}</span><span aria-hidden="true">↗</span></a></li>
-                  ))}
-                </ul>
-              ) : <p className="mt-4 rounded-xl border border-base-content/10 bg-base-200/60 p-3 text-xs font-medium text-base-content/70">Tes liens publics apparaîtront ici.</p>}
+            <span className={`rounded-full border px-2.5 py-1 text-[11px] font-black ${profile?.isPublic ? "border-success/35 bg-success/15 text-success" : "border-base-content/10 bg-base-100/80 text-base-content/75"}`}>{profile?.isPublic ? "Publié" : "Brouillon"}</span>
+          </div>
+          <div className="mt-4 grid gap-3">
+            <div className="overflow-hidden rounded-[2rem] border border-base-content/10 bg-[#faf9f6]">
+              <SoftPublicProfileView profile={previewProfile} mode="preview" />
             </div>
-            <p className="mt-4 text-xs font-medium leading-relaxed text-base-content/70">Email, rôle, wallet et tickets restent privés.</p>
-            <div className="mt-4 grid gap-2">
+            <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
               <p className="truncate rounded-xl border border-base-content/10 bg-base-100 px-3 py-2 text-xs font-semibold text-base-content/75">{publicUrl}</p>
               <a className={`btn h-10 rounded-xl ${canOpenPublicProfile ? "border-0 bg-primary text-primary-content hover:bg-primary/90" : "pointer-events-none border-base-content/10 bg-base-200/70 text-base-content/60"}`} href={canOpenPublicProfile ? `/u/${normalizedProfileName}` : "/auth/profile"} aria-disabled={!canOpenPublicProfile}>Voir le profil public</a>
             </div>
+            <p className="text-xs font-medium leading-relaxed text-base-content/70">Email, rôle, wallet et tickets restent privés.</p>
           </div>
         </aside>
         </div>

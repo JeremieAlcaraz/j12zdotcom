@@ -8,7 +8,7 @@ export const publicProfileComponentsRegistry = [
 
   {
     component: "SoftPublicProfileView",
-    role: "Rendu public expérimental fidèle au design validé dans _inspirations/design-profil-doux pour /u/<profileName>.",
+    role: "Rendu public expérimental fidèle au design validé dans _inspirations/design-profil-doux pour /u/<profileName>, réutilisé en mode preview dans l’éditeur public.",
     source: "./SoftPublicProfileView",
     type: "public-page-visual-prototype",
   },
@@ -20,7 +20,7 @@ export const publicProfileComponentsRegistry = [
   },
   {
     component: "PublicProfileSettingsCard",
-    role: "Éditeur public unifié en un seul grand cadre avec formulaire 1/3, preview 2/3, avatar public proposé depuis la photo de compte, adresse publique générée et preview live opt-in.",
+    role: "Éditeur public unifié en un seul grand cadre avec formulaire 1/3 et preview 2/3 fidèle au vrai rendu /u, avatar public proposé depuis la photo de compte, adresse publique générée et preview live opt-in.",
     source: "./PublicProfileSettingsCard",
     type: "profile-editor-card",
   },

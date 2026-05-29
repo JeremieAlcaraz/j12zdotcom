@@ -26,6 +26,7 @@ import type { PublicProfileBadgeDto, PublicProfileSocialLink, PublicUserProfileD
 
 type SoftPublicProfileViewProps = {
   profile: PublicUserProfileDto
+  mode?: "page" | "preview"
 }
 
 type SoftBadge = {
@@ -214,22 +215,25 @@ function SoftSocialLinks({ links }: { links: PublicProfileSocialLink[] }) {
   )
 }
 
-export default function SoftPublicProfileView({ profile }: SoftPublicProfileViewProps) {
+export default function SoftPublicProfileView({ profile, mode = "page" }: SoftPublicProfileViewProps) {
   const initials = getInitials(profile.displayName)
   const badges = profile.badges?.length
     ? profile.badges.slice(0, 12).map(badgeDtoToSoftBadge)
     : FALLBACK_BADGES
   const headline = profile.headline || "Designer d'expériences calmes pour mieux travailler sans s'épuiser."
   const bio = profile.bio || "J'explore les rituels, outils et espaces numériques qui aident à avancer avec clarté, attention et douceur."
+  const sidebarStyle = mode === "preview"
+    ? { position: "relative", height: "auto", minHeight: "42rem", overflow: "visible" } as const
+    : { position: "relative", height: "auto", minHeight: "calc(100vh - 5rem)", overflow: "visible" } as const
 
   return (
-    <article className="soft-public-profile" aria-labelledby="public-profile-title">
+    <article className={`soft-public-profile${mode === "preview" ? " soft-public-profile--preview" : ""}`} aria-labelledby="public-profile-title">
       <SvgBadgeDefinitions />
 
       <aside
         className="soft-profile-sidebar"
         aria-label="Identité publique"
-        style={{ position: "relative", height: "auto", minHeight: "calc(100vh - 5rem)", overflow: "visible" }}
+        style={sidebarStyle}
       >
         <div className="soft-profile-sidebar__glow soft-profile-sidebar__glow--sage" aria-hidden="true" />
         <div className="soft-profile-sidebar__glow soft-profile-sidebar__glow--rose" aria-hidden="true" />
