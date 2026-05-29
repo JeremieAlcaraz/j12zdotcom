@@ -51,9 +51,9 @@ export const authViewLocalization: AuthLocalization = {
   CHANGE_PASSWORD_DESCRIPTION: "Entre ton mot de passe actuel puis choisis-en un nouveau.",
   CHANGE_PASSWORD_INSTRUCTIONS: "Minimum 8 caractères. Tu mérites un mot de passe solide.",
   CHANGE_PASSWORD_SUCCESS: "C'est fait, ton mot de passe a bien été mis à jour 💖",
-  SET_PASSWORD: "Définir un mot de passe",
+  SET_PASSWORD: "Ajouter une connexion par mot de passe",
   SET_PASSWORD_DESCRIPTION:
-    "Ajoute un mot de passe pour sécuriser ton compte en douceur.",
+    "Optionnel : tu es déjà connecté. Ajoute un mot de passe seulement si tu veux aussi te connecter avec ton email.",
 
   FORGOT_PASSWORD: "Mot de passe oublié",
   FORGOT_PASSWORD_LINK: "Mot de passe oublié ?",
