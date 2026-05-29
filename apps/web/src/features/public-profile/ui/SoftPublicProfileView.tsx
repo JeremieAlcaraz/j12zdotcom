@@ -22,7 +22,7 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { motion } from "motion/react"
-import type { PublicProfileBadgeDto, PublicProfileSocialLink, PublicUserProfileDto } from "@jeremie/domain"
+import type { PublicProfileBadgeDto, PublicProfileEventDto, PublicProfileSocialLink, PublicUserProfileDto } from "@jeremie/domain"
 
 type SoftPublicProfileViewProps = {
   profile: PublicUserProfileDto
@@ -52,11 +52,11 @@ const FALLBACK_BADGES: SoftBadge[] = [
   { id: "fiabilite", label: "Fiabilité", icon: Shield, shape: "hexagon", material: "slate" },
 ]
 
-const FALLBACK_EVENTS = [
-  { id: "focus", title: "Atelier Focus Calme", date: "Mars 2026", format: "En ligne", topic: "Rituels de concentration" },
-  { id: "slow-work", title: "Slow Work Summit", date: "Avril 2026", format: "Live webinar", topic: "Productivité durable" },
-  { id: "journaling", title: "Journaling for Makers", date: "Mai 2026", format: "Masterclass", topic: "Clarté mentale" },
-  { id: "balance", title: "Digital Balance Lab", date: "Juin 2026", format: "Workshop", topic: "Hygiène numérique" },
+const FALLBACK_EVENTS: PublicProfileEventDto[] = [
+  { slug: "focus", title: "Atelier Focus Calme", date: "Mars 2026", format: "En ligne", topic: "Rituels de concentration", status: "upcoming", url: "/events/atelier-focus-calme" },
+  { slug: "slow-work", title: "Slow Work Summit", date: "Avril 2026", format: "Live webinar", topic: "Productivité durable", status: "upcoming", url: "/events/slow-work-summit" },
+  { slug: "journaling", title: "Journaling for Makers", date: "Mai 2026", format: "Masterclass", topic: "Clarté mentale", status: "upcoming", url: "/events/journaling-for-makers" },
+  { slug: "balance", title: "Digital Balance Lab", date: "Juin 2026", format: "Workshop", topic: "Hygiène numérique", status: "upcoming", url: "/events/digital-balance-lab" },
 ]
 
 const SOCIAL_ICONS: Partial<Record<PublicProfileSocialLink["type"], LucideIcon>> = {
@@ -174,8 +174,10 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
   )
 }
 
-function SoftSocialLinks({ links }: { links: PublicProfileSocialLink[] }) {
+function SoftSocialLinks({ links, mode }: { links: PublicProfileSocialLink[]; mode: "page" | "preview" }) {
   if (links.length === 0) {
+    if (mode === "page") return <div className="mt-auto pb-4 pt-6 sm:pb-12" aria-hidden="true" />
+
     return (
       <div className="soft-profile-socials mt-auto flex gap-6 z-10 pb-4 pt-6 sm:pb-12" aria-label="Aucun lien public renseigné">
         {FALLBACK_SOCIAL_ICONS.map((Icon, index) => (
@@ -215,11 +217,48 @@ function SoftSocialLinks({ links }: { links: PublicProfileSocialLink[] }) {
   )
 }
 
+function SoftEmptyState({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="rounded-[1.75rem] border border-[#eeebe3] bg-white/70 p-5 text-sm text-[#6b6b6b] shadow-sm">
+      <p className="font-serif text-lg font-medium text-[#2d3a31]">{title}</p>
+      <p className="mt-2 leading-relaxed">{description}</p>
+    </div>
+  )
+}
+
+function SoftEventCard({ event, index }: { event: PublicProfileEventDto; index: number }) {
+  return (
+    <motion.a
+      href={event.url}
+      whileHover={{ scale: 1.01 }}
+      className="soft-profile-event-card"
+    >
+      <div className="soft-profile-event-card__bar" aria-hidden="true" />
+      <div className="soft-profile-event-card__main">
+        <div className="soft-profile-event-card__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
+        <div>
+          <h3>{event.title}</h3>
+          <div className="soft-profile-event-card__meta">
+            {event.date && <span><CalendarDays aria-hidden="true" />{event.date}</span>}
+            {event.date && (event.format || event.location) && <i aria-hidden="true" />}
+            {(event.format || event.location) && <span><MonitorPlay aria-hidden="true" />{event.format || event.location}</span>}
+          </div>
+        </div>
+      </div>
+      <div className="soft-profile-event-card__topic">
+        <span>{event.status === "past" ? "Replay" : "Sujet"}</span>
+        <strong>{event.topic || (event.status === "past" ? "Déjà suivi" : "À venir")}</strong>
+      </div>
+    </motion.a>
+  )
+}
+
 export default function SoftPublicProfileView({ profile, mode = "page" }: SoftPublicProfileViewProps) {
   const initials = getInitials(profile.displayName)
   const badges = profile.badges?.length
     ? profile.badges.slice(0, 12).map(badgeDtoToSoftBadge)
-    : FALLBACK_BADGES
+    : mode === "preview" ? FALLBACK_BADGES : []
+  const events = profile.events?.length ? profile.events : mode === "preview" ? FALLBACK_EVENTS : []
   const headline = profile.headline || "Designer d'expériences calmes pour mieux travailler sans s'épuiser."
   const bio = profile.bio || "J'explore les rituels, outils et espaces numériques qui aident à avancer avec clarté, attention et douceur."
   const sidebarStyle = mode === "preview"
@@ -251,11 +290,18 @@ export default function SoftPublicProfileView({ profile, mode = "page" }: SoftPu
         <p className="soft-profile-headline">{headline}</p>
         <p className="soft-profile-bio">{bio}</p>
 
-        <div className="relative w-full max-w-[320px] grid grid-cols-3 gap-x-2 gap-y-4 mb-6 z-10 px-2 sm:px-0 mx-auto mt-2" aria-label="Badges publics">
-          {badges.map(badge => <SoftBadgeItem key={badge.id} badge={badge} />)}
-        </div>
+        {badges.length > 0 ? (
+          <div className="relative w-full max-w-[320px] grid grid-cols-3 gap-x-2 gap-y-4 mb-6 z-10 px-2 sm:px-0 mx-auto mt-2" aria-label="Badges publics">
+            {badges.map(badge => <SoftBadgeItem key={badge.id} badge={badge} />)}
+          </div>
+        ) : (
+          <div className="relative z-10 mb-6 mt-2 w-full max-w-[320px] rounded-[1.5rem] border border-[#eeebe3] bg-white/60 px-4 py-5 text-sm text-[#6b6b6b]">
+            <p className="font-serif text-base font-medium text-[#2d3a31]">Badges à venir</p>
+            <p className="mt-1 text-xs leading-relaxed">Les badges publics apparaîtront ici quand ils seront activés.</p>
+          </div>
+        )}
 
-        <SoftSocialLinks links={profile.socialLinks} />
+        <SoftSocialLinks links={profile.socialLinks} mode={mode} />
       </aside>
 
       <main className="soft-profile-content">
@@ -270,26 +316,14 @@ export default function SoftPublicProfileView({ profile, mode = "page" }: SoftPu
             </div>
 
             <div className="soft-profile-event-list">
-              {FALLBACK_EVENTS.map((event, index) => (
-                <article className="soft-profile-event-card" key={event.id}>
-                  <div className="soft-profile-event-card__bar" aria-hidden="true" />
-                  <div className="soft-profile-event-card__main">
-                    <div className="soft-profile-event-card__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</div>
-                    <div>
-                      <h3>{event.title}</h3>
-                      <div className="soft-profile-event-card__meta">
-                        <span><CalendarDays aria-hidden="true" />{event.date}</span>
-                        <i aria-hidden="true" />
-                        <span><MonitorPlay aria-hidden="true" />{event.format}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="soft-profile-event-card__topic">
-                    <span>Sujet</span>
-                    <strong>{event.topic}</strong>
-                  </div>
-                </article>
-              ))}
+              {events.length > 0 ? events.map((event, index) => (
+                <SoftEventCard event={event} index={index} key={event.slug} />
+              )) : (
+                <SoftEmptyState
+                  title="Aucun événement public pour le moment"
+                  description="Les événements auxquels ce membre choisit de participer publiquement apparaîtront ici."
+                />
+              )}
             </div>
           </section>
 

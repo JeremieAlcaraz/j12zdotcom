@@ -130,6 +130,7 @@ describe("public profile DTO", () => {
         icon: undefined,
         earnedAt: "2026-05-27T12:00:00.000Z",
       }],
+      events: undefined,
       communitySince: undefined,
     })
     expect("userId" in (dto ?? {})).toBe(false)

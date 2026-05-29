@@ -20,6 +20,7 @@ export type PublicProfileSettingsPatch = {
   socialLinks?: PublicProfileSocialLink[]
   visibility?: {
     showBadges?: boolean
+    showPublicEvents?: boolean
   }
 }
 

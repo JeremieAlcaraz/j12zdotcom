@@ -88,6 +88,17 @@ export const PublicProfileBadgeDtoSchema = PublicProfileBadgeSchema.omit({
   earnedAt: z.iso.datetime().optional(),
 })
 
+export const PublicProfileEventDtoSchema = z.object({
+  slug: z.string().min(1),
+  title: z.string().min(1),
+  date: z.string().optional(),
+  format: z.string().optional(),
+  location: z.string().optional(),
+  topic: z.string().optional(),
+  status: z.enum(["upcoming", "past"]),
+  url: z.string().min(1),
+})
+
 export const PublicUserProfileSchema = z.object({
   id: z.string().min(1),
   userId: z.string().min(1),

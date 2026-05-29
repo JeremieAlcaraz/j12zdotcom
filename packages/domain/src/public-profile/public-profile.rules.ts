@@ -1,6 +1,7 @@
 import type {
   PublicProfileBadge,
   PublicProfileBadgeDto,
+  PublicProfileEventDto,
   PublicProfileVisibility,
   PublicUserProfile,
   PublicUserProfileDto,
@@ -75,6 +76,7 @@ export function toPublicProfileBadgeDto(badge: PublicProfileBadge): PublicProfil
 export function toPublicUserProfileDto(input: {
   profile: PublicUserProfile
   badges?: PublicProfileBadge[]
+  events?: PublicProfileEventDto[]
 }): PublicUserProfileDto | null {
   const { profile } = input
 
@@ -88,6 +90,7 @@ export function toPublicUserProfileDto(input: {
     bio: profile.bio,
     socialLinks: profile.socialLinks,
     badges: profile.visibility.showBadges ? (input.badges ?? []).map(toPublicProfileBadgeDto) : undefined,
+    events: profile.visibility.showPublicEvents ? input.events : undefined,
     communitySince: profile.visibility.showCommunitySince
       ? profile.createdAt.toISOString()
       : undefined,

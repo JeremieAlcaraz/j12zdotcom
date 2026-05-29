@@ -29,6 +29,7 @@ type FormState = {
   headline: string
   bio: string
   showBadges: boolean
+  showPublicEvents: boolean
   socialLinks: SocialLinkDraft[]
 }
 
@@ -49,6 +50,7 @@ const emptyForm: FormState = {
   headline: "",
   bio: "",
   showBadges: false,
+  showPublicEvents: false,
   socialLinks: [],
 }
 
@@ -85,6 +87,7 @@ function toFormState(profile: EditablePublicProfile | null, defaultDisplayName?:
     headline: profile.headline ?? "",
     bio: profile.bio ?? "",
     showBadges: profile.visibility.showBadges,
+    showPublicEvents: profile.visibility.showPublicEvents,
     socialLinks: toDraftLinks(profile.socialLinks),
   }
 }
@@ -247,7 +250,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
         avatarUrl: avatarUrl || null,
         bio: form.bio.trim() || null,
         socialLinks: links,
-        visibility: { showBadges: form.showBadges },
+        visibility: { showBadges: form.showBadges, showPublicEvents: form.showPublicEvents },
       })
       setProfile(saved)
       setForm(toFormState(saved, defaultDisplayName, defaultAvatarUrl))
@@ -442,13 +445,22 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
               <span className="text-xs font-semibold text-base-content/70">{form.bio.length}/500</span>
             </label>
 
-            <label className="flex items-start gap-3 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
-              <input type="checkbox" className="checkbox checkbox-primary mt-0.5" checked={form.showBadges} onChange={event => updateForm({ showBadges: event.target.checked })} disabled={isBusy} />
-              <span>
-                <strong className="block">Afficher mes badges publics</strong>
-                <span className="text-xs font-medium text-base-content/75">Seulement les badges explicitement publics quand ils seront disponibles.</span>
-              </span>
-            </label>
+            <div className="grid gap-2">
+              <label className="flex items-start gap-3 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
+                <input type="checkbox" className="checkbox checkbox-primary mt-0.5" checked={form.showBadges} onChange={event => updateForm({ showBadges: event.target.checked })} disabled={isBusy} />
+                <span>
+                  <strong className="block">Afficher mes badges publics</strong>
+                  <span className="text-xs font-medium text-base-content/75">Seulement les badges explicitement publics quand ils seront disponibles.</span>
+                </span>
+              </label>
+              <label className="flex items-start gap-3 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
+                <input type="checkbox" className="checkbox checkbox-primary mt-0.5" checked={form.showPublicEvents} onChange={event => updateForm({ showPublicEvents: event.target.checked })} disabled={isBusy} />
+                <span>
+                  <strong className="block">Afficher mes événements publics</strong>
+                  <span className="text-xs font-medium text-base-content/75">Montre les événements publics auxquels tu participes ou as participé.</span>
+                </span>
+              </label>
+            </div>
           </div>
 
           <div className="mt-5">
