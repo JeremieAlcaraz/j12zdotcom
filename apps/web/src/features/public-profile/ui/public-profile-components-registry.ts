@@ -8,9 +8,39 @@ export const publicProfileComponentsRegistry = [
 
   {
     component: "SoftPublicProfileView",
-    role: "Rendu public expérimental fidèle au design validé dans _inspirations/design-profil-doux pour /u/<profileName>, réutilisé en mode preview dans l’éditeur public.",
+    role: "Assembleur du rendu public expérimental fidèle au design validé dans _inspirations/design-profil-doux pour /u/<profileName>, réutilisé en mode preview dans l’éditeur public.",
     source: "./SoftPublicProfileView",
     type: "public-page-visual-prototype",
+  },
+  {
+    component: "SoftProfileSidebar",
+    role: "Colonne identité du profil doux public : avatar, nom, headline, bio, badges et liens sociaux.",
+    source: "./SoftProfileSidebar",
+    type: "public-page-visual-section",
+  },
+  {
+    component: "SoftProfileBadges",
+    role: "Rendu des badges doux publics et placeholders preview avec formes SVG fidèles à l’inspiration.",
+    source: "./SoftProfileBadges",
+    type: "public-page-visual-section",
+  },
+  {
+    component: "SoftProfileSocialLinks",
+    role: "Rendu allowlisté des liens sociaux publics, avec placeholders uniquement en mode preview.",
+    source: "./SoftProfileSocialLinks",
+    type: "public-page-visual-section",
+  },
+  {
+    component: "SoftProfileEvents",
+    role: "Section événements publics du profil doux, incluant cartes et état vide privacy-safe.",
+    source: "./SoftProfileEvents",
+    type: "public-page-visual-section",
+  },
+  {
+    component: "SoftProfileEmptyState",
+    role: "État vide doux partagé par les sections du profil public.",
+    source: "./SoftProfileEmptyState",
+    type: "public-page-state",
   },
   {
     component: "PublicProfileState",
