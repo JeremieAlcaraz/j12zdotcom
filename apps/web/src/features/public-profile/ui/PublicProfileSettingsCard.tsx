@@ -615,9 +615,9 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
           <div className="mt-5 border-t border-base-content/10 pt-4">
             <p className={`mb-3 text-xs font-bold ${autosaveStatus === "error" ? "text-warning" : "text-base-content/60"}`}>{autosaveLabel}</p>
             <div className="grid gap-2 sm:grid-cols-2">
-              <button type="button" className="btn rounded-xl border-base-content/15 bg-base-100 text-base-content disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void saveProfile()} disabled={isBusy}>{status === "saving" ? "Enregistrement..." : "Enregistrer"}</button>
+              <button type="button" className="btn rounded-xl border-0 bg-base-content text-base-100 hover:bg-base-content/85 disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void saveProfile()} disabled={isBusy}>{status === "saving" ? "Enregistrement..." : "Enregistrer"}</button>
               {profile?.isPublic ? (
-                <button type="button" className="btn rounded-xl border-base-content/15 bg-base-100 text-base-content disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void unpublishProfile()} disabled={isBusy}>Désactiver</button>
+                <button type="button" className="btn rounded-xl border-error/30 bg-error/10 text-error hover:border-error/40 hover:bg-error/20 disabled:border-base-content/10 disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void unpublishProfile()} disabled={isBusy}>Désactiver</button>
               ) : (
                 <button type="button" className="btn rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" onClick={() => void publishProfile()} disabled={!canPublish}>Publier</button>
               )}
