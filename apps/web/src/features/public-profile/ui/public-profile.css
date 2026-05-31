@@ -698,6 +698,39 @@
   overflow: hidden;
 }
 
+@media (max-width: 1023px) {
+  .soft-profile-preview-frame {
+    height: auto;
+    overflow: hidden;
+  }
+
+  .soft-profile-preview-scale {
+    width: 100%;
+    min-width: 0;
+    transform: none;
+  }
+
+  .soft-public-profile--preview {
+    min-height: auto;
+    flex-direction: column;
+  }
+
+  .soft-public-profile--preview .soft-profile-sidebar {
+    width: 100%;
+    min-height: auto;
+    flex-basis: auto;
+    border-right: 0;
+    border-bottom: 1px solid #eeebe3;
+    padding: 1.5rem;
+  }
+
+  .soft-public-profile--preview .soft-profile-content {
+    min-height: auto;
+    overflow: visible;
+    padding: 2rem 1.25rem;
+  }
+}
+
 @media (max-width: 760px) {
   .public-profile-page:has(.soft-public-profile) {
     overflow: visible;

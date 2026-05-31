@@ -20,7 +20,7 @@ export const publicProfileComponentsRegistry = [
   },
   {
     component: "PublicProfileSettingsCard",
-    role: "Éditeur public unifié en un seul grand cadre avec formulaire 1/3 et preview 2/3 fidèle au vrai rendu /u, autosave discret, actions simplifiées avec hiérarchie couleur explicite, bloc photo publique avatar-first avec import d’image, adresse publique secondaire et preview live opt-in.",
+    role: "Éditeur public unifié en un seul grand cadre avec formulaire 1/3 et preview 2/3 fidèle au vrai rendu /u, preview responsive dans l’éditeur, autosave discret, actions simplifiées avec hiérarchie couleur explicite, bloc photo publique avatar-first avec import d’image, adresse publique secondaire et preview live opt-in.",
     source: "./PublicProfileSettingsCard",
     type: "profile-editor-card",
   },
