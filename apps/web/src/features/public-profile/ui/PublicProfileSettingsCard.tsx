@@ -146,6 +146,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [isEditingSlug, setIsEditingSlug] = useState(false)
+  const [isEditingAvatar, setIsEditingAvatar] = useState(false)
   const [hasCustomProfileName, setHasCustomProfileName] = useState(false)
 
   useEffect(() => {
@@ -161,6 +162,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
         setForm(toFormState(loaded, defaultDisplayName, defaultAvatarUrl))
         setHasCustomProfileName(Boolean(loaded?.profileName))
         setIsEditingSlug(false)
+        setIsEditingAvatar(false)
       } catch (loadError) {
         if (!mounted) return
         setError(loadError instanceof Error ? loadError.message : "Impossible de charger le profil public.")
@@ -360,35 +362,36 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
             </label>
 
 
-            <div className="grid gap-2 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="font-semibold">Photo publique</p>
-                  <p className="mt-1 text-xs font-medium text-base-content/70">
-                    Proposée depuis ta photo de compte, publiée seulement après enregistrement.
-                  </p>
-                </div>
+            <div className="grid gap-3 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
+              <div className="flex items-center gap-3">
                 {form.avatarUrl ? (
-                  <img src={form.avatarUrl} alt="" className="h-12 w-12 rounded-2xl border border-primary/20 object-cover" />
+                  <img src={form.avatarUrl} alt="" className="h-14 w-14 rounded-2xl border border-primary/20 object-cover shadow-sm" />
                 ) : (
-                  <div className="grid h-12 w-12 rounded-2xl border border-base-content/10 bg-base-100 place-items-center text-sm font-black">
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl border border-base-content/10 bg-base-100 text-sm font-black shadow-sm">
                     {getInitials(form.displayName || defaultDisplayName || "?")}
                   </div>
                 )}
+                <div className="min-w-0">
+                  <p className="font-semibold">Photo publique</p>
+                  <p className="mt-1 text-xs font-medium text-base-content/70">Utilisée sur ta page publique.</p>
+                </div>
               </div>
-              <label className="grid gap-1 font-semibold">
-                URL ou image encodée de l’avatar public
-                <input value={form.avatarUrl} onChange={event => updateForm({ avatarUrl: event.target.value })} className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100" placeholder="https://..." type="url" disabled={isBusy} />
-              </label>
+
+              {isEditingAvatar && (
+                <label className="grid gap-1 font-semibold">
+                  Lien de l’image
+                  <input value={form.avatarUrl} onChange={event => updateForm({ avatarUrl: event.target.value })} className="input input-bordered h-11 rounded-xl border-base-300 bg-base-100" placeholder="https://..." type="url" disabled={isBusy} />
+                  <span className="text-xs font-medium text-base-content/70">Colle l’adresse d’une image si tu veux remplacer la photo actuelle.</span>
+                </label>
+              )}
+
               <div className="flex flex-wrap gap-2">
-                {isSupportedAvatarUrl(defaultAvatarUrl) && (
-                  <button type="button" className="btn btn-xs rounded-xl border-base-content/15 bg-base-100 text-base-content" onClick={() => updateForm({ avatarUrl: defaultAvatarUrl })} disabled={isBusy}>
-                    Utiliser ma photo de compte
-                  </button>
-                )}
+                <button type="button" className="btn btn-xs rounded-xl border-base-content/15 bg-base-100 text-base-content" onClick={() => setIsEditingAvatar(current => !current)} disabled={isBusy}>
+                  {isEditingAvatar ? "Masquer" : "Changer l’image"}
+                </button>
                 {form.avatarUrl && (
                   <button type="button" className="btn btn-xs rounded-xl border-error/30 bg-error/10 text-error" onClick={() => updateForm({ avatarUrl: "" })} disabled={isBusy}>
-                    Retirer du profil public
+                    Retirer
                   </button>
                 )}
               </div>
