@@ -26,10 +26,9 @@ export default function PublicProfileOptInToggle({
 
       <span
         className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border p-1 shadow-inner transition-colors duration-200 ${
-          checked
-            ? "border-primary/35 bg-primary/55"
-            : "border-base-content/20 bg-base-content/10 group-hover:border-primary/25 group-hover:bg-primary/10"
+          checked ? "border-primary/35" : "border-base-content/20 group-hover:border-primary/25"
         }`}
+        style={{ background: checked ? "color-mix(in srgb, var(--color-primary) 55%, transparent)" : "color-mix(in srgb, var(--color-base-content) 10%, transparent)" }}
         aria-hidden="true"
       >
         <input
@@ -40,9 +39,11 @@ export default function PublicProfileOptInToggle({
           onChange={event => onChange(event.target.checked)}
         />
         <span
-          className={`h-6 w-6 rounded-full shadow-sm transition-all duration-200 ${
-            checked ? "translate-x-6 bg-primary-content" : "translate-x-0 bg-base-content/55"
-          }`}
+          className="h-6 w-6 rounded-full shadow-sm transition-all duration-200"
+          style={{
+            transform: checked ? "translateX(1.5rem)" : "translateX(0)",
+            background: checked ? "var(--color-primary-content)" : "color-mix(in srgb, var(--color-base-content) 55%, transparent)",
+          }}
         />
       </span>
     </label>
