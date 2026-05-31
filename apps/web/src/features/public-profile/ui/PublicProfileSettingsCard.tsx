@@ -12,6 +12,7 @@ import {
   saveMyPublicProfile,
   unpublishMyPublicProfile,
   type EditablePublicProfile,
+  type PublicProfileSettingsPatch,
 } from "../api/publicProfileSettingsApi"
 import { optimizeAvatarForUpload } from "../../auth/ui/avatar.utils"
 import PublicProfileOptInToggle from "./PublicProfileOptInToggle"
@@ -140,16 +141,65 @@ function validateSocialLinks(links: PublicProfileSocialLink[]): string | null {
   return null
 }
 
+function serializeForm(form: FormState): string {
+  return JSON.stringify({
+    profileName: form.profileName,
+    displayName: form.displayName,
+    avatarUrl: form.avatarUrl,
+    headline: form.headline,
+    bio: form.bio,
+    showBadges: form.showBadges,
+    showPublicEvents: form.showPublicEvents,
+    socialLinks: form.socialLinks.map(({ localId: _localId, ...link }) => link),
+  })
+}
+
+function buildProfilePatch(form: FormState): { ok: true; patch: PublicProfileSettingsPatch } | { ok: false; error: string } {
+  const parsedName = PublicProfileNameSchema.safeParse(form.profileName)
+  if (!parsedName.success) return { ok: false, error: "Choisis une adresse publique valide avant d'enregistrer." }
+
+  if (!form.displayName.trim()) return { ok: false, error: "Ajoute un nom public avant d'enregistrer." }
+
+  const avatarUrl = form.avatarUrl.trim()
+  if (avatarUrl && !isSupportedAvatarUrl(avatarUrl)) {
+    return { ok: false, error: "L’avatar public doit être une URL http(s) ou une image de profil importée valide." }
+  }
+
+  const links = sanitizeSocialLinks(form.socialLinks)
+  const linkError = validateSocialLinks(links)
+  if (linkError) return { ok: false, error: linkError }
+
+  return {
+    ok: true,
+    patch: {
+      profileName: parsedName.data,
+      displayName: form.displayName.trim(),
+      headline: form.headline.trim() || null,
+      avatarUrl: avatarUrl || null,
+      bio: form.bio.trim() || null,
+      socialLinks: links,
+      visibility: { showBadges: form.showBadges, showPublicEvents: form.showPublicEvents },
+    },
+  }
+}
+
 export default function PublicProfileSettingsCard({ defaultDisplayName, defaultAvatarUrl }: PublicProfileSettingsCardProps) {
   const [profile, setProfile] = useState<EditablePublicProfile | null>(null)
   const [form, setForm] = useState<FormState>(() => toFormState(null, defaultDisplayName, defaultAvatarUrl))
   const [status, setStatus] = useState<"idle" | "loading" | "saving" | "publishing">("loading")
+  const [autosaveStatus, setAutosaveStatus] = useState<"idle" | "dirty" | "saving" | "saved" | "error">("idle")
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [isEditingSlug, setIsEditingSlug] = useState(false)
   const [isEditingAvatar, setIsEditingAvatar] = useState(false)
   const [hasCustomProfileName, setHasCustomProfileName] = useState(false)
   const avatarInputRef = useRef<HTMLInputElement>(null)
+  const lastSavedSignatureRef = useRef(serializeForm(toFormState(null, defaultDisplayName, defaultAvatarUrl)))
+  const latestFormRef = useRef(form)
+
+  useEffect(() => {
+    latestFormRef.current = form
+  }, [form])
 
   useEffect(() => {
     let mounted = true
@@ -160,8 +210,11 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
       try {
         const loaded = await getMyPublicProfile()
         if (!mounted) return
+        const loadedForm = toFormState(loaded, defaultDisplayName, defaultAvatarUrl)
+        lastSavedSignatureRef.current = serializeForm(loadedForm)
         setProfile(loaded)
-        setForm(toFormState(loaded, defaultDisplayName, defaultAvatarUrl))
+        setForm(loadedForm)
+        setAutosaveStatus("saved")
         setHasCustomProfileName(Boolean(loaded?.profileName))
         setIsEditingSlug(false)
         setIsEditingAvatar(false)
@@ -179,6 +232,50 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
       mounted = false
     }
   }, [defaultDisplayName, defaultAvatarUrl])
+
+  useEffect(() => {
+    if (status !== "idle") return
+
+    const signature = serializeForm(form)
+    if (signature === lastSavedSignatureRef.current) {
+      setAutosaveStatus(current => current === "saving" ? current : "saved")
+      return
+    }
+
+    const built = buildProfilePatch(form)
+    if (!built.ok) {
+      setAutosaveStatus("dirty")
+      return
+    }
+
+    setAutosaveStatus("dirty")
+    const timeout = window.setTimeout(() => {
+      const signatureToSave = serializeForm(latestFormRef.current)
+      const latestBuilt = buildProfilePatch(latestFormRef.current)
+      if (!latestBuilt.ok) return
+
+      setAutosaveStatus("saving")
+      void saveMyPublicProfile(latestBuilt.patch)
+        .then(saved => {
+          const savedForm = toFormState(saved, defaultDisplayName, defaultAvatarUrl)
+          lastSavedSignatureRef.current = signatureToSave
+          setProfile(saved)
+          if (serializeForm(latestFormRef.current) === signatureToSave) {
+            lastSavedSignatureRef.current = serializeForm(savedForm)
+            setForm(savedForm)
+            setAutosaveStatus("saved")
+          } else {
+            setAutosaveStatus("dirty")
+          }
+        })
+        .catch(saveError => {
+          setAutosaveStatus("error")
+          setError(saveError instanceof Error ? saveError.message : "Impossible d'enregistrer le profil public.")
+        })
+    }, 1000)
+
+    return () => window.clearTimeout(timeout)
+  }, [form, status, defaultDisplayName, defaultAvatarUrl])
 
   const normalizedProfileName = useMemo(() => normalizePublicProfileName(form.profileName), [form.profileName])
   const profileNameCheck = useMemo(() => PublicProfileNameSchema.safeParse(form.profileName), [form.profileName])
@@ -235,46 +332,20 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
     setError(null)
     setMessage(null)
 
-    const parsedName = PublicProfileNameSchema.safeParse(form.profileName)
-    if (!parsedName.success) {
+    const built = buildProfilePatch(form)
+    if (!built.ok) {
       setStatus("idle")
-      setError("Choisis une adresse publique valide avant d'enregistrer.")
-      return null
-    }
-
-    if (!form.displayName.trim()) {
-      setStatus("idle")
-      setError("Ajoute un nom public avant d'enregistrer.")
-      return null
-    }
-
-    const avatarUrl = form.avatarUrl.trim()
-    if (avatarUrl && !isSupportedAvatarUrl(avatarUrl)) {
-      setStatus("idle")
-      setError("L’avatar public doit être une URL http(s) ou une image de profil importée valide.")
-      return null
-    }
-
-    const links = sanitizeSocialLinks(form.socialLinks)
-    const linkError = validateSocialLinks(links)
-    if (linkError) {
-      setStatus("idle")
-      setError(linkError)
+      setError(built.error)
       return null
     }
 
     try {
-      const saved = await saveMyPublicProfile({
-        profileName: parsedName.data,
-        displayName: form.displayName.trim(),
-        headline: form.headline.trim() || null,
-        avatarUrl: avatarUrl || null,
-        bio: form.bio.trim() || null,
-        socialLinks: links,
-        visibility: { showBadges: form.showBadges, showPublicEvents: form.showPublicEvents },
-      })
+      const saved = await saveMyPublicProfile(built.patch)
+      const savedForm = toFormState(saved, defaultDisplayName, defaultAvatarUrl)
+      lastSavedSignatureRef.current = serializeForm(savedForm)
       setProfile(saved)
-      setForm(toFormState(saved, defaultDisplayName, defaultAvatarUrl))
+      setForm(savedForm)
+      setAutosaveStatus("saved")
       setMessage("Profil public enregistré.")
       return saved
     } catch (saveError) {
@@ -294,8 +365,11 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
     setMessage(null)
     try {
       const published = await publishMyPublicProfile()
+      const publishedForm = toFormState(published, defaultDisplayName, defaultAvatarUrl)
+      lastSavedSignatureRef.current = serializeForm(publishedForm)
       setProfile(published)
-      setForm(toFormState(published, defaultDisplayName, defaultAvatarUrl))
+      setForm(publishedForm)
+      setAutosaveStatus("saved")
       setMessage("Profil public activé. Tu peux partager ton URL.")
     } catch (publishError) {
       setError(publishError instanceof Error ? publishError.message : "Impossible d'activer le profil public.")
@@ -310,8 +384,11 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
     setMessage(null)
     try {
       const unpublished = await unpublishMyPublicProfile()
+      const unpublishedForm = toFormState(unpublished, defaultDisplayName, defaultAvatarUrl)
+      lastSavedSignatureRef.current = serializeForm(unpublishedForm)
       setProfile(unpublished)
-      setForm(toFormState(unpublished, defaultDisplayName, defaultAvatarUrl))
+      setForm(unpublishedForm)
+      setAutosaveStatus("saved")
       setMessage("Profil public désactivé.")
     } catch (unpublishError) {
       setError(unpublishError instanceof Error ? unpublishError.message : "Impossible de désactiver le profil public.")
@@ -345,6 +422,13 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
   const previewLinks = sanitizeSocialLinks(form.socialLinks).filter(link => link.label && link.url)
   const previewAvatarUrl = form.avatarUrl.trim()
   const canOpenPublicProfile = profileNameCheck.success && Boolean(normalizedProfileName)
+  const autosaveLabel = autosaveStatus === "saving"
+    ? "Sauvegarde automatique…"
+    : autosaveStatus === "dirty"
+      ? "Modifications en attente"
+      : autosaveStatus === "error"
+        ? "Sauvegarde à relancer"
+        : "Modifications enregistrées"
   const previewProfile: PublicUserProfileDto = {
     profileName: normalizedProfileName || "mon-profil",
     displayName: previewDisplayName,
@@ -528,10 +612,13 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
 
           {(error || message) && <p className={`mt-4 rounded-xl border p-3 text-sm font-medium ${error ? "border-error/30 bg-error/10 text-error" : "border-success/30 bg-success/10 text-success"}`}>{error ?? message}</p>}
 
-          <div className="mt-5 grid gap-2 border-t border-base-content/10 pt-4 sm:grid-cols-3">
-            <button type="button" className="btn rounded-xl border-base-content/15 bg-base-100 text-base-content disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void saveProfile()} disabled={isBusy}>{status === "saving" ? "Enregistrement..." : "Enregistrer"}</button>
+          <div className="mt-5 border-t border-base-content/10 pt-4">
+            <p className={`mb-3 text-xs font-bold ${autosaveStatus === "error" ? "text-warning" : "text-base-content/60"}`}>{autosaveLabel}</p>
+            <div className="grid gap-2 sm:grid-cols-3">
+            <button type="button" className="btn rounded-xl border-base-content/15 bg-base-100 text-base-content disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void saveProfile()} disabled={isBusy}>{status === "saving" ? "Enregistrement..." : "Enregistrer maintenant"}</button>
             <button type="button" className="btn rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" onClick={() => void publishProfile()} disabled={!canPublish}>{profile?.isPublic ? "Republier" : "Activer"}</button>
             <button type="button" className="btn rounded-xl border-base-content/15 bg-base-100 text-base-content disabled:bg-base-200/70 disabled:text-base-content/70" onClick={() => void unpublishProfile()} disabled={isBusy || !profile?.isPublic}>Désactiver</button>
+            </div>
           </div>
         </div>
 
