@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import {
   PublicProfileNameSchema,
   normalizePublicProfileName,
@@ -13,6 +13,7 @@ import {
   unpublishMyPublicProfile,
   type EditablePublicProfile,
 } from "../api/publicProfileSettingsApi"
+import { optimizeAvatarForUpload } from "../../auth/ui/avatar.utils"
 import PublicProfileOptInToggle from "./PublicProfileOptInToggle"
 import SoftPublicProfileView from "./SoftPublicProfileView"
 
@@ -148,6 +149,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
   const [isEditingSlug, setIsEditingSlug] = useState(false)
   const [isEditingAvatar, setIsEditingAvatar] = useState(false)
   const [hasCustomProfileName, setHasCustomProfileName] = useState(false)
+  const avatarInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     let mounted = true
@@ -210,6 +212,22 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
     setHasCustomProfileName(false)
     setIsEditingSlug(false)
     updateForm({ profileName: normalizePublicProfileName(form.displayName) })
+  }
+
+  async function importAvatar(file: File) {
+    setError(null)
+    setMessage(null)
+    try {
+      const avatarUrl = await optimizeAvatarForUpload(file)
+      updateForm({ avatarUrl })
+      setIsEditingAvatar(false)
+    } catch (avatarError) {
+      const reason = avatarError instanceof Error ? avatarError.message : "upload_failed"
+      if (reason === "invalid_type") setError("Choisis une image pour ta photo publique.")
+      else if (reason === "gif_too_large") setError("Ce GIF est un peu trop lourd. Essaie une image plus légère.")
+      else if (reason === "too_large_hard") setError("Cette image est trop lourde. Essaie une image de moins de 10 Mo.")
+      else setError("Impossible de préparer cette image. Essaie avec une autre photo.")
+    }
   }
 
   async function saveProfile() {
@@ -385,9 +403,24 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
                 </label>
               )}
 
+              <input
+                ref={avatarInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={event => {
+                  const file = event.target.files?.[0]
+                  event.currentTarget.value = ""
+                  if (file) void importAvatar(file)
+                }}
+              />
+
               <div className="flex flex-wrap gap-2">
-                <button type="button" className="btn btn-xs rounded-xl border-base-content/15 bg-base-100 text-base-content" onClick={() => setIsEditingAvatar(current => !current)} disabled={isBusy}>
-                  {isEditingAvatar ? "Masquer" : "Changer l’image"}
+                <button type="button" className="btn btn-xs rounded-xl border-base-content/15 bg-base-100 text-base-content" onClick={() => avatarInputRef.current?.click()} disabled={isBusy}>
+                  Changer l’image
+                </button>
+                <button type="button" className="btn btn-xs rounded-xl border-base-content/15 bg-base-100 text-base-content/80" onClick={() => setIsEditingAvatar(current => !current)} disabled={isBusy}>
+                  {isEditingAvatar ? "Masquer le lien" : "Coller un lien"}
                 </button>
                 {form.avatarUrl && (
                   <button type="button" className="btn btn-xs rounded-xl border-error/30 bg-error/10 text-error" onClick={() => updateForm({ avatarUrl: "" })} disabled={isBusy}>
