@@ -26,13 +26,13 @@ export const publicProfileComponentsRegistry = [
   },
   {
     component: "SoftProfileSocialLinks",
-    role: "Rendu allowlisté des liens sociaux publics, avec placeholders uniquement en mode preview et styles reliés à la palette soft tokenisée.",
+    role: "Rendu allowlisté des liens sociaux publics, avec placeholders uniquement en mode preview, styles tokenisés et focus clavier visible.",
     source: "./SoftProfileSocialLinks",
     type: "public-page-visual-section",
   },
   {
     component: "SoftProfileEvents",
-    role: "Section événements publics du profil doux, incluant cartes et état vide privacy-safe.",
+    role: "Section événements publics du profil doux, incluant cartes focusables et état vide privacy-safe.",
     source: "./SoftProfileEvents",
     type: "public-page-visual-section",
   },

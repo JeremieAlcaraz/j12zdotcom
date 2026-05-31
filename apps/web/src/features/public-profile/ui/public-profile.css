@@ -627,6 +627,15 @@
   color: var(--soft-profile-accent-strong);
 }
 
+.soft-profile-social-link:focus-visible,
+.soft-profile-event-card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--soft-profile-accent) 70%, transparent);
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--soft-profile-card) 88%, transparent),
+    0 0 0 10px color-mix(in srgb, var(--soft-profile-accent) 16%, transparent);
+}
+
 .soft-profile-content {
   display: flex;
   min-width: 0;
