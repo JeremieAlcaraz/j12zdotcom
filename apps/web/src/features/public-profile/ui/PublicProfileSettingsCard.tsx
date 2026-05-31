@@ -13,6 +13,7 @@ import {
   unpublishMyPublicProfile,
   type EditablePublicProfile,
 } from "../api/publicProfileSettingsApi"
+import PublicProfileOptInToggle from "./PublicProfileOptInToggle"
 import SoftPublicProfileView from "./SoftPublicProfileView"
 
 type PublicProfileSettingsCardProps = {
@@ -446,20 +447,20 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
             </label>
 
             <div className="grid gap-2">
-              <label className="flex items-start gap-3 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
-                <input type="checkbox" className="checkbox checkbox-primary mt-0.5" checked={form.showBadges} onChange={event => updateForm({ showBadges: event.target.checked })} disabled={isBusy} />
-                <span>
-                  <strong className="block">Afficher mes badges publics</strong>
-                  <span className="text-xs font-medium text-base-content/75">Seulement les badges explicitement publics quand ils seront disponibles.</span>
-                </span>
-              </label>
-              <label className="flex items-start gap-3 rounded-2xl bg-base-200/55 p-3 text-sm text-base-content">
-                <input type="checkbox" className="checkbox checkbox-primary mt-0.5" checked={form.showPublicEvents} onChange={event => updateForm({ showPublicEvents: event.target.checked })} disabled={isBusy} />
-                <span>
-                  <strong className="block">Afficher mes événements publics</strong>
-                  <span className="text-xs font-medium text-base-content/75">Montre les événements publics auxquels tu participes ou as participé.</span>
-                </span>
-              </label>
+              <PublicProfileOptInToggle
+                checked={form.showBadges}
+                disabled={isBusy}
+                label="Afficher mes badges publics"
+                description="Seulement les badges explicitement publics quand ils seront disponibles."
+                onChange={checked => updateForm({ showBadges: checked })}
+              />
+              <PublicProfileOptInToggle
+                checked={form.showPublicEvents}
+                disabled={isBusy}
+                label="Afficher mes événements publics"
+                description="Montre les événements publics auxquels tu participes ou as participé."
+                onChange={checked => updateForm({ showPublicEvents: checked })}
+              />
             </div>
           </div>
 

@@ -25,6 +25,12 @@ export const publicProfileComponentsRegistry = [
     type: "profile-editor-card",
   },
   {
+    component: "PublicProfileOptInToggle",
+    role: "Toggle colocataire temporaire pour les opt-ins publics badges/événements, en attente d’un composant DS canonique.",
+    source: "./PublicProfileOptInToggle",
+    type: "profile-editor-control",
+  },
+  {
     component: "PublicProfileSettingsView",
     role: "Page privée dédiée à l’édition du profil public, séparée des paramètres compte.",
     source: "./PublicProfileSettingsView",
