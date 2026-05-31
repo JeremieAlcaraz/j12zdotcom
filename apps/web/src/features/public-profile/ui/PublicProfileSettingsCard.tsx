@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
+import { toast } from "sonner"
 import {
   PublicProfileNameSchema,
   normalizePublicProfileName,
@@ -370,7 +371,8 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
       setProfile(published)
       setForm(publishedForm)
       setAutosaveStatus("saved")
-      setMessage("Profil public activé. Tu peux partager ton URL.")
+      setMessage(null)
+      toast.success("Profil public publié ✨")
     } catch (publishError) {
       setError(publishError instanceof Error ? publishError.message : "Impossible d'activer le profil public.")
     } finally {
@@ -389,7 +391,8 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
       setProfile(unpublished)
       setForm(unpublishedForm)
       setAutosaveStatus("saved")
-      setMessage("Profil public désactivé.")
+      setMessage(null)
+      toast.error("Profil public désactivé")
     } catch (unpublishError) {
       setError(unpublishError instanceof Error ? unpublishError.message : "Impossible de désactiver le profil public.")
     } finally {
