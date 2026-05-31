@@ -19,6 +19,14 @@ export default function PublicProfileOptInToggle({
         ? "border-primary/25 bg-primary/10 shadow-sm shadow-primary/10"
         : "border-base-content/10 bg-base-200/55 hover:border-primary/20 hover:bg-base-200/75"
     } ${disabled ? "cursor-not-allowed opacity-60" : ""}`}>
+      <input
+        type="checkbox"
+        className="sr-only"
+        checked={checked}
+        disabled={disabled}
+        onChange={event => onChange(event.target.checked)}
+      />
+
       <span className="min-w-0">
         <span className="block font-bold text-base-content">{label}</span>
         <span className="mt-1 block text-xs font-medium leading-relaxed text-base-content/75">{description}</span>
@@ -31,13 +39,6 @@ export default function PublicProfileOptInToggle({
         style={{ background: checked ? "color-mix(in srgb, var(--color-primary) 55%, transparent)" : "color-mix(in srgb, var(--color-base-content) 10%, transparent)" }}
         aria-hidden="true"
       >
-        <input
-          type="checkbox"
-          className="sr-only"
-          checked={checked}
-          disabled={disabled}
-          onChange={event => onChange(event.target.checked)}
-        />
         <span
           className="h-6 w-6 rounded-full shadow-sm transition-all duration-200"
           style={{
