@@ -30,7 +30,7 @@ export default function SoftProfileSocialLinks({ links, mode }: SoftProfileSocia
           <motion.span
             key={index}
             whileHover={{ y: -2 }}
-            className="rounded-full border border-[#eeebe3] bg-white p-3 text-[#9b9287] shadow-sm transition-colors hover:text-[#4a634e]"
+            className="soft-profile-social-link rounded-full p-3 shadow-sm transition-colors"
             aria-hidden="true"
           >
             <Icon className="h-5 w-5" strokeWidth={1.5} />
@@ -52,7 +52,7 @@ export default function SoftProfileSocialLinks({ links, mode }: SoftProfileSocia
             rel="me noopener noreferrer"
             title={link.label}
             whileHover={{ y: -2 }}
-            className="rounded-full border border-[#eeebe3] bg-white p-3 text-[#9b9287] shadow-sm transition-colors hover:text-[#4a634e]"
+            className="soft-profile-social-link rounded-full p-3 shadow-sm transition-colors"
           >
             <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             <span className="sr-only">{link.label}</span>

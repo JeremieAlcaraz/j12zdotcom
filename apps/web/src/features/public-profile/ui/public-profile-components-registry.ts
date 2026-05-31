@@ -8,7 +8,7 @@ export const publicProfileComponentsRegistry = [
 
   {
     component: "SoftPublicProfileView",
-    role: "Assembleur du rendu public expérimental fidèle au design validé dans _inspirations/design-profil-doux pour /u/<profileName>, réutilisé en mode preview dans l’éditeur public.",
+    role: "Assembleur du rendu public expérimental fidèle au design validé dans _inspirations/design-profil-doux pour /u/<profileName>, réutilisé en mode preview dans l’éditeur public, avec palette soft centralisée sur tokens DS.",
     source: "./SoftPublicProfileView",
     type: "public-page-visual-prototype",
   },
@@ -20,13 +20,13 @@ export const publicProfileComponentsRegistry = [
   },
   {
     component: "SoftProfileBadges",
-    role: "Rendu des badges doux publics et placeholders preview avec formes SVG fidèles à l’inspiration.",
+    role: "Rendu des badges doux publics et placeholders preview avec formes SVG fidèles à l’inspiration et habillage texte/état vide tokenisé.",
     source: "./SoftProfileBadges",
     type: "public-page-visual-section",
   },
   {
     component: "SoftProfileSocialLinks",
-    role: "Rendu allowlisté des liens sociaux publics, avec placeholders uniquement en mode preview.",
+    role: "Rendu allowlisté des liens sociaux publics, avec placeholders uniquement en mode preview et styles reliés à la palette soft tokenisée.",
     source: "./SoftProfileSocialLinks",
     type: "public-page-visual-section",
   },
@@ -38,7 +38,7 @@ export const publicProfileComponentsRegistry = [
   },
   {
     component: "SoftProfileEmptyState",
-    role: "État vide doux partagé par les sections du profil public.",
+    role: "État vide doux partagé par les sections du profil public, relié à la palette soft tokenisée.",
     source: "./SoftProfileEmptyState",
     type: "public-page-state",
   },

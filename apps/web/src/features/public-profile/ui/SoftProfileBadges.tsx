@@ -116,17 +116,17 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
   return (
     <motion.div
       whileHover={{ y: -3, scale: 1.05 }}
-      className="group flex flex-col items-center justify-start py-2 px-1 rounded-2xl hover:bg-[#fcfbf9] transition-colors cursor-default"
+      className="soft-profile-badge-item group flex flex-col items-center justify-start py-2 px-1 rounded-2xl transition-colors cursor-default"
     >
       <div className="relative w-12 h-12 sm:w-14 sm:h-14 mb-2 flex items-center justify-center filter group-hover:drop-shadow-md transition-all duration-300">
         <div className="absolute inset-0">
           <SoftBadgeShape badge={badge} />
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ transform: getBadgeIconOffset(badge.shape) }}>
-          <Icon className="w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] text-stone-700/80 group-hover:text-stone-800 transition-colors" strokeWidth={1.5} />
+          <Icon className="soft-profile-badge-item__icon w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] transition-colors" strokeWidth={1.5} />
         </div>
       </div>
-      <span className="text-[9px] sm:text-[10px] uppercase tracking-wider font-bold text-[#b5aead] text-center leading-tight group-hover:text-[#4a634e] transition-colors">
+      <span className="soft-profile-badge-item__label text-[9px] sm:text-[10px] uppercase tracking-wider font-bold text-center leading-tight transition-colors">
         {badge.label}
       </span>
     </motion.div>
@@ -136,8 +136,8 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
 export function SoftProfileBadges({ badges }: { badges: SoftBadge[] }) {
   if (badges.length === 0) {
     return (
-      <div className="relative z-10 mb-6 mt-2 w-full max-w-[320px] rounded-[1.5rem] border border-[#eeebe3] bg-white/60 px-4 py-5 text-sm text-[#6b6b6b]">
-        <p className="font-serif text-base font-medium text-[#2d3a31]">Badges à venir</p>
+      <div className="soft-profile-badges-empty relative z-10 mb-6 mt-2 w-full max-w-[320px] rounded-[1.5rem] px-4 py-5 text-sm">
+        <p className="font-serif text-base font-medium">Badges à venir</p>
         <p className="mt-1 text-xs leading-relaxed">Les badges publics apparaîtront ici quand ils seront activés.</p>
       </div>
     )
