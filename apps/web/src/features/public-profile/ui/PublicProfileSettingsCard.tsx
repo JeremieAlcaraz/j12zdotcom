@@ -442,7 +442,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
   }
 
   return (
-    <section aria-labelledby="public-profile-settings-title">
+    <section className="public-profile-settings-card" aria-labelledby="public-profile-settings-title">
       <div className="overflow-hidden rounded-3xl border border-base-content/10 bg-base-100 shadow-sm shadow-base-content/5">
         <div className="public-profile-editor-layout grid gap-0 lg:items-stretch">
         <div className="min-w-0 p-4 sm:p-5 lg:pr-5">
@@ -646,7 +646,6 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
               <p className="truncate rounded-xl border border-base-content/10 bg-base-100 px-3 py-2 text-xs font-semibold text-base-content/75">{publicUrl}</p>
               <a className={`btn h-10 rounded-xl ${canOpenPublicProfile ? "border-0 bg-primary text-primary-content hover:bg-primary/90" : "pointer-events-none border-base-content/10 bg-base-200/70 text-base-content/60"}`} href={canOpenPublicProfile ? `/u/${normalizedProfileName}` : "/auth/profile"} aria-disabled={!canOpenPublicProfile}>Voir le profil public</a>
             </div>
-            <p className="text-xs font-medium leading-relaxed text-base-content/70">Email, rôle, wallet et tickets restent privés.</p>
           </div>
         </aside>
         </div>
