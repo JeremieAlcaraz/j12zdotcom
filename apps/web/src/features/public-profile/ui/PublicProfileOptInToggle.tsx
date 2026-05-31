@@ -24,15 +24,26 @@ export default function PublicProfileOptInToggle({
         <span className="mt-1 block text-xs font-medium leading-relaxed text-base-content/75">{description}</span>
       </span>
 
-      <span className="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border border-base-content/10 bg-base-100 p-1 shadow-inner transition-colors duration-200 group-hover:border-primary/25 has-[:checked]:border-primary/30 has-[:checked]:bg-primary/50">
+      <span
+        className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full border p-1 shadow-inner transition-colors duration-200 ${
+          checked
+            ? "border-primary/35 bg-primary/55"
+            : "border-base-content/20 bg-base-content/10 group-hover:border-primary/25 group-hover:bg-primary/10"
+        }`}
+        aria-hidden="true"
+      >
         <input
           type="checkbox"
-          className="peer sr-only"
+          className="sr-only"
           checked={checked}
           disabled={disabled}
           onChange={event => onChange(event.target.checked)}
         />
-        <span className="h-6 w-6 rounded-full bg-base-content/35 shadow-sm transition-all duration-200 peer-checked:translate-x-6 peer-checked:bg-primary-content" aria-hidden="true" />
+        <span
+          className={`h-6 w-6 rounded-full shadow-sm transition-all duration-200 ${
+            checked ? "translate-x-6 bg-primary-content" : "translate-x-0 bg-base-content/55"
+          }`}
+        />
       </span>
     </label>
   )
