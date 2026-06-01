@@ -65,6 +65,16 @@ for (const testCase of cases) {
     if (rendered.html.includes("Fichier .ics joint")) throw new Error("event_confirmation: technical .ics note should not be rendered")
     if (rendered.html.includes(">Google Calendar<")) throw new Error("event_confirmation: Google label should be short")
     if (rendered.html.includes(">Apple Calendar<")) throw new Error("event_confirmation: Apple label should be short")
+
+    const jsonLdMatch = rendered.html.match(/<script type=\"application\/ld\+json\">([\s\S]*?)<\/script>/)
+    if (!jsonLdMatch) throw new Error("event_confirmation: missing JSON-LD EventReservation")
+    const jsonLd = JSON.parse(jsonLdMatch[1])
+    if (jsonLd["@type"] !== "EventReservation") throw new Error("event_confirmation: JSON-LD type should be EventReservation")
+    if (jsonLd["@context"] !== "https://schema.org") throw new Error("event_confirmation: JSON-LD context should use https://schema.org")
+    if (jsonLd.reservationStatus !== "https://schema.org/ReservationConfirmed") throw new Error("event_confirmation: JSON-LD reservation status should be confirmed")
+    if (!jsonLd.underName?.email) throw new Error("event_confirmation: JSON-LD should include attendee email")
+    if (!jsonLd.reservationFor?.organizer?.name) throw new Error("event_confirmation: JSON-LD should include organizer")
+    if (!String(jsonLd.reservationFor?.startDate ?? "").includes("+02:00")) throw new Error("event_confirmation: JSON-LD startDate should preserve Europe/Paris offset")
   }
 
   console.log(`${testCase.template}: ok (${attachmentCount} attachment(s))`)

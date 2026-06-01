@@ -36,8 +36,30 @@ export function formatEventDate(value?: string | null): string | null {
   }).format(date)
 }
 
-function isoWithTz(value: string): string {
-  return new Date(value).toISOString()
+function schemaDateTime(value: string): string {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Paris",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+    timeZoneName: "shortOffset",
+  }).formatToParts(date)
+
+  const part = (type: string) => parts.find(item => item.type === type)?.value ?? ""
+  const offsetLabel = part("timeZoneName") || "GMT+0"
+  const offsetMatch = offsetLabel.match(/^GMT([+-])(\d{1,2})(?::?(\d{2}))?$/)
+  const offset = offsetMatch
+    ? `${offsetMatch[1]}${offsetMatch[2].padStart(2, "0")}:${offsetMatch[3] ?? "00"}`
+    : "Z"
+
+  return `${part("year")}-${part("month")}-${part("day")}T${part("hour")}:${part("minute")}:${part("second")}${offset}`
 }
 
 export function lifecycleDescription(template: EventLifecycleTemplate, eventUrl: string): string {
@@ -99,23 +121,35 @@ export function createEventRenderContext({
     outlookUrl = outlookWebUrl(calInput)
   }
 
+  const eventJsonLdLocation = eventMeetingUrl
+    ? { "@type": "VirtualLocation", "url": eventMeetingUrl }
+    : eventLocation
+      ? { "@type": "Place", "name": eventLocation }
+      : undefined
+
   const jsonLd = template === "event_confirmation" && hasDate
     ? JSON.stringify({
-        "@context": "http://schema.org",
+        "@context": "https://schema.org",
         "@type": "EventReservation",
         "reservationNumber": data.reservationNumber ?? data.eventSlug,
-        "reservationStatus": "http://schema.org/ReservationConfirmed",
+        "reservationStatus": "https://schema.org/ReservationConfirmed",
         "underName": {
           "@type": "Person",
           "name": userName || "Participant",
+          ...(to ? { "email": to } : {}),
         },
         "reservationFor": {
           "@type": "Event",
           "name": eventTitle,
-          "startDate": isoWithTz(data.eventStartAt!),
-          ...(data.eventEndAt ? { "endDate": isoWithTz(data.eventEndAt) } : {}),
-          ...(eventLocation ? { "location": { "@type": "Place", "name": eventLocation } } : {}),
+          "startDate": schemaDateTime(data.eventStartAt!),
+          ...(data.eventEndAt ? { "endDate": schemaDateTime(data.eventEndAt) } : {}),
+          ...(eventJsonLdLocation ? { "location": eventJsonLdLocation } : {}),
           ...(eventUrl ? { "url": eventUrl } : {}),
+          "organizer": {
+            "@type": "Organization",
+            "name": "Jérémie Alcaraz",
+            ...(process.env.EMAIL_FROM ? { "email": process.env.EMAIL_FROM } : {}),
+          },
         },
       })
     : null
