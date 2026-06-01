@@ -1298,7 +1298,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
 
   if (section.type === 'modules') {
     const isFormat = section.id === 'offer_format'
-    const useVerticalStepper = product.slug === 'formation-notion' && isFormat
+    const useVerticalStepper = section.content.display === 'stepper' || (product.slug === 'formation-notion' && isFormat)
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className={`formation-editorial-band ${isFormat ? 'formation-editorial-band--soft' : 'formation-editorial-band--white'}`}>
@@ -1667,6 +1667,8 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
 
   // ─── MODULES ─────────────────────────────────────────────────────────────
   if (section.type === 'modules') {
+    const useVerticalStepper = section.content.display === 'stepper'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <BleedBand className="py-12 md:py-16">
@@ -1679,42 +1681,48 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
           >
             <section id={section.id}>
               <SectionHeading title={section.content.title} centered />
-              <div className="mt-10 grid gap-4 md:grid-cols-2">
-                {section.content.items.map((item, i) => (
-                  <div
-                    key={item.title}
-                    className="rounded-3xl p-6"
-                    style={{
-                      backgroundColor: 'var(--shop-surface-1)',
-                      border: '1px solid var(--shop-border-subtle)',
-                      boxShadow: 'var(--shop-shadow-card)',
-                    }}
-                  >
-                    <div className="flex items-start gap-4">
-                      <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold"
-                        style={{
-                          backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 15%, transparent)',
-                          color: 'var(--shop-accent-main)',
-                        }}
-                      >
-                        {i + 1}
-                      </span>
-                      <div>
-                        <h3 className="font-bold" style={{ color: 'var(--shop-text-primary)' }}>
-                          {item.title}
-                        </h3>
-                        <p
-                          className="mt-1.5 text-sm leading-relaxed"
-                          style={{ color: 'var(--shop-text-muted)' }}
+              {useVerticalStepper ? (
+                <div className="mt-10">
+                  <EditorialVerticalStepper items={section.content.items} />
+                </div>
+              ) : (
+                <div className="mt-10 grid gap-4 md:grid-cols-2">
+                  {section.content.items.map((item, i) => (
+                    <div
+                      key={item.title}
+                      className="rounded-3xl p-6"
+                      style={{
+                        backgroundColor: 'var(--shop-surface-1)',
+                        border: '1px solid var(--shop-border-subtle)',
+                        boxShadow: 'var(--shop-shadow-card)',
+                      }}
+                    >
+                      <div className="flex items-start gap-4">
+                        <span
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold"
+                          style={{
+                            backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 15%, transparent)',
+                            color: 'var(--shop-accent-main)',
+                          }}
                         >
-                          {item.description}
-                        </p>
+                          {i + 1}
+                        </span>
+                        <div>
+                          <h3 className="font-bold" style={{ color: 'var(--shop-text-primary)' }}>
+                            {item.title}
+                          </h3>
+                          <p
+                            className="mt-1.5 text-sm leading-relaxed"
+                            style={{ color: 'var(--shop-text-muted)' }}
+                          >
+                            {item.description}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
               {section.content.ctaInline && (
                 <div className="mt-10 text-center">
                   <CtaButton cta={section.content.ctaInline} product={product} sections={sections} variant="primary" size="lg" />

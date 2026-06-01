@@ -96,47 +96,28 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       id: 'training_journey',
       type: 'modules',
       content: {
-        title: 'Le déroulé en 8 étapes pragmatiques',
+        title: 'Un parcours en 4 temps',
+        display: 'stepper',
         items: [
           {
-            title: '1. Diagnostic approfondi',
+            title: 'Cadrer vos besoins',
             description:
-              'Identifier les tâches chronophages, les opportunités IA et sélectionner 2 à 5 priorités stratégiques.',
+              'Identifier les tâches chronophages, vos priorités et quelques objectifs simples pour concentrer l’accompagnement sur ce qui compte vraiment.',
           },
           {
-            title: '2. Objectifs concrets',
+            title: 'Sécuriser les usages',
             description:
-              'Définir les améliorations attendues et choisir 2 à 3 indicateurs simples pour mesurer les progrès.',
+              'Poser les règles IA, les bonnes pratiques, les données à protéger et un cadre commun pour avancer sans improviser.',
           },
           {
-            title: '3. Cadre sécurisant',
+            title: 'Construire vos modèles',
             description:
-              'Poser les règles d’usage, les bonnes pratiques et une mini charte pour protéger les informations sensibles.',
+              'Créer des prompts, modèles, routines et automatisations douces directement à partir de vos vrais cas de travail.',
           },
           {
-            title: '4. Outils appropriés',
+            title: 'Transmettre et ancrer',
             description:
-              'Choisir des outils IA simples et fiables, adaptés à votre budget, vos contraintes et vos usages.',
-          },
-          {
-            title: '5. Premiers modèles',
-            description:
-              'Créer les premiers prompts, modèles et structures réutilisables par l’équipe.',
-          },
-          {
-            title: '6. Formation-action',
-            description:
-              'Travailler sur vos cas réels en atelier guidé pour obtenir des résultats pertinents et appropriables.',
-          },
-          {
-            title: '7. Déploiement progressif',
-            description:
-              'Installer des routines légères dans l’entreprise ou l’équipe pour maintenir le cap sans surcharge.',
-          },
-          {
-            title: '8. Mesure et ajustement',
-            description:
-              'Faire des bilans réguliers, ajuster les modèles et mettre à jour les pratiques selon les retours terrain.',
+              'Former l’équipe, ajuster les livrables, installer l’autonomie et repartir avec une feuille de route claire.',
           },
         ],
       },

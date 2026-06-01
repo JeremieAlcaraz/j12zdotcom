@@ -66,6 +66,7 @@ const modulesSectionSchema = z.object({
   content: z.object({
     title: z.string().min(1),
     items: z.array(z.object({ title: z.string().min(1), description: z.string().min(1) })).min(1),
+    display: z.enum(['grid', 'stepper']).default('grid'),
     ctaInline: ctaSchema.optional(),
   }),
 })
