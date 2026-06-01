@@ -848,22 +848,32 @@ const editorialStyles = `
   color: var(--ds-secondary);
 }
 
+.formation-editorial-band--pricing { padding: 5.5rem 0; }
+
+.formation-editorial-pricing__title {
+  max-width: 44rem;
+  margin: 0 auto 2.6rem;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.05rem);
+  line-height: 1.16;
+}
+
 .formation-editorial-pricing {
   display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(1.35rem, 3.5vw, 2.5rem);
   align-items: center;
-  max-width: 64rem;
+  max-width: 58rem;
   margin: 0 auto;
 }
 
 .formation-editorial-pricing__price {
   border: 1px solid color-mix(in srgb, var(--ds-primary) 18%, var(--fe-border));
-  border-radius: calc(var(--fe-radius-card) + .35rem);
+  border-radius: calc(var(--fe-radius-card) + .1rem);
   background:
-    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--ds-primary) 11%, transparent), transparent 18rem),
+    radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--ds-primary) 10%, transparent), transparent 15rem),
     color-mix(in srgb, var(--fe-surface) 90%, transparent);
-  padding: clamp(1.7rem, 3vw, 2.3rem);
-  box-shadow: var(--fe-shadow-soft);
+  padding: clamp(1.45rem, 2.5vw, 1.95rem);
+  box-shadow: 0 20px 54px -44px color-mix(in srgb, var(--fe-text) 34%, transparent);
 }
 
 .formation-editorial-pricing__eyebrow {
@@ -879,10 +889,10 @@ const editorialStyles = `
 .formation-editorial-pricing__amount {
   margin: 0;
   color: var(--fe-text);
-  font-size: clamp(2.45rem, 6vw, 4.4rem);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 650;
-  letter-spacing: -.04em;
-  line-height: .98;
+  letter-spacing: -.035em;
+  line-height: 1.04;
 }
 
 .formation-editorial-pricing__subtext {
@@ -1350,7 +1360,7 @@ const editorialStyles = `
   .formation-editorial-checklist li:nth-last-child(-n + 2) { border-bottom: 0; }
   .formation-editorial-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .formation-editorial-duo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .formation-editorial-pricing { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+  .formation-editorial-pricing { grid-template-columns: minmax(16rem, .72fr) minmax(0, 1.28fr); }
   .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout { text-align: left; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 3rem; }
@@ -1461,10 +1471,10 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : `formation-editorial-band ${isChecklist ? 'formation-editorial-band--checklist' : ''}`}>
+        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : `formation-editorial-band ${isChecklist ? 'formation-editorial-band--checklist' : ''} ${isPricing ? 'formation-editorial-band--pricing' : ''}`}>
           <div className={`formation-editorial-container ${isChecklist || isPricing ? '' : 'formation-editorial-container--narrow'}`}>
             {isPhilosophy && <Sparkles className="mx-auto mb-8 h-8 w-8 opacity-20" aria-hidden="true" />}
-            <h2>{section.content.title}</h2>
+            <h2 className={isPricing ? 'formation-editorial-pricing__title' : undefined}>{section.content.title}</h2>
             {isPhilosophy ? (
               <div className="formation-editorial-statement-layout">
                 <figure className="formation-editorial-statement-visual" aria-hidden="true">
