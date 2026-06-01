@@ -25,10 +25,10 @@ const variants = [
     surfaceMix: 12,
   },
   {
-    accent: 'var(--ds-accent)',
-    accentContent: 'var(--ds-accent-content)',
-    borderMix: 36,
-    surfaceMix: 14,
+    accent: 'color-mix(in srgb, var(--ds-accent) 45%, var(--ds-text) 55%)',
+    accentContent: 'var(--ds-bg)',
+    borderMix: 70,
+    surfaceMix: 7,
   },
 ]
 

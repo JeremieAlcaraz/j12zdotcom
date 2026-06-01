@@ -535,6 +535,14 @@ const editorialStyles = `
   line-height: 1.08;
 }
 
+.formation-editorial-page--formation-communication-ia-v1 .formation-editorial-hero h1 {
+  max-width: 40rem;
+  margin-right: auto;
+  margin-left: auto;
+  font-size: clamp(2.45rem, 5.5vw, 4.2rem);
+  line-height: 1.12;
+}
+
 .formation-editorial-hero p {
   max-width: 40rem;
   margin: 0 auto;
@@ -1300,6 +1308,7 @@ const editorialStyles = `
 
 @media (max-width: 767px) {
   .formation-editorial-hero { padding-top: 2.25rem; }
+  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-hero h1 { font-size: clamp(2.1rem, 9vw, 2.85rem); }
   .formation-editorial-actions { align-items: stretch; }
   .formation-editorial-cta { width: 100%; }
   .formation-editorial-band, .formation-editorial-testimonial, .formation-editorial-faq { padding: 4.5rem 0; }
