@@ -8,13 +8,16 @@ export type WalletSummaryProps = {
   className?: string
 }
 
-function BalanceItem({ icon, label, value }: { icon: string; label: string; value: number | string }) {
+function BalanceItem({ icon, label, value, compact = false }: { icon: string; label: string; value: number | string; compact?: boolean }) {
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-base-300/70 bg-base-100/70 px-3 py-2">
-      <img src={icon} alt="" aria-hidden="true" className="h-5 w-5 shrink-0" />
+    <div className={compact
+      ? "flex min-w-0 items-center gap-3 rounded-2xl bg-base-200/45 px-3 py-3"
+      : "flex min-w-0 items-center gap-2 rounded-2xl border border-base-content/10 bg-base-200/55 px-3 py-2"}
+    >
+      <img src={icon} alt="" aria-hidden="true" className={compact ? "h-8 w-8 shrink-0" : "h-5 w-5 shrink-0"} />
       <div className="min-w-0">
-        <p className="truncate text-[11px] font-medium text-base-content/55">{label}</p>
-        <p className="text-sm font-bold tabular-nums text-base-content">{value}</p>
+        <p className={compact ? "truncate text-xs font-bold text-base-content/80" : "truncate text-[11px] font-semibold text-base-content/75"}>{label}</p>
+        <p className={compact ? "text-2xl font-black tabular-nums leading-none text-base-content" : "text-sm font-black tabular-nums text-base-content"}>{value}</p>
       </div>
     </div>
   )
@@ -54,9 +57,9 @@ export function WalletSummary({ wallet, status = 'idle', error, compact = false,
   return (
     <section className={`rounded-3xl border border-base-300/70 bg-base-100 p-4 ${className}`} aria-label="Résumé du wallet gamification">
       <div className={compact ? 'grid grid-cols-3 gap-2' : 'grid gap-2 sm:grid-cols-3'}>
-        <BalanceItem icon="/ticket-free.svg" label="Tickets Rose" value={wallet.freeBalance} />
-        <BalanceItem icon="/ticket-paid.svg" label="Tickets Violet" value={wallet.paidBalance} />
-        <BalanceItem icon="/love-coin.svg" label="Love Coins" value={wallet.coinBalance} />
+        <BalanceItem icon="/ticket-free.svg" label="Tickets Rose" value={wallet.freeBalance} compact={compact} />
+        <BalanceItem icon="/ticket-paid.svg" label="Tickets Violet" value={wallet.paidBalance} compact={compact} />
+        <BalanceItem icon="/love-coin.svg" label="Love Coins" value={wallet.coinBalance} compact={compact} />
       </div>
 
       {!compact && (

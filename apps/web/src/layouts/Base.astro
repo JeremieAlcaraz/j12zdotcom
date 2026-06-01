@@ -22,12 +22,15 @@ const {
   author,
   noindex = false,
   contentWidth = 'contained',
+  siteChrome = true,
 } = Astro.props
 
 const contentContainerClass =
-  contentWidth === 'full'
-    ? 'w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-14'
-    : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'
+  contentWidth === 'raw'
+    ? 'w-full'
+    : contentWidth === 'full'
+      ? 'w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-14'
+      : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'
 ---
 
 <!doctype html>
@@ -277,12 +280,14 @@ const contentContainerClass =
     <div class="grid min-h-screen grid-rows-[auto_1fr_auto]">
       {import.meta.env.DEV && <TwSizeIndicator />}
       <!-- HEADER fixe -->
-      <header class="app-header-shell site-header-shell fixed top-0 right-0 left-0 z-50 bg-transparent">
-        <Header />
-      </header>
+      {siteChrome && (
+        <header class="app-header-shell site-header-shell fixed top-0 right-0 left-0 z-50 bg-transparent">
+          <Header />
+        </header>
+      )}
 
       <!-- MAIN avec Hero full-width -->
-      <main class="min-w-0 overflow-x-clip pt-20">
+      <main class:list={["min-w-0 overflow-x-clip", siteChrome && "pt-20"]}>
         <BetaAlert client:load />
         <!-- Hero full-width -->
         <div id="hero-container" class="relative">
@@ -295,9 +300,11 @@ const contentContainerClass =
       </main>
 
       <!-- FOOTER -->
-      <footer class="mt-auto">
-        <Footer />
-      </footer>
+      {siteChrome && (
+        <footer class="mt-auto">
+          <Footer />
+        </footer>
+      )}
     </div>
     <CustomCursor client:only="react" />
     <AuthToaster client:load />

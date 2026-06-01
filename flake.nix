@@ -161,10 +161,10 @@
 
         # Dépendances PNPM dédiées au build web: doivent rester stables si un
         # changement touche apps/core hors contrat de routes/types.
-        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-iNxYTsZMwoLa7aO8xDDGKQflTkCm61AaYZbOLG+R9wg=";
+        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-0xczZZpfLXsFAXNE+/7wwpYFXeMv7EQ66VbCQRs/xuA=";
 
         # Dépendances PNPM runtime core: peuvent invalider sur changements backend.
-        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-iUxschFatC5PgkrFwxTZgd6opVBTvmK0f0Q5LyHEkiA=";
+        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-6gFbZEHD0bBXLkt/9doKyX5Oozu6mD0nAfvMUstfO0E=";
 
         # Installation PNPM du site, isolée du code applicatif web. Le premier
         # build peut être lent, mais cette dérivation reste cachée tant que le
@@ -273,6 +273,46 @@
           };
         };
 
+        contentSyncRuntime = pkgs.stdenv.mkDerivation {
+          pname = "j12zdotcom-content-sync-runtime";
+          version = "1.0.0";
+          src = siteSrc;
+
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+
+          installPhase = ''
+            set -ex
+            mkdir -p "$out/bin" "$out/apps" "$out/packages"
+            cp package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json "$out/"
+            cp -r apps/web "$out/apps/web"
+            cp -r packages/. "$out/packages/"
+            ln -s ${webRuntimeDeps}/node_modules "$out/node_modules"
+            ln -s ${webRuntimeDeps}/apps/web/node_modules "$out/apps/web/node_modules"
+            for workspaceNodeModules in ${webRuntimeDeps}/packages/*/node_modules; do
+              if [ -e "$workspaceNodeModules" ]; then
+                packageName="$(basename "$(dirname "$workspaceNodeModules")")"
+                ln -s "$workspaceNodeModules" "$out/packages/$packageName/node_modules"
+              fi
+            done
+
+            makeWrapper ${pkgs.bun}/bin/bun "$out/bin/sync-content-to-surreal" \
+              --chdir "$out" \
+              --add-flags "run apps/web/scripts/sync-content-to-surreal.ts"
+
+            test -e "$out/apps/web/scripts/sync-content-to-surreal.ts"
+            test -e "$out/apps/web/src/content/events/notion-reset-ete-juin-2026.md"
+            test -e "$out/apps/web/node_modules/gray-matter"
+            test -e "$out/packages/db/src/index.ts"
+          '';
+
+          meta = with pkgs.lib; {
+            description = "Runtime for syncing Astro content collections to SurrealDB";
+            homepage = "https://jeremiealcaraz.com";
+            license = licenses.mit;
+            platforms = platforms.linux ++ platforms.darwin;
+          };
+        };
+
         # Runtime backend Core (Hono/Bun): sources workspace + dépendances prod.
         # On évite `bun build` ici: le binaire Bun peut utiliser des instructions CPU
         # non disponibles sur la machine de build Magnolia.
@@ -337,6 +377,7 @@
           site = site;
           site-deps = webRuntimeDeps;
           core-runtime = coreRuntime;
+          content-sync = contentSyncRuntime;
           deps = pnpmDepsWeb;   # expose le snapshot web pour recalcul hash rapide
         };
 

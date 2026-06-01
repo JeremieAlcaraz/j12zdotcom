@@ -1,0 +1,6 @@
+.auth-settings-layout {
+  display: grid;
+  max-width: 64rem;
+  gap: 1.25rem;
+  margin-inline: auto;
+}

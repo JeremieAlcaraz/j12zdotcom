@@ -1,4 +1,4 @@
-import { AccountSettingsCards, SecuritySettingsCards } from '@daveyplate/better-auth-ui'
+import { SecuritySettingsCards } from '@daveyplate/better-auth-ui'
 import { useEffect, useRef, useState } from 'react'
 import { Upload, Trash2 } from 'lucide-react'
 
@@ -10,6 +10,7 @@ import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
 import { authViewLocalization } from './auth-ui.localization'
 import { authSettingsCardsClassNames } from './auth-ui.theme'
+import './auth-settings-layout.css'
 import { useWallet, WalletSummary } from '@features/gamification'
 import { authClient } from '@/lib/auth-client'
 import { buildAuthAvatarSeed, buildAuthAvatarUrl, optimizeAvatarForUpload, resolveAuthAvatarUrl } from './avatar.utils'
@@ -18,44 +19,17 @@ import type { AuthSettingsViewProps } from './auth-ui.types'
 const settingsInputGlowClass =
   'input input-bordered h-11 w-full rounded-xl border border-primary/30 bg-base-100 text-base-content shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_0_0_3px_rgba(217,127,149,0.10),0_10px_30px_-18px_rgba(217,127,149,0.45)] transition-all duration-200 placeholder:text-base-content/50 hover:border-primary/40 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_0_0_3px_rgba(217,127,149,0.14),0_12px_32px_-18px_rgba(217,127,149,0.5)] focus:border-primary/60 focus:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_0_0_4px_rgba(217,127,149,0.20),0_14px_34px_-18px_rgba(217,127,149,0.6)] focus:outline-none focus-visible:ring-0'
 
-const accountCardClassNames = {
-  cards: 'grid gap-4 [&>*:first-child]:hidden',
-  card: {
-    ...authSettingsCardsClassNames.card,
-    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none gap-3',
-    header: 'grid gap-1 px-5 pt-5',
-    description: 'text-xs text-base-content/55',
-    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/40',
-    content: 'grid gap-2 px-5 pb-0',
-    footer: 'flex flex-wrap items-start gap-1 border-t border-base-200/70 px-5 !py-1',
-    cell: 'rounded-xl border border-base-200/70 bg-base-200/35 p-3',
-    input: settingsInputGlowClass,
-    avatar: {
-      base: 'h-24 w-24 overflow-hidden rounded-xl ring-1 ring-base-200/80',
-      image: 'h-full w-full object-cover',
-      fallback: 'h-full w-full rounded-xl bg-base-200 text-base-content/60',
-      fallbackIcon: 'h-7 w-7',
-    },
-    button:
-      'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-none transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
-    primaryButton:
-      'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-none transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
-    secondaryButton: 'btn h-10 rounded-xl border border-base-200 bg-base-100 text-base-content hover:bg-base-200/70',
-    outlineButton: 'btn h-10 rounded-xl border border-base-200 bg-base-100 text-base-content hover:bg-base-200/70',
-  },
-} as const
-
 const securityCardClassNames = {
-  cards: 'grid gap-4',
+  cards: 'grid gap-3',
   card: {
     ...authSettingsCardsClassNames.card,
-    base: 'overflow-hidden rounded-2xl border border-base-200/70 bg-base-100 shadow-none gap-3',
-    header: 'grid gap-1 px-5 pt-5',
-    description: 'text-xs text-base-content/55',
-    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/40',
-    content: 'grid gap-2 px-5 pb-0',
-    footer: 'flex flex-wrap items-start gap-1 border-t border-base-200/70 px-5 !py-1',
-    cell: 'rounded-xl border border-base-200/70 bg-base-200/35 p-3',
+    base: 'overflow-hidden rounded-2xl border border-base-content/10 bg-base-200/35 shadow-none gap-3',
+    header: 'grid gap-1 px-4 pt-4',
+    description: 'text-xs font-medium text-base-content/75',
+    instructions: '!text-[10px] md:!text-[10px] leading-tight text-base-content/65',
+    content: 'grid gap-2 px-4 pb-0',
+    footer: 'flex flex-wrap items-start gap-1 border-t border-base-content/10 px-4 !py-2',
+    cell: 'rounded-xl border border-base-content/10 bg-base-100/55 p-3',
     input: settingsInputGlowClass,
     destructiveButton: 'btn btn-error btn-sm border-0 text-error-content hover:bg-error/90',
   },
@@ -126,6 +100,19 @@ export default function AuthSettingsView({
     const linkLabels = new Set(['link', 'lier'])
     const unlinkLabels = new Set(['unlink', 'retirer le lien', 'delier'])
 
+    const highlightOptionalPasswordCopy = () => {
+      const description = authViewLocalization.SET_PASSWORD_DESCRIPTION
+      const candidates = Array.from(root.querySelectorAll('p, div, span')) as HTMLElement[]
+
+      for (const candidate of candidates) {
+        if (candidate.dataset.optionalPasswordHighlighted === 'true') continue
+        if (candidate.textContent?.trim() !== description) continue
+
+        candidate.dataset.optionalPasswordHighlighted = 'true'
+        candidate.innerHTML = '<span style="display: inline-block; border-radius: 0.45rem; background: color-mix(in srgb, var(--color-primary) 50%, transparent); padding: 0.03rem 0.35rem; font-weight: 800; color: var(--color-base-content);">Optionnel</span> : tu es déjà connecté. Ajoute un mot de passe seulement si tu veux aussi te connecter avec ton email.'
+      }
+    }
+
     const hideRedundantProviderLinkRows = () => {
       const cards = Array.from(root.querySelectorAll('[data-slot="card"]')) as HTMLElement[]
       for (const card of cards) {
@@ -147,8 +134,12 @@ export default function AuthSettingsView({
     }
 
     hideRedundantProviderLinkRows()
+    highlightOptionalPasswordCopy()
 
-    const observer = new MutationObserver(() => hideRedundantProviderLinkRows())
+    const observer = new MutationObserver(() => {
+      hideRedundantProviderLinkRows()
+      highlightOptionalPasswordCopy()
+    })
     observer.observe(root, { childList: true, subtree: true })
 
     return () => observer.disconnect()
@@ -248,131 +239,137 @@ export default function AuthSettingsView({
     >
       <div ref={settingsRootRef} className={className ?? 'mx-auto w-full max-w-none'}>
         <AuthSignedIn withProvider={false}>
-          <div className="grid gap-4 lg:grid-cols-12 lg:items-start xl:grid-cols-[25%_35%_40%]">
-            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8 xl:col-span-1">
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/60">Compte</h3>
+          <div className="auth-settings-layout">
+            <section className="auth-settings-main rounded-2xl border border-transparent bg-transparent p-0">
+              <div className="mb-3 grid items-stretch gap-3 md:grid-cols-3">
+                <div className="h-full rounded-2xl border border-base-content/10 bg-base-200/35 p-4 sm:p-5 md:col-span-1">
+                  <input
+                    ref={avatarInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/gif,image/webp"
+                    className="hidden"
+                    onChange={event => {
+                      const file = event.target.files?.[0]
+                      if (file) void uploadAvatar(file)
+                      event.currentTarget.value = ''
+                    }}
+                  />
 
-              <div className="mb-4 rounded-2xl border border-base-200/70 bg-base-100 p-4 sm:p-5">
-                <input
-                  ref={avatarInputRef}
-                  type="file"
-                  accept="image/png,image/jpeg,image/gif,image/webp"
-                  className="hidden"
-                  onChange={event => {
-                    const file = event.target.files?.[0]
-                    if (file) void uploadAvatar(file)
-                    event.currentTarget.value = ''
-                  }}
-                />
+                  <div className="grid gap-4">
+                    <button
+                      type="button"
+                      onClick={openAvatarPicker}
+                      disabled={isAvatarLoading}
+                      className="group h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-base-200/80 bg-base-200/40 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+                      title="Importer une photo"
+                    >
+                      <img
+                        src={resolveAuthAvatarUrl({
+                          id: profile?.id,
+                          name: profile?.name,
+                          email: profile?.email,
+                          image: profile?.image,
+                          avatarUrl: profile?.avatarUrl,
+                        })}
+                        alt="Photo de profil"
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
 
-                <div className="grid gap-4 xl:grid-cols-1 2xl:grid-cols-[96px_minmax(0,1fr)] 2xl:items-center">
-                  <button
-                    type="button"
-                    onClick={openAvatarPicker}
-                    disabled={isAvatarLoading}
-                    className="group h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-base-200/80 bg-base-200/40 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
-                    title="Importer une photo"
-                  >
-                    <img
-                      src={resolveAuthAvatarUrl({
-                        id: profile?.id,
-                        name: profile?.name,
-                        email: profile?.email,
-                        image: profile?.image,
-                        avatarUrl: profile?.avatarUrl,
-                      })}
-                      alt="Photo de profil"
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
-
-                  <div className="min-w-0">
-                    <h4 className="text-xl font-bold leading-tight text-base-content">Photo de profil</h4>
-                    <p className="mt-1 text-sm text-base-content/60">JPG, PNG, GIF ou WebP</p>
-                    <div className="mt-4 grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={openAvatarPicker}
-                        disabled={isAvatarLoading}
-                        className="btn h-11 w-full justify-center rounded-xl border-0 bg-primary px-3 text-primary-content hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
-                      >
-                        <Upload size={16} />
-                        {isAvatarLoading ? 'Import...' : 'Importer'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => void deleteAvatar()}
-                        disabled={isAvatarLoading}
-                        className="btn h-11 w-full justify-center rounded-xl border border-error/35 bg-error/10 px-3 font-semibold text-error hover:bg-error/15 disabled:cursor-not-allowed disabled:opacity-60"
-                      >
-                        <Trash2 strokeWidth={2.25} className="!h-4 !w-4 shrink-0" />
-                        Supprimer
-                      </button>
+                    <div className="min-w-0">
+                      <h4 className="text-xl font-bold leading-tight text-base-content">Photo de profil</h4>
+                      <p className="mt-1 text-sm font-medium text-base-content/75">JPG, PNG, GIF ou WebP</p>
+                      <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-1">
+                        <button
+                          type="button"
+                          onClick={openAvatarPicker}
+                          disabled={isAvatarLoading}
+                          className="btn h-11 w-full justify-center rounded-xl border-0 bg-primary px-3 text-primary-content hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          <Upload size={16} />
+                          {isAvatarLoading ? 'Import...' : 'Importer'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void deleteAvatar()}
+                          disabled={isAvatarLoading}
+                          className="btn h-11 w-full justify-center rounded-xl border border-error/35 bg-error/10 px-3 font-semibold text-error hover:bg-error/15 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          <Trash2 strokeWidth={2.25} className="!h-4 !w-4 shrink-0" />
+                          Supprimer
+                        </button>
+                      </div>
+                      {avatarError && <p className="mt-2 text-xs font-medium text-error">{avatarError}</p>}
                     </div>
-                    {avatarError && <p className="mt-2 text-xs font-medium text-error">{avatarError}</p>}
                   </div>
                 </div>
-              </div>
 
-              <AccountSettingsCards
-                classNames={accountCardClassNames}
-                localization={authViewLocalization}
-              />
-            </section>
+                <div className="md:col-span-2">
+                  <section className="h-full rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Wallet</h3>
+                  <a href="/shop/ticket-violet" className="text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                    Acheter un ticket
+                  </a>
+                </div>
 
-            <aside className="space-y-4 lg:col-span-4 xl:col-span-1">
-              <section className="rounded-2xl border border-base-300/80 bg-base-100 p-4">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Wallet</h3>
                 <WalletSummary
                   wallet={wallet}
                   status={walletStatus}
                   error={walletError}
-                  className="mt-3 border-base-200/70 bg-base-100 p-0 shadow-none"
+                  compact={true}
+                  className="mt-3 border-0 bg-transparent p-0 shadow-none"
                 />
 
                 {wallet && (
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-base-content/55">
-                    <p className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2">
-                      Ticket Rose : expire le {freeTicketExpiryLabel}
-                    </p>
-                    <p className="rounded-xl border border-base-200/70 bg-base-100 px-3 py-2">
-                      Ticket Violet : permanent
+                  <ul className="mt-4 grid gap-2 text-xs font-medium leading-relaxed text-base-content/78">
+                    <li className="flex items-start gap-2">
+                      <img src="/ticket-free.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>Ticket Rose offert chaque mois, expire le {freeTicketExpiryLabel}.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <img src="/ticket-paid.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>
+                        Ticket Violet permanent, disponible sur la{' '}
+                        <a href="/shop/ticket-violet" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                          boutique
+                        </a>
+                        .
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <img src="/love-coin.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>
+                        Love Coins utilisables pour obtenir des Tickets Violet ({' '}
+                        <a href="/blog/love-coins" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                          en savoir plus
+                        </a>
+                        ).
+                      </span>
+                    </li>
+                  </ul>
+                )}
+                  </section>
+                </div>
+              </div>
+
+              <section className="mb-3 rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Profil public</h3>
+                    <p className="mt-1 text-sm font-medium leading-relaxed text-base-content/78">
+                      Prépare ta page membre, son adresse et sa preview dans l’éditeur dédié.
                     </p>
                   </div>
-                )}
-
-                <ul className="mt-3 grid gap-1.5 text-xs text-base-content/65">
-                  <li className="flex items-start gap-2">
-                    <img src="/ticket-free.svg" alt="Ticket rose gratuit" className="mt-0.5 h-4 w-4" />
-                    <span>1 ticket rose est offert au debut de chaque mois a tous les comptes.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <img src="/ticket-paid.svg" alt="Ticket payant" className="mt-0.5 h-4 w-4" />
-                    <span>
-                      Un ticket payant peut s'acheter sur la{' '}
-                      <a href="/shop/ticket-violet" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
-                        boutique (Ticket Violet)
-                      </a>{' '}
-                      (en € ou en Love Coins).
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <img src="/love-coin.svg" alt="Love Coin" className="mt-0.5 h-4 w-4" />
-                    <span>
-                      Un Love Coin est une monnaie du site. Les Love Coins peuvent s'obtenir de plusieurs facons ({' '}
-                      <a href="/blog/love-coins" className="underline decoration-base-content/30 underline-offset-2 hover:text-base-content">
-                        en savoir plus
-                      </a>
-                      ).
-                    </span>
-                  </li>
-                </ul>
+                  <a className="btn h-10 shrink-0 rounded-xl border-0 bg-primary text-primary-content hover:bg-primary/90" href="/auth/profile">
+                    Gérer mon profil public
+                  </a>
+                </div>
               </section>
 
-            </aside>
+            </section>
 
-            <section className="rounded-2xl border border-base-300/80 bg-base-100 p-3 sm:p-4 lg:col-span-8 xl:col-span-1">
-              <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/60">Securite</h3>
+            <section className="auth-settings-main rounded-2xl border border-transparent bg-transparent p-0">
               <SecuritySettingsCards
                 classNames={securityCardClassNames}
                 localization={authViewLocalization}

@@ -341,7 +341,7 @@ function normalizeRecord(
     excerpt = data.excerpt
     format = data.canonicalFormat ?? data.format
     mode = data.mode
-    eventEndAt = undefined
+    eventEndAt = toDate(data.eventEndDate)
     eventLocation = typeof data.location === 'string' ? data.location : undefined
     eventCapacity = toInt(data.attendeesCount)
   }
@@ -379,10 +379,7 @@ function normalizeRecord(
     updatedAt: new Date(),
     source: 'astro',
     version: 2,
-    meta: {
-      source_path: relative(ROOT, file),
-      sync_kind: kind,
-    },
+    meta: {},
   }
 
   const parsed = ContentUpsertSchema.parse(raw) as UpsertContentInput
@@ -586,35 +583,84 @@ try {
   }
 
   // ── Seed des relations recommends ────────────────────────────────────────
-  console.log('\n🔗 Seed des relations recommends...\n')
+  const skipRecommendations = process.env.CONTENT_SYNC_SKIP_RECOMMENDATIONS === 'true' || process.env.CONTENT_SYNC_SKIP_RECOMMENDATIONS === '1'
 
   let edgesSynced = 0
   let edgesSkipped = 0
   let edgesErrors = 0
 
-  for (const r of RECOMMENDATIONS) {
-    const from = `content:\`${r.from}\``
-    const to   = `content:\`${r.to}\``
-    try {
-      // Vérifie si l'edge existe déjà pour éviter les doublons
-      const existing = await db.query<any[][]>(
-        `SELECT id FROM recommends WHERE in = ${from} AND out = ${to} AND curated = true`
-      )
-      if (existing?.[0]?.length) {
-        console.log(`  ⏭  ${r.from} → ${r.to} (déjà existant)`)
-        edgesSkipped++
-        continue
+  if (skipRecommendations) {
+    console.log('\n🔗 Seed des relations recommends ignoré (CONTENT_SYNC_SKIP_RECOMMENDATIONS=1)\n')
+  } else {
+    console.log('\n🔗 Seed des relations recommends...\n')
+
+    for (const r of RECOMMENDATIONS) {
+      const from = `content:\`${r.from}\``
+      const to   = `content:\`${r.to}\``
+      try {
+        // Vérifie si l'edge existe déjà pour éviter les doublons
+        const existing = await db.query<any[][]>(
+          `SELECT id FROM recommends WHERE in = ${from} AND out = ${to} AND curated = true`
+        )
+        if (existing?.[0]?.length) {
+          console.log(`  ⏭  ${r.from} → ${r.to} (déjà existant)`)
+          edgesSkipped++
+          continue
+        }
+        await db.query(
+          `RELATE ${from}->recommends->${to} SET weight=$weight, curated=$curated, why=$why, created_at=time::now()`,
+          { weight: r.weight, curated: r.curated, why: r.why ?? null }
+        )
+        console.log(`  ✅ ${r.from} → ${r.to}`)
+        edgesSynced++
+      } catch (err) {
+        console.error(`  ❌ ${r.from} → ${r.to} — ${err instanceof Error ? err.message : String(err)}`)
+        edgesErrors++
       }
-      await db.query(
-        `RELATE ${from}->recommends->${to} SET weight=$weight, curated=$curated, why=$why, created_at=time::now()`,
-        { weight: r.weight, curated: r.curated, why: r.why ?? null }
-      )
-      console.log(`  ✅ ${r.from} → ${r.to}`)
-      edgesSynced++
-    } catch (err) {
-      console.error(`  ❌ ${r.from} → ${r.to} — ${err instanceof Error ? err.message : String(err)}`)
-      edgesErrors++
     }
+  }
+
+  const requireEventContent = process.env.CONTENT_SYNC_REQUIRE_EVENTS === 'true' || process.env.CONTENT_SYNC_REQUIRE_EVENTS === '1'
+  const requiredEventSlugs = (process.env.CONTENT_SYNC_REQUIRED_EVENT_SLUGS ?? '')
+    .split(',')
+    .map(slug => slug.trim())
+    .filter(Boolean)
+
+  let verificationErrors = 0
+
+  if (requireEventContent) {
+    const eventCountResult = await db.query<Array<Array<{ total?: number }>>>(
+      'SELECT count() AS total FROM content WHERE kind = "event" GROUP ALL'
+    )
+    const totalEvents = eventCountResult?.[0]?.[0]?.total ?? 0
+    console.log(`  🔎 Verification: content events=${totalEvents}`)
+
+    if (totalEvents <= 0) {
+      console.error('  ❌ Verification failed: no event records found in content')
+      verificationErrors++
+    }
+  }
+
+  for (const slug of requiredEventSlugs) {
+    const requiredEventResult = await db.query<Array<Array<{ id?: unknown; event_start_at?: unknown }>>>(
+      'SELECT id, event_start_at FROM content WHERE kind = "event" AND slug = $slug LIMIT 1',
+      { slug },
+    )
+    const requiredEvent = requiredEventResult?.[0]?.[0]
+
+    if (!requiredEvent) {
+      console.error(`  ❌ Verification failed: missing required event content ${slug}`)
+      verificationErrors++
+      continue
+    }
+
+    if (!requiredEvent.event_start_at) {
+      console.error(`  ❌ Verification failed: required event ${slug} has no event_start_at`)
+      verificationErrors++
+      continue
+    }
+
+    console.log(`  🔎 Verification: required event ${slug} ok`)
   }
 
   await closeClient()
@@ -625,7 +671,7 @@ try {
   console.log(`  Relations    : ${edgesSynced} créées, ${edgesSkipped} ignorées, ${edgesErrors} erreurs`)
   console.log(SEP + '\n')
 
-  const shouldFail = errors > 0 || edgesErrors > 0 || (MEET_STRICT_FAILURE && meetFailed > 0)
+  const shouldFail = errors > 0 || edgesErrors > 0 || verificationErrors > 0 || (MEET_STRICT_FAILURE && meetFailed > 0)
   process.exit(shouldFail ? 1 : 0)
 } catch (err) {
   console.error('\n❌ Erreur de connexion SurrealDB :', err)

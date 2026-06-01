@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import type { MenuItem, UserProfile } from '@jeremie/shared'
 import { useWallet } from '@features/gamification'
+import { usePublicProfileMenuTarget } from '@features/public-profile'
 import { authClient } from '@/lib/auth-client'
 import UserMenu from './UserMenu'
 import { resolveAuthAvatarUrl } from './avatar.utils'
@@ -24,6 +25,7 @@ function mapSessionUserToProfile(sessionUser: Record<string, unknown>): UserProf
 export default function AuthPillUserMenu() {
   const [user, setUser] = useState<UserProfile | null>(null)
   const { wallet, setWallet } = useWallet()
+  const publicProfileTarget = usePublicProfileMenuTarget()
 
   useEffect(() => {
     let mounted = true
@@ -60,10 +62,11 @@ export default function AuthPillUserMenu() {
 
   const menuItems: MenuItem[] = useMemo(
     () => [
-      { label: 'Mon profil', icon: 'user', variant: 'default', highlight: false },
+      { label: 'Paramètres', icon: 'settings', variant: 'default', highlight: false },
+      { label: publicProfileTarget.label, icon: 'user', variant: 'default', highlight: false },
       { label: 'Partager un témoignage', icon: 'heart', variant: 'default', highlight: false },
     ],
-    [],
+    [publicProfileTarget.label],
   )
 
   if (!user) return null
@@ -75,8 +78,10 @@ export default function AuthPillUserMenu() {
       menuItems={menuItems}
       subtitle={user.email}
       onMenuItemClick={item => {
-        if (item.icon === 'user') {
+        if (item.icon === 'settings') {
           window.location.href = '/auth/settings'
+        } else if (item.icon === 'user') {
+          window.location.href = publicProfileTarget.href
         } else if (item.icon === 'heart') {
           window.location.href = '/testimonial'
         }

@@ -57,5 +57,15 @@ for (const testCase of cases) {
   const attachmentCount = rendered.attachments?.length ?? 0
   if (testCase.expectAttachment && attachmentCount < 1) throw new Error(`${testCase.template}: expected attachment`)
 
+  if (testCase.template === "event_confirmation") {
+    if (!rendered.html.includes(">Google<")) throw new Error("event_confirmation: missing Google action")
+    if (!rendered.html.includes(">Apple<")) throw new Error("event_confirmation: missing Apple action")
+    if (!rendered.html.includes(">Outlook<")) throw new Error("event_confirmation: missing Outlook action")
+    if (!rendered.html.includes("https://jeremiealcaraz.com/events/demo-event.ics")) throw new Error("event_confirmation: Apple action should link to the event ICS URL")
+    if (rendered.html.includes("Fichier .ics joint")) throw new Error("event_confirmation: technical .ics note should not be rendered")
+    if (rendered.html.includes(">Google Calendar<")) throw new Error("event_confirmation: Google label should be short")
+    if (rendered.html.includes(">Apple Calendar<")) throw new Error("event_confirmation: Apple label should be short")
+  }
+
   console.log(`${testCase.template}: ok (${attachmentCount} attachment(s))`)
 }

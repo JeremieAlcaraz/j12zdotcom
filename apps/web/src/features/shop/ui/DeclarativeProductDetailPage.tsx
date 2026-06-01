@@ -11,7 +11,7 @@ import { EditorialVerticalStepper } from './EditorialVerticalStepper'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
 import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
-import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp } from 'lucide-react'
+import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp, ExternalLink } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
@@ -793,6 +793,129 @@ const editorialStyles = `
 .formation-editorial-dot { width: .4rem; height: .4rem; flex: 0 0 auto; margin-top: .65rem; border-radius: var(--fe-radius-pill); background: color-mix(in srgb, var(--fe-text) 20%, transparent); }
 .formation-editorial-check { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; margin-top: .1rem; color: var(--ds-secondary); }
 
+.formation-editorial-band--checklist {
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--ds-secondary) 7%, transparent), transparent 36rem),
+    color-mix(in srgb, var(--fe-bg-muted) 30%, transparent);
+}
+
+.formation-editorial-band--checklist h2 {
+  max-width: 52rem;
+  margin: 0 auto;
+  color: var(--fe-text);
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.16;
+  text-align: center;
+}
+
+.formation-editorial-checklist {
+  display: grid;
+  gap: 0;
+  max-width: 62rem;
+  margin: 3rem auto 0;
+  padding: clamp(1.15rem, 2.8vw, 1.9rem);
+  list-style: none;
+  border: 1px solid color-mix(in srgb, var(--fe-border) 78%, transparent);
+  border-radius: calc(var(--fe-radius-card) + .25rem);
+  background: color-mix(in srgb, var(--fe-surface) 84%, transparent);
+  box-shadow: 0 24px 70px -58px color-mix(in srgb, var(--fe-text) 34%, transparent);
+}
+
+.formation-editorial-checklist li {
+  display: flex;
+  gap: .9rem;
+  align-items: flex-start;
+  border-bottom: 1px solid color-mix(in srgb, var(--fe-border) 68%, transparent);
+  padding: 1rem 0;
+  color: color-mix(in srgb, var(--fe-text) 86%, transparent);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.58;
+}
+
+.formation-editorial-checklist svg {
+  width: 1.12rem;
+  height: 1.12rem;
+  flex: 0 0 auto;
+  margin-top: .18rem;
+  color: var(--ds-secondary);
+}
+
+.formation-editorial-pricing {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.formation-editorial-pricing__price {
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 18%, var(--fe-border));
+  border-radius: calc(var(--fe-radius-card) + .35rem);
+  background:
+    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--ds-primary) 11%, transparent), transparent 18rem),
+    color-mix(in srgb, var(--fe-surface) 90%, transparent);
+  padding: clamp(1.7rem, 3vw, 2.3rem);
+  box-shadow: var(--fe-shadow-soft);
+}
+
+.formation-editorial-pricing__eyebrow {
+  display: block;
+  margin-bottom: .75rem;
+  color: var(--ds-primary);
+  font-size: .78rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.formation-editorial-pricing__amount {
+  margin: 0;
+  color: var(--fe-text);
+  font-size: clamp(2.45rem, 6vw, 4.4rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: .98;
+}
+
+.formation-editorial-pricing__subtext {
+  margin: 1rem 0 0;
+  color: var(--fe-text-muted);
+  font-size: clamp(1.05rem, 2vw, 1.22rem);
+  line-height: 1.55;
+}
+
+.formation-editorial-pricing__note {
+  margin: 1.4rem 0 0;
+  color: color-mix(in srgb, var(--fe-text) 70%, transparent);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.formation-editorial-pricing__details {
+  display: grid;
+  gap: .9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.formation-editorial-pricing__details li {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  color: color-mix(in srgb, var(--fe-text) 84%, transparent);
+  font-size: clamp(1rem, 1.7vw, 1.08rem);
+  line-height: 1.62;
+}
+
+.formation-editorial-pricing__details svg {
+  width: 1.08rem;
+  height: 1.08rem;
+  flex: 0 0 auto;
+  margin-top: .25rem;
+  color: var(--ds-secondary);
+}
+
 .formation-editorial-statement { padding: 8rem 0; text-align: center; }
 .formation-editorial-statement h2 { margin: 0 auto; max-width: 48rem; font-size: clamp(2.05rem, 5vw, 3.5rem); line-height: 1.16; }
 .formation-editorial-statement ul { display: grid; gap: .8rem; max-width: 44rem; margin: 2rem auto 0; padding: 0; list-style: none; color: var(--fe-text-muted); font-size: 1.05rem; font-weight: 300; line-height: 1.75; }
@@ -820,6 +943,110 @@ const editorialStyles = `
 .formation-editorial-module-card h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
 .formation-editorial-module-card p { margin: 0; color: var(--fe-text-muted); font-size: .92rem; line-height: 1.75; }
 .formation-editorial-module-number { display: inline-flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; margin-bottom: 1.4rem; border-radius: var(--fe-radius-pill); background: color-mix(in srgb, var(--ds-primary) 14%, var(--ds-bg)); color: var(--ds-primary); font-size: .9rem; font-weight: 500; }
+
+.formation-editorial-section-heading--duo p {
+  max-width: 44rem;
+  margin: 1rem auto 0;
+  color: var(--fe-text-muted);
+  font-size: clamp(1.05rem, 2vw, 1.18rem);
+  line-height: 1.75;
+}
+
+.formation-editorial-duo-grid {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.formation-editorial-duo-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--fe-border) 78%, transparent);
+  border-radius: var(--fe-radius-card);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fe-surface) 96%, transparent), color-mix(in srgb, var(--fe-sand) 26%, var(--fe-surface)));
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+  box-shadow: var(--fe-shadow-soft);
+}
+
+.formation-editorial-duo-card::before {
+  content: '';
+  position: absolute;
+  top: -5rem;
+  right: -4rem;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ds-primary) 8%, transparent);
+}
+
+.formation-editorial-duo-card__eyebrow {
+  position: relative;
+  color: var(--ds-primary);
+  font-size: .78rem;
+  font-weight: 850;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.formation-editorial-duo-card h3 {
+  position: relative;
+  margin: .75rem 0 .35rem;
+  color: var(--fe-text);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1.14;
+}
+
+.formation-editorial-duo-card__affiliation {
+  position: relative;
+  margin: 0;
+  color: color-mix(in srgb, var(--fe-text) 72%, transparent);
+  font-weight: 750;
+}
+
+.formation-editorial-duo-card__description {
+  position: relative;
+  margin: 1.2rem 0 0;
+  color: var(--fe-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.formation-editorial-duo-card__focus {
+  position: relative;
+  display: grid;
+  gap: .7rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: color-mix(in srgb, var(--fe-text) 82%, transparent);
+}
+
+.formation-editorial-duo-card__focus li {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  line-height: 1.45;
+}
+
+.formation-editorial-duo-card__focus svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: var(--ds-secondary);
+}
+
+.formation-editorial-duo-card__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1.4rem;
+  color: var(--ds-primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.formation-editorial-duo-card__link:hover { text-decoration: underline; text-underline-offset: .22em; }
+.formation-editorial-duo-card__link svg { width: .95rem; height: .95rem; }
 
 .formation-editorial-stepper {
   position: relative;
@@ -1053,7 +1280,11 @@ const editorialStyles = `
 
 @media (min-width: 768px) {
   .formation-editorial-before-after { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem; }
+  .formation-editorial-checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.75rem; }
+  .formation-editorial-checklist li:nth-last-child(-n + 2) { border-bottom: 0; }
   .formation-editorial-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .formation-editorial-duo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formation-editorial-pricing { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
   .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout { text-align: left; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 3rem; }
@@ -1075,6 +1306,7 @@ const editorialStyles = `
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { padding-top: 7.75rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 4.15rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { right: 1.25rem; }
+  .formation-editorial-pricing__amount { font-size: clamp(2.25rem, 11vw, 3rem); }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-final--with-phone { min-height: 32rem; padding-bottom: 12rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-final-phone { right: -5px; bottom: -1rem; width: min(48vw, 12.5rem); opacity: .82; }
 }
@@ -1120,12 +1352,15 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
   }
 
   if (section.type === 'beforeAfter') {
+    const beforeLabel = section.content.beforeLabel ?? 'Avant : ça chauffe dans Notion'
+    const afterLabel = section.content.afterLabel ?? 'Après : ça respire enfin'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="formation-editorial-band formation-editorial-band--sand">
           <div className="formation-editorial-container formation-editorial-before-after">
             <div>
-              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">Avant : ça chauffe dans Notion</h2>
+              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">{beforeLabel}</h2>
               <ul className="formation-editorial-list">
                 {section.content.items.map(item => (
                   <li key={item.before}><span className="formation-editorial-dot" aria-hidden="true" /><p>{item.before}</p></li>
@@ -1133,7 +1368,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
               </ul>
             </div>
             <div>
-              <h2 className="formation-editorial-kicker">Après : ça respire enfin</h2>
+              <h2 className="formation-editorial-kicker">{afterLabel}</h2>
               <ul className="formation-editorial-list">
                 {section.content.items.map(item => (
                   <li key={item.after}><CheckCircle2 className="formation-editorial-check" aria-hidden="true" /><p>{item.after}</p></li>
@@ -1148,10 +1383,13 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
 
   if (section.type === 'bulletList') {
     const isPhilosophy = section.id === 'gentle_philosophy'
+    const isChecklist = section.content.display === 'checklist'
+    const isPricing = section.content.display === 'pricing'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : 'formation-editorial-band'}>
-          <div className="formation-editorial-container formation-editorial-container--narrow">
+        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : `formation-editorial-band ${isChecklist ? 'formation-editorial-band--checklist' : ''}`}>
+          <div className={`formation-editorial-container ${isChecklist || isPricing ? '' : 'formation-editorial-container--narrow'}`}>
             {isPhilosophy && <Sparkles className="mx-auto mb-8 h-8 w-8 opacity-20" aria-hidden="true" />}
             <h2>{section.content.title}</h2>
             {isPhilosophy ? (
@@ -1177,6 +1415,26 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
                   })}
                 </ul>
               </div>
+            ) : isPricing ? (
+              <div className="formation-editorial-pricing">
+                <div className="formation-editorial-pricing__price">
+                  <span className="formation-editorial-pricing__eyebrow">Budget indicatif</span>
+                  <p className="formation-editorial-pricing__amount">{section.content.priceLabel}</p>
+                  {section.content.priceSubtext && <p className="formation-editorial-pricing__subtext">{section.content.priceSubtext}</p>}
+                  {section.content.note && <p className="formation-editorial-pricing__note">{section.content.note}</p>}
+                </div>
+                <ul className="formation-editorial-pricing__details">
+                  {section.content.items.map(item => (
+                    <li key={item}><CheckCircle2 aria-hidden="true" /><span>{item}</span></li>
+                  ))}
+                </ul>
+              </div>
+            ) : isChecklist ? (
+              <ul className="formation-editorial-checklist">
+                {section.content.items.map(item => (
+                  <li key={item}><CheckCircle2 aria-hidden="true" /><span>{item}</span></li>
+                ))}
+              </ul>
             ) : (
               <ul>
                 {section.content.items.map(item => <li key={item}>{item}</li>)}
@@ -1190,7 +1448,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
 
   if (section.type === 'modules') {
     const isFormat = section.id === 'offer_format'
-    const useVerticalStepper = product.slug === 'formation-notion' && isFormat
+    const useVerticalStepper = section.content.display === 'stepper' || (product.slug === 'formation-notion' && isFormat)
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className={`formation-editorial-band ${isFormat ? 'formation-editorial-band--soft' : 'formation-editorial-band--white'}`}>
@@ -1214,6 +1472,42 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
                 <EditorialCta cta={section.content.ctaInline} product={product} sections={sections} />
               </div>
             )}
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  if (section.type === 'duoInstructors') {
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className="formation-editorial-duo formation-editorial-band formation-editorial-band--white">
+          <div className="formation-editorial-container">
+            <div className="formation-editorial-section-heading formation-editorial-section-heading--duo">
+              <h2>{section.content.title}</h2>
+              {section.content.intro && <p>{section.content.intro}</p>}
+            </div>
+            <div className="formation-editorial-duo-grid">
+              {section.content.members.map(member => (
+                <article className="formation-editorial-duo-card" key={member.name}>
+                  <div className="formation-editorial-duo-card__eyebrow">{member.role}</div>
+                  <h3>{member.name}</h3>
+                  {member.affiliation && <p className="formation-editorial-duo-card__affiliation">{member.affiliation}</p>}
+                  <p className="formation-editorial-duo-card__description">{member.description}</p>
+                  <ul className="formation-editorial-duo-card__focus">
+                    {member.focus.map(item => (
+                      <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>
+                    ))}
+                  </ul>
+                  {member.link && (
+                    <a className="formation-editorial-duo-card__link" href={member.link.href} target="_blank" rel="noopener noreferrer">
+                      {member.link.label}
+                      <ExternalLink aria-hidden="true" />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </RevealWrapper>
@@ -1462,6 +1756,9 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
 
   // ─── BEFORE / AFTER ──────────────────────────────────────────────────────
   if (section.type === 'beforeAfter') {
+    const beforeLabel = section.content.beforeLabel ?? 'Avant'
+    const afterLabel = section.content.afterLabel ?? 'Après'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="py-14 md:py-20">
@@ -1481,7 +1778,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
                     className="mb-1 text-xs font-bold uppercase tracking-widest"
                     style={{ color: 'var(--shop-text-subtle)' }}
                   >
-                    Avant
+                    {beforeLabel}
                   </div>
                   <div
                     className="text-base font-medium line-through opacity-60"
@@ -1501,7 +1798,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
                     className="mb-1 text-xs font-bold uppercase tracking-widest"
                     style={{ color: 'var(--shop-accent-main)' }}
                   >
-                    Après
+                    {afterLabel}
                   </div>
                   <div className="flex items-center gap-2">
                     <ArrowRight className="h-4 w-4 shrink-0" style={{ color: 'var(--shop-accent-main)' }} />
@@ -1520,6 +1817,8 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
 
   // ─── MODULES ─────────────────────────────────────────────────────────────
   if (section.type === 'modules') {
+    const useVerticalStepper = section.content.display === 'stepper'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <BleedBand className="py-12 md:py-16">
@@ -1532,42 +1831,48 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
           >
             <section id={section.id}>
               <SectionHeading title={section.content.title} centered />
-              <div className="mt-10 grid gap-4 md:grid-cols-2">
-                {section.content.items.map((item, i) => (
-                  <div
-                    key={item.title}
-                    className="rounded-3xl p-6"
-                    style={{
-                      backgroundColor: 'var(--shop-surface-1)',
-                      border: '1px solid var(--shop-border-subtle)',
-                      boxShadow: 'var(--shop-shadow-card)',
-                    }}
-                  >
-                    <div className="flex items-start gap-4">
-                      <span
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold"
-                        style={{
-                          backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 15%, transparent)',
-                          color: 'var(--shop-accent-main)',
-                        }}
-                      >
-                        {i + 1}
-                      </span>
-                      <div>
-                        <h3 className="font-bold" style={{ color: 'var(--shop-text-primary)' }}>
-                          {item.title}
-                        </h3>
-                        <p
-                          className="mt-1.5 text-sm leading-relaxed"
-                          style={{ color: 'var(--shop-text-muted)' }}
+              {useVerticalStepper ? (
+                <div className="mt-10">
+                  <EditorialVerticalStepper items={section.content.items} />
+                </div>
+              ) : (
+                <div className="mt-10 grid gap-4 md:grid-cols-2">
+                  {section.content.items.map((item, i) => (
+                    <div
+                      key={item.title}
+                      className="rounded-3xl p-6"
+                      style={{
+                        backgroundColor: 'var(--shop-surface-1)',
+                        border: '1px solid var(--shop-border-subtle)',
+                        boxShadow: 'var(--shop-shadow-card)',
+                      }}
+                    >
+                      <div className="flex items-start gap-4">
+                        <span
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold"
+                          style={{
+                            backgroundColor: 'color-mix(in srgb, var(--shop-accent-main) 15%, transparent)',
+                            color: 'var(--shop-accent-main)',
+                          }}
                         >
-                          {item.description}
-                        </p>
+                          {i + 1}
+                        </span>
+                        <div>
+                          <h3 className="font-bold" style={{ color: 'var(--shop-text-primary)' }}>
+                            {item.title}
+                          </h3>
+                          <p
+                            className="mt-1.5 text-sm leading-relaxed"
+                            style={{ color: 'var(--shop-text-muted)' }}
+                          >
+                            {item.description}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
               {section.content.ctaInline && (
                 <div className="mt-10 text-center">
                   <CtaButton cta={section.content.ctaInline} product={product} sections={sections} variant="primary" size="lg" />

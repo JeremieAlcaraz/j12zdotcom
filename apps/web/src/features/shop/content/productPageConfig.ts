@@ -3,6 +3,7 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { coachingNumeriqueConfig } from './pages/coaching-numerique.page'
 import { formationAutomationDouceConfig } from './pages/formation-automatisation-douce.page'
 import { formationClarteNumeriqueConfig } from './pages/formation-clarte-numerique.page'
+import { formationCommunicationIaConfig } from './pages/formation-communication-ia.page'
 import { formationNotionConfig } from './pages/formation-notion.page'
 import { ticketVioletConfig } from './pages/ticket-violet.page'
 
@@ -43,6 +44,10 @@ const bulletListSectionSchema = z.object({
   content: z.object({
     title: z.string().min(1),
     items: z.array(z.string().min(1)).min(1),
+    display: z.enum(['list', 'checklist', 'pricing']).default('list'),
+    priceLabel: z.string().min(1).optional(),
+    priceSubtext: z.string().min(1).optional(),
+    note: z.string().min(1).optional(),
   }),
 })
 
@@ -52,6 +57,8 @@ const beforeAfterSectionSchema = z.object({
   enabled: z.boolean().default(true),
   content: z.object({
     title: z.string().min(1),
+    beforeLabel: z.string().min(1).optional(),
+    afterLabel: z.string().min(1).optional(),
     items: z.array(z.object({ before: z.string().min(1), after: z.string().min(1) })).min(1),
   }),
 })
@@ -63,7 +70,26 @@ const modulesSectionSchema = z.object({
   content: z.object({
     title: z.string().min(1),
     items: z.array(z.object({ title: z.string().min(1), description: z.string().min(1) })).min(1),
+    display: z.enum(['grid', 'stepper']).default('grid'),
     ctaInline: ctaSchema.optional(),
+  }),
+})
+
+const duoInstructorsSectionSchema = z.object({
+  id: z.string().min(1),
+  type: z.literal('duoInstructors'),
+  enabled: z.boolean().default(true),
+  content: z.object({
+    title: z.string().min(1),
+    intro: z.string().min(1).optional(),
+    members: z.array(z.object({
+      name: z.string().min(1),
+      role: z.string().min(1),
+      affiliation: z.string().min(1).optional(),
+      description: z.string().min(1),
+      focus: z.array(z.string().min(1)).min(1).max(4),
+      link: z.object({ label: z.string().min(1), href: z.url() }).optional(),
+    })).min(2).max(2),
   }),
 })
 
@@ -189,6 +215,7 @@ export const productPageConfigSchema = z
           bulletListSectionSchema,
           beforeAfterSectionSchema,
           modulesSectionSchema,
+          duoInstructorsSectionSchema,
           faqSectionSchema,
           ctaBlockSectionSchema,
           testimonialsSectionSchema,
@@ -250,6 +277,7 @@ export type ProductPageCta = z.output<typeof ctaSchema>
 const pageConfigRegistry: Record<string, ParsedProductPageConfig> = {
   'formation-automatisation-douce': productPageConfigSchema.parse(formationAutomationDouceConfig),
   'formation-clarte-numerique': productPageConfigSchema.parse(formationClarteNumeriqueConfig),
+  'formation-communication-ia': productPageConfigSchema.parse(formationCommunicationIaConfig),
   'formation-notion': productPageConfigSchema.parse(formationNotionConfig),
   'coaching-numerique': productPageConfigSchema.parse(coachingNumeriqueConfig),
   'ticket-violet': productPageConfigSchema.parse(ticketVioletConfig),

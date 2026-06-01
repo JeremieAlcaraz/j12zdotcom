@@ -55,6 +55,17 @@ export type PublicUserProfile = {
   updatedAt: Date
 }
 
+export type PublicProfileEventDto = {
+  slug: string
+  title: string
+  date?: string
+  format?: string
+  location?: string
+  topic?: string
+  status: "upcoming" | "past"
+  url: string
+}
+
 export type PublicUserProfileDto = {
   profileName: string
   displayName: string
@@ -63,6 +74,7 @@ export type PublicUserProfileDto = {
   bio?: string | null
   socialLinks: PublicProfileSocialLink[]
   badges?: PublicProfileBadgeDto[]
+  events?: PublicProfileEventDto[]
   communitySince?: string
 }
 

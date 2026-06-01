@@ -90,6 +90,11 @@ describe("public profile update schema", () => {
       visibility: { showBadges: true },
     })
   })
+
+  it("accepts explicit data image avatars copied from account profile uploads", () => {
+    const avatarUrl = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+    expect(UpdatePublicUserProfileSchema.parse({ avatarUrl })).toEqual({ avatarUrl })
+  })
 })
 
 describe("public profile DTO", () => {
@@ -125,6 +130,7 @@ describe("public profile DTO", () => {
         icon: undefined,
         earnedAt: "2026-05-27T12:00:00.000Z",
       }],
+      events: undefined,
       communitySince: undefined,
     })
     expect("userId" in (dto ?? {})).toBe(false)
