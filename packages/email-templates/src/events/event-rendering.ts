@@ -8,6 +8,13 @@ declare const process: {
   }
 }
 
+const EVENT_ORGANIZER_NAME = "Jérémie Alcaraz"
+const DEFAULT_EVENT_ORGANIZER_EMAIL = "no-reply@mail.jeremiealcaraz.com"
+
+function eventOrganizerEmail(): string {
+  return process.env.EMAIL_FROM?.trim() || DEFAULT_EVENT_ORGANIZER_EMAIL
+}
+
 export type EventRenderContext = {
   eventTitle: string
   userName: string
@@ -110,8 +117,8 @@ export function createEventRenderContext({
       startAt: startAt!,
       endAt: endAt && !Number.isNaN(endAt.getTime()) ? endAt : null,
       timezone: "Europe/Paris",
-      organizerEmail: process.env.EMAIL_FROM ?? null,
-      organizerName: "Jérémie",
+      organizerEmail: eventOrganizerEmail(),
+      organizerName: EVENT_ORGANIZER_NAME,
       attendeeEmail: to,
       attendeeName: userName || "Participant",
     }
@@ -147,8 +154,8 @@ export function createEventRenderContext({
           ...(eventUrl ? { "url": eventUrl } : {}),
           "organizer": {
             "@type": "Organization",
-            "name": "Jérémie Alcaraz",
-            ...(process.env.EMAIL_FROM ? { "email": process.env.EMAIL_FROM } : {}),
+            "name": EVENT_ORGANIZER_NAME,
+            "email": eventOrganizerEmail(),
           },
         },
       })

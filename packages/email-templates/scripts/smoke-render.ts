@@ -1,5 +1,7 @@
 import { TransactionalEmailTemplateRenderer } from "../src/index"
 
+process.env.EMAIL_FROM ??= "no-reply@mail.jeremiealcaraz.com"
+
 const renderer = new TransactionalEmailTemplateRenderer()
 
 const eventData = {
@@ -73,8 +75,12 @@ for (const testCase of cases) {
     if (jsonLd["@context"] !== "https://schema.org") throw new Error("event_confirmation: JSON-LD context should use https://schema.org")
     if (jsonLd.reservationStatus !== "https://schema.org/ReservationConfirmed") throw new Error("event_confirmation: JSON-LD reservation status should be confirmed")
     if (!jsonLd.underName?.email) throw new Error("event_confirmation: JSON-LD should include attendee email")
-    if (!jsonLd.reservationFor?.organizer?.name) throw new Error("event_confirmation: JSON-LD should include organizer")
+    if (jsonLd.reservationFor?.organizer?.name !== "Jérémie Alcaraz") throw new Error("event_confirmation: JSON-LD should include branded organizer name")
+    if (jsonLd.reservationFor?.organizer?.email !== "no-reply@mail.jeremiealcaraz.com") throw new Error("event_confirmation: JSON-LD should include branded organizer email")
     if (!String(jsonLd.reservationFor?.startDate ?? "").includes("+02:00")) throw new Error("event_confirmation: JSON-LD startDate should preserve Europe/Paris offset")
+
+    const icsContent = rendered.attachments?.find(attachment => attachment.filename === "demo-event.ics")?.content
+    if (!icsContent?.includes("ORGANIZER;CN=Jérémie Alcaraz:mailto:no-reply@mail.jeremiealcaraz.com")) throw new Error("event_confirmation: ICS should include branded organizer")
   }
 
   console.log(`${testCase.template}: ok (${attachmentCount} attachment(s))`)

@@ -11,6 +11,9 @@ type CalendarFeedInput = CalendarEventInput & {
   pageUrl: string
 }
 
+const EVENT_ORGANIZER_NAME = 'Jérémie Alcaraz'
+const EVENT_ORGANIZER_EMAIL = 'no-reply@mail.jeremiealcaraz.com'
+
 function toUtcStamp(date: Date): string {
   const yyyy = date.getUTCFullYear()
   const mm = String(date.getUTCMonth() + 1).padStart(2, '0')
@@ -76,6 +79,7 @@ function buildIcsEventLines(event: CalendarFeedInput, nowStamp: string): string[
     `DESCRIPTION:${escapeIcsValue(description)}`,
     `LOCATION:${escapeIcsValue(event.location ?? '')}`,
     `URL:${escapeIcsValue(event.pageUrl)}`,
+    `ORGANIZER;CN=${escapeIcsValue(EVENT_ORGANIZER_NAME)}:mailto:${EVENT_ORGANIZER_EMAIL}`,
     'END:VEVENT',
   ]
 }
