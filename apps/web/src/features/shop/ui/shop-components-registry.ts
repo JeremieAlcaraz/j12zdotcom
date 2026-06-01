@@ -1,7 +1,7 @@
 export const shopComponentsRegistry = [
   {
     component: 'DeclarativeProductDetailPage',
-    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable, checklist légère, bloc tarifaire, modules en stepper et duo intervenants.',
+    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable, checklist légère, bloc tarifaire, modules en stepper, duo intervenants et CTA calendrier responsive.',
     source: './DeclarativeProductDetailPage',
     type: 'detail',
   },
@@ -28,5 +28,11 @@ export const shopComponentsRegistry = [
     role: 'Stepper vertical éditorial pour présenter une progression, un format ou un parcours sur les pages shop déclaratives.',
     source: './EditorialVerticalStepper',
     type: 'editorial',
+  },
+  {
+    component: 'CalScriptBooker',
+    role: 'Embed Cal.com inline avec hauteur responsive et fallback externe pour les CTA de rendez-vous shop.',
+    source: './CalScriptBooker',
+    type: 'integration',
   },
 ] as const
