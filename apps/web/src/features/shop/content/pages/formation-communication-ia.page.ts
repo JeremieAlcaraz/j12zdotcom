@@ -44,31 +44,6 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       },
     },
     {
-      id: 'method_core',
-      type: 'bulletList',
-      content: {
-        title: 'Une méthode ancrée dans vos tâches réelles',
-        items: [
-          'On part de vos cas concrets : devis, e-mails, relances, organisation, reporting, contenus ou supports internes.',
-          'On crée des prompts, modèles et automatisations réutilisables, adaptés à votre façon de travailler.',
-          'On forme l’équipe en parallèle pour qu’elle sache refaire, ajuster et faire évoluer sans dépendre de nous.',
-        ],
-      },
-    },
-    {
-      id: 'for_whom',
-      type: 'bulletList',
-      content: {
-        title: 'Pour qui ?',
-        items: [
-          'Dirigeant·es de TPE ou responsables d’association qui veulent cadrer les usages IA sans complexité inutile.',
-          'Managers et équipes support qui gèrent communication, administratif, commercial ou opérations.',
-          'Structures qui veulent gagner du temps tout en gardant la main sur leurs outils, leurs données et leurs méthodes.',
-          'Aucun prérequis technique : un ordinateur et vos comptes/outils existants suffisent pour démarrer.',
-        ],
-      },
-    },
-    {
       id: 'training_format',
       type: 'modules',
       content: {
@@ -222,6 +197,18 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
             question: 'Quels cas d’usage peut-on travailler ?',
             answer:
               'E-mails, relances, devis, contenus, reporting, organisation interne, supports clients ou procédures. Le choix dépend de vos priorités.',
+          },
+          {
+            id: 'travaille-t-on-sur-nos-vrais-cas',
+            question: 'Travaille-t-on sur nos vrais cas ou sur des exemples génériques ?',
+            answer:
+              'On part de vos cas concrets : devis, e-mails, relances, organisation, reporting, contenus ou supports internes. Les prompts, modèles et automatisations sont construits à partir de votre façon de travailler, puis transmis à l’équipe pour qu’elle puisse les ajuster sans dépendre de nous.',
+          },
+          {
+            id: 'a-qui-s-adresse-le-parcours',
+            question: 'À qui s’adresse ce parcours ?',
+            answer:
+              'Il s’adresse aux dirigeant·es de TPE, responsables d’association, managers et équipes support qui gèrent communication, administratif, commercial ou opérations. Aucun prérequis technique n’est nécessaire : un ordinateur et vos comptes/outils existants suffisent pour démarrer.',
           },
           {
             id: 'combien-de-temps',
