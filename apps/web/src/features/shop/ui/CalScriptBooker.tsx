@@ -114,9 +114,15 @@ export const CalScriptBooker = ({
     onReady?.()
   }, [calLink, namespace, elementId, layout, locale, onReady])
 
+  const wrapperClassName = ['cal-script-booker', className].filter(Boolean).join(' ')
+
   return (
-    <div className={className} data-hide-custom-cursor="true">
-      <div id={elementId} style={{ width: '100%', height: minHeight, overflow: 'scroll' }} />
+    <div
+      className={wrapperClassName}
+      data-hide-custom-cursor="true"
+      style={{ '--cal-booker-min-height': `${minHeight}px` } as React.CSSProperties}
+    >
+      <div id={elementId} style={{ width: '100%', height: 'var(--cal-booker-height)', overflow: 'auto', overscrollBehavior: 'contain' }} />
       <noscript>
         {fallbackHref ? (
           <p className="px-4 pb-4 text-center text-xs" style={{ color: 'var(--shop-text-subtle, var(--ds-text-muted))' }}>

@@ -170,6 +170,7 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
         ],
         calLink: bookingCalLink,
         calNamespace: 'rdv-decouverte-communication-ia',
+        embedMinHeight: 680,
         ctaFallback: { label: 'Ouvrir l’agenda dans un nouvel onglet', action: 'url', href: bookingHref },
       },
     },

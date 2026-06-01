@@ -1230,6 +1230,7 @@ const editorialStyles = `
 .formation-editorial-calendar p { color: var(--fe-text-muted); line-height: 1.75; }
 .formation-editorial-calendar ul { display: grid; gap: .75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; color: var(--fe-text-muted); }
 .formation-editorial-calbox { overflow: hidden; border: 0; border-radius: var(--fe-radius-card); background: var(--fe-surface); box-shadow: var(--fe-shadow-soft); }
+.cal-script-booker { --cal-booker-height: var(--cal-booker-min-height, 720px); --cal-booker-mobile-height: min(var(--cal-booker-min-height, 720px), 70vh); }
 
 .formation-editorial-faq { padding: 6rem 0; }
 .formation-editorial-faq h2 { margin-bottom: 3rem; text-align: center; }
@@ -1303,6 +1304,12 @@ const editorialStyles = `
   .formation-editorial-cta { width: 100%; }
   .formation-editorial-band, .formation-editorial-testimonial, .formation-editorial-faq { padding: 4.5rem 0; }
   .formation-editorial-statement, .formation-editorial-final { padding: 6rem 0; }
+  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar { gap: 1.5rem; }
+  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar h2 { font-size: clamp(1.85rem, 8vw, 2.35rem); }
+  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar p { line-height: 1.65; }
+  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calbox { border-radius: 1.5rem; }
+  .formation-editorial-page--formation-communication-ia-v1 .cal-script-booker { --cal-booker-height: var(--cal-booker-mobile-height); }
+  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-final { padding-top: 5rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { padding-top: 7.75rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 4.15rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { right: 1.25rem; }
