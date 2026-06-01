@@ -225,7 +225,7 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
             id: 'financement-opco-cpf',
             question: 'Peut-on utiliser un financement OPCO ou CPF ?',
             answer:
-              'Un financement OPCO/CPF peut être étudié selon votre situation, le montage retenu et votre éligibilité.'
+              'Un financement OPCO ou CPF peut être étudié au cas par cas, selon votre situation, le montage retenu et votre éligibilité.'
           },
         ],
       },
