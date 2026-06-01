@@ -12,9 +12,9 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       type: 'hero',
       content: {
         eyebrow: 'Formation-Action · Communication & IA',
-        title: 'Alléger la communication, l’administratif et le quotidien avec l’IA.',
+        title: 'Mettre l’IA au service de votre quotidien.',
         subtitle:
-          'Un parcours pragmatique et sécurisé pour intégrer des outils IA simples dans vos vrais cas de travail — sans perdre la main.',
+          'Communication, administratif et organisation : un parcours concret pour intégrer l’IA dans vos vrais usages, sans perdre la main.',
         microCopy: 'Pour TPE, associations et petites équipes · Financement possible selon éligibilité',
         ctaPrimary: { label: 'Discuter de votre projet de formation', action: 'booking' },
         ctaSecondary: { label: 'Voir le déroulé', action: 'anchor', target: 'training_journey' },
