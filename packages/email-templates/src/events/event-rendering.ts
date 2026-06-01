@@ -18,6 +18,7 @@ export type EventRenderContext = {
   eventLocation: string
   eventMeetingUrl: string | null
   gcalUrl: string | null
+  appleCalendarUrl: string | null
   outlookUrl: string | null
   icsContent: string | null
   jsonLd: string | null
@@ -74,6 +75,7 @@ export function createEventRenderContext({
 
   let icsContent: string | null = null
   let gcalUrl: string | null = null
+  let appleCalendarUrl: string | null = null
   let outlookUrl: string | null = null
 
   if (hasDate) {
@@ -93,6 +95,7 @@ export function createEventRenderContext({
     }
     icsContent = generateIcs(calInput)
     gcalUrl = googleCalendarUrl(calInput)
+    appleCalendarUrl = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsContent)}`
     outlookUrl = outlookWebUrl(calInput)
   }
 
@@ -127,6 +130,7 @@ export function createEventRenderContext({
     eventLocation,
     eventMeetingUrl,
     gcalUrl,
+    appleCalendarUrl,
     outlookUrl,
     icsContent,
     jsonLd,

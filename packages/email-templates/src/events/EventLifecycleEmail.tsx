@@ -78,7 +78,7 @@ export function EventLifecycleEmail({ definition, context }: { definition: Event
         </Section>
       ) : null}
 
-      {definition.includeCalendarActions ? <CalendarActions gcalUrl={context.gcalUrl} outlookUrl={context.outlookUrl} hasIcs={Boolean(context.icsContent)} /> : null}
+      {definition.includeCalendarActions ? <CalendarActions gcalUrl={context.gcalUrl} appleCalendarUrl={context.appleCalendarUrl} outlookUrl={context.outlookUrl} hasIcs={Boolean(context.icsContent)} /> : null}
 
       {definition.includeTestimonialCta && context.testimonialUrl ? (
         <Section style={styles.ctaSection}>
@@ -91,16 +91,26 @@ export function EventLifecycleEmail({ definition, context }: { definition: Event
   )
 }
 
-function CalendarActions({ gcalUrl, outlookUrl, hasIcs }: { gcalUrl: string | null; outlookUrl: string | null; hasIcs: boolean }) {
-  if (!gcalUrl && !outlookUrl && !hasIcs) return <Text style={styles.muted}>📅 Les détails de date et lieu seront bientôt disponibles.</Text>
+function CalendarActions({
+  gcalUrl,
+  appleCalendarUrl,
+  outlookUrl,
+  hasIcs,
+}: {
+  gcalUrl: string | null
+  appleCalendarUrl: string | null
+  outlookUrl: string | null
+  hasIcs: boolean
+}) {
+  if (!gcalUrl && !appleCalendarUrl && !outlookUrl && !hasIcs) return <Text style={styles.muted}>📅 Les détails de date et lieu seront bientôt disponibles.</Text>
 
   return (
     <Section style={styles.calendarCard}>
       <Text style={styles.calendarTitle}>📅 Ajouter au calendrier</Text>
-      {gcalUrl ? <Button href={gcalUrl} style={styles.calendarButton}>Google Calendar</Button> : null}
-      {hasIcs ? <Text style={styles.appleCalendarButton}>Apple Calendar</Text> : null}
+      {gcalUrl ? <Button href={gcalUrl} style={styles.calendarButton}>Google</Button> : null}
+      {appleCalendarUrl ? <Button href={appleCalendarUrl} style={styles.calendarButton}>Apple</Button> : null}
       {outlookUrl ? <Button href={outlookUrl} style={styles.calendarButton}>Outlook</Button> : null}
-      {hasIcs ? <Text style={styles.appleCalendarHint}>Ouvrez la pièce jointe pour l’ajouter à Apple Calendar.</Text> : null}
+      {hasIcs ? <Text style={styles.appleCalendarHint}>L’invitation est aussi jointe au mail.</Text> : null}
     </Section>
   )
 }
@@ -113,8 +123,7 @@ const styles = {
   link: { color: "#4f3fd4", fontWeight: "600", textDecoration: "none" },
   calendarCard: { margin: "24px 0", padding: "16px", backgroundColor: "#f7f5ff", borderRadius: "10px" },
   calendarTitle: { margin: "0 0 12px", fontWeight: "600", color: "#4f3fd4", fontSize: "14px" },
-  calendarButton: { display: "inline-block", padding: "8px 16px", backgroundColor: "#ffffff", border: "1.5px solid #4f3fd4", borderRadius: "6px", color: "#4f3fd4", textDecoration: "none", fontSize: "13px", fontWeight: "600", margin: "0 8px 8px 0" },
-  appleCalendarButton: { display: "inline-block", padding: "8px 16px", backgroundColor: "#ffffff", border: "1.5px solid #4f3fd4", borderRadius: "6px", color: "#4f3fd4", textDecoration: "none", fontSize: "13px", fontWeight: "600", margin: "0 8px 8px 0" },
+  calendarButton: { display: "inline-block", width: "120px", padding: "8px 0", backgroundColor: "#ffffff", border: "1.5px solid #4f3fd4", borderRadius: "6px", color: "#4f3fd4", textAlign: "center" as const, textDecoration: "none", fontSize: "13px", fontWeight: "600", margin: "0 8px 8px 0" },
   appleCalendarHint: { color: "#555555", fontSize: "12px", margin: "4px 0 0" },
   ctaSection: { margin: "24px 0" },
   secondaryButton: { display: "inline-block", padding: "12px 24px", backgroundColor: "#ffffff", color: "#4f3fd4", border: "1.5px solid #4f3fd4", borderRadius: "8px", textDecoration: "none", fontWeight: "600", fontSize: "15px" },
