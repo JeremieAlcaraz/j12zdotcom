@@ -2,7 +2,7 @@
 title: Communication IA
 description: Une formation-action pour intégrer l’IA dans vos tâches de communication, d’organisation et d’administration, sans perdre la main.
 type: service
-price: 0
+price: 3000
 priceType: from
 currency: €
 isNew: true

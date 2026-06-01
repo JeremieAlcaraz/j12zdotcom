@@ -44,7 +44,10 @@ const bulletListSectionSchema = z.object({
   content: z.object({
     title: z.string().min(1),
     items: z.array(z.string().min(1)).min(1),
-    display: z.enum(['list', 'checklist']).default('list'),
+    display: z.enum(['list', 'checklist', 'pricing']).default('list'),
+    priceLabel: z.string().min(1).optional(),
+    priceSubtext: z.string().min(1).optional(),
+    note: z.string().min(1).optional(),
   }),
 })
 

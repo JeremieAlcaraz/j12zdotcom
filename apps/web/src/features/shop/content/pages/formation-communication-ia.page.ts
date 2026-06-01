@@ -144,11 +144,15 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       type: 'bulletList',
       content: {
         title: 'Financement et tarif',
+        display: 'pricing',
+        priceLabel: 'À partir de 3000 €',
+        priceSubtext: 'pour 3 mois d’accompagnement',
+        note: 'Le rendez-vous découverte sert à vérifier le bon format avant toute démarche administrative.',
         items: [
-          'Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité — sans promesse de prise en charge automatique.',
-          'Si un dossier est pertinent, le programme, les objectifs pédagogiques et les éléments utiles peuvent être formalisés.',
-          'Le tarif est établi sur devis après le rendez-vous découverte, selon le périmètre, la durée et les livrables attendus.',
-          'Le premier échange sert à vérifier le bon format avant toute démarche administrative.',
+          'Le devis est ajusté selon le périmètre, la durée et les livrables attendus.',
+          'Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité.',
+          'Si un dossier est pertinent, le programme et les objectifs pédagogiques peuvent être formalisés.',
+          'Aucune prise en charge OPCO ou CPF n’est automatique ni garantie.',
         ],
       },
     },
@@ -209,7 +213,7 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
             id: 'financement-opco-cpf',
             question: 'Peut-on utiliser un financement OPCO ou CPF ?',
             answer:
-              'Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité. Il n’y a pas de prise en charge automatique : le programme, les objectifs pédagogiques et les éléments utiles sont formalisés uniquement si le dossier est pertinent.',
+              'Le parcours démarre à partir de 3000 € pour 3 mois d’accompagnement. Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité. Il n’y a pas de prise en charge automatique : le programme, les objectifs pédagogiques et les éléments utiles sont formalisés uniquement si le dossier est pertinent.'
           },
         ],
       },

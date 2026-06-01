@@ -840,6 +840,82 @@ const editorialStyles = `
   color: var(--ds-secondary);
 }
 
+.formation-editorial-pricing {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.formation-editorial-pricing__price {
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 18%, var(--fe-border));
+  border-radius: calc(var(--fe-radius-card) + .35rem);
+  background:
+    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--ds-primary) 11%, transparent), transparent 18rem),
+    color-mix(in srgb, var(--fe-surface) 90%, transparent);
+  padding: clamp(1.7rem, 3vw, 2.3rem);
+  box-shadow: var(--fe-shadow-soft);
+}
+
+.formation-editorial-pricing__eyebrow {
+  display: block;
+  margin-bottom: .75rem;
+  color: var(--ds-primary);
+  font-size: .78rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.formation-editorial-pricing__amount {
+  margin: 0;
+  color: var(--fe-text);
+  font-size: clamp(2.45rem, 6vw, 4.4rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: .98;
+}
+
+.formation-editorial-pricing__subtext {
+  margin: 1rem 0 0;
+  color: var(--fe-text-muted);
+  font-size: clamp(1.05rem, 2vw, 1.22rem);
+  line-height: 1.55;
+}
+
+.formation-editorial-pricing__note {
+  margin: 1.4rem 0 0;
+  color: color-mix(in srgb, var(--fe-text) 70%, transparent);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.formation-editorial-pricing__details {
+  display: grid;
+  gap: .9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.formation-editorial-pricing__details li {
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+  color: color-mix(in srgb, var(--fe-text) 84%, transparent);
+  font-size: clamp(1rem, 1.7vw, 1.08rem);
+  line-height: 1.62;
+}
+
+.formation-editorial-pricing__details svg {
+  width: 1.08rem;
+  height: 1.08rem;
+  flex: 0 0 auto;
+  margin-top: .25rem;
+  color: var(--ds-secondary);
+}
+
 .formation-editorial-statement { padding: 8rem 0; text-align: center; }
 .formation-editorial-statement h2 { margin: 0 auto; max-width: 48rem; font-size: clamp(2.05rem, 5vw, 3.5rem); line-height: 1.16; }
 .formation-editorial-statement ul { display: grid; gap: .8rem; max-width: 44rem; margin: 2rem auto 0; padding: 0; list-style: none; color: var(--fe-text-muted); font-size: 1.05rem; font-weight: 300; line-height: 1.75; }
@@ -1208,6 +1284,7 @@ const editorialStyles = `
   .formation-editorial-checklist li:nth-last-child(-n + 2) { border-bottom: 0; }
   .formation-editorial-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .formation-editorial-duo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formation-editorial-pricing { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
   .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout { text-align: left; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 3rem; }
@@ -1306,11 +1383,12 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
   if (section.type === 'bulletList') {
     const isPhilosophy = section.id === 'gentle_philosophy'
     const isChecklist = section.content.display === 'checklist'
+    const isPricing = section.content.display === 'pricing'
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : `formation-editorial-band ${isChecklist ? 'formation-editorial-band--checklist' : ''}`}>
-          <div className={`formation-editorial-container ${isChecklist ? '' : 'formation-editorial-container--narrow'}`}>
+          <div className={`formation-editorial-container ${isChecklist || isPricing ? '' : 'formation-editorial-container--narrow'}`}>
             {isPhilosophy && <Sparkles className="mx-auto mb-8 h-8 w-8 opacity-20" aria-hidden="true" />}
             <h2>{section.content.title}</h2>
             {isPhilosophy ? (
@@ -1334,6 +1412,20 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
                       </li>
                     )
                   })}
+                </ul>
+              </div>
+            ) : isPricing ? (
+              <div className="formation-editorial-pricing">
+                <div className="formation-editorial-pricing__price">
+                  <span className="formation-editorial-pricing__eyebrow">Budget indicatif</span>
+                  <p className="formation-editorial-pricing__amount">{section.content.priceLabel}</p>
+                  {section.content.priceSubtext && <p className="formation-editorial-pricing__subtext">{section.content.priceSubtext}</p>}
+                  {section.content.note && <p className="formation-editorial-pricing__note">{section.content.note}</p>}
+                </div>
+                <ul className="formation-editorial-pricing__details">
+                  {section.content.items.map(item => (
+                    <li key={item}><CheckCircle2 aria-hidden="true" /><span>{item}</span></li>
+                  ))}
                 </ul>
               </div>
             ) : isChecklist ? (
