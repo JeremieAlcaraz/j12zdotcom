@@ -793,24 +793,42 @@ const editorialStyles = `
 .formation-editorial-dot { width: .4rem; height: .4rem; flex: 0 0 auto; margin-top: .65rem; border-radius: var(--fe-radius-pill); background: color-mix(in srgb, var(--fe-text) 20%, transparent); }
 .formation-editorial-check { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; margin-top: .1rem; color: var(--ds-secondary); }
 
+.formation-editorial-band--checklist {
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--ds-secondary) 7%, transparent), transparent 36rem),
+    color-mix(in srgb, var(--fe-bg-muted) 30%, transparent);
+}
+
+.formation-editorial-band--checklist h2 {
+  max-width: 52rem;
+  margin: 0 auto;
+  color: var(--fe-text);
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.16;
+  text-align: center;
+}
+
 .formation-editorial-checklist {
   display: grid;
   gap: 0;
-  max-width: 58rem;
-  margin: 2.25rem auto 0;
-  padding: 0;
+  max-width: 62rem;
+  margin: 3rem auto 0;
+  padding: clamp(1.15rem, 2.8vw, 1.9rem);
   list-style: none;
-  border-top: 1px solid color-mix(in srgb, var(--fe-border) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fe-border) 78%, transparent);
+  border-radius: calc(var(--fe-radius-card) + .25rem);
+  background: color-mix(in srgb, var(--fe-surface) 84%, transparent);
+  box-shadow: 0 24px 70px -58px color-mix(in srgb, var(--fe-text) 34%, transparent);
 }
 
 .formation-editorial-checklist li {
   display: flex;
   gap: .9rem;
   align-items: flex-start;
-  border-bottom: 1px solid color-mix(in srgb, var(--fe-border) 74%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--fe-border) 68%, transparent);
   padding: 1rem 0;
-  color: color-mix(in srgb, var(--fe-text) 84%, transparent);
-  font-size: clamp(1rem, 1.6vw, 1.08rem);
+  color: color-mix(in srgb, var(--fe-text) 86%, transparent);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
   line-height: 1.58;
 }
 
@@ -1291,7 +1309,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : 'formation-editorial-band'}>
+        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : `formation-editorial-band ${isChecklist ? 'formation-editorial-band--checklist' : ''}`}>
           <div className={`formation-editorial-container ${isChecklist ? '' : 'formation-editorial-container--narrow'}`}>
             {isPhilosophy && <Sparkles className="mx-auto mb-8 h-8 w-8 opacity-20" aria-hidden="true" />}
             <h2>{section.content.title}</h2>
