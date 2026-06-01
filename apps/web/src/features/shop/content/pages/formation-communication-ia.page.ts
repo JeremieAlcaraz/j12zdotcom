@@ -157,9 +157,10 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       content: {
         title: 'Financement et tarif',
         items: [
-          'Financement possible via votre OPCO ou CPF, selon votre éligibilité.',
-          'Le programme et les objectifs pédagogiques peuvent être formalisés pour votre dossier.',
-          'Le tarif est établi sur devis selon le périmètre, le nombre de livrables et la durée d’accompagnement.',
+          'Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité — sans promesse de prise en charge automatique.',
+          'Si un dossier est pertinent, le programme, les objectifs pédagogiques et les éléments utiles peuvent être formalisés.',
+          'Le tarif est établi sur devis après le rendez-vous découverte, selon le périmètre, la durée et les livrables attendus.',
+          'Le premier échange sert à vérifier le bon format avant toute démarche administrative.',
         ],
       },
     },
@@ -220,7 +221,7 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
             id: 'financement-opco-cpf',
             question: 'Peut-on utiliser un financement OPCO ou CPF ?',
             answer:
-              'Un financement peut être étudié selon votre éligibilité. Le programme et les objectifs pédagogiques seront à formaliser pour le dossier.',
+              'Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité. Il n’y a pas de prise en charge automatique : le programme, les objectifs pédagogiques et les éléments utiles sont formalisés uniquement si le dossier est pertinent.',
           },
         ],
       },
