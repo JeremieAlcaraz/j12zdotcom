@@ -225,7 +225,7 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
             id: 'financement-opco-cpf',
             question: 'Peut-on utiliser un financement OPCO ou CPF ?',
             answer:
-              'Le parcours démarre à partir de 3000 € pour 3 mois d’accompagnement. Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité. Il n’y a pas de prise en charge automatique : le programme, les objectifs pédagogiques et les éléments utiles sont formalisés uniquement si le dossier est pertinent.'
+              'Un financement OPCO ou CPF peut être étudié au cas par cas, selon votre situation, le montage retenu et votre éligibilité.'
           },
         ],
       },
