@@ -12,9 +12,9 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       type: 'hero',
       content: {
         eyebrow: 'Formation-Action · Communication & IA',
-        title: 'Alléger la communication, l’administratif et le quotidien avec l’IA.',
+        title: 'Mettre l’IA au service de votre quotidien.',
         subtitle:
-          'Un parcours pragmatique et sécurisé pour intégrer des outils IA simples dans vos vrais cas de travail — sans perdre la main.',
+          'Communication, administratif et organisation : un parcours concret pour intégrer l’IA dans vos vrais usages, sans perdre la main.',
         microCopy: 'Pour TPE, associations et petites équipes · Financement possible selon éligibilité',
         ctaPrimary: { label: 'Discuter de votre projet de formation', action: 'booking' },
         ctaSecondary: { label: 'Voir le déroulé', action: 'anchor', target: 'training_journey' },
@@ -125,6 +125,13 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
             name: 'Richard Préau',
             role: 'Cadrage projet & usages métier',
             affiliation: 'Fondateur de l’agence Ulysse le chat',
+            affiliationLink: { label: 'Ulysse le chat', href: 'https://ulysselechat.fr/' },
+            photo: '/images/shop/instructors/richard-preau.jpg',
+            photoWebp: '/images/shop/instructors/richard-preau.webp',
+            photoAlt: 'Portrait de Richard Préau',
+            socialLinks: [
+              { label: 'LinkedIn de Richard Préau', href: 'https://www.linkedin.com/in/richard-pr%C3%A9au-596b6286/', icon: 'linkedin' },
+            ],
             description:
               'Richard cadre les besoins, organise le parcours et veille à ce que l’IA s’intègre dans vos usages métier, étape par étape.',
             focus: ['Besoins et priorités', 'Organisation du parcours', 'Adoption par l’équipe'],
@@ -132,6 +139,12 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
           {
             name: 'Jérémie Alcaraz',
             role: 'Formateur Notion & IA',
+            photo: '/images/shop/instructors/jeremie-alcaraz.jpg',
+            photoWebp: '/images/shop/instructors/jeremie-alcaraz.webp',
+            photoAlt: 'Portrait de Jérémie Alcaraz',
+            socialLinks: [
+              { label: 'LinkedIn de Jérémie Alcaraz', href: 'https://www.linkedin.com/in/jeremie-alcaraz/', icon: 'linkedin' },
+            ],
             description:
               'Jérémie met en place les outils en douceur — paramétrages, automatisations, prompts et modèles — pour que tout reste simple, fiable et utilisable au quotidien.',
             focus: ['Prompts et modèles', 'Automatisations douces', 'Transmission des pratiques'],
@@ -151,8 +164,6 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
         items: [
           'Le devis est ajusté selon le périmètre, la durée et les livrables attendus.',
           'Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité.',
-          'Si un dossier est pertinent, le programme et les objectifs pédagogiques peuvent être formalisés.',
-          'Aucune prise en charge OPCO ou CPF n’est automatique ni garantie.',
         ],
       },
     },

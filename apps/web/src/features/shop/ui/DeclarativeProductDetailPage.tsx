@@ -848,22 +848,32 @@ const editorialStyles = `
   color: var(--ds-secondary);
 }
 
+.formation-editorial-band--pricing { padding: 5.5rem 0; }
+
+.formation-editorial-pricing__title {
+  max-width: 44rem;
+  margin: 0 auto 2.6rem;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.05rem);
+  line-height: 1.16;
+}
+
 .formation-editorial-pricing {
   display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(1.35rem, 3.5vw, 2.5rem);
   align-items: center;
-  max-width: 64rem;
+  max-width: 58rem;
   margin: 0 auto;
 }
 
 .formation-editorial-pricing__price {
   border: 1px solid color-mix(in srgb, var(--ds-primary) 18%, var(--fe-border));
-  border-radius: calc(var(--fe-radius-card) + .35rem);
+  border-radius: calc(var(--fe-radius-card) + .1rem);
   background:
-    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--ds-primary) 11%, transparent), transparent 18rem),
+    radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--ds-primary) 10%, transparent), transparent 15rem),
     color-mix(in srgb, var(--fe-surface) 90%, transparent);
-  padding: clamp(1.7rem, 3vw, 2.3rem);
-  box-shadow: var(--fe-shadow-soft);
+  padding: clamp(1.45rem, 2.5vw, 1.95rem);
+  box-shadow: 0 20px 54px -44px color-mix(in srgb, var(--fe-text) 34%, transparent);
 }
 
 .formation-editorial-pricing__eyebrow {
@@ -879,10 +889,10 @@ const editorialStyles = `
 .formation-editorial-pricing__amount {
   margin: 0;
   color: var(--fe-text);
-  font-size: clamp(2.45rem, 6vw, 4.4rem);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 650;
-  letter-spacing: -.04em;
-  line-height: .98;
+  letter-spacing: -.035em;
+  line-height: 1.04;
 }
 
 .formation-editorial-pricing__subtext {
@@ -986,6 +996,25 @@ const editorialStyles = `
   background: color-mix(in srgb, var(--ds-primary) 8%, transparent);
 }
 
+.formation-editorial-duo-card__portrait {
+  position: relative;
+  display: block;
+  width: clamp(5.25rem, 12vw, 6.75rem);
+  margin: 0 0 1.35rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--fe-border) 82%, transparent);
+  border-radius: 36% 64% 42% 58% / 52% 42% 58% 48%;
+  background: color-mix(in srgb, var(--fe-surface) 86%, var(--ds-secondary) 14%);
+  box-shadow: 0 18px 38px -30px color-mix(in srgb, var(--fe-text) 48%, transparent);
+}
+
+.formation-editorial-duo-card__portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 .formation-editorial-duo-card__eyebrow {
   position: relative;
   color: var(--ds-primary);
@@ -995,19 +1024,57 @@ const editorialStyles = `
   text-transform: uppercase;
 }
 
-.formation-editorial-duo-card h3 {
+.formation-editorial-duo-card__heading {
   position: relative;
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  justify-content: space-between;
   margin: .75rem 0 .35rem;
+}
+
+.formation-editorial-duo-card h3 {
+  margin: 0;
   color: var(--fe-text);
   font-size: clamp(1.55rem, 3vw, 2.15rem);
   line-height: 1.14;
 }
+
+.formation-editorial-duo-card__socials {
+  display: inline-flex;
+  gap: .45rem;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.formation-editorial-duo-card__socials a {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 28%, var(--fe-border));
+  border-radius: var(--fe-radius-pill);
+  background: color-mix(in srgb, var(--fe-surface) 84%, var(--ds-primary) 10%);
+  color: color-mix(in srgb, var(--ds-primary) 82%, var(--fe-text));
+  transition: transform var(--fe-motion-fast) var(--fe-ease), background var(--fe-motion-fast) var(--fe-ease);
+}
+
+.formation-editorial-duo-card__socials a:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--fe-surface) 72%, var(--ds-primary) 18%); }
+.formation-editorial-duo-card__socials svg { width: 1rem; height: 1rem; }
 
 .formation-editorial-duo-card__affiliation {
   position: relative;
   margin: 0;
   color: color-mix(in srgb, var(--fe-text) 72%, transparent);
   font-weight: 750;
+}
+
+.formation-editorial-duo-card__affiliation a {
+  color: var(--ds-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
 }
 
 .formation-editorial-duo-card__description {
@@ -1293,7 +1360,7 @@ const editorialStyles = `
   .formation-editorial-checklist li:nth-last-child(-n + 2) { border-bottom: 0; }
   .formation-editorial-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .formation-editorial-duo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .formation-editorial-pricing { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+  .formation-editorial-pricing { grid-template-columns: minmax(16rem, .72fr) minmax(0, 1.28fr); }
   .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout { text-align: left; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 3rem; }
@@ -1404,10 +1471,10 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
 
     return (
       <RevealWrapper key={section.id} delay={delay}>
-        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : `formation-editorial-band ${isChecklist ? 'formation-editorial-band--checklist' : ''}`}>
+        <section id={section.id} className={isPhilosophy ? 'formation-editorial-statement' : `formation-editorial-band ${isChecklist ? 'formation-editorial-band--checklist' : ''} ${isPricing ? 'formation-editorial-band--pricing' : ''}`}>
           <div className={`formation-editorial-container ${isChecklist || isPricing ? '' : 'formation-editorial-container--narrow'}`}>
             {isPhilosophy && <Sparkles className="mx-auto mb-8 h-8 w-8 opacity-20" aria-hidden="true" />}
-            <h2>{section.content.title}</h2>
+            <h2 className={isPricing ? 'formation-editorial-pricing__title' : undefined}>{section.content.title}</h2>
             {isPhilosophy ? (
               <div className="formation-editorial-statement-layout">
                 <figure className="formation-editorial-statement-visual" aria-hidden="true">
@@ -1506,9 +1573,37 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
             <div className="formation-editorial-duo-grid">
               {section.content.members.map(member => (
                 <article className="formation-editorial-duo-card" key={member.name}>
+                  {member.photo && (
+                    <picture className="formation-editorial-duo-card__portrait">
+                      {member.photoWebp && <source srcSet={member.photoWebp} type="image/webp" />}
+                      <img src={member.photo} alt={member.photoAlt ?? `Portrait de ${member.name}`} loading="lazy" decoding="async" />
+                    </picture>
+                  )}
                   <div className="formation-editorial-duo-card__eyebrow">{member.role}</div>
-                  <h3>{member.name}</h3>
-                  {member.affiliation && <p className="formation-editorial-duo-card__affiliation">{member.affiliation}</p>}
+                  <div className="formation-editorial-duo-card__heading">
+                    <h3>{member.name}</h3>
+                    {member.socialLinks?.length ? (
+                      <div className="formation-editorial-duo-card__socials" aria-label={`Liens sociaux de ${member.name}`}>
+                        {member.socialLinks.map(link => (
+                          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.42v1.57h.05a3.75 3.75 0 0 1 3.37-1.85c3.61 0 4.27 2.37 4.27 5.46v6.29ZM5.32 7.41a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.04H3.54V8.98H7.1v11.47Z" />
+                            </svg>
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                  {member.affiliation && (
+                    <p className="formation-editorial-duo-card__affiliation">
+                      {member.affiliationLink ? (
+                        <>
+                          {member.affiliation.replace(member.affiliationLink.label, '')}
+                          <a href={member.affiliationLink.href} target="_blank" rel="noopener noreferrer">{member.affiliationLink.label}</a>
+                        </>
+                      ) : member.affiliation}
+                    </p>
+                  )}
                   <p className="formation-editorial-duo-card__description">{member.description}</p>
                   <ul className="formation-editorial-duo-card__focus">
                     {member.focus.map(item => (
