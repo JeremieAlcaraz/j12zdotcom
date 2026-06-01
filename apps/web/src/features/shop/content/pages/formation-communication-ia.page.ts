@@ -101,27 +101,15 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       id: 'deliverables',
       type: 'bulletList',
       content: {
-        title: 'Les livrables du parcours',
+        title: 'Ce avec quoi vous repartez',
+        display: 'checklist',
         items: [
-          'Compte rendu d’audit et cartographie des opportunités IA.',
+          'Audit et cartographie des opportunités IA.',
           'Feuille de route IA à 30, 60 et 90 jours.',
           'Charte d’usage : bonnes pratiques, données, règles internes.',
           'Sélection d’outils recommandés et configuration de base.',
           'Bibliothèque de prompts et modèles adaptés à votre métier.',
           '2 à 5 cas d’usage mis en production selon le périmètre retenu.',
-        ],
-      },
-    },
-    {
-      id: 'benefits',
-      type: 'bulletList',
-      content: {
-        title: 'Les bénéfices attendus',
-        items: [
-          'Une montée en compétences durable, pas une simple démonstration ponctuelle.',
-          'Des gains de temps mesurables sur les tâches répétitives et les productions récurrentes.',
-          'Une meilleure qualité et cohérence dans les contenus, documents et réponses de l’équipe.',
-          'Une adoption encadrée et responsable de l’IA, avec des règles compréhensibles par tous.',
         ],
       },
     },
