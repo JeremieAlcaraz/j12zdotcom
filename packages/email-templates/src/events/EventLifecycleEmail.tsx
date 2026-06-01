@@ -98,8 +98,9 @@ function CalendarActions({ gcalUrl, outlookUrl, hasIcs }: { gcalUrl: string | nu
     <Section style={styles.calendarCard}>
       <Text style={styles.calendarTitle}>📅 Ajouter au calendrier</Text>
       {gcalUrl ? <Button href={gcalUrl} style={styles.calendarButton}>Google Calendar</Button> : null}
+      {hasIcs ? <Text style={styles.appleCalendarButton}>Apple Calendar</Text> : null}
       {outlookUrl ? <Button href={outlookUrl} style={styles.calendarButton}>Outlook</Button> : null}
-      {hasIcs ? <Text style={styles.appleCalendarHint}>Apple Calendar : ouvrez la pièce jointe</Text> : null}
+      {hasIcs ? <Text style={styles.appleCalendarHint}>Ouvrez la pièce jointe pour l’ajouter à Apple Calendar.</Text> : null}
     </Section>
   )
 }
@@ -113,7 +114,8 @@ const styles = {
   calendarCard: { margin: "24px 0", padding: "16px", backgroundColor: "#f7f5ff", borderRadius: "10px" },
   calendarTitle: { margin: "0 0 12px", fontWeight: "600", color: "#4f3fd4", fontSize: "14px" },
   calendarButton: { display: "inline-block", padding: "8px 16px", backgroundColor: "#ffffff", border: "1.5px solid #4f3fd4", borderRadius: "6px", color: "#4f3fd4", textDecoration: "none", fontSize: "13px", fontWeight: "600", margin: "0 8px 8px 0" },
-  appleCalendarHint: { color: "#555555", fontSize: "13px", margin: "4px 0 0" },
+  appleCalendarButton: { display: "inline-block", padding: "8px 16px", backgroundColor: "#ffffff", border: "1.5px solid #4f3fd4", borderRadius: "6px", color: "#4f3fd4", textDecoration: "none", fontSize: "13px", fontWeight: "600", margin: "0 8px 8px 0" },
+  appleCalendarHint: { color: "#555555", fontSize: "12px", margin: "4px 0 0" },
   ctaSection: { margin: "24px 0" },
   secondaryButton: { display: "inline-block", padding: "12px 24px", backgroundColor: "#ffffff", color: "#4f3fd4", border: "1.5px solid #4f3fd4", borderRadius: "8px", textDecoration: "none", fontWeight: "600", fontSize: "15px" },
   muted: { color: "#888888", fontSize: "13px", margin: "16px 0" },
