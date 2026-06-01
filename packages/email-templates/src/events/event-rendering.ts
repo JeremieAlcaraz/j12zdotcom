@@ -95,7 +95,7 @@ export function createEventRenderContext({
     }
     icsContent = generateIcs(calInput)
     gcalUrl = googleCalendarUrl(calInput)
-    appleCalendarUrl = `data:text/calendar;charset=utf-8,${encodeURIComponent(icsContent)}`
+    appleCalendarUrl = eventUrl ? `${eventUrl.replace(/\/+$/, "")}.ics` : null
     outlookUrl = outlookWebUrl(calInput)
   }
 

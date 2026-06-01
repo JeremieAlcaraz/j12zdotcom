@@ -61,7 +61,7 @@ for (const testCase of cases) {
     if (!rendered.html.includes(">Google<")) throw new Error("event_confirmation: missing Google action")
     if (!rendered.html.includes(">Apple<")) throw new Error("event_confirmation: missing Apple action")
     if (!rendered.html.includes(">Outlook<")) throw new Error("event_confirmation: missing Outlook action")
-    if (!rendered.html.includes("data:text/calendar")) throw new Error("event_confirmation: Apple action should link to an ICS payload")
+    if (!rendered.html.includes("https://jeremiealcaraz.com/events/demo-event.ics")) throw new Error("event_confirmation: Apple action should link to the event ICS URL")
     if (rendered.html.includes("Fichier .ics joint")) throw new Error("event_confirmation: technical .ics note should not be rendered")
     if (rendered.html.includes(">Google Calendar<")) throw new Error("event_confirmation: Google label should be short")
     if (rendered.html.includes(">Apple Calendar<")) throw new Error("event_confirmation: Apple label should be short")
