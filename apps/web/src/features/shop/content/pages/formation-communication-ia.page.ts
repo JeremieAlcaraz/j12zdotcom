@@ -170,20 +170,27 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       },
     },
     {
-      id: 'instructors_preview',
-      type: 'modules',
+      id: 'instructors_duo',
+      type: 'duoInstructors',
       content: {
-        title: 'Vos intervenants',
-        items: [
+        title: 'Un duo pour cadrer, outiller et transmettre',
+        intro:
+          'Richard et Jérémie interviennent ensemble pour relier vos usages métier, vos contraintes d’équipe et la mise en place concrète des outils IA.',
+        members: [
           {
-            title: 'Richard Préau · Ulysse le chat',
+            name: 'Richard Préau',
+            role: 'Cadrage projet & usages métier',
+            affiliation: 'Fondateur de l’agence Ulysse le chat',
             description:
               'Richard cadre les besoins, organise le parcours et veille à ce que l’IA s’intègre dans vos usages métier, étape par étape.',
+            focus: ['Besoins et priorités', 'Organisation du parcours', 'Adoption par l’équipe'],
           },
           {
-            title: 'Jérémie Alcaraz · Formateur Notion & IA',
+            name: 'Jérémie Alcaraz',
+            role: 'Formateur Notion & IA',
             description:
-              'Jérémie met en place les outils en douceur — paramétrages, automatisations, prompts et modèles — pour que tout reste simple et fiable au quotidien.',
+              'Jérémie met en place les outils en douceur — paramétrages, automatisations, prompts et modèles — pour que tout reste simple, fiable et utilisable au quotidien.',
+            focus: ['Prompts et modèles', 'Automatisations douces', 'Transmission des pratiques'],
           },
         ],
       },

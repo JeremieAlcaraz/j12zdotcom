@@ -1,7 +1,7 @@
 export const shopComponentsRegistry = [
   {
     component: 'DeclarativeProductDetailPage',
-    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable.',
+    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable et duo intervenants.',
     source: './DeclarativeProductDetailPage',
     type: 'detail',
   },

@@ -11,7 +11,7 @@ import { EditorialVerticalStepper } from './EditorialVerticalStepper'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
 import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
-import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp } from 'lucide-react'
+import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp, ExternalLink } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
@@ -821,6 +821,110 @@ const editorialStyles = `
 .formation-editorial-module-card p { margin: 0; color: var(--fe-text-muted); font-size: .92rem; line-height: 1.75; }
 .formation-editorial-module-number { display: inline-flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; margin-bottom: 1.4rem; border-radius: var(--fe-radius-pill); background: color-mix(in srgb, var(--ds-primary) 14%, var(--ds-bg)); color: var(--ds-primary); font-size: .9rem; font-weight: 500; }
 
+.formation-editorial-section-heading--duo p {
+  max-width: 44rem;
+  margin: 1rem auto 0;
+  color: var(--fe-text-muted);
+  font-size: clamp(1.05rem, 2vw, 1.18rem);
+  line-height: 1.75;
+}
+
+.formation-editorial-duo-grid {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.formation-editorial-duo-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--fe-border) 78%, transparent);
+  border-radius: var(--fe-radius-card);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fe-surface) 96%, transparent), color-mix(in srgb, var(--fe-sand) 26%, var(--fe-surface)));
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+  box-shadow: var(--fe-shadow-soft);
+}
+
+.formation-editorial-duo-card::before {
+  content: '';
+  position: absolute;
+  top: -5rem;
+  right: -4rem;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ds-primary) 8%, transparent);
+}
+
+.formation-editorial-duo-card__eyebrow {
+  position: relative;
+  color: var(--ds-primary);
+  font-size: .78rem;
+  font-weight: 850;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.formation-editorial-duo-card h3 {
+  position: relative;
+  margin: .75rem 0 .35rem;
+  color: var(--fe-text);
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1.14;
+}
+
+.formation-editorial-duo-card__affiliation {
+  position: relative;
+  margin: 0;
+  color: color-mix(in srgb, var(--fe-text) 72%, transparent);
+  font-weight: 750;
+}
+
+.formation-editorial-duo-card__description {
+  position: relative;
+  margin: 1.2rem 0 0;
+  color: var(--fe-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.formation-editorial-duo-card__focus {
+  position: relative;
+  display: grid;
+  gap: .7rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: color-mix(in srgb, var(--fe-text) 82%, transparent);
+}
+
+.formation-editorial-duo-card__focus li {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  line-height: 1.45;
+}
+
+.formation-editorial-duo-card__focus svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: var(--ds-secondary);
+}
+
+.formation-editorial-duo-card__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1.4rem;
+  color: var(--ds-primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.formation-editorial-duo-card__link:hover { text-decoration: underline; text-underline-offset: .22em; }
+.formation-editorial-duo-card__link svg { width: .95rem; height: .95rem; }
+
 .formation-editorial-stepper {
   position: relative;
   display: grid;
@@ -1054,6 +1158,7 @@ const editorialStyles = `
 @media (min-width: 768px) {
   .formation-editorial-before-after { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6rem; }
   .formation-editorial-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .formation-editorial-duo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .formation-editorial-calendar { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-layout { text-align: left; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 3rem; }
@@ -1217,6 +1322,42 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
                 <EditorialCta cta={section.content.ctaInline} product={product} sections={sections} />
               </div>
             )}
+          </div>
+        </section>
+      </RevealWrapper>
+    )
+  }
+
+  if (section.type === 'duoInstructors') {
+    return (
+      <RevealWrapper key={section.id} delay={delay}>
+        <section id={section.id} className="formation-editorial-duo formation-editorial-band formation-editorial-band--white">
+          <div className="formation-editorial-container">
+            <div className="formation-editorial-section-heading formation-editorial-section-heading--duo">
+              <h2>{section.content.title}</h2>
+              {section.content.intro && <p>{section.content.intro}</p>}
+            </div>
+            <div className="formation-editorial-duo-grid">
+              {section.content.members.map(member => (
+                <article className="formation-editorial-duo-card" key={member.name}>
+                  <div className="formation-editorial-duo-card__eyebrow">{member.role}</div>
+                  <h3>{member.name}</h3>
+                  {member.affiliation && <p className="formation-editorial-duo-card__affiliation">{member.affiliation}</p>}
+                  <p className="formation-editorial-duo-card__description">{member.description}</p>
+                  <ul className="formation-editorial-duo-card__focus">
+                    {member.focus.map(item => (
+                      <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>
+                    ))}
+                  </ul>
+                  {member.link && (
+                    <a className="formation-editorial-duo-card__link" href={member.link.href} target="_blank" rel="noopener noreferrer">
+                      {member.link.label}
+                      <ExternalLink aria-hidden="true" />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </RevealWrapper>

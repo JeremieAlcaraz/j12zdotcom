@@ -70,6 +70,24 @@ const modulesSectionSchema = z.object({
   }),
 })
 
+const duoInstructorsSectionSchema = z.object({
+  id: z.string().min(1),
+  type: z.literal('duoInstructors'),
+  enabled: z.boolean().default(true),
+  content: z.object({
+    title: z.string().min(1),
+    intro: z.string().min(1).optional(),
+    members: z.array(z.object({
+      name: z.string().min(1),
+      role: z.string().min(1),
+      affiliation: z.string().min(1).optional(),
+      description: z.string().min(1),
+      focus: z.array(z.string().min(1)).min(1).max(4),
+      link: z.object({ label: z.string().min(1), href: z.url() }).optional(),
+    })).min(2).max(2),
+  }),
+})
+
 const faqSectionSchema = z.object({
   id: z.string().min(1),
   type: z.literal('faq'),
@@ -192,6 +210,7 @@ export const productPageConfigSchema = z
           bulletListSectionSchema,
           beforeAfterSectionSchema,
           modulesSectionSchema,
+          duoInstructorsSectionSchema,
           faqSectionSchema,
           ctaBlockSectionSchema,
           testimonialsSectionSchema,
