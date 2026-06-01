@@ -164,8 +164,6 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
         items: [
           'Le devis est ajusté selon le périmètre, la durée et les livrables attendus.',
           'Un financement peut être étudié selon votre situation, le montage retenu et votre éligibilité.',
-          'Si un dossier est pertinent, le programme et les objectifs pédagogiques peuvent être formalisés.',
-          'Aucune prise en charge OPCO ou CPF n’est automatique ni garantie.',
         ],
       },
     },
