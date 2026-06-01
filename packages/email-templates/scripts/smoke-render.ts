@@ -57,5 +57,12 @@ for (const testCase of cases) {
   const attachmentCount = rendered.attachments?.length ?? 0
   if (testCase.expectAttachment && attachmentCount < 1) throw new Error(`${testCase.template}: expected attachment`)
 
+  if (testCase.template === "event_confirmation") {
+    if (!rendered.html.includes("Apple Calendar")) throw new Error("event_confirmation: missing Apple Calendar action")
+    if (rendered.html.includes("Fichier .ics joint")) throw new Error("event_confirmation: technical .ics note should not be rendered")
+    if (!rendered.html.includes("Google Calendar")) throw new Error("event_confirmation: missing Google Calendar action")
+    if (!rendered.html.includes("Outlook")) throw new Error("event_confirmation: missing Outlook action")
+  }
+
   console.log(`${testCase.template}: ok (${attachmentCount} attachment(s))`)
 }
