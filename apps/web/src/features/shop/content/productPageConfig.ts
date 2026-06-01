@@ -53,6 +53,8 @@ const beforeAfterSectionSchema = z.object({
   enabled: z.boolean().default(true),
   content: z.object({
     title: z.string().min(1),
+    beforeLabel: z.string().min(1).optional(),
+    afterLabel: z.string().min(1).optional(),
     items: z.array(z.object({ before: z.string().min(1), after: z.string().min(1) })).min(1),
   }),
 })

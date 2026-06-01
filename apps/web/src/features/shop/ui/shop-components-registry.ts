@@ -1,5 +1,11 @@
 export const shopComponentsRegistry = [
   {
+    component: 'DeclarativeProductDetailPage',
+    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable.',
+    source: './DeclarativeProductDetailPage',
+    type: 'detail',
+  },
+  {
     component: 'EditorialClientReview',
     role: 'Carte avis client éditoriale et sourcée pour les pages shop déclaratives.',
     source: './EditorialClientReview',

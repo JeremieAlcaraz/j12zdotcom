@@ -22,13 +22,24 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
     },
     {
       id: 'concrete_results',
-      type: 'bulletList',
+      type: 'beforeAfter',
       content: {
         title: 'Ce que ça change concrètement',
+        beforeLabel: 'Aujourd’hui : l’IA reste dispersée',
+        afterLabel: 'Après : l’équipe sait quoi faire',
         items: [
-          'Vos e-mails, relances, devis ou contenus ne repartent plus de zéro : l’équipe s’appuie sur des modèles IA réutilisables.',
-          'L’IA n’est plus testée au hasard : vous posez un cadre clair pour protéger les données et garder un usage responsable.',
-          'Les tâches administratives et de communication prennent moins de place : les routines deviennent plus fluides et cohérentes.',
+          {
+            before: 'Les e-mails, relances, devis ou contenus repartent souvent de zéro.',
+            after: 'L’équipe s’appuie sur des prompts et modèles IA réutilisables.',
+          },
+          {
+            before: 'Les outils IA sont testés au hasard, sans cadre partagé.',
+            after: 'Vous posez des règles simples pour protéger les données et garder un usage responsable.',
+          },
+          {
+            before: 'Les tâches administratives et de communication prennent beaucoup de place.',
+            after: 'Les routines deviennent plus fluides, cohérentes et faciles à transmettre.',
+          },
         ],
       },
     },

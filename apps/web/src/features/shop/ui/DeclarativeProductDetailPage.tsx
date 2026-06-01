@@ -1120,12 +1120,15 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
   }
 
   if (section.type === 'beforeAfter') {
+    const beforeLabel = section.content.beforeLabel ?? 'Avant : ça chauffe dans Notion'
+    const afterLabel = section.content.afterLabel ?? 'Après : ça respire enfin'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="formation-editorial-band formation-editorial-band--sand">
           <div className="formation-editorial-container formation-editorial-before-after">
             <div>
-              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">Avant : ça chauffe dans Notion</h2>
+              <h2 className="formation-editorial-kicker formation-editorial-kicker--muted">{beforeLabel}</h2>
               <ul className="formation-editorial-list">
                 {section.content.items.map(item => (
                   <li key={item.before}><span className="formation-editorial-dot" aria-hidden="true" /><p>{item.before}</p></li>
@@ -1133,7 +1136,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
               </ul>
             </div>
             <div>
-              <h2 className="formation-editorial-kicker">Après : ça respire enfin</h2>
+              <h2 className="formation-editorial-kicker">{afterLabel}</h2>
               <ul className="formation-editorial-list">
                 {section.content.items.map(item => (
                   <li key={item.after}><CheckCircle2 className="formation-editorial-check" aria-hidden="true" /><p>{item.after}</p></li>
@@ -1462,6 +1465,9 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
 
   // ─── BEFORE / AFTER ──────────────────────────────────────────────────────
   if (section.type === 'beforeAfter') {
+    const beforeLabel = section.content.beforeLabel ?? 'Avant'
+    const afterLabel = section.content.afterLabel ?? 'Après'
+
     return (
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="py-14 md:py-20">
@@ -1481,7 +1487,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
                     className="mb-1 text-xs font-bold uppercase tracking-widest"
                     style={{ color: 'var(--shop-text-subtle)' }}
                   >
-                    Avant
+                    {beforeLabel}
                   </div>
                   <div
                     className="text-base font-medium line-through opacity-60"
@@ -1501,7 +1507,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
                     className="mb-1 text-xs font-bold uppercase tracking-widest"
                     style={{ color: 'var(--shop-accent-main)' }}
                   >
-                    Après
+                    {afterLabel}
                   </div>
                   <div className="flex items-center gap-2">
                     <ArrowRight className="h-4 w-4 shrink-0" style={{ color: 'var(--shop-accent-main)' }} />
