@@ -1,7 +1,7 @@
 export const shopComponentsRegistry = [
   {
     component: 'DeclarativeProductDetailPage',
-    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable, checklist légère, bloc tarifaire, modules en stepper, duo intervenants et CTA calendrier responsive.',
+    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable, checklist légère, bloc tarifaire, modules en stepper, duo intervenants enrichi (photos/liens sociaux) et CTA calendrier responsive.',
     source: './DeclarativeProductDetailPage',
     type: 'detail',
   },
