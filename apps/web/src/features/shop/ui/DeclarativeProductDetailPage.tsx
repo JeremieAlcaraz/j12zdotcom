@@ -1306,6 +1306,7 @@ const editorialStyles = `
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { padding-top: 7.75rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 4.15rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { right: 1.25rem; }
+  .formation-editorial-pricing__amount { font-size: clamp(2.25rem, 11vw, 3rem); }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-final--with-phone { min-height: 32rem; padding-bottom: 12rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-final-phone { right: -5px; bottom: -1rem; width: min(48vw, 12.5rem); opacity: .82; }
 }
