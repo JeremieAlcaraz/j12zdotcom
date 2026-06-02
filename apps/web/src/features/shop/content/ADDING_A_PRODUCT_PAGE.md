@@ -102,16 +102,174 @@ La clé doit correspondre exactement au `slug` du fichier `.md` dans `src/conten
 | `beforeAfter` | Cards Avant → Après | Transformation / résultats |
 | `modules` | Grille numérotée | Programme, étapes |
 | `faq` | Accordion | Questions fréquentes |
-| `booking` | Bande CTA accentuée | Milieu de page |
+| `booking` | Bande CTA accentuée | Ancien pattern, à éviter pour les nouveaux flows booking |
+| `calendarCtb` | CTA + embed Cal.com | Rendez-vous découverte / contact projet |
 | `finalCta` | Bande CTA de clôture | Toujours en dernier |
+| `duoInstructors` | Deux intervenants incarnés | Co-animation, co-branding, affiliations |
+| `testimonials` | Avis clients | Preuve sociale manuelle ou résolue automatiquement |
+
+### Variantes déclaratives utiles
+
+Certaines sections ont des modes d’affichage pour éviter de créer un composant spécifique à chaque offre :
+
+| Section | Champ | Valeurs | Usage |
+|---|---|---|---|
+| `modules` | `content.display` | `grid` \| `stepper` | `stepper` pour un parcours narratif ou 6–8 étapes scannables |
+| `bulletList` | `content.display` | `list` \| `checklist` \| `pricing` | `pricing` pour un bloc tarifaire simple avec notes prudentes |
 
 Actions CTA supportées:
-- `booking` (fallback vers `product.ctaUrl`)
+- `booking` (doit être accompagné d’un chemin `calendarCtb` valide)
 - `anchor`
 - `url`
 - `checkout` (POST `/bff/checkout` avec slug produit)
+- `redeemCoins` (conversion Love Coins → ticket, pour les offres compatibles)
 
 Sections avec fond teinté automatique (bleed band) : `bulletList` avec id `for_whom` ou `proofs`, `modules`, `booking`, `finalCta`.
+
+---
+
+## Pattern service co-brandé / formation-action
+
+Référence : `formation-communication-ia`.
+
+Utiliser ce pattern quand la page décrit un service vivant, co-animé ou sur projet, plutôt qu’un produit standard. L’objectif est de rester **déclaratif** sans créer de route Astro dédiée.
+
+### Frontmatter SEO et listing
+
+Le frontmatter garde un `title` court pour les cartes et l’UI, puis peut fournir des métadonnées de partage plus explicites :
+
+```yaml
+title: Communication IA
+meta_title: Formation-action Communication & IA | Jérémie Alcaraz
+meta_description: Un parcours concret pour intégrer l’IA dans vos tâches de communication, d’organisation et d’administration, avec un accompagnement humain et prudent.
+seoImage: '/covers/shop/soft-offers/formation-communication-ia-og.jpg'
+description: Une formation-action pour intégrer l’IA dans vos tâches de communication, d’organisation et d’administration, sans perdre la main.
+cover: '/covers/shop/soft-offers/formation-automatisation-douce.webp'
+ctaLabel: Discuter du projet
+ctaUrl: https://cal.com/jeremiealcaraz/rdv-decouverte-communication-ia
+```
+
+Conventions :
+
+- `title` reste court : il sert au listing, aux filtres et au rendu client.
+- `meta_title`, `meta_description` et `seoImage` sont optionnels, mais recommandés pour les pages service publiées.
+- `seoImage` peut être différent de `cover` : `cover` sert au shop, `seoImage` au partage social 1200×630.
+- La description SEO doit rester crédible et non surprometteuse.
+
+### Duo d’intervenants
+
+Utiliser `duoInstructors` quand l’offre est co-animée :
+
+```ts
+{
+  id: 'instructors_main',
+  type: 'duoInstructors',
+  content: {
+    title: 'Deux regards complémentaires',
+    intro: 'Un accompagnement à deux voix.',
+    members: [
+      {
+        name: 'Richard Préau',
+        role: 'Communication & stratégie éditoriale',
+        affiliation: 'Ulysse le chat',
+        affiliationLink: { label: 'ulysselechat.fr', href: 'https://ulysselechat.fr/' },
+        photo: '/images/shop/instructors/richard-preau.jpg',
+        photoWebp: '/images/shop/instructors/richard-preau.webp',
+        photoAlt: 'Portrait de Richard Préau',
+        description: 'Ce qu’il apporte au parcours.',
+        focus: ['Communication', 'Positionnement', 'Usage terrain'],
+        socialLinks: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/…', icon: 'linkedin' }],
+      },
+      // second membre
+    ],
+  },
+}
+```
+
+Contraintes :
+
+- exactement 2 membres ;
+- `focus` entre 1 et 4 entrées ;
+- photos optimisées sous `public/images/shop/instructors/` si elles sont utilisées ;
+- liens externes complets et accessibles.
+
+### Parcours long : `modules.display = "stepper"`
+
+Pour un parcours de formation-action en plusieurs étapes, préférer :
+
+```ts
+{
+  id: 'training_journey',
+  type: 'modules',
+  content: {
+    title: 'Le parcours en 8 étapes',
+    display: 'stepper',
+    items: [
+      { title: 'Cadrer les usages', description: 'Identifier les situations utiles avant les outils.' },
+      // …
+    ],
+  },
+}
+```
+
+`stepper` évite une grille dense de cartes et donne un rythme plus pédagogique sur mobile comme desktop.
+
+### Tarif / financement prudent : `bulletList.display = "pricing"`
+
+Pour une offre sur devis ou avec un prix de départ :
+
+```ts
+{
+  id: 'pricing_main',
+  type: 'bulletList',
+  content: {
+    title: 'Format et tarif',
+    display: 'pricing',
+    priceLabel: 'À partir de 3000 €',
+    priceSubtext: 'pour 3 mois d’accompagnement',
+    items: [
+      'Programme ajusté après un échange de cadrage.',
+      'Financement OPCO ou CPF étudiable au cas par cas selon éligibilité.',
+    ],
+    note: 'Le devis final dépend du format retenu.',
+  },
+}
+```
+
+Règle éditoriale : rester prudent. Éviter les promesses de financement garanties ; préférer “peut être étudié”, “au cas par cas”, “selon votre situation / éligibilité”.
+
+### Booking : `calendarCtb`
+
+Pour les services nécessitant un rendez-vous découverte, utiliser `calendarCtb` plutôt qu’une section `booking` classique :
+
+```ts
+{
+  id: 'calendar_ctb_main',
+  type: 'calendarCtb',
+  content: {
+    title: 'On regarde si ce parcours est adapté ?',
+    description: 'Un échange court pour comprendre votre contexte.',
+    calLink: 'jeremiealcaraz/rdv-decouverte-communication-ia',
+    calNamespace: 'rdv-decouverte-communication-ia',
+    embedTitle: 'Prendre rendez-vous',
+    embedMinHeight: 620,
+    ctaFallback: {
+      label: 'Ouvrir le calendrier',
+      action: 'url',
+      href: 'https://cal.com/jeremiealcaraz/rdv-decouverte-communication-ia',
+    },
+  },
+}
+```
+
+Le schéma impose un chemin de réservation valide dès qu’un CTA `booking` existe : `calendarCtb.content.calLink`, `calEmbedUrl` ou `ctaFallback`.
+
+### Limites du pattern
+
+- Ne pas créer de route custom tant que les sections déclaratives couvrent le besoin.
+- Ne pas hardcoder un wording propre à une offre dans les composants UI partagés.
+- Ne pas multiplier les cartes si un `stepper`, une checklist ou un bloc pricing suffit.
+- Pour un nouveau type de section, mettre à jour `productPageConfig.ts`, `DeclarativeProductDetailPage.tsx` et le registre des composants shop si un composant UI est créé/modifié.
 
 ---
 
@@ -119,6 +277,7 @@ Sections avec fond teinté automatique (bleed band) : `bulletList` avec id `for_
 
 - **Formation** : `pages/formation-automatisation-douce.page.ts`
 - **Coaching** : `pages/coaching-numerique.page.ts`
+- **Formation-action co-brandée** : `pages/formation-communication-ia.page.ts`
 
 ---
 
