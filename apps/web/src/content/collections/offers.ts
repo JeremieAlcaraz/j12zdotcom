@@ -12,6 +12,9 @@ export const offerCollection = defineCollection({
         t => t.trim().split(/\s+/).length <= 3,
         'Offer title must be ≤ 3 words.'
       ),
+    meta_title: z.string().optional(),
+    meta_description: z.string().optional(),
+    seoImage: z.string().optional(),
     description: z.string(),
     // Legacy — encore requis pour les pages shop jusqu'à T18
     type: z.enum(['product', 'service']),
