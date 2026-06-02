@@ -1,5 +1,8 @@
 ---
 title: Communication IA
+meta_title: Formation-action Communication & IA | Jérémie Alcaraz
+meta_description: Un parcours concret pour intégrer l’IA dans vos tâches de communication, d’organisation et d’administration, avec un accompagnement humain et prudent.
+seoImage: '/covers/shop/soft-offers/formation-communication-ia-og.jpg'
 description: Une formation-action pour intégrer l’IA dans vos tâches de communication, d’organisation et d’administration, sans perdre la main.
 type: service
 price: 3000

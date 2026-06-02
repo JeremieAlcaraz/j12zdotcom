@@ -35,7 +35,14 @@ if (!current) {
 }
 ---
 
-<BaseLayout title={current.title} description={current.description} image={current.cover} contentType="article" contentWidth="full">
+<BaseLayout
+  title={current.title}
+  meta_title={current.metaTitle}
+  description={current.metaDescription ?? current.description}
+  image={current.seoImage ?? current.cover}
+  contentType="article"
+  contentWidth="full"
+>
   <section class="shop-pastel-page">
     <AppShell>
       <ShopExperience client:load products={products} initialSlug={slug} />

@@ -6,6 +6,9 @@ export type ShopProduct = {
   type: ShopProductType
   offerType?: string
   title: string
+  metaTitle?: string
+  metaDescription?: string
+  seoImage?: string
   subtitle: string
   description: string
   price: string
