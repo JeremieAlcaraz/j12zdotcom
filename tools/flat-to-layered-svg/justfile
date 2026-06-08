@@ -6,6 +6,8 @@ python := venv + "/bin/python"
 pip := venv + "/bin/pip"
 svg := "output/badge-ticket-clean-layered.svg"
 svg_optimized := "output/badge-ticket-clean-layered.optimized.svg"
+reactions_src := "input/reactions-emoji-todoux.png"
+reactions_out := "output/reactions-todoux"
 
 # Affiche les commandes disponibles
 help:
@@ -42,6 +44,11 @@ optimize:
 png: generate
     if ! command -v inkscape >/dev/null; then echo "inkscape introuvable. Installer avec: brew install inkscape" >&2; exit 1; fi
     inkscape {{svg}} --export-type=png --export-filename=output/badge-ticket-clean-layered.png
+
+# Exporte les 5 réactions Todoux en JPEG, WebP et SVG, avec et sans background
+reactions:
+    if [ ! -x {{python}} ]; then echo "Run: just setup" >&2; exit 1; fi
+    {{python}} scripts/export_todoux_reactions.py --src {{reactions_src}} --out-dir {{reactions_out}}
 
 # Affiche le brief agent principal
 agent-brief:
