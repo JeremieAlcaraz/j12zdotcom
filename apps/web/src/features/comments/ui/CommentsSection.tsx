@@ -82,6 +82,25 @@ function getEmptyNode(variant: CommentsSectionVariant, message: string) {
   )
 }
 
+function getSuccessNode(variant: CommentsSectionVariant, message: string) {
+  if (variant === 'event') {
+    return (
+      <p
+        className="mb-4 rounded-xl border px-3 py-2 text-sm"
+        style={{ borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}
+      >
+        {message}
+      </p>
+    )
+  }
+
+  return (
+    <p className="mb-4 rounded-xl border border-success/30 bg-success/10 px-3 py-2 text-sm text-success-content">
+      {message}
+    </p>
+  )
+}
+
 function getLoadMoreStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
   if (variant !== 'event') return undefined
   return { borderColor: 'var(--card-border)', color: 'var(--card-text)' }
@@ -200,6 +219,7 @@ export default function CommentsSection({
   const [captchaResetSignal, setCaptchaResetSignal] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [submitMessage, setSubmitMessage] = useState<string | null>(null)
+  const [replySubmitMessage, setReplySubmitMessage] = useState<string | null>(null)
 
   const captchaConfig = usePublicCaptchaConfig()
   const turnstileSiteKey = captchaConfig.enabled ? captchaConfig.siteKey : undefined
@@ -280,6 +300,7 @@ export default function CommentsSection({
   }, [])
 
   const refreshAfterReply = useCallback(async () => {
+    setReplySubmitMessage('Réponse envoyée ✅ Elle est en attente de modération.')
     await fetchComments()
   }, [fetchComments])
 
@@ -301,6 +322,7 @@ export default function CommentsSection({
 
     setSubmitting(true)
     setSubmitMessage(null)
+    setReplySubmitMessage(null)
 
     try {
       const res = await fetch(`${COMMENTS_API_BASE}/comments`, {
@@ -415,6 +437,8 @@ export default function CommentsSection({
         <h2 className={getTitleClassName(variant)}>Commentaires ({comments.length})</h2>
       )}
 
+      {replySubmitMessage && getSuccessNode(variant, replySubmitMessage)}
+
       <div className={getListWrapperClassName(variant)}>
         {loading && getLoadingNode(variant)}
 
@@ -434,6 +458,8 @@ export default function CommentsSection({
                 targetType={targetType}
                 targetRef={targetRef}
                 redirectTo={redirectTo}
+                captchaEnabled={captchaConfig.enabled}
+                turnstileSiteKey={turnstileSiteKey}
                 onReplySubmitted={refreshAfterReply}
               />
             ))}

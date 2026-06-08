@@ -4,7 +4,6 @@ import { MessageSquare, X } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { AuthRequiredAction } from '@features/auth'
-import { usePublicCaptchaConfig } from '@shared/captcha/usePublicCaptchaConfig'
 import TurnstileField from '@shared/ui/turnstile/TurnstileField'
 
 import type { CommentTargetType, CommentsSectionVariant } from '../model/types'
@@ -17,6 +16,8 @@ type ReplyComposerProps = {
   targetRef: string
   variant: CommentsSectionVariant
   redirectTo: string
+  captchaEnabled: boolean
+  turnstileSiteKey?: string
   onSubmitted: () => Promise<void> | void
 }
 
@@ -53,12 +54,24 @@ function getMessageStyle(variant: CommentsSectionVariant): CSSProperties | undef
   return { borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }
 }
 
+function getSubmitButtonClassName(variant: CommentsSectionVariant) {
+  if (variant === 'event') return 'btn btn-sm'
+  return 'btn btn-primary btn-sm'
+}
+
+function getSubmitButtonStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
+  if (variant !== 'event') return undefined
+  return { backgroundColor: 'var(--event-join-btn-bg)', color: 'var(--event-join-btn-text)' }
+}
+
 export default function ReplyComposer({
   parentId,
   targetType,
   targetRef,
   variant,
   redirectTo,
+  captchaEnabled,
+  turnstileSiteKey,
   onSubmitted,
 }: ReplyComposerProps) {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
@@ -69,17 +82,14 @@ export default function ReplyComposer({
   const [submitting, setSubmitting] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
 
-  const captchaConfig = usePublicCaptchaConfig()
-  const turnstileSiteKey = captchaConfig.enabled ? captchaConfig.siteKey : undefined
-
   useEffect(() => {
     if (!isOpen) return
     window.setTimeout(() => textareaRef.current?.focus(), 80)
   }, [isOpen])
 
   useEffect(() => {
-    if (!captchaConfig.enabled) setCaptchaToken(null)
-  }, [captchaConfig.enabled])
+    if (!captchaEnabled) setCaptchaToken(null)
+  }, [captchaEnabled])
 
   const submitReply = useCallback(async () => {
     if (submitting) return
@@ -90,7 +100,7 @@ export default function ReplyComposer({
       return
     }
 
-    if (captchaConfig.enabled && !captchaToken) {
+    if (captchaEnabled && !captchaToken) {
       const msg = 'Valide le captcha avant d’envoyer ta réponse.'
       setMessage(msg)
       toast.error(msg)
@@ -112,7 +122,7 @@ export default function ReplyComposer({
           targetRef,
           parentId,
           content: trimmed,
-          captchaToken: captchaConfig.enabled ? captchaToken || undefined : undefined,
+          captchaToken: captchaEnabled ? captchaToken || undefined : undefined,
         }),
       })
       const body = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string }
@@ -152,14 +162,14 @@ export default function ReplyComposer({
       setCaptchaToken(null)
       setCaptchaResetSignal(value => value + 1)
       setIsOpen(false)
-      setMessage('Réponse envoyée ✅ Elle est en attente de modération.')
+      setMessage(null)
       await onSubmitted()
     } catch {
       setMessage('Erreur réseau pendant l’envoi de la réponse.')
     } finally {
       setSubmitting(false)
     }
-  }, [captchaConfig.enabled, captchaToken, content, onSubmitted, parentId, submitting, targetRef, targetType])
+  }, [captchaEnabled, captchaToken, content, onSubmitted, parentId, submitting, targetRef, targetType])
 
   return (
     <div className="mt-3">
@@ -217,7 +227,7 @@ export default function ReplyComposer({
             className="textarea textarea-bordered min-h-24 w-full rounded-2xl bg-base-100/70"
           />
 
-          {captchaConfig.enabled && (
+          {captchaEnabled && (
             <TurnstileField
               className="mt-3"
               siteKey={turnstileSiteKey}
@@ -247,7 +257,8 @@ export default function ReplyComposer({
               {({ isPending, onClick }) => (
                 <button
                   type="button"
-                  className="btn btn-primary btn-sm"
+                  className={getSubmitButtonClassName(variant)}
+                  style={getSubmitButtonStyle(variant)}
                   disabled={isPending || submitting || content.trim().length < 3}
                   onClick={event => void onClick(event)}
                 >

@@ -13,6 +13,8 @@ type CommentCardProps = {
   targetType: CommentTargetType
   targetRef: string
   redirectTo: string
+  captchaEnabled: boolean
+  turnstileSiteKey?: string
   onReplySubmitted: () => Promise<void> | void
   isReply?: boolean
 }
@@ -65,6 +67,8 @@ export default function CommentCard({
   targetType,
   targetRef,
   redirectTo,
+  captchaEnabled,
+  turnstileSiteKey,
   onReplySubmitted,
   isReply = false,
 }: CommentCardProps) {
@@ -97,6 +101,8 @@ export default function CommentCard({
           targetRef={targetRef}
           variant={variant}
           redirectTo={redirectTo}
+          captchaEnabled={captchaEnabled}
+          turnstileSiteKey={turnstileSiteKey}
           onSubmitted={onReplySubmitted}
         />
       )}
@@ -117,6 +123,8 @@ export default function CommentCard({
                 targetType={targetType}
                 targetRef={targetRef}
                 redirectTo={redirectTo}
+                captchaEnabled={captchaEnabled}
+                turnstileSiteKey={turnstileSiteKey}
                 onReplySubmitted={onReplySubmitted}
                 isReply
               />
