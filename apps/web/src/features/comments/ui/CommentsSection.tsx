@@ -4,7 +4,8 @@ import { toast } from 'sonner'
 
 import { usePublicCaptchaConfig } from '@shared/captcha/usePublicCaptchaConfig'
 
-import type { CommentsApiResponse, CommentTargetType, CommentsSectionVariant, PublicComment } from '../model/types'
+import type { CommentReactionEmoji } from '../model/reactions'
+import type { CommentReactionSummary, CommentsApiResponse, CommentTargetType, CommentsSectionVariant, PublicComment } from '../model/types'
 import CommentCard from './CommentCard'
 import CommentComposer from './CommentComposer'
 
@@ -86,6 +87,67 @@ function getLoadMoreStyle(variant: CommentsSectionVariant): CSSProperties | unde
   return { borderColor: 'var(--card-border)', color: 'var(--card-text)' }
 }
 
+function applyReactionToggle(
+  reactions: CommentReactionSummary[] | undefined,
+  emoji: CommentReactionEmoji
+): CommentReactionSummary[] {
+  const current = reactions ?? []
+  const existing = current.find(reaction => reaction.emoji === emoji)
+
+  if (!existing) {
+    return [...current, { emoji, count: 1, viewerReacted: true }]
+  }
+
+  const nextCount = existing.viewerReacted ? existing.count - 1 : existing.count + 1
+  const updated = current
+    .map(reaction => reaction.emoji === emoji
+      ? { ...reaction, count: nextCount, viewerReacted: !reaction.viewerReacted }
+      : reaction)
+    .filter(reaction => reaction.count > 0)
+
+  return updated
+}
+
+function replaceCommentReactions(
+  comments: PublicComment[],
+  commentId: string,
+  reactions: CommentReactionSummary[]
+): PublicComment[] {
+  return comments.map(comment => {
+    if (comment.id === commentId) return { ...comment, reactions }
+
+    if (comment.replies?.length) {
+      return {
+        ...comment,
+        replies: replaceCommentReactions(comment.replies, commentId, reactions),
+      }
+    }
+
+    return comment
+  })
+}
+
+function optimisticallyToggleCommentReaction(
+  comments: PublicComment[],
+  commentId: string,
+  emoji: CommentReactionEmoji
+): PublicComment[] {
+  return comments.map(comment => {
+    if (comment.id === commentId) {
+      return { ...comment, reactions: applyReactionToggle(comment.reactions, emoji) }
+    }
+
+    if (comment.replies?.length) {
+      return {
+        ...comment,
+        replies: optimisticallyToggleCommentReaction(comment.replies, commentId, emoji),
+      }
+    }
+
+    return comment
+  })
+}
+
 export type CommentsSectionProps = {
   targetType: CommentTargetType
   targetRef: string
@@ -148,6 +210,40 @@ export default function CommentsSection({
       setLoading(false)
     }
   }, [targetRef, targetType])
+
+  const toggleReaction = useCallback(async (commentId: string, emoji: CommentReactionEmoji) => {
+    const previousComments = comments
+    setComments(current => optimisticallyToggleCommentReaction(current, commentId, emoji))
+
+    try {
+      const res = await fetch(`${COMMENTS_API_BASE}/comments/${encodeURIComponent(commentId)}/reactions`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ emoji }),
+      })
+      const body = (await res.json().catch(() => ({}))) as {
+        success?: boolean
+        data?: { reactions?: CommentReactionSummary[] }
+        error?: string
+      }
+
+      if (!res.ok || !body.success) {
+        setComments(previousComments)
+        toast.error(body.error ?? 'Impossible de mettre à jour la réaction.')
+        return
+      }
+
+      if (body.data?.reactions) {
+        setComments(current => replaceCommentReactions(current, commentId, body.data?.reactions ?? []))
+      }
+    } catch {
+      setComments(previousComments)
+      toast.error('Erreur réseau pendant la réaction.')
+    }
+  }, [comments])
 
   const submitComment = useCallback(async () => {
     if (submitting) return
@@ -291,7 +387,13 @@ export default function CommentsSection({
         {!loading && !error && comments.length > 0 && (
           <ul className="space-y-3">
             {comments.slice(0, displayCount).map(comment => (
-              <CommentCard key={comment.id} comment={comment} variant={variant} formatDate={formatDate} />
+              <CommentCard
+                key={comment.id}
+                comment={comment}
+                variant={variant}
+                formatDate={formatDate}
+                onReact={toggleReaction}
+              />
             ))}
           </ul>
         )}

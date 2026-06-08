@@ -1,11 +1,14 @@
 import type { CSSProperties } from 'react'
 
+import type { CommentReactionEmoji } from '../model/reactions'
 import type { CommentsSectionVariant, PublicComment } from '../model/types'
+import ReactionBar from './ReactionBar'
 
 type CommentCardProps = {
   comment: PublicComment
   variant: CommentsSectionVariant
   formatDate: (value: string) => string
+  onReact: (commentId: string, emoji: CommentReactionEmoji) => Promise<void> | void
 }
 
 function getCardClassName(variant: CommentsSectionVariant) {
@@ -38,7 +41,7 @@ function getDateStyle(variant: CommentsSectionVariant): CSSProperties | undefine
   return { color: 'var(--card-text-muted)' }
 }
 
-export default function CommentCard({ comment, variant, formatDate }: CommentCardProps) {
+export default function CommentCard({ comment, variant, formatDate, onReact }: CommentCardProps) {
   return (
     <li className={getCardClassName(variant)} style={getCardStyle(variant)}>
       <div className="mb-3 flex items-center gap-3">
@@ -53,6 +56,11 @@ export default function CommentCard({ comment, variant, formatDate }: CommentCar
       <p className={getDateClassName(variant)} style={getDateStyle(variant)}>
         Publié le {formatDate(comment.createdAt)}
       </p>
+      <ReactionBar
+        variant={variant}
+        reactions={comment.reactions ?? []}
+        onReact={emoji => onReact(comment.id, emoji)}
+      />
     </li>
   )
 }

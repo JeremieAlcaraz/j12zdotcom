@@ -1,9 +1,11 @@
+import type { CommentReactionEmoji } from './reactions'
+
 export type CommentTargetType = 'blog' | 'event'
 
 export type CommentStatus = 'pending' | 'approved' | 'rejected'
 
 export type CommentReactionSummary = {
-  emoji: string
+  emoji: CommentReactionEmoji
   count: number
   viewerReacted: boolean
 }
