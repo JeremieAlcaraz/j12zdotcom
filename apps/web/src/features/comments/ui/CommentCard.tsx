@@ -1,19 +1,25 @@
 import type { CSSProperties } from 'react'
 
 import type { CommentReactionEmoji } from '../model/reactions'
-import type { CommentsSectionVariant, PublicComment } from '../model/types'
+import type { CommentTargetType, CommentsSectionVariant, PublicComment } from '../model/types'
 import ReactionBar from './ReactionBar'
+import ReplyComposer from './ReplyComposer'
 
 type CommentCardProps = {
   comment: PublicComment
   variant: CommentsSectionVariant
   formatDate: (value: string) => string
   onReact: (commentId: string, emoji: CommentReactionEmoji) => Promise<void> | void
+  targetType: CommentTargetType
+  targetRef: string
+  redirectTo: string
+  onReplySubmitted: () => Promise<void> | void
+  isReply?: boolean
 }
 
-function getCardClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'rounded-2xl border p-4'
-  return 'rounded-2xl border border-base-300 bg-base-200/30 p-4'
+function getCardClassName(variant: CommentsSectionVariant, isReply: boolean) {
+  if (variant === 'event') return isReply ? 'rounded-2xl border p-3' : 'rounded-2xl border p-4'
+  return isReply ? 'rounded-2xl border border-base-300 bg-base-100/60 p-3' : 'rounded-2xl border border-base-300 bg-base-200/30 p-4'
 }
 
 function getCardStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
@@ -41,9 +47,31 @@ function getDateStyle(variant: CommentsSectionVariant): CSSProperties | undefine
   return { color: 'var(--card-text-muted)' }
 }
 
-export default function CommentCard({ comment, variant, formatDate, onReact }: CommentCardProps) {
+function getRepliesWrapperClassName(variant: CommentsSectionVariant) {
+  if (variant === 'event') return 'mt-4 space-y-3 border-l pl-4'
+  return 'mt-4 space-y-3 border-l border-base-300 pl-4'
+}
+
+function getRepliesWrapperStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
+  if (variant !== 'event') return undefined
+  return { borderColor: 'var(--card-border)' }
+}
+
+export default function CommentCard({
+  comment,
+  variant,
+  formatDate,
+  onReact,
+  targetType,
+  targetRef,
+  redirectTo,
+  onReplySubmitted,
+  isReply = false,
+}: CommentCardProps) {
+  const replies = isReply ? [] : (comment.replies ?? [])
+
   return (
-    <li className={getCardClassName(variant)} style={getCardStyle(variant)}>
+    <li className={getCardClassName(variant, isReply)} style={getCardStyle(variant)}>
       <div className="mb-3 flex items-center gap-3">
         <img
           src={comment.authorAvatar ?? '/cat-public-avatar.jpeg'}
@@ -61,6 +89,41 @@ export default function CommentCard({ comment, variant, formatDate, onReact }: C
         reactions={comment.reactions ?? []}
         onReact={emoji => onReact(comment.id, emoji)}
       />
+
+      {!isReply && (
+        <ReplyComposer
+          parentId={comment.id}
+          targetType={targetType}
+          targetRef={targetRef}
+          variant={variant}
+          redirectTo={redirectTo}
+          onSubmitted={onReplySubmitted}
+        />
+      )}
+
+      {replies.length > 0 && (
+        <div className={getRepliesWrapperClassName(variant)} style={getRepliesWrapperStyle(variant)}>
+          <p className="text-xs font-semibold uppercase tracking-wide text-base-content/50">
+            {replies.length} {replies.length > 1 ? 'réponses' : 'réponse'}
+          </p>
+          <ul className="space-y-3">
+            {replies.map(reply => (
+              <CommentCard
+                key={reply.id}
+                comment={reply}
+                variant={variant}
+                formatDate={formatDate}
+                onReact={onReact}
+                targetType={targetType}
+                targetRef={targetRef}
+                redirectTo={redirectTo}
+                onReplySubmitted={onReplySubmitted}
+                isReply
+              />
+            ))}
+          </ul>
+        </div>
+      )}
     </li>
   )
 }

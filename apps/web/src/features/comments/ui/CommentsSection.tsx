@@ -279,6 +279,10 @@ export default function CommentsSection({
     }
   }, [])
 
+  const refreshAfterReply = useCallback(async () => {
+    await fetchComments()
+  }, [fetchComments])
+
   const submitComment = useCallback(async () => {
     if (submitting) return
 
@@ -427,6 +431,10 @@ export default function CommentsSection({
                 variant={variant}
                 formatDate={formatDate}
                 onReact={toggleReaction}
+                targetType={targetType}
+                targetRef={targetRef}
+                redirectTo={redirectTo}
+                onReplySubmitted={refreshAfterReply}
               />
             ))}
           </ul>

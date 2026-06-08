@@ -1,6 +1,7 @@
 export { default as CommentsSection } from './ui/CommentsSection'
 export { default as ReactionBar } from './ui/ReactionBar'
 export { default as ReactionPill } from './ui/ReactionPill'
+export { default as ReplyComposer } from './ui/ReplyComposer'
 export { COMMENT_REACTION_EMOJIS, isCommentReactionEmoji } from './model/reactions'
 export type { CommentsSectionProps } from './ui/CommentsSection'
 export type { CommentReactionEmoji } from './model/reactions'
