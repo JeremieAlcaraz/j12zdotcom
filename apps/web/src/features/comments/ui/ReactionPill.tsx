@@ -32,10 +32,10 @@ function getTriggerStyle(variant: CommentsSectionVariant): CSSProperties | undef
 
 function getPickerClassName(variant: CommentsSectionVariant) {
   if (variant === 'event') {
-    return 'flex origin-bottom items-center gap-1 rounded-full border p-1.5 shadow-xl backdrop-blur-md'
+    return 'flex origin-top items-center gap-1 rounded-full border p-1.5 shadow-xl backdrop-blur-md'
   }
 
-  return 'flex origin-bottom items-center gap-1 rounded-full border border-base-300 bg-base-100/95 p-1.5 shadow-xl backdrop-blur-md'
+  return 'flex origin-top items-center gap-1 rounded-full border border-base-300 bg-base-100/95 p-1.5 shadow-xl backdrop-blur-md'
 }
 
 function getPickerStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
@@ -119,11 +119,11 @@ export default function ReactionPill({ variant, onReact, className = '' }: React
 
       <AnimatePresence>
         {isOpen && (
-          <div className="absolute bottom-full left-1/2 z-50 mb-2 -translate-x-1/2">
+          <div className="absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2">
             <motion.div
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 15, scale: 0.8, filter: 'blur(4px)' }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.8, filter: 'blur(4px)' }}
               animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.9, filter: 'blur(2px)' }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.9, filter: 'blur(2px)' }}
               transition={shouldReduceMotion ? { duration: 0.12 } : { type: 'spring', bounce: 0.5, duration: 0.5 }}
               className={getPickerClassName(variant)}
               style={getPickerStyle(variant)}
@@ -145,14 +145,11 @@ export default function ReactionPill({ variant, onReact, className = '' }: React
                       initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
                       animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
                       transition={shouldReduceMotion ? { duration: 0.1 } : { delay: index * 0.03, type: 'spring', bounce: 0.6 }}
-                      whileHover={shouldReduceMotion ? undefined : { scale: 1.35, originY: 0.8 }}
+                      whileHover={shouldReduceMotion ? undefined : { scale: 1.35, originY: 0.2 }}
                       whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
                       className={getEmojiButtonClassName(variant)}
                       aria-label={`Réagir avec ${emoji}`}
-                      onClick={event => {
-                        event.preventDefault()
-                        void onClick(event)
-                      }}
+                      onClick={event => void onClick(event)}
                     >
                       {emoji}
                     </motion.button>

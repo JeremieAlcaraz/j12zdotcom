@@ -108,6 +108,22 @@ function applyReactionToggle(
   return updated
 }
 
+function findCommentReactions(
+  comments: PublicComment[],
+  commentId: string
+): CommentReactionSummary[] | undefined {
+  for (const comment of comments) {
+    if (comment.id === commentId) return comment.reactions ?? []
+
+    if (comment.replies?.length) {
+      const reactions = findCommentReactions(comment.replies, commentId)
+      if (reactions) return reactions
+    }
+  }
+
+  return undefined
+}
+
 function replaceCommentReactions(
   comments: PublicComment[],
   commentId: string,
@@ -173,6 +189,7 @@ export default function CommentsSection({
   }, [])
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
+  const reactionMutationSeqRef = useRef<Map<string, number>>(new Map())
 
   const [comments, setComments] = useState<PublicComment[]>([])
   const [displayCount, setDisplayCount] = useState(5)
@@ -212,8 +229,23 @@ export default function CommentsSection({
   }, [targetRef, targetType])
 
   const toggleReaction = useCallback(async (commentId: string, emoji: CommentReactionEmoji) => {
-    const previousComments = comments
-    setComments(current => optimisticallyToggleCommentReaction(current, commentId, emoji))
+    const nextMutationSeq = (reactionMutationSeqRef.current.get(commentId) ?? 0) + 1
+    reactionMutationSeqRef.current.set(commentId, nextMutationSeq)
+
+    let previousReactions: CommentReactionSummary[] | undefined
+    setComments(current => {
+      previousReactions = findCommentReactions(current, commentId)?.map(reaction => ({ ...reaction }))
+      return optimisticallyToggleCommentReaction(current, commentId, emoji)
+    })
+
+    const isLatestMutation = () => reactionMutationSeqRef.current.get(commentId) === nextMutationSeq
+    const clearLatestMutation = () => {
+      if (isLatestMutation()) reactionMutationSeqRef.current.delete(commentId)
+    }
+    const rollbackLatestMutation = () => {
+      if (!isLatestMutation() || !previousReactions) return
+      setComments(current => replaceCommentReactions(current, commentId, previousReactions ?? []))
+    }
 
     try {
       const res = await fetch(`${COMMENTS_API_BASE}/comments/${encodeURIComponent(commentId)}/reactions`, {
@@ -231,19 +263,21 @@ export default function CommentsSection({
       }
 
       if (!res.ok || !body.success) {
-        setComments(previousComments)
+        rollbackLatestMutation()
         toast.error(body.error ?? 'Impossible de mettre à jour la réaction.')
         return
       }
 
-      if (body.data?.reactions) {
+      if (body.data?.reactions && isLatestMutation()) {
         setComments(current => replaceCommentReactions(current, commentId, body.data?.reactions ?? []))
       }
     } catch {
-      setComments(previousComments)
+      rollbackLatestMutation()
       toast.error('Erreur réseau pendant la réaction.')
+    } finally {
+      clearLatestMutation()
     }
-  }, [comments])
+  }, [])
 
   const submitComment = useCallback(async () => {
     if (submitting) return
