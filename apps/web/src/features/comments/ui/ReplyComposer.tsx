@@ -109,6 +109,7 @@ export default function ReplyComposer({
 
     setSubmitting(true)
     setMessage(null)
+    let shouldResetSubmitting = true
 
     try {
       const res = await fetch(`${COMMENTS_API_BASE}/comments`, {
@@ -163,11 +164,13 @@ export default function ReplyComposer({
       setCaptchaResetSignal(value => value + 1)
       setIsOpen(false)
       setMessage(null)
-      await onSubmitted()
+      setSubmitting(false)
+      shouldResetSubmitting = false
+      void onSubmitted()
     } catch {
       setMessage('Erreur réseau pendant l’envoi de la réponse.')
     } finally {
-      setSubmitting(false)
+      if (shouldResetSubmitting) setSubmitting(false)
     }
   }, [captchaEnabled, captchaToken, content, onSubmitted, parentId, submitting, targetRef, targetType])
 
