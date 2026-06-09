@@ -14,24 +14,27 @@ type ReactionBarProps = {
 }
 
 function getBadgeClassName(reaction: CommentReactionSummary, variant: CommentsSectionVariant) {
-  const base = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors focus:outline-none focus:ring-2'
+  const base = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40'
 
   if (variant === 'event') {
     return reaction.viewerReacted
       ? `${base} bg-base-100/20`
-      : `${base} hover:bg-base-100/15`
+      : `${base} bg-base-100/5 hover:bg-base-100/15`
   }
 
   return reaction.viewerReacted
-    ? `${base} border-primary/20 bg-primary/10 text-primary hover:bg-primary/15 focus:ring-primary/30`
-    : `${base} border-base-300 bg-base-200/50 text-base-content/70 hover:bg-base-300/60 focus:ring-primary/30`
+    ? `${base} border-primary/50 bg-primary/15 text-primary hover:bg-primary/20`
+    : `${base} border-base-content/20 bg-base-100 text-base-content/80 hover:border-base-content/30 hover:bg-base-200/80`
 }
 
 function getBadgeStyle(reaction: CommentReactionSummary, variant: CommentsSectionVariant): CSSProperties | undefined {
   if (variant !== 'event') return undefined
   return {
+    backgroundColor: reaction.viewerReacted
+      ? 'color-mix(in srgb, var(--event-join-btn-bg) 16%, transparent)'
+      : 'color-mix(in srgb, var(--event-card-bg) 88%, var(--card-text) 12%)',
     borderColor: reaction.viewerReacted ? 'var(--event-join-btn-bg)' : 'var(--card-border)',
-    color: reaction.viewerReacted ? 'var(--event-join-btn-bg)' : 'var(--card-text-muted)',
+    color: reaction.viewerReacted ? 'var(--event-join-btn-bg)' : 'var(--card-text)',
   }
 }
 

@@ -16,17 +16,18 @@ type ReactionPillProps = {
 
 function getTriggerClassName(variant: CommentsSectionVariant) {
   if (variant === 'event') {
-    return 'inline-flex h-8 w-8 items-center justify-center rounded-full border text-sm transition-colors hover:bg-base-100/20 focus:outline-none focus:ring-2 focus:ring-offset-2'
+    return 'inline-flex h-8 w-8 items-center justify-center rounded-full border text-sm transition-colors hover:bg-base-100/20 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2'
   }
 
-  return 'inline-flex h-8 w-8 items-center justify-center rounded-full bg-base-200/70 text-base-content/60 transition-colors hover:bg-base-300/70 hover:text-base-content focus:outline-none focus:ring-2 focus:ring-primary/30'
+  return 'inline-flex h-8 w-8 items-center justify-center rounded-full border border-base-content/20 bg-base-100 text-base-content/75 transition-colors hover:border-base-content/30 hover:bg-base-200/80 hover:text-base-content focus:outline-none focus:ring-2 focus:ring-primary/40'
 }
 
 function getTriggerStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
   if (variant !== 'event') return undefined
   return {
+    backgroundColor: 'color-mix(in srgb, var(--event-card-bg) 88%, var(--card-text) 12%)',
     borderColor: 'var(--card-border)',
-    color: 'var(--card-text-muted)',
+    color: 'var(--card-text)',
   }
 }
 
@@ -35,7 +36,7 @@ function getPickerClassName(variant: CommentsSectionVariant) {
     return 'flex origin-top items-center gap-1 rounded-full border p-1.5 shadow-xl backdrop-blur-md'
   }
 
-  return 'flex origin-top items-center gap-1 rounded-full border border-base-300 bg-base-100/95 p-1.5 shadow-xl backdrop-blur-md'
+  return 'flex origin-top items-center gap-1 rounded-full border border-base-content/20 bg-base-100 p-1.5 shadow-xl backdrop-blur-md'
 }
 
 function getPickerStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
@@ -48,10 +49,10 @@ function getPickerStyle(variant: CommentsSectionVariant): CSSProperties | undefi
 
 function getEmojiButtonClassName(variant: CommentsSectionVariant) {
   if (variant === 'event') {
-    return 'rounded-full px-1.5 py-0.5 text-2xl leading-none transition-colors hover:bg-base-100/20 focus:outline-none focus:ring-2 focus:ring-offset-2'
+    return 'rounded-full px-1.5 py-0.5 text-2xl leading-none transition-colors hover:bg-base-100/20 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2'
   }
 
-  return 'rounded-full px-1.5 py-0.5 text-2xl leading-none transition-colors hover:bg-base-200 focus:outline-none focus:ring-2 focus:ring-primary/30'
+  return 'rounded-full px-1.5 py-0.5 text-2xl leading-none transition-colors hover:bg-base-200 focus:outline-none focus:ring-2 focus:ring-primary/40'
 }
 
 export default function ReactionPill({ variant, onReact, className = '' }: ReactionPillProps) {
