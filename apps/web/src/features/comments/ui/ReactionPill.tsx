@@ -5,7 +5,7 @@ import { SmilePlus } from 'lucide-react'
 
 import { AuthRequiredAction } from '@features/auth'
 
-import { COMMENT_REACTION_EMOJIS, type CommentReactionEmoji } from '../model/reactions'
+import { COMMENT_REACTIONS, type CommentReactionEmoji } from '../model/reactions'
 import type { CommentsSectionVariant } from '../model/types'
 
 type ReactionPillProps = {
@@ -49,10 +49,10 @@ function getPickerStyle(variant: CommentsSectionVariant): CSSProperties | undefi
 
 function getEmojiButtonClassName(variant: CommentsSectionVariant) {
   if (variant === 'event') {
-    return 'rounded-full px-1.5 py-0.5 text-2xl leading-none transition-colors hover:bg-base-100/20 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2'
+    return 'rounded-full p-1 transition-colors hover:bg-base-100/20 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2'
   }
 
-  return 'rounded-full px-1.5 py-0.5 text-2xl leading-none transition-colors hover:bg-base-200 focus:outline-none focus:ring-2 focus:ring-primary/40'
+  return 'rounded-full p-1 transition-colors hover:bg-base-200 focus:outline-none focus:ring-2 focus:ring-primary/40'
 }
 
 export default function ReactionPill({ variant, onReact, className = '' }: ReactionPillProps) {
@@ -120,7 +120,7 @@ export default function ReactionPill({ variant, onReact, className = '' }: React
 
       <AnimatePresence>
         {isOpen && (
-          <div className="absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2">
+          <div className="absolute left-0 top-full z-50 mt-2">
             <motion.div
               initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.8, filter: 'blur(4px)' }}
               animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
@@ -129,13 +129,13 @@ export default function ReactionPill({ variant, onReact, className = '' }: React
               className={getPickerClassName(variant)}
               style={getPickerStyle(variant)}
             >
-              {COMMENT_REACTION_EMOJIS.map((emoji, index) => (
+              {COMMENT_REACTIONS.map((reaction, index) => (
                 <AuthRequiredAction
-                  key={emoji}
+                  key={reaction.id}
                   reason="comment_react"
                   onUnauthenticated="modal"
                   onAllowed={async () => {
-                    await onReact(emoji)
+                    await onReact(reaction.id)
                     close()
                   }}
                 >
@@ -149,10 +149,18 @@ export default function ReactionPill({ variant, onReact, className = '' }: React
                       whileHover={shouldReduceMotion ? undefined : { scale: 1.35, originY: 0.2 }}
                       whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
                       className={getEmojiButtonClassName(variant)}
-                      aria-label={`Réagir avec ${emoji}`}
+                      aria-label={`Réagir avec ${reaction.label}`}
+                      title={reaction.label}
                       onClick={event => void onClick(event)}
                     >
-                      {emoji}
+                      <img
+                        src={reaction.imageSrc}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-8 w-8 max-w-none object-contain"
+                        style={{ width: '2rem', height: '2rem', maxWidth: 'none' }}
+                        decoding="async"
+                      />
                     </motion.button>
                   )}
                 </AuthRequiredAction>

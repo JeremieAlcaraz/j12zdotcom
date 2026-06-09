@@ -105,7 +105,7 @@ export type {
   ToggleCommentReactionResult,
   CommentRepository,
 } from "./comment"
-export { COMMENT_REACTION_EMOJIS } from "./comment"
+export { COMMENT_REACTION_EMOJIS, COMMENT_REACTION_IDS } from "./comment"
 
 // Ticket domain
 export type { TicketWallet, CreateTicketWalletInput, TicketWalletRepository, ConsumeTicketSource, ConsumeTicketResult } from "./ticket"
