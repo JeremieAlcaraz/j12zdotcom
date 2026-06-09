@@ -92,13 +92,20 @@ export type { EventRegistration, CreateEventRegistrationInput, EventRegistration
 
 // Comment domain
 export type {
+  CommentReactionEmoji,
+  CommentReactionRecord,
+  CommentReactionSummary,
   CommentRecord,
+  CommentReplyRecord,
   CommentStatus,
   CommentTargetType,
   CreateCommentInput,
   ModerateCommentInput,
+  ToggleCommentReactionInput,
+  ToggleCommentReactionResult,
   CommentRepository,
 } from "./comment"
+export { COMMENT_REACTION_EMOJIS } from "./comment"
 
 // Ticket domain
 export type { TicketWallet, CreateTicketWalletInput, TicketWalletRepository, ConsumeTicketSource, ConsumeTicketResult } from "./ticket"

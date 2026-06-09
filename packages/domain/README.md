@@ -4,7 +4,7 @@
 
 ## Principe
 
-👉 ADR vocabulaire canonique (Content + kind): `_docs/ADR-CONTENT-VOCABULARY.md`
+👉 ADR vocabulaire canonique (Content + kind): `_docs/decisions/0002-content-vocabulary.md`
 
 Ce package contient le **cœur métier** de l'application :
 - Types du domaine (comment on **pense** les objets métier)

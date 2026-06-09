@@ -1,0 +1,61 @@
+set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
+
+project := "flat-to-layered-svg"
+venv := ".venv"
+python := venv + "/bin/python"
+pip := venv + "/bin/pip"
+svg := "output/badge-ticket-clean-layered.svg"
+svg_optimized := "output/badge-ticket-clean-layered.optimized.svg"
+reactions_src := "input/reactions-emoji-todoux.png"
+reactions_out := "output/reactions-todoux"
+
+# Affiche les commandes disponibles
+help:
+    just --list
+
+# Crée l'environnement Python local et installe les dépendances
+setup:
+    python3 -m venv {{venv}}
+    {{pip}} install --upgrade pip
+    {{pip}} install -r requirements.txt
+
+# Analyse l'image source et écrit output/raw-contours.json
+analyze:
+    if [ ! -x {{python}} ]; then echo "Run: just setup" >&2; exit 1; fi
+    {{python}} scripts/extract_color_contours.py
+
+# Génère le SVG propre, calqué et éditable
+generate:
+    python3 scripts/generate_clean_svg.py
+
+# Alias court pour générer puis ouvrir le SVG
+preview: generate open
+
+# Ouvre le SVG généré sur macOS
+open:
+    open {{svg}}
+
+# Optimise le SVG avec svgo en préservant au mieux les IDs
+optimize:
+    if ! command -v svgo >/dev/null; then echo "svgo introuvable. Installer avec: brew install svgo" >&2; exit 1; fi
+    svgo {{svg}} -o {{svg_optimized}}
+
+# Convertit le SVG en PNG de prévisualisation si Inkscape est disponible
+png: generate
+    if ! command -v inkscape >/dev/null; then echo "inkscape introuvable. Installer avec: brew install inkscape" >&2; exit 1; fi
+    inkscape {{svg}} --export-type=png --export-filename=output/badge-ticket-clean-layered.png
+
+# Exporte les 5 réactions Todoux en JPEG, WebP et SVG, avec et sans background
+reactions:
+    if [ ! -x {{python}} ]; then echo "Run: just setup" >&2; exit 1; fi
+    {{python}} scripts/export_todoux_reactions.py --src {{reactions_src}} --out-dir {{reactions_out}}
+
+# Affiche le brief agent principal
+agent-brief:
+    printf '%s\n' "Lire AGENTS.md, README.md, puis prompts/consolidate-vector-paths.md."
+    printf '%s\n' "Objectif: SVG propre, calques nommés, primitives plutôt que paths bruités."
+
+# Supprime les sorties générées en gardant le dossier output
+clean:
+    rm -f output/*.json output/*.svg output/*.png output/*.pbm
+    touch output/.gitkeep

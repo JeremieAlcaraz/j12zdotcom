@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+output/*.json
+output/*.svg
+!output/badge-ticket-clean-layered.svg
+output/*.png
+!output/.gitkeep
