@@ -11,5 +11,5 @@ export type {
   ToggleCommentReactionInput,
   ToggleCommentReactionResult,
 } from "./comment.types"
-export { COMMENT_REACTION_EMOJIS } from "./comment.types"
+export { COMMENT_REACTION_EMOJIS, COMMENT_REACTION_IDS } from "./comment.types"
 export type { CommentRepository } from "./comment.repo"

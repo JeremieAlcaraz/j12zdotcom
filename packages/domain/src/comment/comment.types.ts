@@ -4,9 +4,15 @@ export type CommentTargetType = "blog" | "event"
 
 export type CommentStatus = "pending" | "approved" | "rejected"
 
-export const COMMENT_REACTION_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🔥", "✨", "🙏", "👏", "🤔"] as const
+export const COMMENT_REACTION_IDS = ["like", "love", "haha", "wow", "support"] as const
 
-export type CommentReactionEmoji = (typeof COMMENT_REACTION_EMOJIS)[number]
+/**
+ * @deprecated Prefer COMMENT_REACTION_IDS. Kept as a compatibility alias for
+ * existing comment reaction code paths that still name the field `emoji`.
+ */
+export const COMMENT_REACTION_EMOJIS = COMMENT_REACTION_IDS
+
+export type CommentReactionEmoji = (typeof COMMENT_REACTION_IDS)[number]
 
 export type CommentReactionSummary = {
   emoji: CommentReactionEmoji

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import { AuthRequiredAction } from '@features/auth'
 
-import type { CommentReactionEmoji } from '../model/reactions'
+import { getCommentReactionMeta, type CommentReactionEmoji } from '../model/reactions'
 import type { CommentReactionSummary, CommentsSectionVariant } from '../model/types'
 import ReactionPill from './ReactionPill'
 
@@ -43,34 +43,47 @@ export default function ReactionBar({ reactions, variant, onReact }: ReactionBar
   return (
     <div className="mt-4 flex flex-wrap items-center gap-2">
       <AnimatePresence initial={false}>
-        {visibleReactions.map(reaction => (
-          <AuthRequiredAction
-            key={reaction.emoji}
-            reason="comment_react"
-            onUnauthenticated="modal"
-            onAllowed={() => onReact(reaction.emoji)}
-          >
-            {({ isPending, onClick }) => (
-              <motion.button
-                type="button"
-                disabled={isPending}
-                initial={shouldReduceMotion ? { opacity: 0 } : { scale: 0.5, opacity: 0 }}
-                animate={shouldReduceMotion ? { opacity: 1 } : { scale: 1, opacity: 1 }}
-                exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0.5, opacity: 0 }}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
-                transition={shouldReduceMotion ? { duration: 0.1 } : { type: 'spring', bounce: 0.5 }}
-                className={getBadgeClassName(reaction, variant)}
-                style={getBadgeStyle(reaction, variant)}
-                aria-pressed={reaction.viewerReacted}
-                aria-label={`${reaction.viewerReacted ? 'Retirer' : 'Ajouter'} la réaction ${reaction.emoji}`}
-                onClick={event => void onClick(event)}
-              >
-                <span className="text-base leading-none" aria-hidden="true">{reaction.emoji}</span>
-                <span>{reaction.count}</span>
-              </motion.button>
-            )}
-          </AuthRequiredAction>
-        ))}
+        {visibleReactions.map(reaction => {
+          const reactionMeta = getCommentReactionMeta(reaction.emoji)
+          if (!reactionMeta) return null
+
+          return (
+            <AuthRequiredAction
+              key={reaction.emoji}
+              reason="comment_react"
+              onUnauthenticated="modal"
+              onAllowed={() => onReact(reaction.emoji)}
+            >
+              {({ isPending, onClick }) => (
+                <motion.button
+                  type="button"
+                  disabled={isPending}
+                  initial={shouldReduceMotion ? { opacity: 0 } : { scale: 0.5, opacity: 0 }}
+                  animate={shouldReduceMotion ? { opacity: 1 } : { scale: 1, opacity: 1 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { scale: 0.5, opacity: 0 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+                  transition={shouldReduceMotion ? { duration: 0.1 } : { type: 'spring', bounce: 0.5 }}
+                  className={getBadgeClassName(reaction, variant)}
+                  style={getBadgeStyle(reaction, variant)}
+                  aria-pressed={reaction.viewerReacted}
+                  aria-label={`${reaction.viewerReacted ? 'Retirer' : 'Ajouter'} la réaction ${reactionMeta.label}`}
+                  title={reactionMeta.label}
+                  onClick={event => void onClick(event)}
+                >
+                  <img
+                    src={reactionMeta.imageSrc}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-5 w-5 max-w-none object-contain"
+                    style={{ width: '1.25rem', height: '1.25rem', maxWidth: 'none' }}
+                    decoding="async"
+                  />
+                  <span>{reaction.count}</span>
+                </motion.button>
+              )}
+            </AuthRequiredAction>
+          )
+        })}
       </AnimatePresence>
 
       <ReactionPill variant={variant} onReact={onReact} />
