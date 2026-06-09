@@ -25,7 +25,7 @@ function getTriggerClassName(variant: CommentsSectionVariant) {
 function getTriggerStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
   if (variant !== 'event') return undefined
   return {
-    backgroundColor: 'color-mix(in srgb, var(--event-card-bg) 88%, var(--card-text) 12%)',
+    backgroundColor: 'transparent',
     borderColor: 'var(--card-border)',
     color: 'var(--card-text)',
   }

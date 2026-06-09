@@ -17,9 +17,7 @@ function getBadgeClassName(reaction: CommentReactionSummary, variant: CommentsSe
   const base = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40'
 
   if (variant === 'event') {
-    return reaction.viewerReacted
-      ? `${base} bg-base-100/20`
-      : `${base} bg-base-100/5 hover:bg-base-100/15`
+    return `${base} hover:bg-base-100/15`
   }
 
   return reaction.viewerReacted
@@ -31,10 +29,10 @@ function getBadgeStyle(reaction: CommentReactionSummary, variant: CommentsSectio
   if (variant !== 'event') return undefined
   return {
     backgroundColor: reaction.viewerReacted
-      ? 'color-mix(in srgb, var(--event-join-btn-bg) 16%, transparent)'
-      : 'color-mix(in srgb, var(--event-card-bg) 88%, var(--card-text) 12%)',
-    borderColor: reaction.viewerReacted ? 'var(--event-join-btn-bg)' : 'var(--card-border)',
-    color: reaction.viewerReacted ? 'var(--event-join-btn-bg)' : 'var(--card-text)',
+      ? 'color-mix(in srgb, var(--event-join-btn-text) 10%, transparent)'
+      : 'transparent',
+    borderColor: reaction.viewerReacted ? 'var(--event-join-btn-text)' : 'var(--card-border)',
+    color: 'var(--card-text)',
   }
 }
 
