@@ -29,9 +29,9 @@ function getBadgeStyle(reaction: CommentReactionSummary, variant: CommentsSectio
   if (variant !== 'event') return undefined
   return {
     backgroundColor: reaction.viewerReacted
-      ? 'color-mix(in srgb, var(--event-join-btn-text) 10%, transparent)'
+      ? 'color-mix(in srgb, var(--card-text) 8%, transparent)'
       : 'transparent',
-    borderColor: reaction.viewerReacted ? 'var(--event-join-btn-text)' : 'var(--card-border)',
+    borderColor: reaction.viewerReacted ? 'var(--card-text)' : 'var(--card-border)',
     color: 'var(--card-text)',
   }
 }
