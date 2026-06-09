@@ -39,7 +39,7 @@ const MEET_STRICT_FAILURE = process.env.MEET_STRICT_FAILURE === 'true'
 type MeetApiResponse = {
   success: boolean
   data?: {
-    action?: 'created' | 'updated' | 'deleted' | 'skipped'
+    action?: 'created' | 'updated' | 'deleted' | 'skipped' | 'reused'
     meetingUrl?: string
     reason?: string
   }
@@ -542,6 +542,9 @@ try {
             if (action === 'updated') {
               meetUpdated++
               console.log(`  [meet:updated] ${record.id} -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)
+            } else if (action === 'reused') {
+              meetSkipped++
+              console.log(`  [meet:skipped] ${record.id} (reused_existing_meeting) -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)
             } else {
               meetCreated++
               console.log(`  [meet:created] ${record.id} -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)
