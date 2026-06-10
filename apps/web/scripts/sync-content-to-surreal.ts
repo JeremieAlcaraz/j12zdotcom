@@ -535,6 +535,7 @@ try {
             method: 'POST',
             syncSecret: CALENDAR_SYNC_SECRET!,
             timeoutMs: MEET_HTTP_TIMEOUT_MS,
+            payload: { mode: 'ensure' },
           })
 
           if (result.ok) {
