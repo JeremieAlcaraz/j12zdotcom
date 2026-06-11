@@ -1,6 +1,9 @@
 import { z } from "zod"
 
 import {
+  PUBLIC_PROFILE_BADGE_IDS,
+} from "./public-profile-badges"
+import {
   DEFAULT_PUBLIC_PROFILE_VISIBILITY,
   PUBLIC_PROFILE_NAME_MAX_LENGTH,
   PUBLIC_PROFILE_NAME_MIN_LENGTH,
@@ -75,7 +78,7 @@ export const PublicProfileVisibilitySchema = z.object({
 export const UpdatePublicProfileVisibilitySchema = z.object(publicProfileVisibilityShape).partial()
 
 export const PublicProfileBadgeSchema = z.object({
-  id: z.string().min(1),
+  id: z.enum(PUBLIC_PROFILE_BADGE_IDS),
   label: z.string().min(1).max(80),
   description: z.string().min(1).max(240),
   icon: z.string().min(1).optional(),

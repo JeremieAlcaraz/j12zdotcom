@@ -2,9 +2,16 @@ import { describe, expect, it } from "bun:test"
 
 import {
   CreatePublicUserProfileSchema,
+  PUBLIC_PROFILE_BADGE_CATALOG,
+  PUBLIC_PROFILE_BADGE_IDS,
+  PublicProfileBadgeSchema,
   PublicProfileNameSchema,
   PublicProfileVisibilitySchema,
   UpdatePublicUserProfileSchema,
+  getPublicProfileBadgeDefinition,
+  isPublicProfileBadgeId,
+  listPublicProfileBadgeDefinitions,
+  makePublicProfileBadgeFromDefinition,
   normalizePublicProfileName,
   toPublicUserProfileDto,
 } from "./index"
@@ -94,6 +101,61 @@ describe("public profile update schema", () => {
   it("accepts explicit data image avatars copied from account profile uploads", () => {
     const avatarUrl = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
     expect(UpdatePublicUserProfileSchema.parse({ avatarUrl })).toEqual({ avatarUrl })
+  })
+})
+
+describe("public profile badge catalog", () => {
+  it("contains the five MVP badge ids in stable display order", () => {
+    expect(PUBLIC_PROFILE_BADGE_IDS).toEqual([
+      "ticket-rose-x2",
+      "profile-completed",
+      "event-participant",
+      "workshop-regular",
+      "shared-testimonial",
+    ])
+    expect(PUBLIC_PROFILE_BADGE_CATALOG.map(badge => badge.id)).toEqual(PUBLIC_PROFILE_BADGE_IDS)
+    expect(PUBLIC_PROFILE_BADGE_CATALOG.map(badge => badge.order)).toEqual([10, 20, 30, 40, 50])
+  })
+
+  it("keeps badge ids unique and labels public-safe", () => {
+    const ids = PUBLIC_PROFILE_BADGE_CATALOG.map(badge => badge.id)
+    expect(new Set(ids).size).toBe(ids.length)
+
+    for (const badge of PUBLIC_PROFILE_BADGE_CATALOG) {
+      expect(badge.label.trim().length).toBeGreaterThan(0)
+      expect(badge.description.trim().length).toBeGreaterThan(0)
+    }
+  })
+
+  it("defines ticket rose as the bonus pilot with the layered asset key", () => {
+    expect(getPublicProfileBadgeDefinition("ticket-rose-x2")).toMatchObject({
+      id: "ticket-rose-x2",
+      kind: "bonus",
+      assetKey: "badge-ticket-clean-layered",
+      exposeEarnedAt: false,
+    })
+  })
+
+  it("does not include a founding member badge", () => {
+    expect(isPublicProfileBadgeId("founding-member")).toBe(false)
+    expect(getPublicProfileBadgeDefinition("founding-member")).toBeNull()
+    expect(PUBLIC_PROFILE_BADGE_CATALOG.some(badge => badge.id === "founding-member")).toBe(false)
+    expect(() => PublicProfileBadgeSchema.parse({
+      id: "founding-member",
+      label: "Membre fondateur",
+      description: "Non retenu produit pour le MVP.",
+    })).toThrow()
+  })
+
+  it("builds public badge records from catalog definitions", () => {
+    expect(makePublicProfileBadgeFromDefinition("ticket-rose-x2", { earnedAt: new Date("2026-06-10T10:00:00.000Z") })).toEqual({
+      id: "ticket-rose-x2",
+      label: "Ticket rose x2",
+      description: "Double doucement le quota mensuel de tickets roses.",
+      icon: "badge-ticket-clean-layered",
+    })
+
+    expect(listPublicProfileBadgeDefinitions()).not.toBe(PUBLIC_PROFILE_BADGE_CATALOG)
   })
 })
 

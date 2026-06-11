@@ -11,6 +11,19 @@ export type {
   UpdatePublicUserProfileInput,
 } from "./public-profile.types"
 export type { PublicUserProfileRepository } from "./public-profile.repo"
+export type {
+  PublicProfileBadgeDefinition,
+  PublicProfileBadgeId,
+  PublicProfileBadgeKind,
+} from "./public-profile-badges"
+export {
+  PUBLIC_PROFILE_BADGE_CATALOG,
+  PUBLIC_PROFILE_BADGE_IDS,
+  getPublicProfileBadgeDefinition,
+  isPublicProfileBadgeId,
+  listPublicProfileBadgeDefinitions,
+  makePublicProfileBadgeFromDefinition,
+} from "./public-profile-badges"
 export {
   DEFAULT_PUBLIC_PROFILE_VISIBILITY,
   PUBLIC_PROFILE_NAME_MAX_LENGTH,
