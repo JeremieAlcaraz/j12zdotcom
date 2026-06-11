@@ -23,6 +23,7 @@ export type SoftBadge = {
   shape: "trophy" | "medal" | "shield" | "hexagon" | "gem" | "rosette"
   material: "gold" | "sand" | "slate" | "rose" | "sage"
   assetKey?: string
+  assetSrc?: string
 }
 
 type SoftBadgeVisual = Pick<SoftBadge, "icon" | "shape" | "material">
@@ -36,6 +37,14 @@ const PUBLIC_BADGE_VISUALS: Record<string, SoftBadgeVisual> = {
 } as const
 
 const DEFAULT_PUBLIC_BADGE_VISUAL: SoftBadgeVisual = { icon: Award, shape: "shield", material: "sage" }
+
+const PUBLIC_BADGE_ASSET_SOURCES: Record<string, string> = {
+  "badge-ticket-clean-layered": "/badges/badge-ticket-clean-layered.svg",
+} as const
+
+function resolvePublicBadgeAssetSrc(assetKey: string | undefined): string | undefined {
+  return assetKey ? PUBLIC_BADGE_ASSET_SOURCES[assetKey] : undefined
+}
 
 export const FALLBACK_BADGES: SoftBadge[] = [
   { id: "deep-work", label: "Deep Work", icon: Target, shape: "shield", material: "gold" },
@@ -59,6 +68,7 @@ export function badgeDtoToSoftBadge(badge: PublicProfileBadgeDto): SoftBadge {
     id: badge.id,
     label: badge.label,
     assetKey: badge.assetKey,
+    assetSrc: resolvePublicBadgeAssetSrc(badge.assetKey),
   }
 }
 
@@ -133,12 +143,25 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
       className="soft-profile-badge-item group flex flex-col items-center justify-start py-2 px-1 rounded-2xl transition-colors cursor-default"
     >
       <div className="relative w-12 h-12 sm:w-14 sm:h-14 mb-2 flex items-center justify-center filter group-hover:drop-shadow-md transition-all duration-300">
-        <div className="absolute inset-0">
-          <SoftBadgeShape badge={badge} />
-        </div>
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ transform: getBadgeIconOffset(badge.shape) }}>
-          <Icon className="soft-profile-badge-item__icon w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] transition-colors" strokeWidth={1.5} />
-        </div>
+        {badge.assetSrc ? (
+          <img
+            src={badge.assetSrc}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="soft-profile-badge-item__asset h-full w-full object-contain"
+          />
+        ) : (
+          <>
+            <div className="absolute inset-0">
+              <SoftBadgeShape badge={badge} />
+            </div>
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ transform: getBadgeIconOffset(badge.shape) }}>
+              <Icon className="soft-profile-badge-item__icon w-4 h-4 sm:w-[1.125rem] sm:h-[1.125rem] transition-colors" strokeWidth={1.5} />
+            </div>
+          </>
+        )}
       </div>
       <span className="soft-profile-badge-item__label text-[9px] sm:text-[10px] uppercase tracking-wider font-bold text-center leading-tight transition-colors">
         {badge.label}
