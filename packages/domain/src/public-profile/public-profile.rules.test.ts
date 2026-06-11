@@ -15,7 +15,7 @@ import {
   normalizePublicProfileName,
   toPublicUserProfileDto,
 } from "./index"
-import type { PublicUserProfile } from "./public-profile.types"
+import type { PublicProfileBadge, PublicUserProfile } from "./public-profile.types"
 
 const baseProfile: PublicUserProfile = {
   id: "public_profile:abc",
@@ -217,5 +217,43 @@ describe("public profile DTO", () => {
     expect("userId" in (dto ?? {})).toBe(false)
     expect("email" in (dto ?? {})).toBe(false)
     expect("role" in (dto ?? {})).toBe(false)
+  })
+
+  it("strips sensitive badge source fields from the public DTO", () => {
+    const dto = toPublicUserProfileDto({
+      profile: {
+        ...baseProfile,
+        visibility: { ...baseProfile.visibility, showBadges: true },
+      },
+      badges: [{
+        id: "ticket-rose-x2",
+        label: "Ticket rose x2",
+        description: "Double doucement le quota mensuel de tickets roses.",
+        assetKey: "badge-ticket-clean-layered",
+        email: "you@example.com",
+        role: "admin",
+        wallet: { freeBalance: 2 },
+        ledger: [{ reason: "private_bonus" }],
+        tickets: [{ id: "ticket:secret" }],
+        testimonial: { id: "testimonial:secret", quote: "Merci", rating: 5 },
+        event: { slug: "event-secret", title: "Private event" },
+      } as unknown as PublicProfileBadge],
+    })
+
+    expect(dto?.badges).toEqual([{
+      id: "ticket-rose-x2",
+      label: "Ticket rose x2",
+      description: "Double doucement le quota mensuel de tickets roses.",
+      icon: undefined,
+      assetKey: "badge-ticket-clean-layered",
+      earnedAt: undefined,
+    }])
+    expect(JSON.stringify(dto)).not.toContain("you@example.com")
+    expect(JSON.stringify(dto)).not.toContain("admin")
+    expect(JSON.stringify(dto)).not.toContain("wallet")
+    expect(JSON.stringify(dto)).not.toContain("ledger")
+    expect(JSON.stringify(dto)).not.toContain("ticket:secret")
+    expect(JSON.stringify(dto)).not.toContain("testimonial:secret")
+    expect(JSON.stringify(dto)).not.toContain("Private event")
   })
 })
