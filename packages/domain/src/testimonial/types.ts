@@ -33,6 +33,8 @@ export interface TestimonialRepository {
     offerTypes?: TestimonialOfferType[]
   }): Promise<Testimonial[]>
 
+  findApprovedByUser(userId: string): Promise<Testimonial[]>
+
   findById(id: string): Promise<Testimonial | null>
 
   findPending(options?: { limit?: number }): Promise<Testimonial[]>
