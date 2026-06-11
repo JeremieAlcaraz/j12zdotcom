@@ -231,7 +231,7 @@ describe("public profile DTO", () => {
         description: "Double doucement le quota mensuel de tickets roses.",
         assetKey: "badge-ticket-clean-layered",
         email: "you@example.com",
-        role: "admin",
+        role: "private_role_admin_secret",
         wallet: { freeBalance: 2 },
         ledger: [{ reason: "private_bonus" }],
         tickets: [{ id: "ticket:secret" }],
@@ -248,8 +248,17 @@ describe("public profile DTO", () => {
       assetKey: "badge-ticket-clean-layered",
       earnedAt: undefined,
     }])
+    const publicBadge = dto!.badges![0]!
+    expect("email" in publicBadge).toBe(false)
+    expect("role" in publicBadge).toBe(false)
+    expect("wallet" in publicBadge).toBe(false)
+    expect("ledger" in publicBadge).toBe(false)
+    expect("tickets" in publicBadge).toBe(false)
+    expect("testimonial" in publicBadge).toBe(false)
+    expect("event" in publicBadge).toBe(false)
+
     expect(JSON.stringify(dto)).not.toContain("you@example.com")
-    expect(JSON.stringify(dto)).not.toContain("admin")
+    expect(JSON.stringify(dto)).not.toContain("private_role_admin_secret")
     expect(JSON.stringify(dto)).not.toContain("wallet")
     expect(JSON.stringify(dto)).not.toContain("ledger")
     expect(JSON.stringify(dto)).not.toContain("ticket:secret")
