@@ -22,7 +22,20 @@ export type SoftBadge = {
   icon: LucideIcon
   shape: "trophy" | "medal" | "shield" | "hexagon" | "gem" | "rosette"
   material: "gold" | "sand" | "slate" | "rose" | "sage"
+  assetKey?: string
 }
+
+type SoftBadgeVisual = Pick<SoftBadge, "icon" | "shape" | "material">
+
+const PUBLIC_BADGE_VISUALS: Record<string, SoftBadgeVisual> = {
+  "ticket-rose-x2": { icon: Star, shape: "rosette", material: "rose" },
+  "profile-completed": { icon: Shield, shape: "shield", material: "sage" },
+  "event-participant": { icon: Heart, shape: "medal", material: "gold" },
+  "workshop-regular": { icon: Coffee, shape: "hexagon", material: "sand" },
+  "shared-testimonial": { icon: Feather, shape: "gem", material: "slate" },
+} as const
+
+const DEFAULT_PUBLIC_BADGE_VISUAL: SoftBadgeVisual = { icon: Award, shape: "shield", material: "sage" }
 
 export const FALLBACK_BADGES: SoftBadge[] = [
   { id: "deep-work", label: "Deep Work", icon: Target, shape: "shield", material: "gold" },
@@ -39,12 +52,13 @@ export const FALLBACK_BADGES: SoftBadge[] = [
   { id: "fiabilite", label: "Fiabilité", icon: Shield, shape: "hexagon", material: "slate" },
 ]
 
-export function badgeDtoToSoftBadge(badge: PublicProfileBadgeDto, index: number): SoftBadge {
-  const fallback = FALLBACK_BADGES[index % FALLBACK_BADGES.length]
+export function badgeDtoToSoftBadge(badge: PublicProfileBadgeDto): SoftBadge {
+  const visual = PUBLIC_BADGE_VISUALS[badge.id] ?? DEFAULT_PUBLIC_BADGE_VISUAL
   return {
-    ...fallback,
+    ...visual,
     id: badge.id,
     label: badge.label,
+    assetKey: badge.assetKey,
   }
 }
 
@@ -134,14 +148,7 @@ function SoftBadgeItem({ badge }: { badge: SoftBadge }) {
 }
 
 export function SoftProfileBadges({ badges }: { badges: SoftBadge[] }) {
-  if (badges.length === 0) {
-    return (
-      <div className="soft-profile-badges-empty relative z-10 mb-6 mt-2 w-full max-w-[320px] rounded-[1.5rem] px-4 py-5 text-sm">
-        <p className="font-serif text-base font-medium">Badges à venir</p>
-        <p className="mt-1 text-xs leading-relaxed">Les badges publics apparaîtront ici quand ils seront activés.</p>
-      </div>
-    )
-  }
+  if (badges.length === 0) return null
 
   return (
     <div className="relative w-full max-w-[320px] grid grid-cols-3 gap-x-2 gap-y-4 mb-6 z-10 px-2 sm:px-0 mx-auto mt-2" aria-label="Badges publics">

@@ -20,7 +20,7 @@ export const publicProfileComponentsRegistry = [
   },
   {
     component: "SoftProfileBadges",
-    role: "Rendu des badges doux publics et placeholders preview avec formes SVG fidèles à l’inspiration et habillage texte/état vide tokenisé.",
+    role: "Rendu des vrais badges publics DTO avec visuels MVP dédiés ; placeholders seulement via preview, et aucune section vide sur le profil public réel.",
     source: "./SoftProfileBadges",
     type: "public-page-visual-section",
   },
