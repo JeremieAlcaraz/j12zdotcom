@@ -134,6 +134,12 @@ describe("public profile badge catalog", () => {
       assetKey: "badge-ticket-clean-layered",
       exposeEarnedAt: false,
     })
+    expect(PublicProfileBadgeSchema.parse({
+      id: "ticket-rose-x2",
+      label: "Ticket rose x2",
+      description: "Double doucement le quota mensuel de tickets roses.",
+      assetKey: "badge-ticket-clean-layered",
+    })).toMatchObject({ assetKey: "badge-ticket-clean-layered" })
   })
 
   it("does not include a founding member badge", () => {
@@ -147,12 +153,24 @@ describe("public profile badge catalog", () => {
     })).toThrow()
   })
 
+  it("returns defensive copies of badge definitions", () => {
+    const listed = listPublicProfileBadgeDefinitions()
+    listed[0]!.label = "Mutated label"
+    expect(getPublicProfileBadgeDefinition("ticket-rose-x2")?.label).toBe("Ticket rose x2")
+
+    const single = getPublicProfileBadgeDefinition("ticket-rose-x2")
+    expect(single).not.toBeNull()
+    single!.label = "Another mutation"
+    expect(getPublicProfileBadgeDefinition("ticket-rose-x2")?.label).toBe("Ticket rose x2")
+  })
+
   it("builds public badge records from catalog definitions", () => {
     expect(makePublicProfileBadgeFromDefinition("ticket-rose-x2", { earnedAt: new Date("2026-06-10T10:00:00.000Z") })).toEqual({
       id: "ticket-rose-x2",
       label: "Ticket rose x2",
       description: "Double doucement le quota mensuel de tickets roses.",
-      icon: "badge-ticket-clean-layered",
+      icon: undefined,
+      assetKey: "badge-ticket-clean-layered",
     })
 
     expect(listPublicProfileBadgeDefinitions()).not.toBe(PUBLIC_PROFILE_BADGE_CATALOG)
@@ -190,6 +208,7 @@ describe("public profile DTO", () => {
         label: "Profil complété",
         description: "Bio et avatar ajoutés.",
         icon: undefined,
+        assetKey: undefined,
         earnedAt: "2026-05-27T12:00:00.000Z",
       }],
       events: undefined,

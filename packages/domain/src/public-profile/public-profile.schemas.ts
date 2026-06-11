@@ -82,6 +82,7 @@ export const PublicProfileBadgeSchema = z.object({
   label: z.string().min(1).max(80),
   description: z.string().min(1).max(240),
   icon: z.string().min(1).optional(),
+  assetKey: z.string().min(1).optional(),
   earnedAt: z.date().optional(),
 })
 

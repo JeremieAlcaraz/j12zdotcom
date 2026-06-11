@@ -33,6 +33,7 @@ export type PublicProfileBadge = {
   label: string
   description: string
   icon?: string
+  assetKey?: string
   earnedAt?: Date
 }
 

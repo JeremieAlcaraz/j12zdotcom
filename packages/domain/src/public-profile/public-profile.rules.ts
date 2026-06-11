@@ -69,6 +69,7 @@ export function toPublicProfileBadgeDto(badge: PublicProfileBadge): PublicProfil
     label: badge.label,
     description: badge.description,
     icon: badge.icon,
+    assetKey: badge.assetKey,
     earnedAt: badge.earnedAt?.toISOString(),
   }
 }

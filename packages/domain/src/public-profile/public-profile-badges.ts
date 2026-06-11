@@ -73,16 +73,21 @@ export const PUBLIC_PROFILE_BADGE_CATALOG = [
 
 const PUBLIC_PROFILE_BADGE_ID_SET = new Set<string>(PUBLIC_PROFILE_BADGE_IDS)
 
+function clonePublicProfileBadgeDefinition(definition: PublicProfileBadgeDefinition): PublicProfileBadgeDefinition {
+  return { ...definition }
+}
+
 export function isPublicProfileBadgeId(id: string): id is PublicProfileBadgeId {
   return PUBLIC_PROFILE_BADGE_ID_SET.has(id)
 }
 
 export function getPublicProfileBadgeDefinition(id: string): PublicProfileBadgeDefinition | null {
-  return PUBLIC_PROFILE_BADGE_CATALOG.find(badge => badge.id === id) ?? null
+  const definition = PUBLIC_PROFILE_BADGE_CATALOG.find(badge => badge.id === id)
+  return definition ? clonePublicProfileBadgeDefinition(definition) : null
 }
 
 export function listPublicProfileBadgeDefinitions(): PublicProfileBadgeDefinition[] {
-  return [...PUBLIC_PROFILE_BADGE_CATALOG]
+  return PUBLIC_PROFILE_BADGE_CATALOG.map(clonePublicProfileBadgeDefinition)
 }
 
 export function makePublicProfileBadgeFromDefinition(
@@ -96,7 +101,8 @@ export function makePublicProfileBadgeFromDefinition(
     id: definition.id,
     label: definition.label,
     description: definition.description,
-    icon: definition.assetKey ?? definition.icon,
+    icon: definition.icon,
+    assetKey: definition.assetKey,
     ...(definition.exposeEarnedAt && options.earnedAt ? { earnedAt: options.earnedAt } : {}),
   }
 }
