@@ -16,9 +16,6 @@
     </filter>
   </defs>
 
-  <g id="01_background_white">
-    <rect width="100%" height="100%" fill="#ffffff"/>
-  </g>
 
   <g id="02_shadow_ticket_soft">
     <rect x="124" y="369" width="1022" height="514" rx="88" fill="#d85f8b" opacity="0.18" filter="url(#softShadow)"/>
