@@ -48,7 +48,9 @@ export type {
   PublicUserProfile,
   PublicUserProfileDto,
   PublicUserProfileRepository,
+  RevokePublicProfileBadgeAssignmentInput,
   UpdatePublicUserProfileInput,
+  UpsertPublicProfileBadgeAssignmentInput,
 } from "./public-profile"
 export {
   CreatePublicUserProfileSchema,

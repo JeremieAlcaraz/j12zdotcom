@@ -17,6 +17,8 @@ export type {
   PublicProfileBadgeDefinition,
   PublicProfileBadgeId,
   PublicProfileBadgeKind,
+  RevokePublicProfileBadgeAssignmentInput,
+  UpsertPublicProfileBadgeAssignmentInput,
 } from "./public-profile-badges"
 export {
   PUBLIC_PROFILE_BADGE_CATALOG,

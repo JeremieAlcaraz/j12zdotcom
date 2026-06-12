@@ -37,8 +37,21 @@ export type PublicProfileBadgeAssignment = {
   updatedAt: Date
 }
 
+export type UpsertPublicProfileBadgeAssignmentInput = {
+  userId: string
+  badgeId: PublicProfileBadgeId
+  earnedAt?: Date
+}
+
+export type RevokePublicProfileBadgeAssignmentInput = {
+  userId: string
+  badgeId: PublicProfileBadgeId
+}
+
 export type PublicProfileBadgeAssignmentRepository = {
   listActiveByUser(userId: string): Promise<PublicProfileBadgeAssignment[]>
+  upsertAssignment(input: UpsertPublicProfileBadgeAssignmentInput): Promise<PublicProfileBadgeAssignment>
+  revokeAssignment(input: RevokePublicProfileBadgeAssignmentInput): Promise<PublicProfileBadgeAssignment | null>
 }
 
 export const PUBLIC_PROFILE_BADGE_CATALOG = [
