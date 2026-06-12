@@ -12,6 +12,8 @@ export type {
 } from "./public-profile.types"
 export type { PublicUserProfileRepository } from "./public-profile.repo"
 export type {
+  PublicProfileBadgeAssignment,
+  PublicProfileBadgeAssignmentRepository,
   PublicProfileBadgeDefinition,
   PublicProfileBadgeId,
   PublicProfileBadgeKind,

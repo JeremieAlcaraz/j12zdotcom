@@ -27,6 +27,20 @@ export type PublicProfileBadgeDefinition = {
   exposeEarnedAt: boolean
 }
 
+export type PublicProfileBadgeAssignment = {
+  id: string
+  userId: string
+  badgeId: string
+  active: boolean
+  earnedAt?: Date
+  createdAt: Date
+  updatedAt: Date
+}
+
+export type PublicProfileBadgeAssignmentRepository = {
+  listActiveByUser(userId: string): Promise<PublicProfileBadgeAssignment[]>
+}
+
 export const PUBLIC_PROFILE_BADGE_CATALOG = [
   {
     id: "ticket-rose-x2",

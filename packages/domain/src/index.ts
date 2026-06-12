@@ -35,6 +35,8 @@ export { makeUserService, type UserService, type UserServiceDeps, UserCreateSche
 export type {
   CreatePublicUserProfileInput,
   PublicProfileBadge,
+  PublicProfileBadgeAssignment,
+  PublicProfileBadgeAssignmentRepository,
   PublicProfileBadgeDefinition,
   PublicProfileBadgeDto,
   PublicProfileBadgeId,
