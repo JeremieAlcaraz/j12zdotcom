@@ -12,6 +12,7 @@ export const offerCollection = defineCollection({
         t => t.trim().split(/\s+/).length <= 3,
         'Offer title must be ≤ 3 words.'
       ),
+    subtitle: z.string().optional(),
     meta_title: z.string().optional(),
     meta_description: z.string().optional(),
     seoImage: z.string().optional(),

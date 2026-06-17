@@ -11,11 +11,11 @@ function getImageAspectRatio(product: ShopProduct): string {
 }
 
 function getCategoryLabel(product: ShopProduct): string {
-  const { type, categories, subtitle } = product
+  const { type, categories, subtitle, offerType } = product
   if (type === 'service') {
-    if (subtitle.includes('Formation')) return 'Formation'
-    if (subtitle.includes('Accompagnement')) return 'Coaching 1:1'
-    if (subtitle.includes('Atelier')) return 'Atelier'
+    if (offerType === 'formation' || subtitle.toLowerCase().includes('formation')) return 'Formation'
+    if (offerType === 'coaching' || subtitle.includes('Accompagnement')) return 'Coaching 1:1'
+    if (offerType === 'ateliers' || subtitle.includes('Atelier')) return 'Atelier'
     if (categories.includes('ai')) return 'Agent IA'
     return 'Service'
   }
@@ -36,10 +36,12 @@ const CATEGORY_LABEL: Record<string, string> = {
 }
 
 function getTags(product: ShopProduct): string[] {
-  const { subtitle, type, categories } = product
+  const { subtitle, type, categories, offerType } = product
   let tags: string[]
 
-  if (subtitle.includes('Template') || subtitle.includes('Notion')) {
+  if (offerType === 'formation' || subtitle.toLowerCase().includes('formation')) {
+    tags = ['Formation', 'Pratique', 'Sur-mesure', 'Accompagnement']
+  } else if (subtitle.includes('Template') || subtitle.includes('Notion')) {
     tags = ['Notion', 'Template', 'Productivité', 'Organisation']
   } else if (subtitle.includes('prompts') || subtitle.includes('Prompts')) {
     tags = ['Prompts', 'IA', 'ChatGPT', 'Claude']
@@ -47,8 +49,6 @@ function getTags(product: ShopProduct): string[] {
     tags = ['Musique', 'Focus', 'Ambiance', 'Lo-fi']
   } else if (subtitle.includes('Boite') || subtitle.includes('outils')) {
     tags = ['Outils', 'Productivité', 'Digital', 'No-code']
-  } else if (subtitle.includes('Formation')) {
-    tags = ['Formation', 'Vidéo', 'Pratique', 'Auto-rythme']
   } else if (subtitle.includes('Accompagnement')) {
     tags = ['Coaching', '1:1', 'Bienveillant', 'Async']
   } else if (subtitle.includes('Atelier')) {

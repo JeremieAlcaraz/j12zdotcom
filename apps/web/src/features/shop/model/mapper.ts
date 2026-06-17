@@ -101,7 +101,7 @@ export const mapShopEntryToProduct = (entry: CollectionEntry<'offers'>): ShopPro
     type: entry.data.type,
     offerType: entry.data.offerType,
     title: entry.data.title,
-    subtitle: getSubtypeSubtitle(entry),
+    subtitle: entry.data.subtitle ?? getSubtypeSubtitle(entry),
     description: entry.data.excerpt ?? entry.data.description,
     price: formatPrice(entry.data.price, currency, entry.data.priceType),
     priceValue: entry.data.price,
