@@ -1,5 +1,6 @@
 ---
 title: Communication IA
+subtitle: Une formation-action pour construire vos premiers usages IA utiles.
 meta_title: Formation-action Communication & IA | Jérémie Alcaraz
 meta_description: Un parcours concret pour intégrer l’IA dans vos tâches de communication, d’organisation et d’administration, avec un accompagnement humain et prudent.
 seoImage: '/covers/shop/soft-offers/formation-communication-ia-og.jpg'
@@ -9,7 +10,7 @@ price: 3000
 priceType: from
 currency: €
 isNew: true
-featured: false
+featured: true
 cover: '/covers/shop/soft-offers/formation-automatisation-douce.webp'
 ctaLabel: Discuter du projet
 ctaUrl: https://cal.com/jeremiealcaraz/rdv-decouverte-communication-ia

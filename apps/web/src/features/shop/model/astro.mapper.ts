@@ -99,7 +99,7 @@ export function mapAstroOfferToShopProduct(entry: CollectionEntry<'offers'>): Sh
     metaTitle: d.meta_title,
     metaDescription: d.meta_description,
     seoImage: d.seoImage,
-    subtitle: getSubtitle(d),
+    subtitle: d.subtitle ?? getSubtitle(d),
     description: d.excerpt ?? d.description ?? '',
     price: formatPrice(d.price ?? 0, d.currency ?? '€', d.priceType as 'from' | null),
     priceValue: d.price ?? 0,
