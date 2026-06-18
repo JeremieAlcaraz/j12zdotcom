@@ -33,6 +33,7 @@ const isPast = isPastEvent({
 const event = {
   id: entry.id,
   ...data,
+  format: data.canonicalFormat,
   image: data.image?.trim() || '/og-image.jpg',
   host: DEFAULT_EVENT_HOST,
   isPast,

@@ -317,6 +317,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
   const { wallet, isLoading: walletLoading } = useGamificationWallet()
   const hasTicket = wallet !== null && (wallet.freeBalance + wallet.paidBalance) > 0
+  const isMasterclass = event.format?.trim().toLowerCase() === 'masterclass'
 
   const isEventPast = event.eventDate
     ? Date.now() > new Date(event.eventDate).getTime() + 2 * 60 * 60 * 1000
@@ -605,7 +606,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   )
                 ) : (
                   <>
-                    {wallet !== null && !hasTicket && joinStatus === 'idle' ? (
+                    {!isMasterclass && wallet !== null && !hasTicket && joinStatus === 'idle' ? (
                       <button
                         disabled={walletLoading}
                         onClick={() => setIsNoTicketModalOpen(true)}
@@ -626,7 +627,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                           <button
                             onClick={event => void onClick(event)}
                             onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
-                            disabled={isPending || walletLoading || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
+                            disabled={isPending || (!isMasterclass && walletLoading) || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
                             className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
                             style={{
                               backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
