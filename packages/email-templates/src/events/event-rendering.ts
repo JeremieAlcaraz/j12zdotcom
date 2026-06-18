@@ -22,6 +22,9 @@ export type EventRenderContext = {
   eventDate: string | null
   eventUrl: string
   testimonialUrl: string
+  eventsUrl: string
+  loveCoinsUrl: string
+  loveCoinImageUrl: string
   eventLocation: string
   eventMeetingUrl: string | null
   gcalUrl: string | null
@@ -69,6 +72,24 @@ function schemaDateTime(value: string): string {
   return `${part("year")}-${part("month")}-${part("day")}T${part("hour")}:${part("minute")}:${part("second")}${offset}`
 }
 
+function absoluteUrl(origin: string, path: string): string {
+  if (!origin) return ""
+  return `${origin.replace(/\/+$/, "")}${path.startsWith("/") ? path : `/${path}`}`
+}
+
+function publicOriginFrom(...values: Array<string | null | undefined>): string {
+  for (const value of values) {
+    if (!value) continue
+    try {
+      const url = new URL(value)
+      return url.origin
+    } catch {
+      // Ignore relative or malformed URLs; email CTAs should remain absolute when a source URL is available.
+    }
+  }
+  return ""
+}
+
 export function lifecycleDescription(template: EventLifecycleTemplate, eventUrl: string): string {
   const label = template === "event_reminder_d1"
     ? "Rappel J-1"
@@ -95,6 +116,10 @@ export function createEventRenderContext({
   const eventDate = formatEventDate(data.eventStartAt)
   const eventUrl = data.eventUrl?.trim() || ""
   const testimonialUrl = data.testimonialUrl?.trim() || ""
+  const origin = publicOriginFrom(eventUrl, testimonialUrl)
+  const eventsUrl = absoluteUrl(origin, "/events")
+  const loveCoinsUrl = absoluteUrl(origin, "/blog/love-coins")
+  const loveCoinImageUrl = "https://jeremiealcaraz.com/covers/blog/love-coins.jpg"
   const eventLocation = data.eventLocation?.trim() || ""
   const eventMeetingUrl = data.eventMeetingUrl?.trim() || null
 
@@ -168,6 +193,9 @@ export function createEventRenderContext({
     eventDate,
     eventUrl,
     testimonialUrl,
+    eventsUrl,
+    loveCoinsUrl,
+    loveCoinImageUrl,
     eventLocation,
     eventMeetingUrl,
     gcalUrl,

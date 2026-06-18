@@ -59,6 +59,15 @@ for (const testCase of cases) {
   const attachmentCount = rendered.attachments?.length ?? 0
   if (testCase.expectAttachment && attachmentCount < 1) throw new Error(`${testCase.template}: expected attachment`)
 
+  if (testCase.template === "event_post_event_h1") {
+    if (!rendered.subject.includes("ta présence")) throw new Error("event_post_event_h1: subject should use tutoiement softly")
+    if (!rendered.text.includes("J’espère que l’atelier t’a plu")) throw new Error("event_post_event_h1: missing warm follow-up copy")
+    if (!rendered.text.includes("30 Love Coins")) throw new Error("event_post_event_h1: missing Love Coins reward explanation")
+    if (!rendered.html.includes("/covers/blog/love-coins.jpg")) throw new Error("event_post_event_h1: missing Love Coin visual")
+    if (!rendered.html.includes("/blog/love-coins")) throw new Error("event_post_event_h1: missing Love Coins learn-more link")
+    if (!rendered.html.includes("/events")) throw new Error("event_post_event_h1: missing upcoming events CTA")
+  }
+
   if (testCase.template === "event_confirmation") {
     if (!rendered.html.includes(">Google<")) throw new Error("event_confirmation: missing Google action")
     if (!rendered.html.includes(">Apple<")) throw new Error("event_confirmation: missing Apple action")
