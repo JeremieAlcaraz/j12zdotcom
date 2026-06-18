@@ -1,4 +1,4 @@
-import { Button, Section, Text } from "@react-email/components"
+import { Button, Img, Section, Text } from "@react-email/components"
 import * as React from "react"
 import { EventEmailLayout } from "../layout/EventEmailLayout"
 import type { EventLifecycleTemplate } from "../types"
@@ -52,11 +52,11 @@ export const lifecycleDefinitions: Record<EventLifecycleTemplate, EventLifecycle
   },
   event_post_event_h1: {
     template: "event_post_event_h1",
-    subject: eventTitle => `Merci pour votre participation — ${eventTitle}`,
-    preview: eventTitle => `Merci pour votre participation — ${eventTitle}`,
-    introText: eventTitle => `Merci d'avoir participé à "${eventTitle}" 🙏`,
-    introNode: eventTitle => <>Merci d'avoir participé à <strong>{eventTitle}</strong> 🙏</>,
-    closing: "À très vite pour le prochain événement !",
+    subject: eventTitle => `Merci pour ta présence 💜 — ${eventTitle}`,
+    preview: eventTitle => `Merci d’être venu·e à ${eventTitle} — partage ton retour et gagne 30 Love Coins`,
+    introText: eventTitle => `Merci d'être venu·e à "${eventTitle}" 🙏`,
+    introNode: eventTitle => <>Merci d’être venu·e à <strong>{eventTitle}</strong> 🙏</>,
+    closing: "À très vite pour le prochain atelier !",
     includeTestimonialCta: true,
     includeEventDetails: false,
     includeCalendarActions: false,
@@ -80,7 +80,9 @@ export function EventLifecycleEmail({ definition, context }: { definition: Event
 
       {definition.includeCalendarActions ? <CalendarActions gcalUrl={context.gcalUrl} appleCalendarUrl={context.appleCalendarUrl} outlookUrl={context.outlookUrl} hasIcs={Boolean(context.icsContent)} /> : null}
 
-      {definition.includeTestimonialCta && context.testimonialUrl ? (
+      {definition.template === "event_post_event_h1" ? <PostEventFollowUp context={context} /> : null}
+
+      {definition.includeTestimonialCta && definition.template !== "event_post_event_h1" && context.testimonialUrl ? (
         <Section style={styles.ctaSection}>
           <Button href={context.testimonialUrl} style={styles.secondaryButton}>Partager mon témoignage (+30 💜) →</Button>
         </Section>
@@ -88,6 +90,39 @@ export function EventLifecycleEmail({ definition, context }: { definition: Event
 
       <Text style={styles.signature}>{definition.closing}<br /><strong>Jérémie</strong></Text>
     </EventEmailLayout>
+  )
+}
+
+function PostEventFollowUp({ context }: { context: EventRenderContext }) {
+  return (
+    <>
+      <Text style={styles.body}>
+        J’espère que l’atelier t’a plu et qu’il t’a donné quelques appuis concrets pour avancer plus simplement.
+      </Text>
+      <Text style={styles.body}>
+        Si tu as une minute, ton retour m’aide beaucoup à améliorer les prochains ateliers — et il peut aussi aider d’autres personnes à savoir si ce format est fait pour elles.
+      </Text>
+
+      <Section style={styles.rewardCard}>
+        {context.loveCoinImageUrl ? <Img src={context.loveCoinImageUrl} alt="Love Coins" width="72" height="72" style={styles.loveCoinImage} /> : null}
+        <Text style={styles.rewardTitle}>Ton témoignage te rapporte 30 Love Coins</Text>
+        <Text style={styles.rewardText}>
+          Les Love Coins sont des petits crédits de gratitude que tu peux accumuler sur le site, notamment pour acheter des tickets et d’autres produits !
+        </Text>
+        {context.loveCoinsUrl ? <Text style={styles.rewardLink}><a href={context.loveCoinsUrl} style={styles.link}>En savoir plus sur les Love Coins</a></Text> : null}
+      </Section>
+
+      {context.testimonialUrl ? (
+        <Section style={styles.ctaSection}>
+          <Button href={context.testimonialUrl} style={styles.primaryButton}>Partager mon témoignage et gagner 30 Love Coins →</Button>
+        </Section>
+      ) : null}
+      {context.eventsUrl ? (
+        <Section style={styles.secondaryCtaSection}>
+          <Button href={context.eventsUrl} style={styles.secondaryButton}>Découvrir les prochains events</Button>
+        </Section>
+      ) : null}
+    </>
   )
 }
 
@@ -125,8 +160,15 @@ const styles = {
   calendarTitle: { margin: "0 0 12px", fontWeight: "600", color: "#4f3fd4", fontSize: "14px" },
   calendarButton: { display: "inline-block", width: "120px", padding: "8px 0", backgroundColor: "#ffffff", border: "1.5px solid #4f3fd4", borderRadius: "6px", color: "#4f3fd4", textAlign: "center" as const, textDecoration: "none", fontSize: "13px", fontWeight: "600", margin: "0 8px 8px 0" },
   appleCalendarHint: { color: "#555555", fontSize: "12px", margin: "4px 0 0" },
-  ctaSection: { margin: "24px 0" },
-  secondaryButton: { display: "inline-block", padding: "12px 24px", backgroundColor: "#ffffff", color: "#4f3fd4", border: "1.5px solid #4f3fd4", borderRadius: "8px", textDecoration: "none", fontWeight: "600", fontSize: "15px" },
+  ctaSection: { margin: "24px 0 12px" },
+  secondaryCtaSection: { margin: "0 0 24px" },
+  primaryButton: { display: "inline-block", padding: "12px 24px", backgroundColor: "#4f3fd4", color: "#ffffff", border: "1.5px solid #4f3fd4", borderRadius: "8px", textDecoration: "none", fontWeight: "700", fontSize: "15px", margin: "0 8px 12px 0" },
+  secondaryButton: { display: "inline-block", padding: "12px 24px", backgroundColor: "#ffffff", color: "#4f3fd4", border: "1.5px solid #4f3fd4", borderRadius: "8px", textDecoration: "none", fontWeight: "600", fontSize: "15px", margin: "0 8px 12px 0" },
+  rewardCard: { margin: "22px 0", padding: "18px", backgroundColor: "#fdf2f8", border: "1px solid #fce7f3", borderRadius: "12px" },
+  loveCoinImage: { display: "block", margin: "0 0 10px", borderRadius: "16px", objectFit: "cover" as const },
+  rewardTitle: { color: "#7e22ce", fontSize: "16px", lineHeight: "1.45", fontWeight: "700", margin: "0 0 8px" },
+  rewardText: { color: "#374151", fontSize: "14px", lineHeight: "1.55", margin: "0 0 8px" },
+  rewardLink: { color: "#4f3fd4", fontSize: "13px", lineHeight: "1.5", margin: "0" },
   muted: { color: "#888888", fontSize: "13px", margin: "16px 0" },
   signature: { color: "#111827", fontSize: "15px", lineHeight: "1.6", margin: "24px 0 0" },
 }
