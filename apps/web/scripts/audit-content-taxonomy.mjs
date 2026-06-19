@@ -12,26 +12,26 @@ import { join, relative } from 'node:path'
 import matter from 'gray-matter'
 
 // ---------------------------------------------------------------------------
-// Enums canoniques (miroir de src/content/model.ts — pas d'import TS ici)
+// Enums canoniques
 // ---------------------------------------------------------------------------
 
-const THEMES = new Set([
-  'notion', 'automatisation', 'ai', 'sante', 'prendre-soin',
-  'productivite', 'creativite', 'numerique', 'organisation', 'freelance',
-  'design', 'systemes', 'lenteur', 'pensee', 'rituels', 'outils',
-])
+const ROOT = new URL('../src/content', import.meta.url).pathname
+const MODEL_SOURCE = readFileSync(join(ROOT, 'model.ts'), 'utf8')
 
-const FORMATS = new Set([
-  'guide', 'tutoriel', 'retour-experience', 'ressource', 'video', 'podcast',
-  'atelier', 'conference', 'meetup', 'formation', 'masterclass',
-])
+function readModelStringArray(name) {
+  const match = MODEL_SOURCE.match(new RegExp(`export const ${name} = \\[([\\s\\S]*?)\\] as const`))
+  if (!match) throw new Error(`Impossible de lire ${name} depuis src/content/model.ts`)
+  return [...match[1].matchAll(/'([^']+)'/g)].map(([, value]) => value)
+}
 
-const LEVELS  = new Set(['debutant', 'intermediaire', 'avance'])
-const MODES   = new Set(['presentiel', 'en-ligne', 'hybride'])
+const THEMES = new Set(readModelStringArray('THEMES'))
+const FORMATS = new Set(readModelStringArray('FORMATS'))
+const LEVELS = new Set(readModelStringArray('LEVELS'))
+const MODES = new Set(readModelStringArray('MODES'))
 const STATUSES = new Set(['draft', 'published', 'archived', 'upcoming', 'past'])
-const EDITORIAL_STATUSES = new Set(['dev', 'draft', 'review', 'published'])
-const EVENT_LIFECYCLE_STATUSES = new Set(['upcoming', 'past', 'archived'])
-const OFFER_LIFECYCLE_STATUSES = new Set(['active', 'archived'])
+const EDITORIAL_STATUSES = new Set(readModelStringArray('EDITORIAL_STATUSES'))
+const EVENT_LIFECYCLE_STATUSES = new Set(readModelStringArray('EVENT_LIFECYCLE_STATUSES'))
+const OFFER_LIFECYCLE_STATUSES = new Set(readModelStringArray('OFFER_LIFECYCLE_STATUSES'))
 
 const LEGACY_CATEGORY_MAP = {
   productivite: 'productivite', productivity: 'productivite',
@@ -59,8 +59,6 @@ function canMapToTheme(raw) {
 // ---------------------------------------------------------------------------
 // Lecture des fichiers
 // ---------------------------------------------------------------------------
-
-const ROOT = new URL('../src/content', import.meta.url).pathname
 
 function collectFiles(dir) {
   const results = []
