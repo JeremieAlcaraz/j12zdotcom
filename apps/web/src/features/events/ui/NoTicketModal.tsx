@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react'
 import { useEffect } from 'react'
+import { getDaysUntilNextMonthlyTicketReset } from '../lib/ticketResetCountdown'
 
 interface NoTicketModalProps {
   isOpen: boolean
@@ -8,6 +9,9 @@ interface NoTicketModalProps {
 }
 
 export default function NoTicketModal({ isOpen, onClose, onConfirm }: NoTicketModalProps) {
+  const resetDays = getDaysUntilNextMonthlyTicketReset()
+  const resetUnit = resetDays === 1 ? 'jour' : 'jours'
+
   useEffect(() => {
     if (!isOpen) return
     const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
@@ -49,11 +53,28 @@ export default function NoTicketModal({ isOpen, onClose, onConfirm }: NoTicketMo
               />
               <div className="text-5xl mb-4 text-center">😭</div>
               <h2 className="text-2xl font-bold font-display text-center mb-3">
-                Mais je veux participer !
+                Tu n’as plus de ticket rose
               </h2>
+              <p className="text-center mb-5" style={{ color: 'var(--card-text-muted)' }}>
+                Pour rejoindre cet événement gratuitement, il te faut un ticket rose disponible.
+              </p>
+              <div
+                className="mb-5 rounded-3xl px-5 py-4 text-center text-sm leading-relaxed"
+                style={{
+                  backgroundColor: 'color-mix(in srgb, var(--ds-primary) 9%, transparent)',
+                  color: 'var(--card-text-muted)',
+                }}
+              >
+                <p className="font-semibold" style={{ color: 'var(--ds-text)' }}>
+                  Pas de panique 💗
+                </p>
+                <p>Tes tickets roses reviennent au début de chaque mois.</p>
+                <p className="mt-1 font-semibold" style={{ color: 'var(--ds-primary)' }}>
+                  Prochain reset dans {resetDays} {resetUnit}.
+                </p>
+              </div>
               <p className="text-center mb-8" style={{ color: 'var(--card-text-muted)' }}>
-                Pour rejoindre cet événement, tu as besoin d'un ticket.
-                Tu peux en obtenir un avec des Love Coins ou en en achetant un directement.
+                Si tu veux participer maintenant, tu peux obtenir un ticket avec des Love Coins ou en l’achetant directement.
               </p>
               <div className="flex flex-col gap-3">
                 <button
@@ -61,14 +82,14 @@ export default function NoTicketModal({ isOpen, onClose, onConfirm }: NoTicketMo
                   className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98]"
                   style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}
                 >
-                  Oui je veux mon ticket !
+                  Obtenir un ticket maintenant
                 </button>
                 <button
                   onClick={onClose}
                   className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-80"
                   style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary)' }}
                 >
-                  Annuler
+                  Attendre le prochain reset
                 </button>
               </div>
             </motion.div>
