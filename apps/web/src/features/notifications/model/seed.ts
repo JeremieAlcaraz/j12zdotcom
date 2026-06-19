@@ -1,0 +1,46 @@
+import type { InboxNotification } from './types'
+
+export const initialInboxNotifications: InboxNotification[] = [
+  {
+    id: 'soft-word',
+    title: 'Mot doux 💌',
+    message: "Quelqu'un a pensé à toi aujourd'hui.",
+    timeLabel: "À l'instant",
+    isRead: false,
+    icon: 'heart',
+    actionType: 'modal',
+  },
+  {
+    id: 'gentle-pause',
+    title: 'Pause magique ✨',
+    message: 'Tes efforts portent leurs fruits, même quand ils sont discrets.',
+    expandedMessage: 'Respire doucement, souris un peu, puis reprends à ton rythme.',
+    actionLabel: 'Sourire en retour',
+    timeLabel: 'Il y a 1h',
+    isRead: false,
+    icon: 'sparkles',
+    actionType: 'expand',
+  },
+  {
+    id: 'quiet-moment',
+    title: 'Moment douceur ☁️',
+    message: 'Tu as le droit de ralentir sans perdre ton élan.',
+    expandedMessage: 'Parfois, dix secondes suffisent pour revenir dans ton corps.',
+    actionLabel: 'Je souffle un coup',
+    timeLabel: 'Il y a 2h',
+    isRead: false,
+    icon: 'coffee',
+    actionType: 'expand',
+  },
+  {
+    id: 'tiny-spark',
+    title: 'Petite étincelle 🌟',
+    message: 'Quelque chose que tu as partagé continue de faire du bien.',
+    expandedMessage: 'Garde cette trace comme un rappel: ta présence compte.',
+    actionLabel: 'Garder précieusement',
+    timeLabel: 'Hier',
+    isRead: true,
+    icon: 'star',
+    actionType: 'expand',
+  },
+]
