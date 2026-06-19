@@ -6,7 +6,7 @@ import Seo from '@site/seo/Seo.astro'
 import TwSizeIndicator from '@/dev/ui/TwSizeIndicator.astro'
 import { ClientRouter } from 'astro:transitions'
 import FocusModeController from '@site/shell/FocusModeController.astro'
-import BetaAlert from '@site/shell/BetaAlert'
+import LaunchBonusBanner from '@site/shell/LaunchBonusBanner'
 import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
 import AuthToaster from '@features/auth/ui/AuthToaster'
 import CustomCursor from '@/features/blog/ui/CustomCursor'
@@ -83,13 +83,13 @@ const contentContainerClass =
     <script is:inline>
       // Immédiatement masquer la bannière déjà fermée pour éviter le FOUC avant hydratation React
       try {
-        if (localStorage.getItem('j12z-beta-alert-dismissed') === 'true') {
-          document.documentElement.classList.add('beta-alert-dismissed')
+        if (localStorage.getItem('j12z-launch-bonus-banner-dismissed') === 'true') {
+          document.documentElement.classList.add('launch-bonus-banner-dismissed')
         }
       } catch {}
     </script>
     <style is:inline>
-      html.beta-alert-dismissed #beta-alert-container {
+      html.launch-bonus-banner-dismissed #launch-bonus-banner-container {
         display: none;
       }
     </style>
@@ -288,7 +288,7 @@ const contentContainerClass =
 
       <!-- MAIN avec Hero full-width -->
       <main class:list={["min-w-0 overflow-x-clip", siteChrome && "pt-20"]}>
-        <BetaAlert client:load />
+        <LaunchBonusBanner client:load />
         <!-- Hero full-width -->
         <div id="hero-container" class="relative">
           <slot name="hero" />
