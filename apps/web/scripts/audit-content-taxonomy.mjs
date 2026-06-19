@@ -18,6 +18,7 @@ import matter from 'gray-matter'
 const THEMES = new Set([
   'notion', 'automatisation', 'ai', 'sante', 'prendre-soin',
   'productivite', 'creativite', 'numerique', 'organisation', 'freelance',
+  'design', 'systemes', 'lenteur', 'pensee', 'rituels', 'outils',
 ])
 
 const FORMATS = new Set([
@@ -28,6 +29,9 @@ const FORMATS = new Set([
 const LEVELS  = new Set(['debutant', 'intermediaire', 'avance'])
 const MODES   = new Set(['presentiel', 'en-ligne', 'hybride'])
 const STATUSES = new Set(['draft', 'published', 'archived', 'upcoming', 'past'])
+const EDITORIAL_STATUSES = new Set(['dev', 'draft', 'review', 'published'])
+const EVENT_LIFECYCLE_STATUSES = new Set(['upcoming', 'past', 'archived'])
+const OFFER_LIFECYCLE_STATUSES = new Set(['active', 'archived'])
 
 const LEGACY_CATEGORY_MAP = {
   productivite: 'productivite', productivity: 'productivite',
@@ -79,7 +83,17 @@ const COLLECTIONS = {
 // ---------------------------------------------------------------------------
 
 const issues = []
-const stats  = { articles: 0, offers: 0, events: 0, total: 0, withThemes: 0, withExcerpt: 0, withStatus: 0 }
+const stats  = {
+  articles: 0,
+  offers: 0,
+  events: 0,
+  total: 0,
+  withThemes: 0,
+  withExcerpt: 0,
+  withStatus: 0,
+  withEditorialStatus: 0,
+  withLifecycleStatus: 0,
+}
 
 function warn(file, code, msg) {
   issues.push({ file: relative(ROOT, file), code, msg })
@@ -125,9 +139,30 @@ for (const [kind, dir] of Object.entries(COLLECTIONS)) {
     // --- Status -----------------------------------------------------------
     if (data.status) {
       stats.withStatus++
-      if (!STATUSES.has(data.status)) {
+      if (kind === 'events') {
+        warn(file, 'LEGACY_EVENT_STATUS', '`status` est legacy sur les events ; utiliser `editorialStatus` + `lifecycleStatus`.')
+      } else if (!STATUSES.has(data.status)) {
         warn(file, 'INVALID_STATUS', `status "${data.status}" non reconnu`)
       }
+    }
+
+    if (data.editorialStatus) {
+      stats.withEditorialStatus++
+      if (!EDITORIAL_STATUSES.has(data.editorialStatus)) {
+        warn(file, 'INVALID_EDITORIAL_STATUS', `editorialStatus "${data.editorialStatus}" non reconnu`)
+      }
+    } else if (kind === 'events' || kind === 'offers') {
+      warn(file, 'NO_EDITORIAL_STATUS', '`editorialStatus` requis pour la visibilité canonique')
+    }
+
+    if (data.lifecycleStatus) {
+      stats.withLifecycleStatus++
+      const allowedLifecycle = kind === 'events' ? EVENT_LIFECYCLE_STATUSES : kind === 'offers' ? OFFER_LIFECYCLE_STATUSES : null
+      if (allowedLifecycle && !allowedLifecycle.has(data.lifecycleStatus)) {
+        warn(file, 'INVALID_LIFECYCLE_STATUS', `lifecycleStatus "${data.lifecycleStatus}" non reconnu pour ${kind}`)
+      }
+    } else if (kind === 'events') {
+      warn(file, 'NO_LIFECYCLE_STATUS', '`lifecycleStatus` requis pour le cycle de vie event')
     }
 
     // --- Format (si présent) ----------------------------------------------
@@ -172,9 +207,11 @@ console.log(`   events   : ${stats.events}`)
 console.log(`   total    : ${stats.total}`)
 
 console.log(`\n📊 Couverture canonical (sur ${stats.total} entrées)`)
-console.log(`   themes   : ${stats.withThemes}/${stats.total} (${pct(stats.withThemes, stats.total)}%)`)
-console.log(`   excerpt  : ${stats.withExcerpt}/${stats.total} (${pct(stats.withExcerpt, stats.total)}%)`)
-console.log(`   status   : ${stats.withStatus}/${stats.total} (${pct(stats.withStatus, stats.total)}%)`)
+console.log(`   themes          : ${stats.withThemes}/${stats.total} (${pct(stats.withThemes, stats.total)}%)`)
+console.log(`   excerpt         : ${stats.withExcerpt}/${stats.total} (${pct(stats.withExcerpt, stats.total)}%)`)
+console.log(`   legacy status   : ${stats.withStatus}/${stats.total} (${pct(stats.withStatus, stats.total)}%)`)
+console.log(`   editorialStatus : ${stats.withEditorialStatus}/${stats.total} (${pct(stats.withEditorialStatus, stats.total)}%)`)
+console.log(`   lifecycleStatus : ${stats.withLifecycleStatus}/${stats.total} (${pct(stats.withLifecycleStatus, stats.total)}%)`)
 
 if (issues.length === 0) {
   console.log('\n✅ Aucune anomalie détectée\n')

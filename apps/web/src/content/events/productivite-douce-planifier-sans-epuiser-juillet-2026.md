@@ -12,7 +12,6 @@ themes:
   - prendre-soin
 canonicalFormat: atelier
 mode: en-ligne
-status: upcoming
 mascotPosture: waving
 coverStyle: event-hero-v1
 coverGenerated: false

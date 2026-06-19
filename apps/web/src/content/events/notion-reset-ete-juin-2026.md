@@ -12,7 +12,6 @@ themes:
   - productivite
 canonicalFormat: atelier
 mode: en-ligne
-status: upcoming
 mascotPosture: pointing
 coverStyle: event-hero-v1
 coverGenerated: false
