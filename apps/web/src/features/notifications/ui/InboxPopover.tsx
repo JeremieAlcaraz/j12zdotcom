@@ -4,6 +4,14 @@ import type { InboxNotification, InboxNotificationIcon } from '../model/types'
 import { CheckCheck, Coffee, Heart, Sparkles, Star, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
+import {
+  inboxHeaderStyle,
+  inboxIconBubbleStyle,
+  inboxPopoverStyle,
+  inboxReadItemStyle,
+  inboxUnreadItemStyle,
+} from './styles'
+
 const iconMap: Record<InboxNotificationIcon, ReactNode> = {
   heart: <Heart className="h-4 w-4 fill-current" />,
   star: <Star className="h-4 w-4 fill-current" />,
@@ -47,11 +55,15 @@ export default function InboxPopover({
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 340, damping: 25 }}
-          className="border-base-300 bg-base-100 text-base-content fixed right-2 top-20 z-50 flex max-h-[min(32rem,calc(100vh-6rem))] w-[min(24rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-[1.5rem] border shadow-2xl sm:absolute sm:right-0 sm:top-full sm:mt-3"
+          className="text-base-content fixed right-2 top-20 z-50 flex max-h-[min(32rem,calc(100vh-6rem))] w-[min(24rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-[1.5rem] border sm:absolute sm:right-0 sm:top-full sm:mt-3"
+          style={inboxPopoverStyle}
           role="dialog"
           aria-label="Boîte de réception douce"
         >
-          <div className="border-base-300 bg-base-200/50 flex items-center justify-between border-b px-5 py-4">
+          <div
+            className="flex items-center justify-between border-b px-5 py-4"
+            style={inboxHeaderStyle}
+          >
             <div>
               <h2 className="text-base font-semibold tracking-tight">Inbox</h2>
               <p className="text-base-content/55 text-xs">Des petits mots pour garder le cap.</p>
@@ -89,10 +101,9 @@ export default function InboxPopover({
                         animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
                         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
                         className={`group relative rounded-2xl transition ${
-                          notification.isRead
-                            ? 'hover:bg-base-200/60 opacity-70 hover:opacity-100'
-                            : 'bg-primary/10 hover:bg-primary/15'
+                          notification.isRead ? 'opacity-75 hover:opacity-100' : ''
                         }`}
+                        style={notification.isRead ? inboxReadItemStyle : inboxUnreadItemStyle}
                       >
                         <button
                           type="button"
@@ -100,7 +111,8 @@ export default function InboxPopover({
                           className="focus-visible:ring-primary flex w-full items-start gap-3 rounded-2xl p-3 pr-11 text-left focus:outline-none focus-visible:ring-2"
                         >
                           <span
-                            className="bg-base-100 text-primary mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full shadow-sm transition-transform group-hover:scale-105"
+                            className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-105"
+                            style={inboxIconBubbleStyle}
                             aria-hidden="true"
                           >
                             {iconMap[notification.icon]}

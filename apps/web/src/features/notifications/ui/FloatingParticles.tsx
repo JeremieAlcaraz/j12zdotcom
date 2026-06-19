@@ -55,7 +55,8 @@ export default function FloatingParticles({ trigger }: { trigger: number }) {
             }}
             exit={{ opacity: 0 }}
             transition={{ duration: 2.6, delay: particle.delay, ease: 'easeOut' }}
-            className="text-primary absolute drop-shadow-sm"
+            className="absolute drop-shadow-sm"
+            style={{ color: 'var(--ds-primary)' }}
             aria-hidden="true"
           >
             <Heart

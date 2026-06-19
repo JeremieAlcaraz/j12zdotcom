@@ -4,6 +4,8 @@ import type { InboxNotification, InboxNotificationIcon } from '../model/types'
 import { Coffee, Heart, Sparkles, Star, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
+import { inboxModalIconStyle, inboxModalStyle } from './styles'
+
 const iconMap: Record<InboxNotificationIcon, ReactNode> = {
   heart: <Heart className="h-10 w-10 fill-current" />,
   star: <Star className="h-10 w-10 fill-current" />,
@@ -35,7 +37,8 @@ export default function InboxModal({
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
             transition={{ type: 'spring', damping: 25, stiffness: 340 }}
-            className="border-base-300 bg-base-100 text-base-content relative flex w-full max-w-[22rem] flex-col items-center rounded-[2rem] border p-8 text-center shadow-2xl"
+            className="text-base-content relative flex w-full max-w-[22rem] flex-col items-center rounded-[2rem] border p-8 text-center"
+            style={inboxModalStyle}
             role="dialog"
             aria-modal="true"
             aria-labelledby="header-inbox-modal-title"
@@ -50,7 +53,10 @@ export default function InboxModal({
               <X className="h-5 w-5" />
             </button>
 
-            <div className="bg-primary/10 text-primary mb-6 flex h-20 w-20 rotate-3 items-center justify-center rounded-[1.5rem] shadow-sm">
+            <div
+              className="mb-6 flex h-20 w-20 rotate-3 items-center justify-center rounded-[1.5rem] shadow-sm"
+              style={inboxModalIconStyle}
+            >
               {iconMap[notification.icon]}
             </div>
 

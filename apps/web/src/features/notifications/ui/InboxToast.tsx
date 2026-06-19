@@ -1,6 +1,8 @@
 import { Check } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
+import { inboxToastStyle } from './styles'
+
 export default function InboxToast({ message }: { message: string | null }) {
   const reduceMotion = useReducedMotion()
 
@@ -12,7 +14,8 @@ export default function InboxToast({ message }: { message: string | null }) {
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.96 }}
           transition={{ type: 'spring', damping: 22, stiffness: 380 }}
-          className="border-base-300 bg-base-content text-base-100 fixed bottom-8 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2.5 rounded-full border px-5 py-3 text-sm font-medium shadow-xl"
+          className="fixed bottom-8 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2.5 rounded-full border px-5 py-3 text-sm font-medium"
+          style={inboxToastStyle}
           role="status"
         >
           <span

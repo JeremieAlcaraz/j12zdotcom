@@ -39,6 +39,7 @@ Provide the site notification inbox experience, starting with a soft local heade
 ## Notes
 
 - V1 is intentionally static/local and frontend-only.
+- UI surfaces use DaisyUI utilities plus colocated token style constants in `ui/styles.ts` for shadows, mixed surfaces, and borders that need `var(--ds-*)` / `color-mix()` values.
 - User-facing copy stays French; code identifiers stay English.
 - The header should import through `@features/notifications` and remain a dumb consumer.
 - Component registry guard: this is a new feature and no colocated registry exists yet. If the notification component set grows beyond this small header inbox, consider adding `ui/notifications-components-registry.ts` rather than introducing it prematurely.
