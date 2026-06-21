@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Lightweight post-deploy integrity check for public Astro assets.
+ * Lightweight post-deploy integrity check for public Astro assets and event covers.
  *
  * Usage:
  *   BASE_URL=https://jeremiealcaraz.com pnpm --filter @jeremie/web check:public-assets
@@ -22,6 +22,7 @@ const timeoutMs = Number.parseInt(process.env.TIMEOUT_MS ?? String(DEFAULT_TIMEO
 
 const failures = []
 const seenAssets = new Set()
+const seenEventCovers = new Set()
 
 const log = (message) => console.log(message)
 const fail = (message) => failures.push(message)
@@ -46,10 +47,14 @@ for (const page of pages) {
 
   const html = await response.text()
   const assets = extractAstroAssets(html)
-  log(`✓ ${page} (${assets.length} Astro assets referenced)`)
+  const eventCovers = extractEventCovers(html)
+  log(`✓ ${page} (${assets.length} Astro assets referenced, ${eventCovers.length} event covers referenced)`)
 
   for (const asset of assets) {
     seenAssets.add(asset)
+  }
+  for (const cover of eventCovers) {
+    seenEventCovers.add(cover)
   }
 }
 
@@ -79,7 +84,9 @@ for (const asset of [...seenAssets].sort()) {
   }
 }
 
+await checkEventCovers()
 await checkMissingAstroAssetProbe()
+await checkMissingEventCoverProbe()
 
 if (failures.length > 0) {
   console.error('\nPublic asset integrity check failed:')
@@ -107,6 +114,17 @@ function extractAstroAssets(html) {
     .filter((asset, index, assets) => assets.indexOf(asset) === index)
 }
 
+function extractEventCovers(html) {
+  return [...html.matchAll(/((?:https?:\/\/[^"'<>\s),&]+)?\/covers\/events\/[^"'<>\s),&]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:\?[^"'<>\s),&]+)?)/gi)]
+    .map((match) => match[1])
+    .map((asset) => {
+      if (!asset.startsWith('http')) return asset
+      const url = new URL(asset)
+      return `${url.pathname}${url.search}`
+    })
+    .filter((asset, index, assets) => assets.indexOf(asset) === index)
+}
+
 function isJavaScriptContentType(contentType) {
   return [
     'text/javascript',
@@ -115,6 +133,14 @@ function isJavaScriptContentType(contentType) {
     'application/ecmascript',
     'text/ecmascript',
   ].some((allowed) => contentType.includes(allowed))
+}
+
+function isImageContentType(contentType) {
+  return contentType.toLowerCase().startsWith('image/')
+}
+
+function cacheControlForbidsStorage(cacheControl) {
+  return /(?:^|,\s*)no-store(?:\s*,|$)/i.test(cacheControl)
 }
 
 async function request(url, options) {
@@ -135,6 +161,35 @@ async function request(url, options) {
   }
 }
 
+async function checkEventCovers() {
+  if (seenEventCovers.size === 0) {
+    log('Skipping event cover checks (no /covers/events/* references found in selected pages)')
+    return
+  }
+
+  log(`Checking ${seenEventCovers.size} unique event covers`)
+
+  for (const cover of [...seenEventCovers].sort()) {
+    const response = await request(toUrl(cover), { method: 'HEAD' })
+    const contentType = response.headers.get('content-type') ?? ''
+    const cacheControl = response.headers.get('cache-control') ?? ''
+
+    if (!response.ok) {
+      fail(`${cover}: expected 200 event cover response, got ${response.status}`)
+      continue
+    }
+    if (!isImageContentType(contentType)) {
+      fail(`${cover}: expected image/* content-type, got ${contentType || '(missing content-type)'}`)
+    }
+    if (contentType.includes('text/html')) {
+      fail(`${cover}: event cover must not be served as text/html`)
+    }
+    if (!cacheControlForbidsStorage(cacheControl)) {
+      fail(`${cover}: mutable event cover must not be stored by shared/browser caches, got Cache-Control: ${cacheControl || '(missing)'}`)
+    }
+  }
+}
+
 async function checkMissingAstroAssetProbe() {
   const probePath = `/_astro/__missing-public-asset-probe-${Date.now()}.css`
   const response = await request(toUrl(probePath), { method: 'HEAD' })
@@ -152,4 +207,23 @@ async function checkMissingAstroAssetProbe() {
   }
 
   log(`✓ missing asset probe (${response.status}, ${contentType || 'no content-type'}, ${cacheControl || 'no cache-control'})`)
+}
+
+async function checkMissingEventCoverProbe() {
+  const probePath = `/covers/events/__missing-public-cover-probe-${Date.now()}.svg`
+  const response = await request(toUrl(probePath), { method: 'HEAD' })
+  const contentType = response.headers.get('content-type') ?? ''
+  const cacheControl = response.headers.get('cache-control') ?? ''
+
+  if (response.status !== 404) {
+    fail(`${probePath}: expected 404 for missing event cover, got ${response.status}`)
+  }
+  if (contentType.includes('text/html')) {
+    fail(`${probePath}: missing event cover must not be served as text/html`)
+  }
+  if (!cacheControlForbidsStorage(cacheControl)) {
+    fail(`${probePath}: missing event cover must not be cacheable, got Cache-Control: ${cacheControl || '(missing)'}`)
+  }
+
+  log(`✓ missing event cover probe (${response.status}, ${contentType || 'no content-type'}, ${cacheControl || 'no cache-control'})`)
 }
