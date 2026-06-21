@@ -13,6 +13,7 @@ interface Props {
 
 // ✅ DESTRUCTURATION DES PROPS avec valeurs par défaut
 const { links = defaultLinks } = Astro.props
+const showHeaderInbox = import.meta.env.DEV
 ---
 
 <!-- ==========================================
@@ -105,7 +106,7 @@ const { links = defaultLinks } = Astro.props
     <AuthNavControls client:only="react" />
 
     <!-- SOFT INBOX -->
-    <HeaderInbox client:only="react" />
+    {showHeaderInbox && <HeaderInbox client:only="react" />}
 
     <!-- BOUTON RECHERCHE -->
     <SearchModal client:load />
