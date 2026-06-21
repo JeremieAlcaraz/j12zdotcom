@@ -20,6 +20,7 @@ const iconMap: Record<InboxNotificationIcon, ReactNode> = {
 }
 
 interface InboxPopoverProps {
+  id: string
   isOpen: boolean
   notifications: InboxNotification[]
   unreadCount: number
@@ -31,6 +32,7 @@ interface InboxPopoverProps {
 }
 
 export default function InboxPopover({
+  id,
   isOpen,
   notifications,
   unreadCount,
@@ -55,17 +57,20 @@ export default function InboxPopover({
           animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 340, damping: 25 }}
+          id={id}
           className="text-base-content fixed right-2 top-20 z-50 flex max-h-[min(32rem,calc(100vh-6rem))] w-[min(24rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-[1.5rem] border sm:absolute sm:right-0 sm:top-full sm:mt-3"
           style={inboxPopoverStyle}
           role="dialog"
-          aria-label="Boîte de réception douce"
+          aria-labelledby={`${id}-title`}
         >
           <div
             className="flex items-center justify-between border-b px-5 py-4"
             style={inboxHeaderStyle}
           >
             <div>
-              <h2 className="text-base font-semibold tracking-tight">Inbox</h2>
+              <h2 id={`${id}-title`} className="text-base font-semibold tracking-tight">
+                Inbox
+              </h2>
               <p className="text-base-content/55 text-xs">Des petits mots pour garder le cap.</p>
             </div>
 
@@ -74,6 +79,7 @@ export default function InboxPopover({
                 type="button"
                 onClick={handleMarkAllAsRead}
                 className="btn btn-ghost btn-xs text-primary rounded-full"
+                aria-label={`Marquer ${unreadCount} messages comme lus`}
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 Tout lire
@@ -109,6 +115,10 @@ export default function InboxPopover({
                           type="button"
                           onClick={() => onNotificationSelect(notification)}
                           className="focus-visible:ring-primary flex w-full items-start gap-3 rounded-2xl p-3 pr-11 text-left focus:outline-none focus-visible:ring-2"
+                          aria-expanded={
+                            notification.actionType === 'expand' ? isExpanded : undefined
+                          }
+                          aria-haspopup={notification.actionType === 'modal' ? 'dialog' : undefined}
                         >
                           <span
                             className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-105"

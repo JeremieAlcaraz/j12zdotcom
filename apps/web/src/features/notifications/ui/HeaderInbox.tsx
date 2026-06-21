@@ -14,6 +14,7 @@ export default function HeaderInbox() {
   const popoverId = useId()
   const reduceMotion = useReducedMotion()
   const rootRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
   const [isOpen, setIsOpen] = useState(false)
   const [notifications, setNotifications] = useState<InboxNotification[]>(initialInboxNotifications)
   const [expandedId, setExpandedId] = useState<string | null>(null)
@@ -23,21 +24,37 @@ export default function HeaderInbox() {
 
   const unreadCount = notifications.filter(notification => !notification.isRead).length
 
+  const focusTrigger = () => {
+    window.requestAnimationFrame(() => buttonRef.current?.focus())
+  }
+
+  const closeInbox = ({ returnFocus = false }: { returnFocus?: boolean } = {}) => {
+    setIsOpen(false)
+    setExpandedId(null)
+    if (returnFocus) focusTrigger()
+  }
+
+  const closeModal = ({ returnFocus = true }: { returnFocus?: boolean } = {}) => {
+    setSelectedNotification(null)
+    if (returnFocus) focusTrigger()
+  }
+
   useEffect(() => {
     if (!isOpen && !selectedNotification) return undefined
 
     const handlePointerDown = (event: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
-        setExpandedId(null)
+        closeInbox()
       }
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setIsOpen(false)
-        setSelectedNotification(null)
-        setExpandedId(null)
+        if (selectedNotification) {
+          closeModal()
+          return
+        }
+        closeInbox({ returnFocus: true })
       }
     }
 
@@ -97,17 +114,26 @@ export default function HeaderInbox() {
   }
 
   const handleModalClose = () => {
-    setSelectedNotification(null)
+    closeModal()
     setToastMessage('Lettre gardée avec soin ✨')
+  }
+
+  const handleModalDismiss = () => {
+    closeModal()
   }
 
   return (
     <div className="relative" ref={rootRef}>
       <FloatingParticles trigger={particleTrigger} />
       <InboxToast message={toastMessage} />
-      <InboxModal notification={selectedNotification} onClose={handleModalClose} />
+      <InboxModal
+        notification={selectedNotification}
+        onClose={handleModalClose}
+        onDismiss={handleModalDismiss}
+      />
 
       <motion.button
+        ref={buttonRef}
         type="button"
         animate={!reduceMotion && unreadCount > 0 && !isOpen ? 'unread' : 'idle'}
         variants={{
@@ -118,11 +144,18 @@ export default function HeaderInbox() {
           idle: { rotate: 0, scale: 1 },
         }}
         transition={{ duration: 0.55, repeat: Infinity, repeatDelay: 4, ease: 'easeInOut' }}
-        onClick={() => setIsOpen(current => !current)}
+        onClick={() => {
+          if (isOpen) {
+            closeInbox()
+            return
+          }
+          setIsOpen(true)
+        }}
         className="btn btn-ghost btn-circle group relative"
         aria-label={unreadCount > 0 ? `Ouvrir l'inbox, ${unreadCount} non lus` : "Ouvrir l'inbox"}
         aria-expanded={isOpen}
         aria-controls={popoverId}
+        aria-haspopup="dialog"
       >
         <span className="relative flex h-6 w-6 items-center justify-center" aria-hidden="true">
           <Mail
@@ -149,8 +182,9 @@ export default function HeaderInbox() {
         </AnimatePresence>
       </motion.button>
 
-      <div id={popoverId}>
+      <div>
         <InboxPopover
+          id={popoverId}
           isOpen={isOpen}
           notifications={notifications}
           unreadCount={unreadCount}
