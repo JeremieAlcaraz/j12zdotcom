@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 
-const STORAGE_KEY = 'j12z-beta-alert-dismissed'
-const message = "Site encore en bêta — sortie le 18 mai 2026. Des bugs peuvent survenir : merci de ta patience !"
+const STORAGE_KEY = 'j12z-launch-bonus-banner-dismissed'
+const message = "Pour fêter le lancement tout en douceur, 2 tickets roses sont distribués chaque mois jusqu’à la fin de l’année 💜"
 const marqueeItems = [0, 1, 2]
 
-export default function BetaAlert() {
+export default function LaunchBonusBanner() {
   const [isVisible, setIsVisible] = useState(true)
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export default function BetaAlert() {
 
   const dismiss = () => {
     localStorage.setItem(STORAGE_KEY, 'true')
-    document.documentElement.classList.add('beta-alert-dismissed')
+    document.documentElement.classList.add('launch-bonus-banner-dismissed')
     setIsVisible(false)
   }
 
@@ -22,13 +22,13 @@ export default function BetaAlert() {
 
   return (
     <aside
-      id="beta-alert-container"
-      aria-label="Information beta du site"
+      id="launch-bonus-banner-container"
+      aria-label="Bonus de lancement tickets roses"
       className="relative z-40 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center border-y border-base-content/35 bg-base-100/95 text-base-content shadow-[0_1px_0_color-mix(in_oklch,var(--color-base-content)_12%,transparent)] backdrop-blur"
     >
       <div className="overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,black_2rem,black_calc(100%-2rem),transparent)]">
         <motion.div
-          id="beta-alert-marquee"
+          id="launch-bonus-banner-marquee"
           initial={{ x: '0%' }}
           animate={{ x: '-50%' }}
           transition={{
@@ -45,7 +45,7 @@ export default function BetaAlert() {
                   key={`${group}-${item}`}
                   className="text-xs font-semibold tracking-wide md:text-sm"
                 >
-                  <span aria-hidden="true">⚠️</span> {message}
+                  <span aria-hidden="true">🎟️</span> {message}
                 </span>
               ))}
             </div>
@@ -55,7 +55,7 @@ export default function BetaAlert() {
 
       <button
         type="button"
-        aria-label="Masquer l'alerte beta"
+        aria-label="Masquer le bonus de lancement"
         className="mr-3 grid size-7 place-items-center rounded-full border border-base-content/35 bg-base-100/80 text-base leading-none font-bold text-base-content shadow-sm transition hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content"
         onClick={dismiss}
       >

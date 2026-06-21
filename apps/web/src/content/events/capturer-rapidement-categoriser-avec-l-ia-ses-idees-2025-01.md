@@ -11,7 +11,6 @@ themes:
   - organisation
 canonicalFormat: atelier
 mode: en-ligne
-status: past
 mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false

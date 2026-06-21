@@ -12,7 +12,6 @@ themes:
   - productivite
 canonicalFormat: masterclass
 mode: en-ligne
-status: upcoming
 mascotPosture: neutral
 coverStyle: event-hero-v1
 coverGenerated: false

@@ -3,6 +3,7 @@ import type { NavLink } from '@site/config/types'
 import Icon from '@jeremie/ui/atoms/Icon.astro'
 import Logo from '@jeremie/ui/atoms/Logo.astro'
 import AuthNavControls from '@features/auth/ui/AuthNavControls'
+import { HeaderInbox } from '@features/notifications'
 import { SearchModal } from '@features/search'
 import { defaultLinks } from '@site/config/navigation' // Valeurs par défaut pour les liens
 
@@ -102,6 +103,9 @@ const { links = defaultLinks } = Astro.props
   <div class="navbar-end gap-2">
     <!-- AUTH NAV -->
     <AuthNavControls client:only="react" />
+
+    <!-- SOFT INBOX -->
+    <HeaderInbox client:only="react" />
 
     <!-- BOUTON RECHERCHE -->
     <SearchModal client:load />

@@ -27,7 +27,6 @@ export function isPastEvent(params: {
   now?: Date
 }): boolean {
   if (params.lifecycleStatus === 'past') return true
-  if (params.lifecycleStatus === 'upcoming') return false
 
   if (!params.eventDate) return false
 
