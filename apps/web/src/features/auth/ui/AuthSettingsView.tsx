@@ -11,7 +11,7 @@ import AuthUiFallback from './AuthUiFallback'
 import { authViewLocalization } from './auth-ui.localization'
 import { authSettingsCardsClassNames } from './auth-ui.theme'
 import './auth-settings-layout.css'
-import { useWallet, WalletSummary } from '@features/gamification'
+import { LoveCoinsRulesSummary, useWallet, WalletSummary } from '@features/gamification'
 import { authClient } from '@/lib/auth-client'
 import { buildAuthAvatarSeed, buildAuthAvatarUrl, optimizeAvatarForUpload, resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthSettingsViewProps } from './auth-ui.types'
@@ -322,32 +322,35 @@ export default function AuthSettingsView({
                 />
 
                 {wallet && (
-                  <ul className="mt-4 grid gap-2 text-xs font-medium leading-relaxed text-base-content/78">
-                    <li className="flex items-start gap-2">
-                      <img src="/ticket-free.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>Ticket Rose offert chaque mois, expire le {freeTicketExpiryLabel}.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <img src="/ticket-paid.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>
-                        Ticket Violet permanent, disponible sur la{' '}
-                        <a href="/shop/ticket-violet" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
-                          boutique
-                        </a>
-                        .
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <img src="/love-coin.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>
-                        Love Coins utilisables pour obtenir des Tickets Violet ({' '}
-                        <a href="/blog/love-coins" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
-                          en savoir plus
-                        </a>
-                        ).
-                      </span>
-                    </li>
-                  </ul>
+                  <>
+                    <ul className="mt-4 grid gap-2 text-xs font-medium leading-relaxed text-base-content/78">
+                      <li className="flex items-start gap-2">
+                        <img src="/ticket-free.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>Ticket Rose offert chaque mois, expire le {freeTicketExpiryLabel}.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <img src="/ticket-paid.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>
+                          Ticket Violet permanent, disponible sur la{' '}
+                          <a href="/shop/ticket-violet" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                            boutique
+                          </a>
+                          .
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <img src="/love-coin.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>
+                          Love Coins utilisables pour obtenir des Tickets Violet ({' '}
+                          <a href="/blog/love-coins" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                            en savoir plus
+                          </a>
+                          ).
+                        </span>
+                      </li>
+                    </ul>
+                    <LoveCoinsRulesSummary />
+                  </>
                 )}
                   </section>
                 </div>
