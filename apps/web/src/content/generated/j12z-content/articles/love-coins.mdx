@@ -34,27 +34,25 @@ import {
   ArticleFAQ,
   ArticleKeyPoints,
   ArticleLinkButton,
-  ArticleTable,
 } from '@/features/blog/components/core-editorial-components'
-import { loveCoinsPerTicket, loveCoinsRedemptionRows, loveCoinsRewardRows } from '@features/gamification/model/loveCoinsGuideRules'
 
 Les **Love Coins** sont une monnaie d’engagement : tu en gagnes quand certaines actions utiles à la communauté sont validées, puis tu peux les échanger contre un **Ticket Violet**.
 
-Le principe tient en trois gestes simples : participer, suivre ton solde, puis convertir tes coins quand tu atteins le seuil actuel.
+Le principe tient en trois gestes simples : participer, gagner des coins, puis les utiliser quand tu veux obtenir un Ticket Violet.
 
-<ArticleCallout eyebrow="Règle actuelle" title={`${loveCoinsPerTicket} Love Coins = 1 Ticket Violet`} tone="salmon" icon="🎟️">
-  Cette règle est affichée dans ton espace compte et dans la boutique. Si elle évolue un jour, le site indiquera toujours le seuil à jour avant l’échange.
+<ArticleCallout eyebrow="À retenir" title="Des coins, puis un ticket" tone="salmon" icon="🎟️">
+  Quand tu as assez de Love Coins, tu peux les échanger contre un Ticket Violet. Ton solde reste visible dans ton compte, et l’échange se fait directement sur le site.
 </ArticleCallout>
 
 <ArticleDivider />
 
 ## En 30 secondes : comment ça marche
 
-1. Tu gagnes des Love Coins via certaines actions validées : commentaires, participation à un événement, profil complété, témoignage approuvé, etc.
-2. Ton solde est visible dans ton espace compte.
-3. Dès que ton solde respecte la règle actuelle, tu peux échanger tes Love Coins contre 1 Ticket Violet.
+1. Tu gagnes des Love Coins via certaines actions validées : commentaires utiles, participation à un événement, profil complété, témoignage approuvé, etc.
+2. Ton solde augmente automatiquement après validation.
+3. Quand tu en as assez, tu peux les échanger contre 1 Ticket Violet.
 
-Tu peux consulter ton solde ici : [ouvrir mon espace compte](/auth/settings).
+Tu peux consulter ton solde ici : [ouvrir mon compte](/auth/settings).
 
 <ArticleDivider />
 
@@ -73,31 +71,26 @@ Tu peux aussi acheter directement un Ticket Violet depuis la [boutique Ticket Vi
 
 ## Comment gagner des Love Coins
 
-<ArticleTable
-  caption="Actions récompensées en Love Coins"
-  columns={[
-    { key: 'action', label: 'Action' },
-    { key: 'coins', label: 'Coins', align: 'right', tone: 'salmon' },
-    { key: 'validation', label: 'Validation' },
-    { key: 'limit', label: 'Limite' },
+Les Love Coins récompensent surtout les actions qui rendent l’espace plus vivant, plus utile ou plus fiable pour les autres membres.
+
+<ArticleKeyPoints
+  title="Actions qui peuvent rapporter des Love Coins"
+  points={[
+    'Écrire un commentaire utile, après validation ou modération.',
+    'Participer à un événement confirmé.',
+    'Compléter ton profil membre.',
+    'Partager un témoignage écrit approuvé.',
+    'Partager un témoignage vidéo approuvé.',
   ]}
-  rows={loveCoinsRewardRows}
 />
+
+Les montants exacts peuvent évoluer. Plutôt que de retenir un barème, garde le réflexe simple : ton compte affiche ton solde et les actions disponibles au moment où tu veux utiliser tes coins.
 
 <ArticleDivider />
 
 ## Conversion en Ticket Violet
 
-La règle actuelle est :
-
-<ArticleTable
-  caption="Conversion Love Coins vers Ticket Violet"
-  columns={[
-    { key: 'exchange', label: 'Échange', tone: 'salmon' },
-    { key: 'result', label: 'Résultat' },
-  ]}
-  rows={loveCoinsRedemptionRows}
-/>
+Quand tu as assez de Love Coins, tu peux les convertir en **1 Ticket Violet**. Le site affiche le bouton d’échange au bon moment, avec la règle en vigueur.
 
 Quand tu confirmes l’échange :
 
@@ -105,7 +98,7 @@ Quand tu confirmes l’échange :
 - 1 Ticket Violet est ajouté à ton compte ;
 - ton solde Love Coins est mis à jour.
 
-L’échange se fait depuis ton espace compte ou depuis la page [Ticket Violet](/shop/ticket-violet), si ton solde est suffisant.
+L’échange se fait depuis ton compte ou depuis la page [Ticket Violet](/shop/ticket-violet), si ton solde est suffisant.
 
 <ArticleDivider />
 
@@ -115,7 +108,7 @@ L’échange se fait depuis ton espace compte ou depuis la page [Ticket Violet](
   title="Les garde-fous du système"
   points={[
     'Une même action validée ne peut pas rapporter deux fois des Love Coins.',
-    'Les commentaires sont plafonnés : seuls 3 commentaires peuvent être récompensés sur une période de 7 jours.',
+    'Certaines actions peuvent être plafonnées sur une période donnée.',
     'Une participation confirmée ne peut être récompensée qu’une fois par événement.',
     'Le bonus profil complété n’est donné qu’une seule fois.',
     'Un témoignage doit être approuvé avant d’être récompensé.',
@@ -132,22 +125,22 @@ Ces règles existent pour garder un système simple, lisible et juste pour tout 
 <ArticleKeyPoints
   title="Parcours engagement naturel"
   points={[
-    '6 commentaires approuvés sur 2 semaines → 30 coins.',
-    '2 participations à des événements → 20 coins.',
-    'Profil complété → 15 coins.',
-    '7 commentaires approuvés supplémentaires, dans les limites → 35 coins.',
-    'Total : 100 coins → 1 Ticket Violet.',
+    'Tu participes régulièrement aux événements.',
+    'Tu laisses des commentaires utiles quand tu as un vrai retour à partager.',
+    'Tu complètes ton profil pour aider les autres membres à mieux te connaître.',
+    'Tu suis ton solde au fil de tes contributions.',
+    'Quand tu en as assez, tu peux les échanger contre un Ticket Violet.',
   ]}
 />
 
 <ArticleKeyPoints
   title="Parcours progressif"
   points={[
-    '1 événement par mois pendant 3 mois → 30 coins.',
-    '2 commentaires par mois pendant 3 mois → 30 coins.',
-    'Profil complété → 15 coins.',
-    'Activité complémentaire validée → 25 coins.',
-    'Total : 100 coins → 1 Ticket Violet.',
+    'Tu avances à ton rythme, sans chercher à optimiser chaque action.',
+    'Tu gagnes des Love Coins quand tes contributions sont validées.',
+    'Tu gardes une vision claire de ton solde.',
+    'Tu peux acheter un Ticket Violet si tu veux participer sans attendre.',
+    'Tu peux aussi attendre d’avoir assez de Love Coins pour faire l’échange.',
   ]}
 />
 
@@ -165,7 +158,7 @@ Ces règles existent pour garder un système simple, lisible et juste pour tout 
     {
       id: 'quand-echanger-coins',
       question: 'Quand puis-je échanger mes coins ?',
-      answer: `Dès que ton solde atteint le seuil actuel affiché dans ton espace compte. Aujourd'hui, ce seuil est de ${loveCoinsPerTicket} Love Coins pour 1 Ticket Violet.`,
+      answer: 'Quand ton solde est suffisant, le site te propose l’échange contre un Ticket Violet.',
     },
     {
       id: 'apres-echange-ticket-violet',
