@@ -3,13 +3,13 @@ import { defineCollection, z } from 'astro:content'
 import { THEMES, FORMATS, LEVELS, EDITORIAL_STATUSES } from '../model'
 
 export const articleCollection = defineCollection({
-  loader: glob({ pattern: ['**/*.{md,mdx}'], base: 'src/content/blog' }),
+  loader: glob({ pattern: ['**/*.{md,mdx}'], base: 'src/content/generated/j12z-content/prod/articles' }),
   schema: z.object({
     draft: z.boolean().default(false),
     title: z.string(),
     meta_title: z.string().optional(),
     description: z.string().optional(),
-    date: z.date(),
+    date: z.coerce.date(),
     image: z.string().optional(),
     heroImage: z.string().optional(),
     author: z.string().default('Admin'),
@@ -17,7 +17,7 @@ export const articleCollection = defineCollection({
     themes: z.array(z.enum(THEMES)).min(1, 'Au moins un thème canonique requis.'),
     // Canonical editorial status
     editorialStatus: z.enum(EDITORIAL_STATUSES),
-    publishedAt: z.date().optional(),
+    publishedAt: z.coerce.date().optional(),
     excerpt: z.string().optional(),
     format: z.enum(FORMATS).optional(),
     level: z.enum(LEVELS).optional(),

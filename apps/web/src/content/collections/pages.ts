@@ -33,7 +33,7 @@ const pageBlock = z.discriminatedUnion('type', [
 export type PageBlock = z.infer<typeof pageBlock>
 
 export const pagesCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/pages' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/generated/j12z-content/prod/pages' }),
   schema: z.object({
     title: z.string().min(1).max(80),
     excerpt: z.string().max(240).optional(),

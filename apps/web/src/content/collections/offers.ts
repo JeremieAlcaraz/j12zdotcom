@@ -3,7 +3,7 @@ import { defineCollection, z } from 'astro:content'
 import { THEMES, OFFER_TYPES, EDITORIAL_STATUSES, OFFER_LIFECYCLE_STATUSES } from '../model'
 
 export const offerCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/shop' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/generated/j12z-content/prod/offers' }),
   schema: z.object({
     title: z
       .string()
