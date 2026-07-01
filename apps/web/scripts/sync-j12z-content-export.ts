@@ -172,6 +172,39 @@ function estimateReadingTime(body: string): string {
   return `${minutes} min`
 }
 
+function countWords(value: string): number {
+  return value.trim().split(/\s+/).filter(Boolean).length
+}
+
+function titleCaseSlugPart(value: string): string {
+  const acronyms: Record<string, string> = {
+    ai: 'IA',
+    ia: 'IA',
+    crm: 'CRM',
+    n8n: 'n8n',
+    notion: 'Notion',
+  }
+  const normalized = value.toLowerCase()
+  if (acronyms[normalized]) return acronyms[normalized]
+  return normalized.charAt(0).toUpperCase() + normalized.slice(1)
+}
+
+function compactOfferTitle(record: ExportRecord): string {
+  const title = String(record.title ?? '').trim()
+  if (!title || countWords(title) <= 3) return title
+
+  const genericSlugParts = new Set(['formation', 'coaching', 'template', 'ticket', 'atelier', 'service', 'product'])
+  const slugParts = String(record.slug ?? '')
+    .split('-')
+    .map(part => part.trim())
+    .filter(part => part && !genericSlugParts.has(part))
+
+  const compactFromSlug = slugParts.slice(0, 3).map(titleCaseSlugPart).join(' ')
+  if (compactFromSlug) return compactFromSlug
+
+  return title.split(/\s+/).slice(0, 3).join(' ')
+}
+
 function extensionFor(record: ExportRecord): '.md' | '.mdx' {
   return record.bodyFormat === 'mdx-j12zdotcom' ? '.mdx' : '.md'
 }
@@ -244,8 +277,13 @@ function eventFrontmatter(record: ExportRecord): Record<string, unknown> {
 }
 
 function offerFrontmatter(record: ExportRecord): Record<string, unknown> {
+  const title = compactOfferTitle(record)
+  const originalTitle = title !== record.title ? record.title : undefined
+
   return {
     ...commonFrontmatter(record),
+    title,
+    originalTitle,
     lifecycleStatus: record.lifecycleStatus,
     subtitle: record.subtitle,
     meta_title: record.seoTitle,
@@ -343,9 +381,11 @@ function main(): void {
   }
   counts.topics = topics.length
 
+  const sourceExportDir = relative(REPO_ROOT, EXPORT_DIR)
+
   const generatedManifest = {
     generatedFrom: 'j12z-content',
-    sourceExportDir: EXPORT_DIR,
+    sourceExportDir,
     sourceSchemaVersion: manifest.schemaVersion,
     sourceExportMode: manifest.exportMode,
     sourceGeneratedAt: manifest.generatedAt,
@@ -358,7 +398,7 @@ function main(): void {
   }
   writeFileSync(join(OUTPUT_DIR, 'manifest.json'), JSON.stringify(generatedManifest, null, 2) + '\n')
 
-  writeFileSync(join(OUTPUT_DIR, 'README.md'), `# Generated j12z-content mirror\n\nThis directory is generated from the canonical \`j12z-content\` public export.\n\n\`\`\`txt\n${EXPORT_DIR}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\npnpm --filter @jeremie/web sync:j12z-content\n\`\`\`\n\nProduction website content must use the public export (\`exportMode: public\`) only. The sync script refuses preview exports.\n\nThe generated Markdown/MDX files are not wired into Astro collections yet; follow-up issues adapt collections and routes safely.\n`)
+  writeFileSync(join(OUTPUT_DIR, 'README.md'), `# Generated j12z-content mirror\n\nThis directory is generated from the canonical \`j12z-content\` public export.\n\n\`\`\`txt\n${sourceExportDir}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\npnpm --filter @jeremie/web sync:j12z-content\n\`\`\`\n\nProduction website content must use the public export (\`exportMode: public\`) only. The sync script refuses preview exports.\n\nThe generated Markdown/MDX files are not wired into Astro collections yet; follow-up issues adapt collections and routes safely.\n`)
 
   console.log('[sync:j12z-content] generated Astro mirror')
   console.log(`  export : ${EXPORT_DIR}`)
