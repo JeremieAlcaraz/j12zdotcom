@@ -1,0 +1,411 @@
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { basename, dirname, join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
+const WEB_ROOT = join(SCRIPT_DIR, '..')
+const REPO_ROOT = join(WEB_ROOT, '..', '..')
+const DEFAULT_EXPORT_DIR = join(REPO_ROOT, '..', '..', 'j12z-content', 'exports', 'j12zdotcom')
+const EXPORT_DIR = process.env.J12Z_CONTENT_EXPORT_DIR
+  ? join(process.env.J12Z_CONTENT_EXPORT_DIR)
+  : DEFAULT_EXPORT_DIR
+const OUTPUT_DIR = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content')
+
+const SUPPORTED_SCHEMA_VERSION = '1.0.0'
+const ASTRO_COLLECTIONS = ['articles', 'events', 'offers', 'pages'] as const
+const CONTRACT_COLLECTIONS = [...ASTRO_COLLECTIONS, 'topics'] as const
+
+type AstroCollection = (typeof ASTRO_COLLECTIONS)[number]
+type ContractCollection = (typeof CONTRACT_COLLECTIONS)[number]
+
+type ManifestEntry = string | { file?: string; id?: string; slug?: string; title?: string }
+
+type ExportManifest = {
+  schemaVersion?: string
+  exportMode?: string
+  generatedAt?: string
+  collections?: Partial<Record<ContractCollection | string, ManifestEntry[]>>
+}
+
+type ExportRecord = {
+  id?: string
+  collection?: string
+  sourceType?: string
+  sourcePath?: string
+  slug?: string
+  title?: string
+  status?: string
+  editorialStatus?: string
+  lifecycleStatus?: string
+  exportMode?: string
+  exportedAt?: string
+  bodyFormat?: string
+  body?: string
+  excerpt?: string
+  tags?: string[]
+  themes?: string[]
+  [key: string]: unknown
+}
+
+function fail(message: string): never {
+  console.error(`[sync:j12z-content] ${message}`)
+  process.exit(1)
+}
+
+function readJson<T>(path: string): T {
+  try {
+    return JSON.parse(readFileSync(path, 'utf8')) as T
+  } catch (error) {
+    fail(`failed to read JSON ${path}: ${error instanceof Error ? error.message : String(error)}`)
+  }
+}
+
+function assertManifest(manifest: ExportManifest): void {
+  if (manifest.schemaVersion !== SUPPORTED_SCHEMA_VERSION) {
+    fail(`unsupported schemaVersion ${JSON.stringify(manifest.schemaVersion)}; expected ${SUPPORTED_SCHEMA_VERSION}`)
+  }
+  if (manifest.exportMode !== 'public') {
+    fail(`refusing non-public exportMode ${JSON.stringify(manifest.exportMode)}; use exports/j12zdotcom for website production content`)
+  }
+  if (!manifest.collections || typeof manifest.collections !== 'object') {
+    fail('manifest is missing collections')
+  }
+
+  for (const key of Object.keys(manifest.collections)) {
+    if (!CONTRACT_COLLECTIONS.includes(key as ContractCollection)) {
+      fail(`manifest contains unknown collection ${JSON.stringify(key)}`)
+    }
+  }
+
+  for (const key of CONTRACT_COLLECTIONS) {
+    if (!Array.isArray(manifest.collections[key])) {
+      fail(`manifest is missing collection ${key}`)
+    }
+  }
+}
+
+function manifestEntryFile(entry: ManifestEntry, collection: string): string {
+  if (typeof entry === 'string') return entry
+  if (entry && typeof entry.file === 'string') return entry.file
+  fail(`manifest collection ${collection} contains an entry without a file path: ${JSON.stringify(entry)}`)
+}
+
+function assertRecord(record: ExportRecord, collection: AstroCollection, path: string): void {
+  if (record.exportMode !== 'public') {
+    fail(`${path} has exportMode ${JSON.stringify(record.exportMode)}; expected public`)
+  }
+  if (record.collection !== collection) {
+    fail(`${path} has collection ${JSON.stringify(record.collection)}; expected ${collection}`)
+  }
+  if (!record.slug || typeof record.slug !== 'string') {
+    fail(`${path} is missing slug`)
+  }
+  if (!record.title || typeof record.title !== 'string') {
+    fail(`${path} is missing title`)
+  }
+  if (typeof record.body !== 'string') {
+    fail(`${path} is missing string body`)
+  }
+}
+
+function yamlScalar(value: unknown): string {
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value)
+  if (value === null) return 'null'
+  return JSON.stringify(String(value ?? ''))
+}
+
+function yamlLinesForValue(key: string, value: unknown, indent = 0): string[] {
+  const pad = ' '.repeat(indent)
+
+  if (Array.isArray(value)) {
+    if (value.length === 0) return [`${pad}${key}: []`]
+
+    const lines = [`${pad}${key}:`]
+    for (const item of value) {
+      if (Array.isArray(item)) {
+        lines.push(`${pad}  -`)
+        for (const nested of item) lines.push(`${pad}    - ${yamlScalar(nested)}`)
+      } else if (item && typeof item === 'object') {
+        lines.push(`${pad}  -`)
+        for (const [childKey, childValue] of Object.entries(item as Record<string, unknown>)) {
+          if (childValue === undefined) continue
+          lines.push(...yamlLinesForValue(childKey, childValue, indent + 4))
+        }
+      } else {
+        lines.push(`${pad}  - ${yamlScalar(item)}`)
+      }
+    }
+    return lines
+  }
+
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>).filter(([, v]) => v !== undefined)
+    if (entries.length === 0) return [`${pad}${key}: {}`]
+
+    const lines = [`${pad}${key}:`]
+    for (const [childKey, childValue] of entries) {
+      lines.push(...yamlLinesForValue(childKey, childValue, indent + 2))
+    }
+    return lines
+  }
+
+  return [`${pad}${key}: ${yamlScalar(value)}`]
+}
+
+function frontmatter(data: Record<string, unknown>): string {
+  const lines = Object.entries(data)
+    .filter(([, value]) => value !== undefined)
+    .flatMap(([key, value]) => yamlLinesForValue(key, value))
+  return `---\n${lines.join('\n')}\n---\n\n`
+}
+
+function dateOnly(value: unknown): string | undefined {
+  if (!value) return undefined
+  const date = new Date(String(value))
+  if (Number.isNaN(date.getTime())) return undefined
+  return date.toISOString().slice(0, 10)
+}
+
+function estimateReadingTime(body: string): string {
+  const words = body.trim().split(/\s+/).filter(Boolean).length
+  const minutes = Math.max(1, Math.round(words / 220))
+  return `${minutes} min`
+}
+
+function countWords(value: string): number {
+  return value.trim().split(/\s+/).filter(Boolean).length
+}
+
+function titleCaseSlugPart(value: string): string {
+  const acronyms: Record<string, string> = {
+    ai: 'IA',
+    ia: 'IA',
+    crm: 'CRM',
+    n8n: 'n8n',
+    notion: 'Notion',
+  }
+  const normalized = value.toLowerCase()
+  if (acronyms[normalized]) return acronyms[normalized]
+  return normalized.charAt(0).toUpperCase() + normalized.slice(1)
+}
+
+function compactOfferTitle(record: ExportRecord): string {
+  const title = String(record.title ?? '').trim()
+  if (!title || countWords(title) <= 3) return title
+
+  const genericSlugParts = new Set(['formation', 'coaching', 'template', 'ticket', 'atelier', 'service', 'product'])
+  const slugParts = String(record.slug ?? '')
+    .split('-')
+    .map(part => part.trim())
+    .filter(part => part && !genericSlugParts.has(part))
+
+  const compactFromSlug = slugParts.slice(0, 3).map(titleCaseSlugPart).join(' ')
+  if (compactFromSlug) return compactFromSlug
+
+  return title.split(/\s+/).slice(0, 3).join(' ')
+}
+
+function extensionFor(record: ExportRecord): '.md' | '.mdx' {
+  return record.bodyFormat === 'mdx-j12zdotcom' ? '.mdx' : '.md'
+}
+
+function commonFrontmatter(record: ExportRecord): Record<string, unknown> {
+  return {
+    generatedFrom: 'j12z-content',
+    generatedBy: 'sync:j12z-content',
+    exportId: record.id,
+    exportCollection: record.collection,
+    sourceType: record.sourceType,
+    sourcePath: record.sourcePath,
+    exportMode: record.exportMode,
+    exportedAt: record.exportedAt,
+    bodyFormat: record.bodyFormat,
+    title: record.title,
+    excerpt: record.excerpt,
+    themes: record.themes ?? [],
+    tags: record.tags ?? [],
+    editorialStatus: record.editorialStatus,
+  }
+}
+
+function articleFrontmatter(record: ExportRecord): Record<string, unknown> {
+  const published = dateOnly(record.publishedAt) ?? dateOnly(record.exportedAt) ?? '1970-01-01'
+  const body = String(record.body ?? '')
+  return {
+    ...commonFrontmatter(record),
+    draft: false,
+    date: published,
+    publishedAt: published,
+    description: record.seoDescription ?? record.excerpt,
+    meta_title: record.seoTitle,
+    image: record.image,
+    author: record.author ?? 'Jérémie Alcaraz',
+    format: record.format,
+    level: record.level,
+    readingTime: record.readingTime ?? estimateReadingTime(body),
+    relatedPosts: record.relatedPosts,
+  }
+}
+
+function eventFrontmatter(record: ExportRecord): Record<string, unknown> {
+  return {
+    ...commonFrontmatter(record),
+    lifecycleStatus: record.lifecycleStatus,
+    time: record.time,
+    location: record.location ?? 'En ligne',
+    image: record.image ?? '/og-image.jpg',
+    socialImage: record.socialImage,
+    canonicalFormat: record.canonicalFormat ?? record.format ?? 'atelier',
+    mode: record.mode ?? 'en-ligne',
+    mascotPosture: record.mascotPosture ?? 'neutral',
+    coverStyle: record.coverStyle,
+    coverGenerated: record.coverGenerated,
+    replayUrl: record.replayUrl,
+    eventDate: record.eventDate,
+    eventEndDate: record.eventEndDate,
+    host: record.host ?? {
+      name: 'Jérémie Alcaraz',
+      avatar: '/images/jeremie-avatar.webp',
+      role: 'Organisateur',
+    },
+    group: record.group,
+    capacity: record.capacity,
+    attendeesCount: record.attendeesCount,
+    attendees: record.attendees,
+    relatedEvents: record.relatedEvents,
+  }
+}
+
+function offerFrontmatter(record: ExportRecord): Record<string, unknown> {
+  const title = compactOfferTitle(record)
+  const originalTitle = title !== record.title ? record.title : undefined
+
+  return {
+    ...commonFrontmatter(record),
+    title,
+    originalTitle,
+    lifecycleStatus: record.lifecycleStatus,
+    subtitle: record.subtitle,
+    meta_title: record.seoTitle,
+    meta_description: record.seoDescription,
+    seoImage: record.socialImage,
+    description: record.description ?? record.excerpt ?? record.title,
+    type: record.sourceType === 'product' ? 'product' : 'service',
+    price: record.price ?? 0,
+    priceType: record.priceType,
+    currency: record.currency ?? '€',
+    isNew: record.isNew ?? false,
+    featured: record.featured ?? false,
+    cover: record.image ?? '/og-image.jpg',
+    gallery: record.gallery ?? [],
+    ctaLabel: record.ctaLabel,
+    ctaUrl: record.ctaUrl,
+    stripePriceId: record.stripePriceId,
+    offerType: record.offerType ?? record.offer_type ?? 'divers',
+  }
+}
+
+function pageFrontmatter(record: ExportRecord): Record<string, unknown> {
+  return {
+    ...commonFrontmatter(record),
+    status: record.status === 'published' ? 'published' : 'draft',
+    seo: {
+      title: record.seoTitle,
+      description: record.seoDescription,
+      noindex: false,
+    },
+    updatedAt: dateOnly(record.updatedAt),
+    blocks: record.blocks ?? [],
+  }
+}
+
+function frontmatterFor(collection: AstroCollection, record: ExportRecord): Record<string, unknown> {
+  if (collection === 'articles') return articleFrontmatter(record)
+  if (collection === 'events') return eventFrontmatter(record)
+  if (collection === 'offers') return offerFrontmatter(record)
+  return pageFrontmatter(record)
+}
+
+function writeRecord(collection: AstroCollection, record: ExportRecord): string {
+  const ext = extensionFor(record)
+  const outputPath = join(OUTPUT_DIR, collection, `${record.slug}${ext}`)
+  mkdirSync(dirname(outputPath), { recursive: true })
+  const fm = frontmatter(frontmatterFor(collection, record))
+  writeFileSync(outputPath, fm + String(record.body ?? '').trimEnd() + '\n')
+  return relative(REPO_ROOT, outputPath)
+}
+
+function copyRecordJson(collection: AstroCollection, record: ExportRecord): void {
+  const outputPath = join(OUTPUT_DIR, '_records', collection, `${record.slug}.json`)
+  mkdirSync(dirname(outputPath), { recursive: true })
+  writeFileSync(outputPath, JSON.stringify(record, null, 2) + '\n')
+}
+
+function main(): void {
+  const indexPath = join(EXPORT_DIR, 'index.json')
+  if (!existsSync(indexPath)) fail(`missing export manifest: ${indexPath}`)
+
+  const manifest = readJson<ExportManifest>(indexPath)
+  assertManifest(manifest)
+
+  rmSync(OUTPUT_DIR, { recursive: true, force: true })
+  mkdirSync(OUTPUT_DIR, { recursive: true })
+
+  const written: Record<string, string[]> = {}
+  const counts: Record<string, number> = {}
+
+  for (const collection of ASTRO_COLLECTIONS) {
+    const entries = manifest.collections?.[collection] ?? []
+    written[collection] = []
+    counts[collection] = entries.length
+
+    for (const entry of entries) {
+      const recordFile = manifestEntryFile(entry, collection)
+      const recordPath = join(EXPORT_DIR, recordFile)
+      const record = readJson<ExportRecord>(recordPath)
+      assertRecord(record, collection, recordPath)
+      written[collection].push(writeRecord(collection, record))
+      copyRecordJson(collection, record)
+    }
+  }
+
+  const topics = manifest.collections?.topics ?? []
+  for (const topicEntry of topics) {
+    const topicPath = manifestEntryFile(topicEntry, 'topics')
+    const src = join(EXPORT_DIR, topicPath)
+    const topic = readJson<ExportRecord>(src)
+    const slug = topic.slug || basename(topicPath, '.json')
+    const out = join(OUTPUT_DIR, '_records', 'topics', `${slug}.json`)
+    mkdirSync(dirname(out), { recursive: true })
+    writeFileSync(out, JSON.stringify(topic, null, 2) + '\n')
+  }
+  counts.topics = topics.length
+
+  const sourceExportDir = relative(REPO_ROOT, EXPORT_DIR)
+
+  const generatedManifest = {
+    generatedFrom: 'j12z-content',
+    sourceExportDir,
+    sourceSchemaVersion: manifest.schemaVersion,
+    sourceExportMode: manifest.exportMode,
+    sourceGeneratedAt: manifest.generatedAt,
+    generatedAt: manifest.generatedAt,
+    outputDir: relative(REPO_ROOT, OUTPUT_DIR),
+    collections: counts,
+    astroCollections: ASTRO_COLLECTIONS,
+    recordJsonDir: '_records',
+    note: 'Generated directory. Do not edit manually; run pnpm --filter @jeremie/web sync:j12z-content.',
+  }
+  writeFileSync(join(OUTPUT_DIR, 'manifest.json'), JSON.stringify(generatedManifest, null, 2) + '\n')
+
+  writeFileSync(join(OUTPUT_DIR, 'README.md'), `# Generated j12z-content mirror\n\nThis directory is generated from the canonical \`j12z-content\` public export.\n\n\`\`\`txt\n${sourceExportDir}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\npnpm --filter @jeremie/web sync:j12z-content\n\`\`\`\n\nProduction website content must use the public export (\`exportMode: public\`) only. The sync script refuses preview exports.\n\nThe generated Markdown/MDX files are not wired into Astro collections yet; follow-up issues adapt collections and routes safely.\n`)
+
+  console.log('[sync:j12z-content] generated Astro mirror')
+  console.log(`  export : ${EXPORT_DIR}`)
+  console.log(`  output : ${relative(REPO_ROOT, OUTPUT_DIR)}`)
+  for (const collection of [...ASTRO_COLLECTIONS, 'topics']) {
+    console.log(`  ${collection.padEnd(8)} ${counts[collection] ?? 0}`)
+  }
+}
+
+main()

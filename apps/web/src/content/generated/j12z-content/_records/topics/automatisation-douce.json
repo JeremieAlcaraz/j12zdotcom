@@ -1,0 +1,20 @@
+{
+  "id": "topics/automatisation-douce",
+  "collection": "topics",
+  "sourceType": "topic",
+  "sourcePath": "topics/automatisation-douce.md",
+  "slug": "automatisation-douce",
+  "title": "Automatisation douce",
+  "status": "active",
+  "excerpt": "",
+  "tags": [
+    "automatisation",
+    "ai",
+    "numerique"
+  ],
+  "themes": [],
+  "exportMode": "public",
+  "exportedAt": "2026-06-22T12:00:00Z",
+  "body": "# Automatisation douce\n\nAutomatiser les flux répétitifs sans créer une usine à gaz ni perdre le contrôle.\n\n## Angles éditoriaux\n\n- Automatiser la capture d'idées.\n- Recycler un article en posts et event.\n- Scorer ou synthétiser des feedbacks clients.\n- Connecter Notion, IA et outils no-code de manière légère.\n\n## Liens\n\n- [[offers/services/formation-automatisation-douce]]\n- [[events/atelier-automatisation-ia-reels]]",
+  "bodyFormat": "markdown"
+}

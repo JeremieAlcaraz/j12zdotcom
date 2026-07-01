@@ -1,0 +1,39 @@
+{
+  "id": "events/atelier-mini-crm",
+  "collection": "events",
+  "sourceType": "event",
+  "sourcePath": "events/atelier-mini-crm.md",
+  "slug": "atelier-mini-crm",
+  "title": "Atelier Mini-CRM",
+  "status": "published",
+  "excerpt": "📍 Tu as du mal à suivre tes clients et à garder une vue d’ensemble sur tes interactions ?",
+  "tags": [
+    "notion",
+    "organisation"
+  ],
+  "themes": [
+    "notion",
+    "organisation"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-06-22T12:00:00Z",
+  "body": "📍 Tu as du mal à suivre tes clients et à garder une vue d’ensemble sur tes interactions ?\nCet atelier pratique te montre comment utiliser un Mini CRM pour structurer tes contacts, suivre tes opportunités et automatiser tes processus clients sans complexité.\n\n## Ce que tu vas apprendre\n\n- Créer un Mini CRM fonctionnel avec Notion pour gérer tes contacts et opportunités.\n- Appliquer des techniques simples pour automatiser les rappels et les suivis.\n- Découvrir des workflows accessibles pour une meilleure expérience client.\n\n## Pour qui\n\n- Entrepreneurs, freelances ou petites équipes cherchant une solution rapide et efficace pour gérer leurs relations clients.\n\n## Infos pratiques\n\n- **Date** : Mardi 21 janvier 2025 à 14h00\n- **Durée** : 1 heure.\n- **Lieu** : Online. · **Niveau** : Débutant/Intermédiaire. · **Prix** : Gratuit. · Résultat attendu :\n\n---\n\nRepars avec un Mini CRM prêt à l’emploi pour optimiser tes relations clients et gagner du temps !\n\n✨ Et si tu te demandes ce qu’est un CRM…\n\nPas de souci, je suis là pour ça ! 😊 · Un CRM (Customer Relationship Management, ou gestion de la relation client en français) est un outil qui t’aide à suivre et organiser toutes tes interactions avec tes clients ou prospects. · ChatGPT t’expliquera mieux que moi :p : · Imagine une sorte de carnet magique qui te rappelle à qui tu dois parler, pourquoi, et quand, tout en gardant une trace de ce que vous avez échangé. · C’est un indispensable pour rester organisé(e), offrir une expérience client au top et, surtout, te libérer l’esprit pour te concentrer sur ce que tu fais de mieux ! 🌟",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "past",
+  "eventDate": "2025-01-21T14:00:00+01:00",
+  "eventEndDate": "2025-01-21T15:00:00+01:00",
+  "canonicalFormat": "atelier",
+  "mode": "en-ligne",
+  "location": "En ligne",
+  "image": "/covers/events/atelier-mini-crm.svg",
+  "time": "14h à 15h CET",
+  "host": {
+    "name": "Jérémie Alcaraz",
+    "avatar": "/images/jeremie-avatar.webp",
+    "role": "Organisateur"
+  },
+  "mascotPosture": "neutral",
+  "coverStyle": "event-hero-v1",
+  "coverGenerated": false
+}
