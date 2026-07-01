@@ -9,7 +9,9 @@ const DEFAULT_EXPORT_DIR = join(REPO_ROOT, '..', '..', 'j12z-content', 'exports'
 const EXPORT_DIR = process.env.J12Z_CONTENT_EXPORT_DIR
   ? join(process.env.J12Z_CONTENT_EXPORT_DIR)
   : DEFAULT_EXPORT_DIR
-const OUTPUT_DIR = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content')
+const GENERATED_BASE_DIR = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content')
+const OUTPUT_DIR = join(GENERATED_BASE_DIR, 'prod')
+const DEV_OUTPUT_DIR = join(GENERATED_BASE_DIR, 'dev')
 
 const SUPPORTED_SCHEMA_VERSION = '1.0.0'
 const ASTRO_COLLECTIONS = ['articles', 'events', 'offers', 'pages'] as const
@@ -341,6 +343,12 @@ function copyRecordJson(collection: AstroCollection, record: ExportRecord): void
   writeFileSync(outputPath, JSON.stringify(record, null, 2) + '\n')
 }
 
+function cleanupLegacyFlatMirror(): void {
+  for (const name of [...ASTRO_COLLECTIONS, '_records', 'manifest.json', 'README.md']) {
+    rmSync(join(GENERATED_BASE_DIR, name), { recursive: true, force: true })
+  }
+}
+
 function main(): void {
   const indexPath = join(EXPORT_DIR, 'index.json')
   if (!existsSync(indexPath)) fail(`missing export manifest: ${indexPath}`)
@@ -348,8 +356,10 @@ function main(): void {
   const manifest = readJson<ExportManifest>(indexPath)
   assertManifest(manifest)
 
+  cleanupLegacyFlatMirror()
   rmSync(OUTPUT_DIR, { recursive: true, force: true })
   mkdirSync(OUTPUT_DIR, { recursive: true })
+  mkdirSync(DEV_OUTPUT_DIR, { recursive: true })
 
   const written: Record<string, string[]> = {}
   const counts: Record<string, number> = {}
@@ -391,6 +401,7 @@ function main(): void {
     sourceGeneratedAt: manifest.generatedAt,
     generatedAt: manifest.generatedAt,
     outputDir: relative(REPO_ROOT, OUTPUT_DIR),
+    devOutputDir: relative(REPO_ROOT, DEV_OUTPUT_DIR),
     collections: counts,
     astroCollections: ASTRO_COLLECTIONS,
     recordJsonDir: '_records',
@@ -398,7 +409,7 @@ function main(): void {
   }
   writeFileSync(join(OUTPUT_DIR, 'manifest.json'), JSON.stringify(generatedManifest, null, 2) + '\n')
 
-  writeFileSync(join(OUTPUT_DIR, 'README.md'), `# Generated j12z-content mirror\n\nThis directory is generated from the canonical \`j12z-content\` public export.\n\n\`\`\`txt\n${sourceExportDir}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\npnpm --filter @jeremie/web sync:j12z-content\n\`\`\`\n\nProduction website content must use the public export (\`exportMode: public\`) only. The sync script refuses preview exports.\n\nThe generated Markdown/MDX files are not wired into Astro collections yet; follow-up issues adapt collections and routes safely.\n`)
+  writeFileSync(join(OUTPUT_DIR, 'README.md'), `# Generated j12z-content production mirror\n\nThis directory is generated from the canonical \`j12z-content\` production export.\n\n\`\`\`txt\n${sourceExportDir}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\npnpm --filter @jeremie/web sync:j12z-content\n\`\`\`\n\nProduction website content must use the public export (\`exportMode: public\`) only. The sync script refuses preview exports.\n\nThe generated Markdown/MDX files are not wired into Astro collections yet; follow-up issues adapt collections and routes safely.\n`)
 
   console.log('[sync:j12z-content] generated Astro mirror')
   console.log(`  export : ${EXPORT_DIR}`)

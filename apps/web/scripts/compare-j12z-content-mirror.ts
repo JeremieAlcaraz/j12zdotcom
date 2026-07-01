@@ -7,7 +7,7 @@ import matter from 'gray-matter'
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const WEB_ROOT = join(SCRIPT_DIR, '..')
 const REPO_ROOT = join(WEB_ROOT, '..', '..')
-const GENERATED_ROOT = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content')
+const GENERATED_ROOT = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content', 'prod')
 const REPORT_PATH = join(REPO_ROOT, '_docs', 'editorial', 'J12Z-CONTENT-MIRROR-PARITY.md')
 const STRICT = process.argv.includes('--strict')
 
@@ -54,7 +54,7 @@ const collections: CollectionConfig[] = [
     currentDir: join(WEB_ROOT, 'src', 'content', 'blog'),
     generatedDir: join(GENERATED_ROOT, 'articles'),
     currentLabel: 'apps/web/src/content/blog',
-    generatedLabel: 'apps/web/src/content/generated/j12z-content/articles',
+    generatedLabel: 'apps/web/src/content/generated/j12z-content/prod/articles',
     essentialFields: ['title', 'editorialStatus', 'themes', 'date', 'publishedAt'],
   },
   {
@@ -62,7 +62,7 @@ const collections: CollectionConfig[] = [
     currentDir: join(WEB_ROOT, 'src', 'content', 'events'),
     generatedDir: join(GENERATED_ROOT, 'events'),
     currentLabel: 'apps/web/src/content/events',
-    generatedLabel: 'apps/web/src/content/generated/j12z-content/events',
+    generatedLabel: 'apps/web/src/content/generated/j12z-content/prod/events',
     essentialFields: ['title', 'editorialStatus', 'lifecycleStatus', 'eventDate', 'eventEndDate', 'canonicalFormat', 'mode', 'location'],
   },
   {
@@ -70,7 +70,7 @@ const collections: CollectionConfig[] = [
     currentDir: join(WEB_ROOT, 'src', 'content', 'shop'),
     generatedDir: join(GENERATED_ROOT, 'offers'),
     currentLabel: 'apps/web/src/content/shop',
-    generatedLabel: 'apps/web/src/content/generated/j12z-content/offers',
+    generatedLabel: 'apps/web/src/content/generated/j12z-content/prod/offers',
     essentialFields: ['title', 'originalTitle', 'editorialStatus', 'lifecycleStatus', 'themes', 'price', 'currency', 'offerType'],
   },
   {
@@ -78,7 +78,7 @@ const collections: CollectionConfig[] = [
     currentDir: join(WEB_ROOT, 'src', 'content', 'pages'),
     generatedDir: join(GENERATED_ROOT, 'pages'),
     currentLabel: 'apps/web/src/content/pages',
-    generatedLabel: 'apps/web/src/content/generated/j12z-content/pages',
+    generatedLabel: 'apps/web/src/content/generated/j12z-content/prod/pages',
     essentialFields: ['title', 'status', 'editorialStatus'],
   },
 ]

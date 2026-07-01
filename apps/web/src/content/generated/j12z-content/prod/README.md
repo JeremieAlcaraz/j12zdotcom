@@ -1,6 +1,6 @@
-# Generated j12z-content mirror
+# Generated j12z-content production mirror
 
-This directory is generated from the canonical `j12z-content` public export.
+This directory is generated from the canonical `j12z-content` production export.
 
 ```txt
 ../../j12z-content/exports/j12zdotcom/prod
