@@ -1,0 +1,24 @@
+{
+  "generatedFrom": "j12z-content",
+  "sourceExportDir": "~/code/j12z-content/exports/j12zdotcom",
+  "sourceSchemaVersion": "1.0.0",
+  "sourceExportMode": "public",
+  "sourceGeneratedAt": "2026-06-22T12:00:00Z",
+  "generatedAt": "2026-06-22T12:00:00Z",
+  "outputDir": "apps/web/src/content/generated/j12z-content",
+  "collections": {
+    "articles": 6,
+    "events": 32,
+    "offers": 3,
+    "pages": 2,
+    "topics": 3
+  },
+  "astroCollections": [
+    "articles",
+    "events",
+    "offers",
+    "pages"
+  ],
+  "recordJsonDir": "_records",
+  "note": "Generated directory. Do not edit manually; run pnpm --filter @jeremie/web sync:j12z-content."
+}

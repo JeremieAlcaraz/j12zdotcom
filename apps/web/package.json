@@ -28,6 +28,8 @@
     "e2e:gamification-wallet-redeem": "bun run e2e/gamification-wallet-redeem.e2e.ts",
     "shop:inventory": "bun run scripts/shop-inventory.ts",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
+    "sync:j12z-content": "bun run scripts/sync-j12z-content-export.ts",
+    "check:j12z-content-sync": "pnpm run sync:j12z-content && git diff --exit-code -- src/content/generated/j12z-content",
     "backfill:offers": "bun run scripts/backfill-offer-catalog.ts",
     "watch:content": "bun run scripts/content-watcher.ts",
     "build": "astro check && astro build",
