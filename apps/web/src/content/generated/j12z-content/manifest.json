@@ -1,16 +1,16 @@
 {
   "generatedFrom": "j12z-content",
-  "sourceExportDir": "../../j12z-content/exports/j12zdotcom",
+  "sourceExportDir": "../../j12z-content/exports/j12zdotcom/prod",
   "sourceSchemaVersion": "1.0.0",
   "sourceExportMode": "public",
   "sourceGeneratedAt": "2026-06-22T12:00:00Z",
   "generatedAt": "2026-06-22T12:00:00Z",
   "outputDir": "apps/web/src/content/generated/j12z-content",
   "collections": {
-    "articles": 6,
+    "articles": 2,
     "events": 32,
     "offers": 3,
-    "pages": 2,
+    "pages": 1,
     "topics": 3
   },
   "astroCollections": [
