@@ -11,9 +11,12 @@ function resolveJ12zContentMirror(): J12zContentMirror {
     )
   }
 
-  const allowLocalDevMirror = process.env.J12Z_CONTENT_ALLOW_DEV_MIRROR === '1'
-  if (raw === 'dev' && process.env.NODE_ENV === 'production' && !allowLocalDevMirror) {
-    throw new Error('Refusing J12Z_CONTENT_MIRROR=dev during production builds. Use the default prod mirror for build/deploy.')
+  const allowLocalDevMirror = process.env.J12Z_CONTENT_LOCAL_DEV_MIRROR === '1'
+  if (raw === 'dev' && process.env.CI === 'true') {
+    throw new Error('Refusing J12Z_CONTENT_MIRROR=dev in CI. The dev mirror is local-only.')
+  }
+  if (raw === 'dev' && !allowLocalDevMirror) {
+    throw new Error('Refusing J12Z_CONTENT_MIRROR=dev without J12Z_CONTENT_LOCAL_DEV_MIRROR=1. Use the dedicated local preview scripts.')
   }
 
   return raw as J12zContentMirror
