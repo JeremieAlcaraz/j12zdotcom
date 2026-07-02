@@ -1,9 +1,10 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
+import { j12zContentCollectionBase } from '../j12z-content-mirror'
 import { THEMES, OFFER_TYPES, EDITORIAL_STATUSES, OFFER_LIFECYCLE_STATUSES } from '../model'
 
 export const offerCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/generated/j12z-content/prod/offers' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: j12zContentCollectionBase('offers') }),
   schema: z.object({
     title: z
       .string()

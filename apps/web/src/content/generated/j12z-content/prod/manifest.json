@@ -6,7 +6,7 @@
   "sourceGeneratedAt": "2026-06-22T12:00:00Z",
   "generatedAt": "2026-06-22T12:00:00Z",
   "outputDir": "apps/web/src/content/generated/j12z-content/prod",
-  "devOutputDir": "apps/web/src/content/generated/j12z-content/dev",
+  "mirrorMode": "prod",
   "collections": {
     "articles": 2,
     "events": 32,

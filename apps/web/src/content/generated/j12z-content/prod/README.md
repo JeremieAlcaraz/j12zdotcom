@@ -12,6 +12,4 @@ Do not edit files here manually. Regenerate with:
 pnpm --filter @jeremie/web sync:j12z-content
 ```
 
-Production website content must use the public export (`exportMode: public`) only. The sync script refuses preview exports.
-
-The generated Markdown/MDX files are not wired into Astro collections yet; follow-up issues adapt collections and routes safely.
+Production website content must use the public export (`exportMode: public`) only.

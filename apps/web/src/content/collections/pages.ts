@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
+import { j12zContentCollectionBase } from '../j12z-content-mirror'
 
 const pageBlock = z.discriminatedUnion('type', [
   z.object({
@@ -33,7 +34,7 @@ const pageBlock = z.discriminatedUnion('type', [
 export type PageBlock = z.infer<typeof pageBlock>
 
 export const pagesCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/generated/j12z-content/prod/pages' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: j12zContentCollectionBase('pages') }),
   schema: z.object({
     title: z.string().min(1).max(80),
     excerpt: z.string().max(240).optional(),
