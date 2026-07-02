@@ -32,7 +32,7 @@
     "sync:j12z-content:dev": "J12Z_CONTENT_MIRROR=dev bun run scripts/sync-j12z-content-export.ts",
     "check:j12z-content-sync": "pnpm run sync:j12z-content && git diff --exit-code -- src/content/generated/j12z-content/prod",
     "check:j12z-content-sync:dev": "pnpm run sync:j12z-content:dev && J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 astro check",
-    "guard:j12z-content-dev-mirror": "bash -lc 'if CI=true J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 pnpm run sync; then echo \"dev mirror guard unexpectedly passed\"; exit 1; else echo \"dev mirror guard refused CI dev mirror as expected\"; fi'",
+    "guard:j12z-content-dev-mirror": "bash scripts/guard-j12z-content-dev-mirror.sh",
     "check:j12z-content-contract": "pnpm run check:j12z-content-sync && pnpm run compare:j12z-content:strict && git diff --exit-code -- src/content/generated/j12z-content/prod ../../_docs/editorial/J12Z-CONTENT-MIRROR-PARITY.md && pnpm run check && pnpm run guard:j12z-content-dev-mirror",
     "dev:j12z-content": "J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 astro dev",
     "compare:j12z-content": "bun run scripts/compare-j12z-content-mirror.ts",
