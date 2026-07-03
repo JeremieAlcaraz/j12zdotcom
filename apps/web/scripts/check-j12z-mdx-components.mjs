@@ -10,6 +10,7 @@ const generatedRoot = path.join(webRoot, 'src/content/generated/j12z-content')
 const corePaletteFile = path.join(webRoot, 'src/features/blog/components/core-editorial-components.ts')
 const defaultContractFile = path.resolve(repoRoot, '..', '..', 'j12z-content/contracts/j12zdotcom-mdx-components.md')
 const contractFile = process.env.J12Z_MDX_COMPONENT_CONTRACT_FILE || defaultContractFile
+const contractRequired = process.env.J12Z_MDX_COMPONENT_CONTRACT_REQUIRED === '1'
 
 const modes = ['prod', 'dev']
 const coreImportPath = '@/features/blog/components/core-editorial-components'
@@ -24,7 +25,12 @@ function readCoreArticleExports() {
 }
 
 function readContractComponents() {
-  if (!fs.existsSync(contractFile)) return null
+  if (!fs.existsSync(contractFile)) {
+    if (contractRequired) {
+      throw new Error(`Required J12Z MDX component contract not found: ${contractFile}`)
+    }
+    return null
+  }
   const source = fs.readFileSync(contractFile, 'utf8')
   const names = new Set()
   for (const line of source.split('\n')) {
@@ -92,7 +98,14 @@ function scanFile(file, allowedComponents, mode) {
 
 function main() {
   const allowedComponents = readCoreArticleExports()
-  const contractComponents = readContractComponents()
+  let contractComponents
+  try {
+    contractComponents = readContractComponents()
+  } catch (error) {
+    console.error(`[check:j12z-mdx-components] ${error instanceof Error ? error.message : String(error)}`)
+    process.exitCode = 1
+    return
+  }
   const findings = []
 
   if (contractComponents) {
