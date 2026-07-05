@@ -272,7 +272,7 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isNoTicketModalOpen, setIsNoTicketModalOpen] = useState(false);
   const [isTicketChoiceModalOpen, setIsTicketChoiceModalOpen] = useState(false);
-  const [isTelegramPromptOpen, setIsTelegramPromptOpen] = useState(false);
+  const [isTelegramPromptDismissed, setIsTelegramPromptDismissed] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
   const { status: joinStatus, join, unregister } = useJoinEvent(
@@ -280,12 +280,12 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
     isAlreadyRegistered ? 'already_registered' : 'idle',
     () => {
       optimisticJoin()
-      if (telegramEventsChannelUrl) setIsTelegramPromptOpen(true)
+      setIsTelegramPromptDismissed(false)
       setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
     },
     () => {
       optimisticUnregister()
-      setIsTelegramPromptOpen(false)
+      setIsTelegramPromptDismissed(false)
       setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
     }
   );
@@ -303,7 +303,7 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
     if (welcomeEventJoin === 'registered' || welcomeEventJoin === 'already_registered') {
       dispatchCatMessage("Yesss ! Ta participation est validée 🎉", 4000)
       optimisticJoin()
-      if (telegramEventsChannelUrl) setIsTelegramPromptOpen(true)
+      setIsTelegramPromptDismissed(false)
       setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
     } else if (welcomeEventJoin === 'declined') {
       dispatchCatMessage("Pas de pression, ton ticket reste au chaud 🎟️", 4000)
@@ -332,6 +332,11 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
   const relatedEvents = event.relatedEvents ?? [];
   const eventSignupUrl = buildEventSignupUrl(event);
   const eventReturnTo = `/events/${event.id}`;
+  const shouldShowTelegramPrompt = Boolean(
+    telegramEventsChannelUrl &&
+    !isTelegramPromptDismissed &&
+    (joinStatus === 'registered' || joinStatus === 'already_registered')
+  );
 
   return (
     <div className="min-h-screen pb-20 bg-pastel-bg">
@@ -746,12 +751,12 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
         isOpen={isTicketChoiceModalOpen}
         onClose={() => setIsTicketChoiceModalOpen(false)}
       />
-      {isTelegramPromptOpen && telegramEventsChannelUrl && (
+      {shouldShowTelegramPrompt && telegramEventsChannelUrl && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-base-content/55 p-4">
           <div className="relative w-full max-w-2xl rounded-[34px] bg-base-100 p-5 shadow-2xl md:p-6">
             <button
               type="button"
-              onClick={() => setIsTelegramPromptOpen(false)}
+              onClick={() => setIsTelegramPromptDismissed(true)}
               className="btn btn-circle btn-sm btn-ghost absolute -right-3 -top-3 bg-base-100 shadow-md"
               aria-label="Fermer l'invitation Telegram"
             >
@@ -767,7 +772,7 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
 
       {/* Floating Sticky Action Bar */}
       <AnimatePresence>
-        {!(isShareModalOpen || isCalendarModalOpen || isNoTicketModalOpen || isTicketChoiceModalOpen || isTelegramPromptOpen) && (
+        {!(isShareModalOpen || isCalendarModalOpen || isNoTicketModalOpen || isTicketChoiceModalOpen || shouldShowTelegramPrompt) && (
           <motion.div
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
