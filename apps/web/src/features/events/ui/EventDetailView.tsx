@@ -332,10 +332,11 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
   const relatedEvents = event.relatedEvents ?? [];
   const eventSignupUrl = buildEventSignupUrl(event);
   const eventReturnTo = `/events/${event.id}`;
+  const isRegistrationConfirmed = isAlreadyRegistered || joinStatus === 'registered' || joinStatus === 'already_registered'
   const shouldShowTelegramPrompt = Boolean(
     telegramEventsChannelUrl &&
     !isTelegramPromptDismissed &&
-    (joinStatus === 'registered' || joinStatus === 'already_registered')
+    isRegistrationConfirmed
   );
 
   return (
@@ -657,7 +658,7 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
                       </AuthRequiredAction>
                     )}
 
-                    {(joinStatus === 'registered' || joinStatus === 'already_registered') && (
+                    {isRegistrationConfirmed && (
                       <>
                         {event.meetingUrl && !isEventPast && (
                           <a
