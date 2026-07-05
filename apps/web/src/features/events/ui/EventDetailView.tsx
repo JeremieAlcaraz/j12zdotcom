@@ -8,6 +8,7 @@ import CalendarModal from './CalendarModal';
 import NoTicketModal from './NoTicketModal';
 import TicketChoiceModal from './TicketChoiceModal';
 import EventCommentsSection from './EventCommentsSection';
+import TelegramEventsChannelCta from './TelegramEventsChannelCta'
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
 import { formatEventDate } from '../lib/formatDate'
 import EventMarkdownContent from './EventMarkdownContent'
@@ -49,6 +50,7 @@ import confetti from 'canvas-confetti';
 interface EventDetailViewProps {
   event: EventDetail;
   body: string;
+  telegramEventsChannelUrl?: string | null;
 }
 
 function EventHostAvatar({ name, className }: { name: string; className: string }) {
@@ -265,7 +267,7 @@ function useJoinEvent(eventSlug: string, initialStatus: JoinStatus = 'idle', onJ
   return { status, join, unregister }
 }
 
-function EventDetailViewContent({ event, body }: EventDetailViewProps) {
+function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: EventDetailViewProps) {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isNoTicketModalOpen, setIsNoTicketModalOpen] = useState(false);
@@ -659,6 +661,11 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                             <span>📹</span> Rejoindre Google Meet
                           </a>
                         )}
+                        <TelegramEventsChannelCta
+                          channelUrl={telegramEventsChannelUrl}
+                          variant="compact"
+                          className="mt-3"
+                        />
                         <button
                           onClick={unregister}
                           className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
