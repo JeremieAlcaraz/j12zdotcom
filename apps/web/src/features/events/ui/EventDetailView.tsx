@@ -70,10 +70,10 @@ function EventHostAvatar({ name, className }: { name: string; className: string 
   )
 }
 
-export default function EventDetailView({ event, body }: EventDetailViewProps) {
+export default function EventDetailView({ event, body, telegramEventsChannelUrl }: EventDetailViewProps) {
   return (
     <AuthGateProvider>
-      <EventDetailViewContent event={event} body={body} />
+      <EventDetailViewContent event={event} body={body} telegramEventsChannelUrl={telegramEventsChannelUrl} />
     </AuthGateProvider>
   )
 }
