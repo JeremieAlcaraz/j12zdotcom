@@ -673,8 +673,8 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
                         )}
                         <TelegramEventsChannelCta
                           channelUrl={telegramEventsChannelUrl}
-                          variant="compact"
-                          className="mt-3"
+                          variant="minimal"
+                          className="mt-3 flex justify-center"
                         />
                         <button
                           onClick={unregister}
