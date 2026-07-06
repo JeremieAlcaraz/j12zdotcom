@@ -754,7 +754,7 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
       />
       {shouldShowTelegramPrompt && telegramEventsChannelUrl && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-base-content/55 p-4">
-          <div className="relative w-full max-w-2xl rounded-[34px] bg-base-100 p-5 shadow-2xl md:p-6">
+          <div className="relative w-full max-w-2xl">
             <button
               type="button"
               onClick={() => setIsTelegramPromptDismissed(true)}
