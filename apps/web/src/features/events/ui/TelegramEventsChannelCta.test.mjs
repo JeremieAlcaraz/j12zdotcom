@@ -19,7 +19,8 @@ describe('TelegramEventsChannelCta', () => {
     expect(html).toContain('target="_blank"')
     expect(html).toContain('rel="noopener noreferrer"')
     expect(html).toContain('Rejoins le canal Telegram')
-    expect(html).toContain('Optionnel')
+    expect(html).toContain('J’y partagerai les rappels')
+    expect(html).not.toContain('Optionnel')
   })
 
   it('supports compact and minimal variants', () => {

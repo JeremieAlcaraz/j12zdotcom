@@ -8,7 +8,6 @@ export type TelegramEventsChannelCtaProps = {
 
 const title = 'Rejoins le canal Telegram'
 const body = 'J’y partagerai les rappels, liens utiles, ressources et prochaines dates liées à mes ateliers. C’est aussi le meilleur endroit pour ne rien manquer autour de cet événement.'
-const note = 'Optionnel — tu peux participer sans rejoindre le canal.'
 const ctaLabel = 'Rejoindre le canal Telegram'
 
 function ArrowIcon({ className = '' }: { className?: string }) {
@@ -128,55 +127,45 @@ export default function TelegramEventsChannelCta({
 
   return (
     <aside
-      className={`relative overflow-hidden rounded-[34px] border p-6 shadow-sm md:p-7 ${className}`}
+      className={`relative overflow-hidden rounded-[32px] border p-6 shadow-xl md:p-7 ${className}`}
       style={{
-        backgroundColor: 'color-mix(in srgb, var(--ds-primary) 6%, var(--event-card-bg))',
-        borderColor: 'color-mix(in srgb, var(--ds-primary) 20%, var(--card-border))',
+        backgroundColor: 'var(--event-card-bg)',
+        borderColor: 'color-mix(in srgb, var(--ds-primary) 18%, var(--card-border))',
         color: 'var(--ds-text)',
-        boxShadow: 'var(--event-card-glow)',
+        boxShadow: '0 24px 70px color-mix(in srgb, var(--ds-primary) 18%, transparent)',
       }}
       aria-label="Invitation au canal Telegram Events"
     >
-      <div
-        className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full"
-        style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 12%, transparent)' }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-16 -left-10 h-32 w-32 rounded-full"
-        style={{ backgroundColor: 'color-mix(in srgb, var(--ds-secondary) 10%, transparent)' }}
-        aria-hidden="true"
-      />
-
-      <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-5 pr-10">
         <div className="flex items-start gap-4">
           <span
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
             style={{
-              backgroundColor: 'color-mix(in srgb, var(--ds-primary) 14%, transparent)',
+              backgroundColor: 'color-mix(in srgb, var(--ds-primary) 12%, transparent)',
               color: 'var(--ds-primary)',
             }}
             aria-hidden="true"
           >
-            <MegaphoneIcon className="h-6 w-6" />
+            <MegaphoneIcon className="h-5 w-5" />
           </span>
-          <div>
+          <div className="min-w-0">
             <p
-              className="mb-2 font-mono text-xs font-bold uppercase tracking-[0.18em]"
+              className="mb-2 font-mono text-xs font-bold uppercase tracking-[0.16em]"
               style={{ color: 'var(--ds-primary)' }}
             >
               Events & ressources
             </p>
             <h3 className="font-display text-2xl font-black leading-tight">{title}</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed md:text-base" style={{ color: 'var(--card-text-muted)' }}>
-              {body}
-            </p>
-            <p className="mt-3 text-sm font-medium" style={{ color: 'var(--card-text-muted)' }}>
-              {note}
-            </p>
           </div>
         </div>
-        <div className="shrink-0 md:self-end">
+
+        <div className="space-y-3 pl-0 md:pl-[3.75rem]">
+          <p className="text-sm leading-relaxed md:text-base" style={{ color: 'var(--card-text-muted)' }}>
+            {body}
+          </p>
+        </div>
+
+        <div className="flex justify-start md:justify-end md:pl-[3.75rem]">
           <TelegramLink href={href} />
         </div>
       </div>

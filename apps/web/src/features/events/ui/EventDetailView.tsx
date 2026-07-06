@@ -754,11 +754,11 @@ function EventDetailViewContent({ event, body, telegramEventsChannelUrl }: Event
       />
       {shouldShowTelegramPrompt && telegramEventsChannelUrl && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-base-content/55 p-4">
-          <div className="relative w-full max-w-2xl">
+          <div className="relative w-full max-w-xl">
             <button
               type="button"
               onClick={() => setIsTelegramPromptDismissed(true)}
-              className="btn btn-circle btn-sm btn-ghost absolute -right-3 -top-3 bg-base-100 shadow-md"
+              className="btn btn-circle btn-sm btn-ghost absolute right-3 top-3 z-10 bg-base-100/90 shadow-md"
               aria-label="Fermer l'invitation Telegram"
             >
               ✕
