@@ -67,9 +67,6 @@ inspiration/
 # Local temp workspace
 tmp/
 
-# Local j12z-content editorial/dev generated mirror; production mirror stays versioned.
-/apps/web/src/content/generated/j12z-content/dev/
-
 # Local planning/prototype scratchpads.
 # Existing tracked files remain tracked; this only hides new local folders.
 /_factory/*

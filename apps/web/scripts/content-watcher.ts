@@ -1,11 +1,11 @@
 /**
  * content-watcher
  *
- * Surveille les fichiers markdown/MDX de contenu et déclenche sync:content
+ * Surveille les fichiers markdown de contenu et déclenche sync:content
  * automatiquement à chaque changement.
  *
  * Comportement :
- * - watch apps/web/src/content recursively, filtering .md and .mdx files
+ * - watch apps/web/src/content/**\/*.md (events, articles, offres...)
  * - debounce 1500ms (évite les double-saves d'éditeur)
  * - lock anti-concurrence (pas deux sync en parallèle)
  * - logs clairs avec timestamp
@@ -94,10 +94,10 @@ function scheduleSync(file: string) {
 }
 
 // ── Watcher ──────────────────────────────────────────────────────────────────
-log(`starting — watching ${CONTENT_DIR} (*.md, *.mdx)`)
+log(`starting — watching ${CONTENT_DIR} (*.md)`)
 log(`debounce: ${DEBOUNCE_MS}ms | dry-run: ${DRY_RUN}`)
 
-// chokidar v4/v5: plus de support glob — on watch le dossier, on filtre .md/.mdx
+// chokidar v4/v5: plus de support glob — on watch le dossier, on filtre .md
 const watcher = chokidar.watch(CONTENT_DIR, {
   ignoreInitial: true,
   persistent: true,
@@ -107,21 +107,21 @@ const watcher = chokidar.watch(CONTENT_DIR, {
   },
 })
 
-const isMarkdownContent = (f: string) => f.endsWith('.md') || f.endsWith('.mdx')
+const isMd = (f: string) => f.endsWith('.md')
 
 watcher
   .on('add', file => {
-    if (!isMarkdownContent(file)) return
+    if (!isMd(file)) return
     log(`➕ added: ${file}`)
     scheduleSync(file)
   })
   .on('change', file => {
-    if (!isMarkdownContent(file)) return
+    if (!isMd(file)) return
     log(`✏️  changed: ${file}`)
     scheduleSync(file)
   })
   .on('unlink', file => {
-    if (!isMarkdownContent(file)) return
+    if (!isMd(file)) return
     log(`🗑️  deleted: ${file}`)
     scheduleSync(file)
   })
@@ -129,7 +129,7 @@ watcher
     log(`❌ watcher error: ${err}`)
   })
   .on('ready', () => {
-    log('✅ ready — watching for .md/.mdx file changes...')
+    log('✅ ready — watching for .md file changes...')
   })
 
 // ── Graceful shutdown ─────────────────────────────────────────────────────────

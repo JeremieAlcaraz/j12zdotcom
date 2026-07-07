@@ -1,8 +1,8 @@
 /**
  * sync:content
  *
- * Synchronise le miroir Astro généré j12z-content (articles, offers, events)
- * vers la table `content` SurrealDB (read model cross-content).
+ * Synchronise les collections Astro (blog, shop, events) vers la table
+ * `content` SurrealDB (read model cross-content).
  *
  * Le body MDX n'est jamais envoyé en DB — Astro reste source de vérité du rendu.
  *
@@ -11,7 +11,7 @@
  *   pnpm --filter @jeremie/web sync:content -- --dry-run # log sans écrire
  */
 
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import matter from 'gray-matter'
 import { createClient, closeClient, makeSurrealContentRepository } from '@jeremie/db'
@@ -22,7 +22,6 @@ import type {
   LifecycleStatus,
 } from '@jeremie/domain'
 import { ContentUpsertSchema } from '@jeremie/domain'
-import { j12zContentCollectionBase, j12zContentMirror } from '../src/content/j12z-content-mirror'
 import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 
 // ---------------------------------------------------------------------------
@@ -240,20 +239,10 @@ function inferOfferLifecycleStatus(input: {
 // Lecture des fichiers
 // ---------------------------------------------------------------------------
 
-const WEB_ROOT = new URL('..', import.meta.url).pathname
-const CONTENT_ROOT = join(WEB_ROOT, 'src/content')
-
-function collectionDir(collection: 'articles' | 'events' | 'offers'): string {
-  return join(WEB_ROOT, j12zContentCollectionBase(collection))
-}
+const ROOT = new URL('../src/content', import.meta.url).pathname
 
 function collectFiles(dir: string): string[] {
   const results: string[] = []
-  if (!existsSync(dir)) {
-    throw new Error(
-      `Content collection directory not found: ${relative(CONTENT_ROOT, dir)}. Run pnpm --filter @jeremie/web sync:j12z-content first.`
-    )
-  }
   for (const f of readdirSync(dir)) {
     const full = join(dir, f)
     if (statSync(full).isDirectory()) results.push(...collectFiles(full))
@@ -263,9 +252,9 @@ function collectFiles(dir: string): string[] {
 }
 
 const COLLECTIONS: Record<string, { dir: string; kind: ContentKind; urlBase: string }> = {
-  articles: { dir: collectionDir('articles'), kind: 'article', urlBase: '/blog' },
-  offers:   { dir: collectionDir('offers'),   kind: 'offer',   urlBase: '/shop' },
-  events:   { dir: collectionDir('events'),   kind: 'event',   urlBase: '/events' },
+  articles: { dir: join(ROOT, 'blog'),   kind: 'article', urlBase: '/blog' },
+  offers:   { dir: join(ROOT, 'shop'),   kind: 'offer',   urlBase: '/shop' },
+  events:   { dir: join(ROOT, 'events'), kind: 'event',   urlBase: '/events' },
 }
 
 // ---------------------------------------------------------------------------
@@ -388,14 +377,9 @@ function normalizeRecord(
     eventMeetingFallbackUntil: undefined,
     createdAt: new Date(),
     updatedAt: new Date(),
-    // Keep `source: astro` because the Surreal repository uses it to preserve
-    // runtime-owned event meeting fields during content-derived syncs.
     source: 'astro',
     version: 2,
-    meta: {
-      generatedFrom: 'j12z-content',
-      mirror: j12zContentMirror,
-    },
+    meta: {},
   }
 
   const parsed = ContentUpsertSchema.parse(raw) as UpsertContentInput
@@ -410,7 +394,6 @@ const SEP = '─'.repeat(60)
 
 console.log('\n' + SEP)
 console.log(`  sync:content${DRY_RUN ? ' [DRY-RUN]' : ''}`)
-console.log(`  source: generated j12z-content ${j12zContentMirror} mirror`)
 console.log(SEP + '\n')
 
 const records: UpsertContentInput[] = []
@@ -424,11 +407,11 @@ for (const [name, { dir, kind, urlBase }] of Object.entries(COLLECTIONS)) {
       if (record) {
         records.push(record)
       } else {
-        skipped.push(relative(CONTENT_ROOT, file))
+        skipped.push(relative(ROOT, file))
       }
     } catch (err) {
-      skipped.push(relative(CONTENT_ROOT, file))
-      console.warn(`  ⚠️  invalide: ${relative(CONTENT_ROOT, file)} — ${err instanceof Error ? err.message : String(err)}`)
+      skipped.push(relative(ROOT, file))
+      console.warn(`  ⚠️  invalide: ${relative(ROOT, file)} — ${err instanceof Error ? err.message : String(err)}`)
     }
   }
   console.log(`  ${name.padEnd(10)} ${files.length} fichiers`)

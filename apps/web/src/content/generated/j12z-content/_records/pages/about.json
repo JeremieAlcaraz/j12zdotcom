@@ -1,0 +1,20 @@
+{
+  "id": "pages/about",
+  "collection": "pages",
+  "sourceType": "page",
+  "sourcePath": "pages/about.md",
+  "slug": "about",
+  "title": "À propos",
+  "status": "published",
+  "excerpt": "Le gars derrière l'écran : productivité douce, organisation, Notion et outils numériques qui réduisent la charge mentale.",
+  "tags": [],
+  "themes": [],
+  "exportMode": "public",
+  "exportedAt": "2026-06-22T12:00:00Z",
+  "body": "# Le gars derrière l'écran\n\nSalut, je m'appelle **Jérémie**, créateur du concept de **productivité et d'organisation douce**.\n\nMa mission : aider à créer des **outils numériques qui réduisent la charge mentale** plutôt que de l'augmenter. La technologie devrait être un allié, pas un tyran.\n\n## Ce qui me guide\n\n- Simplicité avant tout\n- Écoute et empathie\n- Innovation douce\n- Impact positif\n\n## Pourquoi travailler avec moi ?\n\nTravailler avec moi, c'est choisir une approche où le bien-être mental compte autant que la productivité.\n\nJe ne propose pas de recettes miracle, mais des solutions personnalisées qui respectent le rythme, la personnalité et les contraintes réelles de chaque personne ou équipe.\n\n## Ce qui fait la différence\n\n- **Approche empathique** : comprendre les blocages sans jugement.\n- **Simplicité radicale** : retirer le superflu pour garder ce qui aide vraiment.\n- **Innovation douce** : inventer des méthodes qui respectent le rythme naturel.\n- **Résultats durables** : concevoir des systèmes qui peuvent évoluer avec la personne.\n\n## Pourquoi je fais ce que je fais\n\nTout est parti d'une frustration personnelle : jongler entre trop d'applications, trop de post-it, trop de systèmes, et cette impression d'être débordé par ses propres outils.\n\nJ'ai compris qu'un outil doit s'adapter au cerveau de la personne, pas l'inverse.\n\nDepuis, je développe une approche de la **productivité douce** : une organisation qui protège l'attention, clarifie les priorités et laisse de l'espace pour respirer.\n\n## Références\n\n- Notion Ambassador\n- Formation informatique\n- Conception de workflows personnalisés\n- Architecture de l'information\n- Accompagnement au changement\n\nLa vraie productivité, c'est avoir l'esprit libre pour créer ce qui compte vraiment. Tout le reste n'est que du bruit.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "image": "img_opt/jeremie-01.avif",
+  "seoTitle": "À propos — Jérémie Alcaraz",
+  "seoDescription": "Découvrez Jérémie Alcaraz, créateur du concept de productivité douce et accompagnant Notion/organisation numérique."
+}

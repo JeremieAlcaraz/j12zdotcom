@@ -5,14 +5,12 @@
   "exports": {
     ".": "./src/index.ts",
     "./base": "./src/base.ts",
-    "./telegram-events": "./src/telegram-events.ts",
     "./types": "./src/types/index.ts",
     "./utils": "./src/utils/index.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",
-    "dev": "tsc --noEmit --watch",
-    "test:telegram-events-channel-config": "bun run scripts/test-telegram-events-channel-config.ts"
+    "dev": "tsc --noEmit --watch"
   },
   "dependencies": {
     "zod": "^4.3.6"
