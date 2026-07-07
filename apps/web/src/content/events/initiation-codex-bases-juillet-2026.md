@@ -19,21 +19,32 @@ host:
   name: Jérémie Alcaraz
   avatar: /images/jeremie-avatar.webp
   role: Organisateur
-excerpt: Comprends les bases de Codex pour bien démarrer, sans jargon ni surcharge technique.
+excerpt: Une masterclass pour voir ce que Codex rend possible, apprivoiser le vocabulaire et garder la main sans se perdre dans le bruit de l’IA.
 editorialStatus: published
 lifecycleStatus: upcoming
 ---
-Cette masterclass est pensée pour te donner des repères simples sur Codex comme outil d’IA du quotidien, sans jargon inutile. L’idée est de comprendre les bases utiles pour ton quotidien, même si tu n’as pas de profil technique.
+On nous vend souvent l’IA comme une fusée.
+
+Mais parfois, on a surtout besoin d’une lampe de poche.
+
+Cette masterclass est une porte d’entrée pour regarder Codex calmement : voir ce que l’outil rend possible, apprivoiser quelques mots nouveaux, et comprendre comment garder la main sans ajouter plus de bruit dans ton cerveau.
+
+Ce n’est pas un atelier pratique. C’est une masterclass dense, accessible et concrète. Il faudra peut-être s’accrocher un peu, mais crois-moi : ça vaut le détour.
 
 ## Est-ce pour toi ?
-- Tu débutes et tu veux comprendre Codex dans un cadre clair.
-- Tu utilises déjà l’IA, mais sans méthode stable.
-- Tu veux savoir ce qui est accessible à ton niveau aujourd’hui.
+- Tu es curieux·se de Codex, mais tu ne sais pas encore par où commencer.
+- Tu utilises déjà l’IA, mais tu veux mieux comprendre ce que tu peux vraiment lui déléguer.
+- Tu n’es pas forcément développeur·se, mais tu veux voir ce qui devient possible.
 
 ## Ce qu’on va explorer
-- Les cas d’usage concrets où Codex peut vraiment t’aider.
-- Les principes d’un bon prompt pour obtenir des réponses utiles.
-- Une manière simple de tester et d’améliorer tes essais dans la durée.
+- À quoi sert Codex, au-delà de “coder des trucs mystérieux dans une cave bleue”.
+- Comment formuler une demande claire, vérifier ce que l’outil propose, et garder la main.
+- Une démo fil rouge : me voir créer un petit site vitrine simple avec Codex, étape par étape.
+
+## Ce que tu vas emporter
+- Une vision plus claire de ce que Codex peut apporter.
+- Des exemples concrets pour comprendre l’outil sans le fantasmer.
+- Des repères simples : quoi déléguer, quoi vérifier, quoi garder humain.
 
 ## Les petites infos pratiques
 - **Date** : Jeudi 16 juillet 2026
@@ -41,6 +52,8 @@ Cette masterclass est pensée pour te donner des repères simples sur Codex comm
 - **Lieu** : En ligne (lien envoyé après inscription)
 
 ---
-Niveau conseillé : débutant à intermédiaire. Tu n’as pas besoin d’être développeur, mais tu gagneras en confort si tu es prêt à expérimenter pas à pas pendant la session.
+Tu n’as pas besoin d’être développeur·se pour venir. Tu as surtout besoin d’être curieux·se, prêt·e à découvrir quelques mots nouveaux, et d’accepter que tout ne soit pas parfaitement évident dès la première minute.
 
-L’objectif est que tu ressortes avec une compréhension claire de ce que Codex peut t’apporter, et de la bonne façon de commencer sans te disperser.
+On ne va pas faire semblant que Codex est simple comme une plante verte.
+
+On va juste l’éclairer ensemble, pour que ce soit moins flou demain qu’aujourd’hui.
