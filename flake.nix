@@ -153,6 +153,9 @@
               || isWebWorkspacePackagePath rel;
         };
 
+        # Keep Nix dependency resolution on PNPM 9 because this flake
+        # currently uses nixpkgs' pnpm_9 hooks and the lockfile is generated
+        # with the same major version for patchedDependencies compatibility.
         makePnpmDeps = src: hash: pkgs.pnpm_9.fetchDeps {
           pname = "j12zdotcom";
           version = "1.0.0";
@@ -167,10 +170,10 @@
 
         # Dépendances PNPM dédiées au build web: doivent rester stables si un
         # changement touche apps/core hors contrat de routes/types.
-        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-0xczZZpfLXsFAXNE+/7wwpYFXeMv7EQ66VbCQRs/xuA=";
+        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-iNxYTsZMwoLa7aO8xDDGKQflTkCm61AaYZbOLG+R9wg=";
 
         # Dépendances PNPM runtime core: peuvent invalider sur changements backend.
-        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-6gFbZEHD0bBXLkt/9doKyX5Oozu6mD0nAfvMUstfO0E=";
+        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-iUxschFatC5PgkrFwxTZgd6opVBTvmK0f0Q5LyHEkiA=";
 
         # Installation PNPM du site, isolée du code applicatif web. Le premier
         # build peut être lent, mais cette dérivation reste cachée tant que le
