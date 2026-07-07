@@ -29,6 +29,14 @@ export type OrderConfirmationEmailData = {
   testimonialUrl?: string
 }
 
+export type ContactNotificationEmailData = {
+  firstname: string
+  lastname: string
+  email: string
+  message: string
+  submittedAt?: string
+}
+
 export type EventEmailData = {
   userName?: string | null
   eventSlug: string
