@@ -21,6 +21,23 @@ export default function AuthProviderBridge({
   socialProviders = defaultSocialProviders,
   navigate,
 }: AuthProviderBridgeProps) {
+  const social = useMemo(() => ({
+    providers: socialProviders,
+    signIn: (params: Parameters<typeof authClient.signIn.social>[0]) => {
+      const fallbackRedirect = redirectTo || '/'
+      const currentOrigin = typeof window !== 'undefined' ? window.location.origin : ''
+      const callbackURL = currentOrigin
+        ? `${currentOrigin}${basePath}/callback?redirectTo=${encodeURIComponent(fallbackRedirect)}`
+        : params.callbackURL
+
+      return authClient.signIn.social({
+        ...params,
+        callbackURL,
+        scopes: ['openid', 'email', 'profile'],
+      })
+    },
+  }), [basePath, redirectTo, socialProviders])
+
   const hooks = {
     useSession: () => {
       const sessionHook = authClient.useSession()
@@ -58,7 +75,8 @@ export default function AuthProviderBridge({
       navigate={navigate}
       avatar={true}
       deleteUser={true}
-      social={{ providers: socialProviders }}
+      persistClient={true}
+      social={social}
       credentials={{ forgotPassword: true }}
       signUp={{ fields: [] }}
     >

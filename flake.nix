@@ -82,6 +82,8 @@
               || rel == "package.json"
               || rel == "pnpm-lock.yaml"
               || rel == "pnpm-workspace.yaml"
+              || rel == "patches"
+              || lib.hasPrefix "patches/" rel
               || rel == "tsconfig.base.json"
               || rel == "tsconfig.build.json"
               || rel == "scripts"
@@ -109,6 +111,8 @@
               || rel == "package.json"
               || rel == "pnpm-lock.yaml"
               || rel == "pnpm-workspace.yaml"
+              || rel == "patches"
+              || lib.hasPrefix "patches/" rel
               || rel == "tsconfig.base.json"
               || rel == "tsconfig.build.json"
               || rel == "scripts"
@@ -135,6 +139,8 @@
               || rel == "package.json"
               || rel == "pnpm-lock.yaml"
               || rel == "pnpm-workspace.yaml"
+              || rel == "patches"
+              || lib.hasPrefix "patches/" rel
               || rel == "tsconfig.base.json"
               || rel == "tsconfig.build.json"
               || rel == "scripts"
@@ -161,10 +167,10 @@
 
         # Dépendances PNPM dédiées au build web: doivent rester stables si un
         # changement touche apps/core hors contrat de routes/types.
-        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-iNxYTsZMwoLa7aO8xDDGKQflTkCm61AaYZbOLG+R9wg=";
+        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-0xczZZpfLXsFAXNE+/7wwpYFXeMv7EQ66VbCQRs/xuA=";
 
         # Dépendances PNPM runtime core: peuvent invalider sur changements backend.
-        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-iUxschFatC5PgkrFwxTZgd6opVBTvmK0f0Q5LyHEkiA=";
+        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-6gFbZEHD0bBXLkt/9doKyX5Oozu6mD0nAfvMUstfO0E=";
 
         # Installation PNPM du site, isolée du code applicatif web. Le premier
         # build peut être lent, mais cette dérivation reste cachée tant que le

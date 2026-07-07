@@ -16,6 +16,6 @@ const redirectTo = Astro.url.searchParams.get("redirectTo") ?? "/auth/settings";
   noindex={true}
 >
   <section class="mx-auto max-w-xl py-12">
-    <AuthCallbackView client:load redirectTo={redirectTo} />
+    <AuthCallbackView client:load redirectTo={redirectTo} withProvider={false} />
   </section>
 </BaseLayout>
