@@ -3,7 +3,9 @@ import { renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
 import { renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
 import { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
 import { renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
+import { renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 import type {
+  ContactNotificationEmailData,
   EventEmailData,
   EventLifecycleTemplate,
   OrderConfirmationEmailData,
@@ -11,6 +13,7 @@ import type {
 } from "./types"
 
 export type {
+  ContactNotificationEmailData,
   EventEmailData,
   EventLifecycleTemplate,
   OrderConfirmationEmailData,
@@ -22,6 +25,7 @@ export type {
 export { renderReactEmail } from "./render"
 export { OrderConfirmationEmail, renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
 export { ResetPasswordEmail, renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
+export { ContactNotificationEmail, renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 export { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
 export { EventMeetingFallbackEmail, renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
 
@@ -55,6 +59,10 @@ export class TransactionalEmailTemplateRenderer implements EmailTemplateRenderer
 
     if (input.template === "reset_password") {
       return renderResetPasswordEmail((input.data ?? {}) as ResetPasswordEmailData)
+    }
+
+    if (input.template === "contact_notification") {
+      return renderContactNotificationEmail((input.data ?? {}) as ContactNotificationEmailData)
     }
 
     throw new Error(`[email/template] Unsupported template: ${input.template}`)

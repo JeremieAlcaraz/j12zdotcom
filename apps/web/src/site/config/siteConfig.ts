@@ -67,8 +67,7 @@ export const siteConfig: SiteConfig = {
     blogFolder: 'blog',
   },
   params: {
-    contactFormAction:
-      'https://n8n.jeremiealcaraz.com/webhook/5f0abd46-180d-4a51-9f27-93ef7c7b8224',
+    contactFormAction: '/api/contact/submit',
     contactSuccessUrl: '/contact/success',
   },
   navigationButton: {
