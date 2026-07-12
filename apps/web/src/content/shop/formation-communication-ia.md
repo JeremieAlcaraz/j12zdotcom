@@ -1,5 +1,6 @@
 ---
 title: Communication IA
+originalTitle: Travailler mieux avec l’IA
 subtitle: Une formation-action pour construire vos premiers usages IA utiles.
 meta_title: Formation-action Communication & IA | Jérémie Alcaraz
 meta_description: Un parcours concret pour intégrer l’IA dans vos tâches de communication, d’organisation et d’administration, avec un accompagnement humain et prudent.
