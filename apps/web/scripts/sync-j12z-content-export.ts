@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const WEB_ROOT = join(SCRIPT_DIR, '..')
 const REPO_ROOT = join(WEB_ROOT, '..', '..')
-const DEFAULT_EXPORT_DIR = join(REPO_ROOT, '..', '..', 'j12z-content', 'exports', 'j12zdotcom')
+const DEFAULT_EXPORT_DIR = join(REPO_ROOT, '..', '..', 'j12zcontent', 'exports', 'j12zdotcom', 'prod')
 const EXPORT_DIR = process.env.J12Z_CONTENT_EXPORT_DIR
   ? join(process.env.J12Z_CONTENT_EXPORT_DIR)
   : DEFAULT_EXPORT_DIR
