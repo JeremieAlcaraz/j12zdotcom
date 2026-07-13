@@ -5,11 +5,13 @@ import { fileURLToPath } from 'node:url'
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const WEB_ROOT = join(SCRIPT_DIR, '..')
 const REPO_ROOT = join(WEB_ROOT, '..', '..')
-const DEFAULT_EXPORT_DIR = join(REPO_ROOT, '..', '..', 'j12zcontent', 'exports', 'j12zdotcom', 'prod')
+const MIRROR_MODE = resolveMirrorMode()
+const DEFAULT_EXPORT_DIR = join(REPO_ROOT, '..', '..', 'j12zcontent', 'exports', 'j12zdotcom', MIRROR_MODE)
 const EXPORT_DIR = process.env.J12Z_CONTENT_EXPORT_DIR
   ? join(process.env.J12Z_CONTENT_EXPORT_DIR)
   : DEFAULT_EXPORT_DIR
-const OUTPUT_DIR = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content')
+const GENERATED_BASE_DIR = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content')
+const OUTPUT_DIR = join(GENERATED_BASE_DIR, MIRROR_MODE)
 
 const SUPPORTED_SCHEMA_VERSION = '1.0.0'
 const ASTRO_COLLECTIONS = ['articles', 'events', 'offers', 'pages'] as const
@@ -52,6 +54,17 @@ function fail(message: string): never {
   process.exit(1)
 }
 
+
+function resolveMirrorMode(): 'prod' | 'dev' {
+  const raw = process.env.J12Z_CONTENT_MIRROR ?? 'prod'
+  if (raw === 'prod' || raw === 'dev') return raw
+  fail(`unsupported J12Z_CONTENT_MIRROR=${JSON.stringify(raw)}; expected prod or dev`)
+}
+
+function expectedExportMode(): 'public' | 'preview' {
+  return MIRROR_MODE === 'prod' ? 'public' : 'preview'
+}
+
 function readJson<T>(path: string): T {
   try {
     return JSON.parse(readFileSync(path, 'utf8')) as T
@@ -64,8 +77,9 @@ function assertManifest(manifest: ExportManifest): void {
   if (manifest.schemaVersion !== SUPPORTED_SCHEMA_VERSION) {
     fail(`unsupported schemaVersion ${JSON.stringify(manifest.schemaVersion)}; expected ${SUPPORTED_SCHEMA_VERSION}`)
   }
-  if (manifest.exportMode !== 'public') {
-    fail(`refusing non-public exportMode ${JSON.stringify(manifest.exportMode)}; use exports/j12zdotcom for website production content`)
+  const expectedMode = expectedExportMode()
+  if (manifest.exportMode !== expectedMode) {
+    fail(`refusing exportMode ${JSON.stringify(manifest.exportMode)} for ${MIRROR_MODE} mirror; expected ${expectedMode}`)
   }
   if (!manifest.collections || typeof manifest.collections !== 'object') {
     fail('manifest is missing collections')
@@ -91,8 +105,9 @@ function manifestEntryFile(entry: ManifestEntry, collection: string): string {
 }
 
 function assertRecord(record: ExportRecord, collection: AstroCollection, path: string): void {
-  if (record.exportMode !== 'public') {
-    fail(`${path} has exportMode ${JSON.stringify(record.exportMode)}; expected public`)
+  const expectedMode = expectedExportMode()
+  if (record.exportMode !== expectedMode) {
+    fail(`${path} has exportMode ${JSON.stringify(record.exportMode)}; expected ${expectedMode}`)
   }
   if (record.collection !== collection) {
     fail(`${path} has collection ${JSON.stringify(record.collection)}; expected ${collection}`)
@@ -172,6 +187,15 @@ function estimateReadingTime(body: string): string {
   return `${minutes} min`
 }
 
+function imageSrc(value: unknown): string | undefined {
+  if (typeof value === 'string') return value
+  if (value && typeof value === 'object') {
+    const src = (value as Record<string, unknown>).src
+    if (typeof src === 'string') return src
+  }
+  return undefined
+}
+
 function countWords(value: string): number {
   return value.trim().split(/\s+/).filter(Boolean).length
 }
@@ -203,6 +227,16 @@ function compactOfferTitle(record: ExportRecord): string {
   if (compactFromSlug) return compactFromSlug
 
   return title.split(/\s+/).slice(0, 3).join(' ')
+}
+
+function websiteOfferType(record: ExportRecord): string {
+  const raw = String(record.offerType ?? record.offer_type ?? 'divers')
+  const aliases: Record<string, string> = {
+    atelier: 'ateliers',
+    notion_template: 'templates-notion',
+    template: 'templates-notion',
+  }
+  return aliases[raw] ?? raw
 }
 
 function extensionFor(record: ExportRecord): '.md' | '.mdx' {
@@ -238,7 +272,7 @@ function articleFrontmatter(record: ExportRecord): Record<string, unknown> {
     publishedAt: published,
     description: record.seoDescription ?? record.excerpt,
     meta_title: record.seoTitle,
-    image: record.image,
+    image: imageSrc(record.image),
     author: record.author ?? 'Jérémie Alcaraz',
     format: record.format,
     level: record.level,
@@ -301,7 +335,7 @@ function offerFrontmatter(record: ExportRecord): Record<string, unknown> {
     ctaLabel: record.ctaLabel,
     ctaUrl: record.ctaUrl,
     stripePriceId: record.stripePriceId,
-    offerType: record.offerType ?? record.offer_type ?? 'divers',
+    offerType: websiteOfferType(record),
   }
 }
 
@@ -390,15 +424,23 @@ function main(): void {
     sourceExportMode: manifest.exportMode,
     sourceGeneratedAt: manifest.generatedAt,
     generatedAt: manifest.generatedAt,
+    mirrorMode: MIRROR_MODE,
     outputDir: relative(REPO_ROOT, OUTPUT_DIR),
     collections: counts,
     astroCollections: ASTRO_COLLECTIONS,
     recordJsonDir: '_records',
-    note: 'Generated directory. Do not edit manually; run pnpm --filter @jeremie/web sync:j12z-content.',
+    note: `Generated ${MIRROR_MODE} directory. Do not edit manually; run the matching pnpm sync:j12z-content command.`,
   }
   writeFileSync(join(OUTPUT_DIR, 'manifest.json'), JSON.stringify(generatedManifest, null, 2) + '\n')
 
-  writeFileSync(join(OUTPUT_DIR, 'README.md'), `# Generated j12z-content mirror\n\nThis directory is generated from the canonical \`j12z-content\` public export.\n\n\`\`\`txt\n${sourceExportDir}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\npnpm --filter @jeremie/web sync:j12z-content\n\`\`\`\n\nProduction website content must use the public export (\`exportMode: public\`) only. The sync script refuses preview exports.\n\nThe generated Markdown/MDX files are not wired into Astro collections yet; follow-up issues adapt collections and routes safely.\n`)
+  const syncCommand = MIRROR_MODE === 'prod'
+    ? 'pnpm --filter @jeremie/web sync:j12z-content'
+    : 'pnpm --filter @jeremie/web sync:j12z-content:dev'
+  const modeNote = MIRROR_MODE === 'prod'
+    ? 'Production website content consumes this committed public mirror by default.'
+    : 'This local editorial preview mirror can contain draft/review/dev content and must not be committed or used in production.'
+
+  writeFileSync(join(OUTPUT_DIR, 'README.md'), `# Generated j12z-content ${MIRROR_MODE} mirror\n\nThis directory is generated from the canonical \`j12z-content\` ${MIRROR_MODE} export.\n\n\`\`\`txt\n${sourceExportDir}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\n${syncCommand}\n\`\`\`\n\n${modeNote}\n`)
 
   console.log('[sync:j12z-content] generated Astro mirror')
   console.log(`  export : ${EXPORT_DIR}`)
