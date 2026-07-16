@@ -42,6 +42,7 @@
           "auth"
           "db"
           "domain"
+          "email-templates"
           "mailing"
           "ntfy"
           "sdk"
@@ -56,8 +57,16 @@
             || lib.hasPrefix "packages/${pkg}/" rel
           ) packages;
 
+        isWorkspacePackageManifestPath = packages: rel:
+          lib.any (pkg:
+            rel == "packages/${pkg}"
+            || rel == "packages/${pkg}/package.json"
+          ) packages;
+
         isCoreWorkspacePackagePath = isWorkspacePackagePath coreWorkspacePackages;
         isWebWorkspacePackagePath = isWorkspacePackagePath webWorkspacePackages;
+        isCoreWorkspacePackageManifestPath = isWorkspacePackageManifestPath coreWorkspacePackages;
+        isWebWorkspacePackageManifestPath = isWorkspacePackageManifestPath webWorkspacePackages;
 
         isCoreRoutesPath = rel:
           rel == "apps/core"
@@ -95,10 +104,36 @@
               || isCoreWorkspacePackagePath rel;
         };
 
-        # Source des dépendances du site. Elle contient les manifests, le lockfile
-        # et les workspaces réellement résolus par @jeremie/web, mais pas le code
-        # applicatif du site. Ainsi, changer un footer Astro ne reconstruit plus
-        # l'installation PNPM; seule la dérivation `site` rebuild.
+        # Source des dépendances Core. Elle contient uniquement les entrées qui
+        # influencent la résolution PNPM: configuration, lockfile, patchs et
+        # manifests de la fermeture workspace de @jeremie/core.
+        coreDepsSrc = lib.cleanSourceWith {
+          src = ./.;
+          filter = path: type:
+            let
+              root = toString ./.;
+              pathString = toString path;
+              rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
+            in
+              rel == "."
+              || rel == ".npmrc"
+              || rel == "package.json"
+              || rel == "pnpm-lock.yaml"
+              || rel == "pnpm-workspace.yaml"
+              || rel == "patches"
+              || lib.hasPrefix "patches/" rel
+              || rel == "scripts"
+              || rel == "scripts/enforce-package-manager.sh"
+              || rel == "apps"
+              || rel == "apps/core"
+              || rel == "apps/core/package.json"
+              || rel == "packages"
+              || isCoreWorkspacePackageManifestPath rel;
+        };
+
+        # Source des dépendances du site. Le contrat TypeScript Core et les
+        # sources des packages restent dans `siteSrc`; l'installation PNPM ne
+        # dépend que des manifests de la fermeture workspace de @jeremie/web.
         webDepsSrc = lib.cleanSourceWith {
           src = ./.;
           filter = path: type:
@@ -108,21 +143,21 @@
               rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
             in
               rel == "."
+              || rel == ".npmrc"
               || rel == "package.json"
               || rel == "pnpm-lock.yaml"
               || rel == "pnpm-workspace.yaml"
               || rel == "patches"
               || lib.hasPrefix "patches/" rel
-              || rel == "tsconfig.base.json"
-              || rel == "tsconfig.build.json"
               || rel == "scripts"
               || rel == "scripts/enforce-package-manager.sh"
               || rel == "apps"
+              || rel == "apps/core"
+              || rel == "apps/core/package.json"
               || rel == "apps/web"
               || rel == "apps/web/package.json"
-              || isCoreRoutesPath rel
               || rel == "packages"
-              || isWebWorkspacePackagePath rel;
+              || isWebWorkspacePackageManifestPath rel;
         };
 
         # Source de build du site. Elle exclut le backend runtime et l'infra non
@@ -172,8 +207,9 @@
         # changement touche apps/core hors contrat de routes/types.
         pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-iNxYTsZMwoLa7aO8xDDGKQflTkCm61AaYZbOLG+R9wg=";
 
-        # Dépendances PNPM runtime core: peuvent invalider sur changements backend.
-        pnpmDepsCore = makePnpmDeps coreRuntimeSrc "sha256-iUxschFatC5PgkrFwxTZgd6opVBTvmK0f0Q5LyHEkiA=";
+        # Dépendances PNPM runtime Core: restent stables tant que les manifests,
+        # le lockfile, la configuration PNPM et les patchs ne changent pas.
+        pnpmDepsCore = makePnpmDeps coreDepsSrc "sha256-iUxschFatC5PgkrFwxTZgd6opVBTvmK0f0Q5LyHEkiA=";
 
         # Installation PNPM du site, isolée du code applicatif web. Le premier
         # build peut être lent, mais cette dérivation reste cachée tant que le
@@ -201,12 +237,14 @@
           installPhase = ''
             set -ex
             mkdir -p "$out"
-            cp package.json pnpm-workspace.yaml "$out/"
+            cp .npmrc package.json pnpm-workspace.yaml "$out/"
             cp -r node_modules apps packages "$out/"
 
             test -e "$out/apps/web/node_modules/astro"
             test -e "$out/apps/web/node_modules/@astrojs/node"
-            test -e "$out/apps/web/node_modules/@jeremie/ui/src/atoms/Button.astro"
+            test -L "$out/apps/web/node_modules/@jeremie/core"
+            test -L "$out/apps/web/node_modules/@jeremie/ui"
+            test -e "$out/packages/email-templates/package.json"
           '';
 
           meta = with pkgs.lib; {
@@ -296,11 +334,13 @@
             cp -r apps/web "$out/apps/web"
             cp -r packages/. "$out/packages/"
             ln -s ${webRuntimeDeps}/node_modules "$out/node_modules"
-            ln -s ${webRuntimeDeps}/apps/web/node_modules "$out/apps/web/node_modules"
+            mkdir -p "$out/apps/web/node_modules"
+            cp -R -P ${webRuntimeDeps}/apps/web/node_modules/. "$out/apps/web/node_modules/"
             for workspaceNodeModules in ${webRuntimeDeps}/packages/*/node_modules; do
               if [ -e "$workspaceNodeModules" ]; then
                 packageName="$(basename "$(dirname "$workspaceNodeModules")")"
-                ln -s "$workspaceNodeModules" "$out/packages/$packageName/node_modules"
+                mkdir -p "$out/packages/$packageName/node_modules"
+                cp -R -P "$workspaceNodeModules"/. "$out/packages/$packageName/node_modules/"
               fi
             done
 
@@ -311,11 +351,53 @@
             test -e "$out/apps/web/scripts/sync-content-to-surreal.ts"
             test -e "$out/apps/web/src/content/events/notion-reset-ete-juin-2026.md"
             test -e "$out/apps/web/node_modules/gray-matter"
+            test -e "$out/apps/web/node_modules/@jeremie/db/src/index.ts"
             test -e "$out/packages/db/src/index.ts"
           '';
 
           meta = with pkgs.lib; {
             description = "Runtime for syncing Astro content collections to SurrealDB";
+            homepage = "https://jeremiealcaraz.com";
+            license = licenses.mit;
+            platforms = platforms.linux ++ platforms.darwin;
+          };
+        };
+
+        # Installation PNPM de Core, isolée des sources applicatives. Les liens
+        # workspace sont copiés ensuite dans `coreRuntime`, où ils se résolvent
+        # vers les sources complètes grâce à la même arborescence apps/packages.
+        coreRuntimeDeps = pkgs.stdenv.mkDerivation {
+          pname = "j12zdotcom-core-deps";
+          version = "1.0.0";
+          src = coreDepsSrc;
+
+          pnpmDeps = pnpmDepsCore;
+
+          nativeBuildInputs = buildInputs ++ [ pkgs.pnpm_9.configHook ];
+
+          buildPhase = ''
+            set -ex
+            export HOME=$TMPDIR
+            export PNPM_HOME=$TMPDIR/.pnpm-home
+
+            unset NODE_ENV
+            pnpm install --offline --frozen-lockfile
+          '';
+
+          installPhase = ''
+            set -ex
+            mkdir -p "$out"
+            cp .npmrc package.json pnpm-workspace.yaml "$out/"
+            cp -r node_modules apps packages "$out/"
+
+            test -e "$out/apps/core/node_modules/hono"
+            test -L "$out/apps/core/node_modules/@jeremie/db"
+            test -L "$out/apps/core/node_modules/@jeremie/email-templates"
+            test -e "$out/packages/email-templates/package.json"
+          '';
+
+          meta = with pkgs.lib; {
+            description = "Cached PNPM install for the J12z Core runtime";
             homepage = "https://jeremiealcaraz.com";
             license = licenses.mit;
             platforms = platforms.linux ++ platforms.darwin;
@@ -330,17 +412,24 @@
           version = "1.0.0";
           src = coreRuntimeSrc;
 
-          pnpmDeps = pnpmDepsCore;
-
-          nativeBuildInputs = buildInputs ++ [ pkgs.pnpm_9.configHook ];
+          nativeBuildInputs = buildInputs;
 
           buildPhase = ''
             set -ex
             export HOME=$TMPDIR
             export PNPM_HOME=$TMPDIR/.pnpm-home
 
-            unset NODE_ENV
-            pnpm install --offline --frozen-lockfile
+            depsRoot="${coreRuntimeDeps}"
+            cp -R -P "$depsRoot/node_modules" node_modules
+
+            for workspaceNodeModules in "$depsRoot"/apps/*/node_modules "$depsRoot"/packages/*/node_modules; do
+              if [ -e "$workspaceNodeModules" ]; then
+                rel="''${workspaceNodeModules#$depsRoot/}"
+                mkdir -p "$rel"
+                cp -R -P "$workspaceNodeModules"/. "$rel"/
+              fi
+            done
+
             pnpm --filter @jeremie/core build
           '';
 
@@ -385,6 +474,7 @@
           default = site;
           site = site;
           site-deps = webRuntimeDeps;
+          core-deps = coreRuntimeDeps;
           core-runtime = coreRuntime;
           content-sync = contentSyncRuntime;
           deps = pnpmDepsWeb;   # expose le snapshot web pour recalcul hash rapide
