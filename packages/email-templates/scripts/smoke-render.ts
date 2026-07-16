@@ -22,6 +22,20 @@ const cases = [
   { template: "event_reminder_d1", data: eventData, expectAttachment: true },
   { template: "event_reminder_h1", data: eventData, expectAttachment: true },
   { template: "event_post_event_h1", data: eventData, expectAttachment: false },
+  {
+    template: "event_editorial",
+    data: {
+      subject: "Merci pour ce joli moment autour de Codex 💜 Replay + slides",
+      preview: "Les ressources pour reprendre tranquillement.",
+      blocks: [
+        { type: "image", src: "https://media2.giphy.com/media/11sBLVxNs7v6WA/giphy.gif", url: "https://jeremiealcaraz.com/events/initiation-codex-bases-juillet-2026", alt: "Des personnages mignons célèbrent joyeusement." },
+        { type: "paragraph", text: "Chalut Jérémie ! 💜" },
+        { type: "resources", items: [{ label: "Ouvrir les slides", url: "https://excalidraw.com/#json=inLYkObUoQO0TzS2Dmq1w,xl6-lLCw371Pdc42fG3nHQ" }] },
+        { type: "event-card", title: "Productivité douce : planifier", meta: "Jeudi 30 juillet · 12h30 · En ligne", label: "Découvrir l’atelier", url: "https://jeremiealcaraz.com/events/productivite-douce-planifier-sans-epuiser-juillet-2026", imageUrl: "https://jeremiealcaraz.com/covers/events/productivite-douce-planifier-sans-epuiser-juillet-2026.og.jpg", imageAlt: "Couverture de l’atelier Productivité douce : planifier." },
+      ],
+    },
+    expectAttachment: false,
+  },
   { template: "event_meeting_fallback", data: eventData, expectAttachment: false },
   {
     template: "order_confirmation",
@@ -66,6 +80,12 @@ for (const testCase of cases) {
     if (!rendered.html.includes("/covers/blog/love-coins.jpg")) throw new Error("event_post_event_h1: missing Love Coin visual")
     if (!rendered.html.includes("/blog/love-coins")) throw new Error("event_post_event_h1: missing Love Coins learn-more link")
     if (!rendered.html.includes("/events")) throw new Error("event_post_event_h1: missing upcoming events CTA")
+  }
+
+  if (testCase.template === "event_editorial") {
+    if (!rendered.html.includes("11sBLVxNs7v6WA")) throw new Error("event_editorial: missing welcome GIF")
+    if (!rendered.html.includes("Chalut Jérémie")) throw new Error("event_editorial: missing personalized greeting")
+    if (!rendered.html.includes("Productivité douce : planifier")) throw new Error("event_editorial: missing event card")
   }
 
   if (testCase.template === "event_confirmation") {
