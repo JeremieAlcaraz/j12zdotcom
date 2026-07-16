@@ -34,7 +34,7 @@ function Block({ block }: { block: EditorialEventEmailBlock }) {
 export async function renderEditorialEventEmail({ request }: { request: EditorialEventEmailRequest }): Promise<RenderedTransactionalEmail> {
   const data = resolveEditorialEventEmail(request.editorialId, request.firstName)
   validateEditorialEventEmailData(data)
-  const element = <Html lang="fr"><Head /><Preview>{data.preview}</Preview><Body style={styles.page}><Container style={styles.container}>{data.blocks.map((block, index) => <Block key={`${block.type}-${index}`} block={block} />)}</Container></Body></Html>
+  const element = <Html lang="fr"><Head /><Preview>{data.preview}</Preview><Body style={styles.page}><Container style={styles.container}>{data.blocks.map((block, index) => <Block key={`${block.type}-${index}`} block={block} />)}<Section style={styles.footer}><Text style={styles.footerText}>Jérémie Alcaraz</Text><Text style={styles.footerText}>Vous recevez cet email car vous êtes inscrit·e à un événement.</Text></Section></Container></Body></Html>
   const { html, text } = await renderReactEmail(element)
   return { subject: data.subject, html, text }
 }
@@ -42,7 +42,7 @@ export async function renderEditorialEventEmail({ request }: { request: Editoria
 const styles = {
   page: { backgroundColor: "#f7f3f8", color: "#31283a", fontFamily: "Arial, Helvetica, sans-serif", margin: "0", padding: "24px 0" },
   container: { backgroundColor: "#ffffff", borderRadius: "24px", maxWidth: "600px", margin: "0 auto", overflow: "hidden" as const },
-  hero: { display: "block", width: "100%", height: "auto", border: "0" },
+  hero: { display: "block", width: "100%", height: "auto", border: "0", margin: "0 0 24px" },
   body: { color: "#31283a", fontSize: "16px", lineHeight: "1.65", margin: "0 30px 18px" },
   heading: { color: "#5c3570", fontSize: "22px", fontWeight: "700", lineHeight: "1.25", margin: "28px 30px 14px" },
   apologyImage: { border: "0", borderRadius: "14px", display: "block", height: "auto", margin: "14px 30px 28px", maxWidth: "160px", width: "100%" },
@@ -59,4 +59,6 @@ const styles = {
   cardMeta: { fontSize: "15px", lineHeight: "1.55", margin: "0 0 4px" },
   cardLink: { color: "#70418a", fontWeight: "700", margin: "0" },
   signature: { color: "#31283a", fontSize: "16px", lineHeight: "1.65", margin: "0 30px 34px" },
+  footer: { backgroundColor: "#f9fafb", borderTop: "1px solid #f3f4f6", padding: "24px 30px" },
+  footerText: { color: "#9ca3af", fontSize: "12px", lineHeight: "1.6", margin: "0 0 4px" },
 }

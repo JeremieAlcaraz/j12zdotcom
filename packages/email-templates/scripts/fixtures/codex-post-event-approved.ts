@@ -1,6 +1,7 @@
 export const codexPostEventApprovedFixture = {
   htmlFragments: [
     "11sBLVxNs7v6WA",
+    "margin:0 0 24px",
     "fV8iuSEwLQ6005diSh",
     "max-width:160px",
     "margin:14px 30px 28px",
@@ -12,6 +13,8 @@ export const codexPostEventApprovedFixture = {
     "Quelques lignes sur ce qui t’a été utile",
     "to-do lists qui n’essaient pas",
     "Productivité douce : planifier",
+    "Jérémie Alcaraz",
+    "Vous recevez cet email car vous êtes inscrit·e à un événement.",
   ],
   forbiddenHtmlFragments: ["#fff7ed", "#fed7aa"],
   htmlOrder: ["Ann, je suis désolé 🥹", "Un enfant aux yeux doux, pour accompagner une excuse sincère et légère."],
@@ -26,5 +29,7 @@ export const codexPostEventApprovedFixture = {
     "Partager mon témoignage",
     "La prochaine petite marche",
     "Encore merci pour ta présence",
+    "Jérémie Alcaraz",
+    "Vous recevez cet email car vous êtes inscrit·e à un événement.",
   ],
 } as const
