@@ -27,15 +27,6 @@ export const editorialEmailManifests = {
         "text": "L’idée n’était pas de tout comprendre d’un coup, ni de devenir une personne qui dit « repo » au petit-déjeuner. Juste d’ouvrir quelques portes, de voir ce qui devient possible, et de repartir avec un peu plus d’envie que d’appréhension."
       },
       {
-        "type": "apology-card",
-        "variant": "plain-centered",
-        "src": "https://media3.giphy.com/media/fV8iuSEwLQ6005diSh/giphy.gif",
-        "alt": "Un enfant aux yeux doux, pour accompagner une excuse sincère et légère.",
-        "title": "Désolé pour le replay.",
-        "text": "Il n’a pas fonctionné correctement aujourd’hui. Même avec des agents, il y a parfois des petits couacs 🤣",
-        "note": "Ann, je sais, je t’avais promis « sans faute » 😅"
-      },
-      {
         "type": "heading",
         "text": "Les ressources"
       },
@@ -49,8 +40,13 @@ export const editorialEmailManifests = {
         ]
       },
       {
-        "type": "paragraph",
-        "text": "Le replay arrive très bientôt : je te l’ajouterai dès qu’il sera prêt. Promis, il ne s’est pas caché dans un tupperware mental."
+        "type": "apology-card",
+        "variant": "plain-centered",
+        "src": "https://media3.giphy.com/media/fV8iuSEwLQ6005diSh/giphy.gif",
+        "alt": "Un enfant aux yeux doux, pour accompagner une excuse sincère et légère.",
+        "title": "Ah et le replay…",
+        "text": "Bah euh, en fait… Euh… T.T",
+        "note": "Ann, je suis désolé 🥹"
       },
       {
         "type": "heading",
