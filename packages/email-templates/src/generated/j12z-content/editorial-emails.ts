@@ -46,6 +46,7 @@ export const editorialEmailManifests = {
         "alt": "Un enfant aux yeux doux, pour accompagner une excuse sincère et légère.",
         "title": "Ah et le replay…",
         "text": "Bah euh, en fait… Euh… T.T",
+        "detail": "Le replay n’a pas fonctionné correctement aujourd’hui. Même avec des agents, il y a parfois des petits couacs 🤣",
         "note": "Ann, je suis désolé 🥹"
       },
       {
