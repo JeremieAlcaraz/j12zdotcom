@@ -1,7 +1,8 @@
 import { Body, Container, Head, Html, Img, Preview, Section, Text } from "@react-email/components"
 import * as React from "react"
 import { renderReactEmail } from "../render"
-import type { EditorialEventEmailData, EditorialEventEmailBlock, RenderedTransactionalEmail } from "../types"
+import { resolveEditorialEventEmail } from "../editorial-email-manifests"
+import type { EditorialEventEmailData, EditorialEventEmailBlock, EditorialEventEmailRequest, RenderedTransactionalEmail } from "../types"
 
 function safeUrl(value: string): string {
   const url = new URL(value)
@@ -27,7 +28,8 @@ function Block({ block }: { block: EditorialEventEmailBlock }) {
   return <Text style={styles.signature}>{block.text}</Text>
 }
 
-export async function renderEditorialEventEmail({ data }: { data: EditorialEventEmailData }): Promise<RenderedTransactionalEmail> {
+export async function renderEditorialEventEmail({ request }: { request: EditorialEventEmailRequest }): Promise<RenderedTransactionalEmail> {
+  const data = resolveEditorialEventEmail(request.editorialId, request.firstName)
   validateEditorialEventEmailData(data)
   const element = <Html lang="fr"><Head /><Preview>{data.preview}</Preview><Body style={styles.page}><Container style={styles.container}>{data.blocks.map((block, index) => <Block key={`${block.type}-${index}`} block={block} />)}</Container></Body></Html>
   const { html, text } = await renderReactEmail(element)

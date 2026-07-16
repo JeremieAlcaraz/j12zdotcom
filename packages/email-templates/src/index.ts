@@ -7,7 +7,7 @@ import { renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
 import { renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 import type {
   ContactNotificationEmailData,
-  EditorialEventEmailData,
+  EditorialEventEmailRequest,
   EventEmailData,
   EventLifecycleTemplate,
   OrderConfirmationEmailData,
@@ -17,6 +17,7 @@ import type {
 export type {
   ContactNotificationEmailData,
   EditorialEventEmailData,
+  EditorialEventEmailRequest,
   EventEmailData,
   EventLifecycleTemplate,
   OrderConfirmationEmailData,
@@ -25,6 +26,7 @@ export type {
   ResetPasswordEmailData,
 } from "./types"
 
+export { resolveEditorialEventEmail } from "./editorial-email-manifests"
 export { renderReactEmail } from "./render"
 export { OrderConfirmationEmail, renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
 export { ResetPasswordEmail, renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
@@ -43,7 +45,7 @@ const eventLifecycleTemplates = new Set<string>([
 export class TransactionalEmailTemplateRenderer implements EmailTemplateRenderer {
   async render(input: SendTemplateEmailInput): Promise<RenderedTemplate> {
     if (input.template === "event_editorial") {
-      return renderEditorialEventEmail({ data: (input.data ?? {}) as EditorialEventEmailData })
+      return renderEditorialEventEmail({ request: (input.data ?? {}) as EditorialEventEmailRequest })
     }
 
     if (eventLifecycleTemplates.has(input.template)) {

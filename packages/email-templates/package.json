@@ -7,7 +7,8 @@
   },
   "scripts": {
     "build": "tsc --noEmit",
-    "smoke": "bun run scripts/smoke-render.ts"
+    "smoke": "bun run scripts/smoke-render.ts",
+    "sync:editorial-emails": "bun run scripts/sync-j12z-editorial-emails.ts"
   },
   "dependencies": {
     "@jeremie/mailing": "workspace:*",

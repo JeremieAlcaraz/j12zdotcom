@@ -69,6 +69,11 @@ export type EditorialEventEmailData = {
   blocks: EditorialEventEmailBlock[]
 }
 
+export type EditorialEventEmailRequest = {
+  editorialId: string
+  firstName?: string | null
+}
+
 export type EventLifecycleTemplate =
   | "event_confirmation"
   | "event_reminder_d1"
