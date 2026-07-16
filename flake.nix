@@ -28,28 +28,17 @@
 
         lib = pkgs.lib;
 
-        coreWorkspacePackages = [
-          "auth"
-          "db"
-          "domain"
-          "email-templates"
-          "mailing"
-          "ntfy"
-          "shared"
-        ];
+        workspaceClosures = builtins.fromJSON (
+          builtins.readFile ./scripts/pnpm-workspace-closures.json
+        );
 
-        webWorkspacePackages = [
-          "auth"
-          "db"
-          "domain"
-          "email-templates"
-          "mailing"
-          "ntfy"
-          "sdk"
-          "shared"
-          "tokens"
-          "ui"
-        ];
+        workspacePackages = workspaces:
+          map (workspace: lib.removePrefix "packages/" workspace) (
+            lib.filter (workspace: lib.hasPrefix "packages/" workspace) workspaces
+          );
+
+        coreWorkspacePackages = workspacePackages workspaceClosures.core;
+        webWorkspacePackages = workspacePackages workspaceClosures.web;
 
         isWorkspacePackagePath = packages: rel:
           lib.any (pkg:
@@ -57,16 +46,17 @@
             || lib.hasPrefix "packages/${pkg}/" rel
           ) packages;
 
-        isWorkspacePackageManifestPath = packages: rel:
-          lib.any (pkg:
-            rel == "packages/${pkg}"
-            || rel == "packages/${pkg}/package.json"
-          ) packages;
+        isWorkspaceManifestPath = workspaces: rel:
+          rel == "apps"
+          || rel == "packages"
+          || rel == "tools"
+          || lib.any (workspace:
+            rel == workspace
+            || rel == "${workspace}/package.json"
+          ) workspaces;
 
         isCoreWorkspacePackagePath = isWorkspacePackagePath coreWorkspacePackages;
         isWebWorkspacePackagePath = isWorkspacePackagePath webWorkspacePackages;
-        isCoreWorkspacePackageManifestPath = isWorkspacePackageManifestPath coreWorkspacePackages;
-        isWebWorkspacePackageManifestPath = isWorkspacePackageManifestPath webWorkspacePackages;
 
         isCoreRoutesPath = rel:
           rel == "apps/core"
@@ -124,11 +114,7 @@
               || lib.hasPrefix "patches/" rel
               || rel == "scripts"
               || rel == "scripts/enforce-package-manager.sh"
-              || rel == "apps"
-              || rel == "apps/core"
-              || rel == "apps/core/package.json"
-              || rel == "packages"
-              || isCoreWorkspacePackageManifestPath rel;
+              || isWorkspaceManifestPath workspaceClosures.core rel;
         };
 
         # Source des dépendances du site. Le contrat TypeScript Core et les
@@ -151,13 +137,7 @@
               || lib.hasPrefix "patches/" rel
               || rel == "scripts"
               || rel == "scripts/enforce-package-manager.sh"
-              || rel == "apps"
-              || rel == "apps/core"
-              || rel == "apps/core/package.json"
-              || rel == "apps/web"
-              || rel == "apps/web/package.json"
-              || rel == "packages"
-              || isWebWorkspacePackageManifestPath rel;
+              || isWorkspaceManifestPath workspaceClosures.web rel;
         };
 
         # Source de build du site. Elle exclut le backend runtime et l'infra non
@@ -203,13 +183,16 @@
           NODE_EXTRA_CA_CERTS = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
         };
 
+        pnpmDepsWebHash = "sha256-iNxYTsZMwoLa7aO8xDDGKQflTkCm61AaYZbOLG+R9wg=";
+        pnpmDepsCoreHash = "sha256-iUxschFatC5PgkrFwxTZgd6opVBTvmK0f0Q5LyHEkiA=";
+
         # Dépendances PNPM dédiées au build web: doivent rester stables si un
         # changement touche apps/core hors contrat de routes/types.
-        pnpmDepsWeb = makePnpmDeps webDepsSrc "sha256-iNxYTsZMwoLa7aO8xDDGKQflTkCm61AaYZbOLG+R9wg=";
+        pnpmDepsWeb = makePnpmDeps webDepsSrc pnpmDepsWebHash;
 
         # Dépendances PNPM runtime Core: restent stables tant que les manifests,
         # le lockfile, la configuration PNPM et les patchs ne changent pas.
-        pnpmDepsCore = makePnpmDeps coreDepsSrc "sha256-iUxschFatC5PgkrFwxTZgd6opVBTvmK0f0Q5LyHEkiA=";
+        pnpmDepsCore = makePnpmDeps coreDepsSrc pnpmDepsCoreHash;
 
         # Installation PNPM du site, isolée du code applicatif web. Le premier
         # build peut être lent, mais cette dérivation reste cachée tant que le
@@ -476,10 +459,12 @@
           default = site;
           site = site;
           site-deps = webRuntimeDeps;
+          web-deps-store = pnpmDepsWeb;
           core-deps = coreRuntimeDeps;
+          core-deps-store = pnpmDepsCore;
           core-runtime = coreRuntime;
           content-sync = contentSyncRuntime;
-          deps = pnpmDepsWeb;   # expose le snapshot web pour recalcul hash rapide
+          deps = pnpmDepsWeb;   # compat: alias du store web historique
         };
 
         # Shell dev
