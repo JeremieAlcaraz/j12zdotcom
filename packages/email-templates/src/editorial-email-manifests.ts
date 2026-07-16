@@ -8,9 +8,18 @@ function interpolate(value: string, firstName?: string | null): string {
   return value.replace(/\s*\{\{first_name\}\}/g, name ? ` ${name}` : "")
 }
 
-export function resolveEditorialEventEmail(editorialId: string, firstName?: string | null): EditorialEventEmailData {
+function getManifest(editorialId: string) {
   const manifest = editorialEmailManifests[editorialId as EditorialEmailId]
   if (!manifest) throw new Error(`[email/editorial] Unknown editorialId: ${editorialId}`)
+  return manifest
+}
+
+export function getEditorialEventSlug(editorialId: string): string {
+  return getManifest(editorialId).eventSlug
+}
+
+export function resolveEditorialEventEmail(editorialId: string, firstName?: string | null): EditorialEventEmailData {
+  const manifest = getManifest(editorialId)
   return {
     subject: manifest.subject,
     preview: manifest.preview,

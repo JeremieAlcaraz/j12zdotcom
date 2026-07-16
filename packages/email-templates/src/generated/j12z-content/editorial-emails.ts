@@ -2,6 +2,7 @@
 export const editorialEmailManifests = {
   "initiation-codex-bases-juillet-2026-post-event": {
     "id": "initiation-codex-bases-juillet-2026-post-event",
+    "eventSlug": "initiation-codex-bases-juillet-2026",
     "exportApproved": true,
     "subject": "Merci pour ce joli moment autour de Codex 💜 Replay + slides",
     "preview": "Les ressources pour reprendre tranquillement, et le prochain atelier si tu as envie de continuer.",

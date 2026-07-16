@@ -8,13 +8,13 @@ const indexPath = join(sourceRoot, "index.json")
 const outputPath = resolve(dirname(fileURLToPath(import.meta.url)), "../src/generated/j12z-content/editorial-emails.ts")
 const allowedTypes = new Set(["image", "heading", "paragraph", "resources", "cta", "event-card", "signature"])
 
-type Manifest = { id: string; exportApproved: boolean; subject: string; preview: string; blocks: Array<Record<string, unknown>> }
+type Manifest = { id: string; eventSlug: string; exportApproved: boolean; subject: string; preview: string; blocks: Array<Record<string, unknown>> }
 type Index = { schemaVersion: string; emails: Array<{ id: string; file: string }> }
 
 function fail(message: string): never { throw new Error(`[sync:editorial-emails] ${message}`) }
 function https(value: unknown): boolean { try { return typeof value === "string" && new URL(value).protocol === "https:" } catch { return false } }
 function validate(manifest: Manifest): void {
-  if (!manifest.id || !manifest.exportApproved || !manifest.subject || !manifest.preview || !Array.isArray(manifest.blocks)) fail(`invalid manifest ${manifest.id || "unknown"}`)
+  if (!manifest.id || !manifest.eventSlug || !manifest.exportApproved || !manifest.subject || !manifest.preview || !Array.isArray(manifest.blocks)) fail(`invalid manifest ${manifest.id || "unknown"}`)
   for (const block of manifest.blocks) {
     if (!allowedTypes.has(String(block.type))) fail(`unknown block type ${String(block.type)}`)
     if (block.type === "image" && (!https(block.src) || !https(block.url) || !block.alt)) fail("invalid image block")
