@@ -331,6 +331,7 @@
             set -ex
             mkdir -p "$out/bin" "$out/apps" "$out/packages"
             cp package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json "$out/"
+            cp -r apps/core "$out/apps/core"
             cp -r apps/web "$out/apps/web"
             cp -r packages/. "$out/packages/"
             ln -s ${webRuntimeDeps}/node_modules "$out/node_modules"
@@ -351,6 +352,7 @@
             test -e "$out/apps/web/scripts/sync-content-to-surreal.ts"
             test -e "$out/apps/web/src/content/events/notion-reset-ete-juin-2026.md"
             test -e "$out/apps/web/node_modules/gray-matter"
+            test -e "$out/apps/web/node_modules/@jeremie/core/src/routes/index.ts"
             test -e "$out/apps/web/node_modules/@jeremie/db/src/index.ts"
             test -e "$out/packages/db/src/index.ts"
           '';
