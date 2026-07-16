@@ -1,11 +1,13 @@
 import type { EmailTemplateRenderer, RenderedTemplate, SendTemplateEmailInput } from "@jeremie/mailing"
 import { renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
+import { renderEditorialEventEmail } from "./events/EditorialEventEmail"
 import { renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
 import { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
 import { renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
 import { renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 import type {
   ContactNotificationEmailData,
+  EditorialEventEmailData,
   EventEmailData,
   EventLifecycleTemplate,
   OrderConfirmationEmailData,
@@ -14,6 +16,7 @@ import type {
 
 export type {
   ContactNotificationEmailData,
+  EditorialEventEmailData,
   EventEmailData,
   EventLifecycleTemplate,
   OrderConfirmationEmailData,
@@ -26,6 +29,7 @@ export { renderReactEmail } from "./render"
 export { OrderConfirmationEmail, renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
 export { ResetPasswordEmail, renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
 export { ContactNotificationEmail, renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
+export { renderEditorialEventEmail } from "./events/EditorialEventEmail"
 export { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
 export { EventMeetingFallbackEmail, renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
 
@@ -38,6 +42,10 @@ const eventLifecycleTemplates = new Set<string>([
 
 export class TransactionalEmailTemplateRenderer implements EmailTemplateRenderer {
   async render(input: SendTemplateEmailInput): Promise<RenderedTemplate> {
+    if (input.template === "event_editorial") {
+      return renderEditorialEventEmail({ data: (input.data ?? {}) as EditorialEventEmailData })
+    }
+
     if (eventLifecycleTemplates.has(input.template)) {
       return renderEventLifecycleEmail({
         to: input.to,

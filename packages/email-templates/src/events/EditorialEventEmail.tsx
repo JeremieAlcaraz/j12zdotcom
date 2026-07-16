@@ -1,0 +1,52 @@
+import { Body, Container, Head, Html, Img, Preview, Section, Text } from "@react-email/components"
+import * as React from "react"
+import { renderReactEmail } from "../render"
+import type { EditorialEventEmailData, EditorialEventEmailBlock, RenderedTransactionalEmail } from "../types"
+
+function safeUrl(value: string): string {
+  const url = new URL(value)
+  if (url.protocol !== "https:") throw new Error("Editorial email URLs must use HTTPS")
+  return url.toString()
+}
+
+export function validateEditorialEventEmailData(data: EditorialEventEmailData): void {
+  if (!data.subject.trim() || !data.preview.trim()) throw new Error("Editorial email subject and preview are required")
+  for (const block of data.blocks) {
+    if (block.type === "image" || block.type === "cta" || block.type === "event-card") safeUrl(block.url)
+    if (block.type === "resources") block.items.forEach(item => safeUrl(item.url))
+  }
+}
+
+function Block({ block }: { block: EditorialEventEmailBlock }) {
+  if (block.type === "image") return <a href={safeUrl(block.url)}><Img src={safeUrl(block.src)} alt={block.alt} width="600" style={styles.hero} /></a>
+  if (block.type === "heading") return <Text style={styles.heading}>{block.text}</Text>
+  if (block.type === "paragraph") return <Text style={styles.body}>{block.text}</Text>
+  if (block.type === "resources") return <Section>{block.items.map(item => <a key={item.url} href={safeUrl(item.url)} style={styles.button}>{item.label}</a>)}</Section>
+  if (block.type === "cta") return <a href={safeUrl(block.url)} style={styles.textLink}>{block.label} →</a>
+  if (block.type === "event-card") return <a href={safeUrl(block.url)} style={styles.card}><Img src={safeUrl(block.imageUrl)} alt={block.imageAlt} width="540" style={styles.cardImage} /><Section style={styles.cardText}><Text style={styles.cardTitle}>{block.title}</Text><Text style={styles.cardMeta}>{block.meta}</Text><Text style={styles.cardLink}>{block.label} →</Text></Section></a>
+  return <Text style={styles.signature}>{block.text}</Text>
+}
+
+export async function renderEditorialEventEmail({ data }: { data: EditorialEventEmailData }): Promise<RenderedTransactionalEmail> {
+  validateEditorialEventEmailData(data)
+  const element = <Html lang="fr"><Head /><Preview>{data.preview}</Preview><Body style={styles.page}><Container style={styles.container}>{data.blocks.map((block, index) => <Block key={`${block.type}-${index}`} block={block} />)}</Container></Body></Html>
+  const { html, text } = await renderReactEmail(element)
+  return { subject: data.subject, html, text }
+}
+
+const styles = {
+  page: { backgroundColor: "#f7f3f8", color: "#31283a", fontFamily: "Arial, Helvetica, sans-serif", margin: "0", padding: "24px 0" },
+  container: { backgroundColor: "#ffffff", borderRadius: "24px", maxWidth: "600px", margin: "0 auto", overflow: "hidden" as const },
+  hero: { display: "block", width: "100%", height: "auto", border: "0" },
+  body: { color: "#31283a", fontSize: "16px", lineHeight: "1.65", margin: "0 30px 18px" },
+  heading: { color: "#5c3570", fontSize: "22px", fontWeight: "700", lineHeight: "1.25", margin: "28px 30px 14px" },
+  button: { backgroundColor: "#70418a", borderRadius: "10px", color: "#ffffff", display: "inline-block", fontWeight: "700", margin: "0 0 18px 30px", padding: "12px 18px", textDecoration: "none" },
+  textLink: { color: "#70418a", display: "inline-block", fontWeight: "700", margin: "0 30px 28px", textDecoration: "none" },
+  card: { border: "1px solid #eadff4", borderRadius: "18px", color: "#31283a", display: "block", margin: "0 30px 32px", overflow: "hidden", textDecoration: "none" },
+  cardImage: { display: "block", width: "100%", height: "auto" },
+  cardText: { backgroundColor: "#fffafc", padding: "18px" },
+  cardTitle: { color: "#5c3570", fontSize: "18px", fontWeight: "700", margin: "0 0 4px" },
+  cardMeta: { fontSize: "15px", lineHeight: "1.55", margin: "0 0 4px" },
+  cardLink: { color: "#70418a", fontWeight: "700", margin: "0" },
+  signature: { color: "#31283a", fontSize: "16px", lineHeight: "1.65", margin: "0 30px 34px" },
+}

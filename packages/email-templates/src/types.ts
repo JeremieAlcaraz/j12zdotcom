@@ -54,6 +54,21 @@ export type EventEmailData = {
   fallbackUntil?: string | null
 }
 
+export type EditorialEventEmailBlock =
+  | { type: "image"; src: string; url: string; alt: string }
+  | { type: "heading"; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "resources"; items: Array<{ label: string; url: string }> }
+  | { type: "cta"; label: string; url: string }
+  | { type: "event-card"; title: string; meta: string; label: string; url: string; imageUrl: string; imageAlt: string }
+  | { type: "signature"; text: string }
+
+export type EditorialEventEmailData = {
+  subject: string
+  preview: string
+  blocks: EditorialEventEmailBlock[]
+}
+
 export type EventLifecycleTemplate =
   | "event_confirmation"
   | "event_reminder_d1"
