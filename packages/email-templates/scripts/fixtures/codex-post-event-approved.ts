@@ -3,7 +3,7 @@ export const codexPostEventApprovedFixture = {
     "11sBLVxNs7v6WA",
     "fV8iuSEwLQ6005diSh",
     "max-width:160px",
-    "text-align:center",
+    "margin:14px 30px 28px",
     "Ah et le replay…",
     "Bah euh, en fait… Euh… T.T",
     "Le replay n’a pas fonctionné correctement aujourd’hui",
@@ -14,6 +14,7 @@ export const codexPostEventApprovedFixture = {
     "Productivité douce : planifier",
   ],
   forbiddenHtmlFragments: ["#fff7ed", "#fed7aa"],
+  htmlOrder: ["Ann, je suis désolé 🥹", "Un enfant aux yeux doux, pour accompagner une excuse sincère et légère."],
   textOrder: [
     "Chalut Jérémie",
     "Les ressources",

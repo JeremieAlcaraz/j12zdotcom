@@ -18,7 +18,7 @@ function validate(manifest: Manifest): void {
   for (const block of manifest.blocks) {
     if (!allowedTypes.has(String(block.type))) fail(`unknown block type ${String(block.type)}`)
     if (block.type === "image" && (!https(block.src) || !https(block.url) || !block.alt)) fail("invalid image block")
-    if (block.type === "apology-card" && (block.variant !== "plain-centered" || !https(block.src) || !block.alt || !block.title || !block.text || !block.detail)) fail("invalid apology card")
+    if (block.type === "apology-card" && (block.variant !== "plain-left" || !https(block.src) || !block.alt || !block.title || !block.text || !block.detail)) fail("invalid apology card")
     if (block.type === "signature" && !Array.isArray(block.lines)) fail("invalid signature block")
     if ((block.type === "cta" || block.type === "event-card") && !https(block.url)) fail(`invalid ${String(block.type)} URL`)
     if (block.type === "event-card" && (!https(block.imageUrl) || !block.imageAlt)) fail("invalid event card image")

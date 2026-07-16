@@ -41,7 +41,7 @@ export const editorialEmailManifests = {
       },
       {
         "type": "apology-card",
-        "variant": "plain-centered",
+        "variant": "plain-left",
         "src": "https://media3.giphy.com/media/fV8iuSEwLQ6005diSh/giphy.gif",
         "alt": "Un enfant aux yeux doux, pour accompagner une excuse sincère et légère.",
         "title": "Ah et le replay…",

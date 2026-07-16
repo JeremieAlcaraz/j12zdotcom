@@ -22,7 +22,7 @@ export function validateEditorialEventEmailData(data: EditorialEventEmailData): 
 
 function Block({ block }: { block: EditorialEventEmailBlock }) {
   if (block.type === "image") return <a href={safeUrl(block.url)}><Img src={safeUrl(block.src)} alt={block.alt} width="600" style={styles.hero} /></a>
-  if (block.type === "apology-card") return <><Img src={safeUrl(block.src)} alt={block.alt} width="160" style={styles.apologyImage} /><Text style={styles.apologyTitle}>{block.title}</Text><Text style={styles.apologyText}>{block.text}</Text><Text style={styles.apologyDetail}>{block.detail}</Text>{block.note ? <Text style={styles.apologyNote}>{block.note}</Text> : null}</>
+  if (block.type === "apology-card") return <><Text style={styles.apologyTitle}>{block.title}</Text><Text style={styles.apologyText}>{block.text}</Text><Text style={styles.apologyDetail}>{block.detail}</Text>{block.note ? <Text style={styles.apologyNote}>{block.note}</Text> : null}<Img src={safeUrl(block.src)} alt={block.alt} width="160" style={styles.apologyImage} /></>
   if (block.type === "heading") return <Text style={styles.heading}>{block.text}</Text>
   if (block.type === "paragraph") return <Text style={styles.body}>{block.text}</Text>
   if (block.type === "resources") return <Section>{block.items.map(item => <a key={item.url} href={safeUrl(item.url)} style={styles.button}>{item.label}</a>)}</Section>
@@ -45,11 +45,11 @@ const styles = {
   hero: { display: "block", width: "100%", height: "auto", border: "0" },
   body: { color: "#31283a", fontSize: "16px", lineHeight: "1.65", margin: "0 30px 18px" },
   heading: { color: "#5c3570", fontSize: "22px", fontWeight: "700", lineHeight: "1.25", margin: "28px 30px 14px" },
-  apologyImage: { border: "0", borderRadius: "14px", display: "block", height: "auto", margin: "24px auto 14px", maxWidth: "160px", width: "100%" },
-  apologyTitle: { color: "#31283a", fontSize: "16px", fontWeight: "700", margin: "0 30px 8px", textAlign: "center" as const },
-  apologyText: { color: "#31283a", fontSize: "15px", lineHeight: "1.55", margin: "0 30px 8px", textAlign: "center" as const },
-  apologyDetail: { color: "#31283a", fontSize: "15px", lineHeight: "1.55", margin: "0 30px 8px", textAlign: "center" as const },
-  apologyNote: { color: "#9a3412", fontSize: "15px", lineHeight: "1.55", margin: "0 30px 28px", textAlign: "center" as const },
+  apologyImage: { border: "0", borderRadius: "14px", display: "block", height: "auto", margin: "14px 30px 28px", maxWidth: "160px", width: "100%" },
+  apologyTitle: { color: "#31283a", fontSize: "16px", fontWeight: "700", margin: "24px 30px 8px" },
+  apologyText: { color: "#31283a", fontSize: "15px", lineHeight: "1.55", margin: "0 30px 8px" },
+  apologyDetail: { color: "#31283a", fontSize: "15px", lineHeight: "1.55", margin: "0 30px 8px" },
+  apologyNote: { color: "#9a3412", fontSize: "15px", lineHeight: "1.55", margin: "0 30px" },
   button: { backgroundColor: "#70418a", borderRadius: "10px", color: "#ffffff", display: "inline-block", fontWeight: "700", margin: "0 0 18px 30px", padding: "12px 18px", textDecoration: "none" },
   textLink: { color: "#70418a", display: "inline-block", fontWeight: "700", margin: "0 30px 28px", textDecoration: "none" },
   card: { border: "1px solid #eadff4", borderRadius: "18px", color: "#31283a", display: "block", margin: "0 30px 32px", overflow: "hidden", textDecoration: "none" },
