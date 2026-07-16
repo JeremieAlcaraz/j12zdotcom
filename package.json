@@ -15,6 +15,9 @@
     "format:check": "prettier --check .",
     "arch:check-urls": "bash ./scripts/check-web-no-direct-core.sh",
     "arch:check-gamification": "node ./scripts/check-gamification-architecture.mjs",
+    "check:pnpm-workspace-closures": "node ./scripts/check-pnpm-workspace-closures.mjs",
+    "test:pnpm-workspace-closures": "node --test ./scripts/test-pnpm-workspace-closures.mjs",
+    "test:nix-hash-script": "bash ./scripts/test-hash-on-magnolia.sh",
     "typecheck:workspace": "NODE_OPTIONS='--max-old-space-size=8192' tsc -b tsconfig.build.json"
   },
   "dependencies": {
