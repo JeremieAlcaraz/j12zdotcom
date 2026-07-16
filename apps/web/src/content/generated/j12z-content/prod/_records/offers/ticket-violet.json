@@ -1,0 +1,33 @@
+{
+  "id": "offers/ticket-violet",
+  "collection": "offers",
+  "sourceType": "product",
+  "sourcePath": "content/offers/products/ticket-violet.md",
+  "slug": "ticket-violet",
+  "title": "Ticket Violet",
+  "status": "published",
+  "excerpt": "Participe a un evenement en ligne. 1 Ticket Violet = 1 inscription.",
+  "tags": [
+    "numerique"
+  ],
+  "themes": [
+    "numerique"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-07-12T08:58:59Z",
+  "body": "## Promesse\n\nLe **Ticket Violet** te permet de reserver ta place sur un evenement en ligne en quelques secondes.\nC est l option simple quand tu veux participer tout de suite.\n\n## A quoi ca sert\n\n- 1 Ticket Violet = 1 inscription a un evenement\n- Le ticket est debite au moment du join\n- Tu gardes la main sur ton wallet (tickets + Love Coins)\n\n## Ticket Rose (gratuit) vs Ticket Violet (payant)\n\n- **Ticket Rose**: 1 ticket gratuit mensuel (non cumulable)\n- **Ticket Violet**: ticket payant, achetable en boutique\n- **Conversion Love Coins**: 100 Love Coins = 1 Ticket Violet\n\n## Validite et regles\n\n- Le Ticket Violet ne perime pas tant qu il n est pas utilise\n- Pas de remboursement automatique en cas d annulation\n- Le debit est applique au moment de l inscription\n\n## FAQ rapide\n\n### Pourquoi je vois un Ticket Rose et un Ticket Violet ?\n\nLe Ticket Rose est ton ticket gratuit mensuel. Le Ticket Violet est le ticket payant utilisable a tout moment.\n\n### Quand mon ticket est-il consomme ?\n\nAu moment ou tu confirmes ton inscription a un evenement.\n\n### Puis-je acheter plusieurs tickets violets ?\n\nOui. Les tickets payants sont cumulables dans ton wallet.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "active",
+  "offer_type": "ticket",
+  "price": 25,
+  "currency": "€",
+  "ctaLabel": "Acheter un Ticket Violet",
+  "image": "/ticket-paid.svg",
+  "seoDescription": "Le ticket payant pour participer aux evenements en ligne.",
+  "gallery": [
+    "/ticket-paid.svg"
+  ],
+  "featured": true,
+  "isNew": false
+}

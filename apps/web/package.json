@@ -29,14 +29,18 @@
     "shop:inventory": "bun run scripts/shop-inventory.ts",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
     "sync:j12z-content": "bun run scripts/sync-j12z-content-export.ts",
-    "check:j12z-content-sync": "pnpm run sync:j12z-content && git diff --exit-code -- src/content/generated/j12z-content",
+    "check:j12z-content-sync": "pnpm run sync:j12z-content && git diff --exit-code -- src/content/generated/j12z-content/prod",
     "compare:j12z-content": "bun run scripts/compare-j12z-content-mirror.ts",
     "compare:j12z-content:strict": "bun run scripts/compare-j12z-content-mirror.ts --strict",
     "backfill:offers": "bun run scripts/backfill-offer-catalog.ts",
     "watch:content": "bun run scripts/content-watcher.ts",
     "build": "astro check && astro build",
     "build:prod": "pnpm run clean && pnpm run build",
-    "preview:static": "pnpm dlx serve dist"
+    "preview:static": "pnpm dlx serve dist",
+    "sync:j12z-content:dev": "J12Z_CONTENT_MIRROR=dev bun run scripts/sync-j12z-content-export.ts",
+    "check:j12z-content-sync:dev": "pnpm run sync:j12z-content:dev && J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 astro check",
+    "guard:j12z-content-dev-mirror": "bash scripts/guard-j12z-content-dev-mirror.sh",
+    "dev:j12z-content": "J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 astro dev"
   },
   "dependencies": {
     "@astrojs/check": "0.9.4",

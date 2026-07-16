@@ -1,0 +1,37 @@
+{
+  "id": "events/atelier-notion-structurer-son-emploi-du-temps-2024-10",
+  "collection": "events",
+  "sourceType": "event",
+  "sourcePath": "content/events/atelier-notion-structurer-son-emploi-du-temps-2024-10.md",
+  "slug": "atelier-notion-structurer-son-emploi-du-temps-2024-10",
+  "title": "Structurer son Emploi du Temps",
+  "status": "published",
+  "excerpt": "📍 Vous avez du mal à structurer votre emploi du temps et à gérer vos priorités ?",
+  "tags": [
+    "organisation"
+  ],
+  "themes": [
+    "organisation"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-07-12T08:58:59Z",
+  "body": "📍 Vous avez du mal à structurer votre emploi du temps et à gérer vos priorités ?\nCet atelier pratique vous montrera comment organiser efficacement votre temps avec Notion, en appliquant des techniques comme le Time Blocking et la Matrice d'Eisenhower pour mieux gérer vos tâches, tout en réduisant le stress et la charge mentale.\n\n## Ce que tu vas apprendre\n\n- Créer des dashboards personnalisés dans Notion pour suivre vos priorités et avoir une vue d’ensemble de votre semaine.\n- Appliquer des méthodes éprouvées comme le Time Blocking et la Matrice d'Eisenhower pour mieux structurer votre emploi du temps.\n- Comprendre comment la Loi de Parkinson peut vous aider à limiter la surcharge de travail.\n\n## Pour qui\n\n- Toute personne cherchant à mieux organiser son temps et à réduire le stress lié à la gestion quotidienne des tâches. Débutants dans Notion bienvenus !\n\n## Infos pratiques\n\n- **Date** : 31/10/2024\n- **Durée** : 1h\n- **Lieu** : En ligne · **Prix** : Gratuit\n\n---\n\n🚀 Repartez avec des outils concrets pour mieux gérer votre emploi du temps et rester productif sans stress !",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "past",
+  "eventDate": "2024-10-15T14:00:00+02:00",
+  "eventEndDate": "2024-10-15T15:00:00+02:00",
+  "canonicalFormat": "atelier",
+  "mode": "en-ligne",
+  "location": "En ligne",
+  "image": "/covers/events/atelier-notion-structurer-son-emploi-du-temps-2024-10.svg",
+  "time": "14h à 15h CEST",
+  "host": {
+    "name": "Jérémie Alcaraz",
+    "avatar": "/images/jeremie-avatar.webp",
+    "role": "Organisateur"
+  },
+  "mascotPosture": "neutral",
+  "coverStyle": "event-hero-v1",
+  "coverGenerated": false
+}

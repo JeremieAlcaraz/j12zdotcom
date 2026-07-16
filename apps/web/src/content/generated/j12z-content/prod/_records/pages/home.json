@@ -1,0 +1,20 @@
+{
+  "id": "pages/home",
+  "collection": "pages",
+  "sourceType": "page",
+  "sourcePath": "content/pages/home.md",
+  "slug": "home",
+  "title": "Bienvenue sur J12Z.com",
+  "status": "published",
+  "excerpt": "Projets, réflexions et outils pour travailler mieux, sans se brûler.",
+  "tags": [],
+  "themes": [],
+  "exportMode": "public",
+  "exportedAt": "2026-07-12T08:58:59Z",
+  "body": "Page d'accueil — le contenu est géré via les composants Astro.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "seoTitle": "J12Z — Jérémie Alcaraz",
+  "seoDescription": "Découvrez mes projets, mes réflexions et mon parcours dans le développement web et l'entrepreneuriat.",
+  "noindex": false
+}

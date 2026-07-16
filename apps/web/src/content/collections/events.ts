@@ -1,9 +1,10 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
+import { j12zContentCollectionBase } from '../j12z-content-mirror'
 import { THEMES, FORMATS, MODES, MASCOT_POSTURES, EDITORIAL_STATUSES, EVENT_LIFECYCLE_STATUSES } from '../model'
 
 export const eventsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: 'src/content/events' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: j12zContentCollectionBase('events') }),
   schema: z
     .object({
     title: z.string().max(35, 'Le titre cover ne doit pas dépasser 35 caractères.'),

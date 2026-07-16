@@ -1,0 +1,41 @@
+{
+  "id": "events/capturer-rapidement-categoriser-avec-l-ia-ses-idees-2024-12",
+  "collection": "events",
+  "sourceType": "event",
+  "sourcePath": "content/events/capturer-rapidement-categoriser-avec-l-ia-ses-idees-2024-12.md",
+  "slug": "capturer-rapidement-categoriser-avec-l-ia-ses-idees-2024-12",
+  "title": "Capturer ses Idées avec l'IA",
+  "status": "published",
+  "excerpt": "Découvre comment capturer, analyser et organiser tes idées avec Todoist, l'IA et Notion – rapidement et automatiquement ! 🔥",
+  "tags": [
+    "automatisation",
+    "ai",
+    "notion"
+  ],
+  "themes": [
+    "automatisation",
+    "ai",
+    "notion"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-07-12T08:58:59Z",
+  "body": "Découvre comment capturer, analyser et organiser tes idées avec Todoist, l'IA et Notion – rapidement et automatiquement ! 🔥\nDans cet atelier, accessible à tous, tu apprendras une méthode simple et efficace pour :\nCapturer tes idées en un clic avec Todoist (ou 2 touches)…\nLes analyser automatiquement avec l'IA pour les catégoriser en quelques secondes.\nEnvoyer tes idées dans Notion avec une organisation claire et prête à l’emploi.\n\n## Ce que tu vas apprendre\n\n- Créer un workflow de capture d’idées avec Todoist, le rendant rapide et intuitif ✍️\n- Utiliser un module OpenRouter pour analyser et catégoriser automatiquement tes idées 🤖\n- Synchroniser Todoist et Notion pour un système d'organisation automatisé et efficace 📋\n\n## Pour qui\n\n- Entrepreneurs, créateurs de contenu, ou professionnels souhaitant capturer et organiser efficacement leurs idées tout en exploitant les outils d’IA pour gagner du temps.\n\n## Prérequis\n\n- Avoir un compte Todoist → Créer un compte ici\n- Avoir un compte Notion → Créer un compte ici\n- Avoir un compte OpenRouter → Créer un compte ici · Avoir un compte Make → Créer un compte ici\n\n## Infos pratiques\n\n- Le Samedi 14 Décembre de 11h à 12h00\n\n---\n\nRejoins-nous pour une heure interactive et repars avec un système automatisé prêt à optimiser ta productivité au quotidien 💡✨\n\n👉 Inscris-toi maintenant et découvre le pouvoir de l’automatisation avec Todoist, Notion et l’IA !\n\nWith 💜 by Jeremie",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "past",
+  "eventDate": "2024-12-14T11:00:00+01:00",
+  "eventEndDate": "2024-12-14T12:00:00+01:00",
+  "canonicalFormat": "atelier",
+  "mode": "en-ligne",
+  "location": "En ligne",
+  "image": "/covers/events/capturer-rapidement-categoriser-avec-l-ia-ses-idees-2024-12.svg",
+  "time": "11h à 12h CET",
+  "host": {
+    "name": "Jérémie Alcaraz",
+    "avatar": "/images/jeremie-avatar.webp",
+    "role": "Organisateur"
+  },
+  "mascotPosture": "neutral",
+  "coverStyle": "event-hero-v1",
+  "coverGenerated": false
+}

@@ -7,7 +7,7 @@ import matter from 'gray-matter'
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const WEB_ROOT = join(SCRIPT_DIR, '..')
 const REPO_ROOT = join(WEB_ROOT, '..', '..')
-const GENERATED_ROOT = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content')
+const GENERATED_ROOT = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content', 'prod')
 const REPORT_PATH = join(REPO_ROOT, '_docs', 'editorial', 'J12Z-CONTENT-MIRROR-PARITY.md')
 const STRICT = process.argv.includes('--strict')
 
@@ -54,7 +54,7 @@ const collections: CollectionConfig[] = [
     currentDir: join(WEB_ROOT, 'src', 'content', 'blog'),
     generatedDir: join(GENERATED_ROOT, 'articles'),
     currentLabel: 'apps/web/src/content/blog',
-    generatedLabel: 'apps/web/src/content/generated/j12z-content/articles',
+    generatedLabel: 'apps/web/src/content/generated/j12z-content/prod/articles',
     essentialFields: ['title', 'editorialStatus', 'themes', 'date', 'publishedAt'],
   },
   {
@@ -62,7 +62,7 @@ const collections: CollectionConfig[] = [
     currentDir: join(WEB_ROOT, 'src', 'content', 'events'),
     generatedDir: join(GENERATED_ROOT, 'events'),
     currentLabel: 'apps/web/src/content/events',
-    generatedLabel: 'apps/web/src/content/generated/j12z-content/events',
+    generatedLabel: 'apps/web/src/content/generated/j12z-content/prod/events',
     essentialFields: ['title', 'editorialStatus', 'lifecycleStatus', 'eventDate', 'eventEndDate', 'canonicalFormat', 'mode', 'location'],
   },
   {
@@ -70,7 +70,7 @@ const collections: CollectionConfig[] = [
     currentDir: join(WEB_ROOT, 'src', 'content', 'shop'),
     generatedDir: join(GENERATED_ROOT, 'offers'),
     currentLabel: 'apps/web/src/content/shop',
-    generatedLabel: 'apps/web/src/content/generated/j12z-content/offers',
+    generatedLabel: 'apps/web/src/content/generated/j12z-content/prod/offers',
     essentialFields: ['title', 'originalTitle', 'editorialStatus', 'lifecycleStatus', 'themes', 'price', 'currency', 'offerType'],
   },
   {
@@ -78,7 +78,7 @@ const collections: CollectionConfig[] = [
     currentDir: join(WEB_ROOT, 'src', 'content', 'pages'),
     generatedDir: join(GENERATED_ROOT, 'pages'),
     currentLabel: 'apps/web/src/content/pages',
-    generatedLabel: 'apps/web/src/content/generated/j12z-content/pages',
+    generatedLabel: 'apps/web/src/content/generated/j12z-content/prod/pages',
     essentialFields: ['title', 'status', 'editorialStatus'],
   },
 ]
@@ -237,9 +237,9 @@ function buildReport(reports: CollectionReport[]): string {
   lines.push('')
   lines.push('## Purpose')
   lines.push('')
-  lines.push('This report compares the current Astro content files with the generated `j12z-content` mirror before any Astro collection switch.')
+  lines.push('This report compares the current Astro content files with the generated `j12z-content` production mirror.')
   lines.push('')
-  lines.push('The migration must not unintentionally add content, remove content, change public URLs, or change bodies. Any mismatch below needs an explicit decision in `#1127` or a follow-up fix before `#1121` switches collections.')
+  lines.push('The production mirror must not unintentionally add content, remove content, change public URLs, or change bodies. Any mismatch below needs an explicit decision before collection wiring or release changes.')
   lines.push('')
   lines.push('## Summary')
   lines.push('')
@@ -331,9 +331,9 @@ function buildReport(reports: CollectionReport[]): string {
 
   lines.push('## Overall recommendations')
   lines.push('')
-  lines.push('1. Do not switch Astro collections to the generated mirror until all public blockers above are resolved or explicitly accepted.')
-  lines.push('2. Use `#1127` to make editorial/product decisions for each mismatch, especially slug changes and public article count changes.')
-  lines.push('3. Treat non-public omissions as acceptable only when the desired production target is public-only. If local editorial preview needs all drafts, add a separate preview mirror from `exports/j12zdotcom-dev`.')
+  lines.push('1. Keep Astro collections on the generated production mirror only while public blockers remain zero.')
+  lines.push('2. Make explicit editorial/product decisions for each mismatch, especially slug changes and public article count changes.')
+  lines.push('3. Treat non-public omissions as acceptable for the production mirror; local editorial preview uses the guarded `generated/j12z-content/dev` mirror from `exports/j12zdotcom/dev`.')
   lines.push('4. Prefer preserving existing public URLs unless there is an explicit redirect plan.')
   lines.push('5. Keep SurrealDB as a derived read model; parity must be established at the Astro content source level first.')
   lines.push('')
@@ -345,7 +345,7 @@ function buildReport(reports: CollectionReport[]): string {
   lines.push('pnpm --filter @jeremie/web compare:j12z-content:strict')
   lines.push('```')
   lines.push('')
-  lines.push('`compare:j12z-content:strict` is expected to fail while public parity blockers remain.')
+  lines.push('`compare:j12z-content:strict` fails only when public parity blockers remain.')
   lines.push('')
 
   return lines.join('\n')

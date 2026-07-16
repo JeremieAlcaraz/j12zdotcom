@@ -1,0 +1,42 @@
+{
+  "id": "events/second-cerveau-notion-version-legere-aout-2026",
+  "collection": "events",
+  "sourceType": "event",
+  "sourcePath": "content/events/second-cerveau-notion-version-legere-aout-2026.md",
+  "slug": "second-cerveau-notion-version-legere-aout-2026",
+  "title": "Second Cerveau Notion léger",
+  "status": "published",
+  "excerpt": "Crée un second cerveau Notion simple et léger pour capturer, organiser et retrouver l’essentiel.",
+  "tags": [
+    "notion",
+    "organisation",
+    "productivite"
+  ],
+  "themes": [
+    "notion",
+    "organisation",
+    "productivite"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-07-12T08:58:59Z",
+  "body": "Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couche de complexité. Cet atelier te propose une version légère du second cerveau, pensée pour rester simple à utiliser au quotidien.\n\n## Est-ce pour toi ?\n\n- Tu veux un système Notion utile sans usine à gaz.\n\n- Tu jongles entre idées, notes et projets sans fil conducteur clair.\n\n- Tu veux repartir sur une base saine, même en niveau débutant.\n\n## Ce qu'on va faire ensemble\n\n- Définir les espaces essentiels d’un second cerveau léger.\n\n- Relier capture, tri et action avec un flux cohérent.\n\n- Poser une routine hebdomadaire courte pour garder ton système vivant.\n\n## Les petites infos pratiques\n\n- **Date** : Jeudi 13 août 2026\n\n- **Heure** : 12h30 à 13h30\n\n- **Lieu** : En ligne (lien envoyé après inscription)\n\n***\n\nTu n’as pas besoin d’un Notion parfait, même si ton espace actuel est en vrac : on avance étape par étape avec une approche simple, concrète et adaptée à ton rythme.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "upcoming",
+  "eventDate": "2026-08-13T12:30:00+02:00",
+  "eventEndDate": "2026-08-13T13:30:00+02:00",
+  "canonicalFormat": "atelier",
+  "mode": "en-ligne",
+  "location": "En ligne",
+  "image": "/covers/events/second-cerveau-notion-version-legere-aout-2026.svg",
+  "socialImage": "/covers/events/second-cerveau-notion-version-legere-aout-2026.og.jpg",
+  "time": "12h30 à 13h30 CET",
+  "host": {
+    "name": "Jérémie Alcaraz",
+    "avatar": "/images/jeremie-avatar.webp",
+    "role": "Organisateur"
+  },
+  "mascotPosture": "pointing",
+  "coverStyle": "event-hero-v1",
+  "coverGenerated": false
+}

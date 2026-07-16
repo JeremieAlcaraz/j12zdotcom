@@ -1,0 +1,40 @@
+{
+  "id": "offers/formation-communication-ia",
+  "collection": "offers",
+  "sourceType": "service",
+  "sourcePath": "content/offers/services/formation-communication-ia.md",
+  "slug": "formation-communication-ia",
+  "title": "Travailler mieux avec l’IA",
+  "status": "published",
+  "excerpt": "Une formation-action IA pragmatique, sécurisée et adaptée aux vrais cas de votre structure.",
+  "tags": [
+    "ai",
+    "organisation",
+    "productivite"
+  ],
+  "themes": [
+    "ai",
+    "organisation",
+    "productivite"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-07-12T08:58:59Z",
+  "body": "## Formation-action Communication & IA\n\nUn parcours co-animé avec Richard Préau pour aider les TPE, associations et petites équipes à intégrer l’IA dans leurs tâches de communication, d’organisation et d’administration.\n\n## Format\n\nAccompagnement ajustable, idéalement sur plusieurs semaines, avec 1 à 2 sessions par semaine et des exercices guidés entre les rendez-vous.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "active",
+  "audience": "content/audiences/petites-equipes",
+  "offer_type": "formation",
+  "price": 3000,
+  "currency": "€",
+  "priceType": "from",
+  "ctaLabel": "Discuter du projet",
+  "ctaUrl": "https://cal.com/jeremiealcaraz/rdv-decouverte-communication-ia",
+  "related_topic": "content/topics/agents-ai-workflows",
+  "image": "/covers/shop/soft-offers/formation-automatisation-douce.webp",
+  "socialImage": "/covers/shop/soft-offers/formation-communication-ia-og.jpg",
+  "seoTitle": "Formation-action Communication & IA | Jérémie Alcaraz",
+  "seoDescription": "Un parcours concret pour intégrer l’IA dans vos tâches de communication, d’organisation et d’administration, avec un accompagnement humain et prudent.",
+  "featured": true,
+  "isNew": true
+}
