@@ -26,7 +26,7 @@ export type {
   ResetPasswordEmailData,
 } from "./types"
 
-export { resolveEditorialEventEmail } from "./editorial-email-manifests"
+export { getEditorialEventSlug, resolveEditorialEventEmail } from "./editorial-email-manifests"
 export { renderReactEmail } from "./render"
 export { OrderConfirmationEmail, renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
 export { ResetPasswordEmail, renderResetPasswordEmail } from "./auth/ResetPasswordEmail"

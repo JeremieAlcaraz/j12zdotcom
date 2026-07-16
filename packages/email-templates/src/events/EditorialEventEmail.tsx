@@ -14,18 +14,21 @@ export function validateEditorialEventEmailData(data: EditorialEventEmailData): 
   if (!data.subject.trim() || !data.preview.trim()) throw new Error("Editorial email subject and preview are required")
   for (const block of data.blocks) {
     if (block.type === "image" || block.type === "cta" || block.type === "event-card") safeUrl(block.url)
+    if (block.type === "apology-card") safeUrl(block.src)
     if (block.type === "resources") block.items.forEach(item => safeUrl(item.url))
+    if (block.type === "signature" && block.lines.length === 0) throw new Error("Editorial email signatures require at least one line")
   }
 }
 
 function Block({ block }: { block: EditorialEventEmailBlock }) {
   if (block.type === "image") return <a href={safeUrl(block.url)}><Img src={safeUrl(block.src)} alt={block.alt} width="600" style={styles.hero} /></a>
+  if (block.type === "apology-card") return <Section style={styles.apologyCard}><Img src={safeUrl(block.src)} alt={block.alt} width="160" style={styles.apologyImage} /><Text style={styles.apologyTitle}>{block.title}</Text><Text style={styles.apologyText}>{block.text}</Text>{block.note ? <Text style={styles.apologyNote}>{block.note}</Text> : null}</Section>
   if (block.type === "heading") return <Text style={styles.heading}>{block.text}</Text>
   if (block.type === "paragraph") return <Text style={styles.body}>{block.text}</Text>
   if (block.type === "resources") return <Section>{block.items.map(item => <a key={item.url} href={safeUrl(item.url)} style={styles.button}>{item.label}</a>)}</Section>
   if (block.type === "cta") return <a href={safeUrl(block.url)} style={styles.textLink}>{block.label} →</a>
   if (block.type === "event-card") return <a href={safeUrl(block.url)} style={styles.card}><Img src={safeUrl(block.imageUrl)} alt={block.imageAlt} width="540" style={styles.cardImage} /><Section style={styles.cardText}><Text style={styles.cardTitle}>{block.title}</Text><Text style={styles.cardMeta}>{block.meta}</Text><Text style={styles.cardLink}>{block.label} →</Text></Section></a>
-  return <Text style={styles.signature}>{block.text}</Text>
+  return <Text style={styles.signature}>{block.lines.map((line, index) => <React.Fragment key={`${line}-${index}`}>{index > 0 ? <><br /><br /></> : null}{line}</React.Fragment>)}</Text>
 }
 
 export async function renderEditorialEventEmail({ request }: { request: EditorialEventEmailRequest }): Promise<RenderedTransactionalEmail> {
@@ -42,6 +45,11 @@ const styles = {
   hero: { display: "block", width: "100%", height: "auto", border: "0" },
   body: { color: "#31283a", fontSize: "16px", lineHeight: "1.65", margin: "0 30px 18px" },
   heading: { color: "#5c3570", fontSize: "22px", fontWeight: "700", lineHeight: "1.25", margin: "28px 30px 14px" },
+  apologyCard: { backgroundColor: "#fff7ed", border: "1px solid #fed7aa", borderRadius: "18px", margin: "24px 30px", padding: "20px", textAlign: "center" as const },
+  apologyImage: { border: "0", borderRadius: "14px", display: "block", height: "auto", margin: "0 auto 14px", maxWidth: "160px", width: "100%" },
+  apologyTitle: { color: "#31283a", fontSize: "16px", fontWeight: "700", margin: "0 0 8px" },
+  apologyText: { color: "#31283a", fontSize: "15px", lineHeight: "1.55", margin: "0 0 8px" },
+  apologyNote: { color: "#9a3412", fontSize: "15px", lineHeight: "1.55", margin: "0" },
   button: { backgroundColor: "#70418a", borderRadius: "10px", color: "#ffffff", display: "inline-block", fontWeight: "700", margin: "0 0 18px 30px", padding: "12px 18px", textDecoration: "none" },
   textLink: { color: "#70418a", display: "inline-block", fontWeight: "700", margin: "0 30px 28px", textDecoration: "none" },
   card: { border: "1px solid #eadff4", borderRadius: "18px", color: "#31283a", display: "block", margin: "0 30px 32px", overflow: "hidden", textDecoration: "none" },
