@@ -1,4 +1,5 @@
 import { TransactionalEmailTemplateRenderer } from "../src/index"
+import { codexPostEventApprovedFixture } from "./fixtures/codex-post-event-approved"
 
 process.env.EMAIL_FROM ??= "no-reply@mail.jeremiealcaraz.com"
 
@@ -77,11 +78,13 @@ for (const testCase of cases) {
   }
 
   if (testCase.template === "event_editorial") {
-    if (!rendered.html.includes("11sBLVxNs7v6WA")) throw new Error("event_editorial: missing welcome GIF")
     if (!rendered.html.includes("Chalut Jérémie")) throw new Error("event_editorial: missing personalized greeting")
-    if (!rendered.html.includes("fV8iuSEwLQ6005diSh")) throw new Error("event_editorial: missing replay apology GIF")
-    if (!rendered.html.includes("Ann, je sais")) throw new Error("event_editorial: missing Ann apology")
-    if (!rendered.html.includes("Productivité douce : planifier")) throw new Error("event_editorial: missing event card")
+    for (const fragment of codexPostEventApprovedFixture.htmlFragments) {
+      if (!rendered.html.includes(fragment)) throw new Error(`event_editorial: approved HTML fragment missing: ${fragment}`)
+    }
+    if (rendered.html.includes("\\n") || rendered.text.includes("\\n")) throw new Error("event_editorial: contains literal newline escapes")
+    const order = codexPostEventApprovedFixture.textOrder
+    if (order.some((value, index) => index > 0 && rendered.text.indexOf(value) <= rendered.text.indexOf(order[index - 1]!))) throw new Error("event_editorial: approved block order changed")
   }
 
   if (testCase.template === "event_confirmation") {

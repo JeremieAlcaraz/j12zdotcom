@@ -55,13 +55,14 @@ export type EventEmailData = {
 }
 
 export type EditorialEventEmailBlock =
-  | { type: "image"; src: string; url: string; alt: string }
+  | { type: "image"; variant?: "hero"; src: string; url: string; alt: string }
+  | { type: "apology-card"; src: string; alt: string; title: string; text: string; note?: string }
   | { type: "heading"; text: string }
   | { type: "paragraph"; text: string }
   | { type: "resources"; items: Array<{ label: string; url: string }> }
   | { type: "cta"; label: string; url: string }
   | { type: "event-card"; title: string; meta: string; label: string; url: string; imageUrl: string; imageAlt: string }
-  | { type: "signature"; text: string }
+  | { type: "signature"; lines: string[] }
 
 export type EditorialEventEmailData = {
   subject: string

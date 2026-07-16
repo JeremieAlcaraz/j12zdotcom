@@ -24,6 +24,8 @@ export function resolveEditorialEventEmail(editorialId: string, firstName?: stri
     subject: manifest.subject,
     preview: manifest.preview,
     blocks: manifest.blocks.map(block => {
+      if (block.type === "apology-card") return { ...block, title: interpolate(block.title, firstName), text: interpolate(block.text, firstName), note: block.note ? interpolate(block.note, firstName) : undefined }
+      if (block.type === "signature") return { ...block, lines: block.lines.map(line => interpolate(line, firstName)) }
       if ("text" in block) return { ...block, text: interpolate(block.text, firstName) }
       return { ...block }
     }) as EditorialEventEmailData["blocks"],
