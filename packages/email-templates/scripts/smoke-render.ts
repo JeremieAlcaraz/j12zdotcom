@@ -82,7 +82,12 @@ for (const testCase of cases) {
     for (const fragment of codexPostEventApprovedFixture.htmlFragments) {
       if (!rendered.html.includes(fragment)) throw new Error(`event_editorial: approved HTML fragment missing: ${fragment}`)
     }
+    for (const fragment of codexPostEventApprovedFixture.forbiddenHtmlFragments) {
+      if (rendered.html.includes(fragment)) throw new Error(`event_editorial: forbidden mobile-overflow style present: ${fragment}`)
+    }
     if (rendered.html.includes("\\n") || rendered.text.includes("\\n")) throw new Error("event_editorial: contains literal newline escapes")
+    const htmlOrder = codexPostEventApprovedFixture.htmlOrder
+    if (htmlOrder.some((value, index) => index > 0 && rendered.html!.indexOf(value) <= rendered.html!.indexOf(htmlOrder[index - 1]!))) throw new Error("event_editorial: approved HTML block order changed")
     const order = codexPostEventApprovedFixture.textOrder
     if (order.some((value, index) => index > 0 && rendered.text.indexOf(value) <= rendered.text.indexOf(order[index - 1]!))) throw new Error("event_editorial: approved block order changed")
   }
