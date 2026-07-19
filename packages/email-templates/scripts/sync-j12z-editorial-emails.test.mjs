@@ -111,6 +111,35 @@ test("unsafe index values and malformed manifest fields are rejected", () => {
   }
 })
 
+test("consumer validation matches required canonical manifest and block fields", () => {
+  const cases = [
+    ["empty event slug", record => { record.manifest.eventSlug = "" }],
+    ["empty subject", record => { record.manifest.subject = " " }],
+    ["image alt", record => { record.manifest.blocks[0].alt = 42 }],
+    ["paragraph text", record => { record.manifest.blocks[1].text = "" }],
+    ["heading text", record => { record.manifest.blocks[2].text = null }],
+    ["resource label", record => { record.manifest.blocks[3].items[0].label = "" }],
+    ["apology note", record => { record.manifest.blocks[4].note = "" }],
+    ["CTA label", record => { record.manifest.blocks[5].label = "" }],
+    ["credentialed URL", record => { record.manifest.blocks[5].url = "https://user:password@example.com/testimonial" }],
+    ["event metadata", record => { record.manifest.blocks[6].meta = "" }],
+    ["signature line", record => { record.manifest.blocks[7].lines = [null] }],
+  ]
+
+  for (const [name, mutate] of cases) {
+    const fixture = temporaryFixture()
+    try {
+      const { path, record } = readRecord(fixture.sourceRoot)
+      mutate(record)
+      writeFileSync(path, `${JSON.stringify(record, null, 2)}\n`)
+      assert.throws(() => loadEditorialEmailExport(fixture.sourceRoot), /invalid/,
+        `expected ${name} to be rejected`)
+    } finally {
+      fixture.cleanup()
+    }
+  }
+})
+
 test("content or block-order changes produce a different source revision", () => {
   const fixture = temporaryFixture()
   try {
@@ -123,7 +152,7 @@ test("content or block-order changes produce a different source revision", () =>
     assert.notEqual(changed.sourceRevision, original.sourceRevision)
     assert.deepEqual(
       changed.registry["example-event-post-event"].blocks.map(block => block.type),
-      ["signature", "resources", "paragraph"],
+      ["signature", "event-card", "cta", "apology-card", "resources", "heading", "paragraph", "image"],
     )
   } finally {
     fixture.cleanup()

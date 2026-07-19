@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { isIP } from "node:net"
 import { homedir } from "node:os"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -14,9 +15,31 @@ export function fail(message) {
   throw new Error(`[sync:editorial-emails] ${message}`)
 }
 
+function nonEmptyString(value) {
+  return typeof value === "string" && value.trim().length > 0
+}
+
+function safeHostname(hostname) {
+  const unwrapped = hostname.startsWith("[") && hostname.endsWith("]") ? hostname.slice(1, -1) : hostname
+  if (isIP(unwrapped)) return true
+  if (hostname.length > 253) return false
+  return hostname.split(".").every(label => (
+    label.length > 0
+    && label.length <= 63
+    && /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(label)
+  ))
+}
+
 function https(value) {
+  if (!nonEmptyString(value) || [...value].some(character => /\s/.test(character) || character.charCodeAt(0) < 32) || value.includes("\\")) return false
   try {
-    return typeof value === "string" && new URL(value).protocol === "https:"
+    const parsed = new URL(value)
+    const authority = value.slice("https://".length).split(/[/?#]/, 1)[0]
+    return parsed.protocol === "https:"
+      && safeHostname(parsed.hostname)
+      && !authority.includes("%")
+      && parsed.username === ""
+      && parsed.password === ""
   } catch {
     return false
   }
@@ -25,11 +48,13 @@ function https(value) {
 function validate(manifest) {
   if (!manifest || typeof manifest !== "object") fail("manifest must be an object")
   if (
-    typeof manifest.id !== "string"
-    || typeof manifest.eventSlug !== "string"
+    !nonEmptyString(manifest.id)
+    || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(manifest.id)
+    || !nonEmptyString(manifest.eventSlug)
+    || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(manifest.eventSlug)
     || manifest.exportApproved !== true
-    || typeof manifest.subject !== "string"
-    || typeof manifest.preview !== "string"
+    || !nonEmptyString(manifest.subject)
+    || !nonEmptyString(manifest.preview)
     || !Array.isArray(manifest.blocks)
     || manifest.blocks.length === 0
   ) {
@@ -37,13 +62,13 @@ function validate(manifest) {
   }
   for (const block of manifest.blocks) {
     if (!block || typeof block !== "object" || !allowedTypes.has(String(block.type))) fail(`unknown block type ${String(block?.type)}`)
-    if (block.type === "image" && (!https(block.src) || !https(block.url) || !block.alt)) fail("invalid image block")
-    if (block.type === "apology-card" && (block.variant !== "plain-left" || !https(block.src) || !block.alt || !block.title || !block.text || !block.detail)) fail("invalid apology card")
-    if ((block.type === "heading" || block.type === "paragraph") && !block.text) fail(`invalid ${block.type} block`)
-    if (block.type === "signature" && (!Array.isArray(block.lines) || block.lines.length === 0)) fail("invalid signature block")
-    if ((block.type === "cta" || block.type === "event-card") && !https(block.url)) fail(`invalid ${String(block.type)} URL`)
-    if (block.type === "event-card" && (!https(block.imageUrl) || !block.imageAlt)) fail("invalid event card image")
-    if (block.type === "resources" && (!Array.isArray(block.items) || block.items.length === 0 || block.items.some(item => !item || typeof item !== "object" || !item.label || !https(item.url)))) fail("invalid resources block")
+    if (block.type === "image" && (!https(block.src) || !https(block.url) || !nonEmptyString(block.alt) || ("variant" in block && block.variant !== "hero"))) fail("invalid image block")
+    if (block.type === "apology-card" && (block.variant !== "plain-left" || !https(block.src) || !nonEmptyString(block.alt) || !nonEmptyString(block.title) || !nonEmptyString(block.text) || !nonEmptyString(block.detail) || ("note" in block && !nonEmptyString(block.note)))) fail("invalid apology card")
+    if ((block.type === "heading" || block.type === "paragraph") && !nonEmptyString(block.text)) fail(`invalid ${block.type} block`)
+    if (block.type === "signature" && (!Array.isArray(block.lines) || block.lines.length === 0 || block.lines.some(line => !nonEmptyString(line)))) fail("invalid signature block")
+    if (block.type === "cta" && (!nonEmptyString(block.label) || !https(block.url))) fail("invalid cta block")
+    if (block.type === "event-card" && (!nonEmptyString(block.title) || !nonEmptyString(block.meta) || !nonEmptyString(block.label) || !https(block.url) || !https(block.imageUrl) || !nonEmptyString(block.imageAlt))) fail("invalid event-card block")
+    if (block.type === "resources" && (!Array.isArray(block.items) || block.items.length === 0 || block.items.some(item => !item || typeof item !== "object" || !nonEmptyString(item.label) || !https(item.url)))) fail("invalid resources block")
   }
 }
 
