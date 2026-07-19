@@ -1,0 +1,88 @@
+---
+import '@styles/index.css'
+import TelegramEventsChannelCta from '../../features/events/ui/TelegramEventsChannelCta'
+import { getWebTelegramEventsChannelConfig } from '../../features/events/lib/telegramEventsChannel'
+
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
+
+const configuredUrl = getWebTelegramEventsChannelConfig().url
+const demoUrl = configuredUrl ?? 'https://t.me/jeremie_events'
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Telegram Events CTA — Dev</title>
+  </head>
+  <body class="native-cursor min-h-screen" style="background: var(--ds-bg); color: var(--ds-text);">
+    <main class="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-6 py-10 lg:px-10">
+      <header
+        class="rounded-[34px] border p-6 shadow-sm lg:p-8"
+        style="background: var(--event-card-bg); border-color: var(--card-border); box-shadow: var(--event-card-glow);"
+      >
+        <a
+          href="/dev"
+          class="mb-6 inline-flex rounded-full px-4 py-2 text-sm font-bold no-underline transition hover:opacity-80"
+          style="background: color-mix(in srgb, var(--ds-primary) 10%, transparent); color: var(--ds-primary);"
+        >
+          ← Dev
+        </a>
+        <p class="mb-3 font-mono text-xs font-bold uppercase tracking-[0.24em]" style="color: var(--ds-primary);">
+          TELEGRAM EVENTS CTA
+        </p>
+        <h1 class="font-display text-4xl font-black tracking-tight md:text-5xl">Prévisualiser le CTA Telegram</h1>
+        <p class="mt-4 max-w-3xl text-base leading-7" style="color: var(--card-text-muted);">
+          Trois variantes du composant réutilisable avant intégration dans le parcours d’inscription.
+          URL utilisée pour la preview : <code class="rounded px-1.5 py-1" style="background: color-mix(in srgb, var(--ds-primary) 8%, transparent); color: var(--ds-primary);">{demoUrl}</code>.
+        </p>
+      </header>
+
+      <section class="grid gap-6" aria-labelledby="standard-title">
+        <div>
+          <p class="mb-2 font-mono text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--ds-primary);">Variante 1</p>
+          <h2 id="standard-title" class="font-display text-2xl font-black">Card standard</h2>
+          <p class="mt-1 text-sm" style="color: var(--card-text-muted);">Pour confirmation post-inscription.</p>
+        </div>
+        <TelegramEventsChannelCta channelUrl={demoUrl} variant="standard" />
+      </section>
+
+      <section class="grid gap-6" aria-labelledby="compact-title">
+        <div>
+          <p class="mb-2 font-mono text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--ds-primary);">Variante 2</p>
+          <h2 id="compact-title" class="font-display text-2xl font-black">Compact</h2>
+          <p class="mt-1 text-sm" style="color: var(--card-text-muted);">Pour zones plus denses.</p>
+        </div>
+        <TelegramEventsChannelCta channelUrl={demoUrl} variant="compact" />
+      </section>
+
+      <section class="grid gap-6" aria-labelledby="minimal-title">
+        <div>
+          <p class="mb-2 font-mono text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--ds-primary);">Variante 3</p>
+          <h2 id="minimal-title" class="font-display text-2xl font-black">Bouton minimal</h2>
+          <p class="mt-1 text-sm" style="color: var(--card-text-muted);">Pour une zone post-inscription compacte.</p>
+        </div>
+        <div class="rounded-[28px] border p-6" style="background: var(--event-card-bg); border-color: var(--card-border);">
+          <TelegramEventsChannelCta channelUrl={demoUrl} variant="minimal" />
+        </div>
+      </section>
+
+      <section class="grid gap-6" aria-labelledby="disabled-title">
+        <div>
+          <p class="mb-2 font-mono text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--ds-primary);">Fallback config</p>
+          <h2 id="disabled-title" class="font-display text-2xl font-black">URL absente</h2>
+          <p class="mt-1 text-sm" style="color: var(--card-text-muted);">La zone ci-dessous doit rester vide.</p>
+        </div>
+        <div class="min-h-24 rounded-[28px] border border-dashed p-6" style="background: color-mix(in srgb, var(--ds-muted) 35%, transparent); border-color: var(--card-border);">
+          <TelegramEventsChannelCta channelUrl={null} variant="standard" />
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

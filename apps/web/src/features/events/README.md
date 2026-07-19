@@ -11,6 +11,7 @@ Own event discovery/detail experiences and event-specific UI flows (calendar, co
 ## Public API
 
 - `index.ts` exports event UI + related types.
+- `TelegramEventsChannelCta` is the optional reusable CTA for the canonical Telegram Events channel.
 
 ## Boundaries
 
