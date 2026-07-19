@@ -1,4 +1,6 @@
 // Generated from j12zcontent internal email export. Do not edit.
+// Source schema: 1.0.0-internal-email
+// Source revision: sha256:2fe6c092c5ae9a1a4edd7155b6c8127437fe3de69a39093a53c1cbe658c29267
 export const editorialEmailManifests = {
   "initiation-codex-bases-juillet-2026-post-event": {
     "id": "initiation-codex-bases-juillet-2026-post-event",
