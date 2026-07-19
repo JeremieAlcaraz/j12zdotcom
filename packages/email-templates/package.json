@@ -8,7 +8,9 @@
   "scripts": {
     "build": "tsc --noEmit",
     "smoke": "bun run scripts/smoke-render.ts",
-    "sync:editorial-emails": "bun run scripts/sync-j12z-editorial-emails.ts"
+    "sync:editorial-emails": "node scripts/sync-j12z-editorial-emails.mjs",
+    "check:editorial-emails": "node scripts/sync-j12z-editorial-emails.mjs --check",
+    "test:editorial-emails": "node --test scripts/sync-j12z-editorial-emails.test.mjs"
   },
   "dependencies": {
     "@jeremie/mailing": "workspace:*",

@@ -1,0 +1,33 @@
+{
+  "id": "example-event-post-event",
+  "sourcePath": "content/mail/example-event-post-event.md",
+  "manifest": {
+    "id": "example-event-post-event",
+    "eventSlug": "example-event",
+    "exportApproved": true,
+    "subject": "Merci pour ce moment",
+    "preview": "Les ressources de l’atelier.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Chalut {{first_name}} !"
+      },
+      {
+        "type": "resources",
+        "items": [
+          {
+            "label": "Ouvrir les slides",
+            "url": "https://example.com/slides"
+          }
+        ]
+      },
+      {
+        "type": "signature",
+        "lines": [
+          "À très vite,",
+          "Jérémie"
+        ]
+      }
+    ]
+  }
+}
