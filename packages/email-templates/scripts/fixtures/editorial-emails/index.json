@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0.0-internal-email",
+  "emails": [
+    {
+      "id": "example-event-post-event",
+      "file": "emails/example-event-post-event.json"
+    }
+  ]
+}
