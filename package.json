@@ -19,6 +19,9 @@
     "test:pnpm-workspace-closures": "node --test ./scripts/test-pnpm-workspace-closures.mjs",
     "audit:branch-protections": "node ./scripts/check-gitea-branch-protections.mjs",
     "test:branch-protections": "node --test ./scripts/test-gitea-branch-protections.mjs",
+    "audit:dev-realignment": "node ./scripts/check-dev-realignment-recovery-matrix.mjs",
+    "audit:dev-realignment:issues": "node ./scripts/check-dev-realignment-recovery-matrix.mjs --check-issues",
+    "test:dev-realignment-audit": "node --test ./scripts/test-dev-realignment-recovery-matrix.mjs",
     "test:nix-hash-script": "bash ./scripts/test-hash-on-magnolia.sh",
     "typecheck:workspace": "NODE_OPTIONS='--max-old-space-size=8192' tsc -b tsconfig.build.json"
   },
