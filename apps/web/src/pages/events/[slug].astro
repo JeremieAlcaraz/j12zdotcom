@@ -5,6 +5,7 @@ import { DEFAULT_EVENT_HOST, EventDetailView } from '@features/events'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import '@features/events/ui/events.css'
 import { isPastEvent, isPublicContent } from '@/content/visibility'
+import { getWebTelegramEventsChannelConfig } from '@features/events/lib/telegramEventsChannel'
 
 export async function getStaticPaths() {
   const events = await getCollection('events', ({ data }) =>
@@ -43,9 +44,10 @@ const body = entry.body ?? ''
 
 const title = data.title
 const description = body.substring(0, 160).trim()
+const telegramEventsChannelUrl = getWebTelegramEventsChannelConfig().url
 ---
 
 <BaseLayout title={title} description={description} image={data.socialImage ?? event.image}>
-  <EventDetailView client:load event={event} body={body} />
+  <EventDetailView client:load event={event} body={body} telegramEventsChannelUrl={telegramEventsChannelUrl} />
   <CuratorCatIsland client:idle={{ timeout: 2000 }} />
 </BaseLayout>
