@@ -9,8 +9,19 @@
     "preview": "Les ressources de l’atelier.",
     "blocks": [
       {
+        "type": "image",
+        "variant": "hero",
+        "src": "https://cdn.example.com/hero.gif",
+        "url": "https://example.com/events/example-event",
+        "alt": "Des personnages heureux."
+      },
+      {
         "type": "paragraph",
         "text": "Chalut {{first_name}} !"
+      },
+      {
+        "type": "heading",
+        "text": "Les ressources"
       },
       {
         "type": "resources",
@@ -20,6 +31,30 @@
             "url": "https://example.com/slides"
           }
         ]
+      },
+      {
+        "type": "apology-card",
+        "variant": "plain-left",
+        "src": "https://cdn.example.com/apology.gif",
+        "alt": "Une excuse légère.",
+        "title": "Le replay",
+        "text": "Petit couac.",
+        "detail": "Le replay n’a pas fonctionné.",
+        "note": "Désolé."
+      },
+      {
+        "type": "cta",
+        "label": "Partager mon retour",
+        "url": "https://example.com/testimonial"
+      },
+      {
+        "type": "event-card",
+        "title": "Prochain atelier",
+        "meta": "Jeudi · 12h30 · En ligne",
+        "label": "Découvrir",
+        "url": "https://example.com/events/next-event",
+        "imageUrl": "https://cdn.example.com/next-event.jpg",
+        "imageAlt": "Couverture du prochain atelier."
       },
       {
         "type": "signature",
