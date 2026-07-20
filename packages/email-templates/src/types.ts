@@ -47,6 +47,7 @@ export type EventEmailData = {
   eventEndAt?: string | null
   eventLocation?: string | null
   eventMeetingUrl?: string | null
+  telegramEventsChannelUrl?: string | null
   reservationNumber?: string | null
   incidentTitle?: string | null
   incidentBody?: string | null

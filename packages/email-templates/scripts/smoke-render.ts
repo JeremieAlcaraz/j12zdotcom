@@ -15,6 +15,7 @@ const eventData = {
   eventEndAt: "2026-05-14T11:00:00+02:00",
   eventLocation: "En ligne",
   eventMeetingUrl: "https://meet.google.com/demo",
+  telegramEventsChannelUrl: "https://t.me/jeremie_events",
   reservationNumber: "demo-event",
 }
 
@@ -93,6 +94,7 @@ for (const testCase of cases) {
   }
 
   if (testCase.template === "event_confirmation") {
+    if (!rendered.html.includes("Chalut Jérémie")) throw new Error("event_confirmation: greeting must start with Chalut")
     if (!rendered.html.includes(">Google<")) throw new Error("event_confirmation: missing Google action")
     if (!rendered.html.includes(">Apple<")) throw new Error("event_confirmation: missing Apple action")
     if (!rendered.html.includes(">Outlook<")) throw new Error("event_confirmation: missing Outlook action")
@@ -111,10 +113,32 @@ for (const testCase of cases) {
     if (jsonLd.reservationFor?.organizer?.name !== "Jérémie Alcaraz") throw new Error("event_confirmation: JSON-LD should include branded organizer name")
     if (jsonLd.reservationFor?.organizer?.email !== "no-reply@mail.jeremiealcaraz.com") throw new Error("event_confirmation: JSON-LD should include branded organizer email")
     if (!String(jsonLd.reservationFor?.startDate ?? "").includes("+02:00")) throw new Error("event_confirmation: JSON-LD startDate should preserve Europe/Paris offset")
+    if (!rendered.html.includes("Rejoins le canal Telegram")) throw new Error("event_confirmation: missing Telegram title")
+    if (!rendered.html.includes("https://t.me/jeremie_events")) throw new Error("event_confirmation: missing canonical Telegram URL")
+    if (!rendered.text.includes("Rejoindre le canal Telegram")) throw new Error("event_confirmation: missing Telegram CTA in text")
+    if ((rendered.html.match(/Rejoins le canal Telegram/g) ?? []).length !== 1) throw new Error("event_confirmation: Telegram block should appear exactly once")
+    const calendarIndex = rendered.html.indexOf("Ajouter au calendrier")
+    const telegramIndex = rendered.html.indexOf("Rejoins le canal Telegram")
+    const signatureIndex = rendered.html.indexOf("À très vite,")
+    if (!(calendarIndex < telegramIndex && telegramIndex < signatureIndex)) throw new Error("event_confirmation: Telegram CTA hierarchy changed")
 
     const icsContent = rendered.attachments?.find(attachment => attachment.filename === "demo-event.ics")?.content
     if (!icsContent?.includes("ORGANIZER;CN=Jérémie Alcaraz:mailto:no-reply@mail.jeremiealcaraz.com")) throw new Error("event_confirmation: ICS should include branded organizer")
   }
 
+  if (testCase.template === "event_reminder_d1" || testCase.template === "event_reminder_h1" || testCase.template === "event_post_event_h1") {
+    if (rendered.html.includes("Rejoins le canal Telegram")) throw new Error(`${testCase.template}: Telegram CTA must stay isolated to confirmation`)
+  }
+
   console.log(`${testCase.template}: ok (${attachmentCount} attachment(s))`)
 }
+
+const confirmationWithoutTelegram = await renderer.render({
+  to: "test@example.test",
+  template: "event_confirmation",
+  data: { ...eventData, telegramEventsChannelUrl: null },
+})
+if (!confirmationWithoutTelegram.html) throw new Error("event_confirmation: fallback missing HTML")
+if (confirmationWithoutTelegram.html.includes("Rejoins le canal Telegram")) throw new Error("event_confirmation: Telegram block must hide without configuration")
+if (!confirmationWithoutTelegram.html.includes(">Google<")) throw new Error("event_confirmation: fallback must preserve calendar actions")
+console.log("event_confirmation without Telegram: ok")
