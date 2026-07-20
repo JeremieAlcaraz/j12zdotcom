@@ -27,6 +27,7 @@ export type EventRenderContext = {
   loveCoinImageUrl: string
   eventLocation: string
   eventMeetingUrl: string | null
+  telegramEventsChannelUrl: string | null
   gcalUrl: string | null
   appleCalendarUrl: string | null
   outlookUrl: string | null
@@ -122,6 +123,7 @@ export function createEventRenderContext({
   const loveCoinImageUrl = "https://jeremiealcaraz.com/covers/blog/love-coins.jpg"
   const eventLocation = data.eventLocation?.trim() || ""
   const eventMeetingUrl = data.eventMeetingUrl?.trim() || null
+  const telegramEventsChannelUrl = data.telegramEventsChannelUrl?.trim() || null
 
   const startAt = data.eventStartAt ? new Date(data.eventStartAt) : null
   const endAt = data.eventEndAt ? new Date(data.eventEndAt) : null
@@ -198,6 +200,7 @@ export function createEventRenderContext({
     loveCoinImageUrl,
     eventLocation,
     eventMeetingUrl,
+    telegramEventsChannelUrl,
     gcalUrl,
     appleCalendarUrl,
     outlookUrl,
