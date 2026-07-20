@@ -30,12 +30,12 @@
   "image": {
     "asset": "blog/productivite-douce/cover.webp",
     "alt": "Illustration chaleureuse d'un espace de travail calme pour la productivité douce.",
-    "src": "https://host.tailnet.example/blog/productivite-douce/cover.webp"
+    "src": "https://assets.jeremiealcaraz.com/blog/productivite-douce/cover.webp"
   },
   "heroImage": {
     "asset": "blog/productivite-douce/hero.webp",
     "alt": "En-tête visuel doux évoquant un rythme de travail apaisé.",
-    "src": "https://host.tailnet.example/blog/productivite-douce/hero.webp"
+    "src": "https://assets.jeremiealcaraz.com/blog/productivite-douce/hero.webp"
   },
   "seoTitle": "Productivité douce : définition, principes et mise en pratique",
   "seoDescription": "Une approche humaine et durable pour clarifier ses priorités, protéger son attention et avancer sans s’épuiser."

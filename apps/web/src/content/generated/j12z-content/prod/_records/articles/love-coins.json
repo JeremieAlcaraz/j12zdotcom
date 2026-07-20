@@ -30,12 +30,12 @@
   "image": {
     "asset": "blog/love-coins/cover.webp",
     "alt": "Illustration douce autour des Love Coins et du Ticket Violet.",
-    "src": "https://host.tailnet.example/blog/love-coins/cover.webp"
+    "src": "https://assets.jeremiealcaraz.com/blog/love-coins/cover.webp"
   },
   "heroImage": {
     "asset": "blog/love-coins/cover.webp",
     "alt": "Illustration douce autour des Love Coins et du Ticket Violet.",
-    "src": "https://host.tailnet.example/blog/love-coins/cover.webp"
+    "src": "https://assets.jeremiealcaraz.com/blog/love-coins/cover.webp"
   },
   "seoDescription": "Comprendre comment gagner des Love Coins, les convertir en Ticket Violet et suivre les limites du système."
 }

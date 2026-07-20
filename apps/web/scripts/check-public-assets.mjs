@@ -23,6 +23,8 @@ const timeoutMs = Number.parseInt(process.env.TIMEOUT_MS ?? String(DEFAULT_TIMEO
 const failures = []
 const seenAssets = new Set()
 const seenEventCovers = new Set()
+const seenEditorialAssets = new Set()
+let blogPageChecked = false
 
 const log = (message) => console.log(message)
 const fail = (message) => failures.push(message)
@@ -48,13 +50,21 @@ for (const page of pages) {
   const html = await response.text()
   const assets = extractAstroAssets(html)
   const eventCovers = extractEventCovers(html)
-  log(`✓ ${page} (${assets.length} Astro assets referenced, ${eventCovers.length} event covers referenced)`)
+  const editorialAssets = extractEditorialAssets(html)
+  if (page === '/blog' || page.startsWith('/blog/')) blogPageChecked = true
+  if (html.includes('https://host.tailnet.example')) {
+    fail(`${page}: contains a tailnet-only J12Z media URL`)
+  }
+  log(`✓ ${page} (${assets.length} Astro assets, ${eventCovers.length} event covers, ${editorialAssets.length} editorial assets referenced)`)
 
   for (const asset of assets) {
     seenAssets.add(asset)
   }
   for (const cover of eventCovers) {
     seenEventCovers.add(cover)
+  }
+  for (const asset of editorialAssets) {
+    seenEditorialAssets.add(asset)
   }
 }
 
@@ -85,8 +95,10 @@ for (const asset of [...seenAssets].sort()) {
 }
 
 await checkEventCovers()
+await checkEditorialAssets()
 await checkMissingAstroAssetProbe()
 await checkMissingEventCoverProbe()
+await checkMissingEditorialAssetProbe()
 
 if (failures.length > 0) {
   console.error('\nPublic asset integrity check failed:')
@@ -111,6 +123,12 @@ function extractAstroAssets(html) {
   return [...html.matchAll(/["'(]((?:https?:\/\/[^"')]+)?\/_astro\/[^"')?#]+\.(?:js|css))(?:[?#][^"')]*)?["')]/g)]
     .map((match) => match[1])
     .map((asset) => asset.startsWith('http') ? new URL(asset).pathname : asset)
+    .filter((asset, index, assets) => assets.indexOf(asset) === index)
+}
+
+function extractEditorialAssets(html) {
+  return [...html.matchAll(/https:\/\/assets\.jeremiealcaraz\.com\/[^"'<>\s),&]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:\?[^"'<>\s),&]+)?/gi)]
+    .map((match) => match[0])
     .filter((asset, index, assets) => assets.indexOf(asset) === index)
 }
 
@@ -161,6 +179,32 @@ async function request(url, options) {
   }
 }
 
+async function checkEditorialAssets() {
+  if (seenEditorialAssets.size === 0) {
+    if (blogPageChecked) fail('no canonical assets.jeremiealcaraz.com media references were found on blog pages')
+    else log('Skipping editorial asset checks (no blog page selected)')
+    return
+  }
+
+  log(`Checking ${seenEditorialAssets.size} unique editorial assets`)
+
+  for (const asset of [...seenEditorialAssets].sort()) {
+    const response = await request(asset, { method: 'HEAD' })
+    const contentType = response.headers.get('content-type') ?? ''
+
+    if (!response.ok) {
+      fail(`${asset}: expected 200 editorial asset response, got ${response.status}`)
+      continue
+    }
+    if (!isImageContentType(contentType)) {
+      fail(`${asset}: expected image/* content-type, got ${contentType || '(missing content-type)'}`)
+    }
+    if (contentType.includes('text/html')) {
+      fail(`${asset}: editorial asset must not be served as text/html`)
+    }
+  }
+}
+
 async function checkEventCovers() {
   if (seenEventCovers.size === 0) {
     log('Skipping event cover checks (no /covers/events/* references found in selected pages)')
@@ -207,6 +251,25 @@ async function checkMissingAstroAssetProbe() {
   }
 
   log(`✓ missing asset probe (${response.status}, ${contentType || 'no content-type'}, ${cacheControl || 'no cache-control'})`)
+}
+
+async function checkMissingEditorialAssetProbe() {
+  const probeUrl = `https://assets.jeremiealcaraz.com/__missing-public-editorial-probe-${Date.now()}.webp`
+  const response = await request(probeUrl, { method: 'HEAD' })
+  const contentType = response.headers.get('content-type') ?? ''
+  const cacheControl = response.headers.get('cache-control') ?? ''
+
+  if (response.status !== 404) {
+    fail(`${probeUrl}: expected 404 for missing editorial asset, got ${response.status}`)
+  }
+  if (contentType.includes('text/html')) {
+    fail(`${probeUrl}: missing editorial asset must not be served as text/html`)
+  }
+  if (!cacheControlForbidsStorage(cacheControl)) {
+    fail(`${probeUrl}: missing editorial asset must not be cacheable, got Cache-Control: ${cacheControl || '(missing)'}`)
+  }
+
+  log(`✓ missing editorial asset probe (${response.status}, ${contentType || 'no content-type'}, ${cacheControl || 'no cache-control'})`)
 }
 
 async function checkMissingEventCoverProbe() {

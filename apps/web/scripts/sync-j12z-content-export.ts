@@ -14,6 +14,8 @@ const GENERATED_BASE_DIR = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-c
 const OUTPUT_DIR = join(GENERATED_BASE_DIR, MIRROR_MODE)
 
 const SUPPORTED_SCHEMA_VERSION = '1.0.0'
+const TAILNET_MEDIA_HOST_SUFFIX = '.tailnet.example'
+const MEDIA_FIELDS = ['image', 'heroImage', 'socialImage', 'gallery', 'media'] as const
 const ASTRO_COLLECTIONS = ['articles', 'events', 'offers', 'pages'] as const
 const CONTRACT_COLLECTIONS = [...ASTRO_COLLECTIONS, 'topics'] as const
 
@@ -104,6 +106,30 @@ function manifestEntryFile(entry: ManifestEntry, collection: string): string {
   fail(`manifest collection ${collection} contains an entry without a file path: ${JSON.stringify(entry)}`)
 }
 
+function assertPublicMediaOrigins(value: unknown, path: string): void {
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => assertPublicMediaOrigins(item, `${path}[${index}]`))
+    return
+  }
+  if (!value || typeof value !== 'object') return
+
+  for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+    const childPath = `${path}.${key}`
+    if (key === 'src' && typeof child === 'string') {
+      let hostname: string | null = null
+      try {
+        hostname = new URL(child).hostname
+      } catch {
+        // Relative and legacy media values are validated by the export schema.
+      }
+      if (hostname?.endsWith(TAILNET_MEDIA_HOST_SUFFIX)) {
+        fail(`${childPath} uses a tailnet-only media origin: ${child}`)
+      }
+    }
+    assertPublicMediaOrigins(child, childPath)
+  }
+}
+
 function assertRecord(record: ExportRecord, collection: AstroCollection, path: string): void {
   const expectedMode = expectedExportMode()
   if (record.exportMode !== expectedMode) {
@@ -120,6 +146,11 @@ function assertRecord(record: ExportRecord, collection: AstroCollection, path: s
   }
   if (typeof record.body !== 'string') {
     fail(`${path} is missing string body`)
+  }
+  if (expectedMode === 'public') {
+    for (const field of MEDIA_FIELDS) {
+      assertPublicMediaOrigins(record[field], `${path}.${field}`)
+    }
   }
 }
 
