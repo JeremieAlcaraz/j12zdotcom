@@ -1,6 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, utimesSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { publishDirectoryAtomically } from './atomic-directory-publication'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const WEB_ROOT = join(SCRIPT_DIR, '..')
@@ -391,19 +393,32 @@ function frontmatterFor(collection: AstroCollection, record: ExportRecord): Reco
   return pageFrontmatter(record)
 }
 
-function writeRecord(collection: AstroCollection, record: ExportRecord): string {
+function writeRecord(outputDir: string, collection: AstroCollection, record: ExportRecord): void {
   const ext = extensionFor(record)
-  const outputPath = join(OUTPUT_DIR, collection, `${record.slug}${ext}`)
+  const outputPath = join(outputDir, collection, `${record.slug}${ext}`)
   mkdirSync(dirname(outputPath), { recursive: true })
   const fm = frontmatter(frontmatterFor(collection, record))
   writeFileSync(outputPath, fm + String(record.body ?? '').trimEnd() + '\n')
-  return relative(REPO_ROOT, outputPath)
 }
 
-function copyRecordJson(collection: AstroCollection, record: ExportRecord): void {
-  const outputPath = join(OUTPUT_DIR, '_records', collection, `${record.slug}.json`)
+function copyRecordJson(outputDir: string, collection: AstroCollection, record: ExportRecord): void {
+  const outputPath = join(outputDir, '_records', collection, `${record.slug}.json`)
   mkdirSync(dirname(outputPath), { recursive: true })
   writeFileSync(outputPath, JSON.stringify(record, null, 2) + '\n')
+}
+
+function notifyAstroContentWatchers(outputDir: string): void {
+  const now = new Date()
+
+  for (const collection of ASTRO_COLLECTIONS) {
+    const collectionDir = join(outputDir, collection)
+    if (!existsSync(collectionDir)) continue
+
+    for (const entry of readdirSync(collectionDir, { withFileTypes: true })) {
+      if (!entry.isFile() || !/\.(?:md|mdx)$/.test(entry.name)) continue
+      utimesSync(join(collectionDir, entry.name), now, now)
+    }
+  }
 }
 
 function main(): void {
@@ -413,65 +428,66 @@ function main(): void {
   const manifest = readJson<ExportManifest>(indexPath)
   assertManifest(manifest)
 
-  rmSync(OUTPUT_DIR, { recursive: true, force: true })
-  mkdirSync(OUTPUT_DIR, { recursive: true })
-
-  const written: Record<string, string[]> = {}
   const counts: Record<string, number> = {}
 
-  for (const collection of ASTRO_COLLECTIONS) {
-    const entries = manifest.collections?.[collection] ?? []
-    written[collection] = []
-    counts[collection] = entries.length
+  publishDirectoryAtomically(OUTPUT_DIR, (stagingDir) => {
+    for (const collection of ASTRO_COLLECTIONS) {
+      const entries = manifest.collections?.[collection] ?? []
+      counts[collection] = entries.length
 
-    for (const entry of entries) {
-      const recordFile = manifestEntryFile(entry, collection)
-      const recordPath = join(EXPORT_DIR, recordFile)
-      const record = readJson<ExportRecord>(recordPath)
-      assertRecord(record, collection, recordPath)
-      written[collection].push(writeRecord(collection, record))
-      copyRecordJson(collection, record)
+      for (const entry of entries) {
+        const recordFile = manifestEntryFile(entry, collection)
+        const recordPath = join(EXPORT_DIR, recordFile)
+        const record = readJson<ExportRecord>(recordPath)
+        assertRecord(record, collection, recordPath)
+        writeRecord(stagingDir, collection, record)
+        copyRecordJson(stagingDir, collection, record)
+      }
     }
-  }
 
-  const topics = manifest.collections?.topics ?? []
-  for (const topicEntry of topics) {
-    const topicPath = manifestEntryFile(topicEntry, 'topics')
-    const src = join(EXPORT_DIR, topicPath)
-    const topic = readJson<ExportRecord>(src)
-    const slug = topic.slug || basename(topicPath, '.json')
-    const out = join(OUTPUT_DIR, '_records', 'topics', `${slug}.json`)
-    mkdirSync(dirname(out), { recursive: true })
-    writeFileSync(out, JSON.stringify(topic, null, 2) + '\n')
-  }
-  counts.topics = topics.length
+    const topics = manifest.collections?.topics ?? []
+    for (const topicEntry of topics) {
+      const topicPath = manifestEntryFile(topicEntry, 'topics')
+      const src = join(EXPORT_DIR, topicPath)
+      const topic = readJson<ExportRecord>(src)
+      const slug = topic.slug || basename(topicPath, '.json')
+      const out = join(stagingDir, '_records', 'topics', `${slug}.json`)
+      mkdirSync(dirname(out), { recursive: true })
+      writeFileSync(out, JSON.stringify(topic, null, 2) + '\n')
+    }
+    counts.topics = topics.length
 
-  const sourceExportDir = relative(REPO_ROOT, EXPORT_DIR)
+    const sourceExportDir = relative(REPO_ROOT, EXPORT_DIR)
 
-  const generatedManifest = {
-    generatedFrom: 'j12z-content',
-    sourceExportDir,
-    sourceSchemaVersion: manifest.schemaVersion,
-    sourceExportMode: manifest.exportMode,
-    sourceGeneratedAt: manifest.generatedAt,
-    generatedAt: manifest.generatedAt,
-    mirrorMode: MIRROR_MODE,
-    outputDir: relative(REPO_ROOT, OUTPUT_DIR),
-    collections: counts,
-    astroCollections: ASTRO_COLLECTIONS,
-    recordJsonDir: '_records',
-    note: `Generated ${MIRROR_MODE} directory. Do not edit manually; run the matching pnpm sync:j12z-content command.`,
-  }
-  writeFileSync(join(OUTPUT_DIR, 'manifest.json'), JSON.stringify(generatedManifest, null, 2) + '\n')
+    const generatedManifest = {
+      generatedFrom: 'j12z-content',
+      sourceExportDir,
+      sourceSchemaVersion: manifest.schemaVersion,
+      sourceExportMode: manifest.exportMode,
+      sourceGeneratedAt: manifest.generatedAt,
+      generatedAt: manifest.generatedAt,
+      mirrorMode: MIRROR_MODE,
+      outputDir: relative(REPO_ROOT, OUTPUT_DIR),
+      collections: counts,
+      astroCollections: ASTRO_COLLECTIONS,
+      recordJsonDir: '_records',
+      note: `Generated ${MIRROR_MODE} directory. Do not edit manually; run the matching pnpm sync:j12z-content command.`,
+    }
+    writeFileSync(join(stagingDir, 'manifest.json'), JSON.stringify(generatedManifest, null, 2) + '\n')
 
-  const syncCommand = MIRROR_MODE === 'prod'
-    ? 'pnpm --filter @jeremie/web sync:j12z-content'
-    : 'pnpm --filter @jeremie/web sync:j12z-content:dev'
-  const modeNote = MIRROR_MODE === 'prod'
-    ? 'Production website content consumes this committed public mirror by default.'
-    : 'This local editorial preview mirror can contain draft/review/dev content and must not be committed or used in production.'
+    const syncCommand = MIRROR_MODE === 'prod'
+      ? 'pnpm --filter @jeremie/web sync:j12z-content'
+      : 'pnpm --filter @jeremie/web sync:j12z-content:dev'
+    const modeNote = MIRROR_MODE === 'prod'
+      ? 'Production website content consumes this committed public mirror by default.'
+      : 'This local editorial preview mirror can contain draft/review/dev content and must not be committed or used in production.'
 
-  writeFileSync(join(OUTPUT_DIR, 'README.md'), `# Generated j12z-content ${MIRROR_MODE} mirror\n\nThis directory is generated from the canonical \`j12z-content\` ${MIRROR_MODE} export.\n\n\`\`\`txt\n${sourceExportDir}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\n${syncCommand}\n\`\`\`\n\n${modeNote}\n`)
+    writeFileSync(join(stagingDir, 'README.md'), `# Generated j12z-content ${MIRROR_MODE} mirror\n\nThis directory is generated from the canonical \`j12z-content\` ${MIRROR_MODE} export.\n\n\`\`\`txt\n${sourceExportDir}\n\`\`\`\n\nDo not edit files here manually. Regenerate with:\n\n\`\`\`bash\n${syncCommand}\n\`\`\`\n\n${modeNote}\n`)
+  })
+
+  // A directory rename can be invisible to an already-running Astro watcher.
+  // Touch only complete published entries so reloads never observe partial MDX.
+  notifyAstroContentWatchers(OUTPUT_DIR)
 
   console.log('[sync:j12z-content] generated Astro mirror')
   console.log(`  export : ${EXPORT_DIR}`)
