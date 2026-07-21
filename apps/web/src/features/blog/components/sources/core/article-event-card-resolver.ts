@@ -76,9 +76,11 @@ export function resolveArticleEventCards({
   canRender,
   now,
 }: ResolveArticleEventCardsOptions): ArticleEventCardEvent[] {
-  if (!Array.isArray(eventSlugs) || eventSlugs.length === 0) {
-    throw new Error('[ArticleRelatedEvents] At least one eventSlug is required.')
+  if (!Array.isArray(eventSlugs)) {
+    throw new Error('[ArticleRelatedEvents] The eventSlugs prop must be an array.')
   }
+
+  if (eventSlugs.length === 0) return []
 
   const normalizedSlugs = eventSlugs.map(slug => typeof slug === 'string' ? slug.trim() : '')
   if (normalizedSlugs.some(slug => !slug)) {

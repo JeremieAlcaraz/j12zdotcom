@@ -2,7 +2,7 @@ import React, { useId } from 'react'
 import ArticleEventCard, {
   type ArticleEventCardEvent,
 } from './article-event-card'
-import './article-related-events-layout.css'
+import './article-related-events-premium.css'
 
 export type ArticleRelatedEventsAuthorProps = {
   eventSlugs: string[]
@@ -37,6 +37,8 @@ export default function ArticleRelatedEvents({
   const hintId = useId()
   const count = events.length
   const canOverflow = count > 1
+
+  if (count === 0) return null
   const trackClass = count > 3
     ? 'article-related-events__track article-related-events__track--scroll'
     : `article-related-events__track article-related-events__track--count-${count}`
@@ -88,8 +90,9 @@ export default function ArticleRelatedEvents({
       <div
         id={trackId}
         className={trackClass}
+        role="list"
         tabIndex={canOverflow ? 0 : undefined}
-        aria-label={canOverflow ? 'Événements liés, liste adaptative' : undefined}
+        aria-label="Événements liés"
         aria-describedby={canOverflow ? hintId : undefined}
         data-related-events-track
       >
@@ -98,7 +101,7 @@ export default function ArticleRelatedEvents({
             key={event.id}
             eventSlug={event.id}
             event={event}
-            variant={count === 1 ? 'featured' : 'compact'}
+            variant="compact"
           />
         ))}
       </div>

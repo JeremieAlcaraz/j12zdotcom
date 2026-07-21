@@ -1,6 +1,6 @@
 import React from 'react'
 import { getArticleEventCardCopy } from './article-event-card-copy'
-import './article-event-card.css'
+import './article-event-card-premium.css'
 
 export type ArticleEventCardAuthorProps = {
   eventSlug: string
@@ -35,6 +35,16 @@ function ArrowIcon() {
   )
 }
 
+function StatusIcon({ isPast }: { isPast: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      {isPast
+        ? <path d="m5.5 10.2 2.8 2.8 6.2-6.2" />
+        : <><circle cx="10" cy="10" r="6.5" /><path d="M10 6.5v3.8l2.5 1.5" /></>}
+    </svg>
+  )
+}
+
 export default function ArticleEventCard({
   eventSlug,
   event,
@@ -57,16 +67,21 @@ export default function ArticleEventCard({
   return (
     <article
       className={`article-event-card article-event-card--${variant} not-prose`}
+      role={variant === 'compact' ? 'listitem' : undefined}
       aria-label={`Événement lié : ${event.title}`}
       data-event-state={event.isPast ? 'past' : 'upcoming'}
+      data-replay-state={event.isPast ? (event.replayUrl ? 'available' : 'unavailable') : 'not-applicable'}
     >
       <div className="article-event-card__surface">
         <div className="article-event-card__media">
           <img src={event.image} alt="" loading="lazy" decoding="async" />
-          <span className="article-event-card__status">{copy.statusLabel}</span>
         </div>
 
         <div className="article-event-card__content">
+          <span className="article-event-card__status">
+            <StatusIcon isPast={event.isPast} />
+            {copy.statusLabel}
+          </span>
           <span className="article-event-card__eyebrow">{copy.eyebrow}</span>
           <strong className="article-event-card__title">{event.title}</strong>
 

@@ -94,7 +94,8 @@
 }
 
 .article-related-events__track--count-1 {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, min(100%, 320px));
+  justify-content: start;
 }
 
 .article-related-events__track--count-2,
@@ -130,6 +131,11 @@
 
 .article-related-events .article-event-card__eyebrow {
   display: none;
+}
+
+.article-related-events .article-event-card:first-child[data-event-state='upcoming'] .article-event-card__surface {
+  border-color: color-mix(in srgb, var(--ds-primary) 42%, var(--ds-border));
+  box-shadow: 0 1.35rem 3.5rem -2.35rem color-mix(in srgb, var(--ds-primary) 28%, transparent);
 }
 
 .article-related-events[data-overflowing='true'] .article-event-card--compact .article-event-card__description {

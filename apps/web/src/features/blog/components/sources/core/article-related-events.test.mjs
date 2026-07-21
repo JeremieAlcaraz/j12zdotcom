@@ -69,12 +69,18 @@ describe('related event ordering', () => {
     ])
   })
 
-  it('rejects empty, blank, and duplicate slug collections', () => {
-    expect(() => resolveArticleEventCards({
+  it('renders empty collections as no events while rejecting invalid and duplicate slugs', () => {
+    expect(resolveArticleEventCards({
       eventSlugs: [],
       eventEntries: collectionEntries(),
       canRender: () => true,
-    })).toThrow('At least one eventSlug is required')
+    })).toEqual([])
+
+    expect(() => resolveArticleEventCards({
+      eventSlugs: null,
+      eventEntries: collectionEntries(),
+      canRender: () => true,
+    })).toThrow('eventSlugs prop must be an array')
 
     expect(() => resolveArticleEventCards({
       eventSlugs: ['upcoming-near', ' '],
@@ -99,6 +105,7 @@ describe('ArticleEventCard lifecycle actions', () => {
     }))
 
     expect(html).toContain('BIENTÔT')
+    expect(html).toContain('data-replay-state="not-applicable"')
     expect(html).toContain(`href="/events/${upcomingNear.id}"`)
     expect(html).toContain('Découvrir l’atelier')
   })
@@ -111,6 +118,7 @@ describe('ArticleEventCard lifecycle actions', () => {
     }))
 
     expect(html).toContain('TERMINÉ')
+    expect(html).toContain('data-replay-state="available"')
     expect(html).toContain('href="https://video.example/replay"')
     expect(html).toContain('target="_blank"')
     expect(html).toContain('Voir le replay')
@@ -124,6 +132,7 @@ describe('ArticleEventCard lifecycle actions', () => {
     }))
 
     expect(html).toContain('TERMINÉ')
+    expect(html).toContain('data-replay-state="unavailable"')
     expect(html).toContain('aria-disabled="true"')
     expect(html).toContain('Aucun replay n’est disponible')
     expect(html).not.toContain('href=')
@@ -136,11 +145,18 @@ describe('ArticleRelatedEvents adaptive layout', () => {
     events,
   }))
 
-  it('uses the featured layout for one event', () => {
+  it('renders nothing for zero events', () => {
+    expect(render([])).toBe('')
+  })
+
+  it('uses the standard compact layout for one event without navigation controls', () => {
     const html = render([upcomingNear])
     expect(html).toContain('Les événements liés au sujet')
     expect(html).toContain('article-related-events__track--count-1')
-    expect(html).toContain('article-event-card--featured')
+    expect(html).toContain('article-event-card--compact')
+    expect(html).toContain('role="list"')
+    expect(html).toContain('role="listitem"')
+    expect(html).not.toContain('data-related-events-navigation')
   })
 
   it('uses container-adaptive compact layouts for two and three events', () => {
@@ -158,7 +174,7 @@ describe('ArticleRelatedEvents adaptive layout', () => {
     const html = render([upcomingNear, upcomingFar, pastRecent, pastOld])
     expect(html).toContain('article-related-events__track--scroll')
     expect(html).toContain('tabindex="0"')
-    expect(html).toContain('liste adaptative')
+    expect(html).toContain('aria-label="Événements liés"')
     expect(html).toContain('Utilise les flèches ou fais défiler horizontalement')
     expect(html).toContain('data-related-events-current')
     expect(html).toContain('aria-controls=')
