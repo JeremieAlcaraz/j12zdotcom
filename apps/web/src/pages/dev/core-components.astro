@@ -1,5 +1,6 @@
 ---
 import '@styles/index.css'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 
 export const prerender = false
 
@@ -17,6 +18,7 @@ if (!import.meta.env.DEV) {
     <title>Core components — Dev</title>
   </head>
   <body class="native-cursor bg-base-100 text-base-content min-h-screen">
+    <DevResponsiveTools />
     <main class="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-6 py-10 lg:px-10">
       <header class="rounded-box border-base-300 bg-base-200/60 border p-6 shadow-sm lg:p-8">
         <a href="/dev" class="btn btn-ghost btn-sm mb-6">← Dev</a>

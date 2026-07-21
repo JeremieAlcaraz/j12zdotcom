@@ -2,6 +2,7 @@
 import '@styles/index.css'
 import TelegramEventsChannelCta from '../../features/events/ui/TelegramEventsChannelCta'
 import { getWebTelegramEventsChannelConfig } from '../../features/events/lib/telegramEventsChannel'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 
 export const prerender = false
 
@@ -22,6 +23,7 @@ const demoUrl = configuredUrl ?? 'https://t.me/jeremie_events'
     <title>Telegram Events CTA — Dev</title>
   </head>
   <body class="native-cursor min-h-screen" style="background: var(--ds-bg); color: var(--ds-text);">
+    <DevResponsiveTools />
     <main class="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-8 px-6 py-10 lg:px-10">
       <header
         class="rounded-[34px] border p-6 shadow-sm lg:p-8"

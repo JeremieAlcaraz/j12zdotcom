@@ -1,0 +1,339 @@
+---
+import '@styles/index.css'
+import {
+  normalizeResponsivePreviewPath,
+  RESPONSIVE_VIEWPORT_PRESETS,
+  withResponsivePreviewParam,
+} from '@/dev/lib/responsiveViewport'
+
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
+
+const previewPath = normalizeResponsivePreviewPath(
+  Astro.url.searchParams.get('url'),
+  Astro.url.origin
+)
+const iframeSrc = withResponsivePreviewParam(previewPath, Astro.url.origin)
+const defaultPreset = RESPONSIVE_VIEWPORT_PRESETS[1]
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Simulateur responsive — Dev</title>
+  </head>
+  <body class="native-cursor bg-base-200 text-base-content min-h-screen">
+    <responsive-viewport-lab
+      class="grid min-h-screen grid-rows-[auto_1fr]"
+      data-default-width={defaultPreset.width}
+      data-default-height={defaultPreset.height}
+    >
+      <header class="border-base-300 bg-base-100 sticky top-0 z-20 border-b shadow-sm">
+        <div class="mx-auto flex max-w-[1800px] flex-col gap-4 px-4 py-4 xl:px-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-primary font-mono text-xs font-bold uppercase tracking-[0.2em]">
+                DEV MODE
+              </p>
+              <h1 class="text-xl font-black tracking-tight md:text-2xl">Simulateur responsive</h1>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href={previewPath} class="btn btn-ghost btn-sm" target="_blank" rel="noreferrer">
+                Ouvrir la page ↗
+              </a>
+              <a href="/dev" class="btn btn-outline btn-sm">Hub dev</a>
+            </div>
+          </div>
+
+          <form data-url-form class="grid gap-2 md:grid-cols-[minmax(16rem,1fr)_auto]">
+            <label class="form-control">
+              <span class="sr-only">Chemin à prévisualiser</span>
+              <input
+                data-url-input
+                type="text"
+                value={previewPath}
+                class="input input-bordered input-sm w-full font-mono"
+                spellcheck="false"
+                autocomplete="off"
+              />
+            </label>
+            <button type="submit" class="btn btn-primary btn-sm">Charger</button>
+          </form>
+
+          <div
+            class="flex flex-wrap items-center gap-2"
+            aria-label="Tailles de viewport prédéfinies"
+          >
+            {
+              RESPONSIVE_VIEWPORT_PRESETS.map(preset => (
+                <button
+                  type="button"
+                  class="btn btn-sm btn-ghost border-base-300"
+                  data-viewport-preset={preset.id}
+                  data-width={preset.width}
+                  data-height={preset.height}
+                  aria-pressed="false"
+                >
+                  {preset.label}
+                  <span class="text-base-content/55 hidden font-mono text-[10px] lg:inline">
+                    {preset.width}×{preset.height}
+                  </span>
+                </button>
+              ))
+            }
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost border-base-300"
+              data-fluid
+              aria-pressed="false"
+            >
+              Largeur libre
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline"
+              data-orientation
+              aria-label="Inverser largeur et hauteur"
+            >
+              ↻ Portrait/paysage
+            </button>
+          </div>
+
+          <form data-size-form class="flex flex-wrap items-end gap-2">
+            <label class="form-control w-28">
+              <span class="label py-0.5"><span class="label-text text-xs">Largeur</span></span>
+              <input
+                data-custom-width
+                type="number"
+                min="240"
+                max="1920"
+                value={defaultPreset.width}
+                class="input input-bordered input-sm font-mono"
+              />
+            </label>
+            <span class="pb-2 text-sm" aria-hidden="true">×</span>
+            <label class="form-control w-28">
+              <span class="label py-0.5"><span class="label-text text-xs">Hauteur</span></span>
+              <input
+                data-custom-height
+                type="number"
+                min="320"
+                max="1400"
+                value={defaultPreset.height}
+                class="input input-bordered input-sm font-mono"
+              />
+            </label>
+            <button type="submit" class="btn btn-neutral btn-sm">Appliquer</button>
+            <output
+              data-viewport-status
+              class="badge badge-lg badge-outline ml-auto font-mono"
+              aria-live="polite"
+            >
+              all · {defaultPreset.width} × {defaultPreset.height}
+            </output>
+          </form>
+        </div>
+      </header>
+
+      <main class="min-w-0 overflow-auto p-4 md:p-6">
+        <div
+          data-viewport-stage
+          class="mx-auto flex min-h-full min-w-full justify-center"
+          style={`width: ${defaultPreset.width}px;`}
+        >
+          <div
+            data-viewport-frame
+            class="ring-base-300 bg-base-100 relative shrink-0 overflow-hidden rounded-xl shadow-xl ring-1 transition-[width,height] duration-200"
+            style={`width: ${defaultPreset.width}px; height: ${defaultPreset.height}px;`}
+          >
+            <iframe
+              data-preview-frame
+              src={iframeSrc}
+              title={`Prévisualisation responsive de ${previewPath}`}
+              class="size-full border-0"
+              referrerpolicy="same-origin"></iframe>
+          </div>
+        </div>
+      </main>
+    </responsive-viewport-lab>
+  </body>
+</html>
+
+<script>
+  import {
+    getTailwindBreakpoint,
+    normalizeResponsivePreviewPath,
+    withResponsivePreviewParam,
+  } from '@/dev/lib/responsiveViewport'
+
+  const STORAGE_KEY = 'j12z-responsive-viewport'
+
+  type StoredViewport = {
+    width: number
+    height: number
+    fluid: boolean
+  }
+
+  class ResponsiveViewportLabElement extends HTMLElement {
+    private stage: HTMLElement | null = null
+    private frame: HTMLElement | null = null
+    private iframe: HTMLIFrameElement | null = null
+    private status: HTMLOutputElement | null = null
+    private widthInput: HTMLInputElement | null = null
+    private heightInput: HTMLInputElement | null = null
+    private resizeObserver: ResizeObserver | null = null
+    private width = 390
+    private height = 844
+    private fluid = false
+
+    connectedCallback() {
+      this.stage = this.querySelector('[data-viewport-stage]')
+      this.frame = this.querySelector('[data-viewport-frame]')
+      this.iframe = this.querySelector('[data-preview-frame]')
+      this.status = this.querySelector('[data-viewport-status]')
+      this.widthInput = this.querySelector('[data-custom-width]')
+      this.heightInput = this.querySelector('[data-custom-height]')
+      this.width = Number(this.dataset.defaultWidth) || 390
+      this.height = Number(this.dataset.defaultHeight) || 844
+
+      this.querySelectorAll<HTMLButtonElement>('[data-viewport-preset]').forEach(button => {
+        button.addEventListener('click', () => {
+          this.applyFixedSize(
+            Number(button.dataset.width),
+            Number(button.dataset.height),
+            button.dataset.viewportPreset
+          )
+        })
+      })
+
+      this.querySelector<HTMLButtonElement>('[data-fluid]')?.addEventListener('click', () => {
+        this.applyFluidSize()
+      })
+
+      this.querySelector<HTMLButtonElement>('[data-orientation]')?.addEventListener('click', () => {
+        const currentWidth = this.frame?.clientWidth || this.width
+        const currentHeight = this.frame?.clientHeight || this.height
+        this.applyFixedSize(currentHeight, currentWidth)
+      })
+
+      this.querySelector<HTMLFormElement>('[data-size-form]')?.addEventListener('submit', event => {
+        event.preventDefault()
+        this.applyFixedSize(Number(this.widthInput?.value), Number(this.heightInput?.value))
+      })
+
+      this.querySelector<HTMLFormElement>('[data-url-form]')?.addEventListener('submit', event => {
+        event.preventDefault()
+        const input = this.querySelector<HTMLInputElement>('[data-url-input]')
+        if (!input || !this.iframe) return
+        const normalizedPath = normalizeResponsivePreviewPath(input.value, window.location.origin)
+        input.value = normalizedPath
+        this.iframe.src = withResponsivePreviewParam(normalizedPath, window.location.origin)
+        window.history.replaceState(
+          null,
+          '',
+          `/dev/responsive?url=${encodeURIComponent(normalizedPath)}`
+        )
+      })
+
+      this.resizeObserver = new ResizeObserver(() => this.updateStatus())
+      if (this.frame) this.resizeObserver.observe(this.frame)
+
+      this.restoreViewport()
+    }
+
+    disconnectedCallback() {
+      this.resizeObserver?.disconnect()
+    }
+
+    private clamp(value: number, min: number, max: number, fallback: number) {
+      if (!Number.isFinite(value)) return fallback
+      return Math.min(max, Math.max(min, Math.round(value)))
+    }
+
+    private applyFixedSize(width: number, height: number, presetId?: string) {
+      if (!this.frame) return
+      this.width = this.clamp(width, 240, 1920, this.width)
+      this.height = this.clamp(height, 320, 1400, this.height)
+      this.fluid = false
+      if (this.stage) this.stage.style.width = `${this.width}px`
+      this.frame.style.width = `${this.width}px`
+      this.frame.style.height = `${this.height}px`
+      this.syncInputs()
+      this.updatePressedState(presetId)
+      this.persistViewport()
+      this.updateStatus()
+    }
+
+    private applyFluidSize() {
+      if (!this.frame) return
+      this.fluid = true
+      if (this.stage) this.stage.style.width = '100%'
+      this.frame.style.width = '100%'
+      this.frame.style.height = `${this.height}px`
+      this.updatePressedState('fluid')
+      this.persistViewport()
+      this.updateStatus()
+    }
+
+    private syncInputs() {
+      if (this.widthInput) this.widthInput.value = String(this.width)
+      if (this.heightInput) this.heightInput.value = String(this.height)
+    }
+
+    private updatePressedState(activeId?: string) {
+      this.querySelectorAll<HTMLButtonElement>('[data-viewport-preset]').forEach(button => {
+        button.setAttribute(
+          'aria-pressed',
+          button.dataset.viewportPreset === activeId ? 'true' : 'false'
+        )
+        button.classList.toggle('btn-active', button.dataset.viewportPreset === activeId)
+      })
+      const fluidButton = this.querySelector<HTMLButtonElement>('[data-fluid]')
+      fluidButton?.setAttribute('aria-pressed', activeId === 'fluid' ? 'true' : 'false')
+      fluidButton?.classList.toggle('btn-active', activeId === 'fluid')
+    }
+
+    private updateStatus() {
+      if (!this.frame || !this.status) return
+      const width = this.frame.clientWidth
+      const height = this.frame.clientHeight
+      const prefix = this.fluid ? 'libre · ' : ''
+      this.status.textContent = `${prefix}${getTailwindBreakpoint(width)} · ${width} × ${height}`
+    }
+
+    private persistViewport() {
+      const state: StoredViewport = { width: this.width, height: this.height, fluid: this.fluid }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+      } catch {}
+    }
+
+    private restoreViewport() {
+      try {
+        const stored = JSON.parse(
+          localStorage.getItem(STORAGE_KEY) || 'null'
+        ) as StoredViewport | null
+        if (stored?.fluid) {
+          this.height = this.clamp(stored.height, 320, 1400, this.height)
+          this.applyFluidSize()
+          return
+        }
+        if (stored) {
+          this.applyFixedSize(stored.width, stored.height)
+          return
+        }
+      } catch {}
+      this.applyFixedSize(this.width, this.height, 'mobile')
+    }
+  }
+
+  if (!customElements.get('responsive-viewport-lab')) {
+    customElements.define('responsive-viewport-lab', ResponsiveViewportLabElement)
+  }
+</script>

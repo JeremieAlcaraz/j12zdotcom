@@ -1,0 +1,33 @@
+---
+import ResponsiveDock from './ResponsiveDock.astro'
+import TwSizeIndicator from './TwSizeIndicator.astro'
+import { RESPONSIVE_PREVIEW_PARAM } from '../lib/responsiveViewport'
+
+const isEmbeddedPreview = Astro.url.searchParams.get(RESPONSIVE_PREVIEW_PARAM) === '1'
+const showTools = import.meta.env.DEV && !isEmbeddedPreview
+---
+
+{
+  showTools && (
+    <dev-responsive-tools>
+      <TwSizeIndicator />
+      <ResponsiveDock />
+    </dev-responsive-tools>
+  )
+}
+
+<script>
+  import { RESPONSIVE_PREVIEW_PARAM } from '../lib/responsiveViewport'
+
+  class DevResponsiveToolsElement extends HTMLElement {
+    connectedCallback() {
+      if (new URL(window.location.href).searchParams.has(RESPONSIVE_PREVIEW_PARAM)) {
+        this.remove()
+      }
+    }
+  }
+
+  if (!customElements.get('dev-responsive-tools')) {
+    customElements.define('dev-responsive-tools', DevResponsiveToolsElement)
+  }
+</script>

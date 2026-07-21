@@ -1,6 +1,7 @@
 ---
 import '@styles/index.css'
 import BlogComponentsAudit from '@features/blog/dev/BlogComponentsAudit'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 
 export const prerender = false
 
@@ -18,6 +19,7 @@ if (!import.meta.env.DEV) {
     <title>Audit composants éditoriaux blog — Dev</title>
   </head>
   <body class="blog-components-audit-page native-cursor">
+    <DevResponsiveTools />
     <BlogComponentsAudit client:only="react" />
   </body>
 </html>

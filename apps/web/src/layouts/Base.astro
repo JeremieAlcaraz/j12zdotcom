@@ -3,7 +3,7 @@ import '@/styles/index.css'
 import Header from '@site/shell/Header.astro'
 import Footer from '@site/shell/Footer.astro'
 import Seo from '@site/seo/Seo.astro'
-import TwSizeIndicator from '@/dev/ui/TwSizeIndicator.astro'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 import { ClientRouter } from 'astro:transitions'
 import FocusModeController from '@site/shell/FocusModeController.astro'
 import LaunchBonusBanner from '@site/shell/LaunchBonusBanner'
@@ -278,7 +278,7 @@ const contentContainerClass =
     <FocusModeController />
     <!-- Layout principal avec Grid Tailwind -->
     <div class="grid min-h-screen grid-rows-[auto_1fr_auto]">
-      {import.meta.env.DEV && <TwSizeIndicator />}
+      <DevResponsiveTools />
       <!-- HEADER fixe -->
       {siteChrome && (
         <header class="app-header-shell site-header-shell fixed top-0 right-0 left-0 z-50 bg-transparent">
