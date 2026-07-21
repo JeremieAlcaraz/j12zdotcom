@@ -112,6 +112,12 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
+    component: 'ArticleRelatedEvents',
+    role: 'Collection adaptative d’événements liés, triée entre prochaines dates et replays récents.',
+    source: './sources/core/article-related-events.tsx',
+    type: 'core',
+  },
+  {
     component: 'ArticleRichText',
     role: 'Wrapper article du contenu Markdown/HTML généré automatiquement, basé sur le système .prose partagé.',
     source: '@/shared/ui/rich-content/RichText.astro',

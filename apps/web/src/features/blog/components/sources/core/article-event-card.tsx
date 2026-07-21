@@ -8,9 +8,12 @@ export type ArticleEventCardAuthorProps = {
   ctaLabel?: string
 }
 
+export type ArticleEventCardVariant = 'featured' | 'compact'
+
 export type ArticleEventCardEvent = {
   id: string
   title: string
+  eventDate: string
   eventDateLabel: string
   location: string
   image: string
@@ -21,6 +24,15 @@ export type ArticleEventCardEvent = {
 
 type ArticleEventCardProps = ArticleEventCardAuthorProps & {
   event: ArticleEventCardEvent
+  variant?: ArticleEventCardVariant
+}
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  )
 }
 
 export default function ArticleEventCard({
@@ -28,6 +40,7 @@ export default function ArticleEventCard({
   event,
   eyebrow,
   ctaLabel,
+  variant = 'featured',
 }: ArticleEventCardProps) {
   if (eventSlug.trim() !== event.id) {
     throw new Error(`[ArticleEventCard] Resolved event does not match slug: ${eventSlug}`)
@@ -35,19 +48,25 @@ export default function ArticleEventCard({
 
   const copy = getArticleEventCardCopy({
     isPast: event.isPast,
-    hasReplay: Boolean(event.replayUrl),
     eyebrow,
     ctaLabel,
   })
+  const ctaHref = event.isPast ? event.replayUrl : `/events/${event.id}`
+  const isExternalCta = Boolean(ctaHref && /^https?:\/\//.test(ctaHref))
 
   return (
-    <aside className="article-event-card not-prose" aria-label={`Événement lié : ${event.title}`}>
-      <a className="article-event-card__link" href={`/events/${event.id}`}>
-        <span className="article-event-card__media" aria-hidden="true">
+    <article
+      className={`article-event-card article-event-card--${variant} not-prose`}
+      aria-label={`Événement lié : ${event.title}`}
+      data-event-state={event.isPast ? 'past' : 'upcoming'}
+    >
+      <div className="article-event-card__surface">
+        <div className="article-event-card__media">
           <img src={event.image} alt="" loading="lazy" decoding="async" />
-        </span>
+          <span className="article-event-card__status">{copy.statusLabel}</span>
+        </div>
 
-        <span className="article-event-card__content">
+        <div className="article-event-card__content">
           <span className="article-event-card__eyebrow">{copy.eyebrow}</span>
           <strong className="article-event-card__title">{event.title}</strong>
 
@@ -71,14 +90,29 @@ export default function ArticleEventCard({
             <span className="article-event-card__description">{event.excerpt}</span>
           )}
 
-          <span className="article-event-card__cta">
-            {copy.ctaLabel}
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </span>
-        </span>
-      </a>
-    </aside>
+          {ctaHref ? (
+            <a
+              className="article-event-card__cta"
+              href={ctaHref}
+              target={isExternalCta ? '_blank' : undefined}
+              rel={isExternalCta ? 'noopener noreferrer' : undefined}
+            >
+              {copy.ctaLabel}
+              <ArrowIcon />
+            </a>
+          ) : (
+            <span
+              className="article-event-card__cta article-event-card__cta--disabled"
+              role="link"
+              aria-disabled="true"
+              title="Aucun replay n’est disponible pour cet événement."
+            >
+              {copy.ctaLabel}
+              <ArrowIcon />
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
   )
 }

@@ -42,7 +42,8 @@
     "guard:j12z-content-dev-mirror": "bash scripts/guard-j12z-content-dev-mirror.sh",
     "dev:j12z-content": "J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 astro dev",
     "test:telegram-events": "bun test src/features/events/lib/telegramEventsChannel.test.mjs src/features/events/ui/TelegramEventsChannelCta.test.mjs src/features/events/telegramEventsWiring.test.mjs",
-    "test:article-event-card": "bun test src/features/blog/components/sources/core/article-event-card.test.mjs"
+    "test:article-event-card": "bun test src/features/blog/components/sources/core/article-event-card.test.mjs",
+    "test:article-related-events": "bun test src/features/blog/components/sources/core/article-related-events.test.mjs"
   },
   "dependencies": {
     "@astrojs/check": "0.9.4",

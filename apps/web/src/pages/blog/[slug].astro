@@ -15,7 +15,13 @@ import { ArticleRichText } from '@/features/blog/components/core-editorial-compo
 import ArticleEventCard, {
   type ArticleEventCardAuthorProps,
 } from '@/features/blog/components/sources/core/article-event-card'
-import { resolveArticleEventCard } from '@/features/blog/components/sources/core/article-event-card-resolver'
+import ArticleRelatedEvents, {
+  type ArticleRelatedEventsAuthorProps,
+} from '@/features/blog/components/sources/core/article-related-events'
+import {
+  resolveArticleEventCard,
+  resolveArticleEventCards,
+} from '@/features/blog/components/sources/core/article-event-card-resolver'
 import FabSpeedDial from '@jeremie/ui/molecules/FabSpeedDial.astro'
 import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
@@ -60,15 +66,16 @@ const outlineHeadings = hasMarkdownTitle
       ...markdownHeadings.filter(heading => heading.depth === 2),
     ]
 const eventEntries = await getCollection('events')
+const canRenderEvent = (eventEntry: (typeof eventEntries)[number]) => isPublicContent({
+  editorialStatus: eventEntry.data.editorialStatus,
+  lifecycleStatus: eventEntry.data.lifecycleStatus,
+})
 
 function ArticleEventCardForArticle(props: ArticleEventCardAuthorProps) {
   const event = resolveArticleEventCard({
     eventSlug: props.eventSlug,
     eventEntries,
-    canRender: eventEntry => isPublicContent({
-      editorialStatus: eventEntry.data.editorialStatus,
-      lifecycleStatus: eventEntry.data.lifecycleStatus,
-    }),
+    canRender: canRenderEvent,
   })
 
   return createElement(ArticleEventCard, {
@@ -78,9 +85,24 @@ function ArticleEventCardForArticle(props: ArticleEventCardAuthorProps) {
   })
 }
 
+function ArticleRelatedEventsForArticle(props: ArticleRelatedEventsAuthorProps) {
+  const events = resolveArticleEventCards({
+    eventSlugs: props.eventSlugs,
+    eventEntries,
+    canRender: canRenderEvent,
+  })
+
+  return createElement(ArticleRelatedEvents, {
+    ...props,
+    eventSlugs: events.map(event => event.id),
+    events,
+  })
+}
+
 const components = {
   ...BlogComponents,
   ArticleEventCard: ArticleEventCardForArticle,
+  ArticleRelatedEvents: ArticleRelatedEventsForArticle,
   Accordion,
   Button,
   Notice,

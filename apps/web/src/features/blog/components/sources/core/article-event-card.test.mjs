@@ -25,6 +25,7 @@ describe('resolveArticleEventCard', () => {
     })).toEqual({
       id: upcomingEvent.id,
       title: 'Productivité douce : planifier',
+      eventDate: '2026-07-30T12:30:00+02:00',
       eventDateLabel: 'Jeu 30 Juil · 12h30',
       location: 'En ligne',
       image: '/covers/events/productivite-douce.svg',
@@ -59,34 +60,29 @@ describe('resolveArticleEventCard', () => {
 
 describe('getArticleEventCardCopy', () => {
   it('uses upcoming-event defaults', () => {
-    expect(getArticleEventCardCopy({ isPast: false, hasReplay: false })).toEqual({
-      eyebrow: 'Atelier lié',
+    expect(getArticleEventCardCopy({ isPast: false })).toEqual({
+      eyebrow: 'Événement lié',
+      statusLabel: 'BIENTÔT',
       ctaLabel: 'Découvrir l’atelier',
     })
   })
 
-  it('uses replay-aware defaults for a past event', () => {
-    expect(getArticleEventCardCopy({ isPast: true, hasReplay: true })).toEqual({
-      eyebrow: 'Replay disponible',
-      ctaLabel: 'Voir l’événement et le replay',
-    })
-  })
-
-  it('does not promise a replay when none exists', () => {
-    expect(getArticleEventCardCopy({ isPast: true, hasReplay: false })).toEqual({
-      eyebrow: 'Événement passé',
-      ctaLabel: 'Revoir l’événement',
+  it('uses completed-event defaults', () => {
+    expect(getArticleEventCardCopy({ isPast: true })).toEqual({
+      eyebrow: 'Événement lié',
+      statusLabel: 'TERMINÉ',
+      ctaLabel: 'Voir le replay',
     })
   })
 
   it('accepts meaningful editorial label overrides', () => {
     expect(getArticleEventCardCopy({
       isPast: false,
-      hasReplay: false,
       eyebrow: ' Pour pratiquer ',
       ctaLabel: ' Réserver ma place ',
     })).toEqual({
       eyebrow: 'Pour pratiquer',
+      statusLabel: 'BIENTÔT',
       ctaLabel: 'Réserver ma place',
     })
   })
@@ -94,11 +90,11 @@ describe('getArticleEventCardCopy', () => {
   it('ignores blank label overrides', () => {
     expect(getArticleEventCardCopy({
       isPast: false,
-      hasReplay: false,
       eyebrow: '   ',
       ctaLabel: '',
     })).toEqual({
-      eyebrow: 'Atelier lié',
+      eyebrow: 'Événement lié',
+      statusLabel: 'BIENTÔT',
       ctaLabel: 'Découvrir l’atelier',
     })
   })
