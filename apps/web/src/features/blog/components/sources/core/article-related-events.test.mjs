@@ -143,18 +143,24 @@ describe('ArticleRelatedEvents adaptive layout', () => {
     expect(html).toContain('article-event-card--featured')
   })
 
-  it('uses balanced compact grids for two and three events', () => {
-    expect(render([upcomingNear, pastRecent])).toContain('article-related-events__track--count-2')
+  it('uses container-adaptive compact layouts for two and three events', () => {
+    const two = render([upcomingNear, pastRecent])
+    expect(two).toContain('article-related-events__track--count-2')
+    expect(two).toContain('data-related-events-navigation')
+
     const three = render([upcomingNear, upcomingFar, pastRecent])
     expect(three).toContain('article-related-events__track--count-3')
     expect(three.match(/article-event-card--compact/g)).toHaveLength(3)
+    expect(three).toContain('aria-label="Événement suivant"')
   })
 
-  it('uses an accessible scroll track beyond three events', () => {
+  it('uses an accessible controlled scroll track beyond three events', () => {
     const html = render([upcomingNear, upcomingFar, pastRecent, pastOld])
     expect(html).toContain('article-related-events__track--scroll')
     expect(html).toContain('tabindex="0"')
-    expect(html).toContain('liste défilante')
-    expect(html).toContain('Fais défiler horizontalement')
+    expect(html).toContain('liste adaptative')
+    expect(html).toContain('Utilise les flèches ou fais défiler horizontalement')
+    expect(html).toContain('data-related-events-current')
+    expect(html).toContain('aria-controls=')
   })
 })

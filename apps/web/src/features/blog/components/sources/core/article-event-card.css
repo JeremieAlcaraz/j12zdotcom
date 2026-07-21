@@ -197,9 +197,10 @@ body.blog-page .prose .article-event-card--featured .article-event-card__surface
 
 .article-event-card--compact .article-event-card__content {
   display: flex;
+  min-height: 0;
   flex-direction: column;
   align-items: flex-start;
-  padding: 0.9rem;
+  padding: 1rem;
 }
 
 .article-event-card--compact .article-event-card__eyebrow {
@@ -207,13 +208,18 @@ body.blog-page .prose .article-event-card--featured .article-event-card__surface
 }
 
 .article-event-card--compact .article-event-card__title {
-  font-size: clamp(1.02rem, 2.2vw, 1.25rem);
+  display: -webkit-box;
+  min-height: 2.36em;
+  overflow: hidden;
+  font-size: clamp(1.05rem, 3.4cqw, 1.22rem);
   line-height: 1.18;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .article-event-card--compact .article-event-card__meta {
-  flex-direction: column;
-  gap: 0.35rem;
+  flex-direction: row;
+  gap: 0.4rem 0.75rem;
   margin-top: 0.75rem;
   font-size: 0.76rem;
 }
@@ -222,6 +228,7 @@ body.blog-page .prose .article-event-card--featured .article-event-card__surface
   display: -webkit-box;
   overflow: hidden;
   margin-top: 0.7rem;
+  margin-bottom: 0.9rem;
   font-size: 0.78rem;
   line-height: 1.4;
   -webkit-box-orient: vertical;
@@ -230,9 +237,11 @@ body.blog-page .prose .article-event-card--featured .article-event-card__surface
 
 .article-event-card--compact .article-event-card__cta {
   width: 100%;
+  min-height: 2.75rem;
   margin-top: auto;
   padding: 0.62rem 0.75rem;
   font-size: 0.74rem;
+  white-space: nowrap;
 }
 
 .article-event-card--compact .article-event-card__status {

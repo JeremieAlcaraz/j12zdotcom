@@ -113,7 +113,7 @@ export const editorialComponentsRegistry = [
   },
   {
     component: 'ArticleRelatedEvents',
-    role: 'Collection adaptative d’événements liés, triée entre prochaines dates et replays récents.',
+    role: 'Collection adaptative d’événements liés avec grille contextuelle, rail natif contrôlé et aperçu de la carte suivante.',
     source: './sources/core/article-related-events.tsx',
     type: 'core',
   },
