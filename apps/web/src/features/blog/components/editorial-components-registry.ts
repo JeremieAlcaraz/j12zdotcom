@@ -106,6 +106,12 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
+    component: 'ArticleEventCard',
+    role: 'Carte d’événement lié résolue depuis le slug canonique, sans dupliquer ses données dans l’article.',
+    source: './sources/core/article-event-card.tsx',
+    type: 'core',
+  },
+  {
     component: 'ArticleRichText',
     role: 'Wrapper article du contenu Markdown/HTML généré automatiquement, basé sur le système .prose partagé.',
     source: '@/shared/ui/rich-content/RichText.astro',
