@@ -5,14 +5,15 @@ const showIndicator = import.meta.env.DEV
 {
   showIndicator && (
     <tw-size-indicator
-      class="border-base-300 bg-base-100 text-base-content fixed left-2 top-2 z-[1000] inline-flex min-h-7 items-center overflow-hidden rounded-full border font-mono text-[11px] font-bold shadow-md print:hidden"
+      class="border-base-300 bg-base-200/60 text-base-content flex items-center overflow-hidden rounded-lg border font-mono text-[10px] font-bold"
+      style="min-height: 32px;"
       aria-live="polite"
       aria-atomic="true"
       title="Breakpoint Tailwind et dimensions du viewport"
     >
       <span
         data-tw-breakpoint
-        class="bg-primary text-primary-content min-w-9 px-2 py-1 text-center uppercase"
+        class="bg-primary/10 text-primary min-w-9 self-stretch px-2 py-2 text-center uppercase"
       >
         all
       </span>
