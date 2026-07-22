@@ -29,6 +29,30 @@ const showTools = import.meta.env.DEV && !isEmbeddedPreview
           </p>
           <TwSizeIndicator />
           <ResponsiveDock />
+          <a
+            data-dev-tools-action
+            href="/dev"
+            target="_blank"
+            rel="noreferrer"
+            class="border-base-300 bg-base-100 text-base-content hover:border-primary hover:text-primary focus-visible:outline-primary flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2"
+            style="min-height: 32px;"
+            aria-label="Ouvrir le hub des outils de développement"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="size-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="4" y="4" width="6" height="6" rx="1" />
+              <rect x="14" y="4" width="6" height="6" rx="1" />
+              <rect x="4" y="14" width="6" height="6" rx="1" />
+              <rect x="14" y="14" width="6" height="6" rx="1" />
+            </svg>
+            <span>Ouvrir le hub dev</span>
+          </a>
         </div>
       </details>
     </dev-responsive-tools>
@@ -56,7 +80,7 @@ const showTools = import.meta.env.DEV && !isEmbeddedPreview
     private closeAfterAction = (event: Event) => {
       if (
         event.target instanceof Element &&
-        event.target.closest('[data-responsive-dock-link]') &&
+        event.target.closest('[data-responsive-dock-link], [data-dev-tools-action]') &&
         this.menu
       ) {
         this.menu.open = false
