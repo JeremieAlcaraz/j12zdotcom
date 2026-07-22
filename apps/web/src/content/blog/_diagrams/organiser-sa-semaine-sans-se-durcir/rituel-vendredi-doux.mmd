@@ -1,0 +1,20 @@
+%%{init: {"flowchart": {"rankSpacing": 18, "nodeSpacing": 18}}}%%
+flowchart TD
+  Observer["1. Observer — repérer le poids réel"]
+  Choisir["2. Choisir — nommer ce qui doit avancer"]
+  Alleger["3. Alléger — reporter, réduire ou simplifier"]
+  Proteger["4. Protéger — garder un blanc vraiment blanc"]
+  Ajuster["5. Ajuster — composer avec ton énergie réelle"]
+
+  Observer --> Choisir
+  Choisir --> Alleger
+  Alleger --> Proteger
+  Proteger --> Ajuster
+
+  classDef souffle fill:#EEF8F5,stroke:#A9D8CC,color:#3F352F
+  classDef cap fill:#FFF5F1,stroke:#F2A1A8,color:#3F352F
+  classDef marge fill:#FBF1E6,stroke:#E8D9C8,color:#3F352F
+
+  class Observer,Proteger souffle
+  class Choisir,Ajuster cap
+  class Alleger marge
