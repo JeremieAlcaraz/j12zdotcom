@@ -17,6 +17,10 @@ import matter from 'gray-matter'
 
 import { editorialComponentsRegistry } from '../src/features/blog/components/editorial-components-registry.ts'
 import { publishDirectoryAtomically } from './atomic-directory-publication.ts'
+import {
+  assertSafeContentReleaseFrontmatter,
+  contentReleaseSafetyPlugin,
+} from './content-release-safety.ts'
 
 // @mdx-js/mdx is an explicit dependency of the pinned @astrojs/mdx integration.
 // Resolve it from that integration so this builder reuses the existing Web
@@ -27,8 +31,9 @@ const requireFromAstroMdx = createRequire(ASTRO_MDX_PACKAGE_JSON)
 const mdxModulePath = requireFromAstroMdx.resolve('@mdx-js/mdx')
 const { compileSync } = await import(pathToFileURL(mdxModulePath).href)
 
-export const CONTENT_RELEASE_SCHEMA_VERSION = '1.0.0'
+export const CONTENT_RELEASE_SCHEMA_VERSION = '1.1.0'
 export const CONTENT_RENDERER_CONTRACT_VERSION = '1.0.0'
+export const CONTENT_RELEASE_SECURITY_POLICY_VERSION = '1.0.0'
 
 const COMMIT_RE = /^[0-9a-f]{40}$/
 const ARTICLE_EXTENSION_RE = /\.mdx?$/
@@ -39,6 +44,7 @@ const ALLOWED_IMPORTS = new Set([
 ])
 const RENDERER_CONTRACT_PATHS = [
   'astro.config.ts',
+  'scripts/content-release-safety.ts',
   'src/content/collections/articles.ts',
   'src/features/blog/components/article-mdx-components.ts',
   'src/features/blog/components/core-editorial-components.ts',
@@ -77,6 +83,9 @@ export type ContentReleaseManifest = {
     contractVersion: string
     contractSha256: string
     contractPaths: string[]
+  }
+  security: {
+    policyVersion: string
   }
   payload: {
     mirrorMode: 'prod'
@@ -232,6 +241,7 @@ function compileArticle(
   if (!parsed.data.title || typeof parsed.data.title !== 'string') fail(`${relSource} is missing a title`)
   if (!parsed.data.sourcePath || typeof parsed.data.sourcePath !== 'string') fail(`${relSource} is missing sourcePath provenance`)
 
+  assertSafeContentReleaseFrontmatter(parsed.data, relSource)
   assertAllowedImports(parsed.content, relSource)
   assertAllowedComponents(parsed.content, relSource, allowed)
 
@@ -247,6 +257,7 @@ function compileArticle(
       format: 'mdx',
       jsx: false,
       outputFormat: 'function-body',
+      remarkPlugins: [contentReleaseSafetyPlugin({ path: relSource })],
     })
     compiled = String(result.value).replaceAll('\r\n', '\n').trimEnd() + '\n'
   } catch (error) {
@@ -306,6 +317,7 @@ export function buildContentRelease(options: BuildContentReleaseOptions): Conten
       sourceCommit: options.sourceCommit,
       rendererCommit: options.rendererCommit,
       rendererContractSha256: contract.hash,
+      securityPolicyVersion: CONTENT_RELEASE_SECURITY_POLICY_VERSION,
       payloadFiles,
       articles,
     }
@@ -326,6 +338,9 @@ export function buildContentRelease(options: BuildContentReleaseOptions): Conten
         contractVersion: CONTENT_RENDERER_CONTRACT_VERSION,
         contractSha256: contract.hash,
         contractPaths: contract.paths,
+      },
+      security: {
+        policyVersion: CONTENT_RELEASE_SECURITY_POLICY_VERSION,
       },
       payload: {
         mirrorMode: 'prod',

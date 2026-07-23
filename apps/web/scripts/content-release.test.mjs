@@ -20,6 +20,7 @@ const SOURCE_COMMIT = 'a'.repeat(40)
 const RENDERER_COMMIT = 'b'.repeat(40)
 const CONTRACT_PATHS = [
   'astro.config.ts',
+  'scripts/content-release-safety.ts',
   'src/content/collections/articles.ts',
   'src/features/blog/components/article-mdx-components.ts',
   'src/features/blog/components/core-editorial-components.ts',
@@ -100,6 +101,8 @@ describe('buildContentRelease', () => {
     expect(first.payload.articles[0].slug).toBe('article-test')
     expect(first.source.commit).toBe(SOURCE_COMMIT)
     expect(first.renderer.commit).toBe(RENDERER_COMMIT)
+    expect(first.schemaVersion).toBe('1.1.0')
+    expect(first.security.policyVersion).toBe('1.0.0')
     expect(readFileSync(join(fixture.root, 'release-a', 'manifest.json'), 'utf8'))
       .toBe(readFileSync(join(fixture.root, 'release-b', 'manifest.json'), 'utf8'))
     const compiled = readFileSync(join(fixture.root, 'release-a', 'compiled', 'articles', 'article-test.mjs'), 'utf8')
