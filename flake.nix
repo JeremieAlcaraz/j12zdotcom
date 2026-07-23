@@ -348,6 +348,44 @@
           };
         };
 
+        # Builder immuable des releases de contenu. Il compile le miroir MDX
+        # public avec le contrat du renderer courant, sans construire le site ni
+        # le toplevel Mimosa. L'activation atomique reste du ressort d'infra.
+        contentReleaseBuilder = pkgs.stdenv.mkDerivation {
+          pname = "j12zdotcom-content-release-builder";
+          version = "1.0.0";
+          src = siteSrc;
+
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+
+          installPhase = ''
+            set -ex
+            mkdir -p "$out/bin" "$out/apps"
+            cp package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json "$out/"
+            cp -r apps/web "$out/apps/web"
+            ln -s ${webRuntimeDeps}/node_modules "$out/node_modules"
+            mkdir -p "$out/apps/web/node_modules"
+            cp -R -P ${webRuntimeDeps}/apps/web/node_modules/. "$out/apps/web/node_modules/"
+
+            makeWrapper ${nodejs}/bin/node "$out/bin/build-j12z-content-release" \
+              --chdir "$out" \
+              --add-flags "--experimental-strip-types" \
+              --add-flags "apps/web/scripts/build-j12z-content-release.ts"
+
+            test -e "$out/apps/web/scripts/build-j12z-content-release.ts"
+            test -e "$out/apps/web/scripts/content-release.ts"
+            test -e "$out/apps/web/node_modules/@astrojs/mdx"
+            test -e "$out/apps/web/node_modules/gray-matter"
+          '';
+
+          meta = with pkgs.lib; {
+            description = "Versioned MDX content release artifact builder";
+            homepage = "https://jeremiealcaraz.com";
+            license = licenses.mit;
+            platforms = platforms.linux ++ platforms.darwin;
+          };
+        };
+
         # Installation PNPM de Core, isolée des sources applicatives. Les liens
         # workspace sont copiés ensuite dans `coreRuntime`, où ils se résolvent
         # vers les sources complètes grâce à la même arborescence apps/packages.
@@ -464,6 +502,7 @@
           core-deps-store = pnpmDepsCore;
           core-runtime = coreRuntime;
           content-sync = contentSyncRuntime;
+          content-release-builder = contentReleaseBuilder;
           deps = pnpmDepsWeb;   # compat: alias du store web historique
         };
 

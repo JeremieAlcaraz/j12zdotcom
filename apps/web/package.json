@@ -41,6 +41,8 @@
     "check:j12z-content-sync:dev": "pnpm run sync:j12z-content:dev && J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 astro check",
     "guard:j12z-content-dev-mirror": "bash scripts/guard-j12z-content-dev-mirror.sh",
     "test:j12z-content-sync": "bun test scripts/atomic-directory-publication.test.mjs",
+    "build:j12z-content-release": "node --experimental-strip-types scripts/build-j12z-content-release.ts",
+    "test:j12z-content-release": "bun test scripts/content-release.test.mjs",
     "dev:j12z-content": "J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 astro dev",
     "test:telegram-events": "bun test src/features/events/lib/telegramEventsChannel.test.mjs src/features/events/ui/TelegramEventsChannelCta.test.mjs src/features/events/telegramEventsWiring.test.mjs",
     "test:article-event-card": "bun test src/features/blog/components/sources/core/article-event-card.test.mjs",
