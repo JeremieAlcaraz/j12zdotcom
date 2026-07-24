@@ -4,16 +4,17 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
-  mkdtempSync,
   readFileSync,
   readdirSync,
+  readlinkSync,
+  realpathSync,
   rmSync,
   statSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, extname, join, normalize, relative, resolve, sep } from 'node:path'
+import { basename, dirname, extname, join, normalize, relative, resolve, sep } from 'node:path'
 
 import matter from 'gray-matter'
 
@@ -322,6 +323,106 @@ function validateSourceRelease(
   return { manifest, articles: articles.sort((a, b) => a.slug.localeCompare(b.slug)) }
 }
 
+function copyPreservingLinks(source: string, target: string): void {
+  cpSync(source, target, {
+    recursive: true,
+    dereference: false,
+    verbatimSymlinks: true,
+    filter: (entry) => !['.astro', '.cache', '.git', '.vite', 'dist', 'node_modules'].includes(basename(entry)),
+  })
+}
+
+function pnpmEntriesWithAstroComponents(pnpmDir: string): Set<string> {
+  const entries = new Set<string>()
+
+  function walk(current: string, pnpmEntry: string): void {
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      if (entry.isSymbolicLink()) continue
+      const fullPath = join(current, entry.name)
+      if (entry.isFile()) {
+        if (entry.name.endsWith('.astro')) entries.add(pnpmEntry)
+      } else if (entry.isDirectory()) {
+        walk(fullPath, pnpmEntry)
+      }
+    }
+  }
+
+  for (const entry of readdirSync(pnpmDir, { withFileTypes: true })) {
+    if (entry.isDirectory()) walk(join(pnpmDir, entry.name), entry.name)
+  }
+  return entries
+}
+
+function materializeDependencyFarm(rendererRoot: string, workspaceRoot: string): void {
+  const sourceRootModules = realpathSync(join(rendererRoot, 'node_modules'))
+  const targetRootModules = join(workspaceRoot, 'node_modules')
+  const sourcePnpmDir = join(sourceRootModules, '.pnpm')
+  const targetPnpmDir = join(targetRootModules, '.pnpm')
+  if (!existsSync(sourcePnpmDir)) fail(`renderer PNPM closure is missing: ${sourcePnpmDir}`)
+  mkdirSync(targetPnpmDir, { recursive: true })
+
+  for (const entry of readdirSync(sourceRootModules, { withFileTypes: true })) {
+    if (entry.name === '.pnpm') continue
+    const source = join(sourceRootModules, entry.name)
+    const target = join(targetRootModules, entry.name)
+    cpSync(source, target, { recursive: true, dereference: false, verbatimSymlinks: true })
+  }
+
+  const localAstroEntries = pnpmEntriesWithAstroComponents(sourcePnpmDir)
+  for (const entry of readdirSync(sourcePnpmDir, { withFileTypes: true })) {
+    const source = join(sourcePnpmDir, entry.name)
+    const target = join(targetPnpmDir, entry.name)
+    if (entry.isDirectory()) {
+      if (localAstroEntries.has(entry.name)) {
+        cpSync(source, target, { recursive: true, dereference: false, verbatimSymlinks: true })
+      } else {
+        symlinkSync(source, target, 'dir')
+      }
+    } else if (entry.isSymbolicLink()) {
+      symlinkSync(readlinkSync(source), target)
+    } else if (entry.isFile()) {
+      cpSync(source, target)
+    }
+  }
+
+  const sourceWebModules = join(rendererRoot, 'apps', 'web', 'node_modules')
+  const targetWebModules = join(workspaceRoot, 'apps', 'web', 'node_modules')
+  if (!existsSync(sourceWebModules)) fail(`renderer web dependency closure is missing: ${sourceWebModules}`)
+  cpSync(sourceWebModules, targetWebModules, {
+    recursive: true,
+    dereference: false,
+    verbatimSymlinks: true,
+    filter: (entry) => !['.cache', '.vite'].includes(basename(entry)),
+  })
+
+  for (const parent of ['apps', 'packages']) {
+    const sourceParent = join(rendererRoot, parent)
+    const targetParent = join(workspaceRoot, parent)
+    if (!existsSync(sourceParent) || !existsSync(targetParent)) continue
+    for (const entry of readdirSync(sourceParent, { withFileTypes: true })) {
+      if (!entry.isDirectory() || (parent === 'apps' && entry.name === 'web')) continue
+      const sourceModules = join(sourceParent, entry.name, 'node_modules')
+      const targetModules = join(targetParent, entry.name, 'node_modules')
+      if (existsSync(sourceModules) && existsSync(dirname(targetModules)) && !existsSync(targetModules)) {
+        symlinkSync(realpathSync(sourceModules), targetModules, 'dir')
+      }
+    }
+  }
+}
+
+function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: string): string {
+  for (const name of ['.npmrc', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json', 'tsconfig.build.json']) {
+    const source = join(rendererRoot, name)
+    if (existsSync(source)) cpSync(source, join(workspaceRoot, name), { dereference: false })
+  }
+  for (const directory of ['apps', 'packages', 'patches']) {
+    const source = join(rendererRoot, directory)
+    if (existsSync(source)) copyPreservingLinks(source, join(workspaceRoot, directory))
+  }
+  materializeDependencyFarm(rendererRoot, workspaceRoot)
+  return join(workspaceRoot, 'apps', 'web')
+}
+
 function routeUrl(path: string): string {
   if (path.endsWith('/index.html')) return `/${path.slice(0, -'index.html'.length)}`
   if (path === 'blog/index.html' || path === 'categories/index.html') return `/${path.slice(0, -'index.html'.length)}`
@@ -607,30 +708,35 @@ export function renderStaticContentRelease(options: RenderStaticContentReleaseOp
   const sourceReleaseDir = resolve(options.sourceReleaseDir)
   const workspaceParent = resolve(options.workspaceParent ?? tmpdir())
   mkdirSync(workspaceParent, { recursive: true })
-  const workspaceRoot = mkdtempSync(join(workspaceParent, 'j12z-static-render-'))
-  const buildDir = join(workspaceRoot, 'build')
+  // Astro hashes source paths into scoped CSS and client asset identities. Use
+  // one stable path per immutable input pair instead of a random temp name.
+  const source = validateSourceRelease(sourceReleaseDir, rendererRoot, options.rendererCommit)
+  const workspaceKey = sha256(`${source.manifest.releaseId}\0${options.rendererCommit}`).slice(0, 24)
+  const workspaceBase = join(workspaceParent, 'j12z-static-renderer')
+  const workspaceRoot = join(workspaceBase, workspaceKey)
+  const workspaceLock = `${workspaceRoot}.lock`
+  mkdirSync(workspaceBase, { recursive: true })
+  try {
+    mkdirSync(workspaceLock, { recursive: false })
+  } catch {
+    fail(`renderer workspace is already in use: ${workspaceRoot}`)
+  }
+  rmSync(workspaceRoot, { recursive: true, force: true })
+  mkdirSync(workspaceRoot, { recursive: true })
   const cacheDir = join(workspaceRoot, 'cache')
-  const rendererWebRoot = join(rendererRoot, 'apps', 'web')
 
   try {
-    // The Nix package is the isolated, immutable renderer workspace at one
-    // commit. Only build output/cache and the validated external payload live
-    // in writable scratch space; renderer sources are never modified or copied.
-    validateSourceRelease(sourceReleaseDir, rendererRoot, options.rendererCommit)
-    if (!existsSync(join(rendererWebRoot, 'node_modules', 'astro'))) {
-      fail(`renderer Astro dependency closure is missing: ${join(rendererWebRoot, 'node_modules', 'astro')}`)
-    }
-    // Astro executes generated prerender entrypoints from the scratch outDir.
-    // Give those ESM modules the same app-scoped dependency closure without
-    // copying it or writing into the immutable renderer package.
-    symlinkSync(join(rendererWebRoot, 'node_modules'), join(workspaceRoot, 'node_modules'), 'dir')
+    // The dependency farm copies only packages containing .astro files; the
+    // rest of the warm PNPM closure remains immutable and symlinked.
+    const rendererWebRoot = materializeRendererWorkspace(rendererRoot, workspaceRoot)
+    const buildDir = join(rendererWebRoot, '.j12z-static-build')
 
     execFileSync(options.pnpmBinary ?? 'pnpm', [
       '--dir', rendererWebRoot,
       'exec', 'astro', 'build',
       '--outDir', buildDir,
     ], {
-      cwd: rendererRoot,
+      cwd: workspaceRoot,
       env: {
         ...process.env,
         CI: 'true',
@@ -656,5 +762,6 @@ export function renderStaticContentRelease(options: RenderStaticContentReleaseOp
     } else {
       rmSync(workspaceRoot, { recursive: true, force: true })
     }
+    rmSync(workspaceLock, { recursive: true, force: true })
   }
 }
