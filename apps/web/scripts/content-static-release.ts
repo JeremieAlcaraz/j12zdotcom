@@ -418,6 +418,12 @@ function makeDirectoriesWritable(root: string): void {
   }
 }
 
+function removeRendererWorkspace(root: string): void {
+  if (!existsSync(root)) return
+  makeDirectoriesWritable(root)
+  rmSync(root, { recursive: true, force: true })
+}
+
 function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: string): string {
   for (const name of ['.npmrc', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json', 'tsconfig.build.json']) {
     const source = join(rendererRoot, name)
@@ -427,9 +433,10 @@ function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: strin
     const source = join(rendererRoot, directory)
     if (existsSync(source)) copyPreservingLinks(source, join(workspaceRoot, directory))
   }
+  // Nix store sources are read-only. Make their copied directory structure
+  // writable before adding dependency links or Astro metadata/build output.
+  makeDirectoriesWritable(workspaceRoot)
   materializeDependencyFarm(rendererRoot, workspaceRoot)
-  // Nix store sources are read-only. The copied directories must accept Astro
-  // metadata/build output and remain removable during atomic cleanup.
   makeDirectoriesWritable(workspaceRoot)
   return join(workspaceRoot, 'apps', 'web')
 }
@@ -732,7 +739,7 @@ export function renderStaticContentRelease(options: RenderStaticContentReleaseOp
   } catch {
     fail(`renderer workspace is already in use: ${workspaceRoot}`)
   }
-  rmSync(workspaceRoot, { recursive: true, force: true })
+  removeRendererWorkspace(workspaceRoot)
   mkdirSync(workspaceRoot, { recursive: true })
   const cacheDir = join(workspaceRoot, 'cache')
 
@@ -771,7 +778,7 @@ export function renderStaticContentRelease(options: RenderStaticContentReleaseOp
     if (options.keepWorkspace) {
       console.error(`[content-static-release] kept renderer workspace: ${workspaceRoot}`)
     } else {
-      rmSync(workspaceRoot, { recursive: true, force: true })
+      removeRendererWorkspace(workspaceRoot)
     }
     rmSync(workspaceLock, { recursive: true, force: true })
   }
