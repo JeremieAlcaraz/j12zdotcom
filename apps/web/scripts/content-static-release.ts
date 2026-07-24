@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
+  chmodSync,
   cpSync,
   existsSync,
   mkdirSync,
@@ -410,6 +411,13 @@ function materializeDependencyFarm(rendererRoot: string, workspaceRoot: string):
   }
 }
 
+function makeDirectoriesWritable(root: string): void {
+  chmodSync(root, 0o755)
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (entry.isDirectory()) makeDirectoriesWritable(join(root, entry.name))
+  }
+}
+
 function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: string): string {
   for (const name of ['.npmrc', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json', 'tsconfig.build.json']) {
     const source = join(rendererRoot, name)
@@ -420,6 +428,9 @@ function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: strin
     if (existsSync(source)) copyPreservingLinks(source, join(workspaceRoot, directory))
   }
   materializeDependencyFarm(rendererRoot, workspaceRoot)
+  // Nix store sources are read-only. The copied directories must accept Astro
+  // metadata/build output and remain removable during atomic cleanup.
+  makeDirectoriesWritable(workspaceRoot)
   return join(workspaceRoot, 'apps', 'web')
 }
 
