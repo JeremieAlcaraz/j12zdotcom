@@ -18,6 +18,7 @@ const CONTRACT_PATHS = [
   'astro.config.ts',
   'scripts/content-release-safety.ts',
   'src/content/collections/articles.ts',
+  'src/content/j12z-content-mirror.ts',
   'src/features/blog/components/article-mdx-components.ts',
   'src/features/blog/components/core-editorial-components.ts',
   'src/features/blog/components/editorial-components-registry.ts',

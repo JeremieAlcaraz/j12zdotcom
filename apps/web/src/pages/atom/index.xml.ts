@@ -63,7 +63,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   // Trier toutes les entrées par date (du plus récent au plus ancien)
   const sortedEntries = allEntries.sort(
-    (a, b) => new Date(b.published).getTime() - new Date(a.published).getTime()
+    (a, b) => new Date(b.published).getTime() - new Date(a.published).getTime() || a.id.localeCompare(b.id)
   )
 
   // Générer le flux Atom

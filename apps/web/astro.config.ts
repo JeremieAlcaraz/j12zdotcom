@@ -13,9 +13,12 @@ import remarkDirective from 'remark-directive'
 import remarkHighlight from './src/features/blog/rss/remarkHighlight.ts'
 import node from '@astrojs/node'
 
+const contentRenderCacheRoot = process.env.J12Z_CONTENT_RENDER_CACHE_ROOT
+
 export default defineConfig({
   // Configuration Astro - Site statique
   site: 'https://jeremiealcaraz.com',
+  ...(contentRenderCacheRoot ? { cacheDir: `${contentRenderCacheRoot}/astro` } : {}),
 
   // Redirections pour les URLs communes de flux RSS/Atom + aliases canoniques
   redirects: {
@@ -65,6 +68,7 @@ export default defineConfig({
 
   // 2) Vite
   vite: {
+    ...(contentRenderCacheRoot ? { cacheDir: `${contentRenderCacheRoot}/vite` } : {}),
     resolve: {
       // Prevent invalid hook calls caused by multiple React instances in monorepo dev.
       dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],

@@ -1,3 +1,5 @@
+import { isAbsolute, join, resolve } from 'node:path'
+
 const SUPPORTED_J12Z_CONTENT_MIRRORS = ['prod', 'dev'] as const
 
 export type J12zContentMirror = (typeof SUPPORTED_J12Z_CONTENT_MIRRORS)[number]
@@ -25,5 +27,19 @@ function resolveJ12zContentMirror(): J12zContentMirror {
 export const j12zContentMirror = resolveJ12zContentMirror()
 
 export function j12zContentCollectionBase(collection: 'articles' | 'events' | 'offers' | 'pages'): string {
+  const releasePayload = process.env.J12Z_CONTENT_RELEASE_PAYLOAD
+  if (releasePayload) {
+    if (process.env.J12Z_CONTENT_STATIC_RENDER !== '1') {
+      throw new Error('Refusing J12Z_CONTENT_RELEASE_PAYLOAD outside the explicit static release renderer.')
+    }
+    if (j12zContentMirror !== 'prod') {
+      throw new Error('Static content releases may only replace the production mirror.')
+    }
+    if (!isAbsolute(releasePayload)) {
+      throw new Error('J12Z_CONTENT_RELEASE_PAYLOAD must be an absolute path.')
+    }
+    return join(resolve(releasePayload), collection)
+  }
+
   return `src/content/generated/j12z-content/${j12zContentMirror}/${collection}`
 }

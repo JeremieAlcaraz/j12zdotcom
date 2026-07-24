@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   // Trier par date (du plus récent au plus ancien)
   const sortedPosts = posts.sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime() || a.id.localeCompare(b.id)
   )
 
   const siteUrl = site?.href || 'https://jeremiealcaraz.com/'

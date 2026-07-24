@@ -23,7 +23,7 @@ export interface AtomEntry {
 export function generateAtomFeed(config: AtomFeedConfig, entries: AtomEntry[]): string {
   const updated = entries[0]?.updated
     ? new Date(entries[0].updated).toISOString()
-    : new Date().toISOString()
+    : new Date(0).toISOString()
 
   const entriesXml = entries
     .map(entry => {

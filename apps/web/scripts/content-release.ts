@@ -32,7 +32,7 @@ const mdxModulePath = requireFromAstroMdx.resolve('@mdx-js/mdx')
 const { compileSync } = await import(pathToFileURL(mdxModulePath).href)
 
 export const CONTENT_RELEASE_SCHEMA_VERSION = '1.1.0'
-export const CONTENT_RENDERER_CONTRACT_VERSION = '1.0.0'
+export const CONTENT_RENDERER_CONTRACT_VERSION = '1.1.0'
 export const CONTENT_RELEASE_SECURITY_POLICY_VERSION = '1.0.0'
 
 const COMMIT_RE = /^[0-9a-f]{40}$/
@@ -46,6 +46,7 @@ const RENDERER_CONTRACT_PATHS = [
   'astro.config.ts',
   'scripts/content-release-safety.ts',
   'src/content/collections/articles.ts',
+  'src/content/j12z-content-mirror.ts',
   'src/features/blog/components/article-mdx-components.ts',
   'src/features/blog/components/core-editorial-components.ts',
   'src/features/blog/components/editorial-components-registry.ts',

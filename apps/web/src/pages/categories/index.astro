@@ -7,7 +7,7 @@ const blogEntries = await getCollection('articles', ({ data }) =>
   isPublicContent({ editorialStatus: data.editorialStatus })
 )
 const allCategories = blogEntries.flatMap(entry => entry.data.themes)
-const categories = [...new Set(allCategories)]
+const categories = [...new Set(allCategories)].sort((a, b) => a.localeCompare(b))
 ---
 
 <BaseLayout title="Categories" noindex={true}>

@@ -19,10 +19,10 @@ export async function getStaticPaths() {
 }
 
 const { category } = Astro.params
-const blogEntries = await getCollection('articles', ({ data }) =>
+const blogEntries = (await getCollection('articles', ({ data }) =>
   data.themes.includes(category! as any)
   && isPublicContent({ editorialStatus: data.editorialStatus })
-)
+)).sort((a, b) => a.id.localeCompare(b.id))
 
 const items = blogEntries.map((post) => {
   const imageValue = post?.data?.image

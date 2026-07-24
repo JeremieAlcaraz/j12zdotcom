@@ -1,0 +1,660 @@
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, extname, join, normalize, relative, resolve, sep } from 'node:path'
+
+import matter from 'gray-matter'
+
+import { publishDirectoryAtomically } from './atomic-directory-publication.ts'
+import {
+  CONTENT_RELEASE_SCHEMA_VERSION,
+  CONTENT_RELEASE_SECURITY_POLICY_VERSION,
+  CONTENT_RENDERER_CONTRACT_VERSION,
+  type ContentReleaseFile,
+  type ContentReleaseManifest,
+} from './content-release.ts'
+
+export const STATIC_CONTENT_RELEASE_SCHEMA_VERSION = '1.0.0'
+export const STATIC_CONTENT_ROUTE_MANIFEST_SCHEMA_VERSION = '1.0.0'
+export const STATIC_CONTENT_RENDERER_CONTRACT_VERSION = '1.0.0'
+
+const COMMIT_RE = /^[0-9a-f]{40}$/
+const TEXT_ASSET_EXTENSIONS = new Set(['.css', '.html', '.js', '.json', '.mjs', '.svg', '.xml'])
+export const STATIC_RENDERER_CONTRACT_PATHS = [
+  'apps/web/astro.config.ts',
+  'apps/web/src/content/config.ts',
+  'apps/web/src/content/collections/articles.ts',
+  'apps/web/src/content/j12z-content-mirror.ts',
+  'apps/web/src/content/normalize.ts',
+  'apps/web/src/content/visibility.ts',
+  'apps/web/src/features/blog/components/article-mdx-components.ts',
+  'apps/web/src/features/blog/components/core-editorial-components.ts',
+  'apps/web/src/features/blog/components/editorial-components-registry.ts',
+  'apps/web/src/features/blog/rss/atomFeed.ts',
+  'apps/web/src/lib/content.ts',
+  'apps/web/src/pages/atom/article.ts',
+  'apps/web/src/pages/atom/index.xml.ts',
+  'apps/web/src/pages/blog/[slug].astro',
+  'apps/web/src/pages/blog/index.astro',
+  'apps/web/src/pages/categories/[category].astro',
+  'apps/web/src/pages/categories/index.astro',
+  'apps/web/src/pages/content-sitemap.xml.ts',
+  'apps/web/src/pages/search-index.json.ts',
+  'apps/web/src/pages/theme/[theme].astro',
+  'packages/ui/src/organisms/MusicPlayer.astro',
+] as const
+
+export type StaticContentFile = {
+  bytes: number
+  path: string
+  sha256: string
+}
+
+export type StaticContentRoute = StaticContentFile & {
+  kind: 'atom' | 'html' | 'json' | 'xml'
+  url: string
+}
+
+export type RemovedStaticContentRoute = {
+  path: string
+  url: string
+}
+
+export type StaticContentRouteManifest = {
+  schemaVersion: string
+  routes: StaticContentRoute[]
+  removedRoutes: RemovedStaticContentRoute[]
+}
+
+export type StaticContentReleaseManifest = {
+  schemaVersion: string
+  releaseId: string
+  sourceRelease: {
+    releaseId: string
+    schemaVersion: string
+    repository: string
+    commit: string
+  }
+  renderer: {
+    repository: string
+    commit: string
+    contractVersion: string
+    contractSha256: string
+    contractPaths: string[]
+  }
+  security: {
+    policyVersion: string
+  }
+  generation: {
+    command: 'build-j12z-content-static-release'
+    mode: 'astro-static'
+  }
+  output: {
+    routeManifestPath: 'route-manifest.json'
+    routeManifestSha256: string
+    previousReleaseId: string | null
+    routes: StaticContentRoute[]
+    removedRoutes: RemovedStaticContentRoute[]
+    assets: StaticContentFile[]
+  }
+}
+
+export type PackageStaticContentReleaseOptions = {
+  buildClientDir: string
+  outputDir: string
+  previousReleaseDir?: string
+  rendererCommit: string
+  rendererRoot: string
+  sourceReleaseDir: string
+}
+
+export type RenderStaticContentReleaseOptions = Omit<PackageStaticContentReleaseOptions, 'buildClientDir'> & {
+  keepWorkspace?: boolean
+  pnpmBinary?: string
+  workspaceParent?: string
+}
+
+type ArticleDescriptor = {
+  slug: string
+  themes: string[]
+  title: string
+}
+
+type ValidatedSourceRelease = {
+  articles: ArticleDescriptor[]
+  manifest: ContentReleaseManifest
+}
+
+function fail(message: string): never {
+  throw new Error(`[content-static-release] ${message}`)
+}
+
+function sha256(value: string | Buffer): string {
+  return createHash('sha256').update(value).digest('hex')
+}
+
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([key, child]) => `${JSON.stringify(key)}:${canonicalJson(child)}`)
+    return `{${entries.join(',')}}`
+  }
+  return JSON.stringify(value)
+}
+
+function readJson<T>(path: string): T {
+  try {
+    return JSON.parse(readFileSync(path, 'utf8')) as T
+  } catch (error) {
+    fail(`cannot read JSON ${path}: ${error instanceof Error ? error.message : String(error)}`)
+  }
+}
+
+function assertCommit(value: string, label: string): void {
+  if (!COMMIT_RE.test(value)) fail(`${label} must be a full lowercase 40-character Git SHA`)
+}
+
+function assertSafeRelativePath(path: string, label: string): void {
+  if (!path || path.startsWith('/') || path.includes('\\')) fail(`${label} is not a safe relative path: ${JSON.stringify(path)}`)
+  const normalized = normalize(path)
+  if (normalized === '..' || normalized.startsWith(`..${sep}`) || normalized !== path) {
+    fail(`${label} is not a canonical relative path: ${JSON.stringify(path)}`)
+  }
+}
+
+function listFiles(root: string): string[] {
+  const files: string[] = []
+
+  function walk(current: string): void {
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      const fullPath = join(current, entry.name)
+      if (entry.isDirectory()) walk(fullPath)
+      else if (entry.isFile()) files.push(relative(root, fullPath).replaceAll('\\', '/'))
+      else if (entry.isSymbolicLink()) fail(`symbolic links are not allowed in immutable artifacts: ${fullPath}`)
+      else fail(`unsupported artifact entry: ${fullPath}`)
+    }
+  }
+
+  walk(root)
+  return files.sort((a, b) => a.localeCompare(b))
+}
+
+function fileMetadata(root: string, path: string): StaticContentFile {
+  const content = readFileSync(join(root, path))
+  return {
+    path,
+    bytes: content.byteLength,
+    sha256: sha256(content),
+  }
+}
+
+function fileMetadataMatches(actual: StaticContentFile, expected: ContentReleaseFile): boolean {
+  return actual.path === expected.path && actual.bytes === expected.bytes && actual.sha256 === expected.sha256
+}
+
+function contractHash(root: string, paths: readonly string[]): string {
+  const chunks: string[] = []
+  for (const path of paths) {
+    assertSafeRelativePath(path, 'renderer contract path')
+    const fullPath = join(root, path)
+    if (!existsSync(fullPath)) fail(`renderer contract file is missing: ${fullPath}`)
+    chunks.push(`${path}\0${readFileSync(fullPath, 'utf8').replaceAll('\r\n', '\n')}\0`)
+  }
+  return sha256(chunks.join(''))
+}
+
+function sourceReleaseIdentity(manifest: ContentReleaseManifest): unknown {
+  return {
+    schemaVersion: manifest.schemaVersion,
+    sourceCommit: manifest.source.commit,
+    rendererCommit: manifest.renderer.commit,
+    rendererContractSha256: manifest.renderer.contractSha256,
+    securityPolicyVersion: manifest.security.policyVersion,
+    payloadFiles: manifest.payload.files,
+    articles: manifest.payload.articles,
+  }
+}
+
+function validateSourceRelease(
+  sourceReleaseDir: string,
+  rendererRoot: string,
+  rendererCommit: string,
+): ValidatedSourceRelease {
+  const manifestPath = join(sourceReleaseDir, 'manifest.json')
+  if (!existsSync(manifestPath)) fail(`source release manifest is missing: ${manifestPath}`)
+  const manifest = readJson<ContentReleaseManifest>(manifestPath)
+
+  if (manifest.schemaVersion !== CONTENT_RELEASE_SCHEMA_VERSION) {
+    fail(`source release schema ${JSON.stringify(manifest.schemaVersion)} is unsupported; expected ${CONTENT_RELEASE_SCHEMA_VERSION}`)
+  }
+  if (manifest.security?.policyVersion !== CONTENT_RELEASE_SECURITY_POLICY_VERSION) {
+    fail(`source release security policy ${JSON.stringify(manifest.security?.policyVersion)} is unsupported; expected ${CONTENT_RELEASE_SECURITY_POLICY_VERSION}`)
+  }
+  if (manifest.renderer?.contractVersion !== CONTENT_RENDERER_CONTRACT_VERSION) {
+    fail(`source renderer contract ${JSON.stringify(manifest.renderer?.contractVersion)} is unsupported; expected ${CONTENT_RENDERER_CONTRACT_VERSION}`)
+  }
+  assertCommit(manifest.source?.commit, 'source release canonical commit')
+  assertCommit(manifest.renderer?.commit, 'source release renderer commit')
+  if (manifest.renderer.commit !== rendererCommit) {
+    fail(`source release renderer commit ${manifest.renderer.commit} does not match requested renderer ${rendererCommit}`)
+  }
+  if (manifest.payload?.mirrorMode !== 'prod' || manifest.payload?.sourceExportMode !== 'public') {
+    fail('source release must contain the public production mirror')
+  }
+
+  const expectedReleaseId = sha256(canonicalJson(sourceReleaseIdentity(manifest)))
+  if (manifest.releaseId !== expectedReleaseId) {
+    fail(`source release identity mismatch: expected ${expectedReleaseId}, received ${manifest.releaseId}`)
+  }
+
+  const rendererWebRoot = join(rendererRoot, 'apps', 'web')
+  const sourceContractPaths = manifest.renderer.contractPaths ?? []
+  const actualSourceContract = contractHash(rendererWebRoot, sourceContractPaths)
+  if (actualSourceContract !== manifest.renderer.contractSha256) {
+    fail(`renderer contract mismatch: source release requires ${manifest.renderer.contractSha256}, actual renderer is ${actualSourceContract}`)
+  }
+
+  const payloadDir = join(sourceReleaseDir, 'payload')
+  if (!existsSync(payloadDir)) fail(`source release payload is missing: ${payloadDir}`)
+  const actualPayload = listFiles(payloadDir).map((path) => fileMetadata(payloadDir, path))
+  const expectedPayload = [...manifest.payload.files].sort((a, b) => a.path.localeCompare(b.path))
+  if (actualPayload.length !== expectedPayload.length) {
+    fail(`source release payload file count mismatch: expected ${expectedPayload.length}, found ${actualPayload.length}`)
+  }
+  for (let index = 0; index < expectedPayload.length; index += 1) {
+    const expected = expectedPayload[index]!
+    assertSafeRelativePath(expected.path, 'source payload path')
+    if (!fileMetadataMatches(actualPayload[index]!, expected)) {
+      fail(`source release payload checksum mismatch for ${expected.path}`)
+    }
+  }
+
+  const compiledDir = join(sourceReleaseDir, 'compiled', 'articles')
+  const articles: ArticleDescriptor[] = []
+  const slugs = new Set<string>()
+  for (const article of manifest.payload.articles) {
+    if (!article.slug || slugs.has(article.slug)) fail(`source release contains duplicate or empty article slug ${JSON.stringify(article.slug)}`)
+    slugs.add(article.slug)
+    assertSafeRelativePath(article.compiledPath, 'compiled article path')
+    const compiledPath = join(sourceReleaseDir, article.compiledPath)
+    if (!existsSync(compiledPath)) fail(`compiled article is missing: ${article.compiledPath}`)
+    if (sha256(readFileSync(compiledPath)) !== article.compiledSha256) {
+      fail(`compiled article checksum mismatch: ${article.compiledPath}`)
+    }
+
+    const sourcePath = join(payloadDir, 'articles', `${article.slug}.mdx`)
+    if (!existsSync(sourcePath)) fail(`source article is missing from payload: articles/${article.slug}.mdx`)
+    const source = readFileSync(sourcePath, 'utf8').replaceAll('\r\n', '\n')
+    if (sha256(source) !== article.sourceSha256) fail(`source article checksum mismatch: articles/${article.slug}.mdx`)
+    const parsed = matter(source)
+    if (parsed.data.editorialStatus !== 'published' || parsed.data.draft !== false || parsed.data.exportMode !== 'public') {
+      fail(`source article ${article.slug} is not a public published article`)
+    }
+    const themes = Array.isArray(parsed.data.themes)
+      ? parsed.data.themes.filter((theme): theme is string => typeof theme === 'string')
+      : []
+    if (themes.length === 0) fail(`source article ${article.slug} has no canonical themes`)
+    articles.push({ slug: article.slug, themes: [...new Set(themes)].sort(), title: article.title })
+  }
+
+  const compiledFiles = existsSync(compiledDir)
+    ? listFiles(compiledDir).map((path) => `compiled/articles/${path}`)
+    : []
+  const expectedCompiled = manifest.payload.articles.map((article) => article.compiledPath).sort()
+  if (canonicalJson(compiledFiles) !== canonicalJson(expectedCompiled)) {
+    fail('compiled article inventory does not match the source release manifest')
+  }
+
+  return { manifest, articles: articles.sort((a, b) => a.slug.localeCompare(b.slug)) }
+}
+
+function routeUrl(path: string): string {
+  if (path.endsWith('/index.html')) return `/${path.slice(0, -'index.html'.length)}`
+  if (path === 'blog/index.html' || path === 'categories/index.html') return `/${path.slice(0, -'index.html'.length)}`
+  return `/${path}`
+}
+
+function routeKind(path: string): StaticContentRoute['kind'] {
+  if (path.endsWith('.html')) return 'html'
+  if (path.endsWith('.json')) return 'json'
+  if (path.endsWith('.xml')) return 'xml'
+  return 'atom'
+}
+
+function collectRoutePaths(clientDir: string, articles: ArticleDescriptor[]): string[] {
+  const required = [
+    'blog/index.html',
+    'categories/index.html',
+    'search-index.json',
+    'atom/article',
+    'atom/index.xml',
+    'content-sitemap.xml',
+  ]
+  for (const path of required) {
+    if (!existsSync(join(clientDir, path))) fail(`required static content route is missing: ${path}`)
+  }
+
+  const expectedArticleRoutes = articles.map((article) => `blog/${article.slug}/index.html`).sort()
+  const actualArticleRoutes = existsSync(join(clientDir, 'blog'))
+    ? listFiles(join(clientDir, 'blog')).map((path) => `blog/${path}`).filter((path) => path !== 'blog/index.html').sort()
+    : []
+  if (canonicalJson(actualArticleRoutes) !== canonicalJson(expectedArticleRoutes)) {
+    fail(`article route inventory mismatch: expected ${expectedArticleRoutes.join(', ')}, found ${actualArticleRoutes.join(', ')}`)
+  }
+
+  const categoryPaths = listFiles(join(clientDir, 'categories'))
+    .map((path) => `categories/${path}`)
+    .filter((path) => path.endsWith('/index.html'))
+  const expectedCategories = [...new Set(articles.flatMap((article) => article.themes))].sort()
+  const actualCategories = categoryPaths
+    .filter((path) => path !== 'categories/index.html')
+    .map((path) => path.split('/')[1]!)
+    .sort()
+  if (canonicalJson(actualCategories) !== canonicalJson(expectedCategories)) {
+    fail(`category route inventory mismatch: expected ${expectedCategories.join(', ')}, found ${actualCategories.join(', ')}`)
+  }
+
+  if (!existsSync(join(clientDir, 'theme'))) fail('theme route directory is missing')
+  const themePaths = listFiles(join(clientDir, 'theme'))
+    .map((path) => `theme/${path}`)
+    .filter((path) => path.endsWith('/index.html'))
+  const actualThemes = new Set(themePaths.map((path) => path.split('/')[1]!))
+  for (const category of expectedCategories) {
+    if (!actualThemes.has(category)) fail(`theme route is missing for published article theme ${category}`)
+  }
+
+  return [...new Set([...required, ...expectedArticleRoutes, ...categoryPaths, ...themePaths])]
+    .sort((a, b) => a.localeCompare(b))
+}
+
+function validateDiscoveryOutputs(clientDir: string, articles: ArticleDescriptor[]): void {
+  const expectedSlugs = articles.map((article) => article.slug).sort()
+  const search = readJson<Array<{ id?: string; kind?: string }>>(join(clientDir, 'search-index.json'))
+  const searchSlugs = search
+    .filter((record) => record.kind === 'article' && typeof record.id === 'string')
+    .map((record) => record.id!)
+    .sort()
+  if (canonicalJson(searchSlugs) !== canonicalJson(expectedSlugs)) {
+    fail(`search article inventory mismatch: expected ${expectedSlugs.join(', ')}, found ${searchSlugs.join(', ')}`)
+  }
+
+  const blogIndex = readFileSync(join(clientDir, 'blog', 'index.html'), 'utf8')
+  const atomArticle = readFileSync(join(clientDir, 'atom', 'article'), 'utf8')
+  const atomIndex = readFileSync(join(clientDir, 'atom', 'index.xml'), 'utf8')
+  const sitemap = readFileSync(join(clientDir, 'content-sitemap.xml'), 'utf8')
+  for (const article of articles) {
+    const route = `/blog/${article.slug}`
+    if (!blogIndex.includes(route)) fail(`blog listing does not reference ${route}`)
+    if (!atomArticle.includes(route)) fail(`article Atom feed does not reference ${route}`)
+    if (!atomIndex.includes(route)) fail(`global Atom feed does not reference ${route}`)
+    if (!sitemap.includes(route)) fail(`content sitemap does not reference ${route}`)
+    const html = readFileSync(join(clientDir, 'blog', article.slug, 'index.html'), 'utf8')
+    if (!html.includes(article.title)) fail(`static article route ${article.slug} does not contain its title`)
+  }
+}
+
+function normalizeAssetReference(reference: string): string | null {
+  const trimmed = reference.trim().replace(/^['"]|['"]$/g, '')
+  if (!trimmed || trimmed.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(trimmed) || trimmed.startsWith('#')) return null
+  const withoutSuffix = trimmed.split('#', 1)[0]!.split('?', 1)[0]!
+  if (!withoutSuffix.startsWith('/') && !withoutSuffix.startsWith('./') && !withoutSuffix.startsWith('../')) return null
+  try {
+    return decodeURIComponent(withoutSuffix)
+  } catch {
+    fail(`asset reference is not valid percent-encoding: ${reference}`)
+  }
+}
+
+function referencedPaths(content: string): string[] {
+  const references = new Set<string>()
+  const patterns = [
+    /(?:src|href|content)\s*=\s*["']([^"']+)["']/gi,
+    /url\(\s*([^)]+?)\s*\)/gi,
+    /["']((?:\/|\.\.\/|\.\/)[^"'\s<>()]+)["']/g,
+  ]
+  for (const pattern of patterns) {
+    for (const match of content.matchAll(pattern)) {
+      const reference = match[1]
+      if (reference) references.add(reference)
+    }
+  }
+  return [...references]
+}
+
+function looksLikeRequiredAsset(reference: string, fromPath: string): boolean {
+  if (reference.startsWith('/_astro/') || reference.startsWith('/covers/') || reference.startsWith('/generated/') || reference.startsWith('/fonts/')) return true
+  if (reference === '/favicon.ico' || reference === '/favicon.svg') return true
+  if ((reference.startsWith('./') || reference.startsWith('../')) && fromPath.startsWith('_astro/')) return true
+  return false
+}
+
+function resolveBuildReference(clientDir: string, fromPath: string, reference: string): string | null {
+  const normalizedReference = normalizeAssetReference(reference)
+  if (!normalizedReference || normalizedReference === '/' || normalizedReference.endsWith('/')) return null
+  const candidate = normalizedReference.startsWith('/')
+    ? normalizedReference.slice(1)
+    : normalize(join(dirname(fromPath), normalizedReference)).replaceAll('\\', '/')
+  if (normalizedReference.startsWith('/') && !looksLikeRequiredAsset(normalizedReference, fromPath) && !extname(candidate)) {
+    return null
+  }
+  if (!candidate || candidate === '..' || candidate.startsWith('../')) {
+    fail(`asset reference escapes the build root from ${fromPath}: ${reference}`)
+  }
+  const fullPath = join(clientDir, candidate)
+  if (!existsSync(fullPath) || !statSync(fullPath).isFile()) {
+    if (looksLikeRequiredAsset(normalizedReference, fromPath)) {
+      fail(`referenced asset is missing from the Astro build: ${normalizedReference} (from ${fromPath})`)
+    }
+    return null
+  }
+  return candidate
+}
+
+function collectAssets(clientDir: string, routePaths: string[]): string[] {
+  const routeSet = new Set(routePaths)
+  const assets = new Set<string>()
+  const queue = [...routePaths]
+  const scanned = new Set<string>()
+
+  while (queue.length > 0) {
+    const current = queue.shift()!
+    if (scanned.has(current)) continue
+    scanned.add(current)
+    const extension = extname(current).toLowerCase()
+    if (!TEXT_ASSET_EXTENSIONS.has(extension) && !current.startsWith('atom/')) continue
+    const content = readFileSync(join(clientDir, current), 'utf8')
+    for (const reference of referencedPaths(content)) {
+      const resolvedPath = resolveBuildReference(clientDir, current, reference)
+      if (!resolvedPath || routeSet.has(resolvedPath) || assets.has(resolvedPath)) continue
+      assets.add(resolvedPath)
+      queue.push(resolvedPath)
+    }
+  }
+
+  return [...assets].sort((a, b) => a.localeCompare(b))
+}
+
+function previousRelease(previousReleaseDir?: string): { releaseId: string | null; routes: StaticContentRoute[] } {
+  if (!previousReleaseDir) return { releaseId: null, routes: [] }
+  const root = resolve(previousReleaseDir)
+  const routeManifestPath = join(root, 'route-manifest.json')
+  const releaseManifestPath = join(root, 'manifest.json')
+  if (!existsSync(routeManifestPath)) fail(`previous release route manifest is missing: ${routeManifestPath}`)
+  if (!existsSync(releaseManifestPath)) fail(`previous release manifest is missing: ${releaseManifestPath}`)
+  const routeManifest = readJson<StaticContentRouteManifest>(routeManifestPath)
+  const releaseManifest = readJson<StaticContentReleaseManifest>(releaseManifestPath)
+  if (routeManifest.schemaVersion !== STATIC_CONTENT_ROUTE_MANIFEST_SCHEMA_VERSION || !Array.isArray(routeManifest.routes)) {
+    fail(`previous release route manifest has unsupported schema ${JSON.stringify(routeManifest.schemaVersion)}`)
+  }
+  if (releaseManifest.schemaVersion !== STATIC_CONTENT_RELEASE_SCHEMA_VERSION || !releaseManifest.releaseId) {
+    fail(`previous static release has unsupported schema ${JSON.stringify(releaseManifest.schemaVersion)}`)
+  }
+  return { releaseId: releaseManifest.releaseId, routes: routeManifest.routes }
+}
+
+export function packageStaticContentRelease(options: PackageStaticContentReleaseOptions): StaticContentReleaseManifest {
+  const buildClientDir = resolve(options.buildClientDir)
+  const outputDir = resolve(options.outputDir)
+  const rendererRoot = resolve(options.rendererRoot)
+  const sourceReleaseDir = resolve(options.sourceReleaseDir)
+  assertCommit(options.rendererCommit, 'renderer commit')
+  if (!existsSync(buildClientDir)) fail(`Astro client build does not exist: ${buildClientDir}`)
+
+  const source = validateSourceRelease(sourceReleaseDir, rendererRoot, options.rendererCommit)
+  const routePaths = collectRoutePaths(buildClientDir, source.articles)
+  validateDiscoveryOutputs(buildClientDir, source.articles)
+  const assetPaths = collectAssets(buildClientDir, routePaths)
+  const rendererContractSha256 = contractHash(rendererRoot, STATIC_RENDERER_CONTRACT_PATHS)
+  const previous = previousRelease(options.previousReleaseDir)
+  let completedManifest: StaticContentReleaseManifest | null = null
+
+  publishDirectoryAtomically(outputDir, (stagingDir) => {
+    const publicDir = join(stagingDir, 'public')
+    mkdirSync(publicDir, { recursive: true })
+    for (const path of [...routePaths, ...assetPaths]) {
+      const target = join(publicDir, path)
+      mkdirSync(dirname(target), { recursive: true })
+      cpSync(join(buildClientDir, path), target, { dereference: false })
+    }
+
+    const routes: StaticContentRoute[] = routePaths.map((path) => ({
+      ...fileMetadata(publicDir, path),
+      kind: routeKind(path),
+      url: routeUrl(path),
+    }))
+    const currentUrls = new Set(routes.map((route) => route.url))
+    const removedRoutes = previous.routes
+      .filter((route) => !currentUrls.has(route.url))
+      .map(({ path, url }) => ({ path, url }))
+      .sort((a, b) => a.url.localeCompare(b.url))
+    const routeManifest: StaticContentRouteManifest = {
+      schemaVersion: STATIC_CONTENT_ROUTE_MANIFEST_SCHEMA_VERSION,
+      routes,
+      removedRoutes,
+    }
+    const routeManifestContent = JSON.stringify(routeManifest, null, 2) + '\n'
+    writeFileSync(join(stagingDir, 'route-manifest.json'), routeManifestContent)
+
+    const assets = assetPaths.map((path) => fileMetadata(publicDir, path))
+    const identity = {
+      schemaVersion: STATIC_CONTENT_RELEASE_SCHEMA_VERSION,
+      sourceReleaseId: source.manifest.releaseId,
+      rendererCommit: options.rendererCommit,
+      rendererContractSha256,
+      securityPolicyVersion: source.manifest.security.policyVersion,
+      generationCommand: 'build-j12z-content-static-release',
+      generationMode: 'astro-static',
+      previousReleaseId: previous.releaseId,
+      routes,
+      removedRoutes,
+      assets,
+    }
+    completedManifest = {
+      schemaVersion: STATIC_CONTENT_RELEASE_SCHEMA_VERSION,
+      releaseId: sha256(canonicalJson(identity)),
+      sourceRelease: {
+        releaseId: source.manifest.releaseId,
+        schemaVersion: source.manifest.schemaVersion,
+        repository: source.manifest.source.repository,
+        commit: source.manifest.source.commit,
+      },
+      renderer: {
+        repository: source.manifest.renderer.repository,
+        commit: options.rendererCommit,
+        contractVersion: STATIC_CONTENT_RENDERER_CONTRACT_VERSION,
+        contractSha256: rendererContractSha256,
+        contractPaths: [...STATIC_RENDERER_CONTRACT_PATHS],
+      },
+      security: {
+        policyVersion: source.manifest.security.policyVersion,
+      },
+      generation: {
+        command: 'build-j12z-content-static-release',
+        mode: 'astro-static',
+      },
+      output: {
+        routeManifestPath: 'route-manifest.json',
+        routeManifestSha256: sha256(routeManifestContent),
+        previousReleaseId: previous.releaseId,
+        routes,
+        removedRoutes,
+        assets,
+      },
+    }
+    writeFileSync(join(stagingDir, 'manifest.json'), JSON.stringify(completedManifest, null, 2) + '\n')
+  })
+
+  if (!completedManifest) fail('static content release completed without a manifest')
+  return completedManifest
+}
+
+export function renderStaticContentRelease(options: RenderStaticContentReleaseOptions): StaticContentReleaseManifest {
+  const rendererRoot = resolve(options.rendererRoot)
+  const sourceReleaseDir = resolve(options.sourceReleaseDir)
+  const workspaceParent = resolve(options.workspaceParent ?? tmpdir())
+  mkdirSync(workspaceParent, { recursive: true })
+  const workspaceRoot = mkdtempSync(join(workspaceParent, 'j12z-static-render-'))
+  const buildDir = join(workspaceRoot, 'build')
+  const cacheDir = join(workspaceRoot, 'cache')
+  const rendererWebRoot = join(rendererRoot, 'apps', 'web')
+
+  try {
+    // The Nix package is the isolated, immutable renderer workspace at one
+    // commit. Only build output/cache and the validated external payload live
+    // in writable scratch space; renderer sources are never modified or copied.
+    validateSourceRelease(sourceReleaseDir, rendererRoot, options.rendererCommit)
+    if (!existsSync(join(rendererWebRoot, 'node_modules', 'astro'))) {
+      fail(`renderer Astro dependency closure is missing: ${join(rendererWebRoot, 'node_modules', 'astro')}`)
+    }
+    // Astro executes generated prerender entrypoints from the scratch outDir.
+    // Give those ESM modules the same app-scoped dependency closure without
+    // copying it or writing into the immutable renderer package.
+    symlinkSync(join(rendererWebRoot, 'node_modules'), join(workspaceRoot, 'node_modules'), 'dir')
+
+    execFileSync(options.pnpmBinary ?? 'pnpm', [
+      '--dir', rendererWebRoot,
+      'exec', 'astro', 'build',
+      '--outDir', buildDir,
+    ], {
+      cwd: rendererRoot,
+      env: {
+        ...process.env,
+        CI: 'true',
+        J12Z_CONTENT_MIRROR: 'prod',
+        J12Z_CONTENT_RELEASE_PAYLOAD: join(sourceReleaseDir, 'payload'),
+        J12Z_CONTENT_RENDER_CACHE_ROOT: cacheDir,
+        J12Z_CONTENT_STATIC_RENDER: '1',
+        NODE_ENV: 'production',
+      },
+      stdio: 'inherit',
+    })
+
+    const clientDir = existsSync(join(buildDir, 'client')) ? join(buildDir, 'client') : buildDir
+    return packageStaticContentRelease({
+      ...options,
+      buildClientDir: clientDir,
+      rendererRoot,
+      sourceReleaseDir,
+    })
+  } finally {
+    if (options.keepWorkspace) {
+      console.error(`[content-static-release] kept renderer workspace: ${workspaceRoot}`)
+    } else {
+      rmSync(workspaceRoot, { recursive: true, force: true })
+    }
+  }
+}
