@@ -1,4 +1,7 @@
 // astro.config.ts
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import svelte from '@astrojs/svelte'
@@ -13,7 +16,9 @@ import remarkDirective from 'remark-directive'
 import remarkHighlight from './src/features/blog/rss/remarkHighlight.ts'
 import node from '@astrojs/node'
 
+const configRoot = fileURLToPath(new URL('.', import.meta.url))
 const contentRenderCacheRoot = process.env.J12Z_CONTENT_RENDER_CACHE_ROOT
+const isStaticContentRender = process.env.J12Z_CONTENT_STATIC_RENDER === '1'
 
 export default defineConfig({
   // Configuration Astro - Site statique
@@ -70,6 +75,22 @@ export default defineConfig({
   vite: {
     ...(contentRenderCacheRoot ? { cacheDir: `${contentRenderCacheRoot}/vite` } : {}),
     resolve: {
+      ...(isStaticContentRender ? {
+        alias: {
+          '@': join(configRoot, 'src'),
+          '@assets': join(configRoot, 'src/assets'),
+          '@site': join(configRoot, 'src/site'),
+          '@features': join(configRoot, 'src/features'),
+          '@shared': join(configRoot, 'src/shared'),
+          '@styles': join(configRoot, 'src/styles'),
+          '@jeremie/ui': join(configRoot, '../../packages/ui/src'),
+          '@jeremie/db': join(configRoot, '../../packages/db/src'),
+          '@jeremie/domain': join(configRoot, '../../packages/domain/src'),
+          '@jeremie/shared': join(configRoot, '../../packages/shared/src'),
+          '@jeremie/sdk': join(configRoot, '../../packages/sdk/src'),
+          '@jeremie/core': join(configRoot, '../core/src'),
+        },
+      } : {}),
       // Prevent invalid hook calls caused by multiple React instances in monorepo dev.
       dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
