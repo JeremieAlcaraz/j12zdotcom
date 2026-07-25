@@ -306,4 +306,101 @@ describe('packageStaticContentRelease', () => {
     write(join(fixture.buildClientDir, 'blog', 'stale', 'index.html'), '<h1>Stale</h1>')
     expect(() => packageRelease(fixture, 'static-routes')).toThrow('article route inventory mismatch')
   })
+
+  test('rejects a stale article reference left in the blog listing', () => {
+    const fixture = createFixture()
+    const articles = [article()]
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+
+    const blogIndexPath = join(fixture.buildClientDir, 'blog', 'index.html')
+    write(blogIndexPath, readFileSync(blogIndexPath, 'utf8').replace(
+      '</body>',
+      '<a href="/blog/removed-article/">Removed article</a></body>',
+    ))
+
+    expect(() => packageRelease(fixture, 'static-stale-listing')).toThrow('blog listing article inventory mismatch')
+    expect(() => packageRelease(fixture, 'static-stale-listing')).toThrow(/stale: removed-article/)
+  })
+
+  test('rejects a stale article reference left in the article Atom feed', () => {
+    const fixture = createFixture()
+    const articles = [article()]
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+
+    const atomArticlePath = join(fixture.buildClientDir, 'atom', 'article')
+    write(atomArticlePath, readFileSync(atomArticlePath, 'utf8').replace(
+      '</feed>',
+      '<entry><id>https://jeremiealcaraz.com/blog/removed-article/</id></entry></feed>',
+    ))
+
+    expect(() => packageRelease(fixture, 'static-stale-atom-article')).toThrow('article Atom feed article inventory mismatch')
+  })
+
+  test('rejects a stale article reference left in the global Atom feed while preserving non-article entries', () => {
+    const fixture = createFixture()
+    const articles = [article()]
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+
+    const atomIndexPath = join(fixture.buildClientDir, 'atom', 'index.xml')
+    const withNowEntry = readFileSync(atomIndexPath, 'utf8').replace(
+      '</feed>',
+      '<entry><id>https://jeremiealcaraz.com/now/current/</id></entry></feed>',
+    )
+    write(atomIndexPath, withNowEntry)
+    // A non-article entry alongside the exact current article set must pass.
+    expect(() => packageRelease(fixture, 'static-now-entry')).not.toThrow()
+
+    write(atomIndexPath, withNowEntry.replace(
+      '</feed>',
+      '<entry><id>https://jeremiealcaraz.com/blog/removed-article/</id></entry></feed>',
+    ))
+    expect(() => packageRelease(fixture, 'static-stale-atom-index')).toThrow('global Atom feed article inventory mismatch')
+  })
+
+  test('rejects a stale article reference left in the content sitemap', () => {
+    const fixture = createFixture()
+    const articles = [article()]
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+
+    const sitemapPath = join(fixture.buildClientDir, 'content-sitemap.xml')
+    write(sitemapPath, readFileSync(sitemapPath, 'utf8').replace(
+      '</urlset>',
+      '<loc>https://jeremiealcaraz.com/blog/removed-article/</loc></urlset>',
+    ))
+
+    expect(() => packageRelease(fixture, 'static-stale-sitemap')).toThrow('content sitemap article inventory mismatch')
+  })
+
+  test('rejects a duplicated article reference in a discovery surface', () => {
+    const fixture = createFixture()
+    const articles = [article()]
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+
+    const sitemapPath = join(fixture.buildClientDir, 'content-sitemap.xml')
+    write(sitemapPath, readFileSync(sitemapPath, 'utf8').replace(
+      '</urlset>',
+      `<loc>https://jeremiealcaraz.com/blog/${articles[0].slug}/</loc></urlset>`,
+    ))
+
+    expect(() => packageRelease(fixture, 'static-duplicate-sitemap')).toThrow(`duplicated: ${articles[0].slug}`)
+  })
+
+  test('rejects a discovery surface missing a current article', () => {
+    const fixture = createFixture()
+    const articles = [article(), article({ slug: 'second', title: 'Second article', themes: ['numerique'] })]
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+
+    const atomArticlePath = join(fixture.buildClientDir, 'atom', 'article')
+    const entries = readFileSync(atomArticlePath, 'utf8')
+    write(atomArticlePath, entries.replace(`<entry><id>https://jeremiealcaraz.com/blog/second/</id></entry>`, ''))
+
+    expect(() => packageRelease(fixture, 'static-missing-atom-article')).toThrow('article Atom feed article inventory mismatch')
+    expect(() => packageRelease(fixture, 'static-missing-atom-article')).toThrow('missing: second')
+  })
 })

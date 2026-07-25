@@ -528,6 +528,33 @@ function collectRoutePaths(clientDir: string, articles: ArticleDescriptor[]): st
     .sort((a, b) => a.localeCompare(b))
 }
 
+// Article slug reference patterns per discovery surface. Each pattern anchors
+// on the exact /blog/<slug> path shape produced by that surface so nested
+// asset paths (e.g. /blog/<slug>/cover.webp) and non-article entries (e.g.
+// /now/<slug>/ in the global Atom feed) are never mistaken for article refs.
+const BLOG_LISTING_HREF_RE = /href="\/blog\/([a-z0-9][a-z0-9-]*)\/?"/g
+const ATOM_ARTICLE_ID_RE = /<id>https:\/\/[^<]*\/blog\/([a-z0-9][a-z0-9-]*)\/<\/id>/g
+const SITEMAP_ARTICLE_LOC_RE = /<loc>https:\/\/[^<]*\/blog\/([a-z0-9][a-z0-9-]*)\/<\/loc>/g
+
+function extractArticleSlugs(content: string, pattern: RegExp): string[] {
+  return [...content.matchAll(pattern)].map((match) => match[1]!)
+}
+
+function assertExactArticleSet(surface: string, actualSlugs: string[], expectedSlugs: string[]): void {
+  const actual = [...actualSlugs].sort((a, b) => a.localeCompare(b))
+  if (canonicalJson(actual) !== canonicalJson(expectedSlugs)) {
+    const stale = actual.filter((slug) => !expectedSlugs.includes(slug))
+    const missing = expectedSlugs.filter((slug) => !actual.includes(slug))
+    const duplicated = actual.filter((slug, index) => actual.indexOf(slug) !== index)
+    fail(
+      `${surface} article inventory mismatch: expected [${expectedSlugs.join(', ')}], found [${actual.join(', ')}]`
+      + (stale.length > 0 ? `; stale: ${[...new Set(stale)].join(', ')}` : '')
+      + (missing.length > 0 ? `; missing: ${missing.join(', ')}` : '')
+      + (duplicated.length > 0 ? `; duplicated: ${[...new Set(duplicated)].join(', ')}` : ''),
+    )
+  }
+}
+
 function validateDiscoveryOutputs(clientDir: string, articles: ArticleDescriptor[]): void {
   const expectedSlugs = articles.map((article) => article.slug).sort()
   const search = readJson<Array<{ id?: string; kind?: string }>>(join(clientDir, 'search-index.json'))
@@ -543,12 +570,16 @@ function validateDiscoveryOutputs(clientDir: string, articles: ArticleDescriptor
   const atomArticle = readFileSync(join(clientDir, 'atom', 'article'), 'utf8')
   const atomIndex = readFileSync(join(clientDir, 'atom', 'index.xml'), 'utf8')
   const sitemap = readFileSync(join(clientDir, 'content-sitemap.xml'), 'utf8')
+
+  // Every discovery surface must contain exactly the current article set: no
+  // stale/removed article survives in a listing, feed or sitemap, and no
+  // article is duplicated or silently missing.
+  assertExactArticleSet('blog listing', extractArticleSlugs(blogIndex, BLOG_LISTING_HREF_RE), expectedSlugs)
+  assertExactArticleSet('article Atom feed', extractArticleSlugs(atomArticle, ATOM_ARTICLE_ID_RE), expectedSlugs)
+  assertExactArticleSet('global Atom feed', extractArticleSlugs(atomIndex, ATOM_ARTICLE_ID_RE), expectedSlugs)
+  assertExactArticleSet('content sitemap', extractArticleSlugs(sitemap, SITEMAP_ARTICLE_LOC_RE), expectedSlugs)
+
   for (const article of articles) {
-    const route = `/blog/${article.slug}`
-    if (!blogIndex.includes(route)) fail(`blog listing does not reference ${route}`)
-    if (!atomArticle.includes(route)) fail(`article Atom feed does not reference ${route}`)
-    if (!atomIndex.includes(route)) fail(`global Atom feed does not reference ${route}`)
-    if (!sitemap.includes(route)) fail(`content sitemap does not reference ${route}`)
     const html = readFileSync(join(clientDir, 'blog', article.slug, 'index.html'), 'utf8')
     if (!html.includes(article.title)) fail(`static article route ${article.slug} does not contain its title`)
   }
