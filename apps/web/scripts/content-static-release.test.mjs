@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
+import { createHash } from 'node:crypto'
 import {
   existsSync,
   mkdtempSync,
@@ -402,5 +403,151 @@ describe('packageStaticContentRelease', () => {
 
     expect(() => packageRelease(fixture, 'static-missing-atom-article')).toThrow('article Atom feed article inventory mismatch')
     expect(() => packageRelease(fixture, 'static-missing-atom-article')).toThrow('missing: second')
+  })
+})
+
+describe('previous release integrity', () => {
+  function buildPreviousRelease(fixture) {
+    const articles = [article()]
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+    const previousDir = join(fixture.root, 'static-previous')
+    packageRelease(fixture, 'static-previous')
+
+    // A second, independent build so the corrected release under test is not
+    // itself mutated by editing the previous release's files.
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+
+    return previousDir
+  }
+
+  test('rejects a previous release whose route manifest was edited after generation', () => {
+    const fixture = createFixture()
+    const previousDir = buildPreviousRelease(fixture)
+
+    const routeManifestPath = join(previousDir, 'route-manifest.json')
+    const routeManifest = JSON.parse(readFileSync(routeManifestPath, 'utf8'))
+    routeManifest.routes.push({ path: 'blog/injected/index.html', bytes: 1, sha256: 'a'.repeat(64), kind: 'html', url: '/blog/injected/' })
+    write(routeManifestPath, JSON.stringify(routeManifest, null, 2) + '\n')
+
+    expect(() => packageRelease(fixture, 'static-tampered-route-manifest', previousDir))
+      .toThrow('previous release route manifest checksum mismatch')
+  })
+
+  test('rejects a previous release with a forged release identity', () => {
+    const fixture = createFixture()
+    const previousDir = buildPreviousRelease(fixture)
+
+    const releaseManifestPath = join(previousDir, 'manifest.json')
+    const releaseManifest = JSON.parse(readFileSync(releaseManifestPath, 'utf8'))
+    releaseManifest.releaseId = 'f'.repeat(64)
+    write(releaseManifestPath, JSON.stringify(releaseManifest, null, 2) + '\n')
+
+    expect(() => packageRelease(fixture, 'static-forged-release-id', previousDir))
+      .toThrow('previous static release identity mismatch')
+  })
+
+  test('rejects a previous release whose manifest routes diverge from its route manifest', () => {
+    const fixture = createFixture()
+    const previousDir = buildPreviousRelease(fixture)
+
+    const releaseManifestPath = join(previousDir, 'manifest.json')
+    const releaseManifest = JSON.parse(readFileSync(releaseManifestPath, 'utf8'))
+    releaseManifest.output.routes = []
+    write(releaseManifestPath, JSON.stringify(releaseManifest, null, 2) + '\n')
+
+    expect(() => packageRelease(fixture, 'static-diverged-routes', previousDir))
+      .toThrow('previous release manifest routes do not match its route manifest')
+  })
+
+  function sha256(value) {
+    return createHash('sha256').update(value).digest('hex')
+  }
+
+  function canonicalJsonForTest(value) {
+    if (Array.isArray(value)) return `[${value.map(canonicalJsonForTest).join(',')}]`
+    if (value && typeof value === 'object') {
+      const entries = Object.entries(value)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([key, child]) => `${JSON.stringify(key)}:${canonicalJsonForTest(child)}`)
+      return `{${entries.join(',')}}`
+    }
+    return JSON.stringify(value)
+  }
+
+  // Recomputes routeManifestSha256 and releaseId the same way
+  // content-static-release.ts does, so a tampered previous release can be
+  // fully self-consistent again. This isolates the route path safety/
+  // uniqueness check from the checksum/identity checks tested above — an
+  // attacker who could forge both a matching checksum and identity (e.g. via
+  // a hash collision) must still be rejected on unsafe or duplicated paths.
+  function resignPreviousRelease(previousDir, mutateRoutes) {
+    const routeManifestPath = join(previousDir, 'route-manifest.json')
+    const releaseManifestPath = join(previousDir, 'manifest.json')
+    const routeManifest = JSON.parse(readFileSync(routeManifestPath, 'utf8'))
+    mutateRoutes(routeManifest)
+    const routeManifestContent = JSON.stringify(routeManifest, null, 2) + '\n'
+    write(routeManifestPath, routeManifestContent)
+
+    const releaseManifest = JSON.parse(readFileSync(releaseManifestPath, 'utf8'))
+    releaseManifest.output.routes = routeManifest.routes
+    releaseManifest.output.removedRoutes = routeManifest.removedRoutes
+    releaseManifest.output.routeManifestSha256 = sha256(routeManifestContent)
+    const identity = {
+      schemaVersion: releaseManifest.schemaVersion,
+      sourceReleaseId: releaseManifest.sourceRelease.releaseId,
+      rendererCommit: releaseManifest.renderer.commit,
+      rendererContractSha256: releaseManifest.renderer.contractSha256,
+      securityPolicyVersion: releaseManifest.security.policyVersion,
+      generationCommand: releaseManifest.generation.command,
+      generationMode: releaseManifest.generation.mode,
+      previousReleaseId: releaseManifest.output.previousReleaseId,
+      routes: releaseManifest.output.routes,
+      removedRoutes: releaseManifest.output.removedRoutes,
+      assets: releaseManifest.output.assets,
+    }
+    releaseManifest.releaseId = sha256(canonicalJsonForTest(identity))
+    write(releaseManifestPath, JSON.stringify(releaseManifest, null, 2) + '\n')
+  }
+
+  test('rejects unsafe or duplicated route entries even when checksum and identity are resigned', () => {
+    const fixtureUnsafe = createFixture()
+    const previousUnsafeDir = buildPreviousRelease(fixtureUnsafe)
+    resignPreviousRelease(previousUnsafeDir, (routeManifest) => {
+      routeManifest.routes[0].path = '../../etc/passwd'
+    })
+    expect(() => packageRelease(fixtureUnsafe, 'static-unsafe-route', previousUnsafeDir))
+      .toThrow(/not a safe relative path|not a canonical relative path/)
+
+    const fixtureDuplicate = createFixture()
+    const previousDuplicateDir = buildPreviousRelease(fixtureDuplicate)
+    resignPreviousRelease(previousDuplicateDir, (routeManifest) => {
+      routeManifest.routes.push({ ...routeManifest.routes[0] })
+    })
+    expect(() => packageRelease(fixtureDuplicate, 'static-duplicate-route', previousDuplicateDir))
+      .toThrow(/contains duplicate (path|url)/)
+  })
+
+  test('accepts a legitimate previous release and computes exact removals', () => {
+    const fixture = createFixture()
+    const initialArticles = [
+      article(),
+      article({ slug: 'second', title: 'Second article', themes: ['numerique'] }),
+    ]
+    buildSourceRelease(fixture, initialArticles)
+    writeClientBuild(fixture, initialArticles)
+    const initial = packageRelease(fixture, 'static-initial-legit')
+
+    const correctedArticles = [article()]
+    buildSourceRelease(fixture, correctedArticles)
+    writeClientBuild(fixture, correctedArticles)
+    const corrected = packageRelease(fixture, 'static-corrected-legit', join(fixture.root, 'static-initial-legit'))
+
+    expect(corrected.output.previousReleaseId).toBe(initial.releaseId)
+    expect(corrected.output.removedRoutes).toContainEqual({
+      path: 'blog/second/index.html',
+      url: '/blog/second/',
+    })
   })
 })

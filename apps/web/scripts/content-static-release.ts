@@ -666,6 +666,46 @@ function collectAssets(clientDir: string, routePaths: string[]): string[] {
   return [...assets].sort((a, b) => a.localeCompare(b))
 }
 
+// Mirrors the identity object built at generation time in
+// packageStaticContentRelease, but reconstructed from a previous release's
+// own manifest fields. routes/removedRoutes come from route-manifest.json
+// (the file whose checksum is independently verified below); assets and the
+// remaining provenance fields come from manifest.json's output section.
+function previousReleaseIdentity(
+  routeManifest: StaticContentRouteManifest,
+  releaseManifest: StaticContentReleaseManifest,
+): unknown {
+  return {
+    schemaVersion: releaseManifest.schemaVersion,
+    sourceReleaseId: releaseManifest.sourceRelease?.releaseId,
+    rendererCommit: releaseManifest.renderer?.commit,
+    rendererContractSha256: releaseManifest.renderer?.contractSha256,
+    securityPolicyVersion: releaseManifest.security?.policyVersion,
+    generationCommand: releaseManifest.generation?.command,
+    generationMode: releaseManifest.generation?.mode,
+    previousReleaseId: releaseManifest.output?.previousReleaseId ?? null,
+    routes: routeManifest.routes,
+    removedRoutes: routeManifest.removedRoutes,
+    assets: releaseManifest.output?.assets,
+  }
+}
+
+function assertSafeAndUniqueRoutes(label: string, routes: ReadonlyArray<{ path: unknown; url: unknown }>): void {
+  const seenPaths = new Set<string>()
+  const seenUrls = new Set<string>()
+  for (const route of routes) {
+    if (typeof route.path !== 'string') fail(`${label} entry is missing a path`)
+    if (typeof route.url !== 'string' || !route.url.startsWith('/')) {
+      fail(`${label} entry has an unsafe url: ${JSON.stringify(route.url)}`)
+    }
+    assertSafeRelativePath(route.path, `${label} path`)
+    if (seenPaths.has(route.path)) fail(`${label} contains duplicate path ${JSON.stringify(route.path)}`)
+    if (seenUrls.has(route.url)) fail(`${label} contains duplicate url ${JSON.stringify(route.url)}`)
+    seenPaths.add(route.path)
+    seenUrls.add(route.url)
+  }
+}
+
 function previousRelease(previousReleaseDir?: string): { releaseId: string | null; routes: StaticContentRoute[] } {
   if (!previousReleaseDir) return { releaseId: null, routes: [] }
   const root = resolve(previousReleaseDir)
@@ -673,14 +713,67 @@ function previousRelease(previousReleaseDir?: string): { releaseId: string | nul
   const releaseManifestPath = join(root, 'manifest.json')
   if (!existsSync(routeManifestPath)) fail(`previous release route manifest is missing: ${routeManifestPath}`)
   if (!existsSync(releaseManifestPath)) fail(`previous release manifest is missing: ${releaseManifestPath}`)
-  const routeManifest = readJson<StaticContentRouteManifest>(routeManifestPath)
+
+  // Read the raw route-manifest content once so the checksum below is
+  // computed over exactly the bytes on disk, not a re-serialization of the
+  // parsed structure.
+  const routeManifestRaw = readFileSync(routeManifestPath, 'utf8')
+  const routeManifest = JSON.parse(routeManifestRaw) as StaticContentRouteManifest
   const releaseManifest = readJson<StaticContentReleaseManifest>(releaseManifestPath)
-  if (routeManifest.schemaVersion !== STATIC_CONTENT_ROUTE_MANIFEST_SCHEMA_VERSION || !Array.isArray(routeManifest.routes)) {
+
+  if (
+    routeManifest.schemaVersion !== STATIC_CONTENT_ROUTE_MANIFEST_SCHEMA_VERSION
+    || !Array.isArray(routeManifest.routes)
+    || !Array.isArray(routeManifest.removedRoutes)
+  ) {
     fail(`previous release route manifest has unsupported schema ${JSON.stringify(routeManifest.schemaVersion)}`)
   }
-  if (releaseManifest.schemaVersion !== STATIC_CONTENT_RELEASE_SCHEMA_VERSION || !releaseManifest.releaseId) {
+  if (
+    releaseManifest.schemaVersion !== STATIC_CONTENT_RELEASE_SCHEMA_VERSION
+    || !releaseManifest.releaseId
+    || !releaseManifest.output
+    || !Array.isArray(releaseManifest.output.assets)
+    || !Array.isArray(releaseManifest.output.routes)
+    || !Array.isArray(releaseManifest.output.removedRoutes)
+  ) {
     fail(`previous static release has unsupported schema ${JSON.stringify(releaseManifest.schemaVersion)}`)
   }
+
+  // The route manifest is the file infra reads to compute a targeted purge.
+  // Its checksum must match what the release manifest committed to at
+  // generation time — a route-manifest.json edited after the fact, even
+  // without touching manifest.json, must be rejected.
+  const actualRouteManifestSha256 = sha256(routeManifestRaw)
+  if (actualRouteManifestSha256 !== releaseManifest.output.routeManifestSha256) {
+    fail(
+      `previous release route manifest checksum mismatch: expected ${releaseManifest.output.routeManifestSha256}, `
+      + `actual ${actualRouteManifestSha256}`,
+    )
+  }
+
+  // manifest.json's output.routes/removedRoutes are supposed to be identical
+  // to route-manifest.json's routes/removedRoutes — both are written from the
+  // same in-memory data at generation time. Require that agreement instead of
+  // silently trusting whichever copy happens to be read.
+  if (canonicalJson(releaseManifest.output.routes) !== canonicalJson(routeManifest.routes)) {
+    fail('previous release manifest routes do not match its route manifest')
+  }
+  if (canonicalJson(releaseManifest.output.removedRoutes) !== canonicalJson(routeManifest.removedRoutes)) {
+    fail('previous release manifest removedRoutes do not match its route manifest')
+  }
+
+  // Recompute the previous release's own identity the same way it was
+  // computed when it was generated. A manifest whose declared releaseId does
+  // not match its own recomputed content must never be trusted, the same
+  // principle already enforced for the source release in validateSourceRelease.
+  const expectedReleaseId = sha256(canonicalJson(previousReleaseIdentity(routeManifest, releaseManifest)))
+  if (releaseManifest.releaseId !== expectedReleaseId) {
+    fail(`previous static release identity mismatch: expected ${expectedReleaseId}, received ${releaseManifest.releaseId}`)
+  }
+
+  assertSafeAndUniqueRoutes('previous release route', routeManifest.routes)
+  assertSafeAndUniqueRoutes('previous release removed route', routeManifest.removedRoutes)
+
   return { releaseId: releaseManifest.releaseId, routes: routeManifest.routes }
 }
 
