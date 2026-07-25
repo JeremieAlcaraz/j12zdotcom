@@ -257,6 +257,42 @@ describe('packageStaticContentRelease', () => {
     expect(() => packageRelease(fixture, 'static')).toThrow('renderer contract mismatch')
   })
 
+  test('rejects an altered renderer contract path inventory before hashing', () => {
+    const fixture = createFixture()
+    const articles = [article()]
+    buildSourceRelease(fixture, articles)
+    writeClientBuild(fixture, articles)
+
+    const sourceManifestPath = join(fixture.sourceReleaseDir, 'manifest.json')
+    const originalManifest = readFileSync(sourceManifestPath, 'utf8')
+    const tamper = (mutate) => {
+      const manifest = JSON.parse(originalManifest)
+      mutate(manifest.renderer.contractPaths)
+      write(sourceManifestPath, JSON.stringify(manifest, null, 2) + '\n')
+    }
+
+    // Emptying the declared inventory does not change the release identity,
+    // because contractPaths is not part of what the release ID commits to.
+    // The canonical-inventory check must reject this independently.
+    tamper((paths) => { paths.length = 0 })
+    expect(() => packageRelease(fixture, 'static-empty')).toThrow('does not match the canonical renderer contract inventory')
+
+    tamper((paths) => { paths.pop() })
+    expect(() => packageRelease(fixture, 'static-missing')).toThrow(/canonical renderer contract inventory.*missing:/s)
+
+    tamper((paths) => { paths.push('src/pages/blog/index.astro') })
+    expect(() => packageRelease(fixture, 'static-unexpected')).toThrow(/canonical renderer contract inventory.*unexpected:/s)
+
+    tamper((paths) => { const [first, second] = paths; paths[0] = second; paths[1] = first })
+    expect(() => packageRelease(fixture, 'static-reordered')).toThrow('order does not match the canonical inventory')
+
+    tamper((paths) => { paths.push(paths[0]) })
+    expect(() => packageRelease(fixture, 'static-duplicate')).toThrow('contains duplicate entries')
+
+    write(sourceManifestPath, originalManifest)
+    expect(() => packageRelease(fixture, 'static-canonical')).not.toThrow()
+  })
+
   test('rejects inconsistent search and article route inventories', () => {
     const fixture = createFixture()
     const articles = [article()]

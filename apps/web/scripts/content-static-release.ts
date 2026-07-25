@@ -24,6 +24,7 @@ import {
   CONTENT_RELEASE_SCHEMA_VERSION,
   CONTENT_RELEASE_SECURITY_POLICY_VERSION,
   CONTENT_RENDERER_CONTRACT_VERSION,
+  RENDERER_CONTRACT_PATHS as CANONICAL_SOURCE_RENDERER_CONTRACT_PATHS,
   type ContentReleaseFile,
   type ContentReleaseManifest,
 } from './content-release.ts'
@@ -219,6 +220,33 @@ function contractHash(root: string, paths: readonly string[]): string {
   return sha256(chunks.join(''))
 }
 
+// The set of files that define renderer compatibility must never be trusted
+// from the artifact being validated — a rewritten manifest could otherwise
+// declare a reduced or empty contract, recompute a self-consistent hash and
+// release ID, and bypass the intended compatibility boundary entirely. Only
+// the canonical inventory exported by the source builder is authoritative.
+function assertCanonicalSourceContractPaths(declaredPaths: unknown): void {
+  if (!Array.isArray(declaredPaths) || declaredPaths.some((path) => typeof path !== 'string')) {
+    fail('source release renderer contractPaths must be an array of strings')
+  }
+  const declared = declaredPaths as string[]
+  const canonical: string[] = [...CANONICAL_SOURCE_RENDERER_CONTRACT_PATHS]
+
+  if (new Set(declared).size !== declared.length) {
+    fail('source release renderer contractPaths contains duplicate entries')
+  }
+  if (declared.length !== canonical.length || declared.some((path, index) => path !== canonical[index])) {
+    const missing = canonical.filter((path) => !declared.includes(path))
+    const unexpected = declared.filter((path) => !canonical.includes(path))
+    fail(
+      'source release renderer contractPaths does not match the canonical renderer contract inventory'
+      + (missing.length > 0 ? `; missing: ${missing.join(', ')}` : '')
+      + (unexpected.length > 0 ? `; unexpected: ${unexpected.join(', ')}` : '')
+      + (missing.length === 0 && unexpected.length === 0 ? '; order does not match the canonical inventory' : ''),
+    )
+  }
+}
+
 function sourceReleaseIdentity(manifest: ContentReleaseManifest): unknown {
   return {
     schemaVersion: manifest.schemaVersion,
@@ -264,8 +292,8 @@ function validateSourceRelease(
   }
 
   const rendererWebRoot = join(rendererRoot, 'apps', 'web')
-  const sourceContractPaths = manifest.renderer.contractPaths ?? []
-  const actualSourceContract = contractHash(rendererWebRoot, sourceContractPaths)
+  assertCanonicalSourceContractPaths(manifest.renderer.contractPaths)
+  const actualSourceContract = contractHash(rendererWebRoot, CANONICAL_SOURCE_RENDERER_CONTRACT_PATHS)
   if (actualSourceContract !== manifest.renderer.contractSha256) {
     fail(`renderer contract mismatch: source release requires ${manifest.renderer.contractSha256}, actual renderer is ${actualSourceContract}`)
   }

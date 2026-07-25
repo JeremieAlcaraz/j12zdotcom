@@ -42,7 +42,13 @@ const IMPORT_RE = /^\s*import[\s\S]*?from\s+['"]([^'"]+)['"];?\s*$/gm
 const ALLOWED_IMPORTS = new Set([
   '@/features/blog/components/core-editorial-components',
 ])
-const RENDERER_CONTRACT_PATHS = [
+// Canonical source renderer contract inventory. This is the single source of
+// truth for which files define renderer compatibility for a source release.
+// Consumers (the static SSG renderer) must compare a manifest's declared
+// contractPaths against this list with exact equality before trusting any
+// hash computed over it — the manifest itself must never be the source of
+// truth for which paths belong to the contract.
+export const RENDERER_CONTRACT_PATHS = [
   'astro.config.ts',
   'scripts/content-release-safety.ts',
   'src/content/collections/articles.ts',
