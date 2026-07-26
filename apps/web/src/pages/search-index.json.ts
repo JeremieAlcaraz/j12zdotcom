@@ -82,7 +82,7 @@ export async function GET() {
       lifecycleStatus: r.lifecycleStatus ?? '',
       eventDate: r.eventDate,
     })),
-  ]
+  ].sort((a, b) => a.kind.localeCompare(b.kind) || a.id.localeCompare(b.id))
 
   return new Response(JSON.stringify(records), {
     headers: { 'Content-Type': 'application/json' },

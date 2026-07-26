@@ -1,6 +1,7 @@
 ---
 import '@styles/index.css'
 import FaqSection from '@shared/ui/faq/ui/FaqSection.astro'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 
 export const prerender = false
 
@@ -39,6 +40,7 @@ const faqItems = [
     <title>FAQ Benchmark — SEO + Motion</title>
   </head>
   <body class="bg-base-100 text-base-content min-h-screen">
+    <DevResponsiveTools />
     <main class="mx-auto min-h-screen w-full max-w-5xl px-6 py-14">
       <FaqSection
         title="FAQ SEO + Motion (Phase 2)"

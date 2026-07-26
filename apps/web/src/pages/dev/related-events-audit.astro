@@ -1,0 +1,30 @@
+---
+import '@styles/index.css'
+import '@/features/blog/ui/blog-theme.css'
+import RelatedEventsAuditView from '@/features/blog/dev/RelatedEventsAudit'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
+
+export const prerender = false
+
+if (!import.meta.env.DEV) {
+  return Astro.redirect('/404')
+}
+---
+
+<!doctype html>
+<html lang="fr" data-theme="morning">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Audit ArticleRelatedEvents — Dev</title>
+  </head>
+  <body class="blog-page native-cursor">
+    <DevResponsiveTools />
+    <RelatedEventsAuditView client:load />
+
+    <script>
+      import '@/features/blog/components/sources/core/article-related-events.client'
+    </script>
+  </body>
+</html>

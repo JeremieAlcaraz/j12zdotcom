@@ -1,0 +1,112 @@
+---
+import ResponsiveDock from './ResponsiveDock.astro'
+import TwSizeIndicator from './TwSizeIndicator.astro'
+import { RESPONSIVE_PREVIEW_PARAM } from '../lib/responsiveViewport'
+
+const isEmbeddedPreview = Astro.url.searchParams.get(RESPONSIVE_PREVIEW_PARAM) === '1'
+const showTools = import.meta.env.DEV && !isEmbeddedPreview
+---
+
+{
+  showTools && (
+    <dev-responsive-tools class="fixed bottom-2 right-2 z-[1000] print:hidden">
+      <details data-dev-tools-menu class="group relative">
+        <summary
+          class="border-base-300 bg-base-100 text-base-content hover:border-primary hover:text-primary focus-visible:outline-primary flex cursor-pointer list-none items-center justify-center rounded-lg border font-mono text-[8px] font-black tracking-tight opacity-60 shadow-sm transition hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden"
+          style="width: 32px; height: 32px;"
+          aria-label="Ouvrir les outils de développement"
+          title="Outils de développement"
+        >
+          DEV
+        </summary>
+
+        <div
+          class="border-base-300 bg-base-100 text-base-content absolute right-0 grid max-w-[calc(100vw-1rem)] gap-2 rounded-xl border p-2 shadow-lg"
+          style="bottom: 40px; width: 208px;"
+        >
+          <p class="text-base-content/50 px-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em]">
+            Outils dev
+          </p>
+          <TwSizeIndicator />
+          <ResponsiveDock />
+          <a
+            data-dev-tools-action
+            href="/dev"
+            target="_blank"
+            rel="noreferrer"
+            class="border-base-300 bg-base-100 text-base-content hover:border-primary hover:text-primary focus-visible:outline-primary flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2"
+            style="min-height: 32px;"
+            aria-label="Ouvrir le hub des outils de développement"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="size-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="4" y="4" width="6" height="6" rx="1" />
+              <rect x="14" y="4" width="6" height="6" rx="1" />
+              <rect x="4" y="14" width="6" height="6" rx="1" />
+              <rect x="14" y="14" width="6" height="6" rx="1" />
+            </svg>
+            <span>Ouvrir le hub dev</span>
+          </a>
+        </div>
+      </details>
+    </dev-responsive-tools>
+  )
+}
+
+<script>
+  import { RESPONSIVE_PREVIEW_PARAM } from '../lib/responsiveViewport'
+
+  class DevResponsiveToolsElement extends HTMLElement {
+    private menu: HTMLDetailsElement | null = null
+
+    private closeOnOutsideClick = (event: PointerEvent) => {
+      if (this.menu?.open && !this.contains(event.target as Node)) {
+        this.menu.open = false
+      }
+    }
+
+    private closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !this.menu?.open) return
+      this.menu.open = false
+      this.querySelector<HTMLElement>('summary')?.focus()
+    }
+
+    private closeAfterAction = (event: Event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest('[data-responsive-dock-link], [data-dev-tools-action]') &&
+        this.menu
+      ) {
+        this.menu.open = false
+      }
+    }
+
+    connectedCallback() {
+      if (new URL(window.location.href).searchParams.has(RESPONSIVE_PREVIEW_PARAM)) {
+        this.remove()
+        return
+      }
+
+      this.menu = this.querySelector('[data-dev-tools-menu]')
+      document.addEventListener('pointerdown', this.closeOnOutsideClick)
+      document.addEventListener('keydown', this.closeOnEscape)
+      this.addEventListener('click', this.closeAfterAction)
+    }
+
+    disconnectedCallback() {
+      document.removeEventListener('pointerdown', this.closeOnOutsideClick)
+      document.removeEventListener('keydown', this.closeOnEscape)
+      this.removeEventListener('click', this.closeAfterAction)
+    }
+  }
+
+  if (!customElements.get('dev-responsive-tools')) {
+    customElements.define('dev-responsive-tools', DevResponsiveToolsElement)
+  }
+</script>

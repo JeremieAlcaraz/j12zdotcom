@@ -4,6 +4,7 @@ import { BackgroundLayer } from './BackgroundLayer'
 import { CalendarIcon } from './CalendarIcon'
 import { MascotLayer } from './MascotLayer'
 import { TextLayer } from './TextLayer'
+import { fitMetaText } from './metaTextFit'
 
 interface CoverSVGProps {
   event: Event
@@ -33,7 +34,7 @@ const MONTH_INDEX: Record<string, number> = {
 }
 
 const WEEKDAYS_FR = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi']
-type MetaRow = { icon: string; label: string }
+type MetaRow = { icon: string; label: string; compactLabel?: string }
 const FORMAT_CANVAS: Record<CoverFormat, { width: number; height: number }> = {
   og: { width: 1200, height: 630 },
   card: { width: 1200, height: 900 },
@@ -43,7 +44,19 @@ type FormatLayout = {
   text: { x: number; y: number; maxWidth: number }
   textStyle: { titleFontSize: number; typeFontSize: number }
   calendar: { x: number; y: number; size: number }
-  meta: { x: number; y: number; rowWidth: number; rowHeight: number; rowGap: number; iconFontSize: number; labelFontSize: number }
+  meta: {
+    x: number
+    y: number
+    rowWidth: number
+    rowHeight: number
+    rowGap: number
+    iconInset: number
+    labelInset: number
+    rightPadding: number
+    iconFontSize: number
+    labelFontSize: number
+    minLabelFontSize: number
+  }
 }
 
 const FORMAT_LAYOUTS: Record<CoverFormat, FormatLayout> = {
@@ -52,14 +65,38 @@ const FORMAT_LAYOUTS: Record<CoverFormat, FormatLayout> = {
     text: { x: 360, y: 200, maxWidth: 560 },
     textStyle: { titleFontSize: 72, typeFontSize: 22 },
     calendar: { x: 1020, y: 40, size: 0.9 },
-    meta: { x: 920, y: 188, rowWidth: 270, rowHeight: 56, rowGap: 14, iconFontSize: 22, labelFontSize: 20 },
+    meta: {
+      x: 920,
+      y: 188,
+      rowWidth: 270,
+      rowHeight: 56,
+      rowGap: 14,
+      iconInset: 18,
+      labelInset: 54,
+      rightPadding: 18,
+      iconFontSize: 22,
+      labelFontSize: 20,
+      minLabelFontSize: 16,
+    },
   },
   card: {
     mascot: { x: 585, y: 250, width: 650, height: 650 },
     text: { x: 80, y: 180, maxWidth: 560 },
     textStyle: { titleFontSize: 80, typeFontSize: 22 },
     calendar: { x: 960, y: 70, size: 1.2 },
-    meta: { x: 80, y: 586, rowWidth: 500, rowHeight: 64, rowGap: 16, iconFontSize: 26, labelFontSize: 24 },
+    meta: {
+      x: 80,
+      y: 586,
+      rowWidth: 500,
+      rowHeight: 64,
+      rowGap: 16,
+      iconInset: 18,
+      labelInset: 54,
+      rightPadding: 18,
+      iconFontSize: 26,
+      labelFontSize: 24,
+      minLabelFontSize: 18,
+    },
   },
 }
 
@@ -84,6 +121,16 @@ function normalize(value: string): string {
     .trim()
 }
 
+const WEEKDAY_SHORT_FR: Record<string, string> = {
+  Dimanche: 'Dim.',
+  Lundi: 'Lun.',
+  Mardi: 'Mar.',
+  Mercredi: 'Mer.',
+  Jeudi: 'Jeu.',
+  Vendredi: 'Ven.',
+  Samedi: 'Sam.',
+}
+
 const MONTH_LABELS_FR: Record<string, string> = {
   JAN: 'Janvier',
   FEV: 'Février',
@@ -103,23 +150,46 @@ const MONTH_LABELS_FR: Record<string, string> = {
   DEC: 'Décembre',
 }
 
+const MONTH_LABELS_SHORT_FR: Record<string, string> = {
+  JAN: 'janv.',
+  FEV: 'févr.',
+  FEB: 'févr.',
+  MAR: 'mars',
+  AVR: 'avr.',
+  APR: 'avr.',
+  MAI: 'mai',
+  MAY: 'mai',
+  JUN: 'juin',
+  JUL: 'juil.',
+  AOU: 'août',
+  AUG: 'août',
+  SEP: 'sept.',
+  OCT: 'oct.',
+  NOV: 'nov.',
+  DEC: 'déc.',
+}
+
 function extractCity(location?: string): string | undefined {
   if (!location) return undefined
   const normalized = location.trim()
   if (!normalized) return undefined
-  return normalized.split(/[|,/-]/)[0]?.trim() || normalized
+  return normalized.split(/[|,/]/)[0]?.trim() || normalized
 }
 
 function buildDateBadge(meta: Event['meta']): MetaRow {
   const weekday = getWeekday(meta) ?? 'Date'
   const dayNum = Number.parseInt(meta.day, 10)
   const day = Number.isFinite(dayNum) ? String(dayNum).padStart(2, '0') : meta.day
-  const month = MONTH_LABELS_FR[meta.month.toUpperCase()] ?? meta.month
+  const monthKey = meta.month.toUpperCase()
+  const month = MONTH_LABELS_FR[monthKey] ?? meta.month
+  const shortWeekday = WEEKDAY_SHORT_FR[weekday] ?? weekday
+  const shortMonth = MONTH_LABELS_SHORT_FR[monthKey] ?? month
   const time = meta.time?.trim() || '--h--'
 
   return {
     icon: '🗓️',
     label: `${weekday} ${day} ${month} à ${time}`,
+    compactLabel: `${shortWeekday} ${day} ${shortMonth} · ${time}`,
   }
 }
 
@@ -132,11 +202,19 @@ function buildModeBadge(meta: Event['meta']): MetaRow {
     formatKey.includes('distanc')
 
   if (isOnline) {
-    return { icon: '💻', label: 'En ligne - Google Meet' }
+    return {
+      icon: '💻',
+      label: 'En ligne - Google Meet',
+      compactLabel: 'En ligne · Google Meet',
+    }
   }
 
   const city = extractCity(meta.location) || 'Ville'
-  return { icon: '📍', label: `En présentiel - ${city}` }
+  return {
+    icon: '📍',
+    label: `En présentiel - ${city}`,
+    compactLabel: `À ${city}`,
+  }
 }
 
 function buildMetaRows(meta: Event['meta']): MetaRow[] {
@@ -195,6 +273,25 @@ export function CoverSVG({ event, format = 'og', className, style, svgRef }: Cov
         <g id="meta-strip">
           {metaRows.map((row, idx) => {
             const y = rowY + idx * (rowHeight + rowGap)
+            const maxLabelWidth = rowWidth - layout.meta.labelInset - layout.meta.rightPadding
+            let renderedLabel = row.label
+            let labelFit = fitMetaText({
+              label: renderedLabel,
+              preferredFontSize: layout.meta.labelFontSize,
+              minFontSize: layout.meta.minLabelFontSize,
+              maxWidth: maxLabelWidth,
+            })
+
+            if (labelFit.textLength && row.compactLabel) {
+              renderedLabel = row.compactLabel
+              labelFit = fitMetaText({
+                label: renderedLabel,
+                preferredFontSize: layout.meta.labelFontSize,
+                minFontSize: layout.meta.minLabelFontSize,
+                maxWidth: maxLabelWidth,
+              })
+            }
+
             return (
               <g key={`${row.icon}-${row.label}-${idx}`}>
                 <animateTransform
@@ -220,7 +317,7 @@ export function CoverSVG({ event, format = 'og', className, style, svgRef }: Cov
                   opacity="0.95"
                 />
                 <text
-                  x={sidebarX + 18}
+                  x={sidebarX + layout.meta.iconInset}
                   y={y + rowHeight / 2}
                   fontSize={layout.meta.iconFontSize}
                   fontFamily="system-ui, sans-serif"
@@ -229,15 +326,17 @@ export function CoverSVG({ event, format = 'og', className, style, svgRef }: Cov
                   {row.icon}
                 </text>
                 <text
-                  x={sidebarX + 54}
+                  x={sidebarX + layout.meta.labelInset}
                   y={y + rowHeight / 2}
                   fill="#4b2b7c"
-                  fontSize={layout.meta.labelFontSize}
+                  fontSize={labelFit.fontSize}
                   fontFamily="system-ui, sans-serif"
                   fontWeight="700"
                   dominantBaseline="middle"
+                  textLength={labelFit.textLength}
+                  lengthAdjust={labelFit.textLength ? 'spacingAndGlyphs' : undefined}
                 >
-                  {row.label}
+                  {renderedLabel}
                 </text>
               </g>
             )

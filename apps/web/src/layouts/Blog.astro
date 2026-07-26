@@ -9,6 +9,7 @@ import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
 import HeartScrollProgress from '@/features/blog/ui/HeartScrollProgress'
 import CustomCursor from '@/features/blog/ui/CustomCursor'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 
 const { title, description, image, isArticle = false, noindex = false } = Astro.props
 ---
@@ -49,6 +50,7 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
   </head>
 
   <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
+    <DevResponsiveTools />
     <div class="app-header-shell blog-header-shell sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
       <Header />
     </div>

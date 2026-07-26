@@ -3,6 +3,8 @@ import '@styles/index.css'
 import StyleGuideHeader from '@/dev/style-guide/StyleGuideHeader.astro'
 import StyleGuideFooter from '@/dev/style-guide/StyleGuideFooter.astro'
 import { ClientRouter } from 'astro:transitions'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
+
 const { title = 'Style Guide' } = Astro.props
 ---
 <!doctype html>
@@ -14,6 +16,7 @@ const { title = 'Style Guide' } = Astro.props
     <ClientRouter />
   </head>
   <body class="min-h-screen">
+    <DevResponsiveTools />
     <div class="grid min-h-screen grid-rows-[auto_1fr_auto]">
       <header class="sticky top-0 z-50">
         <StyleGuideHeader />

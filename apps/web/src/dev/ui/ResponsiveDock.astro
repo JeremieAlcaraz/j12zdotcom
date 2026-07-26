@@ -1,0 +1,63 @@
+---
+const showDock = import.meta.env.DEV
+---
+
+{
+  showDock && (
+    <responsive-dock>
+      <a
+        data-responsive-dock-link
+        href="/dev/responsive"
+        target="_blank"
+        rel="noreferrer"
+        class="border-base-300 bg-base-100 text-base-content hover:border-primary hover:text-primary focus-visible:outline-primary flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2"
+        style="min-height: 32px;"
+        aria-label="Ouvrir le simulateur responsive pour cette page"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="size-3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+        <span>Ouvrir le simulateur responsive</span>
+      </a>
+    </responsive-dock>
+  )
+}
+
+<script>
+  import {
+    normalizeResponsivePreviewPath,
+    RESPONSIVE_PREVIEW_PARAM,
+  } from '../lib/responsiveViewport'
+
+  class ResponsiveDockElement extends HTMLElement {
+    connectedCallback() {
+      if (new URL(window.location.href).searchParams.has(RESPONSIVE_PREVIEW_PARAM)) {
+        this.remove()
+        return
+      }
+
+      const link = this.querySelector<HTMLAnchorElement>('[data-responsive-dock-link]')
+      if (!link) return
+
+      link.addEventListener('click', () => {
+        const currentPath = normalizeResponsivePreviewPath(
+          `${window.location.pathname}${window.location.search}${window.location.hash}`,
+          window.location.origin
+        )
+        link.href = `/dev/responsive?url=${encodeURIComponent(currentPath)}`
+      })
+    }
+  }
+
+  if (!customElements.get('responsive-dock')) {
+    customElements.define('responsive-dock', ResponsiveDockElement)
+  }
+</script>

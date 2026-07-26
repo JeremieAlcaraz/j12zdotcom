@@ -25,11 +25,13 @@ export async function getContentByTheme(theme: string): Promise<ContentRecord[]>
     ...articles.map(normalizeArticle),
     ...offers.map(normalizeOffer),
     ...events.map(normalizeEvent),
-  ].filter(
-    r =>
-      r.themes.includes(theme as any) &&
-      isPublicContent({ editorialStatus: r.editorialStatus, lifecycleStatus: r.lifecycleStatus }),
-  )
+  ]
+    .filter(
+      r =>
+        r.themes.includes(theme as any) &&
+        isPublicContent({ editorialStatus: r.editorialStatus, lifecycleStatus: r.lifecycleStatus }),
+    )
+    .sort((a, b) => a.kind.localeCompare(b.kind) || a.id.localeCompare(b.id))
 }
 
 /**

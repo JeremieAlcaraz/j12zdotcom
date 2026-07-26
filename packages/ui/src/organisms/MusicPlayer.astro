@@ -6,12 +6,14 @@
 
   interface Props {
     base?: 100 | 200 | 300
+    id?: string
   }
 
-  const { base = 200 } = Astro.props as Props
+  const { base = 200, id } = Astro.props as Props
 
-  // UID par instance pour cibler le bon DOM même avec ClientRouter
-  const playerId = `mp-${Math.random().toString(36).slice(2, 9)}`
+  // Stable at build time so identical static releases remain byte-for-byte
+  // deterministic. Pages with several identical players can provide an id.
+  const playerId = id ?? `mp-${base}`
 ---
 
 <BaseCard

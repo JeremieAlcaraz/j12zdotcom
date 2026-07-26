@@ -1,6 +1,7 @@
 ---
 import Button from '@jeremie/ui/atoms/Button.astro'
 import '@styles/index.css'
+import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 
 export const prerender = false
 
@@ -18,6 +19,7 @@ if (!import.meta.env.DEV) {
     <title>Button Pilot - Uno Ready</title>
   </head>
   <body class="bg-base-100 text-base-content min-h-screen">
+    <DevResponsiveTools />
     <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
       <h1 class="mb-3 text-3xl font-bold">Button Pilot</h1>
       <p class="text-base-content/70 mb-8">

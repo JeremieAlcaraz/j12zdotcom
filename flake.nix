@@ -348,6 +348,66 @@
           };
         };
 
+        # Builder immuable des releases de contenu. Il compile le miroir MDX
+        # public puis peut le rendre en artefact partial-SSG avec le vrai renderer
+        # Astro, sans construire le toplevel Mimosa. L'activation reste dans infra.
+        contentReleaseBuilder = pkgs.stdenv.mkDerivation {
+          pname = "j12zdotcom-content-release-builder";
+          version = "1.0.0";
+          src = siteSrc;
+
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+
+          installPhase = ''
+            set -ex
+            mkdir -p "$out/bin" "$out/apps"
+            cp package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json "$out/"
+            cp -r apps/web apps/core "$out/apps/"
+            cp -r packages "$out/packages"
+            ln -s ${webRuntimeDeps}/node_modules "$out/node_modules"
+
+            for workspaceNodeModules in ${webRuntimeDeps}/apps/*/node_modules ${webRuntimeDeps}/packages/*/node_modules; do
+              if [ -e "$workspaceNodeModules" ]; then
+                rel="''${workspaceNodeModules#${webRuntimeDeps}/}"
+                mkdir -p "$out/$(dirname "$rel")"
+                if [ "$rel" = "apps/web/node_modules" ]; then
+                  mkdir -p "$out/$rel"
+                  cp -R -P "$workspaceNodeModules"/. "$out/$rel"/
+                else
+                  ln -s "$workspaceNodeModules" "$out/$rel"
+                fi
+              fi
+            done
+
+            makeWrapper ${nodejs}/bin/node "$out/bin/build-j12z-content-release" \
+              --chdir "$out" \
+              --add-flags "--experimental-strip-types" \
+              --add-flags "apps/web/scripts/build-j12z-content-release.ts"
+
+            makeWrapper ${nodejs}/bin/node "$out/bin/build-j12z-content-static-release" \
+              --chdir "$out" \
+              --prefix PATH : ${lib.makeBinPath [ pkgs.pnpm_9 nodejs ]} \
+              --add-flags "--experimental-strip-types" \
+              --add-flags "apps/web/scripts/build-j12z-content-static-release.ts"
+
+            test -e "$out/apps/web/scripts/build-j12z-content-release.ts"
+            test -e "$out/apps/web/scripts/build-j12z-content-static-release.ts"
+            test -e "$out/apps/web/scripts/content-release.ts"
+            test -e "$out/apps/web/scripts/content-static-release.ts"
+            test -e "$out/apps/web/node_modules/@astrojs/mdx"
+            test -e "$out/apps/web/node_modules/gray-matter"
+            test -e "$out/apps/core/package.json"
+            test -e "$out/packages/ui/package.json"
+          '';
+
+          meta = with pkgs.lib; {
+            description = "Versioned MDX source and partial-SSG content release builders";
+            homepage = "https://jeremiealcaraz.com";
+            license = licenses.mit;
+            platforms = platforms.linux ++ platforms.darwin;
+          };
+        };
+
         # Installation PNPM de Core, isolée des sources applicatives. Les liens
         # workspace sont copiés ensuite dans `coreRuntime`, où ils se résolvent
         # vers les sources complètes grâce à la même arborescence apps/packages.
@@ -464,6 +524,7 @@
           core-deps-store = pnpmDepsCore;
           core-runtime = coreRuntime;
           content-sync = contentSyncRuntime;
+          content-release-builder = contentReleaseBuilder;
           deps = pnpmDepsWeb;   # compat: alias du store web historique
         };
 

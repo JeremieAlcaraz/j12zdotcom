@@ -1,8 +1,9 @@
 ---
 import BlogLayout from '@/layouts/Blog.astro'
 import { getSinglePage } from '@shared/utils/contentParser'
-import { render } from 'astro:content'
+import { getCollection, render } from 'astro:content'
 import type { GetStaticPaths } from 'astro'
+import { createElement } from 'react'
 import Accordion from '@shared/shortcodes/Accordion.shortcode.astro'
 import Button from '@shared/shortcodes/Button.shortcode.astro'
 import Notice from '@shared/shortcodes/Notice.shortcode.astro'
@@ -11,6 +12,16 @@ import Video from '@shared/shortcodes/Video.shortcode.astro'
 import Youtube from '@shared/shortcodes/Youtube.shortcode.astro'
 import * as BlogComponents from '@/features/blog/components/article-mdx-components'
 import { ArticleRichText } from '@/features/blog/components/core-editorial-components'
+import ArticleEventCard, {
+  type ArticleEventCardAuthorProps,
+} from '@/features/blog/components/sources/core/article-event-card'
+import ArticleRelatedEvents, {
+  type ArticleRelatedEventsAuthorProps,
+} from '@/features/blog/components/sources/core/article-related-events'
+import {
+  resolveArticleEventCard,
+  resolveArticleEventCards,
+} from '@/features/blog/components/sources/core/article-event-card-resolver'
 import FabSpeedDial from '@jeremie/ui/molecules/FabSpeedDial.astro'
 import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
@@ -54,7 +65,51 @@ const outlineHeadings = hasMarkdownTitle
       { depth: 1, slug: 'article-start', text: post?.data.title ?? 'Article' },
       ...markdownHeadings.filter(heading => heading.depth === 2),
     ]
-const components = { ...BlogComponents, Accordion, Button, Notice, PodcastPlayer, Video, Youtube }
+const eventEntries = await getCollection('events')
+const canRenderEvent = (eventEntry: (typeof eventEntries)[number]) => isPublicContent({
+  editorialStatus: eventEntry.data.editorialStatus,
+  lifecycleStatus: eventEntry.data.lifecycleStatus,
+})
+
+function ArticleEventCardForArticle(props: ArticleEventCardAuthorProps) {
+  const event = resolveArticleEventCard({
+    eventSlug: props.eventSlug,
+    eventEntries,
+    canRender: canRenderEvent,
+  })
+
+  return createElement(ArticleEventCard, {
+    ...props,
+    eventSlug: event.id,
+    event,
+  })
+}
+
+function ArticleRelatedEventsForArticle(props: ArticleRelatedEventsAuthorProps) {
+  const events = resolveArticleEventCards({
+    eventSlugs: props.eventSlugs,
+    eventEntries,
+    canRender: canRenderEvent,
+  })
+
+  return createElement(ArticleRelatedEvents, {
+    ...props,
+    eventSlugs: events.map(event => event.id),
+    events,
+  })
+}
+
+const components = {
+  ...BlogComponents,
+  ArticleEventCard: ArticleEventCardForArticle,
+  ArticleRelatedEvents: ArticleRelatedEventsForArticle,
+  Accordion,
+  Button,
+  Notice,
+  PodcastPlayer,
+  Video,
+  Youtube,
+}
 
 function formatArticleDate(date: Date | string | undefined) {
   if (!date) return ''
@@ -444,6 +499,10 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
         document.removeEventListener('fab:action', handleNewActions)
       )
     })()
+  </script>
+
+  <script>
+    import '@/features/blog/components/sources/core/article-related-events.client'
   </script>
 </BlogLayout>
 

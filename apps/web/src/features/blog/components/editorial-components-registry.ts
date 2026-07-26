@@ -106,6 +106,18 @@ export const editorialComponentsRegistry = [
     type: 'core',
   },
   {
+    component: 'ArticleEventCard',
+    role: 'Carte d’événement lié résolue depuis le slug canonique, sans dupliquer ses données dans l’article.',
+    source: './sources/core/article-event-card.tsx',
+    type: 'core',
+  },
+  {
+    component: 'ArticleRelatedEvents',
+    role: 'Collection premium d’événements liés : zéro rendu vide, cartes compactes homogènes, statuts accessibles et rail natif contrôlé.',
+    source: './sources/core/article-related-events.tsx',
+    type: 'core',
+  },
+  {
     component: 'ArticleRichText',
     role: 'Wrapper article du contenu Markdown/HTML généré automatiquement, basé sur le système .prose partagé.',
     source: '@/shared/ui/rich-content/RichText.astro',
