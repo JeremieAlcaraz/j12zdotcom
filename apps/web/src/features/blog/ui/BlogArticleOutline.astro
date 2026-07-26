@@ -1,12 +1,13 @@
 ---
 import type { MarkdownHeading } from 'astro'
+import { filterBlogArticleOutlineHeadings } from './blog-article-outline'
 
 interface Props {
   headings: MarkdownHeading[]
 }
 
 const { headings } = Astro.props
-const outlineHeadings = headings.filter(heading => heading.depth === 1 || heading.depth === 2)
+const outlineHeadings = filterBlogArticleOutlineHeadings(headings)
 ---
 
 {outlineHeadings.length > 1 && (
