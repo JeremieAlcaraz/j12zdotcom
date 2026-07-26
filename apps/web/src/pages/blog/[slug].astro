@@ -27,6 +27,7 @@ import MusicPlayer from '@jeremie/ui/organisms/MusicPlayer.astro'
 import FocusEscapeHint from '@jeremie/ui/molecules/FocusEscapeHint.astro'
 import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
 import BlogArticleOutline from '@/features/blog/ui/BlogArticleOutline.astro'
+import { filterBlogArticleOutlineHeadings } from '@/features/blog/ui/blog-article-outline'
 import BlogRelatedPosts from '@/features/blog/ui/BlogRelatedPosts.astro'
 import { getBlogThemeLabel } from '@/features/blog/model/theme-labels'
 import { isPublicContent } from '@/content/visibility'
@@ -57,14 +58,7 @@ if (post?.id === 'demo-core-components') {
 
 const rendered = post ? await render(post) : null
 const Content = rendered?.Content
-const markdownHeadings = rendered?.headings.filter(heading => heading.depth === 1 || heading.depth === 2) ?? []
-const hasMarkdownTitle = markdownHeadings.some(heading => heading.depth === 1)
-const outlineHeadings = hasMarkdownTitle
-  ? markdownHeadings
-  : [
-      { depth: 1, slug: 'article-start', text: post?.data.title ?? 'Article' },
-      ...markdownHeadings.filter(heading => heading.depth === 2),
-    ]
+const outlineHeadings = filterBlogArticleOutlineHeadings(rendered?.headings ?? [])
 const eventEntries = await getCollection('events')
 const canRenderEvent = (eventEntry: (typeof eventEntries)[number]) => isPublicContent({
   editorialStatus: eventEntry.data.editorialStatus,
