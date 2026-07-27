@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import {
   chmodSync,
   cpSync,
@@ -9,12 +9,13 @@ import {
   readdirSync,
   readlinkSync,
   realpathSync,
+  renameSync,
   rmSync,
   statSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { hostname as osHostname, tmpdir } from 'node:os'
 import { basename, dirname, extname, join, normalize, relative, resolve, sep } from 'node:path'
 
 import matter from 'gray-matter'
@@ -129,6 +130,33 @@ export type RenderStaticContentReleaseOptions = Omit<PackageStaticContentRelease
   workspaceParent?: string
 }
 
+export const RENDERER_WORKSPACE_LOCK_SCHEMA_VERSION = '1.0.0'
+export const RENDERER_WORKSPACE_LOCK_METADATA_FILE = 'owner.json'
+
+export type RendererWorkspaceLockMetadata = {
+  schemaVersion: string
+  createdAt: string
+  hostname: string
+  ownerToken: string
+  pid: number
+  workspaceKey: string
+}
+
+export type RendererWorkspaceLockOptions = {
+  hostname?: string
+  installSignalHandlers?: boolean
+  isProcessAlive?: (pid: number) => boolean
+  now?: () => Date
+  ownerToken?: string
+  pid?: number
+}
+
+export type RendererWorkspaceLock = {
+  metadata: RendererWorkspaceLockMetadata
+  path: string
+  release: () => void
+}
+
 type ArticleDescriptor = {
   slug: string
   themes: string[]
@@ -142,6 +170,161 @@ type ValidatedSourceRelease = {
 
 function fail(message: string): never {
   throw new Error(`[content-static-release] ${message}`)
+}
+
+function isErrnoException(error: unknown, code: string): boolean {
+  return error instanceof Error && 'code' in error && error.code === code
+}
+
+function defaultIsProcessAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (error) {
+    if (isErrnoException(error, 'ESRCH')) return false
+    // EPERM means that the process exists but this user cannot signal it. Any
+    // unknown liveness error must also fail closed rather than steal a lock.
+    return true
+  }
+}
+
+function parseRendererWorkspaceLock(path: string): RendererWorkspaceLockMetadata {
+  const metadataPath = join(path, RENDERER_WORKSPACE_LOCK_METADATA_FILE)
+  let value: unknown
+  try {
+    value = JSON.parse(readFileSync(metadataPath, 'utf8'))
+  } catch (error) {
+    fail(`renderer workspace lock is unreadable and must be inspected manually: ${path} (${error instanceof Error ? error.message : String(error)})`)
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    fail(`renderer workspace lock metadata is invalid and must be inspected manually: ${path}`)
+  }
+  const metadata = value as Partial<RendererWorkspaceLockMetadata>
+  if (
+    metadata.schemaVersion !== RENDERER_WORKSPACE_LOCK_SCHEMA_VERSION
+    || typeof metadata.createdAt !== 'string'
+    || !Number.isFinite(Date.parse(metadata.createdAt))
+    || typeof metadata.hostname !== 'string'
+    || metadata.hostname.length === 0
+    || typeof metadata.ownerToken !== 'string'
+    || metadata.ownerToken.length === 0
+    || !Number.isSafeInteger(metadata.pid)
+    || (metadata.pid ?? 0) <= 0
+    || typeof metadata.workspaceKey !== 'string'
+    || metadata.workspaceKey.length === 0
+  ) {
+    fail(`renderer workspace lock metadata is invalid and must be inspected manually: ${path}`)
+  }
+  return metadata as RendererWorkspaceLockMetadata
+}
+
+export function acquireRendererWorkspaceLock(
+  workspaceRoot: string,
+  options: RendererWorkspaceLockOptions = {},
+): RendererWorkspaceLock {
+  const path = `${workspaceRoot}.lock`
+  const currentHostname = options.hostname ?? osHostname()
+  const currentPid = options.pid ?? process.pid
+  const now = options.now ?? (() => new Date())
+  const isProcessAlive = options.isProcessAlive ?? defaultIsProcessAlive
+  const ownerToken = options.ownerToken ?? randomUUID()
+  const metadata: RendererWorkspaceLockMetadata = {
+    schemaVersion: RENDERER_WORKSPACE_LOCK_SCHEMA_VERSION,
+    createdAt: now().toISOString(),
+    hostname: currentHostname,
+    ownerToken,
+    pid: currentPid,
+    workspaceKey: basename(workspaceRoot),
+  }
+
+  if (!Number.isSafeInteger(currentPid) || currentPid <= 0) fail(`renderer workspace lock PID is invalid: ${currentPid}`)
+  if (!currentHostname) fail('renderer workspace lock hostname is empty')
+  if (!ownerToken) fail('renderer workspace lock owner token is empty')
+
+  // Prepare complete metadata outside the canonical lock path, then rename the
+  // directory into place. Contenders therefore see either no lock or a fully
+  // readable lock; they never observe the mkdir/write metadata gap.
+  const pendingPath = `${path}.pending-${ownerToken}`
+  mkdirSync(pendingPath, { recursive: false })
+  try {
+    writeFileSync(
+      join(pendingPath, RENDERER_WORKSPACE_LOCK_METADATA_FILE),
+      `${JSON.stringify(metadata, null, 2)}\n`,
+      { flag: 'wx' },
+    )
+
+    for (;;) {
+      try {
+        renameSync(pendingPath, path)
+        break
+      } catch (error) {
+        if (!isErrnoException(error, 'EEXIST') && !isErrnoException(error, 'ENOTEMPTY')) throw error
+        const existing = parseRendererWorkspaceLock(path)
+        const ageMs = Math.max(0, now().getTime() - Date.parse(existing.createdAt))
+        const owner = `pid ${existing.pid} on ${existing.hostname}, created ${existing.createdAt}, age ${Math.round(ageMs / 1000)}s`
+        if (existing.workspaceKey !== basename(workspaceRoot)) {
+          fail(`renderer workspace lock identifies another workspace and must be inspected manually: ${workspaceRoot} (${owner})`)
+        }
+        if (existing.hostname !== currentHostname) {
+          fail(`renderer workspace is locked by another host and must be inspected manually: ${workspaceRoot} (${owner})`)
+        }
+        if (isProcessAlive(existing.pid)) {
+          fail(`renderer workspace is already in use: ${workspaceRoot} (${owner})`)
+        }
+
+        const stalePath = `${path}.stale-${ownerToken}`
+        try {
+          renameSync(path, stalePath)
+        } catch (renameError) {
+          if (isErrnoException(renameError, 'ENOENT')) continue
+          throw renameError
+        }
+        console.error(`[content-static-release] reclaimed stale renderer workspace lock: ${path} (${owner})`)
+        rmSync(stalePath, { recursive: true, force: true })
+      }
+    }
+  } catch (error) {
+    rmSync(pendingPath, { recursive: true, force: true })
+    throw error
+  }
+
+  let released = false
+  const signalHandlers = new Map<NodeJS.Signals, () => void>()
+  const release = (): void => {
+    if (released) return
+    for (const [signal, handler] of signalHandlers) process.removeListener(signal, handler)
+    signalHandlers.clear()
+    if (!existsSync(path)) {
+      released = true
+      return
+    }
+    let existing: RendererWorkspaceLockMetadata
+    try {
+      existing = parseRendererWorkspaceLock(path)
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error))
+      return
+    }
+    if (existing.ownerToken !== ownerToken) {
+      console.error(`[content-static-release] refused to remove renderer workspace lock owned by another process: ${path}`)
+      return
+    }
+    rmSync(path, { recursive: true, force: true })
+    released = true
+  }
+
+  if (options.installSignalHandlers !== false) {
+    for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+      const handler = (): void => {
+        release()
+        process.kill(process.pid, signal)
+      }
+      signalHandlers.set(signal, handler)
+      process.once(signal, handler)
+    }
+  }
+
+  return { metadata, path, release }
 }
 
 function sha256(value: string | Buffer): string {
@@ -884,18 +1067,14 @@ export function renderStaticContentRelease(options: RenderStaticContentReleaseOp
   const workspaceKey = sha256(`${source.manifest.releaseId}\0${options.rendererCommit}`).slice(0, 24)
   const workspaceBase = join(workspaceParent, 'j12z-static-renderer')
   const workspaceRoot = join(workspaceBase, workspaceKey)
-  const workspaceLock = `${workspaceRoot}.lock`
   mkdirSync(workspaceBase, { recursive: true })
-  try {
-    mkdirSync(workspaceLock, { recursive: false })
-  } catch {
-    fail(`renderer workspace is already in use: ${workspaceRoot}`)
-  }
-  removeRendererWorkspace(workspaceRoot)
-  mkdirSync(workspaceRoot, { recursive: true })
-  const cacheDir = join(workspaceRoot, 'cache')
+  const workspaceLock = acquireRendererWorkspaceLock(workspaceRoot)
 
   try {
+    removeRendererWorkspace(workspaceRoot)
+    mkdirSync(workspaceRoot, { recursive: true })
+    const cacheDir = join(workspaceRoot, 'cache')
+
     // The dependency farm copies only packages containing .astro files; the
     // rest of the warm PNPM closure remains immutable and symlinked.
     const rendererWebRoot = materializeRendererWorkspace(rendererRoot, workspaceRoot)
@@ -932,6 +1111,6 @@ export function renderStaticContentRelease(options: RenderStaticContentReleaseOp
     } else {
       removeRendererWorkspace(workspaceRoot)
     }
-    rmSync(workspaceLock, { recursive: true, force: true })
+    workspaceLock.release()
   }
 }

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
+import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   existsSync,
@@ -9,12 +10,16 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { tmpdir } from 'node:os'
+import { hostname, tmpdir } from 'node:os'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { generateAtomFeed } from '../src/features/blog/rss/atomFeed.ts'
 import { buildContentRelease } from './content-release.ts'
 import {
+  acquireRendererWorkspaceLock,
   packageStaticContentRelease,
+  RENDERER_WORKSPACE_LOCK_METADATA_FILE,
+  RENDERER_WORKSPACE_LOCK_SCHEMA_VERSION,
   STATIC_CONTENT_RELEASE_SCHEMA_VERSION,
   STATIC_RENDERER_CONTRACT_PATHS,
 } from './content-static-release.ts'
@@ -150,6 +155,136 @@ function packageRelease(fixture, outputName, previousReleaseDir) {
     ...(previousReleaseDir ? { previousReleaseDir } : {}),
   })
 }
+
+describe('renderer workspace lock', () => {
+  function createWorkspaceRoot() {
+    const root = mkdtempSync(join(tmpdir(), 'j12z-renderer-lock-'))
+    roots.push(root)
+    return join(root, 'workspace')
+  }
+
+  test('rejects a lock owned by a live process and releases its own lock', () => {
+    const workspaceRoot = createWorkspaceRoot()
+    const lock = acquireRendererWorkspaceLock(workspaceRoot, { installSignalHandlers: false })
+
+    expect(lock.metadata.schemaVersion).toBe(RENDERER_WORKSPACE_LOCK_SCHEMA_VERSION)
+    expect(lock.metadata.pid).toBe(process.pid)
+    expect(lock.metadata.hostname).toBe(hostname())
+    expect(existsSync(join(lock.path, RENDERER_WORKSPACE_LOCK_METADATA_FILE))).toBe(true)
+    expect(() => acquireRendererWorkspaceLock(workspaceRoot, { installSignalHandlers: false }))
+      .toThrow(/renderer workspace is already in use.*pid/u)
+
+    lock.release()
+    expect(existsSync(lock.path)).toBe(false)
+  })
+
+  test('reclaims a same-host lock whose owner process is dead', () => {
+    const workspaceRoot = createWorkspaceRoot()
+    const stale = acquireRendererWorkspaceLock(workspaceRoot, {
+      installSignalHandlers: false,
+      ownerToken: 'stale-owner',
+      pid: 424242,
+    })
+
+    const recovered = acquireRendererWorkspaceLock(workspaceRoot, {
+      installSignalHandlers: false,
+      isProcessAlive: (pid) => pid !== 424242,
+      ownerToken: 'new-owner',
+    })
+
+    expect(recovered.metadata.ownerToken).toBe('new-owner')
+    expect(JSON.parse(readFileSync(join(recovered.path, RENDERER_WORKSPACE_LOCK_METADATA_FILE), 'utf8')).ownerToken)
+      .toBe('new-owner')
+    recovered.release()
+    expect(existsSync(stale.path)).toBe(false)
+  })
+
+  test('fails closed for locks from another host or with invalid metadata', () => {
+    const foreignWorkspace = createWorkspaceRoot()
+    const foreign = acquireRendererWorkspaceLock(foreignWorkspace, {
+      hostname: 'another-renderer-host',
+      installSignalHandlers: false,
+      ownerToken: 'foreign-owner',
+      pid: 424243,
+    })
+    expect(() => acquireRendererWorkspaceLock(foreignWorkspace, { installSignalHandlers: false }))
+      .toThrow(/locked by another host.*inspected manually/u)
+    foreign.release()
+
+    const invalidWorkspace = createWorkspaceRoot()
+    const invalidLock = `${invalidWorkspace}.lock`
+    mkdirSync(invalidLock)
+    writeFileSync(join(invalidLock, RENDERER_WORKSPACE_LOCK_METADATA_FILE), '{not-json}\n')
+    expect(() => acquireRendererWorkspaceLock(invalidWorkspace, { installSignalHandlers: false }))
+      .toThrow(/lock is unreadable.*inspected manually/u)
+
+    const mismatchedWorkspace = createWorkspaceRoot()
+    const mismatched = acquireRendererWorkspaceLock(mismatchedWorkspace, {
+      installSignalHandlers: false,
+      ownerToken: 'mismatched-owner',
+    })
+    const mismatchedMetadataPath = join(mismatched.path, RENDERER_WORKSPACE_LOCK_METADATA_FILE)
+    const mismatchedMetadata = JSON.parse(readFileSync(mismatchedMetadataPath, 'utf8'))
+    writeFileSync(mismatchedMetadataPath, `${JSON.stringify({ ...mismatchedMetadata, workspaceKey: 'another-workspace' }, null, 2)}\n`)
+    expect(() => acquireRendererWorkspaceLock(mismatchedWorkspace, { installSignalHandlers: false }))
+      .toThrow(/lock identifies another workspace.*inspected manually/u)
+    mismatched.release()
+  })
+
+  test('never removes a lock after its ownership token changes', () => {
+    const workspaceRoot = createWorkspaceRoot()
+    const lock = acquireRendererWorkspaceLock(workspaceRoot, {
+      installSignalHandlers: false,
+      ownerToken: 'first-owner',
+    })
+    const metadataPath = join(lock.path, RENDERER_WORKSPACE_LOCK_METADATA_FILE)
+    const metadata = JSON.parse(readFileSync(metadataPath, 'utf8'))
+    writeFileSync(metadataPath, `${JSON.stringify({ ...metadata, ownerToken: 'replacement-owner' }, null, 2)}\n`)
+
+    lock.release()
+    expect(existsSync(lock.path)).toBe(true)
+  })
+
+  for (const terminationSignal of ['SIGINT', 'SIGTERM']) {
+    test(`removes its lock before terminating on ${terminationSignal}`, async () => {
+      const workspaceRoot = createWorkspaceRoot()
+      const moduleUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), 'content-static-release.ts')).href
+      const childSource = `
+        import { acquireRendererWorkspaceLock } from ${JSON.stringify(moduleUrl)};
+        acquireRendererWorkspaceLock(${JSON.stringify(workspaceRoot)});
+        console.log('LOCK_READY');
+        setInterval(() => {}, 1000);
+      `
+      const child = spawn(process.execPath, ['-e', childSource], {
+        cwd: dirname(fileURLToPath(import.meta.url)),
+        stdio: ['ignore', 'pipe', 'pipe'],
+      })
+      let stderr = ''
+      child.stderr.setEncoding('utf8')
+      child.stderr.on('data', (chunk) => { stderr += chunk })
+      const exited = new Promise((resolve) => child.once('exit', resolve))
+
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(`child lock acquisition timed out: ${stderr}`)), 5000)
+        child.once('exit', (code, signal) => {
+          clearTimeout(timer)
+          reject(new Error(`child exited before acquiring lock: code=${code} signal=${signal} ${stderr}`))
+        })
+        child.stdout.setEncoding('utf8')
+        child.stdout.on('data', (chunk) => {
+          if (!chunk.includes('LOCK_READY')) return
+          clearTimeout(timer)
+          resolve()
+        })
+      })
+
+      expect(existsSync(`${workspaceRoot}.lock`)).toBe(true)
+      child.kill(terminationSignal)
+      await exited
+      expect(existsSync(`${workspaceRoot}.lock`)).toBe(false)
+    }, 10_000)
+  }
+})
 
 describe('deterministic discovery output', () => {
   test('uses a stable Atom timestamp when a release has no articles', () => {
