@@ -156,6 +156,32 @@ function packageRelease(fixture, outputName, previousReleaseDir) {
   })
 }
 
+describe('static renderer aliases', () => {
+  test('covers every TypeScript path alias required by the packaged Astro renderer', () => {
+    const webRoot = dirname(dirname(fileURLToPath(import.meta.url)))
+    const astroConfig = readFileSync(join(webRoot, 'astro.config.ts'), 'utf8')
+    const aliasBlock = astroConfig.match(
+      /isStaticContentRender \? \{\s*alias: \{([\s\S]*?)\n\s*\},\n\s*\} : \{\}\)/u,
+    )
+    expect(aliasBlock).not.toBeNull()
+    const staticAliases = [...aliasBlock[1].matchAll(/['"]([^'"]+)['"]\s*:/gu)]
+      .map((match) => match[1])
+      .sort()
+    const tsconfig = JSON.parse(readFileSync(join(webRoot, 'tsconfig.json'), 'utf8'))
+    const typescriptAliases = Object.keys(tsconfig.compilerOptions.paths)
+      .filter((alias) => alias.startsWith('@'))
+      .map((alias) => alias.replace(/\/\*$/u, ''))
+      .sort()
+
+    for (const alias of staticAliases) {
+      expect(typescriptAliases.some((candidate) => candidate === alias || candidate.startsWith(`${alias}/`))).toBe(true)
+    }
+    for (const alias of typescriptAliases) {
+      expect(staticAliases.some((candidate) => alias === candidate || alias.startsWith(`${candidate}/`))).toBe(true)
+    }
+  })
+})
+
 describe('renderer workspace lock', () => {
   function createWorkspaceRoot() {
     const root = mkdtempSync(join(tmpdir(), 'j12z-renderer-lock-'))
