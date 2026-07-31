@@ -1,0 +1,43 @@
+---
+title: '[TEST] Flow Google Meet'
+eventDate: '2026-07-31T13:15:00+02:00'
+eventEndDate: '2026-07-31T13:45:00+02:00'
+time: 13h15 à 13h45 CET
+location: En ligne
+image: /covers/events/second-cerveau-notion-version-legere-aout-2026.svg
+socialImage: /covers/events/second-cerveau-notion-version-legere-aout-2026.og.jpg
+themes:
+  - productivite
+  - organisation
+canonicalFormat: atelier
+mode: en-ligne
+mascotPosture: waving
+coverStyle: event-hero-v1
+coverGenerated: false
+host:
+  name: Jérémie Alcaraz
+  avatar: /images/jeremie-avatar.webp
+  role: Organisateur
+excerpt: Test temporaire du flow complet de publication et de création automatique Google Calendar / Meet.
+editorialStatus: published
+lifecycleStatus: upcoming
+---
+
+Cet événement temporaire vérifie le flow complet depuis la plateforme éditoriale j12zdotcom jusqu’à Google Calendar et Google Meet.
+
+## Objectif du test
+
+- Publier l’événement depuis la source canonique de contenu.
+- Vérifier sa présence sur jeremiealcaraz.com.
+- Vérifier la création automatique d’un unique événement dans l’agenda principal.
+- Confirmer que Jérémie est creator, organizer et host Google Meet.
+
+## Infos pratiques
+
+- **Date** : Vendredi 31 juillet 2026
+- **Heure** : 13h15 à 13h45
+- **Lieu** : En ligne
+
+---
+
+Événement de test temporaire, supprimé après validation visuelle.
