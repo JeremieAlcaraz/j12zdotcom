@@ -26,6 +26,14 @@ export const eventsCollection = defineCollection({
     replayUrl: z.string().url().optional(),
     eventDate: z.string(),
     eventEndDate: z.string().optional(),
+    meeting: z.object({
+      provider: z.literal('google-meet').default('google-meet'),
+      accessType: z.enum(['open', 'trusted', 'restricted']).optional(),
+      autoRecord: z.boolean().optional(),
+    }).optional(),
+    readAi: z.object({
+      enabled: z.boolean(),
+    }).optional(),
     excerpt: z.string().optional(),
     // UI display — restent dans Astro, non synchronisés en DB
     host: z.object({
