@@ -1,5 +1,5 @@
 ---
-title: '[TEST] Flow j12zdotcom → Google Meet'
+title: '[TEST] Flow Google Meet'
 eventDate: '2026-07-31T13:15:00+02:00'
 eventEndDate: '2026-07-31T13:45:00+02:00'
 time: 13h15 à 13h45 CET

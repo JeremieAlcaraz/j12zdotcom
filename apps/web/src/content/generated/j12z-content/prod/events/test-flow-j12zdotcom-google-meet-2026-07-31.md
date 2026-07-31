@@ -8,7 +8,7 @@ sourcePath: "content/events/test-flow-j12zdotcom-google-meet-2026-07-31.md"
 exportMode: "public"
 exportedAt: "2026-07-31T10:35:50Z"
 bodyFormat: "markdown"
-title: "[TEST] Flow j12zdotcom → Google Meet"
+title: "[TEST] Flow Google Meet"
 excerpt: "Test temporaire du flow complet de publication et de création automatique Google Calendar / Meet."
 themes:
   - "productivite"
