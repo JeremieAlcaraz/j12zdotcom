@@ -528,6 +528,24 @@
           deps = pnpmDepsWeb;   # compat: alias du store web historique
         };
 
+        # Smoke coûteux et volontairement Linux-only. Il n'est pas inclus dans
+        # la publication éditoriale rapide ni dans les checks de chaque push.
+        # Le workflow Magnolia dédié l'exécute manuellement ou chaque semaine.
+        checks = lib.optionalAttrs (system == "x86_64-linux") {
+          content-release-smoke = pkgs.runCommand "j12zdotcom-content-release-smoke" {
+            nativeBuildInputs = [ nodejs ];
+          } ''
+            export HOME="$TMPDIR"
+            ${nodejs}/bin/node ${./apps/web/scripts/content-release-nix-smoke.mjs} \
+              --builder ${contentReleaseBuilder} \
+              --fixture ${./apps/web/scripts/fixtures/content-release-smoke} \
+              --workdir "$TMPDIR/content-release-smoke" \
+              --max-warm-ms 60000 \
+              --output "$out"
+            test -s "$out/result.json"
+          '';
+        };
+
         # Shell dev
         devShells.default = pkgs.mkShell {
           buildInputs = buildInputs ++ (with pkgs; [

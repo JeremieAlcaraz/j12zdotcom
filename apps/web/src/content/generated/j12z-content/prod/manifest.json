@@ -1,10 +1,10 @@
 {
   "generatedFrom": "j12z-content",
-  "sourceExportDir": "../../j12zcontent/exports/j12zdotcom/prod",
+  "sourceExportDir": "../content/exports/j12zdotcom/prod",
   "sourceSchemaVersion": "1.0.0",
   "sourceExportMode": "public",
-  "sourceGeneratedAt": "2026-07-25T18:25:00Z",
-  "generatedAt": "2026-07-25T18:25:00Z",
+  "sourceGeneratedAt": "2026-07-27T08:08:32Z",
+  "generatedAt": "2026-07-27T08:08:32Z",
   "mirrorMode": "prod",
   "outputDir": "apps/web/src/content/generated/j12z-content/prod",
   "collections": {
