@@ -1,7 +1,7 @@
 ---
 title: "Second Cerveau Notion léger"
-eventDate: '2026-08-13T12:30:00+02:00'
-eventEndDate: '2026-08-13T13:30:00+02:00'
+eventDate: '2026-08-27T12:30:00+02:00'
+eventEndDate: '2026-08-27T13:30:00+02:00'
 time: 12h30 à 13h30 CET
 location: En ligne
 image: /covers/events/second-cerveau-notion-version-legere-aout-2026.svg
@@ -44,7 +44,7 @@ Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couch
 
 ## Les petites infos pratiques
 
-- **Date** : Jeudi 13 août 2026
+- **Date** : Jeudi 27 août 2026
 
 - **Heure** : 12h30 à 13h30
 

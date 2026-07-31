@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/second-cerveau-notion-version-legere-aout-2026.md"
 exportMode: "public"
-exportedAt: "2026-07-12T08:58:59Z"
+exportedAt: "2026-07-31T11:08:56Z"
 bodyFormat: "markdown"
 title: "Second Cerveau Notion léger"
 excerpt: "Crée un second cerveau Notion simple et léger pour capturer, organiser et retrouver l’essentiel."
@@ -29,8 +29,8 @@ mode: "en-ligne"
 mascotPosture: "pointing"
 coverStyle: "event-hero-v1"
 coverGenerated: false
-eventDate: "2026-08-13T12:30:00+02:00"
-eventEndDate: "2026-08-13T13:30:00+02:00"
+eventDate: "2026-08-27T12:30:00+02:00"
+eventEndDate: "2026-08-27T13:30:00+02:00"
 host:
   name: "Jérémie Alcaraz"
   avatar: "/images/jeremie-avatar.webp"
@@ -57,7 +57,7 @@ Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couch
 
 ## Les petites infos pratiques
 
-- **Date** : Jeudi 13 août 2026
+- **Date** : Jeudi 27 août 2026
 
 - **Heure** : 12h30 à 13h30
 

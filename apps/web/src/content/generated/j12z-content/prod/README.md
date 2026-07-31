@@ -3,7 +3,7 @@
 This directory is generated from the canonical `j12z-content` prod export.
 
 ```txt
-../../../tmp/j12zcontent-clean-test/exports/j12zdotcom/prod
+../../j12zcontent/exports/j12zdotcom/prod
 ```
 
 Do not edit files here manually. Regenerate with:
