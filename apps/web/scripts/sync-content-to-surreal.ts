@@ -292,6 +292,9 @@ function normalizeRecord(
   let eventEndAt: Date | undefined
   let eventLocation: string | undefined
   let eventCapacity: number | undefined
+  let eventMeetingAccessType: 'open' | 'trusted' | 'restricted' | undefined
+  let eventMeetingAutoRecord: boolean | undefined
+  let eventReadAiEnabled: boolean | undefined
 
   if (kind === 'article') {
     themes = data.themes?.length ? data.themes : toThemes(
@@ -344,6 +347,15 @@ function normalizeRecord(
     eventEndAt = toDate(data.eventEndDate)
     eventLocation = typeof data.location === 'string' ? data.location : undefined
     eventCapacity = toInt(data.attendeesCount)
+    eventMeetingAccessType = ['open', 'trusted', 'restricted'].includes(data.meeting?.accessType)
+      ? data.meeting.accessType
+      : undefined
+    eventMeetingAutoRecord = typeof data.meeting?.autoRecord === 'boolean'
+      ? data.meeting.autoRecord
+      : undefined
+    eventReadAiEnabled = typeof data.readAi?.enabled === 'boolean'
+      ? data.readAi.enabled
+      : undefined
   }
 
   const raw: UpsertContentInput = {
@@ -375,6 +387,10 @@ function normalizeRecord(
     eventMeetingUrl: undefined,
     eventCalendarEventId: undefined,
     eventMeetingFallbackUntil: undefined,
+    eventMeetingAccessType,
+    eventMeetingAutoRecord,
+    eventReadAiEnabled,
+    eventReadAiMeetingId: undefined,
     createdAt: new Date(),
     updatedAt: new Date(),
     source: 'astro',
@@ -490,8 +506,12 @@ try {
           && record.editorialStatus === 'published'
           && record.lifecycleStatus === 'upcoming'
 
-        let currentMeetingUrl = upserted.eventMeetingUrl
+        const currentMeetingUrl = upserted.eventMeetingUrl
         let hasMeetingData = !!(upserted.eventMeetingUrl || upserted.eventCalendarEventId)
+        const hasRequestedAutomation =
+          record.eventMeetingAccessType !== undefined
+          || record.eventMeetingAutoRecord !== undefined
+          || record.eventReadAiEnabled === true
 
         const hasManualFallback = upserted.eventMeetingProvider === 'manual' && !!upserted.eventMeetingUrl
         const fallbackUntilTs = upserted.eventMeetingFallbackUntil?.getTime()
@@ -524,11 +544,10 @@ try {
 
           meetSkipped++
           console.log(`  [meet:skipped] ${record.id} (fallback_expired_cleared)`)
-          currentMeetingUrl = undefined
           hasMeetingData = !!upserted.eventCalendarEventId
         }
 
-        if (isMeetingEligible && !currentMeetingUrl) {
+        if (isMeetingEligible && (!currentMeetingUrl || hasRequestedAutomation)) {
           const result = await callMeetApi({
             coreBaseUrl: CORE_INTERNAL_URL,
             slug: record.id,
@@ -545,7 +564,7 @@ try {
               console.log(`  [meet:updated] ${record.id} -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)
             } else if (action === 'reused') {
               meetSkipped++
-              console.log(`  [meet:skipped] ${record.id} (reused_existing_meeting) -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)
+              console.log(`  [meet:skipped] ${record.id} (reused_existing_meeting_and_automations_ensured) -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)
             } else {
               meetCreated++
               console.log(`  [meet:created] ${record.id} -> ${result.body?.data?.meetingUrl ?? 'n/a'}`)

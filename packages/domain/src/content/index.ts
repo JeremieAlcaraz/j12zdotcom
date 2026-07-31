@@ -47,6 +47,10 @@ export type ContentRecord = {
   eventMeetingUrl: string | undefined
   eventCalendarEventId: string | undefined
   eventMeetingFallbackUntil: Date | undefined
+  eventMeetingAccessType?: 'open' | 'trusted' | 'restricted' | undefined
+  eventMeetingAutoRecord?: boolean | undefined
+  eventReadAiEnabled?: boolean | undefined
+  eventReadAiMeetingId?: string | undefined
 
   // Métadonnées techniques
   createdAt: Date | undefined
