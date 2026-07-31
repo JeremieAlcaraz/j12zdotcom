@@ -1,0 +1,40 @@
+{
+  "id": "events/test-notion-atelier-2026-07-31",
+  "collection": "events",
+  "sourceType": "event",
+  "sourcePath": "content/events/test-notion-atelier-2026-07-31.md",
+  "slug": "test-notion-atelier-2026-07-31",
+  "title": "TEST NOTION ATELIER",
+  "status": "published",
+  "excerpt": "Atelier Notion temporaire publié pour valider le flow de création automatique Google Calendar et Google Meet.",
+  "tags": [
+    "test",
+    "notion"
+  ],
+  "themes": [
+    "productivite",
+    "organisation"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-07-31T11:11:16Z",
+  "body": "Un atelier Notion temporaire pour valider le parcours complet de publication en production et la création automatique du rendez-vous Google Meet.\n\n## Infos pratiques\n\n- **Date** : Vendredi 31 juillet 2026\n- **Heure** : 14h00 à 14h30\n- **Lieu** : En ligne\n\n---\n\nÉvénement temporaire de validation.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "upcoming",
+  "eventDate": "2026-07-31T14:00:00+02:00",
+  "eventEndDate": "2026-07-31T14:30:00+02:00",
+  "canonicalFormat": "atelier",
+  "mode": "en-ligne",
+  "location": "En ligne",
+  "image": "/covers/events/second-cerveau-notion-version-legere-aout-2026.svg",
+  "socialImage": "/covers/events/second-cerveau-notion-version-legere-aout-2026.og.jpg",
+  "time": "14h00 à 14h30 CET",
+  "host": {
+    "name": "Jérémie Alcaraz",
+    "avatar": "/images/jeremie-avatar.webp",
+    "role": "Organisateur"
+  },
+  "mascotPosture": "waving",
+  "coverStyle": "event-hero-v1",
+  "coverGenerated": false
+}
