@@ -3,13 +3,13 @@
   "sourceExportDir": "../../j12zcontent/exports/j12zdotcom/prod",
   "sourceSchemaVersion": "1.0.0",
   "sourceExportMode": "public",
-  "sourceGeneratedAt": "2026-08-01T16:28:39Z",
-  "generatedAt": "2026-08-01T16:28:39Z",
+  "sourceGeneratedAt": "2026-08-01T16:59:27Z",
+  "generatedAt": "2026-08-01T16:59:27Z",
   "mirrorMode": "prod",
   "outputDir": "apps/web/src/content/generated/j12z-content/prod",
   "collections": {
     "articles": 3,
-    "events": 33,
+    "events": 34,
     "offers": 3,
     "pages": 1,
     "topics": 3
