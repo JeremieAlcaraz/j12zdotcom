@@ -294,7 +294,8 @@ function normalizeRecord(
   let eventCapacity: number | undefined
   let eventMeetingAccessType: 'open' | 'trusted' | 'restricted' | undefined
   let eventMeetingAutoRecord: boolean | undefined
-  let eventReadAiEnabled: boolean | undefined
+  let eventMeetingAssistantEnabled: boolean | undefined
+  let eventMeetingAssistantProvider: string | undefined
 
   if (kind === 'article') {
     themes = data.themes?.length ? data.themes : toThemes(
@@ -353,8 +354,11 @@ function normalizeRecord(
     eventMeetingAutoRecord = typeof data.meeting?.autoRecord === 'boolean'
       ? data.meeting.autoRecord
       : undefined
-    eventReadAiEnabled = typeof data.readAi?.enabled === 'boolean'
-      ? data.readAi.enabled
+    eventMeetingAssistantEnabled = typeof data.meetingAssistant?.enabled === 'boolean'
+      ? data.meetingAssistant.enabled
+      : undefined
+    eventMeetingAssistantProvider = typeof data.meetingAssistant?.provider === 'string'
+      ? data.meetingAssistant.provider.trim().toLowerCase() || undefined
       : undefined
   }
 
@@ -389,8 +393,8 @@ function normalizeRecord(
     eventMeetingFallbackUntil: undefined,
     eventMeetingAccessType,
     eventMeetingAutoRecord,
-    eventReadAiEnabled,
-    eventReadAiMeetingId: undefined,
+    eventMeetingAssistantEnabled,
+    eventMeetingAssistantProvider,
     createdAt: new Date(),
     updatedAt: new Date(),
     source: 'astro',
@@ -511,7 +515,6 @@ try {
         const hasRequestedAutomation =
           record.eventMeetingAccessType !== undefined
           || record.eventMeetingAutoRecord !== undefined
-          || record.eventReadAiEnabled === true
 
         const hasManualFallback = upserted.eventMeetingProvider === 'manual' && !!upserted.eventMeetingUrl
         const fallbackUntilTs = upserted.eventMeetingFallbackUntil?.getTime()
