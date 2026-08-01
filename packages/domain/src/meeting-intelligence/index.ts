@@ -27,46 +27,31 @@ export type MeetingReportRecord = {
   metadata?: Record<string, unknown>
 }
 
-export type MeetingReportSyncCandidate = {
-  eventSlug: string
+export type MeetingWebhookDeliveryInput = {
   provider: MeetingIntelligenceProviderName
-  title: string
+  deliveryId: string
+  eventType: 'meeting.started' | 'report.ready'
+  externalMeetingId: string
   platform: string
   platformMeetingId: string
-  meetingUrl: string
-  scheduledStartAt: Date
-  scheduledEndAt?: Date
-  attemptCount: number
-}
-
-export type AvailableMeetingReportInput = {
-  externalMeetingId: string
   title: string
   reportUrl?: string
+  startedAt?: Date
+  endedAt?: Date
   transcriptAvailable?: boolean
   summaryAvailable?: boolean
   recordingAvailable?: boolean
-  startedAt?: Date
-  endedAt?: Date
   metadata?: Record<string, unknown>
+  payloadSha256: string
+  defaultProvider?: string
+}
+
+export type MeetingWebhookIngestResult = {
+  status: 'processed' | 'unmatched' | 'duplicate'
+  eventSlug?: string
 }
 
 export interface MeetingReportRepository {
-  findDueCandidates(input: {
-    now: Date
-    initialDelayMs: number
-    defaultProvider?: string
-    limit: number
-  }): Promise<MeetingReportSyncCandidate[]>
-
-  markAvailable(candidate: MeetingReportSyncCandidate, report: AvailableMeetingReportInput): Promise<void>
-
-  markAttempt(candidate: MeetingReportSyncCandidate, input: {
-    status: 'pending' | 'not-found' | 'failed'
-    attemptCount: number
-    nextRetryAt?: Date
-    lastError?: string
-  }): Promise<void>
-
+  ingestWebhookDelivery(input: MeetingWebhookDeliveryInput): Promise<MeetingWebhookIngestResult>
   findByEvent(eventSlug: string): Promise<MeetingReportRecord[]>
 }
