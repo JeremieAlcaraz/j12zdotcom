@@ -29,12 +29,12 @@ export {
 
 // Meeting intelligence domain
 export type {
-  AvailableMeetingReportInput,
   MeetingIntelligenceProviderName,
   MeetingReportRecord,
   MeetingReportRepository,
   MeetingReportStatus,
-  MeetingReportSyncCandidate,
+  MeetingWebhookDeliveryInput,
+  MeetingWebhookIngestResult,
 } from "./meeting-intelligence"
 
 // User domain
