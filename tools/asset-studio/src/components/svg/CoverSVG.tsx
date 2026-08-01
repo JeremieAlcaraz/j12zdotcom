@@ -41,9 +41,9 @@ const FORMAT_CANVAS: Record<CoverFormat, { width: number; height: number }> = {
   card: { width: 1200, height: 900 },
 }
 type FormatLayout = {
-  mascot: { x: number; y: number; width: number; height: number }
+  mascot: { x: number; y: number; width: number; height: number; facing: 'left' | 'right' }
   text: { x: number; y: number; maxWidth: number }
-  textStyle: { titleFontSize: number; typeFontSize: number }
+  textStyle: { titleFontSize: number; minTitleFontSize: number; maxTitleLines: number; typeFontSize: number }
   calendar: { x: number; y: number; size: number }
   meta: {
     x: number
@@ -62,9 +62,9 @@ type FormatLayout = {
 
 const FORMAT_LAYOUTS: Record<CoverFormat, FormatLayout> = {
   og: {
-    mascot: { x: -30, y: 200, width: 420, height: 420 },
-    text: { x: 360, y: 200, maxWidth: 560 },
-    textStyle: { titleFontSize: 72, typeFontSize: 22 },
+    mascot: { x: -30, y: 200, width: 420, height: 420, facing: 'right' },
+    text: { x: 360, y: 200, maxWidth: 500 },
+    textStyle: { titleFontSize: 72, minTitleFontSize: 56, maxTitleLines: 3, typeFontSize: 22 },
     calendar: { x: 1020, y: 40, size: 0.9 },
     meta: {
       x: 920,
@@ -81,9 +81,9 @@ const FORMAT_LAYOUTS: Record<CoverFormat, FormatLayout> = {
     },
   },
   card: {
-    mascot: { x: 585, y: 250, width: 650, height: 650 },
+    mascot: { x: 585, y: 250, width: 650, height: 650, facing: 'left' },
     text: { x: 80, y: 180, maxWidth: 560 },
-    textStyle: { titleFontSize: 80, typeFontSize: 22 },
+    textStyle: { titleFontSize: 80, minTitleFontSize: 56, maxTitleLines: 3, typeFontSize: 22 },
     calendar: { x: 960, y: 70, size: 1.2 },
     meta: {
       x: 80,
@@ -250,6 +250,7 @@ export function CoverSVG({ event, format = 'og', className, style, svgRef }: Cov
         y={layout.mascot.y}
         width={layout.mascot.width}
         height={layout.mascot.height}
+        facing={layout.mascot.facing}
       />
 
       <TextLayer
@@ -259,6 +260,8 @@ export function CoverSVG({ event, format = 'og', className, style, svgRef }: Cov
         y={layout.text.y}
         maxWidth={layout.text.maxWidth}
         titleFontSize={layout.textStyle.titleFontSize}
+        minTitleFontSize={layout.textStyle.minTitleFontSize}
+        maxTitleLines={layout.textStyle.maxTitleLines}
         typeFontSize={layout.textStyle.typeFontSize}
       />
 

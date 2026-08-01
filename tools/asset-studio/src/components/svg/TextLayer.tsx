@@ -1,3 +1,6 @@
+import { estimateMetaTextWidth } from './metaTextFit'
+import { fitTitleText } from './titleTextFit'
+
 interface TextLayerProps {
   title: string
   eventType?: string
@@ -6,25 +9,9 @@ interface TextLayerProps {
   y?: number
   maxWidth?: number
   titleFontSize?: number
+  minTitleFontSize?: number
+  maxTitleLines?: number
   typeFontSize?: number
-}
-
-// Découpe un texte en lignes selon maxChars
-function wrapText(text: string, maxChars: number): string[] {
-  const words = text.split(' ')
-  const lines: string[] = []
-  let current = ''
-
-  for (const word of words) {
-    if ((current + ' ' + word).trim().length <= maxChars) {
-      current = (current + ' ' + word).trim()
-    } else {
-      if (current) lines.push(current)
-      current = word
-    }
-  }
-  if (current) lines.push(current)
-  return lines
 }
 
 function buildWavyUnderlinePath(x: number, y: number, width: number, waves = 7, amplitude = 4): string {
@@ -47,19 +34,32 @@ export function TextLayer({
   y = 200,
   maxWidth = 760,
   titleFontSize = 72,
+  minTitleFontSize = 56,
+  maxTitleLines = 3,
   typeFontSize = 22,
 }: TextLayerProps) {
-  const lineHeight = titleFontSize * 1.15
-  const charsPerLine = Math.floor(maxWidth / (titleFontSize * 0.55))
-  const titleLines = wrapText(title, charsPerLine)
-  const lastLine = titleLines[titleLines.length - 1] ?? ''
-  const waveWidth = Math.min(maxWidth - 20, Math.max(160, lastLine.length * titleFontSize * 0.52))
+  const titleFit = fitTitleText({
+    title,
+    preferredFontSize: titleFontSize,
+    minFontSize: minTitleFontSize,
+    maxWidth,
+    maxLines: maxTitleLines,
+  })
+  const lineHeight = titleFit.fontSize * 1.15
+  const lastLine = titleFit.lines[titleFit.lines.length - 1] ?? ''
+  const lastLineWidth = estimateMetaTextWidth(lastLine, titleFit.fontSize)
+  const waveWidth = Math.min(maxWidth - 20, Math.max(160, lastLineWidth))
   const waveX = x + 2
-  const waveY = y + (titleLines.length - 1) * lineHeight + titleFontSize + 10
+  const waveY = y + (titleFit.lines.length - 1) * lineHeight + titleFit.fontSize + 10
   const waveCount = Math.max(4, Math.round(waveWidth / 70))
 
   return (
-    <g id="text">
+    <g
+      id="text"
+      data-title-zone-width={maxWidth}
+      data-title-font-size={titleFit.fontSize}
+      data-title-lines={titleFit.lines.length}
+    >
       {/* Badge type événement */}
       {eventType && (
         <g transform={`translate(${x}, ${y - 52})`}>
@@ -87,22 +87,25 @@ export function TextLayer({
       )}
 
       {/* Titre — multilignes */}
-      {titleLines.map((line, i) => (
+      {titleFit.lines.map((line, i) => (
         <text
           key={i}
           x={x}
           y={y + i * lineHeight}
           fill="#3b1f6e"
-          fontSize={titleFontSize}
+          fontSize={titleFit.fontSize}
           fontFamily="system-ui, sans-serif"
           fontWeight="800"
           dominantBaseline="hanging"
+          textLength={titleFit.textLengths?.[i]}
+          lengthAdjust={titleFit.textLengths?.[i] ? 'spacingAndGlyphs' : undefined}
+          data-estimated-width={Math.round(estimateMetaTextWidth(line, titleFit.fontSize) * 10) / 10}
         >
           {line}
         </text>
       ))}
 
-      {titleLines.length > 0 && (
+      {titleFit.lines.length > 0 && (
         <path
           d={buildWavyUnderlinePath(waveX, waveY, waveWidth, waveCount, 4)}
           fill="none"

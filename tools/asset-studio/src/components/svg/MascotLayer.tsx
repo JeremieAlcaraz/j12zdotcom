@@ -10,6 +10,12 @@ const POSTURE_MAP: Record<MascotPosture, string> = {
   neutral: neutralSvg,
 }
 
+const POSTURE_NATIVE_FACING: Record<MascotPosture, 'left' | 'right'> = {
+  pointing: 'right',
+  waving: 'right',
+  neutral: 'left',
+}
+
 interface MascotLayerProps {
   posture?: MascotPosture
   // Position bottom-left par défaut
@@ -17,6 +23,7 @@ interface MascotLayerProps {
   y?: number
   width?: number
   height?: number
+  facing?: 'left' | 'right'
 }
 
 function toDataUri(svgContent: string): string {
@@ -29,14 +36,17 @@ export function MascotLayer({
   y = 200,
   width = 420,
   height = 420,
+  facing = 'right',
 }: MascotLayerProps) {
   const href = toDataUri(POSTURE_MAP[posture])
   const centerX = x + width / 2
   const centerY = y + height / 2
 
-  // On applique une symétrie horizontale pour que la mascotte regarde vers la gauche (le texte)
-  // Le scale(-1, 1) inverse l'axe X, on doit donc translater pour compenser.
-  const transform = `scale(-1, 1) translate(${-2 * x - width}, 0)`
+  // Les illustrations source n'ont pas toutes la même orientation native.
+  // On ne les retourne que lorsque leur direction diffère de la zone de titre.
+  const transform = POSTURE_NATIVE_FACING[posture] !== facing
+    ? `scale(-1, 1) translate(${-2 * x - width}, 0)`
+    : undefined
 
   return (
     <g id="mascot">
@@ -76,6 +86,7 @@ export function MascotLayer({
         height={height}
         preserveAspectRatio="xMidYMid meet"
         transform={transform}
+        data-mascot-facing={facing}
       />
     </g>
   )
