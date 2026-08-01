@@ -1,0 +1,43 @@
+{
+  "id": "events/test-google-meet-settings-2026-08-01",
+  "collection": "events",
+  "sourceType": "event",
+  "sourcePath": "content/events/test-google-meet-settings-2026-08-01.md",
+  "slug": "test-google-meet-settings-2026-08-01",
+  "title": "[DRILL] Google Meet admission et enregistrement",
+  "status": "published",
+  "excerpt": "Événement temporaire de validation des réglages natifs Google Meet.",
+  "tags": [
+    "google-meet"
+  ],
+  "themes": [
+    "outils-ia"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-08-01T15:11:56Z",
+  "body": "Événement technique temporaire utilisé pour vérifier l’admission ouverte, l’enregistrement automatique et l’idempotence du lifecycle Calendar/Meet.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "upcoming",
+  "eventDate": "2026-08-01T18:00:00+02:00",
+  "eventEndDate": "2026-08-01T18:20:00+02:00",
+  "meeting": {
+    "provider": "google-meet",
+    "accessType": "open",
+    "autoRecord": true
+  },
+  "canonicalFormat": "atelier",
+  "mode": "en-ligne",
+  "location": "En ligne",
+  "image": "/covers/events/second-cerveau-notion-version-legere-aout-2026.svg",
+  "socialImage": "/covers/events/second-cerveau-notion-version-legere-aout-2026.og.jpg",
+  "time": "18h00 à 18h20 CET",
+  "host": {
+    "name": "Jérémie Alcaraz",
+    "avatar": "/images/jeremie-avatar.webp",
+    "role": "Organisateur"
+  },
+  "mascotPosture": "pointing",
+  "coverStyle": "event-hero-v1",
+  "coverGenerated": false
+}
