@@ -3,6 +3,7 @@ import type { CoverFormat, Event } from '../../types/event'
 import { BackgroundLayer } from './BackgroundLayer'
 import { CalendarIcon } from './CalendarIcon'
 import { MascotLayer } from './MascotLayer'
+import { MetaIcon, type MetaIconName } from './MetaIcon'
 import { TextLayer } from './TextLayer'
 import { fitMetaText } from './metaTextFit'
 
@@ -34,7 +35,7 @@ const MONTH_INDEX: Record<string, number> = {
 }
 
 const WEEKDAYS_FR = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi']
-type MetaRow = { icon: string; label: string; compactLabel?: string }
+type MetaRow = { icon: MetaIconName; label: string; compactLabel?: string }
 const FORMAT_CANVAS: Record<CoverFormat, { width: number; height: number }> = {
   og: { width: 1200, height: 630 },
   card: { width: 1200, height: 900 },
@@ -187,7 +188,7 @@ function buildDateBadge(meta: Event['meta']): MetaRow {
   const time = meta.time?.trim() || '--h--'
 
   return {
-    icon: '🗓️',
+    icon: 'calendar',
     label: `${weekday} ${day} ${month} à ${time}`,
     compactLabel: `${shortWeekday} ${day} ${shortMonth} · ${time}`,
   }
@@ -203,7 +204,7 @@ function buildModeBadge(meta: Event['meta']): MetaRow {
 
   if (isOnline) {
     return {
-      icon: '💻',
+      icon: 'online',
       label: 'En ligne - Google Meet',
       compactLabel: 'En ligne · Google Meet',
     }
@@ -211,7 +212,7 @@ function buildModeBadge(meta: Event['meta']): MetaRow {
 
   const city = extractCity(meta.location) || 'Ville'
   return {
-    icon: '📍',
+    icon: 'location',
     label: `En présentiel - ${city}`,
     compactLabel: `À ${city}`,
   }
@@ -316,15 +317,12 @@ export function CoverSVG({ event, format = 'og', className, style, svgRef }: Cov
                   fill="#ffffff"
                   opacity="0.95"
                 />
-                <text
+                <MetaIcon
+                  name={row.icon}
                   x={sidebarX + layout.meta.iconInset}
                   y={y + rowHeight / 2}
-                  fontSize={layout.meta.iconFontSize}
-                  fontFamily="system-ui, sans-serif"
-                  dominantBaseline="middle"
-                >
-                  {row.icon}
-                </text>
+                  size={layout.meta.iconFontSize}
+                />
                 <text
                   x={sidebarX + layout.meta.labelInset}
                   y={y + rowHeight / 2}
