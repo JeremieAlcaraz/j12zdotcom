@@ -6,9 +6,9 @@ editorialStatus: published
 lifecycleStatus: upcoming
 owner: jeremie
 source: apps/web/src/content/events/test-meeting-intelligence-e2e-2026-08-01.md
-eventDate: '2026-08-01T19:20:00+02:00'
-eventEndDate: '2026-08-01T19:40:00+02:00'
-time: 19h20 à 19h40 CEST
+eventDate: '2026-08-01T20:00:00+02:00'
+eventEndDate: '2026-08-01T20:20:00+02:00'
+time: 20h00 à 20h20 CEST
 location: En ligne
 image: /covers/events/second-cerveau-notion-version-legere-aout-2026.svg
 socialImage: /covers/events/second-cerveau-notion-version-legere-aout-2026.og.jpg
