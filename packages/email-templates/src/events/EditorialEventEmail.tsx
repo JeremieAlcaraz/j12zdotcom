@@ -1,4 +1,4 @@
-import { Body, Container, Head, Html, Img, Preview, Section, Text } from "@react-email/components"
+import { Body, Button, Container, Head, Html, Img, Preview, Section, Text } from "@react-email/components"
 import * as React from "react"
 import { renderReactEmail } from "../render"
 import { resolveEditorialEventEmail } from "../editorial-email-manifests"
@@ -26,7 +26,7 @@ function Block({ block }: { block: EditorialEventEmailBlock }) {
   if (block.type === "heading") return <Text style={styles.heading}>{block.text}</Text>
   if (block.type === "paragraph") return <Text style={styles.body}>{block.text}</Text>
   if (block.type === "resources") return <Section>{block.items.map(item => <a key={item.url} href={safeUrl(item.url)} style={styles.button}>{item.label}</a>)}</Section>
-  if (block.type === "cta") return <a href={safeUrl(block.url)} style={styles.textLink}>{block.label} →</a>
+  if (block.type === "cta") return <Section style={styles.primaryCtaSection}><Button href={safeUrl(block.url)} style={styles.primaryCta}>{block.label} →</Button></Section>
   if (block.type === "event-card") return <a href={safeUrl(block.url)} style={styles.card}><Img src={safeUrl(block.imageUrl)} alt={block.imageAlt} width="540" style={styles.cardImage} /><Section style={styles.cardText}><Text style={styles.cardTitle}>{block.title}</Text><Text style={styles.cardMeta}>{block.meta}</Text><Text style={styles.cardLink}>{block.label} →</Text></Section></a>
   return <Text style={styles.signature}>{block.lines.map((line, index) => <React.Fragment key={`${line}-${index}`}>{index > 0 ? <><br /><br /></> : null}{line}</React.Fragment>)}</Text>
 }
@@ -51,7 +51,8 @@ const styles = {
   apologyDetail: { color: "#31283a", fontSize: "15px", lineHeight: "1.55", margin: "0 30px 8px" },
   apologyNote: { color: "#9a3412", fontSize: "15px", lineHeight: "1.55", margin: "0 30px" },
   button: { backgroundColor: "#70418a", borderRadius: "10px", color: "#ffffff", display: "inline-block", fontWeight: "700", margin: "0 0 18px 30px", padding: "12px 18px", textDecoration: "none" },
-  textLink: { color: "#70418a", display: "inline-block", fontWeight: "700", margin: "0 30px 28px", textDecoration: "none" },
+  primaryCtaSection: { margin: "0 30px 28px" },
+  primaryCta: { backgroundColor: "#5c3570", borderRadius: "12px", color: "#ffffff", display: "block", fontSize: "16px", fontWeight: "700", lineHeight: "1.2", padding: "15px 22px", textAlign: "center" as const, textDecoration: "none" },
   card: { border: "1px solid #eadff4", borderRadius: "18px", color: "#31283a", display: "block", margin: "0 30px 32px", overflow: "hidden", textDecoration: "none" },
   cardImage: { display: "block", width: "100%", height: "auto" },
   cardText: { backgroundColor: "#fffafc", padding: "18px" },

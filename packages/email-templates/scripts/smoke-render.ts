@@ -5,6 +5,15 @@ process.env.EMAIL_FROM ??= "no-reply@mail.jeremiealcaraz.com"
 
 const renderer = new TransactionalEmailTemplateRenderer()
 
+function openingAnchorForText(html: string, text: string): string {
+  const textIndex = html.indexOf(text)
+  if (textIndex < 0) throw new Error(`missing link text: ${text}`)
+  const anchorStart = html.lastIndexOf("<a ", textIndex)
+  const anchorEnd = html.indexOf(">", anchorStart)
+  if (anchorStart < 0 || anchorEnd < 0) throw new Error(`missing opening anchor for: ${text}`)
+  return html.slice(anchorStart, anchorEnd + 1)
+}
+
 const eventData = {
   userName: "Jérémie",
   eventSlug: "demo-event",
@@ -87,6 +96,15 @@ for (const testCase of cases) {
       if (rendered.html.includes(fragment)) throw new Error(`event_editorial: forbidden mobile-overflow style present: ${fragment}`)
     }
     if (rendered.html.includes("\\n") || rendered.text.includes("\\n")) throw new Error("event_editorial: contains literal newline escapes")
+
+    const primaryCta = openingAnchorForText(rendered.html, "Partager mon témoignage")
+    for (const style of ["background-color:#5c3570", "color:#ffffff", "display:block", "padding:15px 22px", "text-align:center"]) {
+      if (!primaryCta.includes(style)) throw new Error(`event_editorial: primary CTA is missing style: ${style}`)
+    }
+    const resourceButton = openingAnchorForText(rendered.html, "Ouvrir les slides")
+    if (!resourceButton.includes("display:inline-block")) throw new Error("event_editorial: resource button should remain visually subordinate")
+    if (resourceButton.includes("display:block")) throw new Error("event_editorial: resource button should not inherit primary CTA styling")
+
     const htmlOrder = codexPostEventApprovedFixture.htmlOrder
     if (htmlOrder.some((value, index) => index > 0 && rendered.html!.indexOf(value) <= rendered.html!.indexOf(htmlOrder[index - 1]!))) throw new Error("event_editorial: approved HTML block order changed")
     const order = codexPostEventApprovedFixture.textOrder
