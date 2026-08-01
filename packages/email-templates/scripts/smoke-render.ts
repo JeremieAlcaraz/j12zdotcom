@@ -98,9 +98,11 @@ for (const testCase of cases) {
     if (rendered.html.includes("\\n") || rendered.text.includes("\\n")) throw new Error("event_editorial: contains literal newline escapes")
 
     const primaryCta = openingAnchorForText(rendered.html, "Partager mon témoignage")
-    for (const style of ["background-color:#5c3570", "color:#ffffff", "display:block", "padding:15px 22px", "text-align:center"]) {
+    for (const style of ["background-color:#5c3570", "color:#ffffff", "display:inline-block", "padding:13px 20px"]) {
       if (!primaryCta.includes(style)) throw new Error(`event_editorial: primary CTA is missing style: ${style}`)
     }
+    if (!rendered.html.includes("Partager mon témoignage<!-- --> 💜")) throw new Error("event_editorial: primary CTA should use the heart label")
+    if (!rendered.text.includes("Partager mon témoignage 💜")) throw new Error("event_editorial: text CTA should use the heart label")
     const resourceButton = openingAnchorForText(rendered.html, "Ouvrir les slides")
     if (!resourceButton.includes("display:inline-block")) throw new Error("event_editorial: resource button should remain visually subordinate")
     if (resourceButton.includes("display:block")) throw new Error("event_editorial: resource button should not inherit primary CTA styling")
