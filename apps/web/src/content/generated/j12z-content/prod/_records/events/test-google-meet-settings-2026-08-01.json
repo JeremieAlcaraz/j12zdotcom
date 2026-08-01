@@ -4,17 +4,17 @@
   "sourceType": "event",
   "sourcePath": "content/events/test-google-meet-settings-2026-08-01.md",
   "slug": "test-google-meet-settings-2026-08-01",
-  "title": "[DRILL] Google Meet admission et enregistrement",
+  "title": "[DRILL] Réglages Google Meet",
   "status": "published",
   "excerpt": "Événement temporaire de validation des réglages natifs Google Meet.",
   "tags": [
     "google-meet"
   ],
   "themes": [
-    "outils-ia"
+    "outils"
   ],
   "exportMode": "public",
-  "exportedAt": "2026-08-01T15:11:56Z",
+  "exportedAt": "2026-08-01T15:16:28Z",
   "body": "Événement technique temporaire utilisé pour vérifier l’admission ouverte, l’enregistrement automatique et l’idempotence du lifecycle Calendar/Meet.",
   "bodyFormat": "markdown",
   "editorialStatus": "published",
