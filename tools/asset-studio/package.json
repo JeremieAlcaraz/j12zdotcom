@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "covers:generate": "bun scripts/generate-covers.ts",
     "shop:covers:generate": "bun scripts/generate-shop-covers.ts",
-    "test:covers": "bun test src/components/svg/metaTextFit.test.mjs"
+    "test:covers": "bun test src/components/svg"
   },
   "peerDependencies": {
     "react": ">=18",
