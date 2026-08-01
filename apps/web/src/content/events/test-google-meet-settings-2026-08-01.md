@@ -1,5 +1,5 @@
 ---
-title: '[DRILL] Google Meet admission et enregistrement'
+title: '[DRILL] Réglages Google Meet'
 eventDate: '2026-08-01T17:10:00+02:00'
 eventEndDate: '2026-08-01T17:30:00+02:00'
 time: 17h10 à 17h30 CET
@@ -7,7 +7,7 @@ location: En ligne
 image: /covers/events/second-cerveau-notion-version-legere-aout-2026.svg
 socialImage: /covers/events/second-cerveau-notion-version-legere-aout-2026.og.jpg
 themes:
-  - outils-ia
+  - outils
 tags:
   - google-meet
 canonicalFormat: atelier
