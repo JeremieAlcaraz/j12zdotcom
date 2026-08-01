@@ -77,6 +77,48 @@ describe('fitMetaText', () => {
     expect(html).not.toContain('En présentiel - Aix-en-Provence')
   })
 
+  test('renders metadata icons as deterministic vectors without emoji glyphs', () => {
+    const onlineHtml = renderToStaticMarkup(React.createElement(CoverSVG, {
+      format: 'og',
+      event: {
+        title: 'Événement en ligne',
+        type: 'Atelier',
+        meta: {
+          day: '27',
+          month: 'AOU',
+          weekday: 'Jeudi',
+          time: '12h30',
+          format: 'En ligne',
+        },
+        mascot: { posture: 'neutral' },
+      },
+    }))
+    const inPersonHtml = renderToStaticMarkup(React.createElement(CoverSVG, {
+      format: 'card',
+      event: {
+        title: 'Événement présentiel',
+        type: 'Atelier',
+        meta: {
+          day: '10',
+          month: 'SEP',
+          weekday: 'Jeudi',
+          time: '12h30',
+          format: 'Présentiel',
+          location: 'Paris',
+        },
+        mascot: { posture: 'neutral' },
+      },
+    }))
+
+    expect(onlineHtml).toContain('data-meta-icon="calendar"')
+    expect(onlineHtml).toContain('data-meta-icon="online"')
+    expect(inPersonHtml).toContain('data-meta-icon="location"')
+    for (const glyph of ['🗓️', '💻', '📍']) {
+      expect(onlineHtml).not.toContain(glyph)
+      expect(inPersonHtml).not.toContain(glyph)
+    }
+  })
+
   test('uses bounded SVG text fitting only for extreme labels', () => {
     const fit = fitMetaText({
       label: 'En présentiel - Saint-Rémy-en-Bouzemont-Saint-Genest-et-Isson',
