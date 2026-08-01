@@ -27,6 +27,16 @@ export {
   LifecycleStatusSchema,
 } from "./content"
 
+// Meeting intelligence domain
+export type {
+  AvailableMeetingReportInput,
+  MeetingIntelligenceProviderName,
+  MeetingReportRecord,
+  MeetingReportRepository,
+  MeetingReportStatus,
+  MeetingReportSyncCandidate,
+} from "./meeting-intelligence"
+
 // User domain
 export type { User, CreateUserInput, UpdateUserInput, UserRepository } from "./user"
 export { makeUserService, type UserService, type UserServiceDeps, UserCreateSchema, UserUpdateSchema } from "./user"

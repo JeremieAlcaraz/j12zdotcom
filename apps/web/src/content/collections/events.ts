@@ -31,8 +31,9 @@ export const eventsCollection = defineCollection({
       accessType: z.enum(['open', 'trusted', 'restricted']).optional(),
       autoRecord: z.boolean().optional(),
     }).optional(),
-    readAi: z.object({
+    meetingAssistant: z.object({
       enabled: z.boolean(),
+      provider: z.string().min(1).optional(),
     }).optional(),
     excerpt: z.string().optional(),
     // UI display — restent dans Astro, non synchronisés en DB
