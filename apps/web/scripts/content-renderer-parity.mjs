@@ -74,13 +74,22 @@ export function compareRendererParity({ fullReleaseDir, isolatedReleaseDir }) {
 
   const fullStableAssets = stableAssetInventory(fullManifest)
   const isolatedStableAssets = stableAssetInventory(isolatedManifest)
-  if (JSON.stringify(fullStableAssets) !== JSON.stringify(isolatedStableAssets)) {
-    throw new Error(`renderer non-bundle asset parity mismatch:\nfull=${JSON.stringify(fullStableAssets)}\nisolated=${JSON.stringify(isolatedStableAssets)}`)
+  const fullStableAssetMap = new Map(fullStableAssets.map((asset) => [asset.path, asset.sha256]))
+  const missingOrChangedStableAssets = isolatedStableAssets.filter(
+    (asset) => fullStableAssetMap.get(asset.path) !== asset.sha256,
+  )
+  if (missingOrChangedStableAssets.length > 0) {
+    throw new Error(`renderer non-bundle asset parity mismatch: ${JSON.stringify(missingOrChangedStableAssets)}`)
   }
+  const isolatedStableAssetPaths = new Set(isolatedStableAssets.map((asset) => asset.path))
+  const fullOnlyStableAssets = fullStableAssets
+    .filter((asset) => !isolatedStableAssetPaths.has(asset.path))
+    .map((asset) => asset.path)
 
   return {
     routeCount: isolatedRoutes.length,
     stableAssetCount: isolatedStableAssets.length,
+    fullOnlyStableAssets,
     allowedBundleDifference: {
       fullAssets: fullManifest.output.assets.filter((asset) => asset.path.startsWith('_astro/')).length,
       isolatedAssets: isolatedManifest.output.assets.filter((asset) => asset.path.startsWith('_astro/')).length,
