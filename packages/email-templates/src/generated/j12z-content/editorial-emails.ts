@@ -1,6 +1,6 @@
 // Generated from j12zcontent internal email export. Do not edit.
 // Source schema: 1.0.0-internal-email
-// Source revision: sha256:5547d6734385b199ed66be1dbf4039f5d79c44862ac40006c928f2f97c9aa84f
+// Source revision: sha256:653dabde761c497a78f3032a5c1b00c0699dc4294cc76f953a472adc62499977
 export const editorialEmailManifests = {
   "initiation-codex-bases-juillet-2026-post-event": {
     "id": "initiation-codex-bases-juillet-2026-post-event",
@@ -192,6 +192,59 @@ export const editorialEmailManifests = {
         "lines": [
           "Encore merci pour ta présence, ta confiance et ce moment partagé.",
           "Prends soin de toi et de la semaine que tu construis.",
+          "À très vite,",
+          "Jérémie 💜"
+        ]
+      }
+    ]
+  },
+  "productivite-douce-planifier-juillet-2026-replay-recovered": {
+    "id": "productivite-douce-planifier-juillet-2026-replay-recovered",
+    "eventSlug": "productivite-douce-planifier-sans-epuiser-juillet-2026",
+    "exportApproved": true,
+    "subject": "Petite bonne nouvelle : le replay est sauvé ! 💜",
+    "preview": "Grâce à Olivier, Cyrielle et Richard, le replay et la transcription sont finalement disponibles.",
+    "blocks": [
+      {
+        "type": "image",
+        "variant": "hero",
+        "src": "https://media0.giphy.com/media/iJgoGwkqb1mmH1mES3/giphy.gif",
+        "url": "https://app.read.ai/analytics/meetings/01KYS96KJCB90EKTEVNAM1K0N0?utm_source=Share_CopyLink",
+        "alt": "Une petite célébration joyeuse pour annoncer que le replay a finalement été retrouvé."
+      },
+      {
+        "type": "paragraph",
+        "text": "Chalut {{first_name}} ! 💜"
+      },
+      {
+        "type": "paragraph",
+        "text": "Dans mon précédent mail, je t’annonçais que mon outil n’avait pas enregistré le replay de Productivité douce : planifier."
+      },
+      {
+        "type": "heading",
+        "text": "Eh bien… petite bonne nouvelle !"
+      },
+      {
+        "type": "paragraph",
+        "text": "Grâce aux efforts d’Olivier, Cyrielle et Richard, nous avons finalement réussi à reconstituer le replay et la transcription au complet. Un énorme merci à eux 🙏"
+      },
+      {
+        "type": "paragraph",
+        "text": "Tu peux maintenant retrouver tranquillement l’intégralité de l’atelier, reprendre les passages qui t’ont été utiles ou découvrir ceux que tu avais manqués."
+      },
+      {
+        "type": "cta",
+        "label": "Voir le replay et la transcription",
+        "url": "https://app.read.ai/analytics/meetings/01KYS96KJCB90EKTEVNAM1K0N0?utm_source=Share_CopyLink"
+      },
+      {
+        "type": "paragraph",
+        "text": "Encore désolé pour ce petit ascenseur émotionnel. Je suis surtout très heureux de pouvoir finalement te transmettre tout ça."
+      },
+      {
+        "type": "signature",
+        "lines": [
+          "J’espère que ce replay pourra t’être utile.",
           "À très vite,",
           "Jérémie 💜"
         ]
