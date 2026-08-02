@@ -27,6 +27,20 @@ export {
   LifecycleStatusSchema,
 } from "./content"
 
+// Durable bulk-email campaign audit domain
+export type {
+  CreateEmailCampaignInput,
+  CreateEmailDeliveryInput,
+  EmailCampaign,
+  EmailCampaignAudit,
+  EmailCampaignEnvironment,
+  EmailCampaignRepository,
+  EmailCampaignStatus,
+  EmailDelivery,
+  EmailDeliveryPhase,
+  EmailDeliveryStatus,
+} from "./email-campaign"
+
 // Meeting intelligence domain
 export type {
   MeetingIntelligenceProviderName,
