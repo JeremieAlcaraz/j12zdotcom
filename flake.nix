@@ -462,6 +462,10 @@
               --add-flags "--experimental-strip-types" \
               --add-flags "apps/web/scripts/build-j12z-content-static-release.ts"
 
+            makeWrapper ${nodejs}/bin/node "$out/bin/run-j12z-content-release-smoke" \
+              --chdir "$out" \
+              --add-flags "$out/apps/web/scripts/content-release-nix-smoke.mjs"
+
             test -e "$out/apps/web/scripts/build-j12z-content-release.ts"
             test -e "$out/apps/web/scripts/build-j12z-content-static-release.ts"
             test -e "$out/apps/web/scripts/content-release.ts"
@@ -648,6 +652,7 @@
           core-runtime = coreRuntime;
           content-sync = contentSyncRuntime;
           content-release-builder = contentReleaseBuilder;
+          content-release-full-parity-builder = contentReleaseFullParityBuilder;
           deps = pnpmDepsWeb;   # compat: alias du store web historique
         };
 
