@@ -659,7 +659,7 @@
             nativeBuildInputs = [ nodejs ];
           } ''
             export HOME="$TMPDIR"
-            ${nodejs}/bin/node ${./apps/web/scripts/content-release-nix-smoke.mjs} \
+            ${nodejs}/bin/node ${contentReleaseBuilder}/apps/web/scripts/content-release-nix-smoke.mjs \
               --builder ${contentReleaseBuilder} \
               --full-builder ${contentReleaseFullParityBuilder} \
               --fixture ${./apps/web/scripts/fixtures/content-release-smoke} \
