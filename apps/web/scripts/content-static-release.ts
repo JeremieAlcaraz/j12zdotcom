@@ -573,6 +573,7 @@ export function materializeStaticRendererPages(rendererRoot: string, workspaceRo
   const sourcePagesRoot = join(rendererRoot, 'apps', 'web', 'src', 'pages')
   const targetPagesRoot = join(workspaceRoot, 'apps', 'web', 'src', 'pages')
 
+  if (existsSync(targetPagesRoot)) makeDirectoriesWritable(targetPagesRoot)
   rmSync(targetPagesRoot, { recursive: true, force: true })
   for (const pagePath of pagePaths) {
     const source = join(sourcePagesRoot, pagePath)

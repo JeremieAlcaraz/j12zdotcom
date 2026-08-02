@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
+  chmodSync,
   existsSync,
   mkdtempSync,
   mkdirSync,
@@ -163,6 +164,7 @@ describe('static renderer workspace', () => {
     const workspaceRoot = join(fixture.root, 'renderer-workspace')
     write(join(fixture.rendererRoot, 'apps/web/src/pages/auth/signin.astro'), '<p>not content-owned</p>')
     write(join(workspaceRoot, 'apps/web/src/pages/legacy.astro'), '<p>remove me</p>')
+    chmodSync(join(workspaceRoot, 'apps/web/src/pages'), 0o555)
 
     materializeStaticRendererPages(fixture.rendererRoot, workspaceRoot)
 
