@@ -573,7 +573,10 @@ export function materializeStaticRendererPages(rendererRoot: string, workspaceRo
   const sourcePagesRoot = join(rendererRoot, 'apps', 'web', 'src', 'pages')
   const targetPagesRoot = join(workspaceRoot, 'apps', 'web', 'src', 'pages')
 
-  if (existsSync(targetPagesRoot)) makeDirectoriesWritable(targetPagesRoot)
+  if (existsSync(targetPagesRoot)) {
+    chmodSync(dirname(targetPagesRoot), 0o755)
+    makeDirectoriesWritable(targetPagesRoot)
+  }
   rmSync(targetPagesRoot, { recursive: true, force: true })
   for (const pagePath of pagePaths) {
     const source = join(sourcePagesRoot, pagePath)
@@ -664,10 +667,10 @@ function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: strin
     const source = join(rendererRoot, directory)
     if (existsSync(source)) copyPreservingLinks(source, join(workspaceRoot, directory))
   }
-  materializeStaticRendererPages(rendererRoot, workspaceRoot)
-  // Nix store sources are read-only. Make their copied directory structure
-  // writable before adding dependency links or Astro metadata/build output.
+  // Nix store sources are read-only. The parent directories must be writable
+  // before pruning pages, adding dependency links or writing Astro output.
   makeDirectoriesWritable(workspaceRoot)
+  materializeStaticRendererPages(rendererRoot, workspaceRoot)
   materializeDependencyFarm(rendererRoot, workspaceRoot)
   makeDirectoriesWritable(workspaceRoot)
   return join(workspaceRoot, 'apps', 'web')

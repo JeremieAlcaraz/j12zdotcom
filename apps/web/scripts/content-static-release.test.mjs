@@ -165,6 +165,7 @@ describe('static renderer workspace', () => {
     write(join(fixture.rendererRoot, 'apps/web/src/pages/auth/signin.astro'), '<p>not content-owned</p>')
     write(join(workspaceRoot, 'apps/web/src/pages/legacy.astro'), '<p>remove me</p>')
     chmodSync(join(workspaceRoot, 'apps/web/src/pages'), 0o555)
+    chmodSync(join(workspaceRoot, 'apps/web/src'), 0o555)
 
     materializeStaticRendererPages(fixture.rendererRoot, workspaceRoot)
 
