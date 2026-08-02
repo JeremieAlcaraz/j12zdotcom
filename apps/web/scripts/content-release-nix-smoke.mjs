@@ -97,12 +97,28 @@ function assertManifest(releaseDir) {
     '/atom/index.xml',
     '/blog/',
     '/blog/nix-smoke-article/',
+    '/blog/nix-smoke-automatisation/',
+    '/blog/nix-smoke-productivite/',
     '/categories/',
+    '/categories/automatisation/',
     '/categories/organisation/',
+    '/categories/productivite/',
     '/content-sitemap.xml',
     '/search-index.json',
   ]) {
     if (!urls.has(expected)) fail(`required route is missing: ${expected}`)
+  }
+  const articleCount = routes.filter((route) => /^\/blog\/[^/]+\/$/u.test(route.url)).length
+  if (articleCount !== 3) fail(`expected 3 rendered articles, found ${articleCount}`)
+
+  const assetPaths = new Set(assets.map((asset) => asset.path))
+  for (const expected of [
+    'covers/blog/productivite-douce-header.webp',
+    'covers/blog/productivite-douce-todoux-cozy.webp',
+    'generated/mermaid/organiser-sa-semaine-sans-se-durcir/rituel-vendredi-doux.svg',
+    'images/authors/saint-exupery.jpg',
+  ]) {
+    if (!assetPaths.has(expected)) fail(`required referenced asset is missing: ${expected}`)
   }
 
   for (const entry of [...routes, ...assets]) {
@@ -171,6 +187,7 @@ function main() {
   const report = {
     schemaVersion: '1.0.0',
     releaseId: firstManifest.releaseId,
+    articleCount: firstManifest.output.routes.filter((route) => /^\/blog\/[^/]+\/$/u.test(route.url)).length,
     routeCount: firstManifest.output.routes.length,
     assetCount: firstManifest.output.assets.length,
     comparedFiles,
