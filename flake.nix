@@ -663,10 +663,20 @@
               --builder ${contentReleaseBuilder} \
               --full-builder ${contentReleaseFullParityBuilder} \
               --fixture ${./apps/web/scripts/fixtures/content-release-smoke} \
+              --profile smoke \
               --workdir "$TMPDIR/content-release-smoke" \
               --max-warm-ms 60000 \
-              --output "$out"
-            test -s "$out/result.json"
+              --output "$out/smoke"
+            ${nodejs}/bin/node ${contentReleaseBuilder}/apps/web/scripts/content-release-nix-smoke.mjs \
+              --builder ${contentReleaseBuilder} \
+              --full-builder ${contentReleaseFullParityBuilder} \
+              --fixture ${./apps/web/src/content/generated/j12z-content/prod} \
+              --profile current \
+              --workdir "$TMPDIR/content-release-current-mirror" \
+              --max-warm-ms 60000 \
+              --output "$out/current"
+            test -s "$out/smoke/result.json"
+            test -s "$out/current/result.json"
           '';
         };
 
