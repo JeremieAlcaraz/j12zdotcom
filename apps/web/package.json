@@ -43,7 +43,7 @@
     "test:j12z-content-sync": "bun test scripts/atomic-directory-publication.test.mjs",
     "build:j12z-content-release": "node --experimental-strip-types scripts/build-j12z-content-release.ts",
     "build:j12z-content-static-release": "node --experimental-strip-types scripts/build-j12z-content-static-release.ts",
-    "test:j12z-content-release": "bun test scripts/content-release.test.mjs scripts/content-release-safety.test.mjs scripts/content-static-release.test.mjs",
+    "test:j12z-content-release": "bun test scripts/content-release.test.mjs scripts/content-release-safety.test.mjs scripts/content-static-release.test.mjs scripts/content-renderer-parity.test.mjs",
     "test:j12z-content-static-release": "bun test scripts/content-static-release.test.mjs",
     "dev:j12z-content": "J12Z_CONTENT_MIRROR=dev J12Z_CONTENT_LOCAL_DEV_MIRROR=1 astro dev",
     "test:telegram-events": "bun test src/features/events/lib/registrationOutcome.test.mjs src/features/events/ui/EventRegistrationConfirmation.test.mjs src/features/events/ui/TelegramEventsChannelCta.test.mjs src/features/events/eventRegistrationConfirmationWiring.test.mjs",

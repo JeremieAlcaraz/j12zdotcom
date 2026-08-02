@@ -13,6 +13,7 @@ type Arguments = {
   outputDir: string
   previousReleaseDir?: string
   rendererCommit: string
+  rendererPageSet: 'content' | 'full'
   rendererRoot: string
   sourceReleaseDir: string
   workspaceParent?: string
@@ -56,12 +57,17 @@ function parseArguments(argv: string[]): Arguments {
 
   const previousReleaseDir = values.get('previous-release') ?? process.env.J12Z_CONTENT_PREVIOUS_STATIC_RELEASE
   const workspaceParent = values.get('workspace-parent') ?? process.env.J12Z_CONTENT_RENDER_WORKSPACE_PARENT
+  const rendererPageSet = values.get('renderer-page-set') ?? 'content'
+  if (rendererPageSet !== 'content' && rendererPageSet !== 'full') {
+    fail(`renderer page set must be "content" or "full", received ${JSON.stringify(rendererPageSet)}`)
+  }
 
   return {
     sourceReleaseDir: resolve(sourceReleaseDir),
     outputDir: resolve(values.get('output') ?? join(WEB_ROOT, 'dist', 'j12z-content-static-release')),
     rendererRoot: resolve(values.get('renderer-root') ?? REPO_ROOT),
     rendererCommit: values.get('renderer-commit') ?? process.env.J12Z_RENDERER_COMMIT ?? gitCommit(REPO_ROOT),
+    rendererPageSet,
     ...(previousReleaseDir ? { previousReleaseDir: resolve(previousReleaseDir) } : {}),
     ...(workspaceParent ? { workspaceParent: resolve(workspaceParent) } : {}),
     keepWorkspace,

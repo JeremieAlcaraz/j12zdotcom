@@ -32,6 +32,10 @@
           builtins.readFile ./scripts/pnpm-workspace-closures.json
         );
 
+        contentRendererClosure = builtins.fromJSON (
+          builtins.readFile ./scripts/content-renderer-closure.json
+        );
+
         workspacePackages = workspaces:
           map (workspace: lib.removePrefix "packages/" workspace) (
             lib.filter (workspace: lib.hasPrefix "packages/" workspace) workspaces
@@ -39,6 +43,10 @@
 
         coreWorkspacePackages = workspacePackages workspaceClosures.core;
         webWorkspacePackages = workspacePackages workspaceClosures.web;
+        contentRendererWorkspaces =
+          assert contentRendererClosure.schemaVersion == "1.0.0";
+          contentRendererClosure.workspaces;
+        contentRendererWorkspacePackages = workspacePackages contentRendererWorkspaces;
 
         isWorkspacePackagePath = packages: rel:
           lib.any (pkg:
@@ -57,6 +65,7 @@
 
         isCoreWorkspacePackagePath = isWorkspacePackagePath coreWorkspacePackages;
         isWebWorkspacePackagePath = isWorkspacePackagePath webWorkspacePackages;
+        isContentRendererWorkspacePackagePath = isWorkspacePackagePath contentRendererWorkspacePackages;
 
         isCoreRoutesPath = rel:
           rel == "apps/core"
@@ -166,6 +175,62 @@
               || isCoreRoutesPath rel
               || rel == "packages"
               || isWebWorkspacePackagePath rel;
+        };
+
+        # Source immuable minimale du renderer partial-SSG. Les pages Astro
+        # non éditoriales sont retirées au moment de matérialiser le workspace;
+        # cette source ne garde donc que les workspaces déclarés nécessaires par
+        # scripts/content-renderer-closure.json. Les assets publics volumineux
+        # vivent dans une dérivation séparée pour ne pas repasser dans les fixups
+        # lors d'un changement de code du renderer.
+        contentRendererSrc = lib.cleanSourceWith {
+          src = ./.;
+          filter = path: type:
+            let
+              root = toString ./.;
+              pathString = toString path;
+              rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
+            in
+              rel == "."
+              || rel == "package.json"
+              || rel == "pnpm-workspace.yaml"
+              || rel == "tsconfig.base.json"
+              || rel == "tsconfig.build.json"
+              || rel == "patches"
+              || lib.hasPrefix "patches/" rel
+              || rel == "apps"
+              || rel == "apps/web"
+              || rel == "apps/web/public"
+              || (lib.hasPrefix "apps/web/" rel && !lib.hasPrefix "apps/web/public/" rel)
+              || rel == "packages"
+              || isContentRendererWorkspacePackagePath rel;
+        };
+
+        contentRendererPublicAssetsSrc = lib.cleanSourceWith {
+          src = ./.;
+          filter = path: type:
+            let
+              root = toString ./.;
+              pathString = toString path;
+              rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
+            in
+              rel == "."
+              || rel == "apps"
+              || rel == "apps/web"
+              || rel == "apps/web/public"
+              || lib.hasPrefix "apps/web/public/" rel;
+        };
+
+        contentRendererPublicAssets = pkgs.stdenvNoCC.mkDerivation {
+          pname = "j12zdotcom-content-renderer-public-assets";
+          version = "1.0.0";
+          src = contentRendererPublicAssetsSrc;
+
+          installPhase = ''
+            set -ex
+            mkdir -p "$out"
+            cp -r apps/web/public/. "$out/"
+          '';
         };
 
         # Keep Nix dependency resolution on PNPM 9 because this flake
@@ -354,6 +419,84 @@
         contentReleaseBuilder = pkgs.stdenv.mkDerivation {
           pname = "j12zdotcom-content-release-builder";
           version = "1.0.0";
+          src = contentRendererSrc;
+
+          nativeBuildInputs = [ pkgs.makeWrapper ];
+
+          installPhase = ''
+            set -ex
+            mkdir -p "$out/bin" "$out/apps" "$out/packages"
+            cp package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json "$out/"
+            cp -r apps/web "$out/apps/web"
+            rm -rf "$out/apps/web/public"
+            ln -s ${contentRendererPublicAssets} "$out/apps/web/public"
+
+            for packageName in ${lib.escapeShellArgs contentRendererWorkspacePackages}; do
+              cp -r "packages/$packageName" "$out/packages/$packageName"
+            done
+
+            # Keep dependency stores shared and immutable. The renderer creates
+            # its writable dependency farm in scratch space before Astro runs.
+            ln -s ${webRuntimeDeps}/node_modules "$out/node_modules"
+            ln -s ${webRuntimeDeps}/apps/web/node_modules "$out/apps/web/node_modules"
+
+            for workspace in ${lib.escapeShellArgs contentRendererWorkspaces}; do
+              if [ "$workspace" = "apps/web" ]; then
+                continue
+              fi
+              workspaceNodeModules="${webRuntimeDeps}/$workspace/node_modules"
+              if [ -e "$workspaceNodeModules" ]; then
+                mkdir -p "$out/$workspace"
+                ln -s "$workspaceNodeModules" "$out/$workspace/node_modules"
+              fi
+            done
+
+            makeWrapper ${nodejs}/bin/node "$out/bin/build-j12z-content-release" \
+              --chdir "$out" \
+              --add-flags "--experimental-strip-types" \
+              --add-flags "apps/web/scripts/build-j12z-content-release.ts"
+
+            makeWrapper ${nodejs}/bin/node "$out/bin/build-j12z-content-static-release" \
+              --chdir "$out" \
+              --prefix PATH : ${lib.makeBinPath [ pkgs.pnpm_9 nodejs ]} \
+              --add-flags "--experimental-strip-types" \
+              --add-flags "apps/web/scripts/build-j12z-content-static-release.ts"
+
+            makeWrapper ${nodejs}/bin/node "$out/bin/run-j12z-content-release-smoke" \
+              --chdir "$out" \
+              --add-flags "$out/apps/web/scripts/content-release-nix-smoke.mjs"
+
+            test -e "$out/apps/web/scripts/build-j12z-content-release.ts"
+            test -e "$out/apps/web/scripts/build-j12z-content-static-release.ts"
+            test -e "$out/apps/web/scripts/content-release.ts"
+            test -e "$out/apps/web/scripts/content-static-release.ts"
+            test -e "$out/apps/web/node_modules/@astrojs/mdx"
+            test -e "$out/apps/web/node_modules/gray-matter"
+            test -L "$out/apps/web/node_modules"
+            test -L "$out/apps/web/public"
+            test -e "$out/apps/web/public/covers/blog/productivite-douce-header.webp"
+            test ! -e "$out/apps/core"
+            test ! -e "$out/packages/sdk"
+            test -e "$out/packages/domain/package.json"
+            test -e "$out/packages/shared/package.json"
+            test -e "$out/packages/tokens/package.json"
+            test -e "$out/packages/ui/package.json"
+          '';
+
+          meta = with pkgs.lib; {
+            description = "Versioned MDX source and partial-SSG content release builders";
+            homepage = "https://jeremiealcaraz.com";
+            license = licenses.mit;
+            platforms = platforms.linux ++ platforms.darwin;
+          };
+        };
+
+        # Référence de parité uniquement pour le smoke Magnolia. Elle conserve
+        # le graphe historique complet afin de comparer les routes de contenu
+        # avec le renderer isolé, sans élargir le package publié ci-dessus.
+        contentReleaseFullParityBuilder = pkgs.stdenv.mkDerivation {
+          pname = "j12zdotcom-content-release-full-parity-builder";
+          version = "1.0.0";
           src = siteSrc;
 
           nativeBuildInputs = [ pkgs.makeWrapper ];
@@ -379,33 +522,17 @@
               fi
             done
 
-            makeWrapper ${nodejs}/bin/node "$out/bin/build-j12z-content-release" \
-              --chdir "$out" \
-              --add-flags "--experimental-strip-types" \
-              --add-flags "apps/web/scripts/build-j12z-content-release.ts"
-
             makeWrapper ${nodejs}/bin/node "$out/bin/build-j12z-content-static-release" \
               --chdir "$out" \
               --prefix PATH : ${lib.makeBinPath [ pkgs.pnpm_9 nodejs ]} \
               --add-flags "--experimental-strip-types" \
-              --add-flags "apps/web/scripts/build-j12z-content-static-release.ts"
+              --add-flags "apps/web/scripts/build-j12z-content-static-release.ts" \
+              --add-flags "--renderer-page-set full"
 
-            test -e "$out/apps/web/scripts/build-j12z-content-release.ts"
             test -e "$out/apps/web/scripts/build-j12z-content-static-release.ts"
-            test -e "$out/apps/web/scripts/content-release.ts"
-            test -e "$out/apps/web/scripts/content-static-release.ts"
-            test -e "$out/apps/web/node_modules/@astrojs/mdx"
-            test -e "$out/apps/web/node_modules/gray-matter"
             test -e "$out/apps/core/package.json"
-            test -e "$out/packages/ui/package.json"
+            test -e "$out/packages/sdk/package.json"
           '';
-
-          meta = with pkgs.lib; {
-            description = "Versioned MDX source and partial-SSG content release builders";
-            homepage = "https://jeremiealcaraz.com";
-            license = licenses.mit;
-            platforms = platforms.linux ++ platforms.darwin;
-          };
         };
 
         # Installation PNPM de Core, isolée des sources applicatives. Les liens
@@ -525,6 +652,7 @@
           core-runtime = coreRuntime;
           content-sync = contentSyncRuntime;
           content-release-builder = contentReleaseBuilder;
+          content-release-full-parity-builder = contentReleaseFullParityBuilder;
           deps = pnpmDepsWeb;   # compat: alias du store web historique
         };
 
@@ -536,13 +664,24 @@
             nativeBuildInputs = [ nodejs ];
           } ''
             export HOME="$TMPDIR"
-            ${nodejs}/bin/node ${./apps/web/scripts/content-release-nix-smoke.mjs} \
+            ${nodejs}/bin/node ${contentReleaseBuilder}/apps/web/scripts/content-release-nix-smoke.mjs \
               --builder ${contentReleaseBuilder} \
+              --full-builder ${contentReleaseFullParityBuilder} \
               --fixture ${./apps/web/scripts/fixtures/content-release-smoke} \
+              --profile smoke \
               --workdir "$TMPDIR/content-release-smoke" \
               --max-warm-ms 60000 \
-              --output "$out"
-            test -s "$out/result.json"
+              --output "$out/smoke"
+            ${nodejs}/bin/node ${contentReleaseBuilder}/apps/web/scripts/content-release-nix-smoke.mjs \
+              --builder ${contentReleaseBuilder} \
+              --full-builder ${contentReleaseFullParityBuilder} \
+              --fixture ${./apps/web/src/content/generated/j12z-content/prod} \
+              --profile current \
+              --workdir "$TMPDIR/content-release-current-mirror" \
+              --max-warm-ms 60000 \
+              --output "$out/current"
+            test -s "$out/smoke/result.json"
+            test -s "$out/current/result.json"
           '';
         };
 
