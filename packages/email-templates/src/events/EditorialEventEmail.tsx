@@ -1,8 +1,8 @@
 import { Body, Button, Container, Head, Html, Img, Preview, Section, Text } from "@react-email/components"
 import * as React from "react"
 import { renderReactEmail } from "../render"
-import { resolveEditorialEventEmail } from "../editorial-email-manifests"
-import type { EditorialEventEmailData, EditorialEventEmailBlock, EditorialEventEmailRequest, RenderedTransactionalEmail } from "../types"
+import { resolveEditorialCampaignEmail, resolveEditorialEventEmail } from "../editorial-email-manifests"
+import type { EditorialCampaignEmailRequest, EditorialEventEmailData, EditorialEventEmailBlock, EditorialEventEmailRequest, RenderedTransactionalEmail } from "../types"
 
 function safeUrl(value: string): string {
   const url = new URL(value)
@@ -31,12 +31,28 @@ function Block({ block }: { block: EditorialEventEmailBlock }) {
   return <Text style={styles.signature}>{block.lines.map((line, index) => <React.Fragment key={`${line}-${index}`}>{index > 0 ? <><br /><br /></> : null}{line}</React.Fragment>)}</Text>
 }
 
-export async function renderEditorialEventEmail({ request }: { request: EditorialEventEmailRequest }): Promise<RenderedTransactionalEmail> {
-  const data = resolveEditorialEventEmail(request.editorialId, request.firstName)
+async function renderEditorialEmailData(
+  data: EditorialEventEmailData,
+  footerReason: string,
+): Promise<RenderedTransactionalEmail> {
   validateEditorialEventEmailData(data)
-  const element = <Html lang="fr"><Head /><Preview>{data.preview}</Preview><Body style={styles.page}><Container style={styles.container}>{data.blocks.map((block, index) => <Block key={`${block.type}-${index}`} block={block} />)}<Section style={styles.footer}><Text style={styles.footerText}>Jérémie Alcaraz</Text><Text style={styles.footerText}>Vous recevez cet email car vous êtes inscrit·e à un événement.</Text></Section></Container></Body></Html>
+  const element = <Html lang="fr"><Head /><Preview>{data.preview}</Preview><Body style={styles.page}><Container style={styles.container}>{data.blocks.map((block, index) => <Block key={`${block.type}-${index}`} block={block} />)}<Section style={styles.footer}><Text style={styles.footerText}>Jérémie Alcaraz</Text><Text style={styles.footerText}>{footerReason}</Text></Section></Container></Body></Html>
   const { html, text } = await renderReactEmail(element)
   return { subject: data.subject, html, text }
+}
+
+export async function renderEditorialEventEmail({ request }: { request: EditorialEventEmailRequest }): Promise<RenderedTransactionalEmail> {
+  return renderEditorialEmailData(
+    resolveEditorialEventEmail(request.editorialId, request.firstName),
+    "Vous recevez cet email car vous êtes inscrit·e à un événement.",
+  )
+}
+
+export async function renderEditorialCampaignEmail({ request }: { request: EditorialCampaignEmailRequest }): Promise<RenderedTransactionalEmail> {
+  return renderEditorialEmailData(
+    resolveEditorialCampaignEmail(request.campaignId, request.firstName),
+    "Vous recevez cet email car vous avez un compte sur jeremiealcaraz.com.",
+  )
 }
 
 const styles = {

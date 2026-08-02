@@ -1,7 +1,8 @@
 import { TransactionalEmailTemplateRenderer } from "../src/index"
 import { codexPostEventApprovedFixture } from "./fixtures/codex-post-event-approved"
 
-process.env.EMAIL_FROM ??= "no-reply@mail.jeremiealcaraz.com"
+const runtimeProcess = (globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process
+runtimeProcess.env.EMAIL_FROM ??= "no-reply@mail.jeremiealcaraz.com"
 
 const renderer = new TransactionalEmailTemplateRenderer()
 
@@ -37,6 +38,14 @@ const cases = [
     template: "event_editorial",
     data: {
       editorialId: "initiation-codex-bases-juillet-2026-post-event",
+      firstName: "Jérémie",
+    },
+    expectAttachment: false,
+  },
+  {
+    template: "editorial_campaign",
+    data: {
+      campaignId: "tickets-roses-renouvellement-aout-2026",
       firstName: "Jérémie",
     },
     expectAttachment: false,
@@ -113,6 +122,13 @@ for (const testCase of cases) {
     if (order.some((value, index) => index > 0 && rendered.text.indexOf(value) <= rendered.text.indexOf(order[index - 1]!))) throw new Error("event_editorial: approved block order changed")
   }
 
+  if (testCase.template === "editorial_campaign") {
+    if (!rendered.text.includes("Chalut Jérémie")) throw new Error("editorial_campaign: missing personalized greeting")
+    if (!rendered.text.includes("2 tickets roses chaque mois")) throw new Error("editorial_campaign: missing approved campaign promise")
+    if (!rendered.html.includes("car vous avez un compte sur jeremiealcaraz.com")) throw new Error("editorial_campaign: missing account footer")
+    if (rendered.html.includes("inscrit·e à un événement")) throw new Error("editorial_campaign: event footer leaked into audience campaign")
+  }
+
   if (testCase.template === "event_confirmation") {
     if (!rendered.html.includes("Chalut Jérémie")) throw new Error("event_confirmation: greeting must start with Chalut")
     if (!rendered.html.includes(">Google<")) throw new Error("event_confirmation: missing Google action")
@@ -123,7 +139,7 @@ for (const testCase of cases) {
     if (rendered.html.includes(">Google Calendar<")) throw new Error("event_confirmation: Google label should be short")
     if (rendered.html.includes(">Apple Calendar<")) throw new Error("event_confirmation: Apple label should be short")
 
-    const jsonLdMatch = rendered.html.match(/<script type=\"application\/ld\+json\">([\s\S]*?)<\/script>/)
+    const jsonLdMatch = rendered.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
     if (!jsonLdMatch) throw new Error("event_confirmation: missing JSON-LD EventReservation")
     const jsonLd = JSON.parse(jsonLdMatch[1])
     if (jsonLd["@type"] !== "EventReservation") throw new Error("event_confirmation: JSON-LD type should be EventReservation")

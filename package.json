@@ -19,6 +19,7 @@
     "test:pnpm-workspace-closures": "node --test ./scripts/test-pnpm-workspace-closures.mjs",
     "analyze:content-renderer-workspaces": "node ./scripts/analyze-content-renderer-workspaces.mjs",
     "test:content-renderer-workspaces": "node --test ./scripts/test-analyze-content-renderer-workspaces.mjs",
+    "test:content-renderer-benchmark": "node --test ./scripts/test-summarize-content-renderer-benchmark.mjs",
     "audit:branch-protections": "node ./scripts/check-gitea-branch-protections.mjs",
     "test:branch-protections": "node --test ./scripts/test-gitea-branch-protections.mjs",
     "audit:dev-realignment": "node ./scripts/check-dev-realignment-recovery-matrix.mjs",

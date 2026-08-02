@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
+  chmodSync,
   existsSync,
   mkdtempSync,
   mkdirSync,
@@ -17,6 +18,7 @@ import { generateAtomFeed } from '../src/features/blog/rss/atomFeed.ts'
 import { buildContentRelease } from './content-release.ts'
 import {
   acquireRendererWorkspaceLock,
+  materializeStaticRendererPages,
   packageStaticContentRelease,
   RENDERER_WORKSPACE_LOCK_METADATA_FILE,
   RENDERER_WORKSPACE_LOCK_SCHEMA_VERSION,
@@ -155,6 +157,25 @@ function packageRelease(fixture, outputName, previousReleaseDir) {
     ...(previousReleaseDir ? { previousReleaseDir } : {}),
   })
 }
+
+describe('static renderer workspace', () => {
+  test('materializes only the content-owned Astro pages from the renderer contract', () => {
+    const fixture = createFixture()
+    const workspaceRoot = join(fixture.root, 'renderer-workspace')
+    write(join(fixture.rendererRoot, 'apps/web/src/pages/auth/signin.astro'), '<p>not content-owned</p>')
+    write(join(workspaceRoot, 'apps/web/src/pages/legacy.astro'), '<p>remove me</p>')
+    chmodSync(join(workspaceRoot, 'apps/web/src/pages'), 0o555)
+    chmodSync(join(workspaceRoot, 'apps/web/src'), 0o555)
+
+    materializeStaticRendererPages(fixture.rendererRoot, workspaceRoot)
+
+    for (const contractPath of STATIC_RENDERER_CONTRACT_PATHS.filter(path => path.startsWith('apps/web/src/pages/'))) {
+      expect(existsSync(join(workspaceRoot, contractPath))).toBe(true)
+    }
+    expect(existsSync(join(workspaceRoot, 'apps/web/src/pages/auth/signin.astro'))).toBe(false)
+    expect(existsSync(join(workspaceRoot, 'apps/web/src/pages/legacy.astro'))).toBe(false)
+  })
+})
 
 describe('static renderer aliases', () => {
   test('covers every TypeScript path alias required by the packaged Astro renderer', () => {

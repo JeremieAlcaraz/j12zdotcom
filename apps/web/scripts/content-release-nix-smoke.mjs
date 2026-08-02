@@ -13,6 +13,8 @@ import {
 } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
+import { compareRendererParity } from './content-renderer-parity.mjs'
+
 const SOURCE_COMMIT = 'd'.repeat(40)
 const RENDERER_COMMIT = 'c'.repeat(40)
 
@@ -28,15 +30,17 @@ function parseArgs(argv) {
     if (!key?.startsWith('--') || value === undefined) fail(`invalid arguments near ${key ?? '<end>'}`)
     values.set(key.slice(2), value)
   }
-  for (const required of ['builder', 'fixture', 'output', 'workdir']) {
+  for (const required of ['builder', 'fixture', 'full-builder', 'output', 'workdir']) {
     if (!values.has(required)) fail(`missing --${required}`)
   }
   return {
     builder: resolve(values.get('builder')),
     fixture: resolve(values.get('fixture')),
+    fullBuilder: resolve(values.get('full-builder')),
     output: resolve(values.get('output')),
     workdir: resolve(values.get('workdir')),
     maxWarmMs: Number(values.get('max-warm-ms') ?? '60000'),
+    profile: values.get('profile') ?? 'smoke',
   }
 }
 
@@ -83,7 +87,7 @@ function compareTrees(left, right) {
   return leftFiles.length
 }
 
-function assertManifest(releaseDir) {
+function assertManifest(releaseDir, { expectedArticleSlugs, profile }) {
   const manifest = JSON.parse(readFileSync(join(releaseDir, 'manifest.json'), 'utf8'))
   if (manifest.sourceRelease?.commit !== SOURCE_COMMIT) fail('source commit provenance mismatch')
   if (manifest.renderer?.commit !== RENDERER_COMMIT) fail('renderer commit provenance mismatch')
@@ -96,13 +100,30 @@ function assertManifest(releaseDir) {
     '/atom/article',
     '/atom/index.xml',
     '/blog/',
-    '/blog/nix-smoke-article/',
     '/categories/',
-    '/categories/organisation/',
     '/content-sitemap.xml',
     '/search-index.json',
   ]) {
     if (!urls.has(expected)) fail(`required route is missing: ${expected}`)
+  }
+  for (const slug of expectedArticleSlugs) {
+    if (!urls.has(`/blog/${slug}/`)) fail(`required article route is missing: ${slug}`)
+  }
+  const articleCount = routes.filter((route) => /^\/blog\/[^/]+\/$/u.test(route.url)).length
+  if (articleCount !== expectedArticleSlugs.length) {
+    fail(`expected ${expectedArticleSlugs.length} rendered articles, found ${articleCount}`)
+  }
+
+  if (profile === 'smoke') {
+    const assetPaths = new Set(assets.map((asset) => asset.path))
+    for (const expected of [
+      'covers/blog/productivite-douce-header.webp',
+      'covers/blog/productivite-douce-todoux-cozy.webp',
+      'generated/mermaid/organiser-sa-semaine-sans-se-durcir/rituel-vendredi-doux.svg',
+      'images/authors/saint-exupery.jpg',
+    ]) {
+      if (!assetPaths.has(expected)) fail(`required referenced asset is missing: ${expected}`)
+    }
   }
 
   for (const entry of [...routes, ...assets]) {
@@ -130,15 +151,19 @@ function assertNoLocks(root) {
 function main() {
   const options = parseArgs(process.argv.slice(2))
   if (!Number.isFinite(options.maxWarmMs) || options.maxWarmMs <= 0) fail('--max-warm-ms must be positive')
+  if (!['smoke', 'current'].includes(options.profile)) fail('--profile must be smoke or current')
   rmSync(options.workdir, { recursive: true, force: true })
   mkdirSync(options.workdir, { recursive: true })
 
   const sourceRelease = join(options.workdir, 'source-release')
   const staticFirst = join(options.workdir, 'static-first')
   const staticSecond = join(options.workdir, 'static-second')
+  const staticFull = join(options.workdir, 'static-full')
   const workspaceParent = join(options.workdir, 'workspaces')
+  const fullWorkspaceParent = join(options.workdir, 'full-workspaces')
   const sourceBuilder = join(options.builder, 'bin', 'build-j12z-content-release')
   const staticBuilder = join(options.builder, 'bin', 'build-j12z-content-static-release')
+  const fullStaticBuilder = join(options.fullBuilder, 'bin', 'build-j12z-content-static-release')
 
   const sourceMs = runTimed('build immutable source artifact', sourceBuilder, [
     '--input', options.fixture,
@@ -146,6 +171,9 @@ function main() {
     '--renderer-commit', RENDERER_COMMIT,
     '--output', sourceRelease,
   ])
+  const sourceManifest = JSON.parse(readFileSync(join(sourceRelease, 'manifest.json'), 'utf8'))
+  const expectedArticleSlugs = sourceManifest.payload.articles.map((article) => article.slug).sort()
+
   const firstMs = runTimed('first packaged partial-SSG render', staticBuilder, [
     '--source-release', sourceRelease,
     '--renderer-commit', RENDERER_COMMIT,
@@ -158,23 +186,36 @@ function main() {
     '--workspace-parent', workspaceParent,
     '--output', staticSecond,
   ])
+  const fullMs = runTimed('full-page renderer parity reference', fullStaticBuilder, [
+    '--source-release', sourceRelease,
+    '--renderer-commit', RENDERER_COMMIT,
+    '--workspace-parent', fullWorkspaceParent,
+    '--output', staticFull,
+  ])
 
-  const firstManifest = assertManifest(staticFirst)
-  const secondManifest = assertManifest(staticSecond)
-  if (firstManifest.releaseId !== secondManifest.releaseId) fail('release identity changed between repeated renders')
+  const expected = { expectedArticleSlugs, profile: options.profile }
+  const firstManifest = assertManifest(staticFirst, expected)
+  const secondManifest = assertManifest(staticSecond, expected)
+  assertManifest(staticFull, expected)
   const comparedFiles = compareTrees(staticFirst, staticSecond)
+  if (firstManifest.releaseId !== secondManifest.releaseId) fail('release identity changed between repeated renders')
+  const parity = compareRendererParity({ fullReleaseDir: staticFull, isolatedReleaseDir: staticFirst })
   assertNoLocks(workspaceParent)
+  assertNoLocks(fullWorkspaceParent)
   if (secondMs >= options.maxWarmMs) {
     fail(`warm render took ${secondMs}ms, limit is ${options.maxWarmMs}ms`)
   }
 
   const report = {
     schemaVersion: '1.0.0',
+    profile: options.profile,
     releaseId: firstManifest.releaseId,
+    articleCount: firstManifest.output.routes.filter((route) => /^\/blog\/[^/]+\/$/u.test(route.url)).length,
     routeCount: firstManifest.output.routes.length,
     assetCount: firstManifest.output.assets.length,
     comparedFiles,
-    durations: { sourceMs, firstMs, warmMs: secondMs },
+    parity,
+    durations: { sourceMs, firstMs, warmMs: secondMs, fullMs },
     warmLimitMs: options.maxWarmMs,
   }
   mkdirSync(options.output, { recursive: true })
