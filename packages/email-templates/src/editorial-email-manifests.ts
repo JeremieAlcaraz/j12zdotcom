@@ -1,33 +1,72 @@
-import { editorialEmailManifests } from "./generated/j12z-content/editorial-emails"
-import type { EditorialEventEmailData } from "./types"
+import {
+  editorialCampaigns,
+  editorialEmailManifests,
+} from './generated/j12z-content/editorial-emails'
+import type { EditorialEventEmailData } from './types'
 
 export type EditorialEmailId = keyof typeof editorialEmailManifests
+export type EditorialCampaignId = keyof typeof editorialCampaigns
 
 function interpolate(value: string, firstName?: string | null): string {
-  const name = firstName?.trim() ?? ""
-  return value.replace(/\s*\{\{first_name\}\}/g, name ? ` ${name}` : "")
+  const name = firstName?.trim() ?? ''
+  return value.replace(/\s*\{\{first_name\}\}/g, name ? ` ${name}` : '')
 }
 
-function getManifest(editorialId: string) {
+function resolveManifest(
+  manifest: { subject: string; preview: string; blocks: readonly Record<string, unknown>[] },
+  firstName?: string | null
+): EditorialEventEmailData {
+  return {
+    subject: manifest.subject,
+    preview: manifest.preview,
+    blocks: manifest.blocks.map(block => {
+      if (block.type === 'apology-card') {
+        const apology = block as { title: string; text: string; note?: string }
+        return {
+          ...block,
+          title: interpolate(apology.title, firstName),
+          text: interpolate(apology.text, firstName),
+          note: apology.note ? interpolate(apology.note, firstName) : undefined,
+        }
+      }
+      if (block.type === 'signature') {
+        const signature = block as { lines: readonly string[] }
+        return { ...block, lines: signature.lines.map(line => interpolate(line, firstName)) }
+      }
+      if ('text' in block && typeof block.text === 'string') {
+        return { ...block, text: interpolate(block.text, firstName) }
+      }
+      return { ...block }
+    }) as EditorialEventEmailData['blocks'],
+  }
+}
+
+function getEventManifest(editorialId: string) {
   const manifest = editorialEmailManifests[editorialId as EditorialEmailId]
   if (!manifest) throw new Error(`[email/editorial] Unknown editorialId: ${editorialId}`)
   return manifest
 }
 
-export function getEditorialEventSlug(editorialId: string): string {
-  return getManifest(editorialId).eventSlug
+export function getEditorialCampaignDefinition(campaignId: string) {
+  const campaign = editorialCampaigns[campaignId as EditorialCampaignId]
+  if (!campaign) throw new Error(`[email/editorial] Unknown campaignId: ${campaignId}`)
+  return campaign
 }
 
-export function resolveEditorialEventEmail(editorialId: string, firstName?: string | null): EditorialEventEmailData {
-  const manifest = getManifest(editorialId)
-  return {
-    subject: manifest.subject,
-    preview: manifest.preview,
-    blocks: manifest.blocks.map(block => {
-      if (block.type === "apology-card") return { ...block, title: interpolate(block.title, firstName), text: interpolate(block.text, firstName), note: block.note ? interpolate(block.note, firstName) : undefined }
-      if (block.type === "signature") return { ...block, lines: block.lines.map(line => interpolate(line, firstName)) }
-      if ("text" in block) return { ...block, text: interpolate(block.text, firstName) }
-      return { ...block }
-    }) as EditorialEventEmailData["blocks"],
-  }
+export function getEditorialEventSlug(editorialId: string): string {
+  return getEventManifest(editorialId).eventSlug
+}
+
+export function resolveEditorialEventEmail(
+  editorialId: string,
+  firstName?: string | null
+): EditorialEventEmailData {
+  return resolveManifest(getEventManifest(editorialId), firstName)
+}
+
+export function resolveEditorialCampaignEmail(
+  campaignId: string,
+  firstName?: string | null
+): EditorialEventEmailData {
+  return resolveManifest(getEditorialCampaignDefinition(campaignId).manifest, firstName)
 }

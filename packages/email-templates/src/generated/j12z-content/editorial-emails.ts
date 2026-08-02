@@ -1,6 +1,6 @@
 // Generated from j12zcontent internal email export. Do not edit.
 // Source schema: 1.0.0-internal-email
-// Source revision: sha256:653dabde761c497a78f3032a5c1b00c0699dc4294cc76f953a472adc62499977
+// Source revision: sha256:8a5cbdea8d93adf47c01fe170d1a8a438ffa284cbfb4b8ed6fbb6f637fa211ba
 export const editorialEmailManifests = {
   "initiation-codex-bases-juillet-2026-post-event": {
     "id": "initiation-codex-bases-juillet-2026-post-event",
@@ -250,5 +250,64 @@ export const editorialEmailManifests = {
         ]
       }
     ]
+  }
+} as const
+export const editorialCampaigns = {
+  "tickets-roses-renouvellement-aout-2026": {
+    "manifestSha256": "673c97582974ab1c833a601b9bb411a30848afa91d03ff9da9887b49c78e7520",
+    "target": {
+      "kind": "audience",
+      "key": "all-users"
+    },
+    "manifest": {
+      "id": "tickets-roses-renouvellement-aout-2026",
+      "target": {
+        "kind": "audience",
+        "key": "all-users"
+      },
+      "exportApproved": true,
+      "subject": "Tes 2 tickets roses sont bien disponibles 🌸",
+      "preview": "Un petit couac de renouvellement, désormais corrigé.",
+      "blocks": [
+        {
+          "type": "image",
+          "variant": "hero",
+          "src": "https://media1.giphy.com/media/5Gb6pmAu8o0Ba/giphy.gif",
+          "url": "https://jeremiealcaraz.com/",
+          "alt": "Un petit personnage trop mignon dit pardon."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chalut {{first_name}} ! 💜"
+        },
+        {
+          "type": "paragraph",
+          "text": "Un petit message en toute transparence : le renouvellement mensuel des tickets roses n’a pas eu lieu au moment prévu."
+        },
+        {
+          "type": "paragraph",
+          "text": "Résultat, certains comptes se sont retrouvés sans les 2 tickets qui devaient leur être attribués ce mois-ci. Je suis vraiment désolé pour ce petit raté."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tout est maintenant corrigé : tes 2 tickets roses sont bien disponibles sur ton compte, sans aucune action nécessaire de ton côté."
+        },
+        {
+          "type": "paragraph",
+          "text": "Et tu recevras bien 2 tickets roses chaque mois jusqu’à la fin de l’année 🌸"
+        },
+        {
+          "type": "paragraph",
+          "text": "Merci pour ta patience et ta confiance 🥹"
+        },
+        {
+          "type": "signature",
+          "lines": [
+            "À très vite,",
+            "Jérémie 💜"
+          ]
+        }
+      ]
+    }
   }
 } as const

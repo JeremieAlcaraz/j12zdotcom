@@ -1,12 +1,13 @@
 import type { EmailTemplateRenderer, RenderedTemplate, SendTemplateEmailInput } from "@jeremie/mailing"
 import { renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
-import { renderEditorialEventEmail } from "./events/EditorialEventEmail"
+import { renderEditorialCampaignEmail, renderEditorialEventEmail } from "./events/EditorialEventEmail"
 import { renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
 import { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
 import { renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
 import { renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 import type {
   ContactNotificationEmailData,
+  EditorialCampaignEmailRequest,
   EditorialEventEmailRequest,
   EventEmailData,
   EventLifecycleTemplate,
@@ -16,6 +17,7 @@ import type {
 
 export type {
   ContactNotificationEmailData,
+  EditorialCampaignEmailRequest,
   EditorialEventEmailData,
   EditorialEventEmailRequest,
   EventEmailData,
@@ -26,12 +28,17 @@ export type {
   ResetPasswordEmailData,
 } from "./types"
 
-export { getEditorialEventSlug, resolveEditorialEventEmail } from "./editorial-email-manifests"
+export {
+  getEditorialCampaignDefinition,
+  getEditorialEventSlug,
+  resolveEditorialCampaignEmail,
+  resolveEditorialEventEmail,
+} from "./editorial-email-manifests"
 export { renderReactEmail } from "./render"
 export { OrderConfirmationEmail, renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
 export { ResetPasswordEmail, renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
 export { ContactNotificationEmail, renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
-export { renderEditorialEventEmail } from "./events/EditorialEventEmail"
+export { renderEditorialCampaignEmail, renderEditorialEventEmail } from "./events/EditorialEventEmail"
 export { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
 export { EventMeetingFallbackEmail, renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
 
@@ -46,6 +53,10 @@ export class TransactionalEmailTemplateRenderer implements EmailTemplateRenderer
   async render(input: SendTemplateEmailInput): Promise<RenderedTemplate> {
     if (input.template === "event_editorial") {
       return renderEditorialEventEmail({ request: (input.data ?? {}) as EditorialEventEmailRequest })
+    }
+
+    if (input.template === "editorial_campaign") {
+      return renderEditorialCampaignEmail({ request: (input.data ?? {}) as EditorialCampaignEmailRequest })
     }
 
     if (eventLifecycleTemplates.has(input.template)) {

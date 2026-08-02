@@ -1,0 +1,24 @@
+{
+  "id": "example-audience-campaign",
+  "sourcePath": "content/mail/example-audience-campaign.md",
+  "manifest": {
+    "id": "example-audience-campaign",
+    "target": {
+      "kind": "audience",
+      "key": "all-users"
+    },
+    "exportApproved": true,
+    "subject": "Une nouvelle douce",
+    "preview": "Une petite mise à jour pour toi.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Chalut {{first_name}} !"
+      },
+      {
+        "type": "signature",
+        "lines": ["À très vite,", "Jérémie"]
+      }
+    ]
+  }
+}

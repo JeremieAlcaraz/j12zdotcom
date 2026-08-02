@@ -3,7 +3,19 @@
   "emails": [
     {
       "id": "example-event-post-event",
-      "file": "emails/example-event-post-event.json"
+      "file": "emails/example-event-post-event.json",
+      "manifestSha256": "c3402e83d32a4940fa0271cbf1c44953440494c407a80054e003fb6b21b140df"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "example-audience-campaign",
+      "file": "campaigns/example-audience-campaign.json",
+      "manifestSha256": "b0e0af164a9c6903356e1c0de3086a3b22714c9c7fcf5d88be727a16a6b61ee5",
+      "target": {
+        "kind": "audience",
+        "key": "all-users"
+      }
     }
   ]
 }

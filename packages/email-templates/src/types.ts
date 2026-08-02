@@ -76,6 +76,11 @@ export type EditorialEventEmailRequest = {
   firstName?: string | null
 }
 
+export type EditorialCampaignEmailRequest = {
+  campaignId: string
+  firstName?: string | null
+}
+
 export type EventLifecycleTemplate =
   | "event_confirmation"
   | "event_reminder_d1"
