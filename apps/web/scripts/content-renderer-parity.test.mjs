@@ -52,9 +52,12 @@ test('rejects route content and non-bundle asset differences', () => {
   roots.push(root)
   const full = release(root, 'full', { html: '<h1>Article complet</h1>' })
   const changedContent = release(root, 'changed-content', { html: '<h1>Article tronqué</h1>' })
+  const changedLink = release(root, 'changed-link', { html: '<h1>Article complet</h1><a href="/different/">Suite</a>' })
   const changedAsset = release(root, 'changed-asset', { html: '<h1>Article complet</h1>', stableAsset: 'other cover' })
 
   expect(() => compareRendererParity({ fullReleaseDir: full, isolatedReleaseDir: changedContent }))
+    .toThrow('renderer content parity mismatch')
+  expect(() => compareRendererParity({ fullReleaseDir: full, isolatedReleaseDir: changedLink }))
     .toThrow('renderer content parity mismatch')
   expect(() => compareRendererParity({ fullReleaseDir: full, isolatedReleaseDir: changedAsset }))
     .toThrow('renderer non-bundle asset parity mismatch')

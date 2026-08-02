@@ -18,9 +18,25 @@ function normalizeTextRoute(content) {
     .trim()
 }
 
+function htmlPublicInvariants(content) {
+  const withoutExecutableMarkup = content
+    .replace(/<script\b[\s\S]*?<\/script>/giu, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/giu, ' ')
+  const references = [...withoutExecutableMarkup.matchAll(/\b(?:href|src)=["']([^"']+)["']/giu)]
+    .map((match) => match[1])
+    .filter((reference) => !reference.startsWith('/_astro/'))
+    .sort()
+  const text = withoutExecutableMarkup
+    .replace(/<[^>]+>/gu, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim()
+  return JSON.stringify({ references, text })
+}
+
 function normalizedRouteContent(releaseDir, route) {
   const content = readFileSync(join(releaseDir, 'public', route.path), 'utf8')
   if (route.kind === 'json') return JSON.stringify(canonicalJson(JSON.parse(content)))
+  if (route.kind === 'html') return htmlPublicInvariants(content)
   return normalizeTextRoute(content)
 }
 
