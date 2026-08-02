@@ -127,6 +127,7 @@ export type PackageStaticContentReleaseOptions = {
 export type RenderStaticContentReleaseOptions = Omit<PackageStaticContentReleaseOptions, 'buildClientDir'> & {
   keepWorkspace?: boolean
   pnpmBinary?: string
+  rendererPageSet?: 'content' | 'full'
   workspaceParent?: string
 }
 
@@ -658,7 +659,11 @@ function removeRendererWorkspace(root: string): void {
   rmSync(root, { recursive: true, force: true })
 }
 
-function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: string): string {
+function materializeRendererWorkspace(
+  rendererRoot: string,
+  workspaceRoot: string,
+  rendererPageSet: 'content' | 'full',
+): string {
   for (const name of ['.npmrc', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json', 'tsconfig.build.json']) {
     const source = join(rendererRoot, name)
     if (existsSync(source)) cpSync(source, join(workspaceRoot, name), { dereference: false })
@@ -670,7 +675,7 @@ function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: strin
   // Nix store sources are read-only. The parent directories must be writable
   // before pruning pages, adding dependency links or writing Astro output.
   makeDirectoriesWritable(workspaceRoot)
-  materializeStaticRendererPages(rendererRoot, workspaceRoot)
+  if (rendererPageSet === 'content') materializeStaticRendererPages(rendererRoot, workspaceRoot)
   materializeDependencyFarm(rendererRoot, workspaceRoot)
   makeDirectoriesWritable(workspaceRoot)
   return join(workspaceRoot, 'apps', 'web')
@@ -1101,7 +1106,11 @@ export function renderStaticContentRelease(options: RenderStaticContentReleaseOp
 
     // The dependency farm copies only packages containing .astro files; the
     // rest of the warm PNPM closure remains immutable and symlinked.
-    const rendererWebRoot = materializeRendererWorkspace(rendererRoot, workspaceRoot)
+    const rendererWebRoot = materializeRendererWorkspace(
+      rendererRoot,
+      workspaceRoot,
+      options.rendererPageSet ?? 'content',
+    )
     const buildDir = join(rendererWebRoot, '.j12z-static-build')
 
     execFileSync(options.pnpmBinary ?? 'pnpm', [

@@ -13,6 +13,8 @@ import {
 } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
+import { compareRendererParity } from './content-renderer-parity.mjs'
+
 const SOURCE_COMMIT = 'd'.repeat(40)
 const RENDERER_COMMIT = 'c'.repeat(40)
 
@@ -28,12 +30,13 @@ function parseArgs(argv) {
     if (!key?.startsWith('--') || value === undefined) fail(`invalid arguments near ${key ?? '<end>'}`)
     values.set(key.slice(2), value)
   }
-  for (const required of ['builder', 'fixture', 'output', 'workdir']) {
+  for (const required of ['builder', 'fixture', 'full-builder', 'output', 'workdir']) {
     if (!values.has(required)) fail(`missing --${required}`)
   }
   return {
     builder: resolve(values.get('builder')),
     fixture: resolve(values.get('fixture')),
+    fullBuilder: resolve(values.get('full-builder')),
     output: resolve(values.get('output')),
     workdir: resolve(values.get('workdir')),
     maxWarmMs: Number(values.get('max-warm-ms') ?? '60000'),
@@ -152,9 +155,12 @@ function main() {
   const sourceRelease = join(options.workdir, 'source-release')
   const staticFirst = join(options.workdir, 'static-first')
   const staticSecond = join(options.workdir, 'static-second')
+  const staticFull = join(options.workdir, 'static-full')
   const workspaceParent = join(options.workdir, 'workspaces')
+  const fullWorkspaceParent = join(options.workdir, 'full-workspaces')
   const sourceBuilder = join(options.builder, 'bin', 'build-j12z-content-release')
   const staticBuilder = join(options.builder, 'bin', 'build-j12z-content-static-release')
+  const fullStaticBuilder = join(options.fullBuilder, 'bin', 'build-j12z-content-static-release')
 
   const sourceMs = runTimed('build immutable source artifact', sourceBuilder, [
     '--input', options.fixture,
@@ -174,12 +180,21 @@ function main() {
     '--workspace-parent', workspaceParent,
     '--output', staticSecond,
   ])
+  const fullMs = runTimed('full-page renderer parity reference', fullStaticBuilder, [
+    '--source-release', sourceRelease,
+    '--renderer-commit', RENDERER_COMMIT,
+    '--workspace-parent', fullWorkspaceParent,
+    '--output', staticFull,
+  ])
 
   const firstManifest = assertManifest(staticFirst)
   const secondManifest = assertManifest(staticSecond)
+  assertManifest(staticFull)
   if (firstManifest.releaseId !== secondManifest.releaseId) fail('release identity changed between repeated renders')
   const comparedFiles = compareTrees(staticFirst, staticSecond)
+  const parity = compareRendererParity({ fullReleaseDir: staticFull, isolatedReleaseDir: staticFirst })
   assertNoLocks(workspaceParent)
+  assertNoLocks(fullWorkspaceParent)
   if (secondMs >= options.maxWarmMs) {
     fail(`warm render took ${secondMs}ms, limit is ${options.maxWarmMs}ms`)
   }
@@ -191,7 +206,8 @@ function main() {
     routeCount: firstManifest.output.routes.length,
     assetCount: firstManifest.output.assets.length,
     comparedFiles,
-    durations: { sourceMs, firstMs, warmMs: secondMs },
+    parity,
+    durations: { sourceMs, firstMs, warmMs: secondMs, fullMs },
     warmLimitMs: options.maxWarmMs,
   }
   mkdirSync(options.output, { recursive: true })
