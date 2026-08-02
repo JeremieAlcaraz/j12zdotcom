@@ -32,6 +32,10 @@
           builtins.readFile ./scripts/pnpm-workspace-closures.json
         );
 
+        contentRendererClosure = builtins.fromJSON (
+          builtins.readFile ./scripts/content-renderer-closure.json
+        );
+
         workspacePackages = workspaces:
           map (workspace: lib.removePrefix "packages/" workspace) (
             lib.filter (workspace: lib.hasPrefix "packages/" workspace) workspaces
@@ -39,6 +43,10 @@
 
         coreWorkspacePackages = workspacePackages workspaceClosures.core;
         webWorkspacePackages = workspacePackages workspaceClosures.web;
+        contentRendererWorkspaces =
+          assert contentRendererClosure.schemaVersion == "1.0.0";
+          contentRendererClosure.workspaces;
+        contentRendererWorkspacePackages = workspacePackages contentRendererWorkspaces;
 
         isWorkspacePackagePath = packages: rel:
           lib.any (pkg:
@@ -57,6 +65,7 @@
 
         isCoreWorkspacePackagePath = isWorkspacePackagePath coreWorkspacePackages;
         isWebWorkspacePackagePath = isWorkspacePackagePath webWorkspacePackages;
+        isContentRendererWorkspacePackagePath = isWorkspacePackagePath contentRendererWorkspacePackages;
 
         isCoreRoutesPath = rel:
           rel == "apps/core"
@@ -166,6 +175,62 @@
               || isCoreRoutesPath rel
               || rel == "packages"
               || isWebWorkspacePackagePath rel;
+        };
+
+        # Source immuable minimale du renderer partial-SSG. Les pages Astro
+        # non éditoriales sont retirées au moment de matérialiser le workspace;
+        # cette source ne garde donc que les workspaces déclarés nécessaires par
+        # scripts/content-renderer-closure.json. Les assets publics volumineux
+        # vivent dans une dérivation séparée pour ne pas repasser dans les fixups
+        # lors d'un changement de code du renderer.
+        contentRendererSrc = lib.cleanSourceWith {
+          src = ./.;
+          filter = path: type:
+            let
+              root = toString ./.;
+              pathString = toString path;
+              rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
+            in
+              rel == "."
+              || rel == "package.json"
+              || rel == "pnpm-workspace.yaml"
+              || rel == "tsconfig.base.json"
+              || rel == "tsconfig.build.json"
+              || rel == "patches"
+              || lib.hasPrefix "patches/" rel
+              || rel == "apps"
+              || rel == "apps/web"
+              || rel == "apps/web/public"
+              || (lib.hasPrefix "apps/web/" rel && !lib.hasPrefix "apps/web/public/" rel)
+              || rel == "packages"
+              || isContentRendererWorkspacePackagePath rel;
+        };
+
+        contentRendererPublicAssetsSrc = lib.cleanSourceWith {
+          src = ./.;
+          filter = path: type:
+            let
+              root = toString ./.;
+              pathString = toString path;
+              rel = if pathString == root then "." else lib.removePrefix (root + "/") pathString;
+            in
+              rel == "."
+              || rel == "apps"
+              || rel == "apps/web"
+              || rel == "apps/web/public"
+              || lib.hasPrefix "apps/web/public/" rel;
+        };
+
+        contentRendererPublicAssets = pkgs.stdenvNoCC.mkDerivation {
+          pname = "j12zdotcom-content-renderer-public-assets";
+          version = "1.0.0";
+          src = contentRendererPublicAssetsSrc;
+
+          installPhase = ''
+            set -ex
+            mkdir -p "$out"
+            cp -r apps/web/public/. "$out/"
+          '';
         };
 
         # Keep Nix dependency resolution on PNPM 9 because this flake
@@ -354,28 +419,35 @@
         contentReleaseBuilder = pkgs.stdenv.mkDerivation {
           pname = "j12zdotcom-content-release-builder";
           version = "1.0.0";
-          src = siteSrc;
+          src = contentRendererSrc;
 
           nativeBuildInputs = [ pkgs.makeWrapper ];
 
           installPhase = ''
             set -ex
-            mkdir -p "$out/bin" "$out/apps"
+            mkdir -p "$out/bin" "$out/apps" "$out/packages"
             cp package.json pnpm-workspace.yaml tsconfig.base.json tsconfig.build.json "$out/"
-            cp -r apps/web apps/core "$out/apps/"
-            cp -r packages "$out/packages"
-            ln -s ${webRuntimeDeps}/node_modules "$out/node_modules"
+            cp -r apps/web "$out/apps/web"
+            rm -rf "$out/apps/web/public"
+            ln -s ${contentRendererPublicAssets} "$out/apps/web/public"
 
-            for workspaceNodeModules in ${webRuntimeDeps}/apps/*/node_modules ${webRuntimeDeps}/packages/*/node_modules; do
+            for packageName in ${lib.escapeShellArgs contentRendererWorkspacePackages}; do
+              cp -r "packages/$packageName" "$out/packages/$packageName"
+            done
+
+            # Keep dependency stores shared and immutable. The renderer creates
+            # its writable dependency farm in scratch space before Astro runs.
+            ln -s ${webRuntimeDeps}/node_modules "$out/node_modules"
+            ln -s ${webRuntimeDeps}/apps/web/node_modules "$out/apps/web/node_modules"
+
+            for workspace in ${lib.escapeShellArgs contentRendererWorkspaces}; do
+              if [ "$workspace" = "apps/web" ]; then
+                continue
+              fi
+              workspaceNodeModules="${webRuntimeDeps}/$workspace/node_modules"
               if [ -e "$workspaceNodeModules" ]; then
-                rel="''${workspaceNodeModules#${webRuntimeDeps}/}"
-                mkdir -p "$out/$(dirname "$rel")"
-                if [ "$rel" = "apps/web/node_modules" ]; then
-                  mkdir -p "$out/$rel"
-                  cp -R -P "$workspaceNodeModules"/. "$out/$rel"/
-                else
-                  ln -s "$workspaceNodeModules" "$out/$rel"
-                fi
+                mkdir -p "$out/$workspace"
+                ln -s "$workspaceNodeModules" "$out/$workspace/node_modules"
               fi
             done
 
@@ -396,7 +468,14 @@
             test -e "$out/apps/web/scripts/content-static-release.ts"
             test -e "$out/apps/web/node_modules/@astrojs/mdx"
             test -e "$out/apps/web/node_modules/gray-matter"
-            test -e "$out/apps/core/package.json"
+            test -L "$out/apps/web/node_modules"
+            test -L "$out/apps/web/public"
+            test -e "$out/apps/web/public/covers/blog/productivite-douce-header.webp"
+            test ! -e "$out/apps/core"
+            test ! -e "$out/packages/sdk"
+            test -e "$out/packages/domain/package.json"
+            test -e "$out/packages/shared/package.json"
+            test -e "$out/packages/tokens/package.json"
             test -e "$out/packages/ui/package.json"
           '';
 

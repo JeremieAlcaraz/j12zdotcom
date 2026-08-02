@@ -565,6 +565,24 @@ function pnpmEntriesWithAstroComponents(pnpmDir: string): Set<string> {
   return entries
 }
 
+export function materializeStaticRendererPages(rendererRoot: string, workspaceRoot: string): void {
+  const pagesPrefix = 'apps/web/src/pages/'
+  const pagePaths = STATIC_RENDERER_CONTRACT_PATHS
+    .filter((path) => path.startsWith(pagesPrefix))
+    .map((path) => path.slice(pagesPrefix.length))
+  const sourcePagesRoot = join(rendererRoot, 'apps', 'web', 'src', 'pages')
+  const targetPagesRoot = join(workspaceRoot, 'apps', 'web', 'src', 'pages')
+
+  rmSync(targetPagesRoot, { recursive: true, force: true })
+  for (const pagePath of pagePaths) {
+    const source = join(sourcePagesRoot, pagePath)
+    if (!existsSync(source)) fail(`static renderer page is missing: ${pagePath}`)
+    const target = join(targetPagesRoot, pagePath)
+    mkdirSync(dirname(target), { recursive: true })
+    cpSync(source, target, { dereference: false })
+  }
+}
+
 function materializeDependencyFarm(rendererRoot: string, workspaceRoot: string): void {
   const sourceRootModules = realpathSync(join(rendererRoot, 'node_modules'))
   const targetRootModules = join(workspaceRoot, 'node_modules')
@@ -597,9 +615,10 @@ function materializeDependencyFarm(rendererRoot: string, workspaceRoot: string):
     }
   }
 
-  const sourceWebModules = join(rendererRoot, 'apps', 'web', 'node_modules')
+  const packagedWebModules = join(rendererRoot, 'apps', 'web', 'node_modules')
   const targetWebModules = join(workspaceRoot, 'apps', 'web', 'node_modules')
-  if (!existsSync(sourceWebModules)) fail(`renderer web dependency closure is missing: ${sourceWebModules}`)
+  if (!existsSync(packagedWebModules)) fail(`renderer web dependency closure is missing: ${packagedWebModules}`)
+  const sourceWebModules = realpathSync(packagedWebModules)
   cpSync(sourceWebModules, targetWebModules, {
     recursive: true,
     dereference: false,
@@ -644,6 +663,7 @@ function materializeRendererWorkspace(rendererRoot: string, workspaceRoot: strin
     const source = join(rendererRoot, directory)
     if (existsSync(source)) copyPreservingLinks(source, join(workspaceRoot, directory))
   }
+  materializeStaticRendererPages(rendererRoot, workspaceRoot)
   // Nix store sources are read-only. Make their copied directory structure
   // writable before adding dependency links or Astro metadata/build output.
   makeDirectoriesWritable(workspaceRoot)
