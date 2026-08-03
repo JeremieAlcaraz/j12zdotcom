@@ -1,5 +1,7 @@
 export type EmailCampaignEnvironment = 'development' | 'staging' | 'production'
 
+export type EmailCampaignTargetKind = 'audience' | 'event'
+
 export type EmailCampaignStatus =
   | 'draft'
   | 'pilot'
@@ -28,7 +30,7 @@ export type EmailCampaign = {
   manifestId: string
   manifestSha256: string
   subject: string
-  targetKind: 'audience'
+  targetKind: EmailCampaignTargetKind
   targetKey: string
   environment: EmailCampaignEnvironment
   provider?: string
@@ -88,6 +90,7 @@ export type CreateEmailCampaignInput = {
   manifestId: string
   manifestSha256: string
   subject: string
+  targetKind?: EmailCampaignTargetKind
   targetKey: string
   environment: EmailCampaignEnvironment
   provider?: string
@@ -104,6 +107,39 @@ export type CreateEmailDeliveryInput = {
   idempotencyKey: string
   status?: 'pending' | 'skipped'
   skipReason?: string
+}
+
+export type HistoricalEmailDeliveryInput = {
+  userId: string
+  recipientName?: string
+  recipientEmail: string
+  recipientEmailSha256: string
+  idempotencyKey: string
+  providerMessageId: string
+  acceptedAt: Date
+}
+
+export type ImportHistoricalEmailCampaignInput = {
+  campaignKey: string
+  manifestId: string
+  manifestSha256: string
+  subject: string
+  targetKind: EmailCampaignTargetKind
+  targetKey: string
+  environment: EmailCampaignEnvironment
+  provider: string
+  evidenceUrl: string
+  approvedBy: string
+  approvedAt: Date
+  startedAt: Date
+  completedAt: Date
+  deliveries: HistoricalEmailDeliveryInput[]
+}
+
+export type ImportHistoricalEmailCampaignResult = {
+  campaign: EmailCampaign
+  createdDeliveries: number
+  existingDeliveries: number
 }
 
 export type EmailCampaignAudit = {
@@ -141,6 +177,9 @@ export interface EmailCampaignRepository {
   createDeliveries(
     inputs: CreateEmailDeliveryInput[]
   ): Promise<{ created: number; existing: number }>
+  importHistorical(
+    input: ImportHistoricalEmailCampaignInput
+  ): Promise<ImportHistoricalEmailCampaignResult>
   findDeliveryByIdempotencyKey(idempotencyKey: string): Promise<EmailDelivery | null>
   claimNextDelivery(input: {
     campaignId: string
