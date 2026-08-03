@@ -38,6 +38,7 @@ export type {
   EmailCampaignStatus,
   EmailDelivery,
   EmailDeliveryPhase,
+  EmailDeliveryReconciliationAction,
   EmailDeliveryStatus,
 } from "./email-campaign"
 

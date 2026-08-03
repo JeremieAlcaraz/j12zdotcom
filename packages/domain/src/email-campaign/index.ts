@@ -12,6 +12,8 @@ export type EmailCampaignStatus =
 
 export type EmailDeliveryPhase = 'pilot' | 'final'
 
+export type EmailDeliveryReconciliationAction = 'accepted' | 'failed-retryable' | 'skipped'
+
 export type EmailDeliveryStatus =
   | 'pending'
   | 'accepted'
@@ -71,6 +73,11 @@ export type EmailDelivery = {
   failedAt?: Date
   lastErrorCode?: string
   lastErrorMessage?: string
+  reconciliationAction?: EmailDeliveryReconciliationAction
+  reconciledBy?: string
+  reconciliationReason?: string
+  reconciliationEvidenceUrl?: string
+  reconciledAt?: Date
   historicalImport: boolean
   createdAt: Date
   updatedAt: Date
@@ -104,6 +111,16 @@ export type EmailCampaignAudit = {
   counts: Record<EmailDeliveryStatus, number>
   retryable: number
   staleClaims: number
+  uncertainClaims: Array<{
+    deliveryId: string
+    recipientEmailSha256: string
+    phase: EmailDeliveryPhase
+    provider?: string
+    attemptCount: number
+    lastAttemptAt?: Date
+    claimedAt?: Date
+    claimExpiresAt: Date
+  }>
   recentErrors: Array<{
     deliveryId: string
     recipientEmailSha256: string
@@ -148,6 +165,17 @@ export interface EmailCampaignRepository {
     failedAt: Date
     nextAttemptAt?: Date
   }): Promise<EmailDelivery>
+  reconcileStaleDelivery(input: {
+    campaignId: string
+    deliveryId: string
+    action: EmailDeliveryReconciliationAction
+    actor: string
+    reason: string
+    evidenceUrl: string
+    provider?: string
+    providerMessageId?: string
+    now: Date
+  }): Promise<EmailDelivery | null>
   approveCampaign(input: {
     campaignId: string
     approvedBy: string
