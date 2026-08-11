@@ -242,6 +242,9 @@ function useJoinEvent(
         setStatus('already_registered')
         dispatchCatMessage("Tu es déjà inscrit(e) à cet événement ! 😄", 3000)
         notifyEventRegistrationOutcomeSafely(onJoinSuccess, 'already_registered')
+      } else if (res.status === 404) {
+        setStatus('idle')
+        dispatchCatMessage("Cet événement est en cours de préparation. Réessaie dans un instant 💜", 4000)
       } else {
         setStatus('idle')
         dispatchCatMessage("Oups, une erreur s'est produite... 😬", 3000)
@@ -325,6 +328,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
       dispatchCatMessage("Ton ticket n’est plus disponible, mais tu peux revoir l’événement 💜", 5000)
     } else if (welcomeEventJoin === 'event_ended') {
       dispatchCatMessage("Cet événement est déjà terminé, Todoux garde un œil sur les prochains 🐾", 5000)
+    } else if (welcomeEventJoin === 'event_unavailable') {
+      dispatchCatMessage("Cet événement est en cours de préparation. Réessaie dans un instant 💜", 4000)
     } else if (welcomeEventJoin === 'error') {
       dispatchCatMessage("Oups, la participation n’a pas pu être validée. Tu peux réessayer ici 💜", 5000)
     }
