@@ -13,6 +13,7 @@ export const THEMES = [
   'notion',
   'automatisation',
   'ai',
+  'agents-ai',
   'sante',
   'prendre-soin',
   'productivite',
