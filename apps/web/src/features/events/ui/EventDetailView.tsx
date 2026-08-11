@@ -293,6 +293,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     outcome => {
       optimisticJoin()
       setRegistrationConfirmation(outcome)
+      if (outcome === 'registered') setIsCalendarModalOpen(true)
       setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
     },
     () => {
@@ -321,6 +322,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
       )
       optimisticJoin()
       setRegistrationConfirmation(welcomeEventJoin)
+      if (welcomeEventJoin === 'registered') setIsCalendarModalOpen(true)
       setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
     } else if (welcomeEventJoin === 'declined') {
       dispatchCatMessage("Pas de pression, ton ticket reste au chaud 🎟️", 4000)
