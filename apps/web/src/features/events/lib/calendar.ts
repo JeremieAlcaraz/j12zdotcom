@@ -46,20 +46,37 @@ function resolveDateRange(event: CalendarEventInput): { start: Date; end: Date }
   return { start, end }
 }
 
-export function buildGoogleCalendarUrl(event: CalendarEventInput, pageUrl: string): string | null {
+function buildGoogleCalendarParams(event: CalendarEventInput, pageUrl: string): URLSearchParams | null {
   const range = resolveDateRange(event)
   if (!range) return null
 
   const details = [event.excerpt, pageUrl].filter(Boolean).join('\n\n')
-  const params = new URLSearchParams({
+  return new URLSearchParams({
     action: 'TEMPLATE',
     text: event.title,
     dates: `${toUtcStamp(range.start)}/${toUtcStamp(range.end)}`,
     details,
     location: event.location ?? '',
   })
+}
+
+export function buildGoogleCalendarUrl(event: CalendarEventInput, pageUrl: string): string | null {
+  const params = buildGoogleCalendarParams(event, pageUrl)
+  if (!params) return null
 
   return `https://calendar.google.com/calendar/render?${params.toString()}`
+}
+
+/**
+ * Opens Google Calendar's Android app when Chrome can resolve it. Chrome falls
+ * back to the regular Google Calendar URL when the app is unavailable.
+ */
+export function buildGoogleCalendarIntentUrl(event: CalendarEventInput, pageUrl: string): string | null {
+  const fallbackUrl = buildGoogleCalendarUrl(event, pageUrl)
+  if (!fallbackUrl) return null
+
+  const intentUrl = fallbackUrl.replace(/^https:/, 'intent:')
+  return `${intentUrl}#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=${encodeURIComponent(fallbackUrl)};end`
 }
 
 function buildIcsEventLines(event: CalendarFeedInput, nowStamp: string): string[] | null {

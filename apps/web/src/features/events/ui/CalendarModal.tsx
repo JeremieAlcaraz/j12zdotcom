@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Calendar as CalendarIcon, X } from 'lucide-react'
 import { toast } from 'sonner'
-import { buildGoogleCalendarUrl, buildIcsContent } from '../lib/calendar'
+import { buildGoogleCalendarIntentUrl, buildGoogleCalendarUrl, buildIcsContent } from '../lib/calendar'
 
 interface CalendarModalProps {
   isOpen: boolean
@@ -38,19 +38,29 @@ export default function CalendarModal({ isOpen, onClose, event }: CalendarModalP
   }
 
   const handleGoogleCalendar = () => {
-    const url = buildGoogleCalendarUrl(event, pageUrl)
-    if (!url) {
-      showError("Impossible de générer le lien Google Calendar")
-      return
-    }
-
     if (typeof window === 'undefined') {
       showError('Navigation indisponible')
       return
     }
 
-    window.open(url, '_blank', 'noopener,noreferrer')
-    showSuccess('Google Calendar ouvert')
+    const isAndroid = /Android/i.test(window.navigator.userAgent)
+    const url = isAndroid
+      ? buildGoogleCalendarIntentUrl(event, pageUrl)
+      : buildGoogleCalendarUrl(event, pageUrl)
+
+    if (!url) {
+      showError("Impossible de générer le lien Google Calendar")
+      return
+    }
+
+    if (isAndroid) {
+      // Chrome resolves this into the Google Calendar app, or follows the
+      // browser fallback URL when the app is unavailable.
+      window.location.assign(url)
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer')
+    }
+    showSuccess(isAndroid ? 'Ouverture de Google Calendar…' : 'Google Calendar ouvert')
   }
 
   const handleAppleIcal = () => {
@@ -132,7 +142,7 @@ export default function CalendarModal({ isOpen, onClose, event }: CalendarModalP
               className="flex w-full items-center justify-center gap-3 rounded-2xl bg-gray-100 px-6 py-4 font-semibold text-gray-700 transition-colors hover:bg-gray-200"
             >
               <CalendarIcon className="h-5 w-5" />
-              Apple Calendar (iCal)
+              Fichier calendrier (.ics)
             </button>
           </div>
 
