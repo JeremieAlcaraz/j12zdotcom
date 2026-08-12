@@ -153,6 +153,11 @@ export default function SignUpView({
             window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'event_ended')
             return
           }
+
+          if (res.status === 404) {
+            window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'event_unavailable')
+            return
+          }
         } catch {
           window.location.href = appendEventJoinState(welcomeEventContext.returnTo, 'error')
           return

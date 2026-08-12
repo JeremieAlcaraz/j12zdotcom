@@ -7,7 +7,9 @@ export const eventsCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: j12zContentCollectionBase('events') }),
   schema: z
     .object({
-    title: z.string().max(35, 'Le titre cover ne doit pas dépasser 35 caractères.'),
+    // The editorial title is independent from the cover artwork text, which has
+    // its own truncation strategy in the cover generator.
+    title: z.string().max(120),
     time: z.string().optional(),
     location: z.string(),
     image: z.string(),
