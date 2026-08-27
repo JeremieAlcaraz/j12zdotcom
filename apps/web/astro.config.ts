@@ -38,6 +38,9 @@ export default defineConfig({
     '/event': '/events',
     '/articles': '/blog',
     '/products': '/shop',
+
+    // Event slug corrected from the provisional August edition name.
+    '/events/clarifier-base-notion-vrac-aout-2026': '/events/clarifier-base-notion-vrac-septembre-2026',
   },
 
   integrations: [

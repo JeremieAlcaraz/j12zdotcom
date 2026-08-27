@@ -1,6 +1,6 @@
 // Generated from j12zcontent internal email export. Do not edit.
 // Source schema: 1.0.0-internal-email
-// Source revision: sha256:8a5cbdea8d93adf47c01fe170d1a8a438ffa284cbfb4b8ed6fbb6f637fa211ba
+// Source revision: sha256:1e66a9c22ddafb3eeb079e941c6774e6f125c447143c2637dedb2d0ab3ef853c
 export const editorialEmailManifests = {
   "initiation-codex-bases-juillet-2026-post-event": {
     "id": "initiation-codex-bases-juillet-2026-post-event",
@@ -183,8 +183,8 @@ export const editorialEmailManifests = {
         "title": "Clarifier une base Notion en vrac",
         "meta": "Jeudi 10 septembre · 12h30 · En ligne",
         "label": "Découvrir l’atelier",
-        "url": "https://jeremiealcaraz.com/events/clarifier-base-notion-vrac-aout-2026?utm_source=email&utm_medium=post_event&utm_campaign=productivite_douce_juillet_2026",
-        "imageUrl": "https://jeremiealcaraz.com/covers/events/clarifier-base-notion-vrac-aout-2026.og.jpg",
+        "url": "https://jeremiealcaraz.com/events/clarifier-base-notion-vrac-septembre-2026?utm_source=email&utm_medium=post_event&utm_campaign=productivite_douce_juillet_2026",
+        "imageUrl": "https://jeremiealcaraz.com/covers/events/clarifier-base-notion-vrac-septembre-2026.og.jpg",
         "imageAlt": "Couverture de l’atelier Clarifier une base Notion en vrac du 10 septembre 2026."
       },
       {

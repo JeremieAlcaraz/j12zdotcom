@@ -1,27 +1,40 @@
 ---
+generatedFrom: "j12z-content"
+generatedBy: "sync:j12z-content"
+exportId: "events/clarifier-base-notion-vrac-septembre-2026"
+exportCollection: "events"
+sourceType: "event"
+sourcePath: "content/events/clarifier-base-notion-vrac-septembre-2026.md"
+exportMode: "public"
+exportedAt: "2026-08-27T14:00:49Z"
+bodyFormat: "markdown"
 title: "Clarifier une base Notion en vrac"
-eventDate: '2026-09-10T12:30:00+02:00'
-eventEndDate: '2026-09-10T13:30:00+02:00'
-time: 12h30 à 13h30 CET
-location: En ligne
-image: /covers/events/clarifier-base-notion-vrac-aout-2026.svg
-socialImage: /covers/events/clarifier-base-notion-vrac-aout-2026.og.jpg
+excerpt: "Transforme une base Notion remplie d’éléments mélangés en un système clair où chaque information retrouve sa place."
 themes:
-  - notion
-  - organisation
-  - productivite
-canonicalFormat: atelier
-mode: en-ligne
-mascotPosture: neutral
-coverStyle: event-hero-v1
+  - "notion"
+  - "organisation"
+  - "productivite"
+tags:
+  - "notion"
+  - "organisation"
+  - "clarification"
+editorialStatus: "published"
+lifecycleStatus: "upcoming"
+time: "12h30 à 13h30 CET"
+location: "En ligne"
+image: "/covers/events/clarifier-base-notion-vrac-septembre-2026.svg"
+socialImage: "/covers/events/clarifier-base-notion-vrac-septembre-2026.og.jpg"
+canonicalFormat: "atelier"
+mode: "en-ligne"
+mascotPosture: "neutral"
+coverStyle: "event-hero-v1"
 coverGenerated: false
+eventDate: "2026-09-10T12:30:00+02:00"
+eventEndDate: "2026-09-10T13:30:00+02:00"
 host:
-  name: Jérémie Alcaraz
-  avatar: /images/jeremie-avatar.webp
-  role: Organisateur
-excerpt: Transforme une base Notion remplie d’éléments mélangés en un système clair où chaque information retrouve sa place.
-editorialStatus: published
-lifecycleStatus: upcoming
+  name: "Jérémie Alcaraz"
+  avatar: "/images/jeremie-avatar.webp"
+  role: "Organisateur"
 ---
 
 Quand les idées, les tâches, les projets et les ressources se retrouvent dans la même base, tout finit par se ressembler. Cet atelier propose une méthode simple pour comprendre ce que contient réellement ton système et décider quoi faire de chaque élément.
