@@ -1,9 +1,9 @@
 {
-  "id": "events/clarifier-base-notion-vrac-aout-2026",
+  "id": "events/clarifier-base-notion-vrac-septembre-2026",
   "collection": "events",
   "sourceType": "event",
-  "sourcePath": "content/events/clarifier-base-notion-vrac-aout-2026.md",
-  "slug": "clarifier-base-notion-vrac-aout-2026",
+  "sourcePath": "content/events/clarifier-base-notion-vrac-septembre-2026.md",
+  "slug": "clarifier-base-notion-vrac-septembre-2026",
   "title": "Clarifier une base Notion en vrac",
   "status": "published",
   "excerpt": "Transforme une base Notion remplie d’éléments mélangés en un système clair où chaque information retrouve sa place.",
@@ -18,7 +18,7 @@
     "productivite"
   ],
   "exportMode": "public",
-  "exportedAt": "2026-08-01T14:50:49Z",
+  "exportedAt": "2026-08-27T14:00:49Z",
   "body": "Quand les idées, les tâches, les projets et les ressources se retrouvent dans la même base, tout finit par se ressembler. Cet atelier propose une méthode simple pour comprendre ce que contient réellement ton système et décider quoi faire de chaque élément.\n\n## Est-ce pour toi ?\n\n- Ta base Notion contient beaucoup d’informations, mais tu ne sais plus comment les organiser.\n- Tu confonds parfois tâches, projets, objectifs, domaines, ressources et idées.\n- Tu veux retrouver de la clarté sans reconstruire tout ton espace.\n\n## Ce qu'on va faire ensemble\n\n- Apprendre à reconnaître six types d’éléments : projet, tâche, objectif, domaine, ressource et idée.\n- Trier ensemble une base volontairement désordonnée.\n- Construire des vues simples pour retrouver chaque type d’information.\n- Décider de la prochaine action adaptée à chaque élément.\n\n## Les petites infos pratiques\n\n- **Date** : Jeudi 10 septembre 2026\n- **Heure** : 12h30 à 13h30\n- **Lieu** : En ligne (lien envoyé après inscription)\n\n---\n\nTu peux venir avec ta propre base ou simplement suivre la démonstration. Il n’est pas nécessaire de repartir de zéro : l’objectif est de clarifier ce qui existe déjà.",
   "bodyFormat": "markdown",
   "editorialStatus": "published",
@@ -30,11 +30,15 @@
   ],
   "eventDate": "2026-09-10T12:30:00+02:00",
   "eventEndDate": "2026-09-10T13:30:00+02:00",
+  "meetingAssistant": {
+    "enabled": true,
+    "provider": "read-ai"
+  },
   "canonicalFormat": "atelier",
   "mode": "en-ligne",
   "location": "En ligne",
-  "image": "/covers/events/clarifier-base-notion-vrac-aout-2026.svg",
-  "socialImage": "/covers/events/clarifier-base-notion-vrac-aout-2026.og.jpg",
+  "image": "/covers/events/clarifier-base-notion-vrac-septembre-2026.svg",
+  "socialImage": "/covers/events/clarifier-base-notion-vrac-septembre-2026.og.jpg",
   "time": "12h30 à 13h30 CET",
   "host": {
     "name": "Jérémie Alcaraz",
