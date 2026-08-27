@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { describe, expect, it } from 'bun:test'
 
 const runtimePath = new URL('../../../../../infra/dev-vm/acacia/process-compose.acacia.yaml', import.meta.url)
+const contentSyncPath = new URL('../../../scripts/sync-content-to-surreal.ts', import.meta.url)
 const eventDetailPath = new URL('./ui/EventDetailView.tsx', import.meta.url)
 const signUpPath = new URL('../auth/ui/SignUpView.tsx', import.meta.url)
 
@@ -13,6 +14,13 @@ describe('Acacia event registration readiness', () => {
     expect(runtime).toContain('pnpm --filter @jeremie/web sync:content')
     expect(runtime).toContain('exec pnpm --filter @jeremie/web watch:content')
     expect(runtime).toContain('DATABASE_URL=ws://127.0.0.1:8000')
+    expect(runtime).toContain('CONTENT_SYNC_MEET_ENABLED=false')
+  })
+
+  it('requires an explicit opt-in before content projection can mutate Calendar', async () => {
+    const contentSync = await readFile(contentSyncPath, 'utf8')
+
+    expect(contentSync).toContain('CONTENT_SYNC_MEET_ENABLED && CALENDAR_ENABLED')
   })
 
   it('explains an unavailable event instead of showing a generic join error', async () => {

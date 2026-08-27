@@ -481,9 +481,13 @@ try {
 
   // ── Meet auto-generation config ──────────────────────────────────────────
   const CALENDAR_ENABLED = process.env.CALENDAR_ENABLED === 'true' || process.env.CALENDAR_ENABLED === '1'
+  const CONTENT_SYNC_MEET_ENABLED =
+    process.env.CONTENT_SYNC_MEET_ENABLED === 'true' || process.env.CONTENT_SYNC_MEET_ENABLED === '1'
   const CALENDAR_SYNC_SECRET = process.env.CALENDAR_SYNC_SECRET?.trim()
   const CORE_INTERNAL_URL = (process.env.CORE_INTERNAL_BASE_URL ?? 'http://127.0.0.1:3000').replace(/\/+$/, '')
-  const canAutoMeet = CALENDAR_ENABLED && !!CALENDAR_SYNC_SECRET && !DRY_RUN
+  // Content projection must never write to Calendar implicitly. In particular,
+  // DEV and PROD may share OAuth credentials while owning independent DB state.
+  const canAutoMeet = CONTENT_SYNC_MEET_ENABLED && CALENDAR_ENABLED && !!CALENDAR_SYNC_SECRET && !DRY_RUN
 
   if (canAutoMeet) {
     console.log(`  📅 Meet auto-generation enabled (timeout=${MEET_HTTP_TIMEOUT_MS}ms, retries=${MEET_HTTP_MAX_RETRIES}, backoff=${MEET_HTTP_BACKOFF_BASE_MS}-${MEET_HTTP_BACKOFF_MAX_MS}ms, strict=${MEET_STRICT_FAILURE ? 'on' : 'off'})`)
