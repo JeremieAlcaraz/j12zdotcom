@@ -4,6 +4,7 @@ import test from 'node:test'
 import {
   getEditorialCampaignDefinition,
   renderEditorialCampaignEmail,
+  renderEditorialEventEmail,
   TransactionalEmailTemplateRenderer,
 } from '../src/index.ts'
 
@@ -29,6 +30,22 @@ test('audience campaigns personalize with a non-event footer', async () => {
   assert.match(rendered.text, /Chalut Léa !/)
   assert.match(rendered.html, /car vous avez un compte sur jeremiealcaraz.com/)
   assert.doesNotMatch(rendered.html, /inscrit·e à un événement/)
+})
+
+test('event emails render content images and affiliate disclosures accessibly', async () => {
+  const rendered = await renderEditorialEventEmail({
+    request: {
+      editorialId: 'second-cerveau-notion-leger-aout-2026-post-event',
+      firstName: 'Jérémie',
+    },
+  })
+
+  assert.match(rendered.html, /mermaid\.ink\/img\/pako:/)
+  assert.match(rendered.html, /Le chemin Capturer, Trier, Organiser, puis Agir\./)
+  assert.match(rendered.html, /font-size:12px/)
+  assert.match(rendered.html, /font-style:italic/)
+  assert.match(rendered.text, /Ce lien Amazon est affilié/)
+  assert.match(rendered.html, /Partager mon témoignage/)
 })
 
 test('audience campaigns render through the shared transactional renderer', async () => {

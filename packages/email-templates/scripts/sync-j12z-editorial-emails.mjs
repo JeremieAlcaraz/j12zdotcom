@@ -20,6 +20,7 @@ const allowedTypes = new Set([
   'apology-card',
   'heading',
   'paragraph',
+  'fine-print',
   'resources',
   'cta',
   'event-card',
@@ -107,7 +108,7 @@ function validateBlocks(manifest) {
       (!https(block.src) ||
         !https(block.url) ||
         !nonEmptyString(block.alt) ||
-        ('variant' in block && block.variant !== 'hero'))
+        ('variant' in block && !['hero', 'content'].includes(block.variant)))
     )
       fail('invalid image block')
     if (
@@ -121,7 +122,10 @@ function validateBlocks(manifest) {
         ('note' in block && !nonEmptyString(block.note)))
     )
       fail('invalid apology card')
-    if ((block.type === 'heading' || block.type === 'paragraph') && !nonEmptyString(block.text))
+    if (
+      (block.type === 'heading' || block.type === 'paragraph' || block.type === 'fine-print') &&
+      !nonEmptyString(block.text)
+    )
       fail(`invalid ${block.type} block`)
     if (
       block.type === 'signature' &&

@@ -1,6 +1,6 @@
 // Generated from j12zcontent internal email export. Do not edit.
 // Source schema: 1.0.0-internal-email
-// Source revision: sha256:1e66a9c22ddafb3eeb079e941c6774e6f125c447143c2637dedb2d0ab3ef853c
+// Source revision: sha256:ed19b53c9cf047dc68482b75f9916916570b7f8bed4c28674d8493536dc40a84
 export const editorialEmailManifests = {
   "initiation-codex-bases-juillet-2026-post-event": {
     "id": "initiation-codex-bases-juillet-2026-post-event",
@@ -245,6 +245,120 @@ export const editorialEmailManifests = {
         "type": "signature",
         "lines": [
           "J’espère que ce replay pourra t’être utile.",
+          "À très vite,",
+          "Jérémie 💜"
+        ]
+      }
+    ]
+  },
+  "second-cerveau-notion-leger-aout-2026-post-event": {
+    "id": "second-cerveau-notion-leger-aout-2026-post-event",
+    "eventSlug": "second-cerveau-notion-version-legere-aout-2026",
+    "exportApproved": true,
+    "subject": "Merci pour hier 💜 Le replay et les ressources",
+    "preview": "Le replay, le template Notion et la référence du livre pour reprendre tranquillement.",
+    "blocks": [
+      {
+        "type": "image",
+        "variant": "hero",
+        "src": "https://media2.giphy.com/media/11sBLVxNs7v6WA/giphy.gif",
+        "url": "https://jeremiealcaraz.com/events/second-cerveau-notion-version-legere-aout-2026",
+        "alt": "Des petits personnages célèbrent joyeusement la fin de l’atelier."
+      },
+      {
+        "type": "paragraph",
+        "text": "Chalut {{first_name}} ! 💜"
+      },
+      {
+        "type": "paragraph",
+        "text": "Merci d’avoir participé hier à l’atelier Second Cerveau Notion léger. J’étais vraiment heureux de partager ce moment avec vous — et de voir le petit espace se transformer au fil des questions, des manipulations et des notes qui passaient doucement d’« embryon » à quelque chose de beaucoup plus concret."
+      },
+      {
+        "type": "paragraph",
+        "text": "Pendant l’atelier, on a suivi ce petit chemin ensemble :"
+      },
+      {
+        "type": "heading",
+        "text": "Un chemin simple pour faire avancer une idée"
+      },
+      {
+        "type": "image",
+        "variant": "content",
+        "src": "https://mermaid.ink/img/pako:eNptkMtqwzAQRX9FjLcyNI9So0XBj2Wh0HRXdzGRR7aIbBlpTBpC_r2u3UIWneU5l7OYK2jfECgwzp91h4HFy1s9iPnyjxpKHHkKFGr4FGn6LIqZvQe7gHVVLLyc-WtocbDxzpWLq2aXt3bFq9AOY6zIiMg0CmOdU4kxBo2WkYM_kUqeHvabDKX2zgeV7DbbbIe_Mj3bhju1Hb_uaiKXhSxltSRX7uxwOvDFkWjI4ORY_MWPj9le639yIKGn0KNtQF2BO-p_fnPESHCTgBP7w2XQoDhMJGEaG2SqLLYB-xXevgFxNmz-?type=png&bgColor=!white&width=1080&scale=2",
+        "url": "https://humble-friend-609.notion.site/organisation-planification-e4f601503ff8823b8da801d9b793e616?source=copy_link",
+        "alt": "Le chemin Capturer, Trier, Organiser, puis Agir."
+      },
+      {
+        "type": "paragraph",
+        "text": "Et comme on l’a évoqué à la fin : inutile de créer une nouvelle routine parfaite dès aujourd’hui. Si un tri quotidien te paraît trop lourd, commencer par dix minutes une fois par semaine est déjà une très bonne porte d’entrée."
+      },
+      {
+        "type": "heading",
+        "text": "Les ressources promises"
+      },
+      {
+        "type": "resources",
+        "items": [
+          {
+            "label": "Regarder le replay complet",
+            "url": "https://app.read.ai/analytics/meetings/01M13EJQP40A75DWJW9C9HT123?utm_source=Share_CopyLink"
+          },
+          {
+            "label": "Dupliquer le template Notion",
+            "url": "https://humble-friend-609.notion.site/organisation-planification-e4f601503ff8823b8da801d9b793e616?source=copy_link"
+          },
+          {
+            "label": "Découvrir le livre de Tiago Forte*",
+            "url": "https://link.amazon/B00LHOk2F"
+          }
+        ]
+      },
+      {
+        "type": "fine-print",
+        "text": "* Ce lien Amazon est affilié : je peux recevoir une petite commission, sans coût supplémentaire pour toi."
+      },
+      {
+        "type": "paragraph",
+        "text": "Tu peux reprendre le template exactement comme il est, ou simplement t’inspirer de ce chemin pour l’adapter à ta manière de travailler."
+      },
+      {
+        "type": "heading",
+        "text": "Un petit mot, si tu en as envie"
+      },
+      {
+        "type": "paragraph",
+        "text": "Si tu as quelques minutes, ton témoignage m’aiderait beaucoup à continuer d’améliorer ces ateliers. Quelques lignes sur ce qui t’a été utile ou ce qui est devenu plus clair suffisent largement."
+      },
+      {
+        "type": "cta",
+        "label": "Partager mon témoignage",
+        "url": "https://jeremiealcaraz.com/testimonial?offerSlug=second-cerveau-notion-version-legere-aout-2026&offerType=ateliers&utm_source=email&utm_medium=post_event&utm_campaign=second_cerveau_notion_aout_2026"
+      },
+      {
+        "type": "heading",
+        "text": "La prochaine petite marche"
+      },
+      {
+        "type": "paragraph",
+        "text": "Le prochain atelier sera Clarifier une base Notion en vrac, le jeudi 10 septembre à 12h30."
+      },
+      {
+        "type": "paragraph",
+        "text": "On partira d’une base où les tâches, projets, idées et ressources commencent à se mélanger. Nous verrons comment reconnaître ce que contient réellement chaque colonne, décider ce qui doit rester, être fusionné ou disparaître, puis retrouver une structure plus claire sans tout reconstruire."
+      },
+      {
+        "type": "event-card",
+        "title": "Clarifier une base Notion en vrac",
+        "meta": "Jeudi 10 septembre · 12h30 · En ligne",
+        "label": "Découvrir l’atelier",
+        "url": "https://jeremiealcaraz.com/events/clarifier-base-notion-vrac-septembre-2026?utm_source=email&utm_medium=post_event&utm_campaign=second_cerveau_notion_aout_2026",
+        "imageUrl": "https://jeremiealcaraz.com/covers/events/clarifier-base-notion-vrac-septembre-2026.og.jpg",
+        "imageAlt": "Couverture de l’atelier Clarifier une base Notion en vrac du 10 septembre 2026."
+      },
+      {
+        "type": "signature",
+        "lines": [
+          "Encore merci pour ta présence, ta curiosité et les échanges d’hier.",
           "À très vite,",
           "Jérémie 💜"
         ]
