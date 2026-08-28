@@ -21,10 +21,11 @@ export function validateEditorialEventEmailData(data: EditorialEventEmailData): 
 }
 
 function Block({ block }: { block: EditorialEventEmailBlock }) {
-  if (block.type === "image") return <a href={safeUrl(block.url)}><Img src={safeUrl(block.src)} alt={block.alt} width="600" style={styles.hero} /></a>
+  if (block.type === "image") return <a href={safeUrl(block.url)}><Img src={safeUrl(block.src)} alt={block.alt} width={block.variant === "content" ? "540" : "600"} style={block.variant === "content" ? styles.contentImage : styles.hero} /></a>
   if (block.type === "apology-card") return <><Text style={styles.apologyTitle}>{block.title}</Text><Text style={styles.apologyText}>{block.text}</Text><Text style={styles.apologyDetail}>{block.detail}</Text>{block.note ? <Text style={styles.apologyNote}>{block.note}</Text> : null}<Img src={safeUrl(block.src)} alt={block.alt} width="160" style={styles.apologyImage} /></>
   if (block.type === "heading") return <Text style={styles.heading}>{block.text}</Text>
   if (block.type === "paragraph") return <Text style={styles.body}>{block.text}</Text>
+  if (block.type === "fine-print") return <Text style={styles.finePrint}>{block.text}</Text>
   if (block.type === "resources") return <Section>{block.items.map(item => <a key={item.url} href={safeUrl(item.url)} style={styles.button}>{item.label}</a>)}</Section>
   if (block.type === "cta") return <Section style={styles.primaryCtaSection}><Button href={safeUrl(block.url)} style={styles.primaryCta}>{block.label} 💜</Button></Section>
   if (block.type === "event-card") return <a href={safeUrl(block.url)} style={styles.card}><Img src={safeUrl(block.imageUrl)} alt={block.imageAlt} width="540" style={styles.cardImage} /><Section style={styles.cardText}><Text style={styles.cardTitle}>{block.title}</Text><Text style={styles.cardMeta}>{block.meta}</Text><Text style={styles.cardLink}>{block.label} →</Text></Section></a>
@@ -59,7 +60,9 @@ const styles = {
   page: { backgroundColor: "#f7f3f8", color: "#31283a", fontFamily: "Arial, Helvetica, sans-serif", margin: "0", padding: "24px 0" },
   container: { backgroundColor: "#ffffff", borderRadius: "24px", maxWidth: "600px", margin: "0 auto", overflow: "hidden" as const },
   hero: { display: "block", width: "100%", height: "auto", border: "0", margin: "0 0 24px" },
+  contentImage: { border: "0", borderRadius: "14px", display: "block", height: "auto", margin: "0 30px 24px", maxWidth: "540px", width: "calc(100% - 60px)" },
   body: { color: "#31283a", fontSize: "16px", lineHeight: "1.65", margin: "0 30px 18px" },
+  finePrint: { color: "#7c7482", fontSize: "12px", fontStyle: "italic", lineHeight: "1.5", margin: "-4px 30px 18px" },
   heading: { color: "#5c3570", fontSize: "22px", fontWeight: "700", lineHeight: "1.25", margin: "28px 30px 14px" },
   apologyImage: { border: "0", borderRadius: "14px", display: "block", height: "auto", margin: "14px 30px 28px", maxWidth: "160px", width: "100%" },
   apologyTitle: { color: "#31283a", fontSize: "16px", fontWeight: "700", margin: "24px 30px 8px" },

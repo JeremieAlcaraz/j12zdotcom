@@ -56,10 +56,11 @@ export type EventEmailData = {
 }
 
 export type EditorialEventEmailBlock =
-  | { type: "image"; variant?: "hero"; src: string; url: string; alt: string }
+  | { type: "image"; variant?: "hero" | "content"; src: string; url: string; alt: string }
   | { type: "apology-card"; variant: "plain-left"; src: string; alt: string; title: string; text: string; detail: string; note?: string }
   | { type: "heading"; text: string }
   | { type: "paragraph"; text: string }
+  | { type: "fine-print"; text: string }
   | { type: "resources"; items: Array<{ label: string; url: string }> }
   | { type: "cta"; label: string; url: string }
   | { type: "event-card"; title: string; meta: string; label: string; url: string; imageUrl: string; imageAlt: string }
