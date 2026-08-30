@@ -242,6 +242,7 @@ export function loadEditorialEmailExport(sourceRoot) {
   }
 
   const registry = Object.create(null)
+  const eventCampaignRegistry = Object.create(null)
   const campaignRegistry = Object.create(null)
   const ids = new Set()
   const revisionInput = { schemaVersion: index.schemaVersion, emails: [], campaigns: [] }
@@ -256,8 +257,15 @@ export function loadEditorialEmailExport(sourceRoot) {
     const checksum = manifestSha256(record.manifest)
     if (item.manifestSha256 && checksum !== item.manifestSha256)
       fail(`manifest checksum mismatch ${item.id}`)
+    const eventTarget = item.target ?? { kind: 'event', key: record.manifest.eventSlug }
+    if (eventTarget.kind !== 'event' || eventTarget.key !== record.manifest.eventSlug)
+      fail(`event target mismatch ${item.id}`)
     registry[item.id] = record.manifest
-    revisionInput.emails.push({ ...record, manifestSha256: checksum })
+    eventCampaignRegistry[item.id] = {
+      manifestSha256: checksum,
+      target: eventTarget,
+    }
+    revisionInput.emails.push({ ...record, manifestSha256: checksum, target: eventTarget })
   }
 
   for (const item of index.campaigns ?? []) {
@@ -283,11 +291,18 @@ export function loadEditorialEmailExport(sourceRoot) {
 
   const sourceRevision = createHash('sha256').update(JSON.stringify(revisionInput)).digest('hex')
 
-  return { registry, campaignRegistry, schemaVersion: index.schemaVersion, sourceRevision }
+  return {
+    registry,
+    eventCampaignRegistry,
+    campaignRegistry,
+    schemaVersion: index.schemaVersion,
+    sourceRevision,
+  }
 }
 
 export function renderGeneratedModule({
   registry,
+  eventCampaignRegistry,
   campaignRegistry,
   schemaVersion,
   sourceRevision,
@@ -297,6 +312,7 @@ export function renderGeneratedModule({
     `// Source schema: ${schemaVersion}`,
     `// Source revision: sha256:${sourceRevision}`,
     `export const editorialEmailManifests = ${JSON.stringify(registry, null, 2)} as const`,
+    `export const editorialEventCampaigns = ${JSON.stringify(eventCampaignRegistry, null, 2)} as const`,
     `export const editorialCampaigns = ${JSON.stringify(campaignRegistry, null, 2)} as const`,
     '',
   ].join('\n')

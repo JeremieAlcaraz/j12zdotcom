@@ -42,6 +42,15 @@ test('fixture generation is deterministic and records source metadata', () => {
   assert.match(firstOutput, /Source schema: 1\.0\.0-internal-email/)
   assert.match(firstOutput, new RegExp(`Source revision: sha256:${first.sourceRevision}`))
   assert.deepEqual(Object.keys(first.registry), ['example-event-post-event'])
+  assert.deepEqual(Object.keys(first.eventCampaignRegistry), ['example-event-post-event'])
+  assert.deepEqual(first.eventCampaignRegistry['example-event-post-event'].target, {
+    kind: 'event',
+    key: 'example-event',
+  })
+  assert.match(
+    first.eventCampaignRegistry['example-event-post-event'].manifestSha256,
+    /^[a-f0-9]{64}$/
+  )
   assert.deepEqual(Object.keys(first.campaignRegistry), ['example-audience-campaign'])
   assert.deepEqual(first.campaignRegistry['example-audience-campaign'].target, {
     kind: 'audience',
@@ -116,6 +125,10 @@ test('legacy event index items remain supported without an explicit checksum', (
 
     const loaded = loadEditorialEmailExport(fixture.sourceRoot)
     assert.deepEqual(Object.keys(loaded.registry), ['example-event-post-event'])
+    assert.deepEqual(loaded.eventCampaignRegistry['example-event-post-event'].target, {
+      kind: 'event',
+      key: 'example-event',
+    })
   } finally {
     fixture.cleanup()
   }

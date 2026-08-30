@@ -32,6 +32,18 @@ test('audience campaigns personalize with a non-event footer', async () => {
   assert.doesNotMatch(rendered.html, /inscrit·e à un événement/)
 })
 
+test('event manifests expose a typed durable campaign definition', () => {
+  const definition = getEditorialCampaignDefinition(
+    'second-cerveau-notion-leger-aout-2026-post-event'
+  )
+  assert.deepEqual(definition.target, {
+    kind: 'event',
+    key: 'second-cerveau-notion-version-legere-aout-2026',
+  })
+  assert.match(definition.manifestSha256, /^[a-f0-9]{64}$/)
+  assert.equal(definition.manifest.exportApproved, true)
+})
+
 test('event emails render content images and affiliate disclosures accessibly', async () => {
   const rendered = await renderEditorialEventEmail({
     request: {
@@ -46,6 +58,20 @@ test('event emails render content images and affiliate disclosures accessibly', 
   assert.match(rendered.html, /font-style:italic/)
   assert.match(rendered.text, /Ce lien Amazon est affilié/)
   assert.match(rendered.html, /Partager mon témoignage/)
+})
+
+test('event campaigns render through the existing event editorial renderer', async () => {
+  const renderer = new TransactionalEmailTemplateRenderer()
+  const rendered = await renderer.render({
+    to: 'user@example.test',
+    template: 'event_editorial',
+    data: {
+      editorialId: 'second-cerveau-notion-leger-aout-2026-post-event',
+      firstName: 'Léa',
+    },
+  })
+  assert.match(rendered.text, /Chalut Léa !/)
+  assert.match(rendered.text, /replay/i)
 })
 
 test('audience campaigns render through the shared transactional renderer', async () => {

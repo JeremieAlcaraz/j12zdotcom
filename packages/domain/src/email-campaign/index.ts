@@ -38,6 +38,7 @@ export type EmailCampaign = {
   approvedBy?: string
   approvedAt?: Date
   audienceResolvedAt?: Date
+  audienceSha256?: string
   resolvedCount: number
   expectedCount: number
   acceptedCount: number
@@ -93,6 +94,7 @@ export type CreateEmailCampaignInput = {
   targetKind?: EmailCampaignTargetKind
   targetKey: string
   environment: EmailCampaignEnvironment
+  audienceSha256?: string
   provider?: string
   evidenceUrl?: string
 }
@@ -101,7 +103,7 @@ export type CreateEmailDeliveryInput = {
   campaignId: string
   userId?: string
   recipientName?: string
-  recipientEmail: string
+  recipientEmail?: string
   recipientEmailSha256: string
   phase: EmailDeliveryPhase
   idempotencyKey: string
