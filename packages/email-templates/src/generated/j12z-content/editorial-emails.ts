@@ -1,6 +1,6 @@
 // Generated from j12zcontent internal email export. Do not edit.
 // Source schema: 1.0.0-internal-email
-// Source revision: sha256:ed19b53c9cf047dc68482b75f9916916570b7f8bed4c28674d8493536dc40a84
+// Source revision: sha256:38779ccebeb55e5b71d0eefc9cd5ed2096d6c98eaf50e2046a57b3345fcf7afb
 export const editorialEmailManifests = {
   "initiation-codex-bases-juillet-2026-post-event": {
     "id": "initiation-codex-bases-juillet-2026-post-event",
@@ -364,6 +364,36 @@ export const editorialEmailManifests = {
         ]
       }
     ]
+  }
+} as const
+export const editorialEventCampaigns = {
+  "initiation-codex-bases-juillet-2026-post-event": {
+    "manifestSha256": "a517a08f0fc3ed8f7a6aebe2a8a1c189fcdc890d84564d05c767cc7bc90cdbb2",
+    "target": {
+      "kind": "event",
+      "key": "initiation-codex-bases-juillet-2026"
+    }
+  },
+  "productivite-douce-planifier-juillet-2026-post-event": {
+    "manifestSha256": "8ddba5bf4d15098adb96d2aee96e821d0f381848cd285ba76451a6820e01a3dd",
+    "target": {
+      "kind": "event",
+      "key": "productivite-douce-planifier-sans-epuiser-juillet-2026"
+    }
+  },
+  "productivite-douce-planifier-juillet-2026-replay-recovered": {
+    "manifestSha256": "85e303a9b36d0720be1f03240a7651b97291f23b71aea52cc7ae57c4adee1d2d",
+    "target": {
+      "kind": "event",
+      "key": "productivite-douce-planifier-sans-epuiser-juillet-2026"
+    }
+  },
+  "second-cerveau-notion-leger-aout-2026-post-event": {
+    "manifestSha256": "c11af41f385025515e82366815dda83cd65c2e1f9248f48273ea4d0dfca67d9d",
+    "target": {
+      "kind": "event",
+      "key": "second-cerveau-notion-version-legere-aout-2026"
+    }
   }
 } as const
 export const editorialCampaigns = {

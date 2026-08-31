@@ -1,11 +1,14 @@
 import {
   editorialCampaigns,
   editorialEmailManifests,
+  editorialEventCampaigns,
 } from './generated/j12z-content/editorial-emails'
 import type { EditorialEventEmailData } from './types'
 
 export type EditorialEmailId = keyof typeof editorialEmailManifests
-export type EditorialCampaignId = keyof typeof editorialCampaigns
+export type EditorialCampaignId =
+  | keyof typeof editorialCampaigns
+  | keyof typeof editorialEventCampaigns
 
 function interpolate(value: string, firstName?: string | null): string {
   const name = firstName?.trim() ?? ''
@@ -48,9 +51,12 @@ function getEventManifest(editorialId: string) {
 }
 
 export function getEditorialCampaignDefinition(campaignId: string) {
-  const campaign = editorialCampaigns[campaignId as EditorialCampaignId]
-  if (!campaign) throw new Error(`[email/editorial] Unknown campaignId: ${campaignId}`)
-  return campaign
+  const audienceCampaign = editorialCampaigns[campaignId as keyof typeof editorialCampaigns]
+  if (audienceCampaign) return audienceCampaign
+  const eventCampaign = editorialEventCampaigns[campaignId as keyof typeof editorialEventCampaigns]
+  const eventManifest = editorialEmailManifests[campaignId as keyof typeof editorialEmailManifests]
+  if (eventCampaign && eventManifest) return { ...eventCampaign, manifest: eventManifest }
+  throw new Error(`[email/editorial] Unknown campaignId: ${campaignId}`)
 }
 
 export function getEditorialEventSlug(editorialId: string): string {
