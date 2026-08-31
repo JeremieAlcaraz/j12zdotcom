@@ -39,7 +39,9 @@ const pastEvents = allEvents
   .sort((a, b) => {
     const da = a.data.eventDate ? new Date(a.data.eventDate).getTime() : 0
     const db = b.data.eventDate ? new Date(b.data.eventDate).getTime() : 0
-    return db - da
+    // The past-events rail opens at its right edge, so chronological order
+    // places the newest event there for the visitor's initial view.
+    return da - db
   })
   .map(e => ({ id: e.id, ...e.data, image: cardCoverPath(e.id) }))
 
