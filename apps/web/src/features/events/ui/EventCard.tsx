@@ -1,22 +1,11 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { MapPin, Calendar, ArrowRight, PlayCircle } from 'lucide-react';
+import { MapPin, Calendar, ArrowRight, PlayCircle, CircleDollarSign } from 'lucide-react';
 import { formatEventDate } from '../lib/formatDate';
+import type { EventCard as EventCardProps } from '../model/types';
+import EventLevelBadge from './EventLevelBadge';
 
-interface EventCardProps {
-  id: string;
-  title: string;
-  eventDate: string;
-  eventEndDate?: string;
-  location?: string;
-  image: string;
-  category?: string;
-  isPast?: boolean;
-  excerpt?: string;
-  replayUrl?: string;
-}
-
-export default function EventCard({ id, title, eventDate, eventEndDate, location, image, category, isPast = false, excerpt, replayUrl }: EventCardProps) {
+export default function EventCard({ id, title, eventDate, eventEndDate, location, image, category, isPast = false, excerpt, replayUrl, level, prerequisites }: EventCardProps) {
   const replayLabel = (() => {
     if (replayUrl) return null
     const endMs = eventEndDate ? new Date(eventEndDate).getTime() : new Date(eventDate).getTime()
@@ -33,6 +22,24 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
         className="absolute inset-0 z-10 rounded-[32px]"
         aria-label={`Voir l'événement ${title}`}
       />
+      {(level || prerequisites?.paidToolsRequired) ? (
+        <div className="absolute right-6 top-[calc(50%+1.5rem)] z-20 flex max-w-[calc(100%-3rem)] flex-wrap justify-end gap-2">
+          {level ? <EventLevelBadge level={level} /> : null}
+          {prerequisites?.paidToolsRequired ? (
+            <span
+              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold"
+              style={{
+                backgroundColor: 'color-mix(in srgb, var(--ds-warning) 12%, var(--event-card-bg))',
+                borderColor: 'color-mix(in srgb, var(--ds-warning) 40%, transparent)',
+                color: 'color-mix(in srgb, var(--ds-warning) 65%, var(--ds-text))',
+              }}
+            >
+              <CircleDollarSign aria-hidden="true" className="h-3.5 w-3.5" />
+              Outil payant requis
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       <motion.div
         whileHover={{ scale: 1.018, y: -6 }}
         whileTap={{ scale: 0.995 }}
@@ -73,7 +80,7 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
 
         <div className="flex h-full min-h-0 flex-col p-6">
           <div
-            className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider"
+            className="mb-4 flex min-h-8 items-center gap-2 text-sm font-bold uppercase tracking-wider"
             style={{ color: 'var(--ds-primary)' }}
           >
             <Calendar className="h-4 w-4" />

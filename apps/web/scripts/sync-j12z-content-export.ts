@@ -330,6 +330,8 @@ function eventFrontmatter(record: ExportRecord): Record<string, unknown> {
     replayUrl: record.replayUrl,
     eventDate: record.eventDate,
     eventEndDate: record.eventEndDate,
+    level: record.level,
+    prerequisites: record.prerequisites,
     host: record.host ?? {
       name: 'Jérémie Alcaraz',
       avatar: '/images/jeremie-avatar.webp',

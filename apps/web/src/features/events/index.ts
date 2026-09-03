@@ -5,6 +5,8 @@
  */
 
 export { default as EventCard } from './ui/EventCard'
+export { default as EventLevelBadge } from './ui/EventLevelBadge'
+export { default as EventPrerequisitesSection } from './ui/EventPrerequisitesSection'
 export { default as EventsIndexView } from './ui/EventsIndexView'
 export { default as EventsHeroSection } from './ui/EventsHeroSection'
 export { default as TheEventFeaturedSection } from './ui/TheEventFeaturedSection'
@@ -20,3 +22,4 @@ export * from './ui/HandDrawnIcons'
 export type * from './model/types'
 export * from './model/defaultHost'
 export * from './lib/formatEventDescription'
+export * from './lib/eventLevels'

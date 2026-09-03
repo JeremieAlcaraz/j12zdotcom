@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+import { EVENT_LEVEL_COPY, EVENT_LEVEL_FAQ_ITEMS } from '@features/events/lib/eventLevels'
+import FaqSection from '@shared/ui/faq/ui/FaqSection.astro'
+import '@features/events/ui/events.css'
+
+const title = 'Niveaux et prérequis des ateliers'
+const description = 'Comprendre les niveaux Novice, Débutant, Intermédiaire et Avancé, ainsi que les outils nécessaires avant de choisir un atelier.'
+const levels = Object.entries(EVENT_LEVEL_COPY)
+---
+
+<BaseLayout title={title} description={description}>
+  <main class="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+    <a
+      href="/events"
+      class="mb-8 inline-flex min-h-11 items-center rounded-xl font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
+      style="color: var(--ds-primary)"
+    >
+      ← Retour aux événements
+    </a>
+
+    <header class="mb-12 max-w-3xl">
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em]" style="color: var(--ds-primary)">
+        Choisir sereinement
+      </p>
+      <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl" style="color: var(--ds-text)">
+        Quel niveau d’atelier choisir ?
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed" style="color: var(--ds-text-muted)">
+        Le niveau indique les connaissances utiles au début de la séance. Les prérequis précisent séparément les outils, abonnements et éventuelles préparations nécessaires.
+      </p>
+    </header>
+
+    <section aria-labelledby="levels-summary-title" class="mb-16">
+      <h2 id="levels-summary-title" class="sr-only">Les quatre niveaux</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {levels.map(([level, copy]) => (
+          <article
+            id={`level-${level}`}
+            class="scroll-mt-28 rounded-[28px] border p-6"
+            style="background-color: var(--event-card-bg); border-color: var(--card-border); box-shadow: var(--event-card-glow)"
+          >
+            <h3 class="font-display text-xl font-bold" style="color: var(--ds-primary)">{copy.label}</h3>
+            <p class="mt-2 font-semibold" style="color: var(--ds-text)">{copy.shortDescription}</p>
+            <p class="mt-2 text-sm leading-relaxed" style="color: var(--ds-text-muted)">{copy.detailDescription}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <FaqSection
+      id="event-levels-faq"
+      title="Questions fréquentes"
+      intro="Tout ce qu’il faut vérifier avant de réserver sa place."
+      items={EVENT_LEVEL_FAQ_ITEMS}
+      withJsonLd={true}
+    />
+  </main>
+</BaseLayout>

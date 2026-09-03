@@ -17,6 +17,8 @@ import {
   type EventRegistrationOutcome,
 } from '../lib/registrationOutcome'
 import EventMarkdownContent from './EventMarkdownContent'
+import EventLevelBadge from './EventLevelBadge'
+import EventPrerequisitesSection from './EventPrerequisitesSection'
 
 const JOIN_HOVER_MESSAGES = [
   "Psst... clique, je te juge pas si tu hésites 🐾",
@@ -376,9 +378,15 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-8 font-display" style={{ color: 'var(--var(--ds-text))' }}>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-5 font-display" style={{ color: 'var(--var(--ds-text))' }}>
               {event.title}
             </h1>
+
+            {event.level ? (
+              <div className="mb-8">
+                <EventLevelBadge level={event.level} showAccessibilityLabel />
+              </div>
+            ) : null}
 
             {/* Details Bar */}
             <div className="flex flex-col sm:flex-row gap-6 sm:gap-12 mb-10">
@@ -453,6 +461,11 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
           {/* Left Column: Details & Description */}
           <div className="lg:col-span-8 space-y-12">
+
+            <EventPrerequisitesSection
+              level={event.level}
+              prerequisites={event.prerequisites}
+            />
 
             {/* Description */}
             <section>

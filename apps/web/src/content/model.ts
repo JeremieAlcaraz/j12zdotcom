@@ -46,6 +46,10 @@ export const FORMATS = [
 
 export const LEVELS = ['debutant', 'intermediaire', 'avance'] as const
 
+// Event levels keep the canonical English identifiers exported by j12zcontent.
+// Public French labels live in the events feature, not in frontmatter.
+export const EVENT_LEVELS = ['novice', 'beginner', 'intermediate', 'advanced'] as const
+
 export const MODES = ['presentiel', 'en-ligne', 'hybride'] as const
 
 export const OFFER_TYPES = [
@@ -96,6 +100,24 @@ export const MASCOT_POSTURE_REGISTRY: Record<
 export type Theme = (typeof THEMES)[number]
 export type Format = (typeof FORMATS)[number]
 export type Level = (typeof LEVELS)[number]
+export type EventLevel = (typeof EVENT_LEVELS)[number]
+export type EventToolAccess = 'free' | 'paid'
+
+export interface EventPrerequisiteTool {
+  id: string
+  label: string
+  required: boolean
+  access: EventToolAccess
+  acceptedPlans: string[]
+}
+
+export interface EventPrerequisites {
+  paidToolsRequired: boolean
+  preparationRequired: boolean
+  tools: EventPrerequisiteTool[]
+  preparation: string[]
+}
+
 export type Mode = (typeof MODES)[number]
 export type OfferType = (typeof OFFER_TYPES)[number]
 export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number]
