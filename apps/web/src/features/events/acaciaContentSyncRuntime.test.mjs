@@ -27,6 +27,8 @@ describe('Acacia event registration readiness', () => {
     expect(contentSync).toContain("resolveEventProjectionSource(ROOT, process.env.J12Z_CONTENT_MIRROR)")
     expect(contentSync).toContain("repo.findBySourceAndKind('astro', 'event')")
     expect(contentSync).toContain('assertGeneratedEventProjectionSnapshot')
+    expect(contentSync).toContain('pruneStaleEventProjections')
+    expect(contentSync).toContain('reconcileMeeting: canAutoMeet')
   })
 
   it('fails the watcher process when a runtime sync fails', async () => {

@@ -25,9 +25,9 @@ import { ContentUpsertSchema } from '@jeremie/domain'
 import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 import {
   assertGeneratedEventProjectionSnapshot,
-  findStaleProjectedEventIds,
   resolveEventProjectionSource,
 } from './content-projection-source'
+import { pruneStaleEventProjections } from './event-projection-prune'
 
 // ---------------------------------------------------------------------------
 // Args
@@ -661,20 +661,42 @@ try {
         .filter(record => record.kind === 'event')
         .map(record => record.id)
       const projectedEvents = await repo.findBySourceAndKind('astro', 'event')
-      const staleEventIds = findStaleProjectedEventIds(
-        projectedEvents.map(event => event.id),
+      const pruneResult = await pruneStaleEventProjections({
+        projectedEvents,
         selectedEventIds,
-      )
+        removeProjection: eventId => repo.remove(eventId),
+        reconcileMeeting: canAutoMeet
+          ? async eventId => {
+              const result = await callMeetApi({
+                coreBaseUrl: CORE_INTERNAL_URL,
+                slug: eventId,
+                method: 'DELETE',
+                syncSecret: CALENDAR_SYNC_SECRET!,
+                timeoutMs: MEET_HTTP_TIMEOUT_MS,
+              })
 
-      for (const eventId of staleEventIds) {
-        try {
-          await repo.remove(eventId)
-          console.log(`  🗑️  event:${eventId} (absent from ${EVENT_SOURCE.mirror} mirror)`)
-          eventsPruned++
-        } catch (err) {
-          console.error(`  ❌ event:${eventId} prune — ${err instanceof Error ? err.message : String(err)}`)
-          eventPruneErrors++
-        }
+              if (!result.ok) {
+                meetFailed++
+                return {
+                  ok: false,
+                  error: result.body?.error ?? result.error ?? `status ${result.status || 'timeout'}`,
+                }
+              }
+
+              if (result.body?.data?.action === 'skipped') meetSkipped++
+              else meetDeleted++
+              return { ok: true }
+            }
+          : undefined,
+      })
+
+      for (const eventId of pruneResult.deleted) {
+        console.log(`  🗑️  event:${eventId} (absent from ${EVENT_SOURCE.mirror} mirror)`)
+        eventsPruned++
+      }
+      for (const failure of pruneResult.failed) {
+        console.error(`  ❌ event:${failure.id} prune ${failure.stage} — ${failure.error}`)
+        eventPruneErrors++
       }
     }
   }

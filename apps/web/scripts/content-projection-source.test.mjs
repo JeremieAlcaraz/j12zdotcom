@@ -3,7 +3,6 @@ import { join } from 'node:path'
 
 import {
   assertGeneratedEventProjectionSnapshot,
-  findStaleProjectedEventIds,
   resolveEventProjectionSource,
 } from './content-projection-source'
 
@@ -76,10 +75,4 @@ describe('event content projection source', () => {
     }, 33)).toThrow('does not match "prod"')
   })
 
-  it('finds projected events that disappeared from the selected mirror', () => {
-    expect(findStaleProjectedEventIds(
-      ['legacy-only', 'shared-event', 'removed-event'],
-      ['shared-event', 'new-event'],
-    )).toEqual(['legacy-only', 'removed-event'])
-  })
 })

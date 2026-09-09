@@ -78,11 +78,3 @@ export function assertGeneratedEventProjectionSnapshot(
     )
   }
 }
-
-export function findStaleProjectedEventIds(
-  projectedIds: Iterable<string>,
-  selectedIds: Iterable<string>,
-): string[] {
-  const selected = new Set(selectedIds)
-  return [...projectedIds].filter(id => !selected.has(id)).sort()
-}
