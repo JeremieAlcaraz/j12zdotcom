@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test'
 
 const runtimePath = new URL('../../../../../infra/dev-vm/acacia/process-compose.acacia.yaml', import.meta.url)
 const contentSyncPath = new URL('../../../scripts/sync-content-to-surreal.ts', import.meta.url)
+const contentWatcherPath = new URL('../../../scripts/content-watcher.ts', import.meta.url)
 const eventDetailPath = new URL('./ui/EventDetailView.tsx', import.meta.url)
 const signUpPath = new URL('../auth/ui/SignUpView.tsx', import.meta.url)
 
@@ -25,6 +26,14 @@ describe('Acacia event registration readiness', () => {
     expect(contentSync).toContain("resolveEventProjectionSource(ROOT, process.env.J12Z_CONTENT_MIRROR)")
     expect(contentSync).toContain("repo.findBySourceAndKind('astro', 'event')")
     expect(contentSync).toContain('assertGeneratedEventProjectionSnapshot')
+  })
+
+  it('fails the watcher process when a runtime sync fails', async () => {
+    const watcher = await readFile(contentWatcherPath, 'utf8')
+
+    expect(watcher).toContain('exiting so the runtime supervisor can restart the watcher')
+    expect(watcher).toContain('await watcher?.close()')
+    expect(watcher).toContain('process.exit(1)')
   })
 
   it('explains an unavailable event instead of showing a generic join error', async () => {
