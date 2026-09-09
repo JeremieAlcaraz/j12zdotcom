@@ -16,6 +16,7 @@ describe('Acacia event registration readiness', () => {
     expect(runtime).toContain('exec pnpm --filter @jeremie/web watch:content')
     expect(runtime).toContain('DATABASE_URL=ws://127.0.0.1:8000')
     expect(runtime).toContain('J12Z_CONTENT_MIRROR=dev')
+    expect(runtime).toContain('ALLOW_NON_PUBLISHED_EVENT_REGISTRATION=true')
     expect(runtime).toContain('CONTENT_SYNC_MEET_ENABLED=false')
   })
 
