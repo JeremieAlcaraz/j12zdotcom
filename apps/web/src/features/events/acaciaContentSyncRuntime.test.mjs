@@ -14,6 +14,7 @@ describe('Acacia event registration readiness', () => {
     expect(runtime).toContain('pnpm --filter @jeremie/web sync:content')
     expect(runtime).toContain('exec pnpm --filter @jeremie/web watch:content')
     expect(runtime).toContain('DATABASE_URL=ws://127.0.0.1:8000')
+    expect(runtime).toContain('J12Z_CONTENT_MIRROR=dev')
     expect(runtime).toContain('CONTENT_SYNC_MEET_ENABLED=false')
   })
 
@@ -21,6 +22,8 @@ describe('Acacia event registration readiness', () => {
     const contentSync = await readFile(contentSyncPath, 'utf8')
 
     expect(contentSync).toContain('CONTENT_SYNC_MEET_ENABLED && CALENDAR_ENABLED')
+    expect(contentSync).toContain("resolveEventProjectionSource(ROOT, process.env.J12Z_CONTENT_MIRROR)")
+    expect(contentSync).toContain("repo.findBySourceAndKind('astro', 'event')")
   })
 
   it('explains an unavailable event instead of showing a generic join error', async () => {

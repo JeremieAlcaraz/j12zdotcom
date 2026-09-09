@@ -11,7 +11,7 @@
  *   pnpm --filter @jeremie/web sync:content -- --dry-run # log sans écrire
  */
 
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import matter from 'gray-matter'
 import { createClient, closeClient, makeSurrealContentRepository } from '@jeremie/db'
@@ -23,6 +23,10 @@ import type {
 } from '@jeremie/domain'
 import { ContentUpsertSchema } from '@jeremie/domain'
 import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
+import {
+  findStaleProjectedEventIds,
+  resolveEventProjectionSource,
+} from './content-projection-source'
 
 // ---------------------------------------------------------------------------
 // Args
@@ -240,6 +244,11 @@ function inferOfferLifecycleStatus(input: {
 // ---------------------------------------------------------------------------
 
 const ROOT = new URL('../src/content', import.meta.url).pathname
+const EVENT_SOURCE = resolveEventProjectionSource(ROOT, process.env.J12Z_CONTENT_MIRROR)
+
+if (!existsSync(EVENT_SOURCE.dir)) {
+  throw new Error(`Event content projection source does not exist: ${EVENT_SOURCE.dir}`)
+}
 
 function collectFiles(dir: string): string[] {
   const results: string[] = []
@@ -252,9 +261,9 @@ function collectFiles(dir: string): string[] {
 }
 
 const COLLECTIONS: Record<string, { dir: string; kind: ContentKind; urlBase: string }> = {
-  articles: { dir: join(ROOT, 'blog'),   kind: 'article', urlBase: '/blog' },
-  offers:   { dir: join(ROOT, 'shop'),   kind: 'offer',   urlBase: '/shop' },
-  events:   { dir: join(ROOT, 'events'), kind: 'event',   urlBase: '/events' },
+  articles: { dir: join(ROOT, 'blog'), kind: 'article', urlBase: '/blog' },
+  offers: { dir: join(ROOT, 'shop'), kind: 'offer', urlBase: '/shop' },
+  events: { dir: EVENT_SOURCE.dir, kind: 'event', urlBase: '/events' },
 }
 
 // ---------------------------------------------------------------------------
@@ -418,6 +427,11 @@ console.log(SEP + '\n')
 
 const records: UpsertContentInput[] = []
 const skipped: string[] = []
+const incompleteCollections = new Set<string>()
+
+console.log(
+  `  event source: ${EVENT_SOURCE.usesGeneratedMirror ? `J12Z ${EVENT_SOURCE.mirror} mirror` : 'legacy content directory'} (${relative(ROOT, EVENT_SOURCE.dir)})`,
+)
 
 for (const [name, { dir, kind, urlBase }] of Object.entries(COLLECTIONS)) {
   const files = collectFiles(dir)
@@ -428,9 +442,11 @@ for (const [name, { dir, kind, urlBase }] of Object.entries(COLLECTIONS)) {
         records.push(record)
       } else {
         skipped.push(relative(ROOT, file))
+        incompleteCollections.add(name)
       }
     } catch (err) {
       skipped.push(relative(ROOT, file))
+      incompleteCollections.add(name)
       console.warn(`  ⚠️  invalide: ${relative(ROOT, file)} — ${err instanceof Error ? err.message : String(err)}`)
     }
   }
@@ -612,6 +628,38 @@ try {
     }
   }
 
+  // A selected generated mirror is authoritative for event editorial records.
+  // Prune only after a complete parse so one malformed file can never delete
+  // the last known-good projection for that event.
+  let eventsPruned = 0
+  let eventPruneErrors = 0
+
+  if (EVENT_SOURCE.usesGeneratedMirror) {
+    if (incompleteCollections.has('events')) {
+      console.warn('  ⚠️  Event pruning skipped because the selected mirror contains invalid records')
+    } else {
+      const selectedEventIds = records
+        .filter(record => record.kind === 'event')
+        .map(record => record.id)
+      const projectedEvents = await repo.findBySourceAndKind('astro', 'event')
+      const staleEventIds = findStaleProjectedEventIds(
+        projectedEvents.map(event => event.id),
+        selectedEventIds,
+      )
+
+      for (const eventId of staleEventIds) {
+        try {
+          await repo.remove(eventId)
+          console.log(`  🗑️  event:${eventId} (absent from ${EVENT_SOURCE.mirror} mirror)`)
+          eventsPruned++
+        } catch (err) {
+          console.error(`  ❌ event:${eventId} prune — ${err instanceof Error ? err.message : String(err)}`)
+          eventPruneErrors++
+        }
+      }
+    }
+  }
+
   // ── Seed des relations recommends ────────────────────────────────────────
   const skipRecommendations = process.env.CONTENT_SYNC_SKIP_RECOMMENDATIONS === 'true' || process.env.CONTENT_SYNC_SKIP_RECOMMENDATIONS === '1'
 
@@ -697,11 +745,12 @@ try {
 
   console.log('\n' + SEP)
   console.log(`  Sync terminé : ${synced} records ok, ${errors} erreurs`)
+  console.log(`  Event prune  : deleted=${eventsPruned}, failed=${eventPruneErrors}`)
   console.log(`  Meet ops     : created=${meetCreated}, updated=${meetUpdated}, deleted=${meetDeleted}, skipped=${meetSkipped}, failed=${meetFailed}`)
   console.log(`  Relations    : ${edgesSynced} créées, ${edgesSkipped} ignorées, ${edgesErrors} erreurs`)
   console.log(SEP + '\n')
 
-  const shouldFail = errors > 0 || edgesErrors > 0 || verificationErrors > 0 || (MEET_STRICT_FAILURE && meetFailed > 0)
+  const shouldFail = errors > 0 || eventPruneErrors > 0 || edgesErrors > 0 || verificationErrors > 0 || (MEET_STRICT_FAILURE && meetFailed > 0)
   process.exit(shouldFail ? 1 : 0)
 } catch (err) {
   console.error('\n❌ Erreur de connexion SurrealDB :', err)
