@@ -24,6 +24,7 @@ describe('Acacia event registration readiness', () => {
     expect(contentSync).toContain('CONTENT_SYNC_MEET_ENABLED && CALENDAR_ENABLED')
     expect(contentSync).toContain("resolveEventProjectionSource(ROOT, process.env.J12Z_CONTENT_MIRROR)")
     expect(contentSync).toContain("repo.findBySourceAndKind('astro', 'event')")
+    expect(contentSync).toContain('assertGeneratedEventProjectionSnapshot')
   })
 
   it('explains an unavailable event instead of showing a generic join error', async () => {

@@ -37,6 +37,48 @@ export function resolveEventProjectionSource(
   }
 }
 
+export function assertGeneratedEventProjectionSnapshot(
+  source: EventProjectionSource,
+  manifest: unknown,
+  discoveredEventCount: number,
+  allowEmpty = false,
+): void {
+  if (!source.usesGeneratedMirror) return
+
+  if (!manifest || typeof manifest !== 'object') {
+    throw new Error('Generated event mirror manifest must be an object')
+  }
+
+  const data = manifest as {
+    generatedFrom?: unknown
+    mirrorMode?: unknown
+    collections?: { events?: unknown }
+  }
+  const expectedEventCount = data.collections?.events
+
+  if (data.generatedFrom !== 'j12z-content') {
+    throw new Error('Generated event mirror manifest has an unexpected source')
+  }
+  if (data.mirrorMode !== source.mirror) {
+    throw new Error(
+      `Generated event mirror manifest mode ${JSON.stringify(data.mirrorMode)} does not match ${JSON.stringify(source.mirror)}`,
+    )
+  }
+  if (!Number.isInteger(expectedEventCount) || (expectedEventCount as number) < 0) {
+    throw new Error('Generated event mirror manifest has an invalid events count')
+  }
+  if (expectedEventCount !== discoveredEventCount) {
+    throw new Error(
+      `Generated event mirror is incomplete: manifest expects ${expectedEventCount} events, found ${discoveredEventCount}`,
+    )
+  }
+  if (discoveredEventCount === 0 && !allowEmpty) {
+    throw new Error(
+      'Generated event mirror is empty; set CONTENT_SYNC_ALLOW_EMPTY_EVENT_MIRROR=1 to confirm destructive pruning',
+    )
+  }
+}
+
 export function findStaleProjectedEventIds(
   projectedIds: Iterable<string>,
   selectedIds: Iterable<string>,

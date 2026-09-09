@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { join } from 'node:path'
 
 import {
+  assertGeneratedEventProjectionSnapshot,
   findStaleProjectedEventIds,
   resolveEventProjectionSource,
 } from './content-projection-source'
@@ -29,6 +30,50 @@ describe('event content projection source', () => {
     expect(() => resolveEventProjectionSource(root, 'preview')).toThrow(
       'Unsupported J12Z_CONTENT_MIRROR "preview"; expected one of: dev, prod',
     )
+  })
+
+  it('accepts a complete generated mirror matching its manifest', () => {
+    const source = resolveEventProjectionSource(root, 'dev')
+
+    expect(() => assertGeneratedEventProjectionSnapshot(source, {
+      generatedFrom: 'j12z-content',
+      mirrorMode: 'dev',
+      collections: { events: 2 },
+    }, 2)).not.toThrow()
+  })
+
+  it('rejects a partial mirror before it can prune projected events', () => {
+    const source = resolveEventProjectionSource(root, 'dev')
+
+    expect(() => assertGeneratedEventProjectionSnapshot(source, {
+      generatedFrom: 'j12z-content',
+      mirrorMode: 'dev',
+      collections: { events: 39 },
+    }, 4)).toThrow('Generated event mirror is incomplete: manifest expects 39 events, found 4')
+  })
+
+  it('rejects an empty mirror unless destructive pruning is explicitly confirmed', () => {
+    const source = resolveEventProjectionSource(root, 'dev')
+    const manifest = {
+      generatedFrom: 'j12z-content',
+      mirrorMode: 'dev',
+      collections: { events: 0 },
+    }
+
+    expect(() => assertGeneratedEventProjectionSnapshot(source, manifest, 0)).toThrow(
+      'CONTENT_SYNC_ALLOW_EMPTY_EVENT_MIRROR=1',
+    )
+    expect(() => assertGeneratedEventProjectionSnapshot(source, manifest, 0, true)).not.toThrow()
+  })
+
+  it('rejects a manifest from another mirror', () => {
+    const source = resolveEventProjectionSource(root, 'prod')
+
+    expect(() => assertGeneratedEventProjectionSnapshot(source, {
+      generatedFrom: 'j12z-content',
+      mirrorMode: 'dev',
+      collections: { events: 33 },
+    }, 33)).toThrow('does not match "prod"')
   })
 
   it('finds projected events that disappeared from the selected mirror', () => {

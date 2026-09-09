@@ -24,6 +24,7 @@ import type {
 import { ContentUpsertSchema } from '@jeremie/domain'
 import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
 import {
+  assertGeneratedEventProjectionSnapshot,
   findStaleProjectedEventIds,
   resolveEventProjectionSource,
 } from './content-projection-source'
@@ -435,6 +436,24 @@ console.log(
 
 for (const [name, { dir, kind, urlBase }] of Object.entries(COLLECTIONS)) {
   const files = collectFiles(dir)
+
+  if (name === 'events' && EVENT_SOURCE.usesGeneratedMirror) {
+    const manifestPath = join(EVENT_SOURCE.dir, '..', 'manifest.json')
+    if (!existsSync(manifestPath)) {
+      throw new Error(`Generated event mirror manifest does not exist: ${manifestPath}`)
+    }
+
+    const allowEmptyEventMirror = process.env.CONTENT_SYNC_ALLOW_EMPTY_EVENT_MIRROR === '1'
+      || process.env.CONTENT_SYNC_ALLOW_EMPTY_EVENT_MIRROR === 'true'
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as unknown
+    assertGeneratedEventProjectionSnapshot(
+      EVENT_SOURCE,
+      manifest,
+      files.length,
+      allowEmptyEventMirror,
+    )
+  }
+
   for (const file of files) {
     try {
       const record = normalizeRecord(file, kind, urlBase)
