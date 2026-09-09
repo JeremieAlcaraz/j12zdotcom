@@ -93,12 +93,15 @@ export interface LiveParticipant {
   registeredAt: string
 }
 
+type RegistrationReadiness = 'unknown' | 'ready' | 'preparing' | 'closed'
+
 interface RegistrationsData {
   count: number
   isAlreadyRegistered: boolean
   participantsLabel: string | null
   urgencyLabel: string | null
   participants: LiveParticipant[]
+  registrationStatus: RegistrationReadiness
 }
 
 function computeLabels(count: number, capacity?: number): { participantsLabel: string | null, urgencyLabel: string | null } {
@@ -114,7 +117,7 @@ function computeLabels(count: number, capacity?: number): { participantsLabel: s
 }
 
 function useEventRegistrations(eventSlug: string, capacity?: number): RegistrationsData & { isLoading: boolean, refetch: (opts?: { silent?: boolean }) => Promise<void>, optimisticJoin: () => void, optimisticUnregister: () => void } {
-  const [data, setData] = useState<RegistrationsData>({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [] })
+  const [data, setData] = useState<RegistrationsData>({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [], registrationStatus: 'unknown' })
   const [isLoading, setIsLoading] = useState(true)
   const [currentUser, setCurrentUser] = useState<{ id: string, name?: string | null, image?: string | null } | null>(null)
 
@@ -129,7 +132,7 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
     if (debugCount !== null) {
       const count = parseInt(debugCount, 10)
       const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
-      setData({ count, isAlreadyRegistered: false, participantsLabel, urgencyLabel, participants: [] })
+      setData({ count, isAlreadyRegistered: false, participantsLabel, urgencyLabel, participants: [], registrationStatus: 'unknown' })
       if (!silent) setIsLoading(false)
       return
     }
@@ -138,12 +141,15 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
       const registrationsRes = await fetch(`/api/events/${eventSlug}/registrations`, { credentials: 'include' })
       const registrationsJson = registrationsRes.ok ? await registrationsRes.json() : null
       if (!registrationsJson?.success) {
-        setData({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [] })
+        setData({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [], registrationStatus: 'unknown' })
         return
       }
 
       const count: number = registrationsJson.data.count
       const registrations: Array<{ userId: string; userName: string | null; userImage: string | null; registeredAt: string }> = registrationsJson.data.registrations
+      const registrationStatus: RegistrationReadiness = ['ready', 'preparing', 'closed'].includes(registrationsJson.data.registrationStatus)
+        ? registrationsJson.data.registrationStatus
+        : 'unknown'
 
       let session: any = null
       try {
@@ -165,9 +171,9 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
         registeredAt: r.registeredAt,
       }))
 
-      setData({ count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants })
+      setData({ count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants, registrationStatus })
     } catch {
-      setData({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [] })
+      setData({ count: 0, isAlreadyRegistered: false, participantsLabel: null, urgencyLabel: null, participants: [], registrationStatus: 'unknown' })
     } finally {
       if (!silent) setIsLoading(false)
     }
@@ -187,7 +193,7 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
         userImage: currentUser.image ?? null,
         registeredAt: new Date().toISOString(),
       }]
-      return { count, isAlreadyRegistered: true, participantsLabel, urgencyLabel, participants }
+      return { ...prev, count, isAlreadyRegistered: true, participantsLabel, urgencyLabel, participants }
     })
   }, [currentUser, capacity])
 
@@ -197,13 +203,21 @@ function useEventRegistrations(eventSlug: string, capacity?: number): Registrati
       const participants = prev.participants.filter(p => p.userId !== currentUser.id)
       const count = Math.max(0, prev.count - (participants.length < prev.participants.length ? 1 : 0))
       const { participantsLabel, urgencyLabel } = computeLabels(count, capacity)
-      return { count, isAlreadyRegistered: false, participantsLabel, urgencyLabel, participants }
+      return { ...prev, count, isAlreadyRegistered: false, participantsLabel, urgencyLabel, participants }
     })
   }, [currentUser, capacity])
 
   useEffect(() => {
     void refetch()
   }, [refetch])
+
+  useEffect(() => {
+    if (data.registrationStatus !== 'preparing') return
+    const interval = window.setInterval(() => {
+      void refetch({ silent: true })
+    }, 3000)
+    return () => window.clearInterval(interval)
+  }, [data.registrationStatus, refetch])
 
   return { ...data, isLoading, refetch, optimisticJoin, optimisticUnregister }
 }
@@ -288,7 +302,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isTicketChoiceModalOpen, setIsTicketChoiceModalOpen] = useState(false);
   const [registrationConfirmation, setRegistrationConfirmation] = useState<EventRegistrationOutcome | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
+  const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, registrationStatus, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
   const { status: joinStatus, join, unregister } = useJoinEvent(
     event.id,
     isAlreadyRegistered ? 'already_registered' : 'idle',
@@ -647,7 +661,23 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                   )
                 ) : (
                   <>
-                    {!isMasterclass && wallet !== null && !hasTicket && joinStatus === 'idle' ? (
+                    {registrationStatus === 'preparing' ? (
+                      <button
+                        disabled
+                        className="w-full font-bold py-4 rounded-2xl disabled:cursor-wait disabled:opacity-70 flex items-center justify-center gap-2"
+                        style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
+                      >
+                        Préparation de l’inscription…
+                      </button>
+                    ) : registrationStatus === 'closed' ? (
+                      <button
+                        disabled
+                        className="w-full font-bold py-4 rounded-2xl disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
+                        style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
+                      >
+                        Inscriptions indisponibles
+                      </button>
+                    ) : !isMasterclass && wallet !== null && !hasTicket && joinStatus === 'idle' ? (
                       <button
                         disabled={walletLoading}
                         onClick={() => setIsNoTicketModalOpen(true)}
@@ -827,6 +857,22 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
                   >
                     Événement terminé
+                  </button>
+                ) : registrationStatus === 'preparing' ? (
+                  <button
+                    disabled
+                    className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base disabled:cursor-wait disabled:opacity-70 flex items-center gap-2"
+                    style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
+                  >
+                    Préparation…
+                  </button>
+                ) : registrationStatus === 'closed' ? (
+                  <button
+                    disabled
+                    className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
+                    style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
+                  >
+                    Indisponible
                   </button>
                 ) : wallet !== null && !hasTicket && joinStatus === 'idle' ? (
                   <button
