@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react'
 import { motion } from 'motion/react'
-import { Calendar, MapPin, ArrowRight, Sparkles } from 'lucide-react'
+import { Calendar, MapPin, ArrowRight, Sparkles, CircleDollarSign } from 'lucide-react'
 import type { EventCard as EventCardType } from '../model/types'
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
 import { formatEventDate } from '../lib/formatDate'
+import EventLevelBadge from './EventLevelBadge'
 
 interface TheEventFeaturedSectionProps {
   event: EventCardType
@@ -147,6 +148,20 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
                   {event.location}
                 </span>
               )}
+              {event.level ? <EventLevelBadge level={event.level} /> : null}
+              {event.prerequisites?.paidToolsRequired ? (
+                <span
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold"
+                  style={{
+                    backgroundColor: 'color-mix(in srgb, var(--ds-warning) 12%, var(--event-card-bg))',
+                    borderColor: 'color-mix(in srgb, var(--ds-warning) 40%, transparent)',
+                    color: 'color-mix(in srgb, var(--ds-warning) 65%, var(--ds-text))',
+                  }}
+                >
+                  <CircleDollarSign aria-hidden="true" className="h-3.5 w-3.5" />
+                  Outil payant requis
+                </span>
+              ) : null}
             </div>
 
             {/* CTA */}

@@ -28,6 +28,7 @@ let debounceTimer: ReturnType<typeof setTimeout> | null = null
 let syncRunning = false
 let pendingAfterSync = false
 let changedFiles: string[] = []
+let watcher: ReturnType<typeof chokidar.watch> | null = null
 
 // ── Utils ───────────────────────────────────────────────────────────────────
 function log(msg: string) {
@@ -66,14 +67,18 @@ async function runSync(files: string[]) {
     log(`✅ done in ${((Date.now() - start) / 1000).toFixed(1)}s`)
   } catch (err) {
     log(`❌ sync failed: ${err instanceof Error ? err.message : String(err)}`)
-  } finally {
+    log('exiting so the runtime supervisor can restart the watcher')
     syncRunning = false
-    // Si un changement est arrivé pendant le sync, on relance une fois
-    if (pendingAfterSync) {
-      pendingAfterSync = false
-      log('re-running sync for pending changes...')
-      await runSync(['(pending changes)'])
-    }
+    await watcher?.close()
+    process.exit(1)
+  }
+
+  syncRunning = false
+  // Si un changement est arrivé pendant le sync, on relance une fois
+  if (pendingAfterSync) {
+    pendingAfterSync = false
+    log('re-running sync for pending changes...')
+    await runSync(['(pending changes)'])
   }
 }
 
@@ -98,7 +103,7 @@ log(`starting — watching ${CONTENT_DIR} (*.md)`)
 log(`debounce: ${DEBOUNCE_MS}ms | dry-run: ${DRY_RUN}`)
 
 // chokidar v4/v5: plus de support glob — on watch le dossier, on filtre .md
-const watcher = chokidar.watch(CONTENT_DIR, {
+watcher = chokidar.watch(CONTENT_DIR, {
   ignoreInitial: true,
   persistent: true,
   awaitWriteFinish: {

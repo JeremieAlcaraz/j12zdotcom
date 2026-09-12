@@ -3,6 +3,10 @@
  * Source unique de vérité pour toute la feature events.
  */
 
+import type { EventLevel, EventPrerequisites } from '@/content/model'
+
+export type { EventLevel, EventPrerequisiteTool, EventPrerequisites } from '@/content/model'
+
 export interface EventCard {
   id: string
   title: string
@@ -15,6 +19,8 @@ export interface EventCard {
   format?: string
   excerpt?: string
   replayUrl?: string
+  level?: EventLevel
+  prerequisites?: EventPrerequisites
 }
 
 export interface RelatedEvent {

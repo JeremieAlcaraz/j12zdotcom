@@ -11,7 +11,7 @@
  *   pnpm --filter @jeremie/web sync:content -- --dry-run # log sans écrire
  */
 
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import matter from 'gray-matter'
 import { createClient, closeClient, makeSurrealContentRepository } from '@jeremie/db'
@@ -23,6 +23,12 @@ import type {
 } from '@jeremie/domain'
 import { ContentUpsertSchema } from '@jeremie/domain'
 import { RECOMMENDATIONS } from '../src/content/recommendations.seed'
+import {
+  assertGeneratedEventProjectionSnapshot,
+  resolveEventProjectionSource,
+} from './content-projection-source'
+import { pruneStaleEventProjections } from './event-projection-prune'
+import { resolveEventMeetingPolicy } from './event-meeting-policy'
 
 // ---------------------------------------------------------------------------
 // Args
@@ -240,6 +246,11 @@ function inferOfferLifecycleStatus(input: {
 // ---------------------------------------------------------------------------
 
 const ROOT = new URL('../src/content', import.meta.url).pathname
+const EVENT_SOURCE = resolveEventProjectionSource(ROOT, process.env.J12Z_CONTENT_MIRROR)
+
+if (!existsSync(EVENT_SOURCE.dir)) {
+  throw new Error(`Event content projection source does not exist: ${EVENT_SOURCE.dir}`)
+}
 
 function collectFiles(dir: string): string[] {
   const results: string[] = []
@@ -252,9 +263,9 @@ function collectFiles(dir: string): string[] {
 }
 
 const COLLECTIONS: Record<string, { dir: string; kind: ContentKind; urlBase: string }> = {
-  articles: { dir: join(ROOT, 'blog'),   kind: 'article', urlBase: '/blog' },
-  offers:   { dir: join(ROOT, 'shop'),   kind: 'offer',   urlBase: '/shop' },
-  events:   { dir: join(ROOT, 'events'), kind: 'event',   urlBase: '/events' },
+  articles: { dir: join(ROOT, 'blog'), kind: 'article', urlBase: '/blog' },
+  offers: { dir: join(ROOT, 'shop'), kind: 'offer', urlBase: '/shop' },
+  events: { dir: EVENT_SOURCE.dir, kind: 'event', urlBase: '/events' },
 }
 
 // ---------------------------------------------------------------------------
@@ -348,12 +359,12 @@ function normalizeRecord(
     eventEndAt = toDate(data.eventEndDate)
     eventLocation = typeof data.location === 'string' ? data.location : undefined
     eventCapacity = toInt(data.attendeesCount)
-    eventMeetingAccessType = ['open', 'trusted', 'restricted'].includes(data.meeting?.accessType)
-      ? data.meeting.accessType
-      : undefined
-    eventMeetingAutoRecord = typeof data.meeting?.autoRecord === 'boolean'
-      ? data.meeting.autoRecord
-      : undefined
+    const meetingPolicy = resolveEventMeetingPolicy({
+      mode,
+      meeting: data.meeting,
+    })
+    eventMeetingAccessType = meetingPolicy.accessType
+    eventMeetingAutoRecord = meetingPolicy.autoRecord
     eventMeetingAssistantEnabled = typeof data.meetingAssistant?.enabled === 'boolean'
       ? data.meetingAssistant.enabled
       : undefined
@@ -418,9 +429,32 @@ console.log(SEP + '\n')
 
 const records: UpsertContentInput[] = []
 const skipped: string[] = []
+const incompleteCollections = new Set<string>()
+
+console.log(
+  `  event source: ${EVENT_SOURCE.usesGeneratedMirror ? `J12Z ${EVENT_SOURCE.mirror} mirror` : 'legacy content directory'} (${relative(ROOT, EVENT_SOURCE.dir)})`,
+)
 
 for (const [name, { dir, kind, urlBase }] of Object.entries(COLLECTIONS)) {
   const files = collectFiles(dir)
+
+  if (name === 'events' && EVENT_SOURCE.usesGeneratedMirror) {
+    const manifestPath = join(EVENT_SOURCE.dir, '..', 'manifest.json')
+    if (!existsSync(manifestPath)) {
+      throw new Error(`Generated event mirror manifest does not exist: ${manifestPath}`)
+    }
+
+    const allowEmptyEventMirror = process.env.CONTENT_SYNC_ALLOW_EMPTY_EVENT_MIRROR === '1'
+      || process.env.CONTENT_SYNC_ALLOW_EMPTY_EVENT_MIRROR === 'true'
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as unknown
+    assertGeneratedEventProjectionSnapshot(
+      EVENT_SOURCE,
+      manifest,
+      files.length,
+      allowEmptyEventMirror,
+    )
+  }
+
   for (const file of files) {
     try {
       const record = normalizeRecord(file, kind, urlBase)
@@ -428,9 +462,11 @@ for (const [name, { dir, kind, urlBase }] of Object.entries(COLLECTIONS)) {
         records.push(record)
       } else {
         skipped.push(relative(ROOT, file))
+        incompleteCollections.add(name)
       }
     } catch (err) {
       skipped.push(relative(ROOT, file))
+      incompleteCollections.add(name)
       console.warn(`  ⚠️  invalide: ${relative(ROOT, file)} — ${err instanceof Error ? err.message : String(err)}`)
     }
   }
@@ -612,6 +648,60 @@ try {
     }
   }
 
+  // A selected generated mirror is authoritative for event editorial records.
+  // Prune only after a complete parse so one malformed file can never delete
+  // the last known-good projection for that event.
+  let eventsPruned = 0
+  let eventPruneErrors = 0
+
+  if (EVENT_SOURCE.usesGeneratedMirror) {
+    if (incompleteCollections.has('events')) {
+      console.warn('  ⚠️  Event pruning skipped because the selected mirror contains invalid records')
+    } else {
+      const selectedEventIds = records
+        .filter(record => record.kind === 'event')
+        .map(record => record.id)
+      const projectedEvents = await repo.findBySourceAndKind('astro', 'event')
+      const pruneResult = await pruneStaleEventProjections({
+        projectedEvents,
+        selectedEventIds,
+        removeProjection: eventId => repo.remove(eventId),
+        reconcileMeeting: canAutoMeet
+          ? async eventId => {
+              const result = await callMeetApi({
+                coreBaseUrl: CORE_INTERNAL_URL,
+                slug: eventId,
+                method: 'DELETE',
+                syncSecret: CALENDAR_SYNC_SECRET!,
+                timeoutMs: MEET_HTTP_TIMEOUT_MS,
+              })
+
+              if (!result.ok) {
+                meetFailed++
+                return {
+                  ok: false,
+                  error: result.body?.error ?? result.error ?? `status ${result.status || 'timeout'}`,
+                }
+              }
+
+              if (result.body?.data?.action === 'skipped') meetSkipped++
+              else meetDeleted++
+              return { ok: true }
+            }
+          : undefined,
+      })
+
+      for (const eventId of pruneResult.deleted) {
+        console.log(`  🗑️  event:${eventId} (absent from ${EVENT_SOURCE.mirror} mirror)`)
+        eventsPruned++
+      }
+      for (const failure of pruneResult.failed) {
+        console.error(`  ❌ event:${failure.id} prune ${failure.stage} — ${failure.error}`)
+        eventPruneErrors++
+      }
+    }
+  }
+
   // ── Seed des relations recommends ────────────────────────────────────────
   const skipRecommendations = process.env.CONTENT_SYNC_SKIP_RECOMMENDATIONS === 'true' || process.env.CONTENT_SYNC_SKIP_RECOMMENDATIONS === '1'
 
@@ -697,11 +787,12 @@ try {
 
   console.log('\n' + SEP)
   console.log(`  Sync terminé : ${synced} records ok, ${errors} erreurs`)
+  console.log(`  Event prune  : deleted=${eventsPruned}, failed=${eventPruneErrors}`)
   console.log(`  Meet ops     : created=${meetCreated}, updated=${meetUpdated}, deleted=${meetDeleted}, skipped=${meetSkipped}, failed=${meetFailed}`)
   console.log(`  Relations    : ${edgesSynced} créées, ${edgesSkipped} ignorées, ${edgesErrors} erreurs`)
   console.log(SEP + '\n')
 
-  const shouldFail = errors > 0 || edgesErrors > 0 || verificationErrors > 0 || (MEET_STRICT_FAILURE && meetFailed > 0)
+  const shouldFail = errors > 0 || eventPruneErrors > 0 || edgesErrors > 0 || verificationErrors > 0 || (MEET_STRICT_FAILURE && meetFailed > 0)
   process.exit(shouldFail ? 1 : 0)
 } catch (err) {
   console.error('\n❌ Erreur de connexion SurrealDB :', err)
