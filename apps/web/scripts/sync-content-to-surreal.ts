@@ -28,6 +28,7 @@ import {
   resolveEventProjectionSource,
 } from './content-projection-source'
 import { pruneStaleEventProjections } from './event-projection-prune'
+import { resolveEventMeetingPolicy } from './event-meeting-policy'
 
 // ---------------------------------------------------------------------------
 // Args
@@ -358,12 +359,12 @@ function normalizeRecord(
     eventEndAt = toDate(data.eventEndDate)
     eventLocation = typeof data.location === 'string' ? data.location : undefined
     eventCapacity = toInt(data.attendeesCount)
-    eventMeetingAccessType = ['open', 'trusted', 'restricted'].includes(data.meeting?.accessType)
-      ? data.meeting.accessType
-      : undefined
-    eventMeetingAutoRecord = typeof data.meeting?.autoRecord === 'boolean'
-      ? data.meeting.autoRecord
-      : undefined
+    const meetingPolicy = resolveEventMeetingPolicy({
+      mode,
+      meeting: data.meeting,
+    })
+    eventMeetingAccessType = meetingPolicy.accessType
+    eventMeetingAutoRecord = meetingPolicy.autoRecord
     eventMeetingAssistantEnabled = typeof data.meetingAssistant?.enabled === 'boolean'
       ? data.meetingAssistant.enabled
       : undefined
