@@ -63,3 +63,9 @@ export const footerLinks: NavLink[] = [
     tooltip: "Envie d'échanger ? Je serais ravi de te lire 💌",
   },
 ] satisfies NavLink[]
+
+/** Liens légaux du footer (LCEN, RGPD) — visibles sur toutes les pages */
+export const legalLinks: NavLink[] = [
+  { href: '/mentions-legales', label: 'Mentions légales' },
+  { href: '/confidentialite', label: 'Confidentialité' },
+] satisfies NavLink[]

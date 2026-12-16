@@ -1,0 +1,149 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+import LegalPage from '@site/legal/ui/LegalPage.astro'
+import { legalAddress, legalIdentity as id, providers } from '@site/legal/legal-identity'
+---
+
+<BaseLayout
+  title="Politique de confidentialité — Jérémie Alcaraz"
+  description="Données personnelles collectées sur jeremiealcaraz.com, finalités, bases légales, durées de conservation, destinataires et droits RGPD."
+>
+  <LegalPage title="Politique de confidentialité">
+    <p>
+      Cette page explique quelles données personnelles sont collectées sur
+      <a href={id.siteUrl}>{id.siteUrl.replace('https://', '')}</a>, pourquoi, combien de temps
+      elles sont gardées et comment exercer vos droits, conformément au Règlement général sur la
+      protection des données (RGPD) et à la loi Informatique et Libertés.
+    </p>
+
+    <h2>Responsable du traitement</h2>
+    <p>
+      {id.name}, {id.status.toLowerCase()}, SIRET {id.siret}, {legalAddress()}. Contact :
+      <a href={`mailto:${id.email}`}>{id.email}</a>.
+    </p>
+
+    <h2>Données collectées et utilisations</h2>
+
+    <h3>Formulaire de contact</h3>
+    <ul>
+      <li>Données : prénom, nom, adresse e-mail et contenu de votre message.</li>
+      <li>Finalité : répondre à votre demande et assurer le suivi de nos échanges.</li>
+      <li>
+        Base légale : mesures précontractuelles prises à votre demande, ou intérêt légitime à
+        répondre aux messages reçus.
+      </li>
+      <li>Durée : 3 ans après notre dernier échange.</li>
+    </ul>
+
+    <h3>Compte utilisateur</h3>
+    <ul>
+      <li>Données : adresse e-mail, nom et informations de connexion.</li>
+      <li>
+        Finalité : créer et gérer votre compte, vous donner accès à vos contenus et inscriptions.
+      </li>
+      <li>Base légale : exécution du contrat (conditions d'utilisation du compte).</li>
+      <li>
+        Durée : tant que le compte est actif, puis suppression 3 ans après la dernière connexion.
+      </li>
+    </ul>
+
+    <h3>Achats et inscriptions payantes</h3>
+    <ul>
+      <li>
+        Données : identité, coordonnées et informations de facturation. Les données de carte
+        bancaire sont saisies directement chez le prestataire de paiement et ne sont jamais
+        transmises à l'éditeur.
+      </li>
+      <li>
+        Finalité : traiter la commande, émettre la facture, respecter les obligations comptables.
+      </li>
+      <li>Base légale : exécution du contrat et obligation légale.</li>
+      <li>Durée : 10 ans pour les pièces comptables (article L123-22 du Code de commerce).</li>
+    </ul>
+
+    <h3>Sécurité et protection contre le spam</h3>
+    <ul>
+      <li>
+        Données : adresse IP et informations techniques de navigation, traitées par Cloudflare
+        (protection du réseau) et Cloudflare Turnstile (vérification anti-robot du formulaire).
+      </li>
+      <li>Finalité : protéger le site contre les attaques et les envois automatisés.</li>
+      <li>Base légale : intérêt légitime à sécuriser le site.</li>
+      <li>Durée : courte durée, selon la politique de Cloudflare.</li>
+    </ul>
+
+    <h2>Destinataires et sous-traitants</h2>
+    <p>
+      Vos données ne sont ni vendues ni louées. Elles sont accessibles à {id.name} et aux prestataires
+      techniques suivants, dans la limite de leur mission :
+    </p>
+    <ul>
+      <li>
+        <strong>{providers.notion.name}</strong> ({providers.notion.address}) : stockage des
+        messages reçus par le formulaire de contact. <a href={providers.notion.url}
+          >Politique de confidentialité</a
+        >.
+      </li>
+      <li>
+        <strong>{providers.resend.name}</strong> ({providers.resend.address}) : envoi des e-mails
+        transactionnels (notifications, connexion au compte). <a href={providers.resend.url}
+          >Politique de confidentialité</a
+        >.
+      </li>
+      <li>
+        <strong>{providers.stripe.name}</strong> ({providers.stripe.address}) : paiement en ligne.
+        <a href={providers.stripe.url}>Politique de confidentialité</a>.
+      </li>
+      <li>
+        <strong>{providers.cloudflare.name}</strong> ({providers.cloudflare.address}) : diffusion,
+        sécurité du site et vérification anti-robot. <a href={providers.cloudflare.url}
+          >Politique de confidentialité</a
+        >.
+      </li>
+    </ul>
+    <p>
+      Certains de ces prestataires sont établis aux États-Unis. Les transferts de données sont
+      encadrés par les garanties prévues par le RGPD : décision d'adéquation (EU-US Data Privacy
+      Framework) ou clauses contractuelles types de la Commission européenne.
+    </p>
+
+    <h2>Cookies</h2>
+    <p>
+      Le site n'utilise aucun cookie publicitaire ni outil de mesure d'audience déposant des
+      traceurs. Seuls des cookies strictement nécessaires sont utilisés : maintien de votre session
+      lorsque vous êtes connecté, sécurité (Cloudflare) et vérification anti-robot du formulaire
+      (Turnstile). Ces cookies sont exemptés de consentement (article 82 de la loi Informatique et
+      Libertés).
+    </p>
+
+    <h2>Vos droits</h2>
+    <p>Vous disposez des droits suivants sur vos données :</p>
+    <ul>
+      <li>accès, rectification et effacement ;</li>
+      <li>limitation du traitement et opposition ;</li>
+      <li>portabilité ;</li>
+      <li>
+        retrait de votre consentement à tout moment, lorsque le traitement repose sur celui-ci ;
+      </li>
+      <li>définition de directives sur le sort de vos données après votre décès.</li>
+    </ul>
+    <p>
+      Pour les exercer, écrivez à <a href={`mailto:${id.email}`}>{id.email}</a>. Une réponse vous
+      sera apportée dans un délai d'un mois.
+    </p>
+    <p>
+      Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à
+      la CNIL : <a href="https://www.cnil.fr/fr/plaintes">www.cnil.fr/fr/plaintes</a>.
+    </p>
+
+    <h2>Sécurité</h2>
+    <p>
+      Les échanges avec le site sont chiffrés (HTTPS). L'accès aux données est limité à l'éditeur et
+      protégé par des accès sécurisés.
+    </p>
+
+    <p>
+      Voir aussi les <a href="/mentions-legales">mentions légales</a>.
+    </p>
+  </LegalPage>
+</BaseLayout>
