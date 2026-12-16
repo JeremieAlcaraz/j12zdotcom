@@ -1,0 +1,72 @@
+---
+import BaseLayout from '@/layouts/Base.astro'
+import LegalPage from '@site/legal/ui/LegalPage.astro'
+import { legalAddress, legalIdentity as id, MISSING, providers } from '@site/legal/legal-identity'
+---
+
+<BaseLayout
+  title="Mentions légales — Jérémie Alcaraz"
+  description="Mentions légales du site jeremiealcaraz.com : éditeur, directeur de la publication, hébergement et propriété intellectuelle."
+>
+  <LegalPage title="Mentions légales">
+    <p>
+      Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans
+      l'économie numérique (LCEN), voici les informations relatives à l'éditeur et à l'hébergement
+      du site <a href={id.siteUrl}>{id.siteUrl.replace('https://', '')}</a>.
+    </p>
+
+    <h2>Éditeur du site</h2>
+    <ul>
+      <li><strong>{id.name}</strong>, {id.status.toLowerCase()}</li>
+      <li>Adresse : <span class:list={{ missing: !id.street }}>{legalAddress()}</span></li>
+      <li>
+        Téléphone : <span class:list={{ missing: !id.phone }}>{id.phone ?? MISSING}</span>
+      </li>
+      <li>E-mail : <a href={`mailto:${id.email}`}>{id.email}</a></li>
+      <li>SIREN : {id.siren} — SIRET : {id.siret}</li>
+      <li>
+        Organisme de formation enregistré sous le numéro de déclaration d'activité {id.nda} auprès du
+        préfet de la région {id.ndaRegion}. Cet enregistrement ne vaut pas agrément de l'État.
+      </li>
+      <li>TVA non applicable, article 293 B du Code général des impôts.</li>
+    </ul>
+
+    <h2>Directeur de la publication</h2>
+    <p>{id.publicationDirector}, joignable à <a href={`mailto:${id.email}`}>{id.email}</a>.</p>
+
+    <h2>Hébergement</h2>
+    <p>
+      Le site est hébergé sur des serveurs administrés directement par l'éditeur, {id.name}, à
+      l'adresse indiquée ci-dessus.
+    </p>
+    <p>
+      Le trafic du site transite par le réseau de diffusion et de protection de
+      <strong>{providers.cloudflare.name}</strong>, {providers.cloudflare.address}, téléphone
+      {providers.cloudflare.phone}.
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      Les textes, illustrations, logos, vidéos et la charte graphique du site sont la propriété de
+      {id.name}, sauf mention contraire. Toute reproduction, représentation ou diffusion, totale ou
+      partielle, sans autorisation écrite préalable est interdite.
+    </p>
+    <p>
+      Les marques et logos de tiers cités sur le site (par exemple Notion, Claude, ChatGPT ou n8n)
+      appartiennent à leurs titulaires respectifs. Leur mention n'implique aucun partenariat, sauf
+      indication contraire.
+    </p>
+
+    <h2>Données personnelles</h2>
+    <p>
+      La collecte et l'utilisation de vos données sont décrites dans la
+      <a href="/confidentialite">politique de confidentialité</a>.
+    </p>
+
+    <h2>Signaler un contenu</h2>
+    <p>
+      Pour signaler un dysfonctionnement ou un contenu illicite, écrivez à
+      <a href={`mailto:${id.email}`}>{id.email}</a>.
+    </p>
+  </LegalPage>
+</BaseLayout>

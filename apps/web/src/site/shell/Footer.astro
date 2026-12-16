@@ -1,5 +1,5 @@
 ---
-import { footerLinks } from '@site/config/navigation'
+import { footerLinks, legalLinks } from '@site/config/navigation'
 
 const disabledInProd = new Set(['/now'])
 const isProd = import.meta.env.PROD
@@ -138,6 +138,15 @@ const isProd = import.meta.env.PROD
         rel="noopener noreferrer">Jeremie</a
       >
       {' 🤝💜'}
+    </p>
+    <p class="flex flex-wrap justify-center gap-4 text-sm opacity-70">
+      {
+        legalLinks.map(link => (
+          <a href={link.href} class="link link-hover">
+            {link.label}
+          </a>
+        ))
+      }
     </p>
   </aside>
 </footer>
