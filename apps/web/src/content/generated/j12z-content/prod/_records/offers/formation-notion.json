@@ -6,7 +6,7 @@
   "slug": "formation-notion",
   "title": "Formation Notion",
   "status": "published",
-  "excerpt": "Modules clairs, cas pratiques et support pour deployer ton espace.",
+  "excerpt": "Modules clairs, cas pratiques et support pour déployer ton espace.",
   "tags": [
     "notion"
   ],
@@ -15,7 +15,7 @@
   ],
   "exportMode": "public",
   "exportedAt": "2026-08-01T14:50:49Z",
-  "body": "## Ce que tu vas apprendre\n- Structurer une base simple et evolutive\n- Creer des vues utiles et durables\n- Mettre en place des automatismes legers\n\n## Format\nSessions guidees avec exercices et cas concrets.",
+  "body": "## Ce que tu vas apprendre\n- Structurer une base simple et évolutive\n- Créer des vues utiles et durables\n- Mettre en place des automatismes légers\n\n## Format\nSessions guidées avec exercices et cas concrets.",
   "bodyFormat": "markdown",
   "editorialStatus": "published",
   "lifecycleStatus": "active",
@@ -23,10 +23,10 @@
   "price": 1000,
   "currency": "€",
   "priceType": "from",
-  "ctaLabel": "Acceder a la formation",
+  "ctaLabel": "Voir la formation",
   "related_topic": "content/topics/notion-systems",
   "image": "/covers/shop/soft-offers/formation-notion.webp",
-  "seoDescription": "Une formation pour maitriser Notion et construire un systeme fiable.",
+  "seoDescription": "Une formation pour maîtriser Notion et construire un système fiable.",
   "featured": true,
   "isNew": false
 }

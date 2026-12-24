@@ -1,0 +1,34 @@
+{
+  "id": "offers/integration-notion",
+  "collection": "offers",
+  "sourceType": "service",
+  "sourcePath": "content/offers/services/integration-notion.md",
+  "slug": "integration-notion",
+  "title": "Intégration Notion",
+  "status": "published",
+  "subtitle": "Ton espace Notion installé et relié à tes outils.",
+  "excerpt": "Ton espace Notion installé, relié à tes outils et prêt à l’emploi.",
+  "tags": [
+    "notion",
+    "automatisation"
+  ],
+  "themes": [
+    "notion",
+    "automatisation"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-12-24T12:50:28Z",
+  "body": "## Ce que tu reçois\n- Un espace Notion configuré pour ton activité\n- Les automatisations convenues, testées et documentées\n- Une session de prise en main et un guide court\n\n## Conditions\nSur devis après un appel diagnostic. 2 allers-retours de corrections inclus et 30 jours de suivi après la livraison.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "active",
+  "offer_type": "integration",
+  "currency": "€",
+  "priceType": "quote",
+  "ctaLabel": "Voir l’intégration",
+  "image": "/covers/shop/soft-offers/atelier-sur-mesure.webp",
+  "seoTitle": "Consultant Notion : intégration et automatisation",
+  "seoDescription": "Je construis ton espace Notion, je le relie à tes outils et j’automatise ce qui se répète. Sur devis, après un appel diagnostic.",
+  "featured": false,
+  "isNew": true
+}
