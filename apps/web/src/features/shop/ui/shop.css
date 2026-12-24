@@ -35,16 +35,28 @@
   --shop-landing-ink: #241c3d;
   --shop-landing-ink-soft: #5b5470;
   --shop-landing-paper: #ffffff;
-  --shop-landing-line: #ebe5f3;
-  --shop-landing-hero: #cfc3ee;
+  --shop-landing-line: #e4deec;
+  --shop-landing-hero: #dcd3f3;
   --shop-landing-learn: var(--shop-brand-blue);
   --shop-landing-delegate: var(--shop-brand-rose);
   --shop-landing-try: var(--shop-brand-violet);
-  --shop-landing-reviews: #f4dbe4;
+  --shop-landing-reviews: #f8e9ee;
   --shop-landing-call: var(--shop-brand-blue);
   --shop-landing-action: #241c3d;
   --shop-landing-on-action: #ffffff;
   --shop-landing-focus: #241c3d;
+
+  /* Dessins de /shop */
+  --shop-draw-ink: #15101f;
+  --shop-draw-paper: #ffffff;
+  --shop-draw-bar: #dcd3f3;
+  --shop-draw-blue: #84b8c9;
+  --shop-draw-rose: #e7a9ba;
+  --shop-draw-pink: #ee8ba2;
+  --shop-draw-lilac: #cfc3ee;
+  --shop-draw-green: #9dcb7c;
+  --shop-draw-yellow: #f6d471;
+  --shop-draw-ticket: #a08aff;
 }
 
 main:has(.shop-pastel-page) {
@@ -94,16 +106,28 @@ body:has(.shop-pastel-page) {
   --shop-landing-ink: #fbf5fa;
   --shop-landing-ink-soft: #cfc6dd;
   --shop-landing-paper: #211a35;
-  --shop-landing-line: #3b3254;
+  --shop-landing-line: #564b75;
   --shop-landing-hero: #40346e;
   --shop-landing-learn: var(--shop-brand-blue);
   --shop-landing-delegate: var(--shop-brand-rose);
   --shop-landing-try: var(--shop-brand-violet);
-  --shop-landing-reviews: #4d2f47;
+  --shop-landing-reviews: #38233a;
   --shop-landing-call: var(--shop-brand-blue);
   --shop-landing-action: #fbf5fa;
   --shop-landing-on-action: #241c3d;
   --shop-landing-focus: #fbf5fa;
+
+  /* Dessins : papier lavande et teintes un peu baissées, le trait reste sombre */
+  --shop-draw-ink: #15101f;
+  --shop-draw-paper: #ece5f6;
+  --shop-draw-bar: #b9a9e3;
+  --shop-draw-blue: #6ba3b6;
+  --shop-draw-rose: #d58fa3;
+  --shop-draw-pink: #e07c95;
+  --shop-draw-lilac: #b3a3e0;
+  --shop-draw-green: #8abb69;
+  --shop-draw-yellow: #e6c25c;
+  --shop-draw-ticket: #a08aff;
 }
 
 .shop-pastel-shell {

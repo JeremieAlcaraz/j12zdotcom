@@ -1,0 +1,70 @@
+---
+/**
+ * Dessins de /shop, déclarés une fois puis repris avec <use href="#shop-…" />.
+ * Couleurs : classes shop-draw--* (shop-landing.css) et tokens --shop-draw-* (shop.css).
+ */
+---
+
+<svg class="shop-draw-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="shop-window" class="shop-draw">
+      <rect class="shop-draw--paper" width="300" height="236" rx="22"></rect>
+      <path class="shop-draw--bar" d="M0 46V22A22 22 0 0 1 22 0H278A22 22 0 0 1 300 22V46Z"></path>
+      <path stroke-width="12" d="M26 24h.1M46 24h.1M66 24h.1"></path>
+      <rect class="shop-draw--green" x="26" y="70" width="32" height="32" rx="9"></rect>
+      <rect class="shop-draw--green" x="26" y="122" width="32" height="32" rx="9"></rect>
+      <rect class="shop-draw--paper" x="26" y="174" width="32" height="32" rx="9"></rect>
+      <path d="M34 87l6 7 11-14M34 139l6 7 11-14"></path>
+      <g stroke-width="11">
+        <path class="shop-draw--line-blue" d="M80 86H250"></path>
+        <path class="shop-draw--line-rose" d="M80 138H206"></path>
+        <path class="shop-draw--line-lilac" d="M80 190H232"></path>
+      </g>
+    </g>
+
+    <g id="shop-block-calendar" class="shop-draw">
+      <rect class="shop-draw--paper" width="104" height="92" rx="18"></rect>
+      <path class="shop-draw--blue" d="M0 30V18A18 18 0 0 1 18 0H86A18 18 0 0 1 104 18V30Z"></path>
+      <path stroke-width="10" d="M30 52h.1M52 52h.1M74 52h.1M30 70h.1M52 70h.1"></path>
+    </g>
+    <g id="shop-block-check" class="shop-draw">
+      <rect class="shop-draw--yellow" width="104" height="92" rx="18"></rect>
+      <path stroke-width="9" d="M28 48l17 18 32-38"></path>
+    </g>
+    <g id="shop-block-chart" class="shop-draw">
+      <rect class="shop-draw--lilac" width="104" height="92" rx="18"></rect>
+      <path stroke-width="11" d="M28 68V52M52 68V26M76 68V42"></path>
+    </g>
+    <g id="shop-block-heart" class="shop-draw">
+      <rect class="shop-draw--paper" width="104" height="92" rx="18"></rect>
+      <path class="shop-draw--pink" d="M52 70C20 48 26 24 41 24c7 0 11 6 11 10 0-4 4-10 11-10 15 0 21 24-11 46Z"></path>
+    </g>
+    <g id="shop-blocks" class="shop-draw">
+      <use href="#shop-block-calendar"></use>
+      <use href="#shop-block-check" x="114"></use>
+      <rect x="228" width="104" height="92" rx="18" stroke-dasharray="3 13" stroke-width="4.5"></rect>
+      <use href="#shop-block-heart" y="102"></use>
+      <use href="#shop-block-calendar" x="114" y="102"></use>
+      <use href="#shop-block-check" x="228" y="102"></use>
+      <use href="#shop-block-chart" transform="translate(245 -39) rotate(12)"></use>
+    </g>
+
+    <g id="shop-ticket" class="shop-draw">
+      <path
+        class="shop-draw--ticket"
+        d="M20 0H270A20 20 0 0 1 290 20V48A20 20 0 0 0 290 88V116A20 20 0 0 1 270 136H20A20 20 0 0 1 0 116V88A20 20 0 0 0 0 48V20A20 20 0 0 1 20 0Z"
+      ></path>
+      <path class="shop-draw--line-paper" stroke-dasharray="9 12" d="M204 16V122"></path>
+      <path class="shop-draw--paper" stroke="none" d="M247 92C222 74 226 54 238 54c6 0 9 5 9 8 0-3 3-8 9-8 12 0 16 20-9 38Z"
+      ></path>
+      <path stroke-width="13" d="M72 60h.1M128 60h.1"></path>
+      <path d="M88 74q12 13 24 0"></path>
+      <path class="shop-draw--line-pink" stroke-width="9" d="M52 78h12M136 78h12"></path>
+    </g>
+
+    <path
+      id="shop-star"
+      class="shop-draw shop-draw--yellow"
+      d="M0-20Q3-3 20 0 3 3 0 20-3 3-20 0-3-3 0-20Z"></path>
+  </defs>
+</svg>

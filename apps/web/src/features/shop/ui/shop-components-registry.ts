@@ -13,14 +13,14 @@ export const shopComponentsRegistry = [
   },
   {
     component: 'ShopLanding',
-    role: 'Page /shop : hero Todoux, trois entrées colorées reliées à leur section, témoignages et choix guidé.',
+    role: 'Page /shop : hero avec Jérémie, trois entrées colorées reliées à leur section, témoignages et accordéon Allô. Images à changer dans content/shopLandingImages.ts.',
     source: './ShopLanding.astro',
     type: 'listing',
   },
   {
-    component: 'ShopNeedPicker',
-    role: 'Phrases à choisir sur /shop : affiche l’offre qui correspond au besoin.',
-    source: '../islands/ShopNeedPicker',
+    component: 'ShopLandingDrawings',
+    role: 'Dessins SVG réutilisables de /shop : fenêtre Notion, blocs, Ticket Violet et étoile.',
+    source: './ShopLandingDrawings.astro',
     type: 'listing',
   },
   {

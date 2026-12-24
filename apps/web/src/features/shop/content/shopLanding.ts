@@ -14,6 +14,7 @@ export type ShopNeed = {
   phrase: string
   offer: string
   href: string
+  /** Suit le nom de l'offre et deux-points : commence en minuscule. */
   description: string
   price: string
 }
@@ -87,31 +88,31 @@ export const buildShopLanding = (products: LandingProduct[]) => {
       'point-precis',
       'Je suis bloqué sur un point précis',
       coaching,
-      `Une heure en tête à tête, directement dans ton espace. Besoin de plus ? Le carnet de 5 sessions est à ${COACHING_PACK_PRICE}.`
+      'une heure en tête à tête, directement dans ton espace.'
     ),
     need(
       'tout-construire',
       'Je veux apprendre à tout construire',
       formation,
-      'Un programme de 7 h pour bâtir ton espace, sur tes vrais sujets.'
+      'un programme de 7 h pour bâtir ton espace, sur tes vrais sujets.'
     ),
     need(
       'deleguer',
       'J’aimerais que tu le fasses pour moi',
       integration,
-      'Ton espace installé, relié à tes outils et prêt à l’emploi. 30 jours de suivi inclus.'
+      'ton espace installé, relié à tes outils et prêt à l’emploi. 30 jours de suivi inclus.'
     ),
     need(
       'ia-au-quotidien',
       'On veut utiliser l’IA au quotidien',
       communication,
-      'Un parcours de 3 mois pour intégrer l’IA à tes tâches, sans perdre la main.'
+      'un parcours de 3 mois pour intégrer l’IA à tes tâches, sans perdre la main.'
     ),
     need(
       'essayer',
       'Je veux juste essayer un atelier',
       ticket,
-      'Ta place pour un événement en ligne. Il reste valable tant que tu ne l’utilises pas.'
+      'ta place pour un événement en ligne. Il reste valable tant que tu ne l’utilises pas.'
     ),
   ].filter((item) => item !== null)
 

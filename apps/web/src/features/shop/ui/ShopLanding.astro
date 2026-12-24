@@ -1,7 +1,8 @@
 ---
 import '@features/shop/ui/shop-landing.css'
-import ShopNeedPicker from '@features/shop/islands/ShopNeedPicker'
+import ShopLandingDrawings from '@features/shop/ui/ShopLandingDrawings.astro'
 import { buildShopLanding, DISCOVERY_CALL_URL, getLandingTestimonials } from '@features/shop/content/shopLanding'
+import { LANDING_CALL_IMAGE, LANDING_HERO_IMAGE, LANDING_TILE_IMAGES } from '@features/shop/content/shopLandingImages'
 import type { ShopProduct } from '@features/shop/model/types'
 
 type Props = { products: ShopProduct[] }
@@ -9,187 +10,218 @@ type Props = { products: ShopProduct[] }
 const { learnRows, learnTeaser, integration, ticket, needs } = buildShopLanding(Astro.props.products)
 const testimonials = getLandingTestimonials()
 
-const covers = '/covers/shop/soft-offers'
 const todoux = '/images/reactions/todoux'
-const ticketImage = `${covers}/todoux-ticket-violet.webp`
+
+const { visible, ...heroImage } = LANDING_HERO_IMAGE
+
+const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LANDING_TILE_IMAGES]) => ({
+  ...image,
+  style: `left:${place.left}%;top:${place.top}%;width:${place.width}%`,
+  loading: 'lazy' as const,
+})
 ---
 
 <div class="shop-landing">
+  <ShopLandingDrawings />
+
   <header class="shop-landing__hero">
     <div class="shop-landing__wrap shop-landing__hero-grid">
       <div class="shop-landing__hero-text">
-        <h1>Range ton Notion, garde ta douceur.</h1>
-        <p>Formations, coaching et intégration Notion &amp; IA. Tu apprends, tu délègues ou tu viens essayer.</p>
+        <h1>Range ton Notion, garde ta&nbsp;douceur.</h1>
+        <p>Formations, coaching et intégration Notion &amp;&nbsp;IA.</p>
       </div>
-      <div class="shop-landing__mascot">
-        <p class="shop-landing__bubble">Alors, on commence par&nbsp;quoi&nbsp;?</p>
-        <img
-          src={`${todoux}/wow.webp`}
-          alt="Todoux, le chat en costume de dinosaure, émerveillé"
-          width="498"
-          height="437"
-          fetchpriority="high"
-        />
+      <div
+        class="shop-landing__hero-image"
+        style={`aspect-ratio:${heroImage.width} / ${Math.round(heroImage.height * visible)}`}
+      >
+        <img {...heroImage} fetchpriority="high" />
       </div>
     </div>
   </header>
 
   <nav class="shop-landing__doors" aria-label="Choisir une entrée">
-    <ul class="shop-landing__wrap">
-      <li>
-        <a href="#me-former" class="shop-landing__door" data-tone="learn">
-          <span class="shop-landing__door-image">
-            <img src={`${covers}/formation-notion.webp`} alt="" width="1200" height="900" />
-          </span>
-          <span class="shop-landing__door-title">Me former</span>
-          <span class="shop-landing__door-price">{learnTeaser}</span>
-        </a>
-      </li>
-      {integration && (
+    <div class="shop-landing__wrap">
+      <div class="shop-landing__peek">
+        <img src={`${todoux}/wow.webp`} alt="" width="498" height="437" />
+      </div>
+      <div class="shop-landing__bubble-area">
+        <p class="shop-landing__bubble">Alors, on commence par&nbsp;quoi&nbsp;?</p>
+      </div>
+      <ul>
         <li>
-          <a href="#faire-installer" class="shop-landing__door" data-tone="delegate">
-            <span class="shop-landing__door-image">
-              <img src={`${covers}/atelier-sur-mesure.webp`} alt="" width="1200" height="900" />
+          <a href="#me-former" class="shop-landing__door" data-tone="learn">
+            <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
+              <use href="#shop-window" transform="translate(66 34) scale(.72)"></use>
+              <use href="#shop-star" x="316" y="54"></use>
+            </svg>
+            <span class="shop-landing__door-text">
+              <span class="shop-landing__door-title">Me former</span>
+              <span class="shop-landing__door-price">{learnTeaser}</span>
             </span>
-            <span class="shop-landing__door-title">Faire installer</span>
-            <span class="shop-landing__door-price">{integration.price}</span>
           </a>
         </li>
-      )}
-      {ticket && (
-        <li>
-          <a href="#m-equiper" class="shop-landing__door" data-tone="try">
-            <span class="shop-landing__door-image">
-              <img class="shop-landing__contain" src={ticketImage} alt="" width="1000" height="982" />
-            </span>
-            <span class="shop-landing__door-title">M’équiper</span>
-            <span class="shop-landing__door-price">{ticket.price}</span>
-          </a>
-        </li>
-      )}
-    </ul>
+        {integration && (
+          <li>
+            <a href="#faire-installer" class="shop-landing__door" data-tone="delegate">
+              <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
+                <use href="#shop-blocks" transform="translate(66 50) scale(.71)"></use>
+              </svg>
+              <span class="shop-landing__door-text">
+                <span class="shop-landing__door-title">Faire installer</span>
+                <span class="shop-landing__door-price">{integration.price}</span>
+              </span>
+            </a>
+          </li>
+        )}
+        {ticket && (
+          <li>
+            <a href="#m-equiper" class="shop-landing__door" data-tone="try">
+              <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
+                <use href="#shop-ticket" transform="translate(56 80) rotate(-9) scale(.86)"></use>
+                <use href="#shop-star" x="334" y="192"></use>
+                <use href="#shop-star" transform="translate(66 46) scale(.7)"></use>
+              </svg>
+              <span class="shop-landing__door-text">
+                <span class="shop-landing__door-title">M’équiper</span>
+                <span class="shop-landing__door-price">{ticket.price}</span>
+              </span>
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
   </nav>
 
-  <div class="shop-landing__wrap">
-    <section id="me-former" class="shop-landing__panel" data-tone="learn" aria-labelledby="me-former-titre">
-      <div class="shop-landing__panel-text">
-        <h2 id="me-former-titre">Apprends sur ton propre espace, pas sur un exemple.</h2>
-        <p>Un point à débloquer, un projet à avancer ou un programme complet : tu choisis la profondeur.</p>
-        <ul class="shop-landing__list">
-          {learnRows.map((row) => (
-            <li>
-              <a href={row.href}>
-                <span>
-                  {row.name}
-                  <small>{row.detail}</small>
-                </span>
-                <b>{row.price}</b>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
-          Réserver un appel découverte
-        </a>
-      </div>
-      <div class="shop-landing__picture">
-        <img
-          class="shop-landing__photo"
-          src={`${covers}/coaching-notion.webp`}
-          alt="Un ordinateur ouvert pendant une séance de coaching"
-          width="1200"
-          height="900"
-          loading="lazy"
-        />
-        <img class="shop-landing__sticker" src={`${todoux}/love.webp`} alt="" width="474" height="480" loading="lazy" />
-      </div>
-    </section>
-
-    {integration && (
-      <section id="faire-installer" class="shop-landing__panel" data-tone="delegate" aria-labelledby="faire-installer-titre">
-        <div class="shop-landing__picture">
-          <img
-            class="shop-landing__photo"
-            src={`${covers}/atelier-sur-mesure.webp`}
-            alt="Un koala range des cartes sur un bureau"
-            width="1200"
-            height="900"
-            loading="lazy"
-          />
-        </div>
-        <div class="shop-landing__panel-text">
-          <h2 id="faire-installer-titre">Tu délègues, je&nbsp;construis.</h2>
-          <p>Ton espace Notion installé, relié à tes outils et prêt à l’emploi.</p>
-          <ul class="shop-landing__list">
-            <li>2 allers-retours de corrections</li>
-            <li>Une session de prise en main et un guide</li>
-            <li>30 jours de suivi après la livraison</li>
-          </ul>
-          <p class="shop-landing__tag">{integration.price}, après un appel</p>
-          <a class="shop-landing__button" href={integration.href}>Découvrir l’intégration</a>
-        </div>
-      </section>
-    )}
-
-    {ticket && (
-      <section
-        id="m-equiper"
-        class="shop-landing__panel shop-landing__panel--cutout"
-        data-tone="try"
-        aria-labelledby="m-equiper-titre"
-      >
-        <div class="shop-landing__panel-text">
-          <h2 id="m-equiper-titre">Viens essayer en&nbsp;ligne.</h2>
-          <p>Un Ticket Violet te donne ta place pour un événement. Il reste valable tant que tu ne l’utilises pas.</p>
-          <p class="shop-landing__tag">{ticket.price}</p>
-          <a class="shop-landing__button" href={ticket.href}>Prendre un ticket</a>
-        </div>
-        <div class="shop-landing__picture">
-          <img src={ticketImage} alt="Todoux brandit un Ticket Violet" width="1000" height="982" loading="lazy" />
-        </div>
-      </section>
-    )}
-
-    <section class="shop-landing__reviews" data-tone="reviews" aria-labelledby="avis-titre">
-      <div class="shop-landing__reviews-head">
-        <h2 id="avis-titre">Ils ont avancé avec moi</h2>
-        <img src={`${todoux}/support.webp`} alt="" width="456" height="444" loading="lazy" />
-      </div>
-      <div class="shop-landing__quotes">
-        {testimonials.map(({ quote, author, role, photo }) => (
-          <figure>
-            <blockquote>«&nbsp;{quote}&nbsp;»</blockquote>
-            <figcaption>
-              {photo && <img src={photo} alt="" width="256" height="256" loading="lazy" />}
+  <section id="me-former" class="shop-landing__wrap shop-landing__section" aria-labelledby="me-former-titre">
+    <div class="shop-landing__text">
+      <h2 id="me-former-titre">Apprends sur ton propre espace, pas sur un exemple.</h2>
+      <ul class="shop-landing__rows">
+        {learnRows.map((row) => (
+          <li>
+            <a href={row.href}>
               <span>
-                {author}
-                {role && <small>{role}</small>}
+                {row.name}
+                <small>{row.detail}</small>
               </span>
-            </figcaption>
-          </figure>
+              <b>{row.price}</b>
+            </a>
+          </li>
         ))}
-      </div>
-    </section>
+      </ul>
+      <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
+        Réserver un appel découverte
+      </a>
+    </div>
+    <div class="shop-landing__tile" data-tone="learn">
+      <svg viewBox="0 0 540 540" aria-hidden="true" focusable="false">
+        <use href="#shop-window" transform="translate(36 96) scale(.84)"></use>
+      </svg>
+      <img {...tile(LANDING_TILE_IMAGES.learn)} />
+    </div>
+  </section>
 
+  {integration && (
     <section
-      class="shop-landing__panel shop-landing__panel--cutout shop-landing__panel--call"
-      data-tone="call"
-      aria-labelledby="allo-titre"
+      id="faire-installer"
+      class="shop-landing__wrap shop-landing__section shop-landing__section--reverse"
+      aria-labelledby="faire-installer-titre"
     >
-      <div class="shop-landing__panel-text">
-        <h2 id="allo-titre">Allô, tu as besoin&nbsp;de&nbsp;quoi&nbsp;?</h2>
-        <p>Tu hésites encore ? Choisis ta phrase.</p>
-        <ShopNeedPicker client:visible needs={needs} />
+      <div class="shop-landing__text">
+        <h2 id="faire-installer-titre">Tu délègues,<br />je construis.</h2>
+        <p>Ton espace Notion installé, relié à tes outils et prêt à&nbsp;l’emploi.</p>
+        <ul class="shop-landing__rows">
+          <li>2 allers-retours de corrections</li>
+          <li>Une session de prise en main et un guide</li>
+          <li>30 jours de suivi après la livraison</li>
+        </ul>
+        <div class="shop-landing__action">
+          <a class="shop-landing__button" href={integration.href}>Découvrir l’intégration</a>
+          <strong>{integration.price}</strong>
+        </div>
       </div>
-      <div class="shop-landing__picture">
-        <img
-          src={`${covers}/formation-notion-final-jeremie-phone.webp`}
-          alt="Jérémie au téléphone, un combiné rose à la main"
-          width="620"
-          height="775"
-          loading="lazy"
-        />
+      <div class="shop-landing__tile" data-tone="delegate">
+        <img {...tile(LANDING_TILE_IMAGES.delegate)} />
+        <svg viewBox="0 0 540 540" aria-hidden="true" focusable="false">
+          <g transform="translate(256 384) scale(.7)">
+            <rect class="shop-draw shop-draw--paper" x="-22" y="-22" width="376" height="238" rx="30"></rect>
+            <use href="#shop-blocks"></use>
+          </g>
+        </svg>
       </div>
     </section>
-  </div>
+  )}
+
+  {ticket && (
+    <section id="m-equiper" class="shop-landing__wrap shop-landing__section" aria-labelledby="m-equiper-titre">
+      <div class="shop-landing__text">
+        <h2 id="m-equiper-titre">Viens essayer<br />en ligne.</h2>
+        <p>Un Ticket Violet te donne ta place pour un événement. Il reste valable tant que tu ne l’utilises pas.</p>
+        <div class="shop-landing__action">
+          <a class="shop-landing__button" href={ticket.href}>Prendre un ticket</a>
+          <strong>{ticket.price}</strong>
+        </div>
+      </div>
+      <div class="shop-landing__tile" data-tone="try">
+        <img {...tile(LANDING_TILE_IMAGES.try)} />
+        <svg viewBox="0 0 540 540" aria-hidden="true" focusable="false">
+          <use href="#shop-ticket" transform="translate(366 62) rotate(-9) scale(.5)"></use>
+        </svg>
+      </div>
+    </section>
+  )}
+
+  {testimonials.length > 0 && (
+    <section class="shop-landing__reviews" aria-labelledby="avis-titre">
+      <div class="shop-landing__wrap">
+        <div class="shop-landing__reviews-head">
+          <h2 id="avis-titre">Ils ont avancé avec&nbsp;moi</h2>
+          <img src={`${todoux}/support.webp`} alt="" width="456" height="444" loading="lazy" />
+        </div>
+        <div class="shop-landing__quotes">
+          {testimonials.map(({ quote, author, role, photo }) => (
+            <figure>
+              <blockquote>«&nbsp;{quote}&nbsp;»</blockquote>
+              <figcaption>
+                {photo && <img src={photo} alt="" width="256" height="256" loading="lazy" />}
+                <span>
+                  {author}
+                  {role && <small>{role}</small>}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {needs.length > 0 && (
+    <section class="shop-landing__wrap" aria-labelledby="allo-titre">
+      <div class="shop-landing__call" data-tone="call">
+        <div class="shop-landing__call-text">
+          <h2 id="allo-titre">Allô, tu as besoin de&nbsp;quoi&nbsp;?</h2>
+          {/* Accordéon natif : clavier et lecteurs d'écran gérés par le navigateur, une réponse ouverte à la fois. */}
+          <div class="shop-landing__needs">
+            {needs.map((need, index) => (
+              <details name="shop-need" open={index === 0}>
+                <summary>{need.phrase}</summary>
+                <div class="shop-landing__answer">
+                  <p>
+                    <a href={need.href}>{need.offer}</a>&nbsp;: {need.description}
+                  </p>
+                  <div class="shop-landing__action">
+                    <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
+                      On en parle 20 minutes
+                    </a>
+                    <strong>{need.price}</strong>
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+        <img class="shop-landing__call-image" {...LANDING_CALL_IMAGE} loading="lazy" />
+      </div>
+    </section>
+  )}
 </div>

@@ -6,6 +6,7 @@ import { OFFER_TYPES, PRICE_TYPES } from '../../content/model.ts'
 import { getProductPageConfig } from './content/productPageConfig.ts'
 import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
+import { LANDING_CALL_IMAGE, LANDING_HERO_IMAGE, LANDING_TILE_IMAGES } from './content/shopLandingImages.ts'
 import { buildShopOfferSchema } from './lib/offerSchema.ts'
 import { listOfferSitemapUrls } from './lib/offerSitemapUrls.ts'
 import { formatOfferPrice, isPurchasableOnline } from './model/price.ts'
@@ -81,6 +82,13 @@ describe('shop landing', () => {
     const partial = buildShopLanding(products.filter((product) => product.slug !== 'integration-notion'))
     expect(partial.integration).toBeNull()
     expect(partial.needs.map((need) => need.id)).not.toContain('deleguer')
+  })
+
+  it('has a file and an alternative text for every image slot', () => {
+    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), LANDING_CALL_IMAGE]) {
+      expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
+      expect(image.alt).not.toBe('')
+    }
   })
 
   it('quotes the testimonials verbatim and marks the cuts', () => {
