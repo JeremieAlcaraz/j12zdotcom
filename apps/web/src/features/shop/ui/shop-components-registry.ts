@@ -12,27 +12,15 @@ export const shopComponentsRegistry = [
     type: 'editorial',
   },
   {
-    component: 'ProductCard',
-    role: 'Carte produit de listing shop avec labels, tags et CTA accessibles pour explorer les offres.',
-    source: './ProductCard',
+    component: 'ShopLanding',
+    role: 'Page /shop : hero Todoux, trois entrées colorées reliées à leur section, témoignages et choix guidé.',
+    source: './ShopLanding.astro',
     type: 'listing',
   },
   {
-    component: 'ShopListingView',
-    role: 'Page /shop : trois entrées (me former, faire installer, m’équiper), toutes les offres publiées, comparatif, FAQ et appel découverte.',
-    source: './ShopListingView',
-    type: 'listing',
-  },
-  {
-    component: 'NotionOffersComparison',
-    role: 'Comparatif court des offres Notion (objectif, format, tarif), chaque ligne mène à sa fiche.',
-    source: './NotionOffersComparison',
-    type: 'listing',
-  },
-  {
-    component: 'FeaturedScrollSection',
-    role: 'Carrousel des offres mises en avant, affiché seulement quand le catalogue est assez fourni pour ne pas répéter la liste.',
-    source: './FeaturedScrollSection',
+    component: 'ShopNeedPicker',
+    role: 'Phrases à choisir sur /shop : affiche l’offre qui correspond au besoin.',
+    source: '../islands/ShopNeedPicker',
     type: 'listing',
   },
   {
@@ -49,7 +37,7 @@ export const shopComponentsRegistry = [
   },
   {
     component: 'CalScriptBooker',
-    role: 'Embed Cal.com inline avec hauteur responsive et fallback externe pour les CTA de rendez-vous shop.',
+    role: 'Embed Cal.com inline avec hauteur responsive pour les CTA de rendez-vous shop.',
     source: './CalScriptBooker',
     type: 'integration',
   },

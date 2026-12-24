@@ -1,5 +1,8 @@
 import type { ProductPageConfig } from '../productPageConfig'
 
+/** Le carnet n'a pas de fiche à lui : son tarif public est défini ici, et relu par /shop. */
+export const COACHING_PACK_PRICE = '420 €'
+
 export const coachingNotionConfig: ProductPageConfig = {
   pageId: 'coaching-notion-v1',
   offerType: 'coaching',
@@ -12,7 +15,7 @@ export const coachingNotionConfig: ProductPageConfig = {
         eyebrow: 'Coaching Notion individuel',
         title: 'Coaching Notion : avance sur ton espace, à ton rythme.',
         subtitle: 'Des sessions individuelles pour débloquer un point précis ou construire ton espace pas à pas, sur tes vrais sujets.',
-        microCopy: '1 session à 100 € · carnet de 5 sessions à 420 €',
+        microCopy: `1 session à 100 € · carnet de 5 sessions à ${COACHING_PACK_PRICE}`,
         ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
         ctaSecondary: { label: 'Voir les deux formules', action: 'anchor', target: 'pricing_single' },
       },
@@ -47,7 +50,7 @@ export const coachingNotionConfig: ProductPageConfig = {
         title: 'Un carnet de 5 sessions, pour avancer dans la durée',
         display: 'pricing',
         priceEyebrow: 'Carnet de 5 sessions',
-        priceLabel: '420 €',
+        priceLabel: COACHING_PACK_PRICE,
         priceSubtext: 'soit 84 € la session',
         ctaInline: { label: 'Réserver un appel découverte', action: 'booking' },
         items: [

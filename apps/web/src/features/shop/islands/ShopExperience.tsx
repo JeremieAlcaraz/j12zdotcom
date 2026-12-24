@@ -1,28 +1,16 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useCallback, useEffect } from 'react'
+import { navigate } from 'astro:transitions/client'
+import { clearCatMessage, dispatchCatMessage } from '@features/shop/lib/catBus'
 import type { ShopProduct } from '@features/shop/model/types'
-import { useShopExperienceState } from '@features/shop/presentation/useShopExperienceState'
-import { ShopListingView } from '@features/shop/ui/ShopListingView'
 
 const ProductDetailPage = lazy(async () => {
   const module = await import('@features/shop/ui/ProductDetailSwitch')
   return { default: module.ProductDetailSwitch }
 })
 
-export type ShopExperienceProps = {
-  products: ShopProduct[]
-  initialSlug?: string | null
-  syncUrl?: boolean
-  listingPath?: string
-  detailPathBase?: string
-}
+const backToShop = () => void navigate('/shop')
 
-export const ShopExperience = ({
-  products,
-  initialSlug = null,
-  syncUrl = true,
-  listingPath = '/shop',
-  detailPathBase = '/shop',
-}: ShopExperienceProps) => {
+export const ShopExperience = ({ product }: { product: ShopProduct }) => {
   useEffect(() => {
     // Defensive reset: prevents persisted horizontal offset from making the page look off-center.
     window.scrollTo({ left: 0, top: window.scrollY, behavior: 'auto' })
@@ -30,33 +18,22 @@ export const ShopExperience = ({
     document.body.scrollLeft = 0
   }, [])
 
-  const { selectedProduct, setCatMessage, openProduct, backToListing } = useShopExperienceState({
-    products,
-    initialSlug,
-    syncUrl,
-    listingPath,
-    detailPathBase,
-  })
+  const setCatMessage = useCallback((msg: string | null, durationMs = 0) => {
+    if (msg === null) clearCatMessage()
+    else dispatchCatMessage(msg, durationMs)
+  }, [])
 
   return (
     <div className="relative z-10">
-      {!selectedProduct ? (
-        <ShopListingView products={products} onProductClick={openProduct} setCatMessage={setCatMessage} />
-      ) : (
-        <Suspense
-          fallback={
-            <div className="flex min-h-screen items-center justify-center text-sm tracking-wide text-gray-400">
-              Chargement des détails... 🌙
-            </div>
-          }
-        >
-          <ProductDetailPage
-            product={selectedProduct}
-            onBack={backToListing}
-            setCatMessage={setCatMessage}
-          />
-        </Suspense>
-      )}
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center text-sm tracking-wide text-gray-400">
+            Chargement des détails... 🌙
+          </div>
+        }
+      >
+        <ProductDetailPage product={product} onBack={backToShop} setCatMessage={setCatMessage} />
+      </Suspense>
     </div>
   )
 }

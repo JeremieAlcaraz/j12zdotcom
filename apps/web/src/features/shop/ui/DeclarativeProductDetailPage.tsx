@@ -1689,7 +1689,7 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
             </div>
             <div className="formation-editorial-calbox">
               {section.content.calLink ? (
-                <CalScriptBooker calLink={section.content.calLink} namespace={section.content.calNamespace} minHeight={section.content.embedMinHeight} fallbackHref={section.content.ctaFallback?.action === 'url' ? section.content.ctaFallback.href : undefined} />
+                <CalScriptBooker calLink={section.content.calLink} namespace={section.content.calNamespace} minHeight={section.content.embedMinHeight} />
               ) : embedSrc ? (
                 <iframe
                   src={embedSrc}
@@ -2097,7 +2097,6 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
                   calLink={section.content.calLink!}
                   namespace={section.content.calNamespace}
                   minHeight={section.content.embedMinHeight}
-                  fallbackHref={section.content.ctaFallback?.action === 'url' ? section.content.ctaFallback.href : undefined}
                 />
               ) : embedSrc ? (
                 <iframe

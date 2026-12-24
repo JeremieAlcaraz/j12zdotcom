@@ -135,6 +135,10 @@ Référence : `formation-communication-ia`.
 
 Utiliser ce pattern quand la page décrit un service vivant, co-animé ou sur projet, plutôt qu’un produit standard. L’objectif est de rester **déclaratif** sans créer de route Astro dédiée.
 
+### Page /shop
+
+`/shop` est composée à la main dans `shopLanding.ts` (noms et prix viennent des offres). Une nouvelle offre publiée doit y être ajoutée : `shopOffers.test.mjs` échoue sinon.
+
 ### Frontmatter SEO et listing
 
 Le frontmatter garde un `title` court pour les cartes et l’UI, puis peut fournir des métadonnées de partage plus explicites :

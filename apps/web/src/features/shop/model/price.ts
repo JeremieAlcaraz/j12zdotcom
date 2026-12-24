@@ -6,11 +6,16 @@ const formatAmount = (value: number): string => {
   return decimals ? `${grouped},${decimals}` : grouped
 }
 
-export const formatOfferPrice = (value: number, currency: string, priceType?: PriceType): string => {
+export const formatOfferPrice = (
+  value: number,
+  currency: string,
+  priceType?: PriceType,
+  fromLabel = 'À partir de'
+): string => {
   if (priceType === 'quote') return 'Sur devis'
   if (value === 0) return 'Gratuit'
   const amount = `${formatAmount(value)}\u00a0${currency}`
-  return priceType === 'from' ? `À partir de ${amount}` : amount
+  return priceType === 'from' ? `${fromLabel} ${amount}` : amount
 }
 
 /** Seuls les produits à prix public passent par le checkout Stripe du site. */

@@ -49,7 +49,7 @@ const offerSchema = JSON.stringify(buildShopOfferSchema(current)).replace(/</g, 
   <script is:inline type="application/ld+json" set:html={offerSchema} />
   <section class="shop-pastel-page">
     <AppShell>
-      <ShopExperience client:load products={products} initialSlug={slug} />
+      <ShopExperience client:load product={current} />
       <CuratorCatIsland client:idle={{ timeout: 2000 }} />
     </AppShell>
   </section>

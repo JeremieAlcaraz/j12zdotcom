@@ -26,5 +26,3 @@ export type ShopProduct = {
   featured: boolean
   benefits: string[]
 }
-
-export type ShopExperienceView = 'listing' | 'detail'

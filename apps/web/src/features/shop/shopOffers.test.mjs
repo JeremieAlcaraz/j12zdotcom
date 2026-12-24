@@ -4,12 +4,12 @@ import { join } from 'node:path'
 import matter from 'gray-matter'
 import { OFFER_TYPES, PRICE_TYPES } from '../../content/model.ts'
 import { getProductPageConfig } from './content/productPageConfig.ts'
-import { NOTION_OFFERS } from './content/notionOffers.ts'
+import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
+import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
 import { buildShopOfferSchema } from './lib/offerSchema.ts'
 import { listOfferSitemapUrls } from './lib/offerSitemapUrls.ts'
 import { formatOfferPrice, isPurchasableOnline } from './model/price.ts'
 import { applyOfferPriceOverrides } from './model/runtimePrice.ts'
-import { getShopEntryId, groupProductsByEntry } from './model/shopEntries.ts'
 
 const webRoot = join(import.meta.dir, '../../..')
 const offersDir = join(webRoot, 'src/content/generated/j12z-content/prod/offers')
@@ -52,17 +52,48 @@ describe('shop prices', () => {
   })
 })
 
-describe('shop listing', () => {
-  it('shows every published offer exactly once', () => {
-    const products = slugs.map((slug) => ({ slug, offerType: readOffer(slug).offerType }))
-    const listed = groupProductsByEntry(products).flatMap((group) => group.products.map((product) => product.slug))
-    expect(listed.sort()).toEqual([...slugs].sort())
-    for (const offerType of OFFER_TYPES) expect(getShopEntryId({ offerType })).toBeTruthy()
+describe('shop landing', () => {
+  const products = slugs.map((slug) => {
+    const { title, price, priceType, currency } = readOffer(slug)
+    return { slug, title, priceValue: price, priceType, currency }
+  })
+  const landing = buildShopLanding(products)
+
+  it('links every published offer', () => {
+    const linked = new Set([
+      ...landing.learnRows.map((row) => row.href),
+      ...landing.needs.map((need) => need.href),
+      landing.integration.href,
+      landing.ticket.href,
+    ])
+    expect([...linked].sort()).toEqual(slugs.map((slug) => `/shop/${slug}`).sort())
   })
 
-  it('compares existing offers at the validated prices', () => {
-    for (const offer of NOTION_OFFERS) expect(slugs).toContain(offer.slug)
-    expect(NOTION_OFFERS.map((offer) => offer.price)).toEqual(['100 €', '420 €', 'À partir de 1 000 €', 'Sur devis'])
+  it('shows the validated prices', () => {
+    expect(landing.learnRows.map((row) => plain(row.price))).toEqual(['100 €', '420 €', 'dès 1 000 €', 'dès 3 000 €'])
+    expect(plain(landing.learnTeaser)).toBe('Dès 100 €')
+    expect(landing.integration.price).toBe('Sur devis')
+    expect(plain(landing.ticket.price)).toBe('25 €')
+    expect(landing.needs).toHaveLength(5)
+  })
+
+  it('drops an unpublished offer instead of linking to a redirect', () => {
+    const partial = buildShopLanding(products.filter((product) => product.slug !== 'integration-notion'))
+    expect(partial.integration).toBeNull()
+    expect(partial.needs.map((need) => need.id)).not.toContain('deleguer')
+  })
+
+  it('quotes the testimonials verbatim and marks the cuts', () => {
+    const source = formationNotionConfig.sections.find((section) => section.type === 'testimonials').content.items
+    const quotes = getLandingTestimonials()
+    expect(quotes).toHaveLength(3)
+    for (const { author, quote } of quotes) {
+      const full = source.find((item) => item.author === author).quote
+      const excerpt = quote.replace(/^\[…\]\u00a0|\u00a0\[…\]$/g, '')
+      expect(full).toContain(excerpt)
+      expect(quote.startsWith('[…]')).toBe(!full.startsWith(excerpt))
+      expect(quote.endsWith('[…]')).toBe(!full.endsWith(excerpt))
+    }
   })
 })
 
