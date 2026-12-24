@@ -535,7 +535,7 @@ const editorialStyles = `
   line-height: 1.08;
 }
 
-.formation-editorial-page--formation-communication-ia-v1 .formation-editorial-hero h1 {
+:is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-hero h1 {
   max-width: 40rem;
   margin-right: auto;
   margin-left: auto;
@@ -641,7 +641,7 @@ const editorialStyles = `
   font-size: 1.125rem;
 }
 
-.formation-editorial-page--formation-notion-v2 .formation-editorial-cta--secondary {
+:is(.formation-editorial-page--formation-notion-v2, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-cta--secondary {
   border-color: color-mix(in srgb, var(--ds-primary) 44%, var(--fe-border));
   background: color-mix(in srgb, var(--fe-surface) 86%, var(--ds-primary) 14%);
   color: color-mix(in srgb, var(--fe-text) 90%, var(--ds-primary));
@@ -649,7 +649,7 @@ const editorialStyles = `
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fe-text) 10%, transparent);
 }
 
-.formation-editorial-page--formation-notion-v2 .formation-editorial-cta--secondary:hover {
+:is(.formation-editorial-page--formation-notion-v2, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-cta--secondary:hover {
   border-color: color-mix(in srgb, var(--ds-primary) 60%, var(--fe-border));
   background: color-mix(in srgb, var(--fe-surface) 78%, var(--ds-primary) 22%);
 }
@@ -908,6 +908,8 @@ const editorialStyles = `
   font-size: .95rem;
   line-height: 1.6;
 }
+
+.formation-editorial-pricing__action { margin-top: 1.6rem; }
 
 .formation-editorial-pricing__details {
   display: grid;
@@ -1375,17 +1377,17 @@ const editorialStyles = `
 
 @media (max-width: 767px) {
   .formation-editorial-hero { padding-top: 2.25rem; }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-hero h1 { font-size: clamp(2.1rem, 9vw, 2.85rem); }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-hero h1 { font-size: clamp(2.1rem, 9vw, 2.85rem); }
   .formation-editorial-actions { align-items: stretch; }
   .formation-editorial-cta { width: 100%; }
   .formation-editorial-band, .formation-editorial-testimonial, .formation-editorial-faq { padding: 4.5rem 0; }
   .formation-editorial-statement, .formation-editorial-final { padding: 6rem 0; }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar { gap: 1.5rem; }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar h2 { font-size: clamp(1.85rem, 8vw, 2.35rem); }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar p { line-height: 1.65; }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calbox { border-radius: 1.5rem; }
-  .formation-editorial-page--formation-communication-ia-v1 .cal-script-booker { --cal-booker-height: var(--cal-booker-mobile-height); }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-final { padding-top: 5rem; }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar { gap: 1.5rem; }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar h2 { font-size: clamp(1.85rem, 8vw, 2.35rem); }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar p { line-height: 1.65; }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calbox { border-radius: 1.5rem; }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .cal-script-booker { --cal-booker-height: var(--cal-booker-mobile-height); }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-final { padding-top: 5rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { padding-top: 7.75rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 4.15rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { right: 1.25rem; }
@@ -1501,10 +1503,15 @@ const renderEditorialSection = (section: ProductPageSection, product: ShopProduc
             ) : isPricing ? (
               <div className="formation-editorial-pricing">
                 <div className="formation-editorial-pricing__price">
-                  <span className="formation-editorial-pricing__eyebrow">Budget indicatif</span>
+                  <span className="formation-editorial-pricing__eyebrow">{section.content.priceEyebrow ?? 'Budget indicatif'}</span>
                   <p className="formation-editorial-pricing__amount">{section.content.priceLabel}</p>
                   {section.content.priceSubtext && <p className="formation-editorial-pricing__subtext">{section.content.priceSubtext}</p>}
                   {section.content.note && <p className="formation-editorial-pricing__note">{section.content.note}</p>}
+                  {section.content.ctaInline && (
+                    <div className="formation-editorial-pricing__action">
+                      <EditorialCta cta={section.content.ctaInline} product={product} sections={sections} />
+                    </div>
+                  )}
                 </div>
                 <ul className="formation-editorial-pricing__details">
                   {section.content.items.map(item => (
@@ -2163,9 +2170,9 @@ export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativePro
   const config = getProductPageConfig(product)
   if (!config) return null
 
-  const useFormationRenderer = config.offerType === 'formation'
+  const useEditorialLayout = (config.layout ?? (config.offerType === 'formation' ? 'editorial' : 'standard')) === 'editorial'
 
-  if (useFormationRenderer) {
+  if (useEditorialLayout) {
     return (
       <AuthGateProvider>
         <div className={`formation-editorial-page formation-editorial-page--${config.pageId}`} style={{ cursor: 'auto' }}>

@@ -9,10 +9,10 @@ export const formationNotionConfig: ProductPageConfig = {
       type: 'hero',
       content: {
         eyebrow: 'Formation Notion · Productivité Douce',
-        title: "Moins d'outils. Plus d'espace pour penser.",
+        title: "Formation Notion : moins d'outils, plus d'espace pour penser.",
         subtitle:
           "Construis un espace Notion simple, fiable et vraiment utile. Une méthode accompagnée pour t'organiser sans stress, sans culpabilité et retrouver une charge mentale légère.",
-        microCopy: 'À partir de 1000 € · cadré après un appel diagnostic',
+        microCopy: '7 h · À partir de 1 000 € · cadré après un appel diagnostic',
         ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
         ctaSecondary: { label: 'Voir l’accompagnement', action: 'anchor', target: 'accompaniment_method' },
       },
@@ -187,12 +187,12 @@ export const formationNotionConfig: ProductPageConfig = {
           {
             id: 'quels-sont-tes-tarifs',
             question: 'Quels sont tes tarifs ?',
-            answer: "L’accompagnement commence à partir de 1000 €. Le tarif final dépend du périmètre, du nombre de sessions et du niveau de mise en place souhaité. On le clarifie ensemble après l’appel découverte, avant de commencer.",
+            answer: "L’accompagnement commence à partir de 1 000 €. Le tarif final dépend du périmètre, du nombre de sessions et du niveau de mise en place souhaité. On le clarifie ensemble après l’appel découverte, avant de commencer.",
           },
           {
-            id: 'opco-cpf-financement',
-            question: 'Est-ce que je peux utiliser un financement OPCO ou CPF ?',
-            answer: "Selon ton statut et le format retenu, certains financements peuvent être étudiés, notamment OPCO ou CPF. On en parle pendant l’appel découverte pour vérifier ce qui est possible dans ton cas.",
+            id: 'financement',
+            question: 'Est-ce que ma formation peut être financée ?',
+            answer: "Financement possible selon ton éligibilité, à étudier au cas par cas. On en parle pendant l’appel découverte.",
           },
           {
             id: 'comment-se-deroule-l-accompagnement',

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { ShopProduct, ShopProductType } from '@features/shop/model/types'
+import type { ShopProduct } from '@features/shop/model/types'
 import { clearCatMessage, dispatchCatMessage } from '@features/shop/lib/catBus'
 
 type UseShopExperienceStateParams = {
@@ -18,7 +18,6 @@ export const useShopExperienceState = ({
   detailPathBase = '/shop',
 }: UseShopExperienceStateParams) => {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug)
-  const [shopTab, setShopTab] = useState<ShopProductType>('product')
 
   const runViewTransition = useCallback((update: () => void) => {
     if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -60,11 +59,6 @@ export const useShopExperienceState = ({
   const selectedProduct = useMemo(
     () => (selectedSlug ? products.find((product) => product.slug === selectedSlug) ?? null : null),
     [products, selectedSlug]
-  )
-
-  const filteredProducts = useMemo(
-    () => products.filter((p) => p.type === shopTab),
-    [products, shopTab]
   )
 
   const isKnownSlug = useCallback(
@@ -142,7 +136,7 @@ export const useShopExperienceState = ({
           document.documentElement.scrollTop = 0
           document.body.scrollTop = 0
         }
-        dispatchCatMessage('Ohhh, tres joli choix ✨', 2000)
+        dispatchCatMessage('Ohhh, très joli choix ✨', 2000)
       })
     },
     [detailPathBase, pushUrl, runViewTransition]
@@ -152,15 +146,12 @@ export const useShopExperienceState = ({
     runViewTransition(() => {
       setSelectedSlug(null)
       pushUrl(listingPath)
-      dispatchCatMessage('On revient a la collection, tout doux 🌷', 2000)
+      dispatchCatMessage('On revient à la collection, tout doux 🌷', 2000)
     })
   }, [listingPath, pushUrl, runViewTransition])
 
   return {
     selectedProduct,
-    filteredProducts,
-    shopTab,
-    setShopTab,
     setCatMessage,
     openProduct,
     backToListing,

@@ -333,7 +333,7 @@ function normalizeRecord(
     lifecycleStatus = inferOfferLifecycleStatus({ lifecycleStatus: data.lifecycleStatus, editorialStatus: offerEditorialStatus })
     excerpt = data.excerpt ?? data.summary ?? (data.description ? toExcerpt(data.description) : undefined)
     image = data.cover
-    if (typeof data.price === 'number' && Number.isFinite(data.price)) {
+    if (data.priceType !== 'quote' && typeof data.price === 'number' && Number.isFinite(data.price)) {
       // Legacy `price` est saisi en unité monétaire (ex: EUR), on le normalise en cents.
       offerPriceCents = Math.max(0, Math.round(data.price * 100))
     }

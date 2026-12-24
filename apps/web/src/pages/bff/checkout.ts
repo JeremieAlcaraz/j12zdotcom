@@ -11,8 +11,10 @@
 export const prerender = false
 
 import type { APIRoute } from "astro"
+import { getEntry } from "astro:content"
 import { createClient, createRepositories } from "@jeremie/db"
 import { stripe } from "@features/shop/lib/stripe"
+import { isPurchasableOnline } from "@features/shop/model/price"
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -20,6 +22,16 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (!slug) {
       return new Response(JSON.stringify({ error: "Missing product slug" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      })
+    }
+
+    // Le read model DB ne distingue pas les services : le contenu fait foi.
+    // Une offre de service ou sur devis ne doit jamais ouvrir de session Stripe.
+    const entry = await getEntry("offers", slug)
+    if (entry && !isPurchasableOnline(entry.data)) {
+      return new Response(JSON.stringify({ error: "This offer is not sold via Stripe checkout" }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       })

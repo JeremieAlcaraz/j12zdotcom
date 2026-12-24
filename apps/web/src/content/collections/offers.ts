@@ -1,7 +1,7 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
 import { j12zContentCollectionBase } from '../j12z-content-mirror'
-import { THEMES, OFFER_TYPES, EDITORIAL_STATUSES, OFFER_LIFECYCLE_STATUSES } from '../model'
+import { THEMES, OFFER_TYPES, PRICE_TYPES, EDITORIAL_STATUSES, OFFER_LIFECYCLE_STATUSES } from '../model'
 
 export const offerCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: j12zContentCollectionBase('offers') }),
@@ -22,7 +22,7 @@ export const offerCollection = defineCollection({
     type: z.enum(['product', 'service']),
     // Prix et média — inchangés
     price: z.number().nonnegative().default(0),
-    priceType: z.enum(['from']).optional(),
+    priceType: z.enum(PRICE_TYPES).optional(),
     currency: z.string().default('€'),
     isNew: z.boolean().default(false),
     featured: z.boolean().default(false),

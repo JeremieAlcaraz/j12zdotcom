@@ -30,7 +30,7 @@ export const ShopExperience = ({
     document.body.scrollLeft = 0
   }, [])
 
-  const { selectedProduct, filteredProducts, shopTab, setShopTab, setCatMessage, openProduct, backToListing } = useShopExperienceState({
+  const { selectedProduct, setCatMessage, openProduct, backToListing } = useShopExperienceState({
     products,
     initialSlug,
     syncUrl,
@@ -41,12 +41,12 @@ export const ShopExperience = ({
   return (
     <div className="relative z-10">
       {!selectedProduct ? (
-        <ShopListingView products={filteredProducts} allProducts={products} shopTab={shopTab} onShopTabChange={setShopTab} onProductClick={openProduct} setCatMessage={setCatMessage} />
+        <ShopListingView products={products} onProductClick={openProduct} setCatMessage={setCatMessage} />
       ) : (
         <Suspense
           fallback={
             <div className="flex min-h-screen items-center justify-center text-sm tracking-wide text-gray-400">
-              Chargement des details... 🌙
+              Chargement des détails... 🌙
             </div>
           }
         >

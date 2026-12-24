@@ -1,10 +1,12 @@
 import { z } from 'zod'
 import type { ShopProduct } from '@features/shop/model/types'
 import { coachingNumeriqueConfig } from './pages/coaching-numerique.page'
+import { coachingNotionConfig } from './pages/coaching-notion.page'
 import { formationAutomationDouceConfig } from './pages/formation-automatisation-douce.page'
 import { formationClarteNumeriqueConfig } from './pages/formation-clarte-numerique.page'
 import { formationCommunicationIaConfig } from './pages/formation-communication-ia.page'
 import { formationNotionConfig } from './pages/formation-notion.page'
+import { integrationNotionConfig } from './pages/integration-notion.page'
 import { ticketVioletConfig } from './pages/ticket-violet.page'
 
 const ctaSchema = z.object({
@@ -47,7 +49,9 @@ const bulletListSectionSchema = z.object({
     display: z.enum(['list', 'checklist', 'pricing']).default('list'),
     priceLabel: z.string().min(1).optional(),
     priceSubtext: z.string().min(1).optional(),
+    priceEyebrow: z.string().min(1).optional(),
     note: z.string().min(1).optional(),
+    ctaInline: ctaSchema.optional(),
   }),
 })
 
@@ -212,7 +216,9 @@ const testimonialsSectionSchema = z
 export const productPageConfigSchema = z
   .object({
     pageId: z.string().min(1),
-    offerType: z.enum(['formation', 'coaching', 'ticket']),
+    offerType: z.enum(['formation', 'coaching', 'integration', 'ticket']),
+    // Rendu de la page, indépendant de l'offre. Par défaut : éditorial pour les formations, standard sinon.
+    layout: z.enum(['editorial', 'standard']).optional(),
     sections: z
       .array(
         z.discriminatedUnion('type', [
@@ -284,6 +290,8 @@ const pageConfigRegistry: Record<string, ParsedProductPageConfig> = {
   'formation-clarte-numerique': productPageConfigSchema.parse(formationClarteNumeriqueConfig),
   'formation-communication-ia': productPageConfigSchema.parse(formationCommunicationIaConfig),
   'formation-notion': productPageConfigSchema.parse(formationNotionConfig),
+  'integration-notion': productPageConfigSchema.parse(integrationNotionConfig),
+  'coaching-notion': productPageConfigSchema.parse(coachingNotionConfig),
   'coaching-numerique': productPageConfigSchema.parse(coachingNumeriqueConfig),
   'ticket-violet': productPageConfigSchema.parse(ticketVioletConfig),
 }

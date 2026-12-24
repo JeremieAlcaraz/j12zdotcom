@@ -6,53 +6,56 @@
  */
 
 import type { CollectionEntry } from 'astro:content'
+import { formatOfferPrice } from './price'
 import type { ShopProduct } from './types'
 
 const DEFAULT_BENEFITS = [
-  'Eleve instantanement ton environnement avec douceur',
-  'Concu avec une attention artisanale aux details',
-  'Materiaux durables et respectueux de ton rythme',
-  'Pense pour un impact positif qui dure',
+  'Élève instantanément ton environnement avec douceur',
+  'Conçu avec une attention artisanale aux détails',
+  'Matériaux durables et respectueux de ton rythme',
+  'Pensé pour un impact positif qui dure',
 ] as const
 
 const PRODUCT_SUBTITLE_BY_TYPE: Record<string, string> = {
   'templates-notion': 'Template premium tout doux',
   musiques: 'Ambiance sonore immersive',
   prompts: 'Pack de prompts choisis avec soin',
-  divers: 'Boite a outils digitale',
+  divers: 'Boîte à outils digitale',
+  ticket: 'Ta place pour un événement en ligne',
 }
 
 const SERVICE_SUBTITLE_BY_TYPE: Record<string, string> = {
   formation: 'Formation pratique et bienveillante',
   coaching: 'Accompagnement 1:1 en douceur',
   ateliers: 'Atelier pratique',
+  integration: 'Ton espace Notion installé et relié à tes outils',
 }
 
 const BENEFITS_BY_CATEGORY: Record<string, readonly string[]> = {
   notion: [
     'Une structure claire pour ton quotidien',
     'Des vues actionnables sans surcharge mentale',
-    'Des decisions plus simples avec des infos lisibles',
+    'Des décisions plus simples avec des infos lisibles',
   ],
   automatisation: [
-    'Moins de taches repetitives, plus de temps de focus',
-    'Des routines fiables qui reduisent les frictions',
+    'Moins de tâches répétitives, plus de temps de focus',
+    'Des routines fiables qui réduisent les frictions',
     'Une base qui grandit avec ton workflow',
   ],
   ai: [
-    'Une ideation plus rapide avec de meilleurs prompts',
-    'Des resultats plus nets avec moins d essais',
-    'Une IA utilisee avec confiance au quotidien',
+    'Une idéation plus rapide avec de meilleurs prompts',
+    'Des résultats plus nets avec moins d’essais',
+    'Une IA utilisée avec confiance au quotidien',
   ],
   sante: [
-    'Des signaux sante plus faciles a suivre',
-    'Des habitudes plus fluides et moins chargees',
+    'Des signaux santé plus faciles à suivre',
+    'Des habitudes plus fluides et moins chargées',
     'Un rythme plus calme pour rester constant',
   ],
   'prendre-soin': [
     'Soutient un rythme plus calme et durable',
-    'Reduit la fatigue numerique et le bruit',
-    'Construit des routines plus legeres',
+    'Réduit la fatigue numérique et le bruit',
+    'Construit des routines plus légères',
   ],
 }
 
@@ -80,12 +83,6 @@ const getSubtitle = (d: CollectionEntry<'offers'>['data']): string => {
   return d.type === 'service' ? 'Service choisi avec soin' : 'Produit choisi avec soin'
 }
 
-const formatPrice = (price: number, currency: string, priceType?: 'from' | null): string => {
-  if (price === 0) return 'Gratuit'
-  if (priceType === 'from') return `A partir de ${price} ${currency}`
-  return `${price} ${currency}`
-}
-
 export function mapAstroOfferToShopProduct(entry: CollectionEntry<'offers'>): ShopProduct {
   const d = entry.data
   const categories = [...d.themes]
@@ -101,8 +98,9 @@ export function mapAstroOfferToShopProduct(entry: CollectionEntry<'offers'>): Sh
     seoImage: d.seoImage,
     subtitle: d.subtitle ?? getSubtitle(d),
     description: d.excerpt ?? d.description ?? '',
-    price: formatPrice(d.price ?? 0, d.currency ?? '€', d.priceType as 'from' | null),
+    price: formatOfferPrice(d.price ?? 0, d.currency ?? '€', d.priceType),
     priceValue: d.price ?? 0,
+    priceType: d.priceType,
     currency: d.currency ?? '€',
     categories,
     cover: d.cover || pickStockCover(entry.id),

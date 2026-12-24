@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import type { ShopProduct } from '@features/shop/model/types'
 import { Eye } from 'lucide-react'
 
@@ -12,7 +13,9 @@ function getImageAspectRatio(product: ShopProduct): string {
 
 function getCategoryLabel(product: ShopProduct): string {
   const { type, categories, subtitle, offerType } = product
+  if (offerType === 'ticket') return 'Ticket'
   if (type === 'service') {
+    if (offerType === 'integration') return 'Intégration'
     if (offerType === 'formation' || subtitle.toLowerCase().includes('formation')) return 'Formation'
     if (offerType === 'coaching' || subtitle.includes('Accompagnement')) return 'Coaching 1:1'
     if (offerType === 'ateliers' || subtitle.includes('Atelier')) return 'Atelier'
@@ -41,6 +44,12 @@ function getTags(product: ShopProduct): string[] {
 
   if (offerType === 'formation' || subtitle.toLowerCase().includes('formation')) {
     tags = ['Formation', 'Pratique', 'Sur-mesure', 'Accompagnement']
+  } else if (offerType === 'integration') {
+    tags = ['Notion', 'n8n', 'Clé en main']
+  } else if (offerType === 'coaching') {
+    tags = ['Coaching', '1:1', 'Notion']
+  } else if (offerType === 'ticket') {
+    tags = ['Événement', 'En ligne']
   } else if (subtitle.includes('Template') || subtitle.includes('Notion')) {
     tags = ['Notion', 'Template', 'Productivité', 'Organisation']
   } else if (subtitle.includes('prompts') || subtitle.includes('Prompts')) {
@@ -72,6 +81,16 @@ export type ProductCardProps = {
   onClick: (product: ShopProduct) => void
   onHoverStart: (product: ShopProduct) => void
   onHoverEnd: () => void
+}
+
+// Un vrai lien : explorable, ouvrable dans un nouvel onglet. Le clic simple reste une navigation SPA
+// (il remonte jusqu'à la carte).
+const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    event.stopPropagation()
+    return
+  }
+  event.preventDefault()
 }
 
 export const ProductCard = ({
@@ -107,7 +126,7 @@ export const ProductCard = ({
         />
       </div>
       <p className="shop-new-card__category">{categoryLabel}</p>
-      <h2 className="shop-new-card__heading">{product.title}</h2>
+      <h3 className="shop-new-card__heading">{product.title}</h3>
       <p className="shop-new-card__price">{product.price}</p>
       <p className="shop-new-card__description">{product.subtitle}</p>
       <ul className="shop-new-card__tag-list">
@@ -119,9 +138,9 @@ export const ProductCard = ({
       </ul>
       <div className="shop-new-card__button-wrap">
         <a
-          href={product.ctaUrl ?? `/shop/${product.slug}`}
+          href={`/shop/${product.slug}`}
           className="shop-new-card__button"
-          onClick={(e) => e.preventDefault()}
+          onClick={handleLinkClick}
         >
           <Eye size={16} aria-hidden="true" />
           {product.ctaLabel ?? (product.type === 'service' ? 'Voir le service' : 'Voir le produit')}

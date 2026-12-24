@@ -49,7 +49,8 @@ import type { ProductPageConfig } from '../productPageConfig'
 
 export const monProduitConfig: ProductPageConfig = {
   pageId: 'mon-produit-v1',
-  offerType: 'formation', // ou 'coaching' | 'ticket'
+  offerType: 'formation', // ou 'coaching' | 'integration' | 'ticket'
+  layout: 'editorial', // optionnel : 'editorial' (défaut des formations) | 'standard'
   sections: [
     {
       id: 'hero_main',
@@ -235,6 +236,10 @@ Pour une offre sur devis ou avec un prix de départ :
   },
 }
 ```
+
+Champs optionnels du bloc : `priceEyebrow` (remplace « Budget indicatif ») et `ctaInline` (bouton sous le prix).
+
+Offre sans prix public : `priceType: quote` dans le frontmatter. Elle affiche « Sur devis » et le checkout la refuse.
 
 Règle éditoriale : rester prudent. Éviter les promesses de financement garanties ; préférer “peut être étudié”, “au cas par cas”, “selon votre situation / éligibilité”.
 

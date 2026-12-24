@@ -9,6 +9,7 @@ import { getCollection } from 'astro:content'
 import { mapAstroOffersToShopProducts } from '@features/shop/model/astro.mapper'
 import { applyOfferPriceOverrides, loadActiveOfferPriceOverrides } from '@features/shop/model/runtimePrice'
 import { isPublicContent } from '@/content/visibility'
+import { buildShopOfferSchema } from '@features/shop/lib/offerSchema'
 
 const { slug } = Astro.params
 
@@ -33,6 +34,8 @@ const current = products.find((p) => p.slug === slug)
 if (!current) {
   return Astro.redirect('/shop', 302)
 }
+
+const offerSchema = JSON.stringify(buildShopOfferSchema(current)).replace(/</g, '\\u003c')
 ---
 
 <BaseLayout
@@ -43,6 +46,7 @@ if (!current) {
   contentType="article"
   contentWidth="full"
 >
+  <script is:inline type="application/ld+json" set:html={offerSchema} />
   <section class="shop-pastel-page">
     <AppShell>
       <ShopExperience client:load products={products} initialSlug={slug} />
