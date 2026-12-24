@@ -10,7 +10,21 @@
   font-display: swap;
 }
 
+/* Zain (OFL), la police de la charte : grands titres seulement. */
+@font-face {
+  font-family: 'Zain';
+  src: url('/fonts/zain-black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 .shop-landing {
+  --gap: 24px;
+  --gutter: 16px;
+  --radius: 44px;
+  --radius-inner: calc(var(--radius) - var(--gutter));
+  --pad: clamp(26px, 4.4vw, 64px);
   position: relative;
   z-index: 1;
   padding-bottom: 40px;
@@ -27,10 +41,10 @@
 .shop-landing :is(h1, h2, h3),
 .shop-landing__door-title {
   color: inherit;
-  font-family: inherit;
+  font-family: 'Zain', 'Nunito Variable', var(--font-family-sans);
   font-weight: 900;
-  line-height: 1.03;
-  letter-spacing: -0.025em;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -80,47 +94,68 @@
 
 .shop-landing__hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
   align-items: end;
 }
 
 .shop-landing__hero-text {
-  padding-block: 36px 56px;
+  grid-column: span 2;
+  padding-block: 56px 64px;
 }
 
 .shop-landing h1 {
-  font-size: clamp(42px, 5.6vw, 80px);
+  max-width: 5.6em;
+  font-size: clamp(54px, 7.2vw, 104px);
 }
 
 .shop-landing__hero-text p {
   max-width: 38ch;
+  text-wrap: pretty;
   margin-top: 18px;
   font-size: 20px;
   font-weight: 600;
 }
 
 .shop-landing__mascot {
+  /* Dessin de 498 x 437 : le buste occupe x 135-437 et finit à y 396.
+     On centre le buste sur la carte et on glisse la coupe du bas derrière elle. */
+  --w: min(33vw, 440px);
   position: relative;
-  padding-top: 16px;
+  width: var(--w);
+  margin: 60px 0 calc(var(--w) * -0.083);
+  left: calc(50% - var(--w) * 0.574);
 }
 
 .shop-landing__mascot img {
-  width: min(88%, 440px);
+  width: 100%;
   height: auto;
-  margin: 0 auto -8px;
 }
 
 .shop-landing__bubble {
+  /* Au-dessus de l'étoile de gauche (y 100), à gauche de l'oreille (x 125) */
   position: absolute;
-  top: 0;
-  left: 0;
-  max-width: 210px;
+  right: 79%;
+  bottom: calc(var(--w) * 0.7 + 22px);
+  width: max-content;
+  max-width: 172px;
   padding: 14px 20px;
-  border-radius: 26px 26px 6px;
+  border-radius: 24px;
   background: var(--shop-landing-paper);
-  font: 400 19px/1.25 var(--font-family-illustration);
+  font: 400 20px/1.25 var(--font-family-illustration);
   transform: rotate(-4deg);
+}
+
+/* Pointe de la bulle, vers la bouche */
+.shop-landing__bubble::after {
+  position: absolute;
+  right: 14px;
+  bottom: -17px;
+  width: 26px;
+  height: 20px;
+  background: inherit;
+  clip-path: polygon(0 0, 78% 0, 100% 100%);
+  content: '';
 }
 
 /* Trois entrées, à cheval sur le hero */
@@ -131,7 +166,7 @@
 .shop-landing__doors ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: var(--gap);
   padding-inline: max(4vw, 20px);
   margin-inline: auto;
 }
@@ -141,8 +176,8 @@
   display: flex;
   height: 100%;
   flex-direction: column;
-  padding: 14px 14px 26px;
-  border-radius: 40px;
+  padding: var(--gutter) var(--gutter) 26px;
+  border-radius: var(--radius);
   background: var(--tone);
   transition: transform 0.3s;
 }
@@ -154,7 +189,7 @@
 .shop-landing__door-image {
   height: 270px;
   overflow: hidden;
-  border-radius: 28px;
+  border-radius: var(--radius-inner);
   background: var(--shop-landing-hero);
 }
 
@@ -165,17 +200,17 @@
 }
 
 .shop-landing__door-image .shop-landing__contain {
-  padding-top: 14px;
+  padding: 20px;
   object-fit: contain;
 }
 
 .shop-landing__door-title {
-  margin: 22px 14px 4px;
-  font-size: clamp(28px, 2.8vw, 40px);
+  margin: 22px 12px 6px;
+  font-size: clamp(34px, 3.6vw, 52px);
 }
 
 .shop-landing__door-price {
-  margin-inline: 14px;
+  margin-inline: 12px;
   font-weight: 700;
 }
 
@@ -184,9 +219,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 600px;
-  margin-top: 28px;
+  margin-top: var(--gap);
   overflow: hidden;
-  border-radius: 48px;
+  border-radius: var(--radius);
   background: var(--tone);
   scroll-margin-top: 100px;
 }
@@ -197,22 +232,23 @@
   gap: 18px;
   align-items: start;
   justify-content: center;
-  padding: clamp(26px, 4.4vw, 64px);
+  padding: var(--pad);
 }
 
 .shop-landing h2 {
-  font-size: clamp(34px, 3.7vw, 54px);
+  font-size: clamp(42px, 4.9vw, 70px);
 }
 
 .shop-landing__panel-text > p:not(.shop-landing__tag) {
   max-width: 42ch;
+  text-wrap: balance;
   font-size: 18px;
   font-weight: 600;
 }
 
 .shop-landing__list {
   width: 100%;
-  border-radius: 28px;
+  border-radius: var(--radius-inner);
   background: var(--shop-landing-paper);
 }
 
@@ -272,20 +308,22 @@
 
 .shop-landing__photo {
   position: absolute;
-  inset: 20px;
-  width: calc(100% - 40px);
-  height: calc(100% - 40px);
-  border-radius: 32px;
+  inset: var(--gutter);
+  width: calc(100% - 2 * var(--gutter));
+  height: calc(100% - 2 * var(--gutter));
+  border-radius: var(--radius-inner);
   object-fit: cover;
 }
 
 .shop-landing__sticker {
+  /* Autocollant : déborde du bord gauche de la photo d'un petit tiers */
   position: absolute;
-  right: 28px;
-  bottom: 20px;
-  width: 42%;
-  max-width: 230px;
+  bottom: 40px;
+  left: calc(var(--pad) * -0.7);
+  width: 200px;
   height: auto;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+  transform: rotate(-5deg);
 }
 
 .shop-landing__panel--cutout {
@@ -294,54 +332,57 @@
 
 .shop-landing__panel--cutout .shop-landing__picture {
   display: grid;
-  place-items: end center;
-  padding: 20px 20px 0;
+  place-items: center;
+  padding: 40px 40px 40px 0;
 }
 
 .shop-landing__panel--cutout .shop-landing__picture img {
-  width: min(92%, 500px);
+  width: min(100%, 440px);
   height: auto;
 }
 
 /* Témoignages */
 .shop-landing__reviews {
-  margin-top: 28px;
-  padding: clamp(26px, 4.4vw, 64px);
-  border-radius: 48px;
+  margin-top: var(--gap);
+  padding: var(--pad);
+  border-radius: var(--radius);
   background: var(--tone);
 }
 
 .shop-landing__reviews-head {
   display: flex;
   gap: 20px;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
-  margin-bottom: 28px;
 }
 
 .shop-landing__reviews h2 {
-  font-size: clamp(32px, 4vw, 56px);
+  margin-bottom: 28px;
 }
 
 .shop-landing__reviews-head img {
-  width: 130px;
+  /* Buste coupé à y 392 sur 444 : posé derrière le bord de la carte */
+  --w: 170px;
+  flex: none;
+  width: var(--w);
   height: auto;
-  margin-block: -30px -20px;
+  margin: calc(var(--pad) * -0.5) 24px calc(var(--w) * -0.114) 0;
 }
 
 .shop-landing__quotes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: var(--gap);
 }
 
 .shop-landing__quotes figure {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 18px;
   margin: 0;
   padding: 24px;
-  border-radius: 28px;
+  border-radius: var(--radius-inner);
   background: var(--shop-landing-paper);
 }
 
@@ -349,6 +390,7 @@
   font-size: 19px;
   font-weight: 700;
   line-height: 1.42;
+  text-wrap: pretty;
 }
 
 .shop-landing__quotes figcaption {
@@ -373,11 +415,12 @@
 
 /* Allô */
 .shop-landing__panel--call .shop-landing__picture {
-  padding-top: 36px;
+  place-items: end center;
+  padding: 36px var(--pad) 0 0;
 }
 
 .shop-landing__panel--call .shop-landing__picture img {
-  width: min(78%, 400px);
+  width: min(100%, 500px);
 }
 
 .shop-landing__panel--call astro-island {
@@ -417,13 +460,13 @@
   position: relative;
   width: 100%;
   padding: 20px 24px;
-  border-radius: 28px;
+  border-radius: var(--radius-inner);
   background: var(--shop-landing-paper);
 }
 
 .shop-landing__answer h3 {
-  margin-bottom: 4px;
-  font-size: 28px;
+  margin-bottom: 2px;
+  font-size: 36px;
 }
 
 .shop-landing__answer h3 a {
@@ -443,24 +486,33 @@
 }
 
 @media (max-width: 800px) {
+  .shop-landing {
+    --gap: 16px;
+    --gutter: 12px;
+    --radius: 34px;
+  }
+
   .shop-landing__hero-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: 1fr 1fr;
   }
 
   .shop-landing__hero-text {
-    padding-block: 16px 8px;
+    grid-column: auto;
+    padding-block: 32px;
   }
 
-  .shop-landing__mascot img {
-    width: 230px;
+  .shop-landing__hero-text p {
+    font-size: 18px;
+  }
+
+  .shop-landing__mascot {
+    --w: min(46vw, 340px);
+    margin-top: 72px;
   }
 
   .shop-landing__bubble {
-    top: 8px;
-    left: max(0px, 50% - 240px);
     max-width: 150px;
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .shop-landing__doors {
@@ -469,70 +521,70 @@
 
   .shop-landing__doors ul {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
 
   .shop-landing__door {
     display: grid;
     grid-template-columns: 112px 1fr;
-    column-gap: 4px;
     align-content: center;
-    padding: 10px;
-    border-radius: 30px;
+    padding: var(--gutter);
   }
 
   .shop-landing__door-image {
     height: 100px;
     grid-row: span 2;
-    border-radius: 22px;
+  }
+
+  .shop-landing__door-image .shop-landing__contain {
+    padding: 8px;
   }
 
   .shop-landing__door-title {
     align-self: end;
-    margin: 0 10px;
-    font-size: 26px;
+    margin: 0 14px;
+    font-size: 34px;
   }
 
   .shop-landing__door-price {
-    margin: 2px 10px;
-    font-size: 15px;
+    margin: 4px 14px;
+    font-size: 16px;
   }
 
   .shop-landing__panel {
     grid-template-columns: 1fr;
     min-height: 0;
-    margin-top: 16px;
-    border-radius: 36px;
   }
 
   .shop-landing__picture {
     order: -1;
-    height: 270px;
+    height: clamp(290px, 50vw, 400px);
   }
 
   .shop-landing__photo {
-    inset: 14px;
-    width: calc(100% - 28px);
-    height: calc(100% - 14px);
-    border-radius: 26px;
+    height: calc(100% - var(--gutter));
   }
 
   .shop-landing__sticker {
-    right: 22px;
-    bottom: 0;
-    width: 120px;
+    bottom: 14px;
+    left: calc(var(--gutter) + 14px);
+    width: 116px;
   }
 
   .shop-landing .shop-landing__list {
     padding: 4px 18px;
   }
 
+  .shop-landing__list b {
+    font-size: 18px;
+  }
+
   .shop-landing__panel--cutout .shop-landing__picture {
     height: auto;
+    padding: 28px 28px 0;
   }
 
   .shop-landing__panel--cutout .shop-landing__picture img {
-    width: 240px;
+    width: min(100%, 300px);
   }
 
   .shop-landing__panel--call .shop-landing__picture {
@@ -540,17 +592,43 @@
     padding-top: 0;
   }
 
-  .shop-landing__reviews {
-    margin-top: 16px;
-    border-radius: 36px;
+  .shop-landing__reviews h2 {
+    margin-bottom: 20px;
   }
 
   .shop-landing__reviews-head img {
-    width: 92px;
+    --w: 118px;
+    margin-right: 6px;
   }
 
   .shop-landing__quotes {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Téléphone : le chat passe sous le texte, la bulle à sa gauche */
+@media (max-width: 599px) {
+  .shop-landing__hero-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .shop-landing__hero-text {
+    padding-block: 28px 0;
+  }
+
+  .shop-landing__mascot {
+    --w: 228px;
+    left: calc(100% - var(--w));
+    margin-top: 12px;
+  }
+
+  .shop-landing__bubble {
+    top: 14px;
+    right: 99%;
+    bottom: auto;
+    max-width: 124px;
+    padding: 12px 14px;
   }
 }
 

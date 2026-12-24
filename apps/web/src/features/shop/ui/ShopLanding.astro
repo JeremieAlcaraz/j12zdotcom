@@ -11,7 +11,7 @@ const testimonials = getLandingTestimonials()
 
 const covers = '/covers/shop/soft-offers'
 const todoux = '/images/reactions/todoux'
-const ticketImage = '/todoux-with-paid-ticket-eyes-stars-no-bg.webp'
+const ticketImage = `${covers}/todoux-ticket-violet.webp`
 ---
 
 <div class="shop-landing">
@@ -22,7 +22,7 @@ const ticketImage = '/todoux-with-paid-ticket-eyes-stars-no-bg.webp'
         <p>Formations, coaching et intégration Notion &amp; IA. Tu apprends, tu délègues ou tu viens essayer.</p>
       </div>
       <div class="shop-landing__mascot">
-        <p class="shop-landing__bubble">Alors, on commence par quoi&nbsp;?</p>
+        <p class="shop-landing__bubble">Alors, on commence par&nbsp;quoi&nbsp;?</p>
         <img
           src={`${todoux}/wow.webp`}
           alt="Todoux, le chat en costume de dinosaure, émerveillé"
@@ -60,7 +60,7 @@ const ticketImage = '/todoux-with-paid-ticket-eyes-stars-no-bg.webp'
         <li>
           <a href="#m-equiper" class="shop-landing__door" data-tone="try">
             <span class="shop-landing__door-image">
-              <img class="shop-landing__contain" src={ticketImage} alt="" width="1254" height="1254" />
+              <img class="shop-landing__contain" src={ticketImage} alt="" width="1000" height="982" />
             </span>
             <span class="shop-landing__door-title">M’équiper</span>
             <span class="shop-landing__door-price">{ticket.price}</span>
@@ -145,7 +145,7 @@ const ticketImage = '/todoux-with-paid-ticket-eyes-stars-no-bg.webp'
           <a class="shop-landing__button" href={ticket.href}>Prendre un ticket</a>
         </div>
         <div class="shop-landing__picture">
-          <img src={ticketImage} alt="Todoux brandit un Ticket Violet" width="1254" height="1254" loading="lazy" />
+          <img src={ticketImage} alt="Todoux brandit un Ticket Violet" width="1000" height="982" loading="lazy" />
         </div>
       </section>
     )}

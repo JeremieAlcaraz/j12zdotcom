@@ -27,20 +27,24 @@
   --shop-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Page /shop : une couleur par entrée, reprise de la carte jusqu'à sa section. */
-  --shop-landing-bg: #fffdf8;
+  /* Charte : Bleu Pastel, Rose Antique et le violet entre les deux */
+  --shop-brand-blue: #84b8c9;
+  --shop-brand-rose: #d0839b;
+  --shop-brand-violet: #a99ad0;
+  --shop-landing-bg: var(--color-base-100);
   --shop-landing-ink: #241c3d;
   --shop-landing-ink-soft: #5b5470;
   --shop-landing-paper: #ffffff;
-  --shop-landing-line: #e9e4f7;
-  --shop-landing-hero: #cdbfff;
-  --shop-landing-learn: #a9e3c4;
-  --shop-landing-delegate: #ff9e7a;
-  --shop-landing-try: #ffd873;
-  --shop-landing-reviews: #ffb3c4;
-  --shop-landing-call: #bfe8d8;
+  --shop-landing-line: #ebe5f3;
+  --shop-landing-hero: #cfc3ee;
+  --shop-landing-learn: var(--shop-brand-blue);
+  --shop-landing-delegate: var(--shop-brand-rose);
+  --shop-landing-try: var(--shop-brand-violet);
+  --shop-landing-reviews: #f4dbe4;
+  --shop-landing-call: var(--shop-brand-blue);
   --shop-landing-action: #241c3d;
   --shop-landing-on-action: #ffffff;
-  --shop-landing-focus: #4b38c9;
+  --shop-landing-focus: #241c3d;
 }
 
 main:has(.shop-pastel-page) {
@@ -83,20 +87,23 @@ body:has(.shop-pastel-page) {
   --shop-shadow-elevated: 0 22px 52px -24px rgba(0, 0, 0, 0.58);
 
   /* Nuit : les mêmes teintes, tamisées, avec un texte crème et des boutons clairs. */
+  --shop-brand-blue: #2b6076;
+  --shop-brand-rose: #86425b;
+  --shop-brand-violet: #5f4e9c;
   --shop-landing-bg: var(--color-base-100);
-  --shop-landing-ink: #fbf5ec;
+  --shop-landing-ink: #fbf5fa;
   --shop-landing-ink-soft: #cfc6dd;
   --shop-landing-paper: #211a35;
   --shop-landing-line: #3b3254;
-  --shop-landing-hero: #45377f;
-  --shop-landing-learn: #245a42;
-  --shop-landing-delegate: #83402a;
-  --shop-landing-try: #7a5212;
-  --shop-landing-reviews: #743349;
-  --shop-landing-call: #21574f;
-  --shop-landing-action: #fbf5ec;
+  --shop-landing-hero: #40346e;
+  --shop-landing-learn: var(--shop-brand-blue);
+  --shop-landing-delegate: var(--shop-brand-rose);
+  --shop-landing-try: var(--shop-brand-violet);
+  --shop-landing-reviews: #4d2f47;
+  --shop-landing-call: var(--shop-brand-blue);
+  --shop-landing-action: #fbf5fa;
   --shop-landing-on-action: #241c3d;
-  --shop-landing-focus: #ffd873;
+  --shop-landing-focus: #fbf5fa;
 }
 
 .shop-pastel-shell {
