@@ -12,8 +12,6 @@ const testimonials = getLandingTestimonials()
 
 const todoux = '/images/reactions/todoux'
 
-const { visible, ...heroImage } = LANDING_HERO_IMAGE
-
 const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LANDING_TILE_IMAGES]) => ({
   ...image,
   style: `left:${place.left}%;top:${place.top}%;width:${place.width}%`,
@@ -30,12 +28,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         <h1>Range ton Notion, garde ta&nbsp;douceur.</h1>
         <p>Formations, coaching et intégration Notion &amp;&nbsp;IA.</p>
       </div>
-      <div
-        class="shop-landing__hero-image"
-        style={`aspect-ratio:${heroImage.width} / ${Math.round(heroImage.height * visible)}`}
-      >
-        <img {...heroImage} fetchpriority="high" />
-      </div>
+      <img class="shop-landing__hero-image" {...LANDING_HERO_IMAGE} fetchpriority="high" />
     </div>
   </header>
 
@@ -51,7 +44,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         <li>
           <a href="#me-former" class="shop-landing__door" data-tone="learn">
             <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
-              <use href="#shop-window" transform="translate(66 34) scale(.72)"></use>
+              <use href="#shop-window" transform="translate(66 34) scale(.72)" style="--draw-scale:.72"></use>
               <use href="#shop-star" x="316" y="54"></use>
             </svg>
             <span class="shop-landing__door-text">
@@ -64,7 +57,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
           <li>
             <a href="#faire-installer" class="shop-landing__door" data-tone="delegate">
               <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
-                <use href="#shop-blocks" transform="translate(66 50) scale(.71)"></use>
+                <use href="#shop-blocks" transform="translate(66 50) scale(.71)" style="--draw-scale:.71"></use>
               </svg>
               <span class="shop-landing__door-text">
                 <span class="shop-landing__door-title">Faire installer</span>
@@ -77,9 +70,9 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
           <li>
             <a href="#m-equiper" class="shop-landing__door" data-tone="try">
               <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
-                <use href="#shop-ticket" transform="translate(56 80) rotate(-9) scale(.86)"></use>
+                <use href="#shop-ticket" transform="translate(56 80) rotate(-9) scale(.86)" style="--draw-scale:.86"></use>
                 <use href="#shop-star" x="334" y="192"></use>
-                <use href="#shop-star" transform="translate(66 46) scale(.7)"></use>
+                <use href="#shop-star" transform="translate(66 46) scale(.7)" style="--draw-scale:.7"></use>
               </svg>
               <span class="shop-landing__door-text">
                 <span class="shop-landing__door-title">M’équiper</span>
@@ -113,8 +106,9 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
       </a>
     </div>
     <div class="shop-landing__tile" data-tone="learn">
-      <svg viewBox="0 0 540 540" aria-hidden="true" focusable="false">
-        <use href="#shop-window" transform="translate(36 96) scale(.84)"></use>
+      <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
+        <use href="#shop-window" transform="translate(30 70) scale(.84)" style="--draw-scale:.84"></use>
+        <use href="#shop-star" transform="translate(74 404) scale(1.3)" style="--draw-scale:1.3"></use>
       </svg>
       <img {...tile(LANDING_TILE_IMAGES.learn)} />
     </div>
@@ -141,11 +135,9 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
       </div>
       <div class="shop-landing__tile" data-tone="delegate">
         <img {...tile(LANDING_TILE_IMAGES.delegate)} />
-        <svg viewBox="0 0 540 540" aria-hidden="true" focusable="false">
-          <g transform="translate(256 384) scale(.7)">
-            <rect class="shop-draw shop-draw--paper" x="-22" y="-22" width="376" height="238" rx="30"></rect>
-            <use href="#shop-blocks"></use>
-          </g>
+        <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
+          <use href="#shop-block-chart" transform="translate(436 44) rotate(12) scale(.8)" style="--draw-scale:.8"></use>
+          <use href="#shop-star" transform="translate(66 76) scale(1.3)" style="--draw-scale:1.3"></use>
         </svg>
       </div>
     </section>
@@ -162,9 +154,8 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         </div>
       </div>
       <div class="shop-landing__tile" data-tone="try">
-        <img {...tile(LANDING_TILE_IMAGES.try)} />
-        <svg viewBox="0 0 540 540" aria-hidden="true" focusable="false">
-          <use href="#shop-ticket" transform="translate(366 62) rotate(-9) scale(.5)"></use>
+        <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
+          <use href="#shop-ticket" transform="translate(56 178) rotate(-9) scale(1.38)" style="--draw-scale:1.38"></use>
         </svg>
       </div>
     </section>
@@ -220,7 +211,9 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
             ))}
           </div>
         </div>
-        <img class="shop-landing__call-image" {...LANDING_CALL_IMAGE} loading="lazy" />
+        <div class="shop-landing__call-image">
+          <img {...LANDING_CALL_IMAGE} loading="lazy" />
+        </div>
       </div>
     </section>
   )}

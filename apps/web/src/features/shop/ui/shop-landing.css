@@ -22,6 +22,7 @@
 .shop-landing {
   --radius: 32px;
   --section-gap: 128px;
+  --hero-image: clamp(300px, 38vw, 440px);
   position: relative;
   z-index: 1;
   background: var(--shop-landing-bg);
@@ -104,7 +105,7 @@
   font-weight: 800;
 }
 
-/* Dessins */
+/* Dessins : même contour que le personnage. --draw-scale compense l'échelle de chaque reprise. */
 .shop-draw-defs {
   position: absolute;
 }
@@ -114,7 +115,7 @@
   stroke: var(--shop-draw-ink);
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 5;
+  stroke-width: calc(var(--draw-line, 5px) / var(--draw-scale, 1));
 }
 
 .shop-draw--paper { fill: var(--shop-draw-paper); }
@@ -163,15 +164,12 @@
 
 .shop-landing__hero-image {
   flex: none;
-  width: 46%;
-  /* Garde la hauteur donnée par aspect-ratio : le bas de l'image dépasse sous le hero */
-  min-height: 0;
-  margin-top: 40px;
-}
-
-.shop-landing__hero-image img {
-  width: 100%;
+  width: var(--hero-image);
   height: auto;
+  /* Posée sur le bas du bandeau, donc en partie derrière les cartes */
+  margin: 40px 0 calc(var(--behind-cards) * -1);
+  /* Halo : détache le blazer du bandeau la nuit, invisible le jour */
+  background: radial-gradient(45% 36% at 46% 64%, var(--shop-draw-halo) 10%, transparent);
 }
 
 /* Trois entrées, à cheval sur le hero */
@@ -210,7 +208,7 @@
 /* La zone s'arrête avant l'image du hero : la bulle passe à la ligne au lieu de la toucher */
 .shop-landing__bubble-area {
   position: absolute;
-  right: calc(46% + 16px);
+  right: calc(var(--hero-image) + 40px);
   bottom: calc(100% + 48px);
   left: calc(24px + var(--peek-left) + 130px);
 }
@@ -332,7 +330,7 @@
 /* Tuiles : l'image est placée par shopLandingImages.ts */
 .shop-landing__tile {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 540 / 480;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--tone);
@@ -422,11 +420,19 @@
 }
 
 .shop-landing__call-image {
-  align-self: end;
-  width: calc(100% - 48px);
-  max-width: 490px;
+  align-self: center;
+  width: calc(100% - 80px);
+  max-width: 420px;
+  aspect-ratio: 1;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--shop-brand-rose), var(--shop-brand-violet));
+}
+
+.shop-landing__call-image img {
+  width: 100%;
   height: auto;
-  margin: 40px auto 0;
 }
 
 .shop-landing__needs {
@@ -529,14 +535,14 @@
   }
 
   .shop-landing__hero-image {
-    width: min(100%, 310px);
-    margin: 22px auto 0;
+    width: min(100%, 300px);
+    /* Un peu à droite : laisse sa place à To-Doux, posé à gauche */
+    margin: 22px max(0px, 50% - 175px) calc(var(--behind-cards) * -1) auto;
   }
 
   .shop-landing__peek {
     --w: 74px;
-    right: 34px;
-    left: auto;
+    left: 24px;
   }
 
   .shop-landing__bubble-area {
@@ -555,6 +561,7 @@
   }
 
   .shop-landing__door svg {
+    --draw-line: 8px;
     height: 112px;
   }
 
@@ -591,7 +598,7 @@
   }
 
   .shop-landing__call-image {
-    max-width: 320px;
+    max-width: 300px;
   }
 }
 

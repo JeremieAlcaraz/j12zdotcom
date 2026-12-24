@@ -47,7 +47,8 @@
   --shop-landing-focus: #241c3d;
 
   /* Dessins de /shop */
-  --shop-draw-ink: #15101f;
+  --shop-draw-ink: #2b2136;
+  --shop-draw-halo: transparent;
   --shop-draw-paper: #ffffff;
   --shop-draw-bar: #dcd3f3;
   --shop-draw-blue: #84b8c9;
@@ -118,7 +119,8 @@ body:has(.shop-pastel-page) {
   --shop-landing-focus: #fbf5fa;
 
   /* Dessins : papier lavande et teintes un peu baissées, le trait reste sombre */
-  --shop-draw-ink: #15101f;
+  --shop-draw-ink: #2b2136;
+  --shop-draw-halo: #8a78c8;
   --shop-draw-paper: #ece5f6;
   --shop-draw-bar: #b9a9e3;
   --shop-draw-blue: #6ba3b6;
