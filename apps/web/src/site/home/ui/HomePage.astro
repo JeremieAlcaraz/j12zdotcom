@@ -1,92 +1,36 @@
 ---
 import './home.css'
-import sceneMarkup from '@assets/drawings/accueil-scene.svg?raw'
-import { LANDING_TOPIC_IMAGES } from '@features/shop/content/shopLandingImages'
+import { Image } from 'astro:assets'
+import catsBanner from '@/assets/img_opt/cat-banner.webp'
 import { getLandingTestimonials } from '@features/shop/content/shopLanding'
-import { getArticleItems } from '@/features/blog/model/listing'
-import { blogEnabled } from '@site/config/navigation'
-import SoftTicketBand from './SoftTicketBand.astro'
-
-const doors = [
-  {
-    href: '/accompagnement/notion',
-    tone: 'blue',
-    image: { ...LANDING_TOPIC_IMAGES.notion, alt: '' },
-    title: 'Notion',
-    text: 'Range tes projets, tes notes et tes tâches dans un espace qui te ressemble.',
-    link: 'Voir l’accompagnement Notion',
-  },
-  {
-    href: '/accompagnement/ia',
-    tone: 'violet',
-    image: { ...LANDING_TOPIC_IMAGES.ai, alt: '' },
-    title: 'IA et agents',
-    text: 'Comprends ce que l’IA peut faire, puis confie-lui ce qui te prend du temps.',
-    link: 'Voir l’accompagnement IA',
-  },
-  {
-    href: '/shop',
-    tone: 'rose',
-    wide: true,
-    image: { src: '/covers/pages/boutique-carte.svg', alt: '' },
-    title: 'Boutique',
-    text: 'Des templates et des formules, à parcourir à ton rythme.',
-    link: 'Entrer dans la boutique',
-  },
-  {
-    href: '/events',
-    tone: 'pale',
-    wide: true,
-    image: { src: '/covers/pages/atelier-carte.svg', alt: '' },
-    title: 'Ateliers en ligne',
-    text: 'On apprend ensemble, en direct, dans un cadre bienveillant.',
-    link: 'Voir les ateliers',
-  },
-]
+import HomeQuestion from './HomeQuestion.astro'
 
 const testimonials = getLandingTestimonials()
-const articles = blogEnabled ? (await getArticleItems()).slice(0, 3) : []
 ---
 
 <div class="soft home">
-  <div class="home__hero" data-tone="lilac">
-    <div class="soft-wrap home__intro">
-      <h1>Moins d’outils. Plus de résultats.</h1>
-      <div>
-        <p class="soft-lead">Je te forme à Notion et à l’IA, ou je construis ton espace avec toi. Le tout en douceur.</p>
+  <div class="home__hero">
+    <div class="soft-wrap">
+      <h1>Moins d’outils.<br />Plus de résultats.</h1>
+      <p class="soft-lead">Je t’aide à t’organiser avec Notion et l’IA, tout en douceur.</p>
+      <div class="soft-actions">
         <a class="soft-button" href="/accompagnement">Trouver mon accompagnement</a>
+        <a class="soft-button soft-button--outline" href="/events">Voir les ateliers</a>
       </div>
     </div>
-    <div class="home__scene" role="img" aria-label="Jérémie à son bureau, entouré de chats et d’un petit robot">
-      <Fragment set:html={sceneMarkup} />
+    <div class="home__cats">
+      <Image
+        src={catsBanner}
+        alt="Huit chatons peints côte à côte"
+        widths={[1180, 2360]}
+        sizes="(max-width: 900px) 760px, min(1180px, 96vw)"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
   </div>
 
-  <section class="soft-wrap soft-section">
-    <h2>Par où tu veux commencer&nbsp;?</h2>
-    <div class="home__doors">
-      {doors.map(({ href, tone, wide, image, title, text, link }) => (
-        <a class:list={['home__door', wide && 'home__door--wide']} href={href} data-tone={tone}>
-          <img {...image} />
-          <div>
-            <h2>{title}</h2>
-            <p>{text}</p>
-            <span class="soft-link">{link}</span>
-          </div>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="home__about soft-section" data-tone="lilac">
-    <div class="soft-wrap">
-      <h2>Une productivité qui te soutient, et qui te laisse respirer</h2>
-      <div>
-        <p>Je suis Jérémie, formateur en productivité douce. J’aide les esprits curieux à retrouver de la clarté dans le chaos numérique.</p>
-        <a class="soft-link" href="/about">Faire connaissance</a>
-      </div>
-    </div>
-  </section>
+  <HomeQuestion />
 
   {testimonials.length > 0 && (
     <section class="soft-wrap soft-section">
@@ -103,31 +47,6 @@ const articles = blogEnabled ? (await getArticleItems()).slice(0, 3) : []
               </span>
             </figcaption>
           </figure>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <SoftTicketBand
-    title="Viens essayer gratuitement"
-    text="Crée ton compte et reçois un Ticket Rose : il t’ouvre la porte d’un atelier en ligne."
-  />
-
-  {articles.length > 0 && (
-    <section class="soft-wrap soft-section">
-      <div class="soft-head">
-        <h2>À lire en douceur</h2>
-        <a class="soft-link" href="/blog">Tous les articles</a>
-      </div>
-      <div class="soft-three">
-        {articles.map(({ href, title, category, time, img, drawing }) => (
-          <a class="soft-card" href={href}>
-            <div class="soft-card__picture" data-tone={drawing?.tone} data-drawing={drawing ? '' : undefined}>
-              <img src={drawing?.src ?? img} alt="" loading="lazy" />
-            </div>
-            <h3>{title}</h3>
-            <p class="soft-meta">{category}, {time}</p>
-          </a>
         ))}
       </div>
     </section>

@@ -1,98 +1,145 @@
-.home__intro {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 32px 72px;
-  align-items: end;
-  padding-block: 64px 36px;
+.home {
+  --h1: 84px;
 }
 
-.home__intro .soft-lead {
-  margin: 0 0 24px;
+.home__hero {
+  overflow: hidden;
+  padding-top: 88px;
+  text-align: center;
 }
 
-/* La scène garde sa taille et se recadre au centre */
-.home__scene {
-  display: flex;
+.home__hero .soft-lead {
+  max-width: none;
+  margin: 22px auto 0;
+  text-wrap: balance;
+}
+
+.home__hero .soft-actions {
   justify-content: center;
-  align-items: flex-end;
-  overflow: hidden;
 }
 
-.home__scene svg {
-  flex: none;
-  width: max(1440px, 100%);
+/* Les chatons sont recadrés à leur base pour être posés sur le trait */
+.home__cats {
+  margin-top: 64px;
+  border-bottom: 5px solid var(--page-ink);
+}
+
+/* Toute la rangée respire doucement, la base reste sur le trait */
+.home__cats img {
+  display: block;
+  width: min(1180px, 96vw);
+  max-width: none;
   height: auto;
+  aspect-ratio: 3072 / 616;
+  margin-inline: auto;
+  object-fit: cover;
+  object-position: top;
+  transform-origin: bottom;
+  animation: home-cats-breathe 4.5s ease-in-out infinite;
 }
 
-/* Les chats respirent doucement, derrière leurs pattes */
-.scene-cat {
-  animation: home-cat-breathe 4.5s ease-in-out infinite;
+@keyframes home-cats-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.02); }
 }
 
-.home__scene svg > g:nth-of-type(3n) .scene-cat { animation-delay: -1.6s; }
-.home__scene svg > g:nth-of-type(3n + 1) .scene-cat { animation-delay: -3.1s; }
-
-@keyframes home-cat-breathe {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+.home-question {
+  display: block;
 }
 
-.home__doors {
+.home-question .soft-wrap {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-top: 40px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 64px;
+  align-items: end;
+  min-height: 640px;
 }
 
-.home__door {
+.home-question__ask {
+  align-self: center;
+  padding-block: 56px;
+}
+
+.home-question h2 {
+  font-size: 60px;
+  line-height: 1.05;
+}
+
+.home-question__choices {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--radius);
-  transition: transform 0.2s;
-}
-
-.home__door:hover {
-  transform: translateY(-5px);
-}
-
-.home__door > img {
-  width: 100%;
-  height: auto;
-  padding: 36px 72px 12px;
-}
-
-.home__door > div {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+  gap: 14px;
   align-items: flex-start;
-  padding: 12px 36px 36px;
+  margin-top: 36px;
 }
 
-.home__door p {
-  max-width: 40ch;
-  margin: 10px 0 20px;
+.home-question__choices > * {
+  padding: 13px 28px;
+  border: 4.5px solid var(--page-ink);
+  border-radius: 99px 99px 99px 14px;
+  background: var(--page-paper);
+  color: var(--page-ink);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s;
 }
 
-.home__door .soft-link {
-  margin-top: auto;
+.home-question__choices > :hover {
+  transform: translateX(8px);
 }
 
-.home__about {
-  padding-block: 88px;
+.home-question__choices > [aria-pressed='true'] {
+  background: var(--page-action);
+  color: var(--page-on-action);
 }
 
-.home__about .soft-wrap {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: 72px;
-  align-items: center;
+.home-question__bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 172px;
+  margin-top: 36px;
+  padding: 24px 28px;
+  border: 4.5px solid var(--page-ink);
+  border-radius: 28px;
+  background: var(--page-paper);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-.home__about .soft-link {
-  display: inline-block;
-  margin-top: 20px;
+.home-question__bubble::after {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: solid var(--page-ink);
+  border-width: 0 4.5px 4.5px 0;
+  background: var(--page-paper);
+  content: '';
+  transform: skewX(20deg) rotate(45deg);
+}
+
+.home-question__bubble > * {
+  animation: home-reply 0.35s ease-out;
+}
+
+@keyframes home-reply {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.home-question img {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 26px auto 0;
 }
 
 .home__quotes blockquote {
@@ -126,80 +173,64 @@
   font-weight: 600;
 }
 
-@media (min-width: 901px) {
-  .home__door--wide {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .home__door--wide > img {
-    width: 46%;
-    padding: 24px 0 24px 32px;
-  }
-
-  .home__door--wide > div {
-    justify-content: center;
-    padding: 32px 32px 32px 28px;
-  }
-
-  .home__door--wide .soft-link {
-    margin-top: 0;
-  }
-}
-
 @media (max-width: 900px) {
-  .home__intro {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-block: 36px 20px;
+  .home {
+    --h1: 52px;
   }
 
-  .home__intro .soft-button {
+  .home__hero {
+    padding-top: 44px;
+  }
+
+  .home__hero .soft-button {
     width: 100%;
   }
 
-  .home__scene svg {
-    width: 1000px;
-    margin-left: -8px;
+  .home__cats {
+    margin-top: 44px;
   }
 
-  .home__doors {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    margin-top: 28px;
+  .home__cats img {
+    width: 760px;
+    margin-left: calc(50% - 380px);
   }
 
-  .home__door > img {
-    padding: 22px 20px 8px;
+  .home-question .soft-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
   }
 
-  .home__door--wide > img {
-    align-self: flex-start;
-    width: auto;
-    height: 200px;
-    padding: 22px 24px 4px;
+  .home-question__ask {
+    padding-block: 36px 0;
   }
 
-  .home__door > div {
-    padding: 8px 24px 28px;
+  .home-question h2 {
+    font-size: 40px;
   }
 
-  .home__about {
-    padding-block: 56px;
+  .home-question__choices > * {
+    padding: 11px 20px;
+    font-size: 17px;
   }
 
-  .home__about .soft-wrap {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .home-question__bubble {
+    min-height: 168px;
+    font-size: 18px;
+  }
+
+  .home-question img {
+    width: 240px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-cat {
+  .home__cats img,
+  .home-question__bubble > * {
     animation: none;
   }
 
-  .home__door {
+  .home-question__choices > * {
     transition: none;
   }
 }
