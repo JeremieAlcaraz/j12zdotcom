@@ -9,7 +9,7 @@ Ce guide explique comment donner à un produit du shop sa propre page de vente d
 Quand un produit mérite une vraie sales page (formations, coachings, tickets, offres premium).
 Les produits sans config tombent automatiquement sur la vue produit standard — aucune action requise de leur côté.
 
-Exceptions : `integration-notion` (`ui/IntegrationNotionPage.astro`, textes dans `content/integrationNotion.ts`) et `coaching-notion` (`ui/CoachingNotionPage.astro`, textes dans `content/coachingNotion.ts`) ont leur propre page Astro, branchée dans `src/pages/shop/[slug].astro`.
+Exceptions : `integration-notion` (`ui/IntegrationNotionPage.astro`, textes dans `content/integrationNotion.ts`), `coaching-notion` (`ui/CoachingNotionPage.astro`, textes dans `content/coachingNotion.ts`) et `formation-notion` (`ui/FormationNotionPage.astro`, textes dans `content/formationNotion.ts`) ont leur propre page Astro, branchée dans `src/pages/shop/[slug].astro`.
 
 ---
 

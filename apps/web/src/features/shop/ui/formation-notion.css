@@ -1,0 +1,161 @@
+/* /shop/formation-notion. Complète offer-page.css, mêmes tokens. */
+
+/* Les personnages sont coupés au bas du bloc */
+.formation .offer-hero {
+  overflow: hidden;
+}
+
+.formation .offer-hero > .soft-wrap {
+  padding-top: 40px;
+}
+
+.formation .offer-hero img {
+  max-width: 500px;
+  margin-left: auto;
+}
+
+.formation .formation-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.formation-facts li {
+  padding: 6px 18px;
+  border-radius: 99px;
+  background: var(--page-paper);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.formation-moods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.formation-moods > div {
+  padding: 32px 40px 36px;
+  border-radius: var(--radius);
+}
+
+.formation-moods img {
+  max-width: 440px;
+  margin: 0 auto 24px;
+}
+
+/* De nuit, des fonds plus clairs gardent visibles la vapeur, le sol et le sommeil du chat */
+[data-theme='night'] .formation-moods > [data-tone='pale'] {
+  background: var(--page-rose);
+}
+
+[data-theme='night'] .formation-moods > [data-tone='lilac'] {
+  background: var(--page-violet);
+}
+
+.formation .formation-moods ul {
+  margin-top: 18px;
+}
+
+.formation-moods li {
+  padding-block: 12px;
+  border-top: 2px solid color-mix(in srgb, var(--page-ink) 16%, transparent);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Escalier : chaque étape monte d'un cran */
+.formation .formation-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.formation-parts li:nth-child(1) {
+  margin-top: 96px;
+}
+
+.formation-parts li:nth-child(2) {
+  margin-top: 48px;
+}
+
+.formation-parts li > div {
+  padding: 28px;
+  border-radius: var(--radius);
+}
+
+.formation .formation-parts h3 {
+  margin-top: 22px;
+  font-size: 32px;
+}
+
+.formation-steps {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.formation-steps ol {
+  counter-reset: etape;
+}
+
+.formation-steps li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  padding-block: 22px;
+  border-bottom: 1.5px solid var(--page-line);
+  counter-increment: etape;
+}
+
+.formation-steps li:first-child {
+  border-top: 1.5px solid var(--page-line);
+}
+
+.formation-steps li::before {
+  font: 900 48px/1 var(--font-family-display);
+  content: counter(etape);
+}
+
+.formation-reviews {
+  padding-block: 72px;
+}
+
+@media (max-width: 900px) {
+  .formation-moods,
+  .formation .formation-parts,
+  .formation-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formation .offer-hero > .soft-wrap {
+    padding-top: 28px;
+  }
+
+  .formation-moods {
+    gap: 20px;
+  }
+
+  .formation-moods > div {
+    padding: 24px 22px 26px;
+  }
+
+  .formation .formation-parts {
+    gap: 36px;
+  }
+
+  .formation-parts li:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .formation-steps {
+    gap: 24px;
+  }
+
+  .formation-reviews {
+    padding-block: 52px;
+  }
+}

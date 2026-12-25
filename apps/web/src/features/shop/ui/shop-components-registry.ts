@@ -42,6 +42,30 @@ export const shopComponentsRegistry = [
     type: 'detail',
   },
   {
+    component: 'FormationNotionPage',
+    role: 'Page de vente /shop/formation-notion : avant/après, trois temps, déroulé, avis, questions et agenda. Textes dans content/formationNotion.ts.',
+    source: './FormationNotionPage.astro',
+    type: 'detail',
+  },
+  {
+    component: 'OfferQuestions',
+    role: 'Questions d’une page de vente avec leurs données structurées. Partagé par Coaching et Formation Notion.',
+    source: './OfferQuestions.astro',
+    type: 'detail',
+  },
+  {
+    component: 'OfferCall',
+    role: 'Appel découverte avec agenda Cal.com intégré. Partagé par Coaching et Formation Notion.',
+    source: './OfferCall.astro',
+    type: 'detail',
+  },
+  {
+    component: 'OfferNext',
+    role: 'Renvoi vers une autre offre en bas de page. Partagé par Coaching et Formation Notion.',
+    source: './OfferNext.astro',
+    type: 'detail',
+  },
+  {
     component: 'ShopReviews',
     role: 'Bloc d’avis clients partagé par les pages d’accompagnement.',
     source: './ShopReviews.astro',

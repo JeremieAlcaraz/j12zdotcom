@@ -4,7 +4,7 @@
  *
  * width / height : proportions du fichier.
  */
-type LandingImage = { src: string; alt: string; width: number; height: number }
+export type LandingImage = { src: string; alt: string; width: number; height: number }
 
 const folder = '/covers/shop/soft-offers'
 
@@ -80,4 +80,16 @@ export const COACHING_IMAGES = {
   date: coachingStepImage('date'),
   workspace: coachingStepImage('espace'),
   formation: doorImage('carte-former.svg'),
+}
+
+/** Page Formation (/shop/formation-notion) : décor, le titre voisin suffit (alt vide). */
+const formationImage = (name: string): LandingImage => ({ src: `${folder}/formation-${name}.svg`, alt: '', width: 320, height: 230 })
+const moodImage = (name: string): LandingImage => ({ ...formationImage(name), width: 480, height: 270 })
+
+export const FORMATION_IMAGES = {
+  before: moodImage('avant'),
+  after: moodImage('apres'),
+  declutter: formationImage('epuration'),
+  build: formationImage('architecture'),
+  soften: formationImage('douceur'),
 }

@@ -4,14 +4,16 @@ import { join } from 'node:path'
 import matter from 'gray-matter'
 import { OFFER_TYPES, PRICE_TYPES } from '../../content/model.ts'
 import { getProductPageConfig } from './content/productPageConfig.ts'
-import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
+import { CLIENT_REVIEWS } from './content/clientReviews.ts'
 import { FREE_TICKET } from './content/freeTicket.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
 import { AI_LEVELS } from './content/accompagnementIa.ts'
 import { buildCoachingPlans, buildCoachingQuestions, COACHING_STEPS } from './content/coachingNotion.ts'
+import { buildFormationQuestions, FORMATION_PARTS, FORMATION_STEPS } from './content/formationNotion.ts'
 import { INTEGRATION_STEPS } from './content/integrationNotion.ts'
 import {
   COACHING_IMAGES,
+  FORMATION_IMAGES,
   LANDING_AI_IMAGES,
   LANDING_BEFORE_AFTER_IMAGE,
   LANDING_CALL_IMAGE,
@@ -118,19 +120,18 @@ describe('shop landing', () => {
     }
   })
 
-  it('has a decorative file for each entry card, AI level, integration step and coaching drawing', () => {
-    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES), ...Object.values(COACHING_IMAGES)]) {
+  it('has a decorative file for each entry card, AI level, integration step, coaching and formation drawing', () => {
+    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES), ...Object.values(COACHING_IMAGES), ...Object.values(FORMATION_IMAGES)]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).toBe('')
     }
   })
 
   it('quotes whole sentences from the testimonials, word for word', () => {
-    const source = formationNotionConfig.sections.find((section) => section.type === 'testimonials').content.items
     const quotes = getLandingTestimonials()
     expect(quotes).toHaveLength(3)
     for (const { author, quote } of quotes) {
-      const full = source.find((item) => item.author === author).quote
+      const full = CLIENT_REVIEWS.find((item) => item.author === author).quote
       const start = full.indexOf(quote)
       expect(start).toBeGreaterThanOrEqual(0)
       expect(full.slice(0, start)).toMatch(/^$|[.!?] $/)
@@ -167,10 +168,11 @@ describe('accompagnement pages', () => {
   })
 })
 
-describe('integration and coaching offers', () => {
+describe('integration, coaching and formation offers', () => {
   it.each([
     ['integration-notion', '<IntegrationNotionPage product={current} />'],
     ['coaching-notion', '<CoachingNotionPage product={current} products={products} />'],
+    ['formation-notion', '<FormationNotionPage product={current} products={products} />'],
   ])('%s is published with its own page and a cover', (slug, page) => {
     const data = readOffer(slug)
     expect(data.editorialStatus).toBe('published')
@@ -199,7 +201,28 @@ describe('integration and coaching offers', () => {
     expect(pack.cta.href).toBe('#agenda')
     const page = readFileSync(join(webRoot, 'src/features/shop/ui/CoachingNotionPage.astro'), 'utf8')
     expect(page).not.toMatch(/checkout|stripe/i)
-    expect(page).toContain('calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)}')
+  })
+
+  it('embeds the booking calendar and the structured questions on both sales pages', () => {
+    const ui = (name) => readFileSync(join(webRoot, `src/features/shop/ui/${name}.astro`), 'utf8')
+    for (const name of ['CoachingNotionPage', 'FormationNotionPage']) {
+      expect(ui(name)).toContain('<OfferCall')
+      expect(ui(name)).toContain('<OfferQuestions')
+    }
+    expect(ui('OfferCall')).toContain('calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)}')
+    expect(ui('OfferQuestions')).toContain('buildFaqPageSchema(questions)')
+    expect(ui('IntegrationNotionPage')).toContain('buildFaqPageSchema(INTEGRATION_QUESTIONS)')
+  })
+
+  it('presents the formation and its financing carefully', () => {
+    expect(FORMATION_PARTS.map((part) => part.title)).toEqual(['L’épuration', 'L’architecture', 'La douceur'])
+    expect(FORMATION_STEPS).toHaveLength(3)
+    const questions = buildFormationQuestions('1 000 €')
+    expect(questions[2].question).toBe('Pourquoi « à partir de » 1 000 € ?')
+    expect(questions[3].answer).toBe(
+      'Oui, c’est possible. Je travaille avec des organismes partenaires certifiés Qualiopi, qui portent la formation et le dossier. La prise en charge dépend de ta situation : on la vérifie ensemble pendant l’appel découverte, avant de commencer.',
+    )
+    expect(JSON.stringify(questions)).not.toMatch(/CPF/)
   })
 
   it('keeps the coaching prices and conditions', () => {

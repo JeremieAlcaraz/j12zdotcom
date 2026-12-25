@@ -1,5 +1,6 @@
 ---
 /** Page de vente /shop/coaching-notion. Textes et tarif du carnet dans content/coachingNotion.ts. */
+import '@features/shop/ui/offer-page.css'
 import '@features/shop/ui/coaching-notion.css'
 import {
   COACHING_CALL_LABEL,
@@ -7,11 +8,13 @@ import {
   buildCoachingPlans,
   buildCoachingQuestions,
 } from '@features/shop/content/coachingNotion'
-import { DISCOVERY_CALL_URL, getLandingTestimonials } from '@features/shop/content/shopLanding'
-import { COACHING_IMAGES, LANDING_CALL_IMAGE, LANDING_DOOR_IMAGES } from '@features/shop/content/shopLandingImages'
+import { getLandingTestimonials } from '@features/shop/content/shopLanding'
+import { COACHING_IMAGES, LANDING_DOOR_IMAGES } from '@features/shop/content/shopLandingImages'
 import { formatOfferPrice } from '@features/shop/model/price'
 import type { ShopProduct } from '@features/shop/model/types'
-import { CalScriptBooker } from '@features/shop/ui/CalScriptBooker'
+import OfferCall from '@features/shop/ui/OfferCall.astro'
+import OfferNext from '@features/shop/ui/OfferNext.astro'
+import OfferQuestions from '@features/shop/ui/OfferQuestions.astro'
 
 type Props = { product: ShopProduct; products: ShopProduct[] }
 
@@ -22,8 +25,8 @@ const plans = buildCoachingPlans(formatOfferPrice(product.priceValue, product.cu
 const review = getLandingTestimonials().find(({ author }) => author === 'Delphine D.')
 ---
 
-<div class="soft coaching">
-  <header class="coaching-hero" data-tone="blue">
+<div class="soft offer coaching">
+  <header class="offer-hero" data-tone="blue">
     <div class="soft-wrap">
       <div>
         <a class="soft-link" href="/accompagnement/notion">Retour à l’accompagnement Notion</a>
@@ -94,45 +97,16 @@ const review = getLandingTestimonials().find(({ author }) => author === 'Delphin
     </section>
   )}
 
-  <section class="soft-wrap soft-section coaching-questions" aria-labelledby="questions-titre">
-    <h2 id="questions-titre">Tes questions, mes réponses</h2>
-    <div>
-      {buildCoachingQuestions(formationPrice).map(({ question, answer }, index) => (
-        <details name="coaching-question" open={index === 0}>
-          <summary>{question}</summary>
-          <p>{answer}</p>
-        </details>
-      ))}
-    </div>
-  </section>
+  <OfferQuestions questions={buildCoachingQuestions(formationPrice)} />
 
-  <section id="agenda" class="soft-wrap soft-section" aria-labelledby="agenda-titre">
-    <div class="soft-tile coaching-call" data-tone="lilac">
-      <div>
-        <h2 id="agenda-titre">Tu hésites&nbsp;? On en parle</h2>
-        <p class="soft-lead">En 20 minutes, on regarde où tu en es et quelle formule te convient.</p>
-        <p class="coaching-call__promise">Sans engagement</p>
-      </div>
-      <img {...LANDING_CALL_IMAGE} loading="lazy" />
-      <div class="coaching-call__agenda">
-        <div>
-          <CalScriptBooker client:visible={{ rootMargin: '600px' }} calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)} />
-        </div>
-        <a class="soft-link" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Ouvrir l’agenda dans un nouvel onglet</a>
-      </div>
-    </div>
-  </section>
+  <OfferCall title={'Tu hésites\u00a0? On en parle'} text="En 20 minutes, on regarde où tu en es et quelle formule te convient." />
 
   {formation && (
-    <section class="soft-wrap soft-section coaching-formation" aria-labelledby="formation-titre">
-      <div class="soft-tile" data-tone="blue">
-        <img {...COACHING_IMAGES.formation} loading="lazy" />
-      </div>
-      <div>
-        <h2 id="formation-titre">Tu préfères tout apprendre d’un coup&nbsp;?</h2>
-        <p class="soft-note">La formation Notion suit un programme complet de 7&nbsp;h, {formationPrice}.</p>
-      </div>
-      <a class="soft-link" href={`/shop/${formation.slug}`}>Voir la formation</a>
-    </section>
+    <OfferNext
+      image={COACHING_IMAGES.formation}
+      title={'Tu préfères tout apprendre d’un coup\u00a0?'}
+      text={`La formation Notion suit un programme complet de 7\u00a0h, ${formationPrice}.`}
+      link={{ label: 'Voir la formation', href: `/shop/${formation.slug}` }}
+    />
   )}
 </div>

@@ -1,0 +1,27 @@
+---
+/** Appel découverte d'une page de vente, avec l'agenda Cal.com intégré. */
+import { DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
+import { LANDING_CALL_IMAGE } from '@features/shop/content/shopLandingImages'
+import { CalScriptBooker } from '@features/shop/ui/CalScriptBooker'
+
+type Props = { title: string; text: string }
+
+const { title, text } = Astro.props
+---
+
+<section id="agenda" class="soft-wrap soft-section" aria-labelledby="agenda-titre">
+  <div class="soft-tile offer-call" data-tone="lilac">
+    <div>
+      <h2 id="agenda-titre">{title}</h2>
+      <p class="soft-lead">{text}</p>
+      <p class="offer-call__promise">Sans engagement</p>
+    </div>
+    <img {...LANDING_CALL_IMAGE} loading="lazy" />
+    <div class="offer-call__agenda">
+      <div>
+        <CalScriptBooker client:visible={{ rootMargin: '600px' }} calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)} />
+      </div>
+      <a class="soft-link" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Ouvrir l’agenda dans un nouvel onglet</a>
+    </div>
+  </div>
+</section>

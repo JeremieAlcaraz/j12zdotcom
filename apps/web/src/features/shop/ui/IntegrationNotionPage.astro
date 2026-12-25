@@ -18,15 +18,18 @@ import {
   LANDING_TILE_IMAGES,
 } from '@features/shop/content/shopLandingImages'
 import type { ShopProduct } from '@features/shop/model/types'
+import { buildFaqPageSchema } from '@site/seo/structuredData'
 import { CalScriptBooker } from '@features/shop/ui/CalScriptBooker'
 
 type Props = { product: ShopProduct }
 
 const { product } = Astro.props
 const review = getLandingTestimonials().find(({ author }) => author === 'Laura H.')
+const faqSchema = JSON.stringify(buildFaqPageSchema(INTEGRATION_QUESTIONS)).replace(/</g, '\\u003c')
 ---
 
 <div class="shop-landing">
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
   <header class="accomp-hero" data-tone="delegate">
     <div class="shop-landing__wrap">
       <div>
