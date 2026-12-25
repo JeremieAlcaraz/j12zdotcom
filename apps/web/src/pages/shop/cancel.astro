@@ -4,6 +4,15 @@ import BaseLayout from '@/layouts/Base.astro'
 
 <BaseLayout title="Commande annulée — Jérémie Alcaraz">
   <style>
+    .after-checkout { background: var(--ds-bg); color: var(--ds-text); font-family: var(--font-family-sans); }
+    .after-checkout__title { font-family: var(--font-family-display); font-weight: 900; line-height: 1.05; }
+    .after-checkout__muted { color: var(--card-text-muted); }
+    .after-checkout__glow { background: color-mix(in srgb, var(--ds-primary) 14%, transparent); }
+    .after-checkout__glow--alt { background: color-mix(in srgb, var(--ds-secondary) 14%, transparent); }
+    .after-checkout__icon { background: color-mix(in srgb, var(--ds-secondary) 22%, var(--ds-bg)); color: var(--ds-text); }
+    .after-checkout__cta { background: var(--ds-text); color: var(--ds-bg); transition: opacity 0.2s ease; }
+    .after-checkout__cta:hover { opacity: 0.88; }
+
     @keyframes fade-up {
       from { transform: translateY(16px); opacity: 0; }
       to   { transform: translateY(0);    opacity: 1; }
@@ -19,39 +28,39 @@ import BaseLayout from '@/layouts/Base.astro'
     .animate-fade-3 { animation: fade-up 0.5s 0.6s ease-out both; }
   </style>
 
-  <main class="min-h-screen bg-[#fdfbf7] font-[Outfit,sans-serif] flex flex-col items-center justify-center px-6 text-center">
+  <main class="after-checkout relative min-h-screen flex flex-col items-center justify-center px-6 text-center">
 
     <!-- Background blobs -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden">
-      <div class="absolute -top-32 -right-32 w-96 h-96 bg-amber-100 rounded-full blur-3xl opacity-40"></div>
-      <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-rose-100 rounded-full blur-3xl opacity-30"></div>
+      <div class="absolute -top-32 -right-32 w-96 h-96 after-checkout__glow rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-32 -left-32 w-96 h-96 after-checkout__glow rounded-full blur-3xl"></div>
     </div>
 
     <div class="relative z-10 flex flex-col items-center max-w-lg mx-auto">
 
       <!-- Icône -->
-      <div class="animate-icon w-24 h-24 rounded-full bg-gradient-to-br from-amber-50 to-rose-50 flex items-center justify-center mb-8 shadow-lg shadow-amber-50 border border-amber-100">
+      <div class="animate-icon w-24 h-24 rounded-full after-checkout__icon flex items-center justify-center mb-8">
         <svg viewBox="0 0 52 52" class="w-10 h-10" fill="none">
-          <line x1="16" y1="16" x2="36" y2="36" stroke="#d1a054" stroke-width="3" stroke-linecap="round"/>
-          <line x1="36" y1="16" x2="16" y2="36" stroke="#d1a054" stroke-width="3" stroke-linecap="round"/>
+          <line x1="16" y1="16" x2="36" y2="36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <line x1="36" y1="16" x2="16" y2="36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
         </svg>
       </div>
 
-      <h1 class="animate-fade-1 text-4xl md:text-5xl font-semibold text-gray-900 tracking-tight mb-3">
+      <h1 class="animate-fade-1 after-checkout__title text-5xl md:text-6xl mb-3">
         Pas de souci.
       </h1>
 
-      <p class="animate-fade-2 text-lg text-gray-500 leading-relaxed mb-2">
+      <p class="animate-fade-2 text-lg after-checkout__muted leading-relaxed mb-2">
         Votre commande n'a pas été passée.
       </p>
-      <p class="animate-fade-2 text-sm text-gray-400 mb-10">
+      <p class="animate-fade-2 text-sm after-checkout__muted mb-10">
         Rien n'a été débité. La boutique vous attend.
       </p>
 
       <div class="animate-fade-3 flex flex-col sm:flex-row gap-3">
         <a
           href="/shop"
-          class="px-8 py-4 rounded-full bg-gray-900 text-white font-medium tracking-wide hover:bg-gray-700 transition-colors"
+          class="px-8 py-4 rounded-full after-checkout__cta font-bold"
         >
           Retour à la boutique
         </a>
@@ -59,7 +68,7 @@ import BaseLayout from '@/layouts/Base.astro'
 
     </div>
 
-    <footer class="absolute bottom-6 text-xs text-gray-300">
+    <footer class="absolute bottom-6 text-xs after-checkout__muted">
       Jérémie Alcaraz · Produits numériques
     </footer>
 
