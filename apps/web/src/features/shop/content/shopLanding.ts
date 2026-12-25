@@ -1,5 +1,6 @@
 import { COACHING_PACK_PRICE } from './pages/coaching-notion.page'
 import { formationNotionConfig } from './pages/formation-notion.page'
+import { FREE_TICKET } from './freeTicket'
 import { formatOfferPrice } from '../model/price'
 import type { ShopProduct } from '../model/types'
 
@@ -17,6 +18,10 @@ export type ShopNeed = {
   /** Suit le nom de l'offre et deux-points : commence en minuscule. */
   description: string
   price: string
+  /** Remplace l'appel découverte quand l'offre s'obtient directement. */
+  cta?: { label: string; href: string }
+  /** Étape suivante, affichée en second. */
+  next?: { label: string; href: string }
 }
 
 const capitalize = (value: string): string => value.charAt(0).toUpperCase() + value.slice(1)
@@ -83,7 +88,7 @@ export const buildShopLanding = (products: LandingProduct[]) => {
   ): ShopNeed | null =>
     source && { id, phrase, offer: source.title, href: source.href, description, price: capitalize(source.price) }
 
-  const needs = [
+  const needs: ShopNeed[] = [
     need(
       'point-precis',
       'Je suis bloqué sur un point précis',
@@ -108,12 +113,16 @@ export const buildShopLanding = (products: LandingProduct[]) => {
       communication,
       'un parcours de 3 mois pour intégrer l’IA à tes tâches, sans perdre la main.'
     ),
-    need(
-      'essayer',
-      'Je veux juste essayer un atelier',
-      ticket,
-      'ta place pour un événement en ligne. Il reste valable tant que tu ne l’utilises pas.'
-    ),
+    {
+      id: 'essayer',
+      phrase: 'Je veux juste essayer un atelier',
+      offer: FREE_TICKET.name,
+      href: FREE_TICKET.href,
+      description: 'ta place gratuite pour un événement en ligne. Tu en reçois un chaque mois avec ton compte.',
+      price: FREE_TICKET.price,
+      cta: { label: FREE_TICKET.cta, href: FREE_TICKET.href },
+      next: ticket ? { label: `Et pour venir plus souvent, le Ticket Violet (${ticket.price})`, href: ticket.href } : undefined,
+    },
   ].filter((item) => item !== null)
 
   return {

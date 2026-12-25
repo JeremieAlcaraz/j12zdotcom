@@ -5,6 +5,7 @@ import matter from 'gray-matter'
 import { OFFER_TYPES, PRICE_TYPES } from '../../content/model.ts'
 import { getProductPageConfig } from './content/productPageConfig.ts'
 import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
+import { FREE_TICKET } from './content/freeTicket.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
 import {
   LANDING_CALL_IMAGE,
@@ -70,7 +71,7 @@ describe('shop landing', () => {
   it('links every published offer', () => {
     const linked = new Set([
       ...landing.learnRows.map((row) => row.href),
-      ...landing.needs.map((need) => need.href),
+      ...landing.needs.map((need) => need.href).filter((href) => href !== FREE_TICKET.href),
       landing.integration.href,
       landing.ticket.href,
     ])
@@ -83,6 +84,14 @@ describe('shop landing', () => {
     expect(landing.integration.price).toBe('Sur devis')
     expect(plain(landing.ticket.price)).toBe('25 €')
     expect(landing.needs).toHaveLength(5)
+  })
+
+  it('starts with the free ticket, then the paid one', () => {
+    const essay = landing.needs.find((need) => need.id === 'essayer')
+    expect(essay).toMatchObject({ offer: 'Ticket Rose', price: 'Gratuit', cta: { href: FREE_TICKET.href } })
+    expect(essay.next.href).toBe('/shop/ticket-violet')
+    const withoutPaid = buildShopLanding(products.filter((product) => product.slug !== 'ticket-violet'))
+    expect(withoutPaid.needs.find((need) => need.id === 'essayer').next).toBeUndefined()
   })
 
   it('drops an unpublished offer instead of linking to a redirect', () => {
@@ -165,11 +174,18 @@ describe('shop catalogue', () => {
   const items = buildCatalogue([...published, ...TEST_PRODUCTS])
   const search = (query, shelf = '') => items.filter((item) => matchesCatalogue(item, { shelf, query })).map((item) => item.slug)
 
-  it('lists every published offer once, and hides empty shelves', () => {
+  it('lists every published offer once with the free ticket, and hides empty shelves', () => {
     const live = buildCatalogue(published)
-    expect(live.map((item) => item.slug).sort()).toEqual([...slugs].sort())
+    expect(live.map((item) => item.slug).sort()).toEqual([...slugs, 'ticket-rose'].sort())
     expect(listShelves(live).map((shelf) => shelf.id)).toEqual(['formations', 'services', 'evenements'])
     expect(listShelves(items).map((shelf) => shelf.id)).toEqual(['templates', 'formations', 'services', 'evenements'])
+  })
+
+  it('shows the free ticket just before the paid one', () => {
+    const events = search('', 'evenements')
+    expect(events.slice(0, 2)).toEqual(['ticket-rose', 'ticket-violet'])
+    expect(items.find((item) => item.slug === 'ticket-rose')).toMatchObject({ price: 'Gratuit', href: FREE_TICKET.href })
+    expect(search('ticket rose')).toEqual(expect.arrayContaining(['ticket-rose']))
   })
 
   it('filters by shelf and searches without accents, case or word order', () => {

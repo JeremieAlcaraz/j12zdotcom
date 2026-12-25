@@ -1,3 +1,4 @@
+import { FREE_TICKET } from '../content/freeTicket'
 import { formatOfferPrice } from '../model/price'
 import type { ShopProduct } from '../model/types'
 
@@ -41,9 +42,25 @@ export const normalizeSearch = (value: string): string =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 
+const FREE_TICKET_PITCH = 'Ta place gratuite pour un événement en ligne, chaque mois avec ton compte.'
+
+const FREE_TICKET_ITEM: CatalogueItem = {
+  slug: FREE_TICKET.slug,
+  href: FREE_TICKET.href,
+  name: FREE_TICKET.name,
+  pitch: FREE_TICKET_PITCH,
+  price: FREE_TICKET.price,
+  kind: 'Événement',
+  shelf: 'evenements',
+  isTest: false,
+  search: normalizeSearch(`${FREE_TICKET.name} Événements ${FREE_TICKET_PITCH} essai essayer découvrir`),
+}
+
+/** Offres publiées, précédées du Ticket Rose dans le rayon Événements. */
 export const buildCatalogue = (products: ShopProduct[]): CatalogueItem[] =>
-  CATALOGUE_SHELVES.flatMap((shelf) =>
-    products
+  CATALOGUE_SHELVES.flatMap((shelf) => [
+    ...(shelf.id === FREE_TICKET_ITEM.shelf ? [FREE_TICKET_ITEM] : []),
+    ...products
       .filter((product) => (shelf.offerTypes as readonly string[]).includes(product.offerType ?? ''))
       .map((product) => {
         const kind = product.offerType === 'coaching' ? 'Coaching' : shelf.single
@@ -61,8 +78,8 @@ export const buildCatalogue = (products: ShopProduct[]): CatalogueItem[] =>
             [product.title, kind, shelf.label, pitch, product.description, ...product.categories].join(' ')
           ),
         }
-      })
-  )
+      }),
+  ])
 
 export const listShelves = (items: CatalogueItem[]) =>
   CATALOGUE_SHELVES.filter((shelf) => items.some((item) => item.shelf === shelf.id))

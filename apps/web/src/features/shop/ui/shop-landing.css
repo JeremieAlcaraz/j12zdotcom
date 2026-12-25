@@ -105,6 +105,19 @@
   font-weight: 800;
 }
 
+/* Étape suivante, plus discrète que l'action principale */
+.shop-landing .shop-landing__next {
+  margin: 20px 0 0;
+  color: var(--shop-landing-ink-soft);
+  font-size: 16px;
+}
+
+.shop-landing__next a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Dessins : même contour que le personnage. --draw-scale compense l'échelle de chaque reprise. */
 .shop-draw-defs {
   position: absolute;
@@ -126,6 +139,8 @@
 .shop-draw--green { fill: var(--shop-draw-green); }
 .shop-draw--yellow { fill: var(--shop-draw-yellow); }
 .shop-draw--ticket { fill: var(--shop-draw-ticket); }
+/* Ticket Rose : le même ticket, en rose */
+.shop-draw--free { --shop-draw-ticket: var(--shop-draw-ticket-free); }
 .shop-draw--line-paper { stroke: var(--shop-draw-paper); }
 .shop-draw--line-blue { stroke: var(--shop-draw-blue); }
 .shop-draw--line-rose,

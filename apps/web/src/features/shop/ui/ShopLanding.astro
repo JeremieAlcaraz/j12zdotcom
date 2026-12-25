@@ -2,6 +2,7 @@
 import '@features/shop/ui/shop-landing.css'
 import '@features/shop/ui/shop-catalogue.css'
 import ShopLandingDrawings from '@features/shop/ui/ShopLandingDrawings.astro'
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
 import { buildShopLanding, DISCOVERY_CALL_URL, getLandingTestimonials } from '@features/shop/content/shopLanding'
 import {
   LANDING_CALL_IMAGE,
@@ -64,17 +65,15 @@ const todoux = '/images/reactions/todoux'
             </a>
           </li>
         )}
-        {ticket && (
-          <li>
-            <a href={equipHref} class="shop-landing__door" data-tone="try">
-              <img {...LANDING_DOOR_IMAGES.equip} />
-              <span class="shop-landing__door-text">
-                <span class="shop-landing__door-title">M’équiper</span>
-                <span class="shop-landing__door-price">Dès {ticket.price}</span>
-              </span>
-            </a>
-          </li>
-        )}
+        <li>
+          <a href="/shop" class="shop-landing__door" data-tone="try">
+            <img {...LANDING_DOOR_IMAGES.equip} />
+            <span class="shop-landing__door-text">
+              <span class="shop-landing__door-title">M’équiper</span>
+              <span class="shop-landing__door-price">Essai gratuit</span>
+            </span>
+          </a>
+        </li>
       </ul>
       <p class="shop-landing__browse">
         <a class="shop-link" href="/shop">Parcourir toute la boutique</a>
@@ -132,40 +131,31 @@ const todoux = '/images/reactions/todoux'
     </section>
   )}
 
-  {ticket && (
-    <section id="m-equiper" class="shop-landing__wrap shop-landing__section" aria-labelledby="m-equiper-titre">
-      <div class="shop-landing__text">
-        {hasTemplates ? (
-          <>
-            <h2 id="m-equiper-titre">Pars d’une base déjà rangée.</h2>
-            <p>Tu préfères avancer par toi-même&nbsp;? Des templates Notion prêts à l’emploi, à adapter à ta façon de travailler.</p>
-            <div class="shop-landing__action">
-              <a class="shop-landing__button" href={equipHref}>Voir les templates</a>
-              <a class="shop-link" href={ticket.href}>Ou un Ticket Violet pour un événement, {ticket.price}</a>
-            </div>
-          </>
-        ) : (
-          <>
-            <h2 id="m-equiper-titre">Viens essayer<br />en ligne.</h2>
-            <p>Un Ticket Violet te donne ta place pour un événement. Il reste valable tant que tu ne l’utilises pas.</p>
-            <div class="shop-landing__action">
-              <a class="shop-landing__button" href={ticket.href}>Prendre un ticket</a>
-              <strong>{ticket.price}</strong>
-            </div>
-          </>
-        )}
+  <section id="m-equiper" class="shop-landing__wrap shop-landing__section" aria-labelledby="m-equiper-titre">
+    <div class="shop-landing__text">
+      <h2 id="m-equiper-titre">Commence par un essai gratuit.</h2>
+      <p>Avec ton compte, tu reçois un Ticket Rose chaque mois : ta place pour un événement en ligne. Il se renouvelle, sans se cumuler.</p>
+      <div class="shop-landing__action">
+        <a class="shop-landing__button" href={FREE_TICKET.href}>{FREE_TICKET.cta}</a>
+        <strong>{FREE_TICKET.price}</strong>
+        <a class="shop-link" href={equipHref}>{hasTemplates ? 'Voir les templates' : 'Parcourir la boutique'}</a>
       </div>
-      <div class="shop-landing__tile" data-tone="try">
-        {hasTemplates ? (
-          <img {...LANDING_TILE_IMAGES.equip} loading="lazy" />
-        ) : (
-          <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
-            <use href="#shop-ticket" transform="translate(56 178) rotate(-9) scale(1.38)" style="--draw-scale:1.38"></use>
-          </svg>
-        )}
-      </div>
-    </section>
-  )}
+      {ticket && (
+        <p class="shop-landing__next">
+          Envie de venir plus souvent&nbsp;? <a href={ticket.href}>Le Ticket Violet ({ticket.price})</a> reste valable tant que tu ne l’utilises pas.
+        </p>
+      )}
+    </div>
+    <div class="shop-landing__tile" data-tone="try">
+      {hasTemplates ? (
+        <img {...LANDING_TILE_IMAGES.equip} loading="lazy" />
+      ) : (
+        <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
+          <use class="shop-draw--free" href="#shop-ticket" transform="translate(56 178) rotate(-9) scale(1.38)" style="--draw-scale:1.38"></use>
+        </svg>
+      )}
+    </div>
+  </section>
 
   {testimonials.length > 0 && (
     <section class="shop-landing__reviews" aria-labelledby="avis-titre">
@@ -207,11 +197,18 @@ const todoux = '/images/reactions/todoux'
                     <a href={need.href}>{need.offer}</a>&nbsp;: {need.description}
                   </p>
                   <div class="shop-landing__action">
-                    <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
-                      On en parle 20 minutes
-                    </a>
+                    {need.cta ? (
+                      <a class="shop-landing__button" href={need.cta.href}>{need.cta.label}</a>
+                    ) : (
+                      <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
+                        On en parle 20 minutes
+                      </a>
+                    )}
                     <strong>{need.price}</strong>
                   </div>
+                  {need.next && (
+                    <p class="shop-landing__next"><a href={need.next.href}>{need.next.label}</a></p>
+                  )}
                 </div>
               </details>
             ))}

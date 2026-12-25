@@ -3,7 +3,7 @@
 import type { ShelfId } from '@features/shop/lib/catalogue'
 
 type Props = { slug: string; shelf: ShelfId }
-type Drawing = { id: string; x: number; y: number; scale: number; rotate?: number }
+type Drawing = { id: string; x: number; y: number; scale: number; rotate?: number; free?: boolean }
 
 const { slug, shelf } = Astro.props
 
@@ -25,6 +25,7 @@ const byShelf: Record<ShelfId, Drawing[]> = {
   evenements: [{ id: 'ticket', x: 52, y: 84, scale: 0.86, rotate: -9 }, star(64, 50, 0.8), star(322, 196)],
 }
 const bySlug: Record<string, Drawing[]> = {
+  'ticket-rose': [{ id: 'ticket', x: 52, y: 84, scale: 0.86, rotate: -9, free: true }, star(64, 50, 0.8), star(322, 196)],
   'test-crm-starter': [{ id: 'contacts', x: 72, y: 36, scale: 0.72 }, star(318, 192)],
   'test-second-cerveau': [{ id: 'brain', x: 90, y: 42, scale: 1 }, star(62, 70, 0.8), star(306, 58)],
   'test-suivi-projets': [{ id: 'kanban', x: 72, y: 36, scale: 0.72 }, star(318, 192)],
@@ -38,8 +39,9 @@ const drawings = bySlug[slug] ?? byShelf[shelf]
 
 <div class="shop-cover" data-tone={TONES[shelf]}>
   <svg viewBox="0 0 360 240" aria-hidden="true" focusable="false">
-    {drawings.map(({ id, x, y, scale, rotate = 0 }) => (
+    {drawings.map(({ id, x, y, scale, rotate = 0, free }) => (
       <use
+        class:list={[free && 'shop-draw--free']}
         href={`#shop-${id}`}
         transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}
         style={`--draw-scale:${scale}`}
