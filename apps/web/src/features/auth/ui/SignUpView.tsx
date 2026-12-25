@@ -2,6 +2,7 @@ import { AuthView } from '@daveyplate/better-auth-ui'
 import { useEffect, useState } from 'react'
 import { authClient } from '@/lib/auth-client'
 
+import { AuthPageHeading } from './AuthPageHeading'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
@@ -62,6 +63,7 @@ export default function SignUpView({
   redirectTo = '/',
   fallback,
   withProvider = true,
+  pageHeading = false,
 }: AuthEntryViewProps) {
   const [welcomePreviewMode, setWelcomePreviewMode] = useState(isWelcomePreviewEnabled)
   const [welcomeModalOpen, setWelcomeModalOpen] = useState(isWelcomePreviewEnabled)
@@ -195,6 +197,11 @@ export default function SignUpView({
           classNames={signUpAuthViewClassNames}
           localization={authViewLocalization}
           view="SIGN_UP"
+          cardHeader={
+            pageHeading ? (
+              <AuthPageHeading title={authViewLocalization.SIGN_UP} description={authViewLocalization.SIGN_UP_DESCRIPTION} />
+            ) : undefined
+          }
           redirectTo={redirectTo}
           socialLayout="horizontal"
         />

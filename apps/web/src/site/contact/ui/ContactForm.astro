@@ -12,7 +12,7 @@ import AnimatedCat from '@jeremie/ui/atoms/AnimatedCat.astro'
 
 // Type Script : les pages peuvent importer ce type si besoin.
 export interface ContactFormProps {
-  /** Titre H2 au-dessus du formulaire. */
+  /** Titre principal (h1) au-dessus du formulaire. */
   title?: string
   /** Court texte d’intro / call-to-action. */
   description?: string
@@ -40,9 +40,9 @@ const {
         <div class="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-[var(--ds-primary-ink)]">
           👋 Discutons ensemble !
         </div>
-        <h2 class="bg-gradient-to-r from-[var(--ds-primary-ink)] to-[var(--ds-secondary-ink)] bg-clip-text text-4xl font-extrabold tracking-tight text-transparent drop-shadow-[0_1px_1px_color-mix(in_srgb,var(--color-base-content)_28%,transparent)] sm:text-5xl">
+        <h1 class="bg-gradient-to-r from-[var(--ds-primary-ink)] to-[var(--ds-secondary-ink)] bg-clip-text text-4xl font-extrabold tracking-tight text-transparent drop-shadow-[0_1px_1px_color-mix(in_srgb,var(--color-base-content)_28%,transparent)] sm:text-5xl">
           {title}
-        </h2>
+        </h1>
         <p class="text-lg md:text-xl font-medium text-base-content/90 max-w-lg mx-auto lg:mx-0 leading-relaxed">
           {description}
         </p>

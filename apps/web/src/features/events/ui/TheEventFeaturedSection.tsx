@@ -8,9 +8,12 @@ import EventLevelBadge from './EventLevelBadge'
 
 interface TheEventFeaturedSectionProps {
   event: EventCardType
+  /** Vrai quand aucune autre section ne porte le titre principal de la page. */
+  isPageTitle?: boolean
 }
 
-export default function TheEventFeaturedSection({ event }: TheEventFeaturedSectionProps) {
+export default function TheEventFeaturedSection({ event, isPageTitle = false }: TheEventFeaturedSectionProps) {
+  const Title = isPageTitle ? 'h1' : 'h2'
   const imageSrc = event.image?.trim() || '/og-image.jpg'
 
   useEffect(() => {
@@ -98,7 +101,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
 
             {/* Titre de l'event */}
             <div className="flex flex-col gap-2">
-              <h2
+              <Title
                 className="font-display font-bold leading-snug relative w-fit"
                 style={{
                   fontSize: 'clamp(1.5rem, 2.4vw, 2rem)',
@@ -109,7 +112,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
                 }}
               >
                 {event.title}
-              </h2>
+              </Title>
               {event.excerpt && (
                 <p
                   className="font-sans leading-relaxed"

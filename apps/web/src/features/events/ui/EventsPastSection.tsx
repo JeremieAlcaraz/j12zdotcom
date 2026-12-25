@@ -19,9 +19,12 @@ const pickPastMessage = (seed: string) =>
 
 interface EventsPastSectionProps {
   pastEvents: EventCardType[];
+  /** Vrai quand aucune autre section ne porte le titre principal de la page. */
+  isPageTitle?: boolean;
 }
 
-export default function EventsPastSection({ pastEvents }: EventsPastSectionProps) {
+export default function EventsPastSection({ pastEvents, isPageTitle = false }: EventsPastSectionProps) {
+  const Title = isPageTitle ? motion.h1 : motion.h2;
   const scrollRef = useRef<HTMLDivElement>(null);
   const { scrollXProgress } = useScroll({ container: scrollRef });
 
@@ -42,7 +45,7 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
       style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        <motion.h2
+        <Title
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -53,7 +56,7 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
           <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--event-replay-color, var(--ds-primary))' }}>
             <HandDrawnUnderline className="w-full h-3" />
           </div>
-        </motion.h2>
+        </Title>
         <p className="mt-4 max-w-md" style={{ color: 'var(--card-text-muted)' }}>
           Remontez le temps et retrouvez les événements qui ont marqué la communauté.
         </p>

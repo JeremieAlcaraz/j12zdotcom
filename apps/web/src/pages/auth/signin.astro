@@ -16,6 +16,6 @@ const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
   noindex={true}
 >
   <section class="mx-auto max-w-xl py-12">
-    <SignInView client:load redirectTo={redirectTo} />
+    <SignInView client:load pageHeading redirectTo={redirectTo} />
   </section>
 </BaseLayout>

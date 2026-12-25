@@ -53,7 +53,7 @@ const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des co
   <!-- Full-width hero zone: featured event + horizontal scroll -->
   <div slot="hero">
     {featuredEvent && (
-      <TheEventFeaturedSection client:load event={featuredEvent} />
+      <TheEventFeaturedSection client:load event={featuredEvent} isPageTitle={upcomingEvents.length === 0} />
     )}
     {upcomingEvents.length > 0 && (
       <EventsHeroSection client:load upcomingEvents={upcomingEvents} />
@@ -64,6 +64,7 @@ const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des co
   <EventsPastSection
     client:load
     pastEvents={pastEvents}
+    isPageTitle={!featuredEvent}
   />
 
   <CuratorCatIsland client:idle={{ timeout: 2000 }} />
