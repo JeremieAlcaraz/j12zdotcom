@@ -38,16 +38,16 @@ export const defaultLinks: NavLink[] = [
     tooltip: 'Des moments pour se retrouver et grandir ensemble 🌱',
   },
   {
-    href: '/shop',
-    label: 'Boutique',
-    icon: 'shopping-bag',
-    tooltip: 'Tout ce que je propose, à parcourir à ton rythme 🌸',
-  },
-  {
     href: '/accompagnement',
     label: 'Accompagnement',
     icon: 'hand-heart',
     tooltip: 'Je te forme, ou je construis ton espace Notion avec toi 🫶',
+  },
+  {
+    href: '/shop',
+    label: 'Boutique',
+    icon: 'shopping-bag',
+    tooltip: 'Tout ce que je propose, à parcourir à ton rythme 🌸',
   },
 ] satisfies NavLink[]
 
