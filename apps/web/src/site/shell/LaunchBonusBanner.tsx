@@ -31,7 +31,7 @@ export default function LaunchBonusBanner({ endsAt }: LaunchBonusBannerProps) {
     <aside
       id="launch-bonus-banner-container"
       aria-label="Bonus de lancement tickets roses"
-      className="relative z-40 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center bg-[var(--page-sun)] text-[var(--page-ink)]"
+      className="relative z-40 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center border-y-2 border-[var(--page-banner-line)] bg-[var(--page-banner)] text-[var(--page-on-banner)]"
     >
       <div className="overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,black_2rem,black_calc(100%-2rem),transparent)]">
         <motion.div
@@ -64,7 +64,7 @@ export default function LaunchBonusBanner({ endsAt }: LaunchBonusBannerProps) {
       <button
         type="button"
         aria-label="Masquer le bonus de lancement"
-        className="mr-3 grid size-7 place-items-center rounded-full border-2 border-current text-base leading-none font-bold transition hover:bg-[var(--page-paper)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        className="mr-3 grid size-7 place-items-center rounded-full border-2 border-current text-base leading-none font-bold transition hover:bg-[var(--page-on-banner)] hover:text-[var(--page-banner)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         onClick={dismiss}
       >
         ×

@@ -14,6 +14,9 @@
   --page-violet: #a99ad0;
   --page-action: #241c3d;
   --page-on-action: #ffffff;
+  --page-banner: #241c3d;
+  --page-banner-line: #241c3d;
+  --page-on-banner: #ffffff;
   --page-footer: #241c3d;
   --page-on-footer: #ffffff;
   --page-on-footer-soft: #d9d3e8;
@@ -37,5 +40,8 @@
   --page-violet: #5f4e9c;
   --page-action: #fbf5fa;
   --page-on-action: #241c3d;
+  --page-banner: #241c3d;
+  --page-banner-line: #7a68bd;
+  --page-on-banner: #fbf5fa;
   --page-footer: #211a35;
 }
