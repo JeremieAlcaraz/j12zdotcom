@@ -22,6 +22,7 @@ export type CatalogueItem = {
   kind: string
   shelf: ShelfId
   isTest: boolean
+  isFree?: boolean
   /** Texte normalisé dans lequel la recherche travaille. */
   search: string
 }
@@ -53,14 +54,15 @@ const FREE_TICKET_ITEM: CatalogueItem = {
   kind: 'Événement',
   shelf: 'evenements',
   isTest: false,
+  isFree: true,
   search: normalizeSearch(`${FREE_TICKET.name} Événements ${FREE_TICKET_PITCH} essai essayer découvrir`),
 }
 
-/** Offres publiées, précédées du Ticket Rose dans le rayon Événements. */
-export const buildCatalogue = (products: ShopProduct[]): CatalogueItem[] =>
-  CATALOGUE_SHELVES.flatMap((shelf) => [
-    ...(shelf.id === FREE_TICKET_ITEM.shelf ? [FREE_TICKET_ITEM] : []),
-    ...products
+/** Le Ticket Rose gratuit d'abord, puis les offres publiées rayon par rayon. */
+export const buildCatalogue = (products: ShopProduct[]): CatalogueItem[] => [
+  FREE_TICKET_ITEM,
+  ...CATALOGUE_SHELVES.flatMap((shelf) =>
+    products
       .filter((product) => (shelf.offerTypes as readonly string[]).includes(product.offerType ?? ''))
       .map((product) => {
         const kind = product.offerType === 'coaching' ? 'Coaching' : shelf.single
@@ -78,8 +80,9 @@ export const buildCatalogue = (products: ShopProduct[]): CatalogueItem[] =>
             [product.title, kind, shelf.label, pitch, product.description, ...product.categories].join(' ')
           ),
         }
-      }),
-  ])
+      })
+  ),
+]
 
 export const listShelves = (items: CatalogueItem[]) =>
   CATALOGUE_SHELVES.filter((shelf) => items.some((item) => item.shelf === shelf.id))

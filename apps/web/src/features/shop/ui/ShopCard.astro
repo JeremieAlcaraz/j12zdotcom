@@ -9,6 +9,7 @@ const { item } = Astro.props
 <a class="shop-card" href={item.href}>
   <ShopCover slug={item.slug} shelf={item.shelf}>
     {item.isTest && <span class="shop-badge">Test</span>}
+    {item.isFree && <span class="shop-badge" aria-hidden="true">Gratuit</span>}
   </ShopCover>
   <span class="shop-card__kind">{item.kind}</span>
   <h3 class="shop-card__name">{item.name}</h3>

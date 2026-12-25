@@ -188,6 +188,19 @@ describe('shop catalogue', () => {
     expect(search('ticket rose')).toEqual(expect.arrayContaining(['ticket-rose']))
   })
 
+  it('opens the whole shop with the free ticket, shown once', () => {
+    for (const list of [items, buildCatalogue(published)]) {
+      expect(list[0]).toMatchObject({ slug: 'ticket-rose', isFree: true })
+      expect(list.filter((item) => item.slug === 'ticket-rose')).toHaveLength(1)
+    }
+    expect(listShelves(items).at(-1).id).toBe('evenements')
+  })
+
+  it('offers the free ticket before the purchase on the Ticket Violet page', () => {
+    const hero = getProductPageConfig({ slug: 'ticket-violet' }).sections.find((section) => section.type === 'hero')
+    expect(hero.content.discover.cta).toMatchObject({ action: 'url', href: FREE_TICKET.href })
+  })
+
   it('filters by shelf and searches without accents, case or word order', () => {
     expect(search('')).toHaveLength(items.length)
     expect(search('', 'services')).toEqual(['integration-notion'])

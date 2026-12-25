@@ -32,6 +32,8 @@ const heroSectionSchema = z.object({
     eyebrow: z.string().optional(),
     title: z.string().min(1),
     subtitle: z.string().min(1),
+    /** Première étape plus douce, proposée avant l'achat. */
+    discover: z.object({ title: z.string().min(1), text: z.string().min(1), cta: ctaSchema }).optional(),
     microCopy: z.string().optional(),
     ctaPrimary: ctaSchema.optional(),
     ctaSecondary: ctaSchema.optional(),

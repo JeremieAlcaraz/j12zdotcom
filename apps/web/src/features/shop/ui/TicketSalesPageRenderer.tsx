@@ -160,7 +160,7 @@ const TicketBackButton = ({ onBack }: { onBack: () => void }) => (
 )
 
 const TicketHeroSection = ({ section, product }: { section: Extract<ProductPageSection, { type: 'hero' }>; product: ShopProduct }) => {
-  const { eyebrow, title, subtitle, microCopy, ctaPrimary, ctaSecondary } = section.content
+  const { eyebrow, title, subtitle, discover, microCopy, ctaPrimary, ctaSecondary } = section.content
 
   return (
     <section className="relative flex flex-col justify-center">
@@ -173,6 +173,14 @@ const TicketHeroSection = ({ section, product }: { section: Extract<ProductPageS
         <h1 className="text-[2.8rem] sm:text-5xl md:text-6xl font-bold leading-[1.08] mb-6 tracking-tight" style={{ color: 'var(--ds-text)' }}>{title}</h1>
 
         <p className="text-base md:text-lg max-w-lg mb-8 font-medium leading-relaxed" style={{ color: 'color-mix(in srgb, var(--ds-text) 70%, transparent)' }}>{subtitle}</p>
+
+        {discover && (
+          <div className="mb-8 max-w-md rounded-2xl p-5" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-secondary) 14%, transparent)' }}>
+            <p className="font-bold" style={{ color: 'var(--ds-text)' }}>{discover.title}</p>
+            <p className="mt-1 text-sm leading-relaxed" style={{ color: 'color-mix(in srgb, var(--ds-text) 75%, transparent)' }}>{discover.text}</p>
+            <a href={resolveCtaHref(discover.cta)} className="mt-2 inline-flex min-h-11 items-center font-bold underline underline-offset-4" style={{ color: 'var(--ds-text)' }}>{discover.cta.label}</a>
+          </div>
+        )}
 
         <div className="flex flex-col gap-4 max-w-md">
           {ctaPrimary && <TicketCtaButton cta={ctaPrimary} product={product} tone="primary" />}

@@ -1,3 +1,4 @@
+import { FREE_TICKET } from '../freeTicket'
 import type { ProductPageConfig } from '../productPageConfig'
 
 export const ticketVioletConfig: ProductPageConfig = {
@@ -10,7 +11,13 @@ export const ticketVioletConfig: ProductPageConfig = {
       content: {
         eyebrow: 'Événements · Participation',
         title: 'Ticket Violet : participe à l’événement de ton choix, quand tu veux.',
-        subtitle: 'Le Ticket Violet est le ticket payant pour réserver ta place immédiatement. 1 ticket = 1 inscription.',
+        subtitle:
+          'Pour venir plus souvent, ou garder une place d’avance : ton Ticket Violet reste valable tant que tu ne l’utilises pas. 1 ticket = 1 inscription.',
+        discover: {
+          title: 'Tu veux d’abord découvrir ?',
+          text: 'Le Ticket Rose est gratuit : il arrive avec ton compte et se renouvelle chaque mois, sans se cumuler.',
+          cta: { label: FREE_TICKET.cta, action: 'url', href: FREE_TICKET.href },
+        },
         microCopy: 'Prix affiché sur cette page = prix checkout Stripe (source DB canonique).',
         ctaPrimary: { label: 'Acheter un Ticket Violet — 25€', action: 'checkout' },
         ctaSecondary: {
