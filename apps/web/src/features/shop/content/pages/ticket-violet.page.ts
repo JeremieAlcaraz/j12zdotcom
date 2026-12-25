@@ -18,8 +18,7 @@ export const ticketVioletConfig: ProductPageConfig = {
           text: 'Le Ticket Rose est gratuit : il arrive avec ton compte et se renouvelle chaque mois, sans se cumuler.',
           cta: { label: FREE_TICKET.cta, action: 'url', href: FREE_TICKET.href },
         },
-        microCopy: 'Prix affiché sur cette page = prix checkout Stripe (source DB canonique).',
-        ctaPrimary: { label: 'Acheter un Ticket Violet — 25€', action: 'checkout' },
+        ctaPrimary: { label: 'Acheter un Ticket Violet — 25\u00a0€', action: 'checkout' },
         ctaSecondary: {
           label: 'Acheter avec mes Love Coins',
           action: 'redeemCoins',

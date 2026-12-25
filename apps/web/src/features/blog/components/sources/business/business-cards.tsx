@@ -39,9 +39,9 @@ export const ZenBundleCard: React.FC = () => {
           </div>
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
-              <span className="text-xs text-slate-400 line-through">Valeur : 97€</span>
+              <span className="text-xs text-slate-400 line-through">Valeur : 97&nbsp;€</span>
               <span className="text-salmon-500 text-xl font-bold">
-                49€ <span className="text-xs font-normal text-slate-400">/ offre douceur</span>
+                49&nbsp;€ <span className="text-xs font-normal text-slate-400">/ offre douceur</span>
               </span>
             </div>
             <button className="hover:bg-salmon-400 rounded-xl bg-slate-800 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-slate-200 transition-colors">

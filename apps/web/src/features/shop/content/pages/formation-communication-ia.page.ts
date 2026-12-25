@@ -158,7 +158,7 @@ export const formationCommunicationIaConfig: ProductPageConfig = {
       content: {
         title: 'Financement et tarif',
         display: 'pricing',
-        priceLabel: 'À partir de 3000\u00A0€',
+        priceLabel: 'À partir de 3\u00a0000\u00a0€',
         priceSubtext: 'pour 3 mois d’accompagnement',
         note: 'Le rendez-vous découverte sert à vérifier le bon format avant toute démarche administrative.',
         items: [

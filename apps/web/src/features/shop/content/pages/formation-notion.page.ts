@@ -12,7 +12,7 @@ export const formationNotionConfig: ProductPageConfig = {
         title: "Formation Notion : moins d'outils, plus d'espace pour penser.",
         subtitle:
           "Construis un espace Notion simple, fiable et vraiment utile. Une méthode accompagnée pour t'organiser sans stress, sans culpabilité et retrouver une charge mentale légère.",
-        microCopy: '7 h · À partir de 1 000 € · cadré après un appel diagnostic',
+        microCopy: '7 h · À partir de 1\u00a0000\u00a0€ · cadré après un appel diagnostic',
         ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
         ctaSecondary: { label: 'Voir l’accompagnement', action: 'anchor', target: 'accompaniment_method' },
       },
@@ -187,7 +187,7 @@ export const formationNotionConfig: ProductPageConfig = {
           {
             id: 'quels-sont-tes-tarifs',
             question: 'Quels sont tes tarifs ?',
-            answer: "L’accompagnement commence à partir de 1 000 €. Le tarif final dépend du périmètre, du nombre de sessions et du niveau de mise en place souhaité. On le clarifie ensemble après l’appel découverte, avant de commencer.",
+            answer: "L’accompagnement commence à partir de 1\u00a0000\u00a0€. Le tarif final dépend du périmètre, du nombre de sessions et du niveau de mise en place souhaité. On le clarifie ensemble après l’appel découverte, avant de commencer.",
           },
           {
             id: 'financement',

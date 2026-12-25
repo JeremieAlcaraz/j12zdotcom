@@ -192,7 +192,7 @@ const TicketHeroSection = ({ section, product }: { section: Extract<ProductPageS
           )}
         </div>
 
-        <p className="mt-8 text-[10px] uppercase tracking-widest opacity-40" style={{ color: 'var(--ds-text)' }}>{microCopy}</p>
+        {microCopy && <p className="mt-8 text-sm" style={{ color: 'var(--card-text-muted)' }}>{microCopy}</p>}
       </motion.div>
     </section>
   )
@@ -216,7 +216,7 @@ const TicketCardStack = ({ sections }: { sections: Extract<ProductPageSection, {
 
   return (
     <div aria-describedby={dragId} className="relative w-full h-[450px] md:h-[400px] flex justify-center">
-      <p id={dragId} className="sr-only">Swiper la carte du dessus pour voir plus</p>
+      <p id={dragId} className="sr-only">Fais glisser la carte du dessus pour voir plus</p>
       <img
         src="/todoux-with-paid-ticket-eyes-stars-no-bg.webp"
         alt=""
@@ -271,7 +271,7 @@ const TicketBulletListCard = ({ section, index, isTop }: { section: Extract<Prod
       </ul>
 
       <div className="mt-auto pt-6 text-[10px] uppercase font-bold tracking-widest text-center flex items-center justify-center gap-2 transition-opacity duration-300" style={{ color: 'var(--ds-text)', opacity: isTop ? 0.3 : 0 }}>
-        <span>Swiper pour voir plus</span>
+        <span>Fais glisser pour voir plus</span>
         <ArrowRight className="h-3 w-3" />
       </div>
     </div>
