@@ -123,14 +123,14 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
 
       {/* ── Hero ──────────────────────────────────────────── */}
       <section className="pt-16 pb-20 px-8 md:px-16 max-w-5xl mx-auto flex flex-col items-center text-center dc-fade-up">
-        <div className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold shadow-sm backdrop-blur-md" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 70%, transparent)', border: '1px solid var(--blog-card-border)', color: 'var(--blog-text)' }}>
+        <div className="mb-6 inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold shadow-sm backdrop-blur-md" style={{ backgroundColor: 'color-mix(in oklch, var(--blog-card-bg) 70%, transparent)', border: '1px solid var(--blog-card-border)', color: 'var(--blog-text)' }}>
           <Heart size={13} style={{ color: 'var(--blog-salmon)' }} />
           <span>Pensé avec douceur</span>
         </div>
 
         <h1 className="font-serif text-6xl md:text-8xl text-slate-800 tracking-tight leading-[1.05] mb-8">
           L'art de la <br />
-          <span className="italic font-light text-slate-400">lenteur numérique</span>
+          <span className="text-slate-400">lenteur numérique</span>
         </h1>
 
         <p className="text-lg text-slate-500 max-w-xl font-light leading-relaxed">
@@ -159,7 +159,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
               <h2 className="blog-listing-title font-serif text-4xl md:text-5xl leading-tight transition-colors duration-500" style={{ color: 'var(--blog-text)' }}>
                 {featured.title}
               </h2>
-              <p className="text-xl font-serif leading-relaxed" style={{ color: 'var(--blog-text-muted)' }}>
+              <p className="text-xl leading-relaxed" style={{ color: 'var(--blog-text-muted)' }}>
                 {featured.desc}
               </p>
               <div className="flex items-center gap-6 text-sm" style={{ color: 'var(--blog-text-light)' }}>
@@ -213,7 +213,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
       {/* ── Grille décalée ───────────────────────────────── */}
       <section className="max-w-5xl mx-auto px-6">
         {filteredArticles.length === 0 ? (
-          <div className="text-center py-32 text-slate-400 font-serif italic text-xl">
+          <div className="text-center py-32 text-slate-400 text-xl">
             Aucun article dans cette catégorie pour l'instant.
           </div>
         ) : (

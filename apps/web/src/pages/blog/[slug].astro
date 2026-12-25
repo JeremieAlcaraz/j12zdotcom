@@ -574,11 +574,11 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
   .article-standard-title {
     margin: 0 auto 1.55rem;
     max-width: 42rem;
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-family-display);
     font-size: clamp(1.66rem, 2.93vw, 2.38rem);
-    font-weight: 700;
+    font-weight: 900;
     line-height: 1.12;
-    letter-spacing: -0.032em;
+    letter-spacing: -0.01em;
     text-align: left;
     color: var(--blog-text);
   }
@@ -812,9 +812,9 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
 
   /* Titre */
   .article-title {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-family-display);
     font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
+    font-weight: 900;
     color: #2d2d2d;
     line-height: 1.15;
     letter-spacing: -0.02em;

@@ -1,24 +1,5 @@
 /* Pages /accompagnement (Notion et IA) et /shop. Les couleurs vivent dans shop.css (--shop-landing-*), en version jour et nuit. */
 
-/* Nunito variable (OFL, @fontsource-variable/nunito) : graisses 800-900 réelles.
-   Famille à part pour ne pas changer le rendu des autres pages. */
-@font-face {
-  font-family: 'Nunito Variable';
-  src: url('/fonts/nunito-variable.woff2') format('woff2');
-  font-weight: 200 1000;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Zain (OFL), la police de la charte : grands titres seulement. */
-@font-face {
-  font-family: 'Zain';
-  src: url('/fonts/zain-black.woff2') format('woff2');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 .shop-landing {
   --radius: 32px;
   --section-gap: 128px;
@@ -37,7 +18,7 @@
 .shop-landing :is(h1, h2),
 .shop-landing__door-title {
   color: inherit;
-  font-family: 'Zain', 'Nunito Variable', var(--font-family-sans);
+  font-family: var(--font-family-display);
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.01em;
