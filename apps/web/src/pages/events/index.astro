@@ -2,8 +2,14 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/Base.astro'
 import { EventsHeroSection, EventsPastSection, TheEventFeaturedSection } from '@features/events'
+import { EVENT_DRAWINGS } from '@features/events/model/event-drawings'
+import { formatEventLongDate } from '@features/events/lib/formatDate'
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+import { loadShopProducts } from '@features/shop/model/loadShopProducts'
+import { formatOfferPrice } from '@features/shop/model/price'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import '@features/events/ui/events.css'
+import '@features/events/ui/events-page.css'
 import { isPastEvent, isPublicContent } from '@/content/visibility'
 
 const allEvents = await getCollection('events', ({ data }) =>
@@ -39,33 +45,100 @@ const pastEvents = allEvents
   .sort((a, b) => {
     const da = a.data.eventDate ? new Date(a.data.eventDate).getTime() : 0
     const db = b.data.eventDate ? new Date(b.data.eventDate).getTime() : 0
-    // The past-events rail opens at its right edge, so chronological order
-    // places the newest event there for the visitor's initial view.
-    return da - db
+    return db - da
   })
   .map(e => ({ id: e.id, ...e.data, image: cardCoverPath(e.id) }))
+
+const replays = pastEvents
+  .filter(event => event.replayUrl)
+  .slice(0, 3)
+  .map(event => ({ ...event, drawing: EVENT_DRAWINGS[event.id] }))
+
+const violetTicket = (await loadShopProducts('events')).find(({ slug }) => slug === 'ticket-violet')
+const violetTicketPrice = violetTicket && formatOfferPrice(violetTicket.priceValue, violetTicket.currency)
 
 const title = 'Événements'
 const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des communautés qui partagent votre passion.'
 ---
 
 <BaseLayout title={title} description={description}>
-  <!-- Full-width hero zone: featured event + horizontal scroll -->
-  <div slot="hero">
-    {featuredEvent && (
-      <TheEventFeaturedSection client:load event={featuredEvent} isPageTitle={upcomingEvents.length === 0} />
-    )}
-    {upcomingEvents.length > 0 && (
-      <EventsHeroSection client:load upcomingEvents={upcomingEvents} />
-    )}
-  </div>
+  <div slot="hero" class="soft">
+    <div class="soft-hero" data-tone="pale">
+      <div class="soft-wrap">
+        <div>
+          <h1>Des ateliers pour avancer ensemble</h1>
+          <p class="soft-lead">Notion, IA et productivité douce, en direct et en ligne. Tu viens avec tes questions, et on pratique.</p>
+          <div class="soft-actions">
+            <a class="soft-button" href={FREE_TICKET.href}>{FREE_TICKET.cta}</a>
+          </div>
+        </div>
+        <img src="/covers/pages/evenements-visio.svg" alt="Un atelier en visio avec Jérémie, une participante et un chat" />
+      </div>
+    </div>
 
-  <!-- Past events section — horizontal scroll -->
-  <EventsPastSection
-    client:load
-    pastEvents={pastEvents}
-    isPageTitle={!featuredEvent}
-  />
+    <section class="soft-wrap soft-section">
+      <div class="soft-head">
+        <h2>Prochain atelier</h2>
+        <a class="soft-link" href="/events/calendar">Voir le calendrier</a>
+      </div>
+      {featuredEvent ? (
+        <TheEventFeaturedSection client:load event={featuredEvent} />
+      ) : (
+        <div class="events-next" data-tone="sun">
+          <div>
+            <h3>La prochaine date se prépare</h3>
+            <p>Crée ton compte dès maintenant : ton Ticket Rose sera prêt le jour où elle sort.</p>
+          </div>
+          <a class="soft-button" href={FREE_TICKET.href}>Créer mon compte</a>
+        </div>
+      )}
+    </section>
+
+    {upcomingEvents.length > 0 && <EventsHeroSection client:load upcomingEvents={upcomingEvents} />}
+
+    <section class="soft-wrap soft-section">
+      <h2>Un ticket, une place</h2>
+      <div class="events-tickets">
+        <div data-tone="pale">
+          <img src={FREE_TICKET.image} alt="" width="300" height="170" loading="lazy" />
+          <div>
+            <h3>Ticket Rose, gratuit</h3>
+            <p>Il arrive avec ton compte et se renouvelle chaque mois.</p>
+            <a class="soft-link" href={FREE_TICKET.href}>{FREE_TICKET.cta}</a>
+          </div>
+        </div>
+        {violetTicketPrice && (
+          <div data-tone="lilac">
+            <img src="/ticket-paid.svg" alt="" width="300" height="170" loading="lazy" />
+            <div>
+              <h3>Ticket Violet, {violetTicketPrice}</h3>
+              <p>Pour venir plus souvent. Il reste valable tant que tu le gardes.</p>
+              <a class="soft-link" href="/shop/ticket-violet">Voir le Ticket Violet</a>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    {replays.length > 0 && (
+      <section class="soft-wrap soft-section">
+        <h2>À revoir quand tu veux</h2>
+        <div class="soft-three">
+          {replays.map(({ title, eventDate, replayUrl, image, drawing }) => (
+            <a class="soft-card" href={replayUrl} target="_blank" rel="noopener noreferrer">
+              <div class="soft-card__picture" data-tone={drawing?.tone} data-drawing={drawing ? '' : undefined}>
+                <img src={drawing?.src ?? image} alt="" loading="lazy" />
+              </div>
+              <h3>{title}</h3>
+              <p class="soft-meta">{formatEventLongDate(eventDate)}, replay</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <EventsPastSection client:load pastEvents={pastEvents} />
+  </div>
 
   <CuratorCatIsland client:idle={{ timeout: 2000 }} />
 </BaseLayout>

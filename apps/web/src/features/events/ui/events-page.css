@@ -1,0 +1,160 @@
+.events-next {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  margin-top: 32px;
+  padding: 44px 56px;
+  border-radius: var(--radius);
+}
+
+.events-next p {
+  max-width: 52ch;
+  margin-top: 8px;
+}
+
+.events-next--dated {
+  grid-template-columns: 1.4fr 1fr;
+  gap: 88px;
+}
+
+.events-next--dated h3 {
+  font-size: var(--h2);
+  line-height: 1;
+}
+
+.events-next--dated .soft-button {
+  margin-top: 28px;
+}
+
+.events-next .events-next__date {
+  margin-top: 14px;
+  font-weight: 800;
+}
+
+.events-next__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.events-next__paid {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--page-paper);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.events-next__picture {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+}
+
+.events-next__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.events-tickets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.events-tickets > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 36px;
+  border-radius: var(--radius);
+}
+
+.events-tickets img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-5deg);
+}
+
+.events-tickets p {
+  margin: 8px 0 16px;
+  font-size: 16px;
+}
+
+.events-list {
+  margin-top: 28px !important;
+  border-top: 1.5px solid var(--page-line);
+}
+
+.events-list li {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding-block: 16px;
+  border-bottom: 1.5px solid var(--page-line);
+}
+
+.events-list :is(time, .soft-link, .events-list__soon) {
+  font-size: 16px;
+}
+
+.events-list :is(time, .events-list__soon) {
+  color: var(--page-ink-soft);
+}
+
+.events-list__title {
+  font-weight: 800;
+}
+
+.events-list__title:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .events-next,
+  .events-next--dated {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 24px;
+  }
+
+  .events-next .soft-button {
+    justify-self: start;
+  }
+
+  .events-tickets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .events-tickets > div {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 24px;
+  }
+
+  .events-tickets img {
+    width: 170px;
+  }
+
+  .events-list li {
+    grid-template-columns: 1fr auto;
+    gap: 2px 14px;
+  }
+
+  .events-list time {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+}
