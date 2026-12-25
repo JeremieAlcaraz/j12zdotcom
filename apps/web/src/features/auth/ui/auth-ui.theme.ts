@@ -30,6 +30,26 @@ export const authViewClassNames: AuthViewClassNames = {
   },
 }
 
+/** Pages Connexion et Inscription : formulaire sans carte, voir ui/auth-page.css. */
+export const authPageClassNames: AuthViewClassNames = {
+  base: 'auth-form w-full max-w-none border-0 bg-transparent p-0 shadow-none',
+  content: 'grid gap-0 p-0',
+  header: 'p-0',
+  continueWith: 'auth-form__or',
+  separator: 'hidden',
+  footer: 'auth-form__alt justify-center p-0',
+  footerLink: 'soft-link',
+  form: {
+    base: 'grid w-full gap-5 p-0',
+    label: 'auth-form__label',
+    input: 'soft-field',
+    error: 'auth-form__error',
+    primaryButton: 'soft-button auth-form__submit',
+    providerButton: 'soft-button soft-button--outline w-full',
+    forgotPasswordLink: 'soft-link auth-form__forgot',
+  },
+}
+
 export const authSettingsCardClassNames: SettingsCardClassNames = {
   base: 'rounded-2xl border border-base-300/70 bg-base-100 shadow-sm',
   header: 'grid gap-1 px-5 pt-5',

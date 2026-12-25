@@ -14,7 +14,7 @@ export const authViewLocalization: AuthLocalization = {
   SIGN_UP_EMAIL: "Ton compte est presque prêt. Vérifie ta boîte mail 💌",
 
   EMAIL: "Email",
-  EMAIL_PLACEHOLDER: "toi@example.com",
+  EMAIL_PLACEHOLDER: "toi@exemple.com",
   EMAIL_REQUIRED: "L'email est requis",
   INVALID_EMAIL: "Cet email semble invalide",
   EMAIL_NOT_VERIFIED: "Ton email n'est pas encore verifié",
@@ -108,4 +108,13 @@ export const authViewLocalization: AuthLocalization = {
   DELETE_ACCOUNT_SUCCESS: "Ton compte a été supprimé.",
   SESSION_NOT_FRESH:
     "Pour te protéger, reconnecte-toi avant de continuer cette action sensible.",
+}
+
+/** Pages Connexion et Inscription : textes courts, le ton est donné par le dessin d'à côté. */
+export const authPageLocalization: AuthLocalization = {
+  ...authViewLocalization,
+  SIGN_IN: 'Me connecter',
+  SIGN_IN_ACTION: 'Me connecter',
+  SIGN_UP: 'Créer mon compte',
+  OR_CONTINUE_WITH: 'ou',
 }

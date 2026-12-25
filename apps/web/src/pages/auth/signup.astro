@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/Base.astro";
 import { SignUpView } from "@features/auth";
+import AuthScene from "@features/auth/ui/AuthScene.astro";
 import { siteConfig } from "@site/config/siteConfig";
 
 export const prerender = false;
@@ -15,7 +16,14 @@ const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
   image={siteConfig.metadata.image}
   noindex={true}
 >
-  <section class="mx-auto max-w-xl py-12">
+  <AuthScene
+    slot="hero"
+    tone="pale"
+    title="Ton Ticket Rose t’attend"
+    lead="Crée ton compte : il arrive tout de suite dans ton espace."
+    points={["Une place offerte pour un atelier en ligne", "Un nouveau ticket chaque mois"]}
+    image={{ src: "/covers/pages/inscription-ticket.svg", alt: "Jérémie te tend un Ticket Rose" }}
+  >
     <SignUpView client:load pageHeading redirectTo={redirectTo} />
-  </section>
+  </AuthScene>
 </BaseLayout>
