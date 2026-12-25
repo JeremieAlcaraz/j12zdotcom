@@ -2,16 +2,16 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, utimesSync, writeFile
 import { basename, dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { exportLabel, mimicontentExportDir } from '../../../scripts/mimicontent-export-source.mjs'
 import { publishDirectoryAtomically } from './atomic-directory-publication'
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const WEB_ROOT = join(SCRIPT_DIR, '..')
 const REPO_ROOT = join(WEB_ROOT, '..', '..')
 const MIRROR_MODE = resolveMirrorMode()
-const DEFAULT_EXPORT_DIR = join(REPO_ROOT, '..', '..', 'j12zcontent', 'exports', 'j12zdotcom', MIRROR_MODE)
 const EXPORT_DIR = process.env.J12Z_CONTENT_EXPORT_DIR
   ? join(process.env.J12Z_CONTENT_EXPORT_DIR)
-  : DEFAULT_EXPORT_DIR
+  : defaultExportDir()
 const GENERATED_BASE_DIR = join(WEB_ROOT, 'src', 'content', 'generated', 'j12z-content')
 const OUTPUT_DIR = join(GENERATED_BASE_DIR, MIRROR_MODE)
 
@@ -58,6 +58,15 @@ function fail(message: string): never {
   process.exit(1)
 }
 
+
+// Without J12Z_CONTENT_EXPORT_DIR, read the committed 'exports', 'j12zdotcom' tree of MimiContent.
+function defaultExportDir(): string {
+  try {
+    return mimicontentExportDir(MIRROR_MODE)
+  } catch (error) {
+    fail(error instanceof Error ? error.message : String(error))
+  }
+}
 
 function resolveMirrorMode(): 'prod' | 'dev' {
   const raw = process.env.J12Z_CONTENT_MIRROR ?? 'prod'
@@ -459,7 +468,8 @@ function main(): void {
     }
     counts.topics = topics.length
 
-    const sourceExportDir = relative(REPO_ROOT, EXPORT_DIR)
+    // Stable label: the real directory can be temporary or differ between machines.
+    const sourceExportDir = exportLabel(MIRROR_MODE)
 
     const generatedManifest = {
       generatedFrom: 'j12z-content',

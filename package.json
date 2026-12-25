@@ -26,6 +26,7 @@
     "audit:dev-realignment:issues": "node ./scripts/check-dev-realignment-recovery-matrix.mjs --check-issues",
     "test:dev-realignment-audit": "node --test ./scripts/test-dev-realignment-recovery-matrix.mjs",
     "test:nix-hash-script": "bash ./scripts/test-hash-on-magnolia.sh",
+    "test:mimicontent-export-source": "node --test ./scripts/test-mimicontent-export-source.mjs",
     "typecheck:workspace": "NODE_OPTIONS='--max-old-space-size=8192' tsc -b tsconfig.build.json"
   },
   "dependencies": {
