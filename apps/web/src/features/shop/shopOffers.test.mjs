@@ -8,11 +8,14 @@ import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
 import { FREE_TICKET } from './content/freeTicket.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
 import { AI_LEVELS } from './content/accompagnementIa.ts'
+import { INTEGRATION_STEPS } from './content/integrationNotion.ts'
 import {
   LANDING_AI_IMAGES,
+  LANDING_BEFORE_AFTER_IMAGE,
   LANDING_CALL_IMAGE,
   LANDING_DOOR_IMAGES,
   LANDING_HERO_IMAGE,
+  LANDING_STEP_IMAGES,
   LANDING_TILE_IMAGES,
   LANDING_TOPIC_IMAGES,
 } from './content/shopLandingImages.ts'
@@ -107,14 +110,14 @@ describe('shop landing', () => {
   })
 
   it('has a file and an alternative text for every image slot', () => {
-    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), ...Object.values(LANDING_TOPIC_IMAGES), LANDING_CALL_IMAGE]) {
+    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), ...Object.values(LANDING_TOPIC_IMAGES), LANDING_CALL_IMAGE, LANDING_BEFORE_AFTER_IMAGE]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).not.toBe('')
     }
   })
 
-  it('has a decorative file for each entry card and each AI level', () => {
-    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES)]) {
+  it('has a decorative file for each entry card, AI level and integration step', () => {
+    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES)]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).toBe('')
     }
@@ -163,18 +166,30 @@ describe('accompagnement pages', () => {
 })
 
 describe('integration and coaching offers', () => {
-  it.each(['integration-notion', 'coaching-notion'])('%s is published with a declarative page and a cover', (slug) => {
+  it.each(['integration-notion', 'coaching-notion'])('%s is published with its own page and a cover', (slug) => {
     const data = readOffer(slug)
     expect(data.editorialStatus).toBe('published')
     expect(OFFER_TYPES).toContain(data.offerType)
     expect(PRICE_TYPES).toContain(data.priceType)
     expect(data.title.split(/\s+/).length).toBeLessThanOrEqual(3)
     expect(existsSync(join(webRoot, 'public', data.cover))).toBe(true)
-    expect(getProductPageConfig({ slug })?.layout).toBe('editorial')
+    if (slug === 'integration-notion') {
+      expect(getProductPageConfig({ slug })).toBeNull()
+      expect(readFileSync(join(webRoot, 'src/pages/shop/[slug].astro'), 'utf8')).toContain('<IntegrationNotionPage product={current} />')
+    } else {
+      expect(getProductPageConfig({ slug })?.layout).toBe('editorial')
+    }
   })
 
   it('never offers a checkout on the integration page', () => {
-    expect(JSON.stringify(getProductPageConfig({ slug: 'integration-notion' }))).not.toContain('"checkout"')
+    const page = readFileSync(join(webRoot, 'src/features/shop/ui/IntegrationNotionPage.astro'), 'utf8')
+    expect(page).not.toMatch(/checkout|stripe/i)
+    expect(page).toContain('calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)}')
+  })
+
+  it('explains the integration in five steps, with the moments that belong to the client', () => {
+    expect(INTEGRATION_STEPS.map((step) => step.title)).toEqual(['Diagnostiquer', 'Dessiner', 'Installer', 'Automatiser', 'Transmettre'])
+    expect(INTEGRATION_STEPS.flatMap((step) => step.tag ?? [])).toEqual(['Tu reçois un devis clair', 'Tu la valides', 'Tu es autonome'])
   })
 
   it('exposes only the single-session payment link', () => {

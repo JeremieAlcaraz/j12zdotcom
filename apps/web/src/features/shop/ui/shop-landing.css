@@ -72,6 +72,7 @@
 .shop-landing [data-tone='call'] { --tone: var(--shop-landing-call); }
 .shop-landing [data-tone='lilac'] { --tone: var(--shop-landing-hero); }
 .shop-landing [data-tone='pale'] { --tone: var(--shop-landing-reviews); }
+.shop-landing [data-tone='step'] { --tone: var(--shop-landing-step); }
 .shop-landing [data-tone='tag'] { --tone: var(--shop-landing-tag); }
 
 .shop-landing__wrap {

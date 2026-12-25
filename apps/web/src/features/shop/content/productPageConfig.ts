@@ -6,7 +6,6 @@ import { formationAutomationDouceConfig } from './pages/formation-automatisation
 import { formationClarteNumeriqueConfig } from './pages/formation-clarte-numerique.page'
 import { formationCommunicationIaConfig } from './pages/formation-communication-ia.page'
 import { formationNotionConfig } from './pages/formation-notion.page'
-import { integrationNotionConfig } from './pages/integration-notion.page'
 import { ticketVioletConfig } from './pages/ticket-violet.page'
 
 const ctaSchema = z.object({
@@ -292,7 +291,6 @@ const pageConfigRegistry: Record<string, ParsedProductPageConfig> = {
   'formation-clarte-numerique': productPageConfigSchema.parse(formationClarteNumeriqueConfig),
   'formation-communication-ia': productPageConfigSchema.parse(formationCommunicationIaConfig),
   'formation-notion': productPageConfigSchema.parse(formationNotionConfig),
-  'integration-notion': productPageConfigSchema.parse(integrationNotionConfig),
   'coaching-notion': productPageConfigSchema.parse(coachingNotionConfig),
   'coaching-numerique': productPageConfigSchema.parse(coachingNumeriqueConfig),
   'ticket-violet': productPageConfigSchema.parse(ticketVioletConfig),

@@ -48,6 +48,19 @@ export const LANDING_TOPIC_IMAGES = {
   ai: sceneImage('ia-duo.svg', 'Jérémie et un petit robot travaillent au même bureau'),
 }
 
+/** Page Intégration (/shop/integration-notion) : avant / après, puis une étape par dessin (alt vide, le titre suffit). */
+export const LANDING_BEFORE_AFTER_IMAGE = sceneImage('avant-apres.svg', 'Des notes en vrac deviennent un espace bien rangé')
+
+const stepImage = (name: string): LandingImage => ({ src: `${folder}/etape-${name}.svg`, alt: '', width: 200, height: 146 })
+
+export const LANDING_STEP_IMAGES = {
+  diagnose: stepImage('diagnostiquer'),
+  design: stepImage('dessiner'),
+  install: stepImage('installer'),
+  automate: stepImage('automatiser'),
+  handOver: stepImage('transmettre'),
+}
+
 /** Les quatre niveaux de /accompagnement/ia : décor, le titre du niveau suffit (alt vide). */
 export const LANDING_AI_IMAGES = {
   understand: doorImage('ia-comprendre.svg'),
