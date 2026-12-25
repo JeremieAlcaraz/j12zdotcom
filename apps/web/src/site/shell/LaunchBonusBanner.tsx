@@ -50,9 +50,10 @@ export default function LaunchBonusBanner({ endsAt }: LaunchBonusBannerProps) {
               {marqueeItems.map((item) => (
                 <span
                   key={`${group}-${item}`}
-                  className="text-[14px] font-semibold md:text-[16px]"
+                  className="inline-flex items-center gap-2 text-[14px] font-semibold md:text-[16px]"
                 >
-                  <span aria-hidden="true">🎟️</span> {message}
+                  <span aria-hidden="true">🎟️</span>
+                  <span>{message}</span>
                 </span>
               ))}
             </div>
