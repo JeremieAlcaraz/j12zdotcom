@@ -10,12 +10,12 @@ import { EditorialClientReview } from './EditorialClientReview'
 import { EditorialVerticalStepper } from './EditorialVerticalStepper'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
+import { ShopBackLink } from '@features/shop/ui/ShopBackLink'
 import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
-import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp, ExternalLink } from 'lucide-react'
+import { CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp, ExternalLink } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
-  onBack: () => void
 }
 
 const DEFAULT_CAL_BOOKING_URL = 'https://cal.com/jeremiealcaraz/rdv-decouverte'
@@ -347,26 +347,6 @@ const BleedBand = ({ children, className = '', style = {} }: { children: ReactNo
   </div>
 )
 
-const EditorialCloseButton = ({ onBack }: { onBack: () => void }) => (
-  <div className="pointer-events-none fixed inset-x-0 top-[5.25rem] z-[60] md:top-[6.5rem]">
-    <div className="mx-auto flex max-w-[1200px] justify-end px-5 md:px-8">
-      <button
-        type="button"
-        onClick={onBack}
-        aria-label="Fermer la fiche"
-        className="formation-editorial-close-button group pointer-events-auto rounded-full border p-3 backdrop-blur-md transition-shadow duration-500 hover:shadow-md"
-        style={{
-          borderColor: 'var(--fe-border)',
-          backgroundColor: 'color-mix(in srgb, var(--fe-bg) 82%, transparent)',
-          boxShadow: '0 8px 24px -16px color-mix(in srgb, var(--fe-text) 42%, transparent)',
-        }}
-      >
-        <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" style={{ color: 'var(--fe-text-muted)' }} />
-      </button>
-    </div>
-  </div>
-)
-
 const EditorialCta = ({
   cta,
   product,
@@ -581,7 +561,6 @@ const editorialStyles = `
   transition: transform var(--fe-motion-fast) var(--fe-ease), background var(--fe-motion-fast) var(--fe-ease), border-color var(--fe-motion-fast) var(--fe-ease);
 }
 
-.formation-editorial-close-button:focus-visible,
 .formation-editorial-cta:focus-visible,
 .formation-editorial-faq summary:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--ds-primary) 70%, transparent);
@@ -1759,18 +1738,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="pt-20 pb-20 md:pt-28 md:pb-28">
           <div className="mb-10 flex items-center gap-3">
-            <a
-              href="/shop"
-              className="rounded-full border p-2.5 transition-opacity hover:opacity-60"
-              style={{
-                borderColor: 'var(--shop-border-subtle)',
-                backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
-                color: 'var(--shop-text-muted)',
-              }}
-            >
-              <X className="h-4 w-4" />
-            </a>
-            <span className="text-sm" style={{ color: 'var(--shop-text-subtle)' }}>Retour à la boutique</span>
+            <ShopBackLink />
           </div>
 
           <div className="grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:items-center">
@@ -2165,7 +2133,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
   return null
 }
 
-export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativeProductDetailPageProps) => {
+export const DeclarativeProductDetailPage = ({ product }: DeclarativeProductDetailPageProps) => {
   const config = getProductPageConfig(product)
   if (!config) return null
 
@@ -2176,7 +2144,9 @@ export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativePro
       <AuthGateProvider>
         <div className={`formation-editorial-page formation-editorial-page--${config.pageId}`} style={{ cursor: 'auto' }}>
           <style>{editorialStyles}</style>
-          <EditorialCloseButton onBack={onBack} />
+          <div className="formation-editorial-container pt-4">
+            <ShopBackLink />
+          </div>
           {config.sections.map((section, i) => renderEditorialSection(section, product, config.sections, i))}
         </div>
       </AuthGateProvider>

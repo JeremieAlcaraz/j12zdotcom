@@ -3,16 +3,16 @@ import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import { motion } from 'motion/react'
 import type { PanInfo } from 'motion/react'
-import { ArrowRight, CircleHelp, Coins, X } from 'lucide-react'
+import { ArrowRight, CircleHelp, Coins } from 'lucide-react'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
+import { ShopBackLink } from '@features/shop/ui/ShopBackLink'
 import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
 
 type TicketSalesPageRendererProps = {
   product: ShopProduct
-  onBack: () => void
 }
 
 const resolveCtaHref = (cta: ProductPageCta): string => {
@@ -138,26 +138,6 @@ const TicketCtaButton = ({ cta, product, tone = 'primary' }: { cta: ProductPageC
 
   return <a href={href}>{cta.label}</a>
 }
-
-const TicketBackButton = ({ onBack }: { onBack: () => void }) => (
-  <div className="pointer-events-none fixed inset-x-0 top-[5.25rem] z-[60] md:top-[6.5rem]">
-    <div className="mx-auto flex max-w-[1200px] justify-end px-5 md:px-8">
-      <button
-        type="button"
-        onClick={onBack}
-        aria-label="Fermer la fiche"
-        className="group pointer-events-auto rounded-full border p-3 backdrop-blur-md transition-shadow duration-500 hover:shadow-md"
-        style={{
-          borderColor: 'var(--shop-border-subtle)',
-          backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
-          boxShadow: 'var(--shop-shadow-card)',
-        }}
-      >
-        <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" style={{ color: 'var(--shop-text-muted)' }} />
-      </button>
-    </div>
-  </div>
-)
 
 const TicketHeroSection = ({ section, product }: { section: Extract<ProductPageSection, { type: 'hero' }>; product: ShopProduct }) => {
   const { eyebrow, title, subtitle, discover, microCopy, ctaPrimary, ctaSecondary } = section.content
@@ -301,7 +281,7 @@ const TicketFinalCtaSectionView = ({ section, product }: { section: TicketFinalC
 
 export const isTicketSalesProduct = (product: ShopProduct): boolean => product.offerType === 'ticket'
 
-export const TicketSalesPageRenderer = ({ product, onBack }: TicketSalesPageRendererProps) => {
+export const TicketSalesPageRenderer = ({ product }: TicketSalesPageRendererProps) => {
   const config = getProductPageConfig(product)
   if (!config) return null
 
@@ -313,8 +293,8 @@ export const TicketSalesPageRenderer = ({ product, onBack }: TicketSalesPageRend
   return (
     <AuthGateProvider>
       <section className="relative" style={{ backgroundColor: 'var(--ds-bg)', color: 'var(--ds-text)' }}>
-        <TicketBackButton onBack={onBack} />
-        <main className="relative z-10 max-w-[1200px] mx-auto px-8 pt-10 pb-24 flex flex-col min-h-screen">
+        <main className="relative z-10 max-w-[1200px] mx-auto px-8 pt-6 pb-24 flex flex-col min-h-screen">
+          <ShopBackLink className="mb-6" />
           <div className="relative grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-16 flex-grow">
             <div className="xl:col-span-7 flex flex-col justify-center">
               {heroSections.map((section) => (
