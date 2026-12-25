@@ -1,9 +1,10 @@
 ---
 /** Image d'une offre : un dessin de /shop sur la couleur de son rayon. Demande <ShopLandingDrawings /> dans la page. */
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
 import type { ShelfId } from '@features/shop/lib/catalogue'
 
 type Props = { slug: string; shelf: ShelfId }
-type Drawing = { id: string; x: number; y: number; scale: number; rotate?: number; free?: boolean }
+type Drawing = { id: string; x: number; y: number; scale: number }
 
 const { slug, shelf } = Astro.props
 
@@ -17,15 +18,15 @@ const TONES: Record<ShelfId, string> = {
 
 /* Cadre de 360 x 240 */
 const star = (x: number, y: number, scale = 1): Drawing => ({ id: 'star', x, y, scale })
+const ticketStars = [star(334, 40, 0.7), star(326, 206, 0.9)]
 const byShelf: Record<ShelfId, Drawing[]> = {
   templates: [{ id: 'window', x: 72, y: 36, scale: 0.72 }, star(318, 52)],
   outils: [{ id: 'blocks', x: 62, y: 62, scale: 0.71 }],
   formations: [{ id: 'window', x: 72, y: 36, scale: 0.72 }, star(318, 52)],
   services: [{ id: 'blocks', x: 62, y: 62, scale: 0.71 }],
-  evenements: [{ id: 'ticket', x: 52, y: 84, scale: 0.86, rotate: -9 }, star(64, 50, 0.8), star(322, 196)],
+  evenements: ticketStars,
 }
 const bySlug: Record<string, Drawing[]> = {
-  'ticket-rose': [{ id: 'ticket', x: 52, y: 84, scale: 0.86, rotate: -9, free: true }, star(332, 38, 0.7), star(322, 196)],
   'test-crm-starter': [{ id: 'contacts', x: 72, y: 36, scale: 0.72 }, star(318, 192)],
   'test-second-cerveau': [{ id: 'brain', x: 90, y: 42, scale: 1 }, star(62, 70, 0.8), star(306, 58)],
   'test-suivi-projets': [{ id: 'kanban', x: 72, y: 36, scale: 0.72 }, star(318, 192)],
@@ -35,15 +36,18 @@ const bySlug: Record<string, Drawing[]> = {
 }
 
 const drawings = bySlug[slug] ?? byShelf[shelf]
+
+/* Les mêmes tickets que dans le portefeuille */
+const ticket = bySlug[slug] || shelf !== 'evenements' ? null : slug === FREE_TICKET.slug ? FREE_TICKET.image : '/ticket-paid.svg'
 ---
 
 <div class="shop-cover" data-tone={TONES[shelf]}>
   <svg viewBox="0 0 360 240" aria-hidden="true" focusable="false">
-    {drawings.map(({ id, x, y, scale, rotate = 0, free }) => (
+    {ticket && <image href={ticket} x="45" y="43" width="270" height="153" transform="rotate(-9 180 120)"></image>}
+    {drawings.map(({ id, x, y, scale }) => (
       <use
-        class:list={[free && 'shop-draw--free']}
         href={`#shop-${id}`}
-        transform={`translate(${x} ${y}) rotate(${rotate}) scale(${scale})`}
+        transform={`translate(${x} ${y}) scale(${scale})`}
         style={`--draw-scale:${scale}`}
       ></use>
     ))}

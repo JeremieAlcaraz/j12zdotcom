@@ -57,8 +57,6 @@
   --shop-draw-lilac: #cfc3ee;
   --shop-draw-green: #9dcb7c;
   --shop-draw-yellow: #f6d471;
-  --shop-draw-ticket: #a08aff;
-  --shop-draw-ticket-free: #f29bb0;
 }
 
 main:has(.shop-pastel-page) {
@@ -130,8 +128,6 @@ body:has(.shop-pastel-page) {
   --shop-draw-lilac: #b3a3e0;
   --shop-draw-green: #8abb69;
   --shop-draw-yellow: #e6c25c;
-  --shop-draw-ticket: #a08aff;
-  --shop-draw-ticket-free: #f29bb0;
 }
 
 .shop-pastel-shell {

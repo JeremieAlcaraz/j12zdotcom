@@ -138,13 +138,9 @@
 .shop-draw--lilac { fill: var(--shop-draw-lilac); }
 .shop-draw--green { fill: var(--shop-draw-green); }
 .shop-draw--yellow { fill: var(--shop-draw-yellow); }
-.shop-draw--ticket { fill: var(--shop-draw-ticket); }
-/* Ticket Rose : le même ticket, en rose */
-.shop-draw--free { --shop-draw-ticket: var(--shop-draw-ticket-free); }
 .shop-draw--line-paper { stroke: var(--shop-draw-paper); }
 .shop-draw--line-blue { stroke: var(--shop-draw-blue); }
-.shop-draw--line-rose,
-.shop-draw--line-pink { stroke: var(--shop-draw-rose); }
+.shop-draw--line-rose { stroke: var(--shop-draw-rose); }
 .shop-draw--line-lilac { stroke: var(--shop-draw-lilac); }
 
 /* Hero : le fond et l'image se prolongent derrière les cartes, qui les coupent */

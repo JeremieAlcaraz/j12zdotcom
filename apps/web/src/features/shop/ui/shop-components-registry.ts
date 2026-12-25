@@ -19,7 +19,7 @@ export const shopComponentsRegistry = [
   },
   {
     component: 'ShopLandingDrawings',
-    role: 'Dessins SVG réutilisables de /shop : fenêtre Notion, blocs, Ticket Violet et étoile.',
+    role: 'Dessins SVG réutilisables de /shop : fenêtre Notion, blocs et étoile.',
     source: './ShopLandingDrawings.astro',
     type: 'listing',
   },

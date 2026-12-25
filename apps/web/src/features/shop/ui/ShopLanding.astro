@@ -1,7 +1,6 @@
 ---
 import '@features/shop/ui/shop-landing.css'
 import '@features/shop/ui/shop-catalogue.css'
-import ShopLandingDrawings from '@features/shop/ui/ShopLandingDrawings.astro'
 import { FREE_TICKET } from '@features/shop/content/freeTicket'
 import { buildShopLanding, DISCOVERY_CALL_URL, getLandingTestimonials } from '@features/shop/content/shopLanding'
 import {
@@ -24,8 +23,6 @@ const todoux = '/images/reactions/todoux'
 ---
 
 <div class="shop-landing" data-shop-landing>
-  {!hasTemplates && <ShopLandingDrawings />}
-
   <header class="shop-landing__hero">
     <div class="shop-landing__wrap shop-landing__hero-grid">
       <div class="shop-landing__hero-text">
@@ -151,7 +148,7 @@ const todoux = '/images/reactions/todoux'
         <img {...LANDING_TILE_IMAGES.equip} loading="lazy" />
       ) : (
         <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
-          <use class="shop-draw--free" href="#shop-ticket" transform="translate(56 178) rotate(-9) scale(1.38)" style="--draw-scale:1.38"></use>
+          <image href={FREE_TICKET.image} x="60" y="121" width="420" height="238" transform="rotate(-9 270 240)"></image>
         </svg>
       )}
     </div>

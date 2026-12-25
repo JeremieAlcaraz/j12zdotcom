@@ -8,6 +8,7 @@ import { formatOfferPrice } from '../model/price'
 export const FREE_TICKET = {
   slug: 'ticket-rose',
   name: 'Ticket Rose',
+  image: '/ticket-free.svg',
   href: '/auth/signup?redirect=%2Fevents',
   price: formatOfferPrice(0, '€'),
   cta: 'Recevoir mon Ticket Rose',
