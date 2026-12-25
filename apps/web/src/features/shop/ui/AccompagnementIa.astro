@@ -1,0 +1,109 @@
+---
+import '@features/shop/ui/shop-landing.css'
+import '@features/shop/ui/shop-catalogue.css'
+import '@features/shop/ui/accompagnement.css'
+import { AI_LEVELS, AI_QUESTIONS, AI_RULES } from '@features/shop/content/accompagnementIa'
+import { buildShopLanding, DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
+import { LANDING_CALL_IMAGE, LANDING_TOPIC_IMAGES } from '@features/shop/content/shopLandingImages'
+import { formatOfferPrice } from '@features/shop/model/price'
+import type { ShopProduct } from '@features/shop/model/types'
+import ShopTicketBand from '@features/shop/ui/ShopTicketBand.astro'
+
+type Props = { products: ShopProduct[] }
+
+const { communication } = buildShopLanding(Astro.props.products)
+const onQuote = formatOfferPrice(0, '€', 'quote')
+---
+
+<div class="shop-landing" data-shop-landing>
+  <header class="accomp-ia-hero" data-tone="try">
+    <div class="shop-landing__wrap">
+      <div>
+        <a class="shop-landing__back" href="/accompagnement">Retour à l’accompagnement</a>
+        <h1>L’IA travaille pour toi. Toi, tu gardes la&nbsp;main.</h1>
+        <p>On part de ton niveau et d’une vraie tâche de ton quotidien. Pas besoin de savoir coder.</p>
+        <a class="shop-landing__button" href="#niveaux">Trouver mon niveau</a>
+      </div>
+      <img {...LANDING_TOPIC_IMAGES.ai} fetchpriority="high" />
+    </div>
+  </header>
+
+  <section id="niveaux" class="shop-landing__wrap accomp-section" aria-labelledby="niveaux-titre">
+    <h2 id="niveaux-titre">Où en es-tu avec l’IA&nbsp;?</h2>
+    <p class="accomp-lead">Commence au niveau qui te ressemble. Tu peux t’arrêter après chacun.</p>
+    <ol class="accomp-levels">
+      {AI_LEVELS.map(({ id, tone, image, situation, title, text, outcome, format }) => (
+        <li id={id}>
+          <div class="accomp-levels__image" data-tone={tone}>
+            <img {...image} loading="lazy" />
+          </div>
+          <p class="accomp-tag" data-tone="tag">«&nbsp;{situation}&nbsp;»</p>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <p class="accomp-levels__outcome">{outcome}</p>
+          <p class="accomp-levels__format">
+            <span>{format}</span>
+            <strong>{onQuote}</strong>
+          </p>
+        </li>
+      ))}
+    </ol>
+
+    {communication && (
+      <aside class="accomp-team" aria-labelledby="equipe-titre">
+        <div>
+          <h2 id="equipe-titre">Vous êtes une petite équipe&nbsp;?</h2>
+          <p>
+            {communication.title} est un parcours de 3 mois avec Richard Préau et moi&nbsp;: vos besoins, vos règles d’usage, puis 2 à 5 cas concrets mis en place.
+          </p>
+        </div>
+        <div>
+          <strong>{communication.price}</strong>
+          <a class="shop-link" href={communication.href}>Voir {communication.title}</a>
+        </div>
+      </aside>
+    )}
+  </section>
+
+  <section class="shop-landing__wrap accomp-section" aria-labelledby="regles-titre">
+    <h2 id="regles-titre">Une IA utile, et sous contrôle</h2>
+    <ul class="accomp-rules">
+      {AI_RULES.map(({ title, text }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="shop-landing__wrap accomp-split" aria-labelledby="questions-titre">
+    <h2 id="questions-titre">Tes questions, mes réponses</h2>
+    <div class="accomp-questions">
+      {AI_QUESTIONS.map(({ question, answer }, index) => (
+        <details name="ia-question" open={index === 0}>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="shop-landing__wrap" aria-labelledby="appel-titre">
+    <div class="shop-landing__call accomp-call" data-tone="call">
+      <div class="shop-landing__call-text">
+        <h2 id="appel-titre">Parlons de ton idée</h2>
+        <p>Raconte-moi la tâche que tu aimerais confier. En 20 minutes, on voit par quel niveau commencer.</p>
+        <div class="shop-landing__action">
+          <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Réserver un appel</a>
+          <strong>20 min, sans engagement</strong>
+        </div>
+      </div>
+      <div class="shop-landing__call-image">
+        <img {...LANDING_CALL_IMAGE} loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <ShopTicketBand />
+</div>

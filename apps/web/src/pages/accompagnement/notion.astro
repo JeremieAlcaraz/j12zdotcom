@@ -1,0 +1,16 @@
+---
+import { loadShopProducts } from '@features/shop/model/loadShopProducts'
+import ShopLanding from '@features/shop/ui/ShopLanding.astro'
+import AccompagnementPage from '@features/shop/ui/AccompagnementPage.astro'
+
+const products = await loadShopProducts('accompagnement/notion')
+---
+
+<AccompagnementPage
+  title="Accompagnement Notion"
+  metaTitle="Accompagnement Notion : formation, coaching, intégration | Jérémie Alcaraz"
+  description="Formation Notion, coaching individuel, intégration sur devis : choisis l’accompagnement Notion qui te convient, à ton rythme."
+  crumb="Notion"
+>
+  <ShopLanding products={products} />
+</AccompagnementPage>

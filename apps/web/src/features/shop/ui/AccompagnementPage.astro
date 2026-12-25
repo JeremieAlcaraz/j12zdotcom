@@ -1,0 +1,67 @@
+---
+/** Cadre commun aux pages /accompagnement : titre, description, fil d'Ariane et retour depuis une fiche. */
+import BaseLayout from '@/layouts/Base.astro'
+import AppShell from '@features/shop/ui/AppShell.astro'
+
+type Props = {
+  title: string
+  metaTitle: string
+  description: string
+  /** Nom de la page dans le fil d'Ariane, sous « Accompagnement ». */
+  crumb?: string
+}
+
+const { title, metaTitle, description, crumb } = Astro.props
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Accueil', path: '/' },
+    { name: 'Accompagnement', path: '/accompagnement' },
+    ...(crumb ? [{ name: crumb, path: Astro.url.pathname }] : []),
+  ].map(({ name, path }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: new URL(path, Astro.site).href,
+  })),
+}
+---
+
+<BaseLayout title={title} meta_title={metaTitle} description={description} contentWidth="full">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumb).replace(/</g, '\\u003c')} />
+  <section class="shop-pastel-page">
+    <AppShell>
+      <slot />
+    </AppShell>
+  </section>
+</BaseLayout>
+
+<script>
+  import { rememberShopPage } from '@features/shop/lib/shopReturn'
+
+  document.addEventListener('astro:page-load', () => {
+    if (document.querySelector('[data-shop-landing]')) rememberShopPage()
+  })
+</script>
+
+<style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
+  :global(main:has(.shop-pastel-page) > div:last-child) {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  @media (max-width: 1024px) {
+    :global(main:has(.shop-pastel-page) > div:last-child) {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+</style>

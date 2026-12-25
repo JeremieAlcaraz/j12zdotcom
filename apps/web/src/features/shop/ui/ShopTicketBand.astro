@@ -1,0 +1,13 @@
+---
+/** Bande Ticket Rose gratuit, en bas de /accompagnement et /accompagnement/ia. */
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+---
+
+<section class="shop-landing__wrap accomp-ticket" aria-labelledby="ticket-titre">
+  <img src={FREE_TICKET.image} alt="" width="300" height="170" loading="lazy" />
+  <div>
+    <h2 id="ticket-titre">Envie de découvrir d’abord&nbsp;?</h2>
+    <p>Avec ton Ticket Rose, tu participes gratuitement à un événement en ligne.</p>
+  </div>
+  <a class="shop-link" href={FREE_TICKET.href}>{FREE_TICKET.cta}</a>
+</section>

@@ -1,4 +1,4 @@
-/* Pages /accompagnement et /shop. Les couleurs vivent dans shop.css (--shop-landing-*), en version jour et nuit. */
+/* Pages /accompagnement (Notion et IA) et /shop. Les couleurs vivent dans shop.css (--shop-landing-*), en version jour et nuit. */
 
 /* Nunito variable (OFL, @fontsource-variable/nunito) : graisses 800-900 réelles.
    Famille à part pour ne pas changer le rendu des autres pages. */
@@ -70,6 +70,9 @@
 .shop-landing [data-tone='delegate'] { --tone: var(--shop-landing-delegate); }
 .shop-landing [data-tone='try'] { --tone: var(--shop-landing-try); }
 .shop-landing [data-tone='call'] { --tone: var(--shop-landing-call); }
+.shop-landing [data-tone='lilac'] { --tone: var(--shop-landing-hero); }
+.shop-landing [data-tone='pale'] { --tone: var(--shop-landing-reviews); }
+.shop-landing [data-tone='tag'] { --tone: var(--shop-landing-tag); }
 
 .shop-landing__wrap {
   max-width: 1200px;
@@ -103,6 +106,18 @@
 .shop-landing__action strong {
   font-size: 20px;
   font-weight: 800;
+}
+
+/* Retour discret, au-dessus du titre */
+.shop-landing__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Étape suivante, plus discrète que l'action principale */

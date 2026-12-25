@@ -9,8 +9,6 @@ const ProductDetailPage = lazy(async () => {
   return { default: module.ProductDetailSwitch }
 })
 
-const backToShop = () => void navigate(shopReturnHref())
-
 export const ShopExperience = ({ product }: { product: ShopProduct }) => {
   useEffect(() => {
     // Defensive reset: prevents persisted horizontal offset from making the page look off-center.
@@ -33,7 +31,7 @@ export const ShopExperience = ({ product }: { product: ShopProduct }) => {
           </div>
         }
       >
-        <ProductDetailPage product={product} onBack={backToShop} setCatMessage={setCatMessage} />
+        <ProductDetailPage product={product} onBack={() => void navigate(shopReturnHref(product.slug))} setCatMessage={setCatMessage} />
       </Suspense>
     </div>
   )

@@ -39,3 +39,19 @@ export const LANDING_CALL_IMAGE: LandingImage = {
   width: 720,
   height: 720,
 }
+
+/** Les deux cartes de /accompagnement et l'en-tête de /accompagnement/ia. */
+const sceneImage = (file: string, alt: string): LandingImage => ({ ...doorImage(file), alt })
+
+export const LANDING_TOPIC_IMAGES = {
+  notion: sceneImage('notion-range.svg', 'Jérémie montre un espace Notion bien rangé'),
+  ai: sceneImage('ia-duo.svg', 'Jérémie et un petit robot travaillent au même bureau'),
+}
+
+/** Les quatre niveaux de /accompagnement/ia : décor, le titre du niveau suffit (alt vide). */
+export const LANDING_AI_IMAGES = {
+  understand: doorImage('ia-comprendre.svg'),
+  practise: doorImage('ia-pratiquer.svg'),
+  test: doorImage('ia-tester.svg'),
+  build: doorImage('ia-construire.svg'),
+}

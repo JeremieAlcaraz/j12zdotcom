@@ -7,16 +7,20 @@ import { getProductPageConfig } from './content/productPageConfig.ts'
 import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
 import { FREE_TICKET } from './content/freeTicket.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
+import { AI_LEVELS } from './content/accompagnementIa.ts'
 import {
+  LANDING_AI_IMAGES,
   LANDING_CALL_IMAGE,
   LANDING_DOOR_IMAGES,
   LANDING_HERO_IMAGE,
   LANDING_TILE_IMAGES,
+  LANDING_TOPIC_IMAGES,
 } from './content/shopLandingImages.ts'
 import { TEST_PRODUCTS } from './content/testProducts.ts'
 import { buildCatalogue, catalogueHref, listShelves, matchesCatalogue, relatedItems } from './lib/catalogue.ts'
 import { buildShopOfferSchema } from './lib/offerSchema.ts'
 import { listOfferSitemapUrls } from './lib/offerSitemapUrls.ts'
+import { shopReturnHref } from './lib/shopReturn.ts'
 import { formatOfferPrice, isPurchasableOnline } from './model/price.ts'
 import { applyOfferPriceOverrides } from './model/runtimePrice.ts'
 
@@ -73,17 +77,19 @@ describe('shop landing', () => {
       ...landing.learnRows.map((row) => row.href),
       ...landing.needs.map((need) => need.href).filter((href) => href !== FREE_TICKET.href),
       landing.integration.href,
+      landing.communication.href,
       landing.ticket.href,
     ])
     expect([...linked].sort()).toEqual(slugs.map((slug) => `/shop/${slug}`).sort())
   })
 
   it('shows the validated prices', () => {
-    expect(landing.learnRows.map((row) => plain(row.price))).toEqual(['100 €', '420 €', 'dès 1 000 €', 'dès 3 000 €'])
+    expect(landing.learnRows.map((row) => plain(row.price))).toEqual(['100 €', '420 €', 'dès 1 000 €'])
+    expect(plain(landing.communication.price)).toBe('Dès 3 000 €')
     expect(plain(landing.learnTeaser)).toBe('Dès 100 €')
     expect(landing.integration.price).toBe('Sur devis')
     expect(plain(landing.ticket.price)).toBe('25 €')
-    expect(landing.needs).toHaveLength(5)
+    expect(landing.needs).toHaveLength(4)
   })
 
   it('starts with the free ticket, then the paid one', () => {
@@ -101,14 +107,14 @@ describe('shop landing', () => {
   })
 
   it('has a file and an alternative text for every image slot', () => {
-    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), LANDING_CALL_IMAGE]) {
+    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), ...Object.values(LANDING_TOPIC_IMAGES), LANDING_CALL_IMAGE]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).not.toBe('')
     }
   })
 
-  it('has a decorative file for each of the three entry cards', () => {
-    for (const image of Object.values(LANDING_DOOR_IMAGES)) {
+  it('has a decorative file for each entry card and each AI level', () => {
+    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES)]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).toBe('')
     }
@@ -125,6 +131,34 @@ describe('shop landing', () => {
       expect(full.slice(0, start)).toMatch(/^$|[.!?] $/)
       expect(quote).toMatch(/[.!?]$/)
     }
+  })
+})
+
+describe('accompagnement pages', () => {
+  const page = (name) => readFileSync(join(webRoot, `src/pages/accompagnement/${name}.astro`), 'utf8')
+
+  it('keeps AI offers off the Notion page', () => {
+    const notion = buildShopLanding(slugs.map((slug) => ({ slug, title: readOffer(slug).title, priceValue: 1 })))
+    expect(JSON.stringify([notion.learnRows, notion.needs])).not.toContain('communication-ia')
+    expect(notion.communication.href).toBe('/shop/formation-communication-ia')
+  })
+
+  it('has four AI levels that are not sold as shop offers', () => {
+    expect(AI_LEVELS.map((level) => level.title)).toEqual(['Comprendre', 'Créer ton agent', 'Tester ton idée', 'Construire ton outil'])
+    for (const level of AI_LEVELS) expect(slugs).not.toContain(level.id)
+  })
+
+  it('gives each page its own title and description', () => {
+    const values = ['index', 'notion', 'ia'].flatMap((name) => page(name).match(/(?:metaTitle|description)="([^"]+)"/g))
+    expect(new Set(values).size).toBe(6)
+    expect(page('notion')).toContain('accompagnement Notion')
+    expect(page('ia')).toContain('agents IA')
+  })
+
+  it('returns from an offer opened directly to the page that presents it', () => {
+    expect(shopReturnHref('integration-notion')).toBe('/accompagnement/notion')
+    expect(shopReturnHref('formation-communication-ia')).toBe('/accompagnement/ia')
+    expect(shopReturnHref('ticket-violet')).toBe('/shop')
   })
 })
 

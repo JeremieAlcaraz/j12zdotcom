@@ -71,13 +71,6 @@ export const buildShopLanding = (products: LandingProduct[]) => {
       detail: '7 h, le programme complet',
       price: formation.price,
     },
-    communication && {
-      id: 'communication-ia',
-      href: communication.href,
-      name: communication.title,
-      detail: '3 mois, pour les petites équipes',
-      price: communication.price,
-    },
   ].filter((row) => row !== null)
 
   const need = (
@@ -107,12 +100,6 @@ export const buildShopLanding = (products: LandingProduct[]) => {
       integration,
       'ton espace installé, relié à tes outils et prêt à l’emploi. 30 jours de suivi inclus.'
     ),
-    need(
-      'ia-au-quotidien',
-      'On veut utiliser l’IA au quotidien',
-      communication,
-      'un parcours de 3 mois pour intégrer l’IA à tes tâches, sans perdre la main.'
-    ),
     {
       id: 'essayer',
       phrase: 'Je veux juste essayer un atelier',
@@ -129,12 +116,14 @@ export const buildShopLanding = (products: LandingProduct[]) => {
     learnRows,
     learnTeaser: coaching ? capitalize(coaching.price) : 'Coaching et formations',
     integration,
+    /** Présentée sur /accompagnement/ia. */
+    communication: communication && { ...communication, price: capitalize(communication.price) },
     ticket,
     needs,
   }
 }
 
-/** Phrases complètes, mot pour mot, à afficher sur /accompagnement. Le texte complet, le rôle et la photo restent ceux de la page Formation Notion. */
+/** Phrases complètes, mot pour mot, à afficher sur les pages d'accompagnement. Le texte complet, le rôle et la photo restent ceux de la page Formation Notion. */
 const TESTIMONIAL_EXCERPTS: Record<string, string> = {
   'Delphine D.': 'Il est super patient, il explique clairement, et surtout, il s’adapte à moi et à mes besoins.',
   'Laura H.': 'Jérémie m’a permis de structurer ma productivité avec Notion.',

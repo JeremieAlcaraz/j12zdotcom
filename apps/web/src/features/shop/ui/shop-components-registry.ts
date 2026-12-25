@@ -13,8 +13,32 @@ export const shopComponentsRegistry = [
   },
   {
     component: 'ShopLanding',
-    role: 'Page /shop : hero avec Jérémie, trois entrées colorées reliées à leur section, témoignages et accordéon Allô. Images à changer dans content/shopLandingImages.ts.',
+    role: 'Page /accompagnement/notion : hero avec Jérémie, trois entrées colorées reliées à leur section, témoignages et accordéon Allô. Images à changer dans content/shopLandingImages.ts.',
     source: './ShopLanding.astro',
+    type: 'listing',
+  },
+  {
+    component: 'AccompagnementHub',
+    role: 'Page /accompagnement : choix entre Notion et IA, aide au choix, avis et bande Ticket Rose.',
+    source: './AccompagnementHub.astro',
+    type: 'listing',
+  },
+  {
+    component: 'AccompagnementIa',
+    role: 'Page /accompagnement/ia : quatre niveaux, offre équipe, règles et questions. Textes dans content/accompagnementIa.ts.',
+    source: './AccompagnementIa.astro',
+    type: 'listing',
+  },
+  {
+    component: 'ShopReviews',
+    role: 'Bloc d’avis clients partagé par les pages d’accompagnement.',
+    source: './ShopReviews.astro',
+    type: 'listing',
+  },
+  {
+    component: 'ShopTicketBand',
+    role: 'Bande Ticket Rose gratuit partagée par le choix et la page IA.',
+    source: './ShopTicketBand.astro',
     type: 'listing',
   },
   {

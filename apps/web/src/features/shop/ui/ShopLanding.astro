@@ -2,7 +2,7 @@
 import '@features/shop/ui/shop-landing.css'
 import '@features/shop/ui/shop-catalogue.css'
 import { FREE_TICKET } from '@features/shop/content/freeTicket'
-import { buildShopLanding, DISCOVERY_CALL_URL, getLandingTestimonials } from '@features/shop/content/shopLanding'
+import { buildShopLanding, DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
 import {
   LANDING_CALL_IMAGE,
   LANDING_DOOR_IMAGES,
@@ -11,13 +11,13 @@ import {
 } from '@features/shop/content/shopLandingImages'
 import { buildCatalogue, catalogueHref } from '@features/shop/lib/catalogue'
 import type { ShopProduct } from '@features/shop/model/types'
+import ShopReviews from '@features/shop/ui/ShopReviews.astro'
 
 type Props = { products: ShopProduct[] }
 
 const { learnRows, learnTeaser, integration, ticket, needs } = buildShopLanding(Astro.props.products)
 const hasTemplates = buildCatalogue(Astro.props.products).some((item) => item.shelf === 'templates')
 const equipHref = catalogueHref({ shelf: hasTemplates ? 'templates' : '' })
-const testimonials = getLandingTestimonials()
 
 const todoux = '/images/reactions/todoux'
 ---
@@ -26,8 +26,9 @@ const todoux = '/images/reactions/todoux'
   <header class="shop-landing__hero">
     <div class="shop-landing__wrap shop-landing__hero-grid">
       <div class="shop-landing__hero-text">
+        <a class="shop-landing__back" href="/accompagnement">Retour à l’accompagnement</a>
         <h1>Range ton Notion, garde ta&nbsp;douceur.</h1>
-        <p>Formations, coaching et intégration Notion &amp;&nbsp;IA.</p>
+        <p>Formation, coaching et intégration&nbsp;Notion.</p>
       </div>
       <img class="shop-landing__hero-image" {...LANDING_HERO_IMAGE} fetchpriority="high" />
     </div>
@@ -154,30 +155,7 @@ const todoux = '/images/reactions/todoux'
     </div>
   </section>
 
-  {testimonials.length > 0 && (
-    <section class="shop-landing__reviews" aria-labelledby="avis-titre">
-      <div class="shop-landing__wrap">
-        <div class="shop-landing__reviews-head">
-          <h2 id="avis-titre">Ils ont avancé avec&nbsp;moi</h2>
-          <img src={`${todoux}/support.webp`} alt="" width="456" height="444" loading="lazy" />
-        </div>
-        <div class="shop-landing__quotes">
-          {testimonials.map(({ quote, author, role, photo }) => (
-            <figure>
-              <blockquote>«&nbsp;{quote}&nbsp;»</blockquote>
-              <figcaption>
-                {photo && <img src={photo} alt="" width="256" height="256" loading="lazy" />}
-                <span>
-                  {author}
-                  {role && <small>{role}</small>}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+  <ShopReviews />
 
   {needs.length > 0 && (
     <section class="shop-landing__wrap" aria-labelledby="allo-titre">
@@ -221,11 +199,3 @@ const todoux = '/images/reactions/todoux'
     </section>
   )}
 </div>
-
-<script>
-  import { rememberShopPage } from '@features/shop/lib/shopReturn'
-
-  document.addEventListener('astro:page-load', () => {
-    if (document.querySelector('[data-shop-landing]')) rememberShopPage()
-  })
-</script>

@@ -41,6 +41,7 @@
   --shop-landing-delegate: var(--shop-brand-rose);
   --shop-landing-try: var(--shop-brand-violet);
   --shop-landing-reviews: #f8e9ee;
+  --shop-landing-tag: #fbe7a9;
   --shop-landing-call: var(--shop-brand-blue);
   --shop-landing-action: #241c3d;
   --shop-landing-on-action: #ffffff;
@@ -112,6 +113,7 @@ body:has(.shop-pastel-page) {
   --shop-landing-delegate: var(--shop-brand-rose);
   --shop-landing-try: var(--shop-brand-violet);
   --shop-landing-reviews: #38233a;
+  --shop-landing-tag: #5e4a1c;
   --shop-landing-call: var(--shop-brand-blue);
   --shop-landing-action: #fbf5fa;
   --shop-landing-on-action: #241c3d;

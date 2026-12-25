@@ -137,7 +137,7 @@ Utiliser ce pattern quand la page décrit un service vivant, co-animé ou sur pr
 
 ### Pages /accompagnement et /shop
 
-La boutique `/shop` liste seule toutes les offres publiées. `/accompagnement` est composée à la main dans `shopLanding.ts` (noms et prix viennent des offres). Une nouvelle offre publiée doit y être ajoutée : `shopOffers.test.mjs` échoue sinon.
+La boutique `/shop` liste seule toutes les offres publiées. `/accompagnement` fait choisir entre `/accompagnement/notion` (`shopLanding.ts`) et `/accompagnement/ia` (`accompagnementIa.ts`), composées à la main ; noms et prix viennent des offres. Une nouvelle offre publiée doit y être ajoutée : `shopOffers.test.mjs` échoue sinon.
 
 ### Frontmatter SEO et listing
 
