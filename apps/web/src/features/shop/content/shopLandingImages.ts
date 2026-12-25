@@ -3,10 +3,8 @@
  * Tout format à fond transparent convient (svg, webp, png). Fichiers dans public/covers/shop/soft-offers/.
  *
  * width / height : proportions du fichier.
- * place (tuiles) : position et largeur en % de la tuile (540 x 480) ; ce qui dépasse est coupé.
  */
 type LandingImage = { src: string; alt: string; width: number; height: number }
-type TileImage = LandingImage & { place: { left: number; top: number; width: number } }
 
 const folder = '/covers/shop/soft-offers'
 
@@ -26,22 +24,14 @@ export const LANDING_DOOR_IMAGES = {
   equip: doorImage('carte-equiper-vitrine.svg'),
 }
 
+/** Grandes images des trois sections, plein cadre dans leur tuile. */
+const tileImage = (file: string, alt: string): LandingImage => ({ src: `${folder}/${file}`, alt, width: 540, height: 480 })
+
 export const LANDING_TILE_IMAGES = {
-  learn: {
-    src: `${folder}/perso-montre.svg`,
-    alt: 'Jérémie, dessiné, montre du doigt une page Notion',
-    width: 940,
-    height: 1000,
-    place: { left: 27.8, top: 12.9, width: 80 },
-  },
-  delegate: {
-    src: `${folder}/perso-tient.svg`,
-    alt: 'Jérémie, dessiné, tient un espace Notion en blocs',
-    width: 920,
-    height: 1000,
-    place: { left: 4.1, top: -1.7, width: 92 },
-  },
-} satisfies Record<string, TileImage>
+  learn: tileImage('section-former.svg', 'Jérémie montre à une cliente son espace Notion rangé'),
+  delegate: tileImage('section-installer.svg', 'Jérémie remet à une cliente son espace terminé'),
+  equip: tileImage('section-equiper.svg', 'Une cliente choisit des templates dans la petite boutique'),
+}
 
 export const LANDING_CALL_IMAGE: LandingImage = {
   src: `${folder}/perso-allo.svg`,

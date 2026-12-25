@@ -336,7 +336,7 @@
   text-decoration: underline;
 }
 
-/* Tuiles : l'image est placée par shopLandingImages.ts */
+/* Tuiles : image plein cadre, aux mêmes proportions (540 x 480) */
 .shop-landing__tile {
   position: relative;
   aspect-ratio: 540 / 480;
@@ -345,13 +345,7 @@
   background: var(--tone);
 }
 
-.shop-landing__tile img {
-  position: absolute;
-  max-width: none;
-  height: auto;
-}
-
-.shop-landing__tile svg {
+.shop-landing__tile :is(img, svg) {
   position: absolute;
   inset: 0;
   width: 100%;

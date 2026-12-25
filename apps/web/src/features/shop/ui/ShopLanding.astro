@@ -20,16 +20,10 @@ const equipHref = catalogueHref({ shelf: hasTemplates ? 'templates' : '' })
 const testimonials = getLandingTestimonials()
 
 const todoux = '/images/reactions/todoux'
-
-const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LANDING_TILE_IMAGES]) => ({
-  ...image,
-  style: `left:${place.left}%;top:${place.top}%;width:${place.width}%`,
-  loading: 'lazy' as const,
-})
 ---
 
 <div class="shop-landing" data-shop-landing>
-  <ShopLandingDrawings />
+  {!hasTemplates && <ShopLandingDrawings />}
 
   <header class="shop-landing__hero">
     <div class="shop-landing__wrap shop-landing__hero-grid">
@@ -109,11 +103,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
       </a>
     </div>
     <div class="shop-landing__tile" data-tone="learn">
-      <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
-        <use href="#shop-window" transform="translate(30 70) scale(.84)" style="--draw-scale:.84"></use>
-        <use href="#shop-star" transform="translate(74 404) scale(1.3)" style="--draw-scale:1.3"></use>
-      </svg>
-      <img {...tile(LANDING_TILE_IMAGES.learn)} />
+      <img {...LANDING_TILE_IMAGES.learn} loading="lazy" />
     </div>
   </section>
 
@@ -137,11 +127,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         </div>
       </div>
       <div class="shop-landing__tile" data-tone="delegate">
-        <img {...tile(LANDING_TILE_IMAGES.delegate)} />
-        <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
-          <use href="#shop-block-chart" transform="translate(436 44) rotate(12) scale(.8)" style="--draw-scale:.8"></use>
-          <use href="#shop-star" transform="translate(66 76) scale(1.3)" style="--draw-scale:1.3"></use>
-        </svg>
+        <img {...LANDING_TILE_IMAGES.delegate} loading="lazy" />
       </div>
     </section>
   )}
@@ -170,18 +156,13 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         )}
       </div>
       <div class="shop-landing__tile" data-tone="try">
-        <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
-          {hasTemplates ? (
-            <>
-              <use href="#shop-contacts" transform="translate(44 62) rotate(-5) scale(.86)" style="--draw-scale:.86"></use>
-              <use href="#shop-kanban" transform="translate(236 196) rotate(4) scale(.86)" style="--draw-scale:.86"></use>
-              <use href="#shop-star" transform="translate(420 104) scale(1.3)" style="--draw-scale:1.3"></use>
-              <use href="#shop-star" transform="translate(124 388)"></use>
-            </>
-          ) : (
+        {hasTemplates ? (
+          <img {...LANDING_TILE_IMAGES.equip} loading="lazy" />
+        ) : (
+          <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
             <use href="#shop-ticket" transform="translate(56 178) rotate(-9) scale(1.38)" style="--draw-scale:1.38"></use>
-          )}
-        </svg>
+          </svg>
+        )}
       </div>
     </section>
   )}
