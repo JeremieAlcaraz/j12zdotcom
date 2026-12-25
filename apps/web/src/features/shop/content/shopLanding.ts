@@ -1,4 +1,4 @@
-import { COACHING_PACK_PRICE } from './pages/coaching-notion.page'
+import { COACHING_PACK_PRICE } from './coachingNotion'
 import { formationNotionConfig } from './pages/formation-notion.page'
 import { FREE_TICKET } from './freeTicket'
 import { formatOfferPrice } from '../model/price'

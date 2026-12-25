@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import type { ShopProduct } from '@features/shop/model/types'
 import { coachingNumeriqueConfig } from './pages/coaching-numerique.page'
-import { coachingNotionConfig } from './pages/coaching-notion.page'
 import { formationAutomationDouceConfig } from './pages/formation-automatisation-douce.page'
 import { formationClarteNumeriqueConfig } from './pages/formation-clarte-numerique.page'
 import { formationCommunicationIaConfig } from './pages/formation-communication-ia.page'
@@ -291,7 +290,6 @@ const pageConfigRegistry: Record<string, ParsedProductPageConfig> = {
   'formation-clarte-numerique': productPageConfigSchema.parse(formationClarteNumeriqueConfig),
   'formation-communication-ia': productPageConfigSchema.parse(formationCommunicationIaConfig),
   'formation-notion': productPageConfigSchema.parse(formationNotionConfig),
-  'coaching-notion': productPageConfigSchema.parse(coachingNotionConfig),
   'coaching-numerique': productPageConfigSchema.parse(coachingNumeriqueConfig),
   'ticket-violet': productPageConfigSchema.parse(ticketVioletConfig),
 }

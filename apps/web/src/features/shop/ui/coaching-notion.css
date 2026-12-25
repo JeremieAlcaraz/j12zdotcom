@@ -1,0 +1,359 @@
+/* /shop/coaching-notion. Complète soft-page.css, mêmes tokens. */
+
+.coaching img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* L'en-tête du site reste affiché au défilement (80 px) */
+.coaching section[id] {
+  scroll-margin-top: 112px;
+}
+
+/* Le bureau est posé sur le bas du bloc */
+.coaching-hero > .soft-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: end;
+  padding-top: 56px;
+}
+
+.coaching-hero > .soft-wrap > div {
+  padding-bottom: 72px;
+}
+
+.coaching-hero h1 {
+  margin-top: 22px;
+}
+
+.coaching-hero img {
+  margin-bottom: -6px;
+}
+
+.coaching-plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.coaching-plans article {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2.5px solid var(--page-ink);
+  border-radius: var(--radius);
+  background: var(--page-paper);
+}
+
+.coaching-plans__image {
+  padding: 26px 40px 18px;
+}
+
+.coaching-plans__image img {
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.coaching-plans__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 32px 36px 36px;
+}
+
+.coaching-plans__price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: baseline;
+  margin-top: 10px;
+}
+
+.coaching-plans__price strong {
+  font: 900 60px/1 var(--font-family-display);
+  white-space: nowrap;
+}
+
+.coaching-plans__price span {
+  color: var(--page-ink-soft);
+  font-weight: 700;
+}
+
+.coaching .coaching-plans ul {
+  margin: 18px 0 28px;
+  border-top: 1.5px solid var(--page-line);
+}
+
+.coaching-plans li {
+  padding-block: 12px;
+  border-bottom: 1.5px solid var(--page-line);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.coaching-plans .soft-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.coaching-steps {
+  gap: 32px;
+}
+
+.coaching .coaching-steps {
+  margin-top: 40px;
+}
+
+.coaching-steps li > div {
+  padding: 22px;
+  border-radius: 28px;
+}
+
+.coaching-steps img {
+  height: 150px;
+}
+
+.coaching-steps h3 {
+  margin-top: 20px;
+}
+
+.coaching-review {
+  padding-block: 72px;
+}
+
+.coaching-review figure {
+  margin-block: 0;
+  text-align: center;
+}
+
+.coaching-review blockquote {
+  max-width: 24ch;
+  margin-inline: auto;
+  font: 900 var(--h2)/1.08 var(--font-family-display);
+  text-wrap: balance;
+}
+
+.coaching-review figcaption {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 26px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.coaching-review figcaption img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.coaching-review small {
+  display: block;
+  color: var(--page-ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.coaching-questions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.coaching-questions details {
+  border-bottom: 1.5px solid var(--page-line);
+}
+
+.coaching-questions details:first-child {
+  border-top: 1.5px solid var(--page-line);
+}
+
+.coaching-questions summary {
+  position: relative;
+  padding: 18px 40px 18px 0;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+
+.coaching-questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.coaching-questions summary::after {
+  position: absolute;
+  top: 24px;
+  right: 8px;
+  width: 11px;
+  height: 11px;
+  border: solid currentcolor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.coaching-questions [open] > summary::after {
+  top: 30px;
+  transform: rotate(225deg);
+}
+
+.coaching-questions p {
+  padding: 0 40px 20px 0;
+  color: var(--page-ink-soft);
+}
+
+/* Appel : texte et portrait, puis l'agenda sur toute la largeur */
+.coaching-call {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0 40px;
+  align-items: end;
+  padding-inline: 72px;
+}
+
+.coaching-call > div:first-child {
+  align-self: center;
+  padding-block: 64px;
+}
+
+.coaching-call__promise {
+  margin-top: 24px;
+  font-weight: 800;
+}
+
+.coaching-call > img {
+  max-width: 340px;
+  margin: 40px auto 0;
+}
+
+.coaching-call__agenda {
+  grid-column: 1 / -1;
+  margin-inline: -36px;
+  padding-bottom: 36px;
+  text-align: center;
+}
+
+.coaching-call__agenda > div {
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding-top: 12px;
+  border-radius: 24px;
+  background: var(--page-paper);
+}
+
+/* L'agenda prend la hauteur de son contenu : pas de défilement dans la page */
+.coaching-call__agenda .cal-script-booker {
+  --cal-booker-height: auto;
+  min-height: 300px;
+}
+
+.coaching-formation {
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.coaching-formation .soft-tile {
+  padding: 14px 10px 0;
+}
+
+.coaching .coaching-formation h2 {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+@media (max-width: 900px) {
+  .coaching {
+    --h1: 42px;
+  }
+
+  .coaching-hero > .soft-wrap,
+  .coaching-plans,
+  .coaching-questions,
+  .coaching-call,
+  .coaching-formation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coaching-hero > .soft-wrap {
+    gap: 20px;
+    padding-top: 28px;
+  }
+
+  .coaching-hero > .soft-wrap > div {
+    padding-bottom: 0;
+  }
+
+  .coaching-hero .soft-button {
+    width: 100%;
+  }
+
+  .coaching-plans {
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .coaching-plans__image {
+    padding: 20px 24px 12px;
+  }
+
+  .coaching-plans__text {
+    padding: 24px 22px 26px;
+  }
+
+  .coaching .coaching-steps {
+    margin-top: 28px;
+  }
+
+  .coaching-steps img {
+    height: 120px;
+  }
+
+  .coaching-review {
+    padding-block: 52px;
+  }
+
+  .coaching-questions {
+    gap: 24px;
+  }
+
+  .coaching-call {
+    padding-inline: 12px;
+  }
+
+  .coaching-call > div:first-child {
+    padding: 36px 14px 0;
+  }
+
+  .coaching-call > img {
+    max-width: 240px;
+    margin-top: 24px;
+  }
+
+  .coaching-call__agenda {
+    margin-inline: 0;
+    padding-bottom: 28px;
+  }
+
+  .coaching-formation {
+    gap: 20px;
+  }
+
+  .coaching-formation .soft-tile {
+    max-width: 260px;
+  }
+
+  .coaching-formation .soft-link {
+    justify-self: start;
+  }
+}

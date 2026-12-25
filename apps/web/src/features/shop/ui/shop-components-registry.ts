@@ -36,6 +36,12 @@ export const shopComponentsRegistry = [
     type: 'detail',
   },
   {
+    component: 'CoachingNotionPage',
+    role: 'Page de vente /shop/coaching-notion : deux formules, étapes, avis, questions et agenda Cal.com. Textes et tarif du carnet dans content/coachingNotion.ts.',
+    source: './CoachingNotionPage.astro',
+    type: 'detail',
+  },
+  {
     component: 'ShopReviews',
     role: 'Bloc d’avis clients partagé par les pages d’accompagnement.',
     source: './ShopReviews.astro',

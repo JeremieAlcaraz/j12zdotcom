@@ -68,3 +68,16 @@ export const LANDING_AI_IMAGES = {
   test: doorImage('ia-tester.svg'),
   build: doorImage('ia-construire.svg'),
 }
+
+/** Page Coaching (/shop/coaching-notion) : décor, le titre voisin suffit (alt vide). */
+const planImage = (name: string): LandingImage => ({ src: `${folder}/coaching-${name}.svg`, alt: '', width: 368, height: 200 })
+const coachingStepImage = (name: string): LandingImage => ({ ...planImage(name), width: 200, height: 130 })
+
+export const COACHING_IMAGES = {
+  session: planImage('session'),
+  pack: planImage('carnet'),
+  question: coachingStepImage('question'),
+  date: coachingStepImage('date'),
+  workspace: coachingStepImage('espace'),
+  formation: doorImage('carte-former.svg'),
+}

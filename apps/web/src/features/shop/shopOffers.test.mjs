@@ -8,8 +8,10 @@ import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
 import { FREE_TICKET } from './content/freeTicket.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
 import { AI_LEVELS } from './content/accompagnementIa.ts'
+import { buildCoachingPlans, buildCoachingQuestions, COACHING_STEPS } from './content/coachingNotion.ts'
 import { INTEGRATION_STEPS } from './content/integrationNotion.ts'
 import {
+  COACHING_IMAGES,
   LANDING_AI_IMAGES,
   LANDING_BEFORE_AFTER_IMAGE,
   LANDING_CALL_IMAGE,
@@ -116,8 +118,8 @@ describe('shop landing', () => {
     }
   })
 
-  it('has a decorative file for each entry card, AI level and integration step', () => {
-    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES)]) {
+  it('has a decorative file for each entry card, AI level, integration step and coaching drawing', () => {
+    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES), ...Object.values(COACHING_IMAGES)]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).toBe('')
     }
@@ -166,19 +168,18 @@ describe('accompagnement pages', () => {
 })
 
 describe('integration and coaching offers', () => {
-  it.each(['integration-notion', 'coaching-notion'])('%s is published with its own page and a cover', (slug) => {
+  it.each([
+    ['integration-notion', '<IntegrationNotionPage product={current} />'],
+    ['coaching-notion', '<CoachingNotionPage product={current} products={products} />'],
+  ])('%s is published with its own page and a cover', (slug, page) => {
     const data = readOffer(slug)
     expect(data.editorialStatus).toBe('published')
     expect(OFFER_TYPES).toContain(data.offerType)
     expect(PRICE_TYPES).toContain(data.priceType)
     expect(data.title.split(/\s+/).length).toBeLessThanOrEqual(3)
     expect(existsSync(join(webRoot, 'public', data.cover))).toBe(true)
-    if (slug === 'integration-notion') {
-      expect(getProductPageConfig({ slug })).toBeNull()
-      expect(readFileSync(join(webRoot, 'src/pages/shop/[slug].astro'), 'utf8')).toContain('<IntegrationNotionPage product={current} />')
-    } else {
-      expect(getProductPageConfig({ slug })?.layout).toBe('editorial')
-    }
+    expect(getProductPageConfig({ slug })).toBeNull()
+    expect(readFileSync(join(webRoot, 'src/pages/shop/[slug].astro'), 'utf8')).toContain(page)
   })
 
   it('never offers a checkout on the integration page', () => {
@@ -193,8 +194,22 @@ describe('integration and coaching offers', () => {
   })
 
   it('exposes only the single-session payment link', () => {
-    const links = JSON.stringify(getProductPageConfig({ slug: 'coaching-notion' })).match(/buy\.stripe\.com\/\w+/g)
-    expect(links).toEqual(['buy.stripe.com/bJeaEP1L569m9wFgsb7ok0a'])
+    const [session, pack] = buildCoachingPlans('100 €')
+    expect(session.cta.href).toBe('https://buy.stripe.com/bJeaEP1L569m9wFgsb7ok0a')
+    expect(pack.cta.href).toBe('#agenda')
+    const page = readFileSync(join(webRoot, 'src/features/shop/ui/CoachingNotionPage.astro'), 'utf8')
+    expect(page).not.toMatch(/checkout|stripe/i)
+    expect(page).toContain('calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)}')
+  })
+
+  it('keeps the coaching prices and conditions', () => {
+    const [session, pack] = buildCoachingPlans('100 €')
+    expect([session.price, session.detail]).toEqual(['100 €', '1 session d’1 h'])
+    expect([pack.price, pack.detail].map(plain)).toEqual(['420 €', '5 sessions, soit 84 € la session'])
+    expect(pack.lines[0]).toContain('3 mois')
+    expect(COACHING_STEPS).toHaveLength(3)
+    expect(buildCoachingQuestions('à partir de 1 000 €')[1].answer).toContain('à partir de 1 000 €')
+    expect(buildCoachingQuestions()).toHaveLength(3)
   })
 })
 
