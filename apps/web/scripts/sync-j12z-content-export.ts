@@ -281,8 +281,13 @@ function websiteOfferType(record: ExportRecord): string {
   return aliases[raw] ?? raw
 }
 
+// The compiled release only accepts MDX articles, including those without components.
+function bodyFormatFor(record: ExportRecord): string | undefined {
+  return record.collection === 'articles' ? 'mdx-j12zdotcom' : record.bodyFormat
+}
+
 function extensionFor(record: ExportRecord): '.md' | '.mdx' {
-  return record.bodyFormat === 'mdx-j12zdotcom' ? '.mdx' : '.md'
+  return bodyFormatFor(record) === 'mdx-j12zdotcom' ? '.mdx' : '.md'
 }
 
 function commonFrontmatter(record: ExportRecord): Record<string, unknown> {
@@ -295,7 +300,7 @@ function commonFrontmatter(record: ExportRecord): Record<string, unknown> {
     sourcePath: record.sourcePath,
     exportMode: record.exportMode,
     exportedAt: record.exportedAt,
-    bodyFormat: record.bodyFormat,
+    bodyFormat: bodyFormatFor(record),
     title: record.title,
     excerpt: record.excerpt,
     themes: record.themes ?? [],
