@@ -6,7 +6,12 @@ import { OFFER_TYPES, PRICE_TYPES } from '../../content/model.ts'
 import { getProductPageConfig } from './content/productPageConfig.ts'
 import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
-import { LANDING_CALL_IMAGE, LANDING_HERO_IMAGE, LANDING_TILE_IMAGES } from './content/shopLandingImages.ts'
+import {
+  LANDING_CALL_IMAGE,
+  LANDING_DOOR_IMAGES,
+  LANDING_HERO_IMAGE,
+  LANDING_TILE_IMAGES,
+} from './content/shopLandingImages.ts'
 import { TEST_PRODUCTS } from './content/testProducts.ts'
 import { buildCatalogue, catalogueHref, listShelves, matchesCatalogue, relatedItems } from './lib/catalogue.ts'
 import { buildShopOfferSchema } from './lib/offerSchema.ts'
@@ -90,6 +95,13 @@ describe('shop landing', () => {
     for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), LANDING_CALL_IMAGE]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).not.toBe('')
+    }
+  })
+
+  it('has a decorative file for each of the three entry cards', () => {
+    for (const image of Object.values(LANDING_DOOR_IMAGES)) {
+      expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
+      expect(image.alt).toBe('')
     }
   })
 

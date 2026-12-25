@@ -17,6 +17,15 @@ export const LANDING_HERO_IMAGE: LandingImage = {
   height: 1000,
 }
 
+/** Les trois cartes du haut : décor, le titre de la carte dit déjà l'essentiel (alt vide). */
+const doorImage = (file: string): LandingImage => ({ src: `${folder}/${file}`, alt: '', width: 368, height: 230 })
+
+export const LANDING_DOOR_IMAGES = {
+  learn: doorImage('carte-former-cote-a-cote.svg'),
+  delegate: doorImage('carte-installer-chantier.svg'),
+  equip: doorImage('carte-equiper-vitrine.svg'),
+}
+
 export const LANDING_TILE_IMAGES = {
   learn: {
     src: `${folder}/perso-montre.svg`,

@@ -3,7 +3,12 @@ import '@features/shop/ui/shop-landing.css'
 import '@features/shop/ui/shop-catalogue.css'
 import ShopLandingDrawings from '@features/shop/ui/ShopLandingDrawings.astro'
 import { buildShopLanding, DISCOVERY_CALL_URL, getLandingTestimonials } from '@features/shop/content/shopLanding'
-import { LANDING_CALL_IMAGE, LANDING_HERO_IMAGE, LANDING_TILE_IMAGES } from '@features/shop/content/shopLandingImages'
+import {
+  LANDING_CALL_IMAGE,
+  LANDING_DOOR_IMAGES,
+  LANDING_HERO_IMAGE,
+  LANDING_TILE_IMAGES,
+} from '@features/shop/content/shopLandingImages'
 import { buildCatalogue, catalogueHref } from '@features/shop/lib/catalogue'
 import type { ShopProduct } from '@features/shop/model/types'
 
@@ -47,10 +52,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
       <ul>
         <li>
           <a href="#me-former" class="shop-landing__door" data-tone="learn">
-            <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
-              <use href="#shop-window" transform="translate(66 34) scale(.72)" style="--draw-scale:.72"></use>
-              <use href="#shop-star" x="316" y="54"></use>
-            </svg>
+            <img {...LANDING_DOOR_IMAGES.learn} />
             <span class="shop-landing__door-text">
               <span class="shop-landing__door-title">Me former</span>
               <span class="shop-landing__door-price">{learnTeaser}</span>
@@ -60,9 +62,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         {integration && (
           <li>
             <a href="#faire-installer" class="shop-landing__door" data-tone="delegate">
-              <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
-                <use href="#shop-blocks" transform="translate(66 50) scale(.71)" style="--draw-scale:.71"></use>
-              </svg>
+              <img {...LANDING_DOOR_IMAGES.delegate} />
               <span class="shop-landing__door-text">
                 <span class="shop-landing__door-title">Faire installer</span>
                 <span class="shop-landing__door-price">{integration.price}</span>
@@ -73,11 +73,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         {ticket && (
           <li>
             <a href={equipHref} class="shop-landing__door" data-tone="try">
-              <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
-                <use href="#shop-ticket" transform="translate(56 80) rotate(-9) scale(.86)" style="--draw-scale:.86"></use>
-                <use href="#shop-star" x="334" y="192"></use>
-                <use href="#shop-star" transform="translate(66 46) scale(.7)" style="--draw-scale:.7"></use>
-              </svg>
+              <img {...LANDING_DOOR_IMAGES.equip} />
               <span class="shop-landing__door-text">
                 <span class="shop-landing__door-title">M’équiper</span>
                 <span class="shop-landing__door-price">Dès {ticket.price}</span>
