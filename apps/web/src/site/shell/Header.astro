@@ -6,6 +6,7 @@ import AuthNavControls from '@features/auth/ui/AuthNavControls'
 import { HeaderInbox } from '@features/notifications'
 import { SearchModal } from '@features/search'
 import { defaultLinks } from '@site/config/navigation' // Valeurs par défaut pour les liens
+import { isCurrentLink } from './currentLink'
 
 interface Props {
   links?: NavLink[]
@@ -14,6 +15,7 @@ interface Props {
 // ✅ DESTRUCTURATION DES PROPS avec valeurs par défaut
 const { links = defaultLinks } = Astro.props
 const showHeaderInbox = import.meta.env.DEV
+const current = (href?: string) => (href && isCurrentLink(href, Astro.url.pathname) ? 'page' : undefined)
 ---
 
 <!-- ==========================================
@@ -49,7 +51,7 @@ const showHeaderInbox = import.meta.env.DEV
                     {link.children.map((child: NavLink) => (
                       <li>
                         <a
-                          href={child.href}
+                          href={child.href} aria-current={current(child.href)}
                           class="nav-link-with-tooltip"
                           data-tooltip={child.tooltip}
                           data-tooltip-position="right"
@@ -72,7 +74,7 @@ const showHeaderInbox = import.meta.env.DEV
           return (
             <li class="overflow-visible">
               <a
-                href={link.href}
+                href={link.href} aria-current={current(link.href)}
                 class="nav-link-with-tooltip hover:bg-primary/15 hover:text-[var(--ds-primary-ink)] relative rounded-full px-4 py-2 font-medium transition-all"
                 data-tooltip={link.tooltip}
                 data-tooltip-position="bottom"
@@ -166,7 +168,7 @@ const showHeaderInbox = import.meta.env.DEV
                       {link.children.map((child: NavLink) => (
                         <li>
                           <a
-                            href={child.href}
+                            href={child.href} aria-current={current(child.href)}
                             class="nav-link-with-tooltip"
                             data-tooltip={child.tooltip}
                             data-tooltip-position="right"
@@ -189,7 +191,7 @@ const showHeaderInbox = import.meta.env.DEV
             return (
               <li>
                 <a
-                  href={link.href}
+                  href={link.href} aria-current={current(link.href)}
                   class="nav-link-with-tooltip font-medium"
                   data-tooltip={link.tooltip}
                   data-tooltip-position="right"
@@ -301,6 +303,13 @@ const showHeaderInbox = import.meta.env.DEV
     display: flex !important;
     align-items: center !important;
     gap: 0.5rem !important;
+  }
+
+  /* Page en cours : fond rose doux et encre lisible */
+  .nav-link-with-tooltip[aria-current='page'] {
+    background: color-mix(in srgb, var(--ds-primary) 22%, transparent);
+    color: var(--ds-primary-ink);
+    font-weight: 700;
   }
 
   /* Neutralise l'espace de ligne du wrapper <span> de l'Icon */
