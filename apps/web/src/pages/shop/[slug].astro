@@ -6,7 +6,6 @@ import AppShell from '@features/shop/ui/AppShell.astro'
 import ShopProductSheet from '@features/shop/ui/ShopProductSheet.astro'
 import IntegrationNotionPage from '@features/shop/ui/IntegrationNotionPage.astro'
 import ShopExperience from '@features/shop/islands/ShopExperience'
-import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import { loadShopProducts } from '@features/shop/model/loadShopProducts'
 import { buildShopOfferSchema } from '@features/shop/lib/offerSchema'
 
@@ -40,10 +39,7 @@ const offerSchema = JSON.stringify(buildShopOfferSchema(current)).replace(/</g, 
       ) : current.slug === 'integration-notion' ? (
         <IntegrationNotionPage product={current} />
       ) : (
-        <>
-          <ShopExperience client:load product={current} />
-          <CuratorCatIsland client:idle={{ timeout: 2000 }} />
-        </>
+        <ShopExperience client:load product={current} />
       )}
     </AppShell>
   </section>
