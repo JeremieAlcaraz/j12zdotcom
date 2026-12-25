@@ -39,9 +39,15 @@ export const defaultLinks: NavLink[] = [
   },
   {
     href: '/shop',
-    label: "S'équiper",
+    label: 'Boutique',
     icon: 'shopping-bag',
-    tooltip: 'Mes meilleurs outils et systèmes pour gagner du temps en douceur 🫶🌸',
+    tooltip: 'Tout ce que je propose, à parcourir à ton rythme 🌸',
+  },
+  {
+    href: '/accompagnement',
+    label: 'Accompagnement',
+    icon: 'hand-heart',
+    tooltip: 'Je te forme, ou je construis ton espace Notion avec toi 🫶',
   },
 ] satisfies NavLink[]
 

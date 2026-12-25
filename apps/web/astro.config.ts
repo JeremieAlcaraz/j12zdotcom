@@ -62,6 +62,7 @@ export default defineConfig({
           || page.includes('/dev/')
           || page.includes('/shop/success')
           || page.includes('/shop/cancel')
+          || page.includes('/shop/catalogue')
         )
       },
     }),

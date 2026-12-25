@@ -1,21 +1,25 @@
 ---
+export const prerender = false
+
 import BaseLayout from '@/layouts/Base.astro'
 import AppShell from '@features/shop/ui/AppShell.astro'
-import ShopLanding from '@features/shop/ui/ShopLanding.astro'
+import ShopCatalogue from '@features/shop/ui/ShopCatalogue.astro'
 import { loadShopProducts } from '@features/shop/model/loadShopProducts'
 
-const products = await loadShopProducts('shop/index')
+const products = await loadShopProducts('shop')
+const shelf = Astro.url.searchParams.get('rayon') ?? ''
+const query = (Astro.url.searchParams.get('q') ?? '').slice(0, 80)
 ---
 
 <BaseLayout
-  title="Formations, coaching et intégration Notion & IA"
-  meta_title="Formation, coaching et intégration Notion | Jérémie Alcaraz"
-  description="Formation Notion, coaching individuel, intégration sur devis et tickets d’événements : choisis le format qui te convient, à ton rythme."
+  title="Boutique"
+  meta_title="Boutique Notion & IA | Jérémie Alcaraz"
+  description="Formations, coaching, intégration Notion et événements en ligne : parcours toute la boutique et trouve ce qui t’aide vraiment."
   contentWidth="full"
 >
   <section class="shop-pastel-page">
     <AppShell>
-      <ShopLanding products={products} />
+      <ShopCatalogue products={products} shelf={shelf} query={query} />
     </AppShell>
   </section>
 </BaseLayout>

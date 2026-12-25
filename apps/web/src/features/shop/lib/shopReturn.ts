@@ -1,6 +1,6 @@
 const KEY = 'shop-return'
 
-/** Mémorise la page de la boutique (rayon et recherche compris) d'où part la visite d'une fiche. */
+/** Mémorise la page (boutique avec son rayon et sa recherche, ou accompagnement) d'où part la visite d'une fiche. */
 export const rememberShopPage = (): void => {
   try {
     sessionStorage.setItem(KEY, window.location.pathname + window.location.search)
@@ -12,7 +12,7 @@ export const rememberShopPage = (): void => {
 export const shopReturnHref = (): string => {
   try {
     const saved = sessionStorage.getItem(KEY)
-    return saved && /^\/shop(\/catalogue)?(\?|$)/.test(saved) ? saved : '/shop'
+    return saved && /^\/(shop|accompagnement)\/?(\?|$)/.test(saved) ? saved : '/shop'
   } catch {
     return '/shop'
   }

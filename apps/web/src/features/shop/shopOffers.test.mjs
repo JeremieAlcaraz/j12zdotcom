@@ -171,8 +171,20 @@ describe('shop catalogue', () => {
   })
 
   it('keeps the shelf and the search in a shareable address', () => {
-    expect(catalogueHref()).toBe('/shop/catalogue')
-    expect(catalogueHref({ shelf: 'templates', query: ' crm & devis ' })).toBe('/shop/catalogue?rayon=templates&q=crm+%26+devis')
+    expect(catalogueHref()).toBe('/shop')
+    expect(catalogueHref({ shelf: 'templates', query: ' crm & devis ' })).toBe('/shop?rayon=templates&q=crm+%26+devis')
+  })
+
+  it('redirects the former address with its shelf and search', () => {
+    const page = readFileSync(join(webRoot, 'src/pages/shop/catalogue.astro'), 'utf8')
+    expect(page).toContain('Astro.redirect(`/shop${Astro.url.search}`, 301)')
+  })
+
+  it('separates the shop from the coaching page in the menu', () => {
+    const menu = readFileSync(join(webRoot, 'src/site/config/navigation.ts'), 'utf8')
+    expect(menu).toMatch(/href: '\/shop',\s+label: 'Boutique'/)
+    expect(menu).toMatch(/href: '\/accompagnement',\s+label: 'Accompagnement'/)
+    expect(menu).not.toContain("S'équiper")
   })
 
   it('suggests three other offers', () => {

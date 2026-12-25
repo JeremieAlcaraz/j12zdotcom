@@ -244,6 +244,58 @@ const showHeaderInbox = import.meta.env.DEV
 </script>
 
 <style>
+  /* Petits ordinateurs : le menu prend la place libre à droite au lieu de passer sous le logo */
+  @media (min-width: 1024px) and (max-width: 1379px) {
+    .navbar-start {
+      flex: none;
+      width: auto;
+    }
+
+    .navbar-center {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .navbar-end {
+      flex: none;
+      width: auto;
+    }
+
+    .navbar-center .menu {
+      flex-wrap: nowrap;
+    }
+
+    .navbar-center .nav-link-with-tooltip {
+      padding-inline: 0.6rem;
+      white-space: nowrap;
+    }
+
+    .navbar-center .tooltip-bubble {
+      white-space: normal;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .navbar-center .nav-link-with-tooltip > :global(span[role='presentation']),
+    .navbar-center .nav-link-with-tooltip > :global(span[role='img']) {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .navbar-start .font-illustration {
+      font-size: 1.25rem;
+    }
+
+    .navbar-center .menu {
+      font-size: 0.95rem;
+    }
+
+    .navbar-center .nav-link-with-tooltip {
+      padding-inline: 0.45rem;
+    }
+  }
+
   .nav-link-with-tooltip {
     position: relative;
     display: flex !important;

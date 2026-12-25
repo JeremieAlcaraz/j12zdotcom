@@ -87,7 +87,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         )}
       </ul>
       <p class="shop-landing__browse">
-        <a class="shop-link" href="/shop/catalogue">Parcourir toute la boutique</a>
+        <a class="shop-link" href="/shop">Parcourir toute la boutique</a>
       </p>
     </div>
   </nav>
@@ -156,7 +156,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         {hasTemplates ? (
           <>
             <h2 id="m-equiper-titre">Pars d’une base déjà rangée.</h2>
-            <p>Des templates Notion prêts à l’emploi, à adapter à ta façon de travailler.</p>
+            <p>Tu préfères avancer par toi-même&nbsp;? Des templates Notion prêts à l’emploi, à adapter à ta façon de travailler.</p>
             <div class="shop-landing__action">
               <a class="shop-landing__button" href={equipHref}>Voir les templates</a>
               <a class="shop-link" href={ticket.href}>Ou un Ticket Violet pour un événement, {ticket.price}</a>
@@ -245,7 +245,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         </div>
       </div>
       <p class="shop-landing__browse shop-landing__browse--end">
-        <a class="shop-link" href="/shop/catalogue">Ou parcours toute la boutique</a>
+        <a class="shop-link" href="/shop">Ou parcours toute la boutique</a>
       </p>
     </section>
   )}

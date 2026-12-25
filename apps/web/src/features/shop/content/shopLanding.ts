@@ -125,7 +125,7 @@ export const buildShopLanding = (products: LandingProduct[]) => {
   }
 }
 
-/** Extraits à afficher sur /shop. Le texte complet, le rôle et la photo restent ceux de la page Formation Notion. */
+/** Extraits à afficher sur /accompagnement. Le texte complet, le rôle et la photo restent ceux de la page Formation Notion. */
 const TESTIMONIAL_EXCERPTS: Record<string, string> = {
   'Delphine D.': 'Il est super patient, il explique clairement, et surtout, il s’adapte à moi et à mes besoins.',
   'Laura H.': 'Jérémie m’a permis de structurer ma productivité avec Notion.',

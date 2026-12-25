@@ -25,13 +25,8 @@ const elsewhere = count > 0 ? 0 : items.filter((item) => matchesCatalogue(item, 
 
   <header class="shop-catalogue__head">
     <div class="shop-landing__wrap">
-      <nav class="shop-crumbs" aria-label="Fil d’Ariane">
-        <a href="/shop">S’équiper</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Toute la boutique</span>
-      </nav>
       <h1>Toute la boutique</h1>
-      <form class="shop-search" role="search" action="/shop/catalogue" method="get" data-search-form>
+      <form class="shop-search" role="search" action="/shop" method="get" data-search-form>
         <label for="shop-search">Chercher dans la boutique</label>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="10.5" cy="10.5" r="6.5"></circle>
@@ -99,14 +94,17 @@ const elsewhere = count > 0 ? 0 : items.filter((item) => matchesCatalogue(item, 
           <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
             Réserver un appel découverte
           </a>
-          <a class="shop-link" href="/shop/catalogue" data-reset data-astro-reload>Revoir toute la boutique</a>
+          <a class="shop-link" href="/shop" data-reset data-astro-reload>Revoir toute la boutique</a>
         </div>
       </div>
     </section>
 
     <aside class="shop-help" data-help hidden={count === 0}>
-      <p>Tu hésites entre plusieurs formats&nbsp;?</p>
-      <a class="shop-link" href="/shop#allo-titre">Dis-moi ce dont tu as besoin</a>
+      <div>
+        <h2>Tu hésites&nbsp;?</h2>
+        <p>On peut avancer ensemble : je te forme, ou je construis ton espace pour toi.</p>
+      </div>
+      <a class="shop-landing__button" href="/accompagnement">Voir l’accompagnement</a>
     </aside>
   </div>
 </div>

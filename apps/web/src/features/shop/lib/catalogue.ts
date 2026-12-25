@@ -1,7 +1,7 @@
 import { formatOfferPrice } from '../model/price'
 import type { ShopProduct } from '../model/types'
 
-/** Rayons de /shop/catalogue, dans l'ordre d'affichage. Un rayon sans offre ne s'affiche pas. */
+/** Rayons de la boutique (/shop), dans l'ordre d'affichage. Un rayon sans offre ne s'affiche pas. */
 export const CATALOGUE_SHELVES = [
   { id: 'templates', label: 'Templates', single: 'Template', offerTypes: ['templates-notion'] },
   { id: 'outils', label: 'Outils', single: 'Outil', offerTypes: ['prompts', 'musiques', 'divers'] },
@@ -82,7 +82,7 @@ export const catalogueHref = ({ shelf, query }: { shelf?: string; query?: string
   if (shelf) params.set('rayon', shelf)
   if (query?.trim()) params.set('q', query.trim())
   const search = params.toString()
-  return `/shop/catalogue${search ? `?${search}` : ''}`
+  return `/shop${search ? `?${search}` : ''}`
 }
 
 export const resultLabel = (count: number): string =>

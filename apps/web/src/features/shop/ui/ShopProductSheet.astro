@@ -22,7 +22,7 @@ const related = relatedItems(items, product.slug)
 
   <div class="shop-landing__wrap">
     <nav class="shop-crumbs" aria-label="Fil d’Ariane">
-      <a href="/shop/catalogue" data-shop-return>
+      <a href="/shop" data-shop-return>
         <span aria-hidden="true">←</span> Retour à la boutique
       </a>
       <span aria-hidden="true">/</span>
@@ -68,6 +68,6 @@ const related = relatedItems(items, product.slug)
   document.addEventListener('astro:page-load', () => {
     const link = document.querySelector<HTMLAnchorElement>('[data-shop-return]')
     const href = shopReturnHref()
-    if (link && href !== '/shop') link.href = href
+    if (link && href.startsWith('/shop')) link.href = href
   })
 </script>

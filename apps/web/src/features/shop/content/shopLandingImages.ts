@@ -1,5 +1,5 @@
 /**
- * Les dessins de Jérémie sur /shop : le seul endroit à modifier pour les remplacer.
+ * Les dessins de Jérémie sur /accompagnement : le seul endroit à modifier pour les remplacer.
  * Tout format à fond transparent convient (svg, webp, png). Fichiers dans public/covers/shop/soft-offers/.
  *
  * width / height : proportions du fichier.

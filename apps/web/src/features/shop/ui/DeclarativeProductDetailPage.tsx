@@ -1770,7 +1770,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
             >
               <X className="h-4 w-4" />
             </a>
-            <span className="text-sm" style={{ color: 'var(--shop-text-subtle)' }}>Retour au shop</span>
+            <span className="text-sm" style={{ color: 'var(--shop-text-subtle)' }}>Retour à la boutique</span>
           </div>
 
           <div className="grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:items-center">

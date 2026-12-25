@@ -26,7 +26,7 @@
   --shop-motion-base: 280ms;
   --shop-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Page /shop : une couleur par entrée, reprise de la carte jusqu'à sa section. */
+  /* Pages /shop et /accompagnement : une couleur par entrée, reprise de la carte jusqu'à sa section. */
   /* Charte : Bleu Pastel, Rose Antique et le violet entre les deux */
   --shop-brand-blue: #84b8c9;
   --shop-brand-rose: #d0839b;
@@ -46,7 +46,7 @@
   --shop-landing-on-action: #ffffff;
   --shop-landing-focus: #241c3d;
 
-  /* Dessins de /shop */
+  /* Dessins de /shop et /accompagnement */
   --shop-draw-ink: #2b2136;
   --shop-draw-halo: transparent;
   --shop-draw-paper: #ffffff;
