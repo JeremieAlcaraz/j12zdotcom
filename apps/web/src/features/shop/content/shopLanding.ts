@@ -134,7 +134,7 @@ export const buildShopLanding = (products: LandingProduct[]) => {
   }
 }
 
-/** Extraits à afficher sur /accompagnement. Le texte complet, le rôle et la photo restent ceux de la page Formation Notion. */
+/** Phrases complètes, mot pour mot, à afficher sur /accompagnement. Le texte complet, le rôle et la photo restent ceux de la page Formation Notion. */
 const TESTIMONIAL_EXCERPTS: Record<string, string> = {
   'Delphine D.': 'Il est super patient, il explique clairement, et surtout, il s’adapte à moi et à mes besoins.',
   'Laura H.': 'Jérémie m’a permis de structurer ma productivité avec Notion.',
@@ -147,10 +147,7 @@ export const getLandingTestimonials = () => {
 
   return items.flatMap(({ quote, author, role, photo }) => {
     const excerpt = TESTIMONIAL_EXCERPTS[author]
-    const start = excerpt ? quote.indexOf(excerpt) : -1
-    if (!excerpt || start === -1) return []
-    const before = start > 0 ? '[…]\u00a0' : ''
-    const after = start + excerpt.length < quote.length ? '\u00a0[…]' : ''
-    return [{ author, role, photo, quote: `${before}${excerpt}${after}` }]
+    if (!excerpt || !quote.includes(excerpt)) return []
+    return [{ author, role, photo, quote: excerpt }]
   })
 }

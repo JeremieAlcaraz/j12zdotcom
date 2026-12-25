@@ -114,16 +114,16 @@ describe('shop landing', () => {
     }
   })
 
-  it('quotes the testimonials verbatim and marks the cuts', () => {
+  it('quotes whole sentences from the testimonials, word for word', () => {
     const source = formationNotionConfig.sections.find((section) => section.type === 'testimonials').content.items
     const quotes = getLandingTestimonials()
     expect(quotes).toHaveLength(3)
     for (const { author, quote } of quotes) {
       const full = source.find((item) => item.author === author).quote
-      const excerpt = quote.replace(/^\[…\]\u00a0|\u00a0\[…\]$/g, '')
-      expect(full).toContain(excerpt)
-      expect(quote.startsWith('[…]')).toBe(!full.startsWith(excerpt))
-      expect(quote.endsWith('[…]')).toBe(!full.endsWith(excerpt))
+      const start = full.indexOf(quote)
+      expect(start).toBeGreaterThanOrEqual(0)
+      expect(full.slice(0, start)).toMatch(/^$|[.!?] $/)
+      expect(quote).toMatch(/[.!?]$/)
     }
   })
 })
