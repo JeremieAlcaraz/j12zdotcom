@@ -29,6 +29,7 @@ import BlogCommentsSection from '@/features/blog/ui/BlogCommentsSection'
 import BlogArticleOutline from '@/features/blog/ui/BlogArticleOutline.astro'
 import { filterBlogArticleOutlineHeadings } from '@/features/blog/ui/blog-article-outline'
 import BlogRelatedPosts from '@/features/blog/ui/BlogRelatedPosts.astro'
+import { ARTICLE_DRAWINGS } from '@/features/blog/model/article-drawings'
 import { getBlogThemeLabel } from '@/features/blog/model/theme-labels'
 import { isPublicContent } from '@/content/visibility'
 
@@ -115,6 +116,7 @@ const articleImageSource = post?.data.heroImage ?? post?.data.image
 const articleImage = articleImageSource && articleImageSource !== '/img_opt/image-placeholder.png'
   ? articleImageSource
   : `https://picsum.photos/seed/blog-new-${post?.id ?? 'article'}/1200/800`
+const articleDrawing = post ? ARTICLE_DRAWINGS[post.id] : undefined
 const articleDate = formatArticleDate(post?.data.publishedAt ?? post?.data.date)
 const articleReadingTime = post?.data.readingTime ?? '5 min'
 const articleAuthor = post?.data.author ?? 'Jérémie Alcaraz'
@@ -134,15 +136,15 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
 
     <div class="blog-article-shell__content">
       <header class="article-standard-header">
-        <div class="article-standard-cover group">
-          <img src={articleImage} alt={post?.data.title ?? ''} loading="eager" decoding="async" />
+        <div class="article-standard-cover group" data-tone={articleDrawing?.tone} data-drawing={articleDrawing ? '' : undefined}>
+          <img src={articleDrawing?.featuredSrc ?? articleDrawing?.src ?? articleImage} alt={post?.data.title ?? ''} loading="eager" decoding="async" />
         </div>
 
         <h1 class="article-standard-title">{post?.data.title}</h1>
 
         <div class="article-standard-byline">
           <div class="article-standard-author">
-            <img src="https://picsum.photos/100/100?grayscale" alt="" class="article-standard-avatar" />
+            <img src="/images/jeremie-avatar.webp" alt="" class="article-standard-avatar" />
             <span>{articleAuthor}</span>
           </div>
           <div class="article-standard-meta">
@@ -191,7 +193,7 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
     type="button"
     aria-label="Haut de page"
     data-fab-action="scroll-top"
-    class="btn btn-lg btn-circle btn-neutral fixed bottom-6 right-6 z-50 hidden lg:flex"
+    class="btn btn-lg btn-circle border-0 bg-[var(--page-action)] text-[var(--page-on-action)] fixed bottom-6 right-6 z-50 hidden lg:flex"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -575,12 +577,13 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
     margin: 0 auto 1.55rem;
     max-width: 42rem;
     font-family: var(--font-family-display);
-    font-size: clamp(1.66rem, 2.93vw, 2.38rem);
+    font-size: 44px;
     font-weight: 900;
-    line-height: 1.12;
+    line-height: 1;
+    text-wrap: balance;
     letter-spacing: -0.01em;
     text-align: left;
-    color: var(--blog-text);
+    color: var(--page-ink);
   }
 
   .article-standard-cover {
@@ -589,9 +592,17 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
     max-width: 44rem;
     margin: 0 auto 1.35rem;
     overflow: hidden;
-    border-radius: clamp(1.65rem, 3vw, 2.35rem);
-    box-shadow: 0 18px 44px -18px rgba(14, 46, 78, 0.2);
+    border-radius: 32px;
   }
+
+  .article-standard-cover[data-drawing] img {
+    padding: 24px;
+    object-fit: contain;
+  }
+
+  .article-standard-cover[data-tone='lilac'] { background: var(--page-lilac); }
+  .article-standard-cover[data-tone='violet'] { background: var(--page-violet); }
+  .article-standard-cover[data-tone='pale'] { background: var(--page-pale); }
 
   .article-standard-cover img {
     width: 100%;
@@ -637,10 +648,10 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
   }
 
   .article-standard-meta-badges .article-standard-badge {
-    padding: 0.16rem 0.4rem;
-    font-size: 0.41rem;
-    letter-spacing: 0.08em;
-    font-weight: 800;
+    padding: 5px 12px;
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .article-standard-author {
@@ -711,8 +722,7 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
     }
 
     .article-standard-title {
-      font-size: clamp(1.34rem, 5.95vw, 1.57rem);
-      line-height: 1.14;
+      font-size: 36px;
       margin-bottom: 1.25rem;
     }
 
@@ -721,12 +731,11 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
     }
 
     .article-standard-meta-badges .article-standard-badge {
-      padding: 0.15rem 0.36rem;
-      font-size: 0.38rem;
+      padding: 5px 12px;
     }
 
     .article-standard-cover {
-      border-radius: 1.5rem;
+      border-radius: 28px;
       margin-bottom: 1.35rem;
     }
 
@@ -764,172 +773,5 @@ const articleDescription = post?.data.excerpt ?? post?.data.description ?? ''
     .blog-article-shell__content :global(h2[id]) {
       scroll-margin-top: 5.5rem;
     }
-  }
-
-  /* ── Layout racine ───────────────────────────────────────────────────────── */
-  .article-root {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem 6rem;
-  }
-
-  /* ── Header éditorial centré ─────────────────────────────────────────────── */
-  .article-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-
-  /* Badges */
-  .article-badges {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .article-badge {
-    display: inline-block;
-    padding: 0.3rem 0.9rem;
-    border-radius: 9999px;
-    font-size: 0.65rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .article-badge--salmon {
-    background: rgba(255, 154, 162, 0.12);
-    color: #ff9aa2;
-    border: 1px solid rgba(255, 154, 162, 0.28);
-  }
-
-  .article-badge--sky {
-    background: rgba(149, 219, 196, 0.12);
-    color: #75bba8;
-    border: 1px solid rgba(149, 219, 196, 0.28);
-  }
-
-  /* Titre */
-  .article-title {
-    font-family: var(--font-family-display);
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 900;
-    color: #2d2d2d;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin: 0 0 2rem;
-  }
-
-  /* Byline */
-  .article-byline {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.82rem;
-    color: #b8a9ab;
-    letter-spacing: 0.03em;
-  }
-
-  @media (min-width: 640px) {
-    .article-byline {
-      flex-direction: row;
-      justify-content: center;
-      gap: 1.5rem;
-    }
-  }
-
-  .byline-author {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .byline-avatar {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 9999px;
-    border: 1.5px solid #fff;
-    object-fit: cover;
-  }
-
-  .byline-name {
-    font-weight: 600;
-    color: #6b6068;
-  }
-
-  .byline-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .byline-dot {
-    opacity: 0.4;
-  }
-
-  /* ── Cover image ─────────────────────────────────────────────────────────── */
-  .article-cover {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 3rem;
-    margin-bottom: 4rem;
-    box-shadow: 0 24px 60px -12px rgba(14, 46, 78, 0.18);
-  }
-
-  .article-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1.5s ease-in-out;
-  }
-
-  .article-cover:hover img {
-    transform: scale(1.03);
-  }
-
-  .article-cover-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.15), transparent);
-  }
-
-  /* ── Excerpt lead ────────────────────────────────────────────────────────── */
-  .article-lead {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(1.15rem, 2vw, 1.35rem);
-    color: #8a8087;
-    line-height: 1.7;
-    font-style: italic;
-    margin-bottom: 3rem;
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid #f0eceb;
-  }
-
-  /* ── Prose ───────────────────────────────────────────────────────────────── */
-  .article-prose {
-    max-width: none;
-  }
-
-  /* ── Footer ──────────────────────────────────────────────────────────────── */
-  .article-footer {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid #f0eceb;
-  }
-
-  .back-link {
-    font-size: 0.875rem;
-    color: #ff9aa2;
-    text-decoration: none;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    transition: color 150ms ease;
-  }
-
-  .back-link:hover {
-    color: #ff7d88;
   }
 </style>

@@ -57,6 +57,13 @@
   --blog-input-border: oklch(40% 0.014 252);
 }
 
+/* Mêmes encres que le reste du site (styles/tokens/page.css) */
+body.blog-page {
+  --blog-text: var(--page-ink);
+  --blog-text-muted: var(--page-ink-soft);
+  --blog-text-light: var(--page-ink-soft);
+}
+
 /* ── Encres : versions lisibles du rose et du vert pour le texte ── */
 :root {
   --blog-salmon-ink: color-mix(in srgb, var(--blog-salmon) 40%, var(--blog-text));
