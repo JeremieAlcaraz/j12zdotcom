@@ -1,0 +1,29 @@
+---
+/** Page de connexion ou d'inscription : titre et dessin d'un côté, formulaire de l'autre. */
+import './auth-page.css'
+import type { PageTone } from '@shared/types/pageTone'
+
+interface Props {
+  title: string
+  lead: string
+  points?: string[]
+  tone: PageTone
+  image: { src: string; alt: string }
+}
+
+const { title, lead, points = [], tone, image } = Astro.props
+---
+
+<div class="soft auth-scene">
+  <div class="auth-scene__side" data-tone={tone}>
+    <div>
+      <h1>{title}</h1>
+      <p class="soft-lead">{lead}</p>
+      {points.length > 0 && <ul>{points.map(point => <li>{point}</li>)}</ul>}
+    </div>
+    <img {...image} />
+  </div>
+  <div class="auth-scene__form">
+    <slot />
+  </div>
+</div>

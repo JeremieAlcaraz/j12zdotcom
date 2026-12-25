@@ -35,7 +35,7 @@ export default function Step3Rating({ rating, onChange }: Step3RatingProps) {
 
         <div className="text-center h-8">
           {rating != null && rating > 0 && (
-            <p className="text-xl font-bold animate-bounce" style={{ color: 'var(--ds-primary)' }}>
+            <p className="text-xl font-bold animate-bounce" style={{ color: 'var(--ds-primary-ink)' }}>
               {RATING_LABELS[rating]}
             </p>
           )}

@@ -19,7 +19,7 @@ export const ReactionButton: React.FC = () => {
           ? {
               backgroundColor: 'var(--blog-salmon-bg)',
               border: '1px solid var(--blog-salmon-border)',
-              color: 'var(--blog-salmon)',
+              color: 'var(--blog-salmon-ink)',
             }
           : {
               backgroundColor: 'var(--blog-card-bg)',
@@ -66,7 +66,7 @@ export const SentimentPoll: React.FC = () => {
               selected === opt.id
                 ? {
                     backgroundColor: 'var(--blog-sky-bg)',
-                    color: 'var(--blog-sky)',
+                    color: 'var(--blog-sky-ink)',
                     transform: 'scale(1.05)',
                   }
                 : {
@@ -83,7 +83,7 @@ export const SentimentPoll: React.FC = () => {
       {selected && (
         <p
           className="animate-fade-in mt-4 text-center text-xs"
-          style={{ color: 'var(--blog-sky)' }}
+          style={{ color: 'var(--blog-sky-ink)' }}
         >
           Merci pour votre retour !
         </p>

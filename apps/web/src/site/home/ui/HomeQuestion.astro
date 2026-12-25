@@ -1,0 +1,80 @@
+---
+/** Question d'accueil : quatre situations, Jérémie répond dans sa bulle. Sans JavaScript, chaque situation reste un lien. */
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+
+const answers = [
+  {
+    label: 'Mes notes sont partout',
+    reply: 'On range tout ça ensemble dans Notion, à ton rythme.',
+    link: 'Voir l’accompagnement Notion',
+    href: '/accompagnement/notion',
+  },
+  {
+    label: 'Je répète les mêmes tâches',
+    reply: 'On confie ces tâches à une IA, et c’est toi qui valides.',
+    link: 'Voir l’accompagnement IA',
+    href: '/accompagnement/ia',
+  },
+  {
+    label: 'J’ai une idée d’outil à tester',
+    reply: 'On en fait une première version, pour voir si elle te sert vraiment.',
+    link: 'Tester mon idée',
+    href: '/accompagnement/ia',
+  },
+  {
+    label: 'Je veux juste découvrir',
+    reply: 'Viens à un atelier en ligne : ton Ticket Rose est offert.',
+    link: FREE_TICKET.cta,
+    href: FREE_TICKET.href,
+  },
+]
+---
+
+<home-question class="home-question" data-tone="pale">
+  <div class="soft-wrap">
+    <div class="home-question__ask">
+      <h2 id="home-question-title">Qu’est-ce qui te prend la tête en ce moment&nbsp;?</h2>
+      <div class="home-question__choices" role="group" aria-labelledby="home-question-title">
+        {answers.map(({ label, reply, link, href }) => (
+          <a href={href} data-reply={reply} data-link={link}>{label}</a>
+        ))}
+      </div>
+    </div>
+    <div>
+      <div class="home-question__bubble" aria-live="polite">
+        <p>Moi, c’est Jérémie. Dis-moi où tu en es, et je te montre par où commencer.</p>
+      </div>
+      <img src="/covers/pages/perso-buste.svg" alt="Jérémie t’écoute" width="360" height="360" loading="lazy" />
+    </div>
+  </div>
+</home-question>
+
+<script>
+  class HomeQuestion extends HTMLElement {
+    connectedCallback() {
+      const bubble = this.querySelector('.home-question__bubble')
+      if (!bubble) return
+
+      const buttons = [...this.querySelectorAll<HTMLAnchorElement>('.home-question__choices a')].map((source) => {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.textContent = source.textContent
+        button.setAttribute('aria-pressed', 'false')
+        button.addEventListener('click', () => {
+          const reply = document.createElement('p')
+          reply.textContent = source.dataset.reply ?? ''
+          const link = document.createElement('a')
+          link.className = 'soft-link'
+          link.href = source.href
+          link.textContent = source.dataset.link ?? ''
+          bubble.replaceChildren(reply, link)
+          buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)))
+        })
+        source.replaceWith(button)
+        return button
+      })
+    }
+  }
+
+  if (!customElements.get('home-question')) customElements.define('home-question', HomeQuestion)
+</script>

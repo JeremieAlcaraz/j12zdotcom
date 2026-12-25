@@ -32,7 +32,7 @@ export default function Step2Format({ selectedType, onSelect }: Step2FormatProps
             className="w-16 h-16 rounded-2xl flex items-center justify-center"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
             }}
           >
             <PenLine size={32} />
@@ -48,7 +48,7 @@ export default function Step2Format({ selectedType, onSelect }: Step2FormatProps
             className="inline-block text-sm font-bold px-3 py-1 rounded-full"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
             }}
           >
             +30 💜
@@ -72,7 +72,7 @@ export default function Step2Format({ selectedType, onSelect }: Step2FormatProps
             className="w-16 h-16 rounded-2xl flex items-center justify-center"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
             }}
           >
             <Video size={32} />
@@ -88,7 +88,7 @@ export default function Step2Format({ selectedType, onSelect }: Step2FormatProps
             className="inline-block text-sm font-bold px-3 py-1 rounded-full"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
             }}
           >
             +60 💜

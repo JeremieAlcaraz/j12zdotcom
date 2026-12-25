@@ -1,0 +1,54 @@
+---
+import './home.css'
+import { Image } from 'astro:assets'
+import catsBanner from '@/assets/img_opt/cat-banner.webp'
+import { getLandingTestimonials } from '@features/shop/content/shopLanding'
+import HomeQuestion from './HomeQuestion.astro'
+
+const testimonials = getLandingTestimonials()
+---
+
+<div class="soft home">
+  <div class="home__hero">
+    <div class="soft-wrap">
+      <h1>Moins d’outils.<br />Plus de résultats.</h1>
+      <p class="soft-lead">Je t’aide à t’organiser avec Notion et l’IA, tout en douceur.</p>
+      <div class="soft-actions">
+        <a class="soft-button" href="/accompagnement">Trouver mon accompagnement</a>
+        <a class="soft-button soft-button--outline" href="/events">Voir les ateliers</a>
+      </div>
+    </div>
+    <div class="home__cats">
+      <Image
+        src={catsBanner}
+        alt="Huit chatons peints côte à côte"
+        widths={[1180, 2360]}
+        sizes="(max-width: 900px) 760px, min(1180px, 96vw)"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+
+  <HomeQuestion />
+
+  {testimonials.length > 0 && (
+    <section class="soft-wrap soft-section">
+      <h2>Ils ont avancé avec moi</h2>
+      <div class="soft-three home__quotes">
+        {testimonials.map(({ quote, author, role, photo }) => (
+          <figure>
+            <blockquote>«&nbsp;{quote}&nbsp;»</blockquote>
+            <figcaption>
+              {photo && <img src={photo} alt="" width="256" height="256" loading="lazy" />}
+              <span>
+                {author}
+                {role && <small>{role}</small>}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+</div>

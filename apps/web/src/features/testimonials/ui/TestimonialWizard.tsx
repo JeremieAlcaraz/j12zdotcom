@@ -121,7 +121,7 @@ export default function TestimonialWizard({ userName, userAvatar, offerSlug, off
             className="w-24 h-24 rounded-full flex items-center justify-center mx-auto"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
             }}
           >
             <Sparkles size={48} />
@@ -129,7 +129,7 @@ export default function TestimonialWizard({ userName, userAvatar, offerSlug, off
           <h2 className="text-3xl font-bold font-display">Merci ! Ton témoignage est en cours de validation. 💜</h2>
           <p style={{ color: 'var(--card-text-muted)' }}>
             Tu recevras tes{' '}
-            <span className="font-bold" style={{ color: 'var(--ds-primary)' }}>
+            <span className="font-bold" style={{ color: 'var(--ds-primary-ink)' }}>
               {data.type === 'video' ? 60 : 30} Love Coins
             </span>{' '}
             dès approbation.
@@ -147,7 +147,7 @@ export default function TestimonialWizard({ userName, userAvatar, offerSlug, off
           <div className="flex items-center justify-between px-2">
             <span
               className="text-sm font-bold uppercase tracking-widest"
-              style={{ color: 'var(--ds-primary)' }}
+              style={{ color: 'var(--ds-primary-ink)' }}
             >
               Étape {step} sur 4
             </span>

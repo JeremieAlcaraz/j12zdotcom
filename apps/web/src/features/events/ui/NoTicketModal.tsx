@@ -69,7 +69,7 @@ export default function NoTicketModal({ isOpen, onClose, onConfirm }: NoTicketMo
                   Pas de panique 💗
                 </p>
                 <p>Tes tickets roses reviennent au début de chaque mois.</p>
-                <p className="mt-1 font-semibold" style={{ color: 'var(--ds-primary)' }}>
+                <p className="mt-1 font-semibold" style={{ color: 'var(--ds-primary-ink)' }}>
                   Prochain reset dans {resetDays} {resetUnit}.
                 </p>
               </div>
@@ -87,7 +87,7 @@ export default function NoTicketModal({ isOpen, onClose, onConfirm }: NoTicketMo
                 <button
                   onClick={onClose}
                   className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-80"
-                  style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary)' }}
+                  style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary-ink)' }}
                 >
                   Attendre le prochain reset
                 </button>

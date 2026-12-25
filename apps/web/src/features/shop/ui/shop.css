@@ -28,24 +28,25 @@
 
   /* Pages /shop et /accompagnement : une couleur par entrée, reprise de la carte jusqu'à sa section. */
   /* Charte : Bleu Pastel, Rose Antique et le violet entre les deux */
-  --shop-brand-blue: #84b8c9;
-  --shop-brand-rose: #d0839b;
-  --shop-brand-violet: #a99ad0;
+  --shop-brand-blue: var(--page-blue);
+  --shop-brand-rose: var(--page-rose);
+  --shop-brand-violet: var(--page-violet);
   --shop-landing-bg: var(--color-base-100);
-  --shop-landing-ink: #241c3d;
-  --shop-landing-ink-soft: #5b5470;
-  --shop-landing-paper: #ffffff;
-  --shop-landing-line: #e4deec;
-  --shop-landing-hero: #dcd3f3;
+  --shop-landing-ink: var(--page-ink);
+  --shop-landing-ink-soft: var(--page-ink-soft);
+  --shop-landing-paper: var(--page-paper);
+  --shop-landing-line: var(--page-line);
+  --shop-landing-hero: var(--page-lilac);
   --shop-landing-learn: var(--shop-brand-blue);
   --shop-landing-delegate: var(--shop-brand-rose);
   --shop-landing-try: var(--shop-brand-violet);
-  --shop-landing-reviews: #f8e9ee;
-  --shop-landing-tag: #fbe7a9;
+  --shop-landing-reviews: var(--page-pale);
+  --shop-landing-tag: var(--page-sun);
+  --shop-landing-step: var(--shop-landing-hero);
   --shop-landing-call: var(--shop-brand-blue);
-  --shop-landing-action: #241c3d;
-  --shop-landing-on-action: #ffffff;
-  --shop-landing-focus: #241c3d;
+  --shop-landing-action: var(--page-action);
+  --shop-landing-on-action: var(--page-on-action);
+  --shop-landing-focus: var(--page-ink);
 
   /* Dessins de /shop et /accompagnement */
   --shop-draw-ink: #2b2136;
@@ -99,25 +100,8 @@ body:has(.shop-pastel-page) {
   --shop-shadow-card: 0 12px 28px -18px rgba(0, 0, 0, 0.52);
   --shop-shadow-elevated: 0 22px 52px -24px rgba(0, 0, 0, 0.58);
 
-  /* Nuit : les mêmes teintes, tamisées, avec un texte crème et des boutons clairs. */
-  --shop-brand-blue: #2b6076;
-  --shop-brand-rose: #86425b;
-  --shop-brand-violet: #5f4e9c;
-  --shop-landing-bg: var(--color-base-100);
-  --shop-landing-ink: #fbf5fa;
-  --shop-landing-ink-soft: #cfc6dd;
-  --shop-landing-paper: #211a35;
-  --shop-landing-line: #564b75;
-  --shop-landing-hero: #40346e;
-  --shop-landing-learn: var(--shop-brand-blue);
-  --shop-landing-delegate: var(--shop-brand-rose);
-  --shop-landing-try: var(--shop-brand-violet);
-  --shop-landing-reviews: #38233a;
-  --shop-landing-tag: #5e4a1c;
-  --shop-landing-call: var(--shop-brand-blue);
-  --shop-landing-action: #fbf5fa;
-  --shop-landing-on-action: #241c3d;
-  --shop-landing-focus: #fbf5fa;
+  /* Nuit : les teintes viennent de styles/tokens/page.css */
+  --shop-landing-step: var(--shop-brand-violet);
 
   /* Dessins : papier lavande et teintes un peu baissées, le trait reste sombre */
   --shop-draw-ink: #2b2136;

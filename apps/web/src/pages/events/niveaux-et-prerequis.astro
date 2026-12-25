@@ -14,13 +14,13 @@ const levels = Object.entries(EVENT_LEVEL_COPY)
     <a
       href="/events"
       class="mb-8 inline-flex min-h-11 items-center rounded-xl font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
-      style="color: var(--ds-primary)"
+      style="color: var(--ds-primary-ink)"
     >
       ← Retour aux événements
     </a>
 
     <header class="mb-12 max-w-3xl">
-      <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em]" style="color: var(--ds-primary)">
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em]" style="color: var(--ds-primary-ink)">
         Choisir sereinement
       </p>
       <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl" style="color: var(--ds-text)">
@@ -40,7 +40,7 @@ const levels = Object.entries(EVENT_LEVEL_COPY)
             class="scroll-mt-28 rounded-[28px] border p-6"
             style="background-color: var(--event-card-bg); border-color: var(--card-border); box-shadow: var(--event-card-glow)"
           >
-            <h3 class="font-display text-xl font-bold" style="color: var(--ds-primary)">{copy.label}</h3>
+            <h3 class="font-display text-xl font-bold" style="color: var(--ds-primary-ink)">{copy.label}</h3>
             <p class="mt-2 font-semibold" style="color: var(--ds-text)">{copy.shortDescription}</p>
             <p class="mt-2 text-sm leading-relaxed" style="color: var(--ds-text-muted)">{copy.detailDescription}</p>
           </article>

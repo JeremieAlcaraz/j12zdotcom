@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/Base.astro";
 import { SignInView } from "@features/auth";
+import AuthScene from "@features/auth/ui/AuthScene.astro";
 import { siteConfig } from "@site/config/siteConfig";
 
 export const prerender = false;
@@ -15,7 +16,13 @@ const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
   image={siteConfig.metadata.image}
   noindex={true}
 >
-  <section class="mx-auto max-w-xl py-12">
-    <SignInView client:load redirectTo={redirectTo} />
-  </section>
+  <AuthScene
+    slot="hero"
+    tone="lilac"
+    title="Te revoilà !"
+    lead="Tes tickets et tes ateliers sont là où tu les as laissés."
+    image={{ src: "/covers/pages/connexion-porte.svg", alt: "Jérémie t’accueille à la porte avec deux chats" }}
+  >
+    <SignInView client:load pageHeading redirectTo={redirectTo} />
+  </AuthScene>
 </BaseLayout>

@@ -3,16 +3,16 @@ import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import { motion } from 'motion/react'
 import type { PanInfo } from 'motion/react'
-import { ArrowRight, CircleHelp, Coins, X } from 'lucide-react'
+import { ArrowRight, CircleHelp, Coins } from 'lucide-react'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
+import { ShopBackLink } from '@features/shop/ui/ShopBackLink'
 import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
 
 type TicketSalesPageRendererProps = {
   product: ShopProduct
-  onBack: () => void
 }
 
 const resolveCtaHref = (cta: ProductPageCta): string => {
@@ -74,7 +74,7 @@ const TicketCtaButton = ({ cta, product, tone = 'primary' }: { cta: ProductPageC
   if (cta.action === 'checkout') {
     if (tone === 'text') {
       return (
-        <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} type="button" onClick={() => void runCheckout()} className="text-xs font-bold uppercase underline tracking-widest cursor-pointer disabled:opacity-60" style={{ color: 'var(--ds-primary)' }} disabled={isLoading}>
+        <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} type="button" onClick={() => void runCheckout()} className="text-xs font-bold uppercase underline tracking-widest cursor-pointer disabled:opacity-60" style={{ color: 'var(--ds-primary-ink)' }} disabled={isLoading}>
           {isLoading ? 'Ouverture…' : cta.label}
         </motion.button>
       )
@@ -139,26 +139,6 @@ const TicketCtaButton = ({ cta, product, tone = 'primary' }: { cta: ProductPageC
   return <a href={href}>{cta.label}</a>
 }
 
-const TicketBackButton = ({ onBack }: { onBack: () => void }) => (
-  <div className="pointer-events-none fixed inset-x-0 top-[5.25rem] z-[60] md:top-[6.5rem]">
-    <div className="mx-auto flex max-w-[1200px] justify-end px-5 md:px-8">
-      <button
-        type="button"
-        onClick={onBack}
-        aria-label="Fermer la fiche"
-        className="group pointer-events-auto rounded-full border p-3 backdrop-blur-md transition-shadow duration-500 hover:shadow-md"
-        style={{
-          borderColor: 'var(--shop-border-subtle)',
-          backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
-          boxShadow: 'var(--shop-shadow-card)',
-        }}
-      >
-        <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" style={{ color: 'var(--shop-text-muted)' }} />
-      </button>
-    </div>
-  </div>
-)
-
 const TicketHeroSection = ({ section, product }: { section: Extract<ProductPageSection, { type: 'hero' }>; product: ShopProduct }) => {
   const { eyebrow, title, subtitle, discover, microCopy, ctaPrimary, ctaSecondary } = section.content
 
@@ -168,7 +148,7 @@ const TicketHeroSection = ({ section, product }: { section: Extract<ProductPageS
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full blur-[80px] -z-10 pointer-events-none" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-secondary) 10%, transparent)' }} />
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: 'easeOut' }}>
-        <span className="text-xs font-bold tracking-[0.2em] uppercase mb-4 block" style={{ color: 'var(--ds-primary)' }}>{eyebrow}</span>
+        <span className="text-xs font-bold tracking-[0.2em] uppercase mb-4 block" style={{ color: 'var(--ds-primary-ink)' }}>{eyebrow}</span>
 
         <h1 className="text-[2.8rem] sm:text-5xl md:text-6xl font-bold leading-[1.08] mb-6 tracking-tight" style={{ color: 'var(--ds-text)' }}>{title}</h1>
 
@@ -187,12 +167,12 @@ const TicketHeroSection = ({ section, product }: { section: Extract<ProductPageS
           {ctaSecondary && (
             <div className="relative">
               <TicketCtaButton cta={ctaSecondary} product={product} tone="secondary" />
-              <p className="text-[10px] text-center mt-2 opacity-50 italic px-4" style={{ color: 'color-mix(in srgb, var(--ds-text) 70%, transparent)' }}>{ctaSecondary.helper}</p>
+              <p className="text-xs text-center mt-2 px-4" style={{ color: 'var(--card-text-muted)' }}>{ctaSecondary.helper}</p>
             </div>
           )}
         </div>
 
-        <p className="mt-8 text-[10px] uppercase tracking-widest opacity-40" style={{ color: 'var(--ds-text)' }}>{microCopy}</p>
+        {microCopy && <p className="mt-8 text-sm" style={{ color: 'var(--card-text-muted)' }}>{microCopy}</p>}
       </motion.div>
     </section>
   )
@@ -216,7 +196,7 @@ const TicketCardStack = ({ sections }: { sections: Extract<ProductPageSection, {
 
   return (
     <div aria-describedby={dragId} className="relative w-full h-[450px] md:h-[400px] flex justify-center">
-      <p id={dragId} className="sr-only">Swiper la carte du dessus pour voir plus</p>
+      <p id={dragId} className="sr-only">Fais glisser la carte du dessus pour voir plus</p>
       <img
         src="/todoux-with-paid-ticket-eyes-stars-no-bg.webp"
         alt=""
@@ -254,24 +234,25 @@ const TicketCardStack = ({ sections }: { sections: Extract<ProductPageSection, {
 const TicketBulletListCard = ({ section, index, isTop }: { section: Extract<ProductPageSection, { type: 'bulletList' }>; index: number; isTop: boolean }) => {
   const dotColor = index === 0 ? 'var(--ds-secondary)' : index === 1 ? 'var(--ds-primary)' : 'color-mix(in srgb, var(--ds-text) 40%, transparent)'
   const isAccent = index === 1
+  const ink = isAccent ? 'var(--color-neutral)' : 'var(--ds-text)'
 
   return (
     <div className="rounded-3xl border flex flex-col h-[400px] md:h-[360px] p-8 md:p-10 select-none" style={{ boxShadow: '0 10px 30px -10px color-mix(in srgb, var(--ds-text) 15%, transparent)', backgroundColor: isAccent ? 'var(--ds-accent)' : 'var(--ds-bg)', borderColor: isAccent ? 'transparent' : 'color-mix(in srgb, var(--ds-text) 8%, transparent)' }}>
-      <h3 className="text-sm font-bold uppercase tracking-wider mb-6 flex items-center gap-3" style={{ color: 'var(--ds-text)' }}>
+      <h3 className="text-sm font-bold uppercase tracking-wider mb-6 flex items-center gap-3" style={{ color: ink }}>
         <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: dotColor }} />
         {section.content.title}
       </h3>
       <ul className="space-y-4 overflow-y-auto">
         {section.content.items.map((item) => (
-          <li key={item} className="text-xs md:text-sm flex gap-3 font-medium opacity-90 leading-relaxed" style={{ color: 'var(--ds-text)' }}>
-            <span className="opacity-50 shrink-0">•</span>
+          <li key={item} className="text-xs md:text-sm flex gap-3 font-medium leading-relaxed" style={{ color: ink }}>
+            <span aria-hidden="true" className="opacity-50 shrink-0">•</span>
             <span>{item}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-auto pt-6 text-[10px] uppercase font-bold tracking-widest text-center flex items-center justify-center gap-2 transition-opacity duration-300" style={{ color: 'var(--ds-text)', opacity: isTop ? 0.3 : 0 }}>
-        <span>Swiper pour voir plus</span>
+      <div className="mt-auto pt-6 text-xs font-bold text-center flex items-center justify-center gap-2 transition-opacity duration-300" style={{ color: ink, opacity: isTop ? 1 : 0 }}>
+        <span>Fais glisser pour voir plus</span>
         <ArrowRight className="h-3 w-3" />
       </div>
     </div>
@@ -292,7 +273,7 @@ const TicketFinalCtaSectionView = ({ section, product }: { section: TicketFinalC
       <div className="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-50 pointer-events-none" style={{ backgroundColor: 'var(--ds-accent)' }} />
       <div className="relative z-10 flex flex-col items-center">
         <p className="text-base font-bold mb-3" style={{ color: 'var(--ds-text)' }}>{section.content.title}</p>
-        <p className="text-xs opacity-60 mb-6 max-w-[200px]" style={{ color: 'var(--ds-text)' }}>{section.content.description}</p>
+        <p className="text-sm mb-6 max-w-[240px]" style={{ color: 'var(--card-text-muted)' }}>{section.content.description}</p>
         <TicketCtaButton cta={section.content.ctaPrimary} product={product} tone="text" />
       </div>
     </motion.section>
@@ -301,7 +282,7 @@ const TicketFinalCtaSectionView = ({ section, product }: { section: TicketFinalC
 
 export const isTicketSalesProduct = (product: ShopProduct): boolean => product.offerType === 'ticket'
 
-export const TicketSalesPageRenderer = ({ product, onBack }: TicketSalesPageRendererProps) => {
+export const TicketSalesPageRenderer = ({ product }: TicketSalesPageRendererProps) => {
   const config = getProductPageConfig(product)
   if (!config) return null
 
@@ -313,8 +294,8 @@ export const TicketSalesPageRenderer = ({ product, onBack }: TicketSalesPageRend
   return (
     <AuthGateProvider>
       <section className="relative" style={{ backgroundColor: 'var(--ds-bg)', color: 'var(--ds-text)' }}>
-        <TicketBackButton onBack={onBack} />
-        <main className="relative z-10 max-w-[1200px] mx-auto px-8 pt-10 pb-24 flex flex-col min-h-screen">
+        <main className="relative z-10 max-w-[1200px] mx-auto px-8 pt-6 pb-24 flex flex-col min-h-screen">
+          <ShopBackLink className="mb-6" />
           <div className="relative grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-16 flex-grow">
             <div className="xl:col-span-7 flex flex-col justify-center">
               {heroSections.map((section) => (

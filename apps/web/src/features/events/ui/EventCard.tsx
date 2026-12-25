@@ -81,7 +81,7 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
         <div className="flex h-full min-h-0 flex-col p-6">
           <div
             className="mb-4 flex min-h-8 items-center gap-2 text-sm font-bold uppercase tracking-wider"
-            style={{ color: 'var(--ds-primary)' }}
+            style={{ color: 'var(--ds-primary-ink)' }}
           >
             <Calendar className="h-4 w-4" />
             <span>{formatEventDate(eventDate)}</span>
@@ -115,7 +115,7 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
               {!isPast && (
                 <div
                   className="flex h-11 w-11 items-center justify-center rounded-full opacity-0 transition-all duration-300 group-hover:opacity-100"
-                  style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary)' }}
+                  style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary-ink)' }}
                 >
                   <ArrowRight className="h-4 w-4" />
                 </div>
@@ -130,7 +130,7 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
                   rel="noopener noreferrer"
                   onClick={e => e.stopPropagation()}
                   className="relative z-20 w-full flex items-center justify-center gap-2 py-3 rounded-2xl font-bold text-sm transition-colors"
-                  style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}
+                  style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-ink)' }}
                 >
                   <PlayCircle className="h-4 w-4" />
                   <span>Voir le replay</span>

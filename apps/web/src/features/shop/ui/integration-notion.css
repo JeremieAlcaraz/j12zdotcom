@@ -1,0 +1,184 @@
+/* /shop/integration-notion. Complète shop-landing.css et accompagnement.css, mêmes tokens. */
+
+.integration-before-after {
+  padding: 44px 28px;
+  border-radius: var(--radius);
+  background: var(--tone);
+}
+
+.shop-landing__section--reverse .integration-before-after {
+  order: -1;
+}
+
+.integration-before-after img,
+.integration-steps img,
+.integration-learn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Étapes : une rangée, puis une liste avec l'image à gauche */
+.integration-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.integration-steps__image {
+  padding: 18px 10px;
+  border-radius: 28px;
+  background: var(--tone);
+}
+
+.integration-steps h3 {
+  margin: 20px 0 8px;
+  font: 900 30px/0.98 'Zain', 'Nunito Variable', var(--font-family-sans);
+  letter-spacing: -0.01em;
+}
+
+.integration-steps p:not(.accomp-tag) {
+  color: var(--shop-landing-ink-soft);
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+
+.integration-steps .accomp-tag {
+  margin-top: 12px;
+  padding: 3px 12px;
+  font-size: 15px;
+}
+
+/* Avis seul, centré */
+.integration-review {
+  padding-block: 72px;
+}
+
+.integration-review figure {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: center;
+  margin-block: 0;
+}
+
+.integration-review blockquote {
+  max-width: 22ch;
+  font: 900 44px/1.05 'Zain', 'Nunito Variable', var(--font-family-sans);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.integration-review figcaption {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.integration-review figcaption img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+/* Appel : texte et portrait, puis l'agenda sur toute la largeur */
+.integration-call {
+  scroll-margin-top: 0;
+}
+
+.integration-call .shop-landing__call-image {
+  max-width: 320px;
+}
+
+.integration-call .accomp-call p {
+  margin-bottom: 20px;
+}
+
+.integration-agenda {
+  grid-column: 1 / -1;
+  padding: 0 clamp(12px, 3vw, 36px) 32px;
+  text-align: center;
+}
+
+.integration-agenda > div {
+  padding-top: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border-radius: 24px;
+  background: var(--shop-landing-paper);
+}
+
+/* L'agenda prend la hauteur de son contenu : pas de défilement dans la page, ni de vide sur téléphone */
+.integration-agenda .cal-script-booker {
+  --cal-booker-height: auto;
+  min-height: 300px;
+}
+
+/* Me former */
+.integration-learn {
+  grid-template-columns: 240px 1fr auto;
+}
+
+.integration-learn [data-tone] {
+  padding: 14px 10px 10px;
+  border-radius: var(--radius);
+  background: var(--tone);
+}
+
+.accomp-ticket.integration-learn img {
+  max-width: none;
+  transform: none;
+}
+
+@media (max-width: 960px) {
+  .integration-steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .integration-steps li {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .integration-steps__image {
+    padding: 12px 6px;
+    border-radius: 22px;
+  }
+
+  .integration-steps h3 {
+    margin: 2px 0 6px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 800px) {
+  .integration-review {
+    padding-block: 56px;
+  }
+
+  .integration-review blockquote {
+    font-size: 34px;
+  }
+
+  .integration-call .shop-landing__call-image {
+    max-width: 230px;
+  }
+
+  .integration-learn {
+    grid-template-columns: 1fr;
+  }
+
+  .integration-learn [data-tone] {
+    max-width: 260px;
+  }
+}

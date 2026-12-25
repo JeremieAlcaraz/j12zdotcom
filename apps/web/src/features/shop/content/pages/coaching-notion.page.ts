@@ -1,7 +1,7 @@
 import type { ProductPageConfig } from '../productPageConfig'
 
 /** Le carnet n'a pas de fiche à lui : son tarif public est défini ici, et relu par /shop. */
-export const COACHING_PACK_PRICE = '420 €'
+export const COACHING_PACK_PRICE = '420\u00a0€'
 
 export const coachingNotionConfig: ProductPageConfig = {
   pageId: 'coaching-notion-v1',
@@ -15,7 +15,7 @@ export const coachingNotionConfig: ProductPageConfig = {
         eyebrow: 'Coaching Notion individuel',
         title: 'Coaching Notion : avance sur ton espace, à ton rythme.',
         subtitle: 'Des sessions individuelles pour débloquer un point précis ou construire ton espace pas à pas, sur tes vrais sujets.',
-        microCopy: `1 session à 100 € · carnet de 5 sessions à ${COACHING_PACK_PRICE}`,
+        microCopy: `1 session à 100\u00a0€ · carnet de 5 sessions à ${COACHING_PACK_PRICE}`,
         ctaPrimary: { label: 'Réserver un appel découverte', action: 'booking' },
         ctaSecondary: { label: 'Voir les deux formules', action: 'anchor', target: 'pricing_single' },
       },
@@ -33,7 +33,7 @@ export const coachingNotionConfig: ProductPageConfig = {
         title: 'Une session, pour débloquer un point précis',
         display: 'pricing',
         priceEyebrow: '1 session',
-        priceLabel: '100 €',
+        priceLabel: '100\u00a0€',
         priceSubtext: '1 h en individuel',
         ctaInline: { label: 'Payer 1 session', action: 'url', href: 'https://buy.stripe.com/bJeaEP1L569m9wFgsb7ok0a' },
         items: [
@@ -51,7 +51,7 @@ export const coachingNotionConfig: ProductPageConfig = {
         display: 'pricing',
         priceEyebrow: 'Carnet de 5 sessions',
         priceLabel: COACHING_PACK_PRICE,
-        priceSubtext: 'soit 84 € la session',
+        priceSubtext: 'soit 84\u00a0€ la session',
         ctaInline: { label: 'Réserver un appel découverte', action: 'booking' },
         items: [
           'Le carnet est valable 3 mois.',
@@ -77,7 +77,7 @@ export const coachingNotionConfig: ProductPageConfig = {
             id: 'coaching-ou-formation',
             question: 'Quelle différence avec la formation Notion ?',
             answer:
-              'Le coaching part de tes questions du moment. La formation suit un programme complet de 7 h, à partir de 1 000 €.',
+              'Le coaching part de tes questions du moment. La formation suit un programme complet de 7 h, à partir de 1\u00a0000\u00a0€.',
           },
           {
             id: 'coaching-debutant',

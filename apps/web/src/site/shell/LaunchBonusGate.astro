@@ -1,0 +1,21 @@
+---
+/** Dans <head> : masque le bandeau avant l'affichage s'il a été fermé ou si le bonus est terminé. */
+import { MONTHLY_ROSE_TICKET_BONUS_END } from '@jeremie/domain'
+
+const bonusEnd = MONTHLY_ROSE_TICKET_BONUS_END.getTime()
+---
+
+<script is:inline define:vars={{ bonusEnd }}>
+  try {
+    if (Date.now() > bonusEnd || localStorage.getItem('j12z-launch-bonus-banner-dismissed') === 'true') {
+      document.documentElement.classList.add('launch-bonus-banner-dismissed')
+    }
+  } catch {
+    // Stockage indisponible : le bandeau reste visible
+  }
+</script>
+<style is:inline>
+  html.launch-bonus-banner-dismissed #launch-bonus-banner-container {
+    display: none;
+  }
+</style>

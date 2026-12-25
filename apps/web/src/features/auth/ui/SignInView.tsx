@@ -1,10 +1,11 @@
 import { AuthView } from '@daveyplate/better-auth-ui'
 
+import { AuthPageHeading } from './AuthPageHeading'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
-import { authViewLocalization } from './auth-ui.localization'
-import { authViewClassNames } from './auth-ui.theme'
+import { authPageLocalization, authViewLocalization } from './auth-ui.localization'
+import { authPageClassNames, authViewClassNames } from './auth-ui.theme'
 import type { AuthEntryViewProps } from './auth-ui.types'
 
 const signInAuthViewClassNames = {
@@ -22,6 +23,7 @@ export default function SignInView({
   redirectTo = '/',
   fallback,
   withProvider = true,
+  pageHeading = false,
 }: AuthEntryViewProps) {
   const resolvedClassNames = {
     ...signInAuthViewClassNames,
@@ -48,12 +50,17 @@ export default function SignInView({
       }
     >
       <AuthView
-        className={className ?? 'mx-auto w-full max-w-[44rem]'}
-        classNames={resolvedClassNames}
-        localization={authViewLocalization}
+        className={className ?? (pageHeading ? undefined : 'mx-auto w-full max-w-[44rem]')}
+        classNames={pageHeading ? authPageClassNames : resolvedClassNames}
+        localization={pageHeading ? authPageLocalization : authViewLocalization}
         view="SIGN_IN"
+        cardHeader={
+          pageHeading ? (
+            <AuthPageHeading title={authPageLocalization.SIGN_IN} />
+          ) : undefined
+        }
         redirectTo={redirectTo}
-        socialLayout="horizontal"
+        socialLayout={pageHeading ? 'vertical' : 'horizontal'}
       />
     </AuthUiErrorBoundary>
   )

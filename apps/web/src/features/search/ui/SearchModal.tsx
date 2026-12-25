@@ -139,7 +139,7 @@ export default function SearchModal() {
                               className="group flex items-start justify-between gap-3 rounded-lg px-3 py-2 transition hover:bg-base-200"
                             >
                               <div className="min-w-0">
-                                <p className="font-medium leading-snug text-base-content group-hover:text-primary line-clamp-1 text-sm">
+                                <p className="font-medium leading-snug text-base-content group-hover:text-[var(--ds-primary-ink)] line-clamp-1 text-sm">
                                   {item.title}
                                 </p>
                                 {formattedEventDate && (

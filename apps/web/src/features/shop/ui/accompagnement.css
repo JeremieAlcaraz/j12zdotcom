@@ -1,4 +1,4 @@
-/* /accompagnement et /accompagnement/ia. Complète shop-landing.css, mêmes tokens. */
+/* /accompagnement, /accompagnement/ia et /shop/integration-notion. Complète shop-landing.css, mêmes tokens. */
 
 .accomp-tag {
   display: inline-block;
@@ -116,12 +116,12 @@
   text-underline-offset: 4px;
 }
 
-/* En-tête IA */
-.accomp-ia-hero {
+/* En-tête : texte et dessin */
+.accomp-hero {
   background: var(--tone);
 }
 
-.accomp-ia-hero > div {
+.accomp-hero > div {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 48px;
@@ -129,18 +129,18 @@
   padding-block: 56px 64px;
 }
 
-.shop-landing .accomp-ia-hero h1 {
+.shop-landing .accomp-hero h1 {
   max-width: none;
   font-size: clamp(48px, 5.6vw, 72px);
 }
 
-.accomp-ia-hero p {
+.accomp-hero p {
   max-width: 44ch;
   margin-block: 22px 32px;
   font-size: 20px;
 }
 
-.accomp-ia-hero img {
+.accomp-hero img {
   width: 100%;
   height: auto;
 }
@@ -369,7 +369,7 @@
 
   .accomp-topics,
   .accomp-split,
-  .accomp-ia-hero > div,
+  .accomp-hero > div,
   .accomp-levels,
   .accomp-team,
   .shop-landing .accomp-rules,
@@ -398,12 +398,12 @@
     font-size: 17px;
   }
 
-  .accomp-ia-hero > div {
+  .accomp-hero > div {
     gap: 28px;
     padding-block: 20px 36px;
   }
 
-  .accomp-ia-hero p {
+  .accomp-hero p {
     margin-block: 16px 24px;
     font-size: 18px;
   }

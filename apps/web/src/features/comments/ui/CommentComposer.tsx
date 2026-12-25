@@ -88,7 +88,7 @@ export default function CommentComposer({
         className="textarea textarea-bordered min-h-28 w-full"
       />
       {showCharacterCount && (
-        <p className="mt-1 text-xs text-base-content/60">{content.trim().length}/2000 caractères</p>
+        <p className="mt-1 text-xs text-base-content/75">{content.trim().length}/2000 caractères</p>
       )}
 
       {captchaEnabled && (

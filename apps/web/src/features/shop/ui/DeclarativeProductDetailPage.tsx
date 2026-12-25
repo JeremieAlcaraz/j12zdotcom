@@ -10,12 +10,12 @@ import { EditorialClientReview } from './EditorialClientReview'
 import { EditorialVerticalStepper } from './EditorialVerticalStepper'
 import { AuthGateProvider } from '@features/auth'
 import { useRedeemCoins, useWallet } from '@features/gamification'
+import { ShopBackLink } from '@features/shop/ui/ShopBackLink'
 import FaqAccordionIsland from '@shared/ui/faq/islands/FaqAccordionIsland'
-import { X, CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp, ExternalLink } from 'lucide-react'
+import { CheckCircle2, ArrowRight, Star, Sparkles, Coins, CircleHelp, ExternalLink } from 'lucide-react'
 
 type DeclarativeProductDetailPageProps = {
   product: ShopProduct
-  onBack: () => void
 }
 
 const DEFAULT_CAL_BOOKING_URL = 'https://cal.com/jeremiealcaraz/rdv-decouverte'
@@ -347,26 +347,6 @@ const BleedBand = ({ children, className = '', style = {} }: { children: ReactNo
   </div>
 )
 
-const EditorialCloseButton = ({ onBack }: { onBack: () => void }) => (
-  <div className="pointer-events-none fixed inset-x-0 top-[5.25rem] z-[60] md:top-[6.5rem]">
-    <div className="mx-auto flex max-w-[1200px] justify-end px-5 md:px-8">
-      <button
-        type="button"
-        onClick={onBack}
-        aria-label="Fermer la fiche"
-        className="formation-editorial-close-button group pointer-events-auto rounded-full border p-3 backdrop-blur-md transition-shadow duration-500 hover:shadow-md"
-        style={{
-          borderColor: 'var(--fe-border)',
-          backgroundColor: 'color-mix(in srgb, var(--fe-bg) 82%, transparent)',
-          boxShadow: '0 8px 24px -16px color-mix(in srgb, var(--fe-text) 42%, transparent)',
-        }}
-      >
-        <X className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" style={{ color: 'var(--fe-text-muted)' }} />
-      </button>
-    </div>
-  </div>
-)
-
 const EditorialCta = ({
   cta,
   product,
@@ -535,7 +515,7 @@ const editorialStyles = `
   line-height: 1.08;
 }
 
-:is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-hero h1 {
+:is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-hero h1 {
   max-width: 40rem;
   margin-right: auto;
   margin-left: auto;
@@ -555,7 +535,7 @@ const editorialStyles = `
 .formation-editorial-microcopy {
   display: block;
   margin-top: 1.6rem;
-  color: color-mix(in srgb, var(--fe-text-muted) 62%, transparent);
+  color: var(--fe-text-muted);
   font-size: .9rem;
 }
 
@@ -581,7 +561,6 @@ const editorialStyles = `
   transition: transform var(--fe-motion-fast) var(--fe-ease), background var(--fe-motion-fast) var(--fe-ease), border-color var(--fe-motion-fast) var(--fe-ease);
 }
 
-.formation-editorial-close-button:focus-visible,
 .formation-editorial-cta:focus-visible,
 .formation-editorial-faq summary:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--ds-primary) 70%, transparent);
@@ -591,9 +570,9 @@ const editorialStyles = `
 .formation-editorial-cta:hover { transform: translateY(-1px); }
 .formation-editorial-cta--primary { background: var(--ds-primary); color: var(--ds-primary-content); box-shadow: 0 14px 30px -22px color-mix(in srgb, var(--ds-primary) 70%, transparent); }
 .formation-editorial-cta--primary:hover { background: color-mix(in srgb, var(--ds-primary) 88%, var(--ds-text)); }
-.formation-editorial-cta--secondary { border: 1px solid color-mix(in srgb, var(--ds-primary) 28%, var(--ds-border)); color: var(--ds-primary); background: color-mix(in srgb, var(--ds-primary) 7%, transparent); }
+.formation-editorial-cta--secondary { border: 1px solid color-mix(in srgb, var(--ds-primary) 28%, var(--ds-border)); color: var(--ds-primary-ink); background: color-mix(in srgb, var(--ds-primary) 7%, transparent); }
 .formation-editorial-cta--secondary:hover { border-color: color-mix(in srgb, var(--ds-primary) 52%, var(--ds-border)); background: color-mix(in srgb, var(--ds-primary) 11%, transparent); }
-.formation-editorial-cta--text { padding: 0; color: var(--ds-primary); text-decoration: underline; text-underline-offset: .25rem; }
+.formation-editorial-cta--text { padding: 0; color: var(--ds-primary-ink); text-decoration: underline; text-underline-offset: .25rem; }
 
 .formation-editorial-page--formation-notion-v2 .formation-editorial-hero::before {
   top: -10rem;
@@ -641,7 +620,7 @@ const editorialStyles = `
   font-size: 1.125rem;
 }
 
-:is(.formation-editorial-page--formation-notion-v2, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-cta--secondary {
+:is(.formation-editorial-page--formation-notion-v2, .formation-editorial-page--coaching-notion-v1) .formation-editorial-cta--secondary {
   border-color: color-mix(in srgb, var(--ds-primary) 44%, var(--fe-border));
   background: color-mix(in srgb, var(--fe-surface) 86%, var(--ds-primary) 14%);
   color: color-mix(in srgb, var(--fe-text) 90%, var(--ds-primary));
@@ -649,7 +628,7 @@ const editorialStyles = `
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fe-text) 10%, transparent);
 }
 
-:is(.formation-editorial-page--formation-notion-v2, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-cta--secondary:hover {
+:is(.formation-editorial-page--formation-notion-v2, .formation-editorial-page--coaching-notion-v1) .formation-editorial-cta--secondary:hover {
   border-color: color-mix(in srgb, var(--ds-primary) 60%, var(--fe-border));
   background: color-mix(in srgb, var(--fe-surface) 78%, var(--ds-primary) 22%);
 }
@@ -879,7 +858,7 @@ const editorialStyles = `
 .formation-editorial-pricing__eyebrow {
   display: block;
   margin-bottom: .75rem;
-  color: var(--ds-primary);
+  color: var(--ds-primary-ink);
   font-size: .78rem;
   font-weight: 850;
   letter-spacing: .12em;
@@ -962,7 +941,7 @@ const editorialStyles = `
 .formation-editorial-module-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--ds-primary) 24%, var(--fe-border)); }
 .formation-editorial-module-card h3 { margin: 0 0 .75rem; font-size: 1.25rem; }
 .formation-editorial-module-card p { margin: 0; color: var(--fe-text-muted); font-size: .92rem; line-height: 1.75; }
-.formation-editorial-module-number { display: inline-flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; margin-bottom: 1.4rem; border-radius: var(--fe-radius-pill); background: color-mix(in srgb, var(--ds-primary) 14%, var(--ds-bg)); color: var(--ds-primary); font-size: .9rem; font-weight: 500; }
+.formation-editorial-module-number { display: inline-flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; margin-bottom: 1.4rem; border-radius: var(--fe-radius-pill); background: color-mix(in srgb, var(--ds-primary) 14%, var(--ds-bg)); color: var(--ds-primary-ink); font-size: .9rem; font-weight: 500; }
 
 .formation-editorial-section-heading--duo p {
   max-width: 44rem;
@@ -1019,7 +998,7 @@ const editorialStyles = `
 
 .formation-editorial-duo-card__eyebrow {
   position: relative;
-  color: var(--ds-primary);
+  color: var(--ds-primary-ink);
   font-size: .78rem;
   font-weight: 850;
   letter-spacing: .11em;
@@ -1058,7 +1037,7 @@ const editorialStyles = `
   border: 1px solid color-mix(in srgb, var(--ds-primary) 28%, var(--fe-border));
   border-radius: var(--fe-radius-pill);
   background: color-mix(in srgb, var(--fe-surface) 84%, var(--ds-primary) 10%);
-  color: color-mix(in srgb, var(--ds-primary) 82%, var(--fe-text));
+  color: var(--ds-primary-ink);
   transition: transform var(--fe-motion-fast) var(--fe-ease), background var(--fe-motion-fast) var(--fe-ease);
 }
 
@@ -1073,7 +1052,7 @@ const editorialStyles = `
 }
 
 .formation-editorial-duo-card__affiliation a {
-  color: var(--ds-primary);
+  color: var(--ds-primary-ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .2em;
@@ -1117,7 +1096,7 @@ const editorialStyles = `
   align-items: center;
   gap: .45rem;
   margin-top: 1.4rem;
-  color: var(--ds-primary);
+  color: var(--ds-primary-ink);
   font-weight: 800;
   text-decoration: none;
 }
@@ -1165,7 +1144,7 @@ const editorialStyles = `
   border-radius: var(--fe-radius-pill);
   background: color-mix(in srgb, var(--fe-surface) 90%, var(--ds-primary) 10%);
   box-shadow: 0 0 0 .45rem color-mix(in srgb, var(--fe-bg-muted) 74%, var(--fe-bg));
-  color: var(--ds-primary);
+  color: var(--ds-primary-ink);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -1246,7 +1225,7 @@ const editorialStyles = `
   border-radius: var(--fe-radius-pill);
   background: color-mix(in srgb, var(--ds-primary) 6%, var(--fe-surface));
   padding: .42rem .75rem;
-  color: color-mix(in srgb, var(--ds-primary) 76%, var(--fe-text));
+  color: var(--ds-primary-ink);
   font-size: .8rem;
   font-weight: 800;
   letter-spacing: .08em;
@@ -1377,17 +1356,17 @@ const editorialStyles = `
 
 @media (max-width: 767px) {
   .formation-editorial-hero { padding-top: 2.25rem; }
-  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-hero h1 { font-size: clamp(2.1rem, 9vw, 2.85rem); }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-hero h1 { font-size: clamp(2.1rem, 9vw, 2.85rem); }
   .formation-editorial-actions { align-items: stretch; }
   .formation-editorial-cta { width: 100%; }
   .formation-editorial-band, .formation-editorial-testimonial, .formation-editorial-faq { padding: 4.5rem 0; }
   .formation-editorial-statement, .formation-editorial-final { padding: 6rem 0; }
-  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar { gap: 1.5rem; }
-  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar h2 { font-size: clamp(1.85rem, 8vw, 2.35rem); }
-  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar p { line-height: 1.65; }
-  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calbox { border-radius: 1.5rem; }
-  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .cal-script-booker { --cal-booker-height: var(--cal-booker-mobile-height); }
-  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--integration-notion-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-final { padding-top: 5rem; }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar { gap: 1.5rem; }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar h2 { font-size: clamp(1.85rem, 8vw, 2.35rem); }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calendar p { line-height: 1.65; }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-calbox { border-radius: 1.5rem; }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--coaching-notion-v1) .cal-script-booker { --cal-booker-height: var(--cal-booker-mobile-height); }
+  :is(.formation-editorial-page--formation-communication-ia-v1, .formation-editorial-page--coaching-notion-v1) .formation-editorial-final { padding-top: 5rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { padding-top: 7.75rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement { --fe-ornament-top: 4.15rem; }
   .formation-editorial-page--formation-notion-v2 .formation-editorial-statement-visual { right: 1.25rem; }
@@ -1759,18 +1738,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
       <RevealWrapper key={section.id} delay={delay}>
         <section id={section.id} className="pt-20 pb-20 md:pt-28 md:pb-28">
           <div className="mb-10 flex items-center gap-3">
-            <a
-              href="/shop"
-              className="rounded-full border p-2.5 transition-opacity hover:opacity-60"
-              style={{
-                borderColor: 'var(--shop-border-subtle)',
-                backgroundColor: 'color-mix(in srgb, var(--shop-surface-1) 80%, transparent)',
-                color: 'var(--shop-text-muted)',
-              }}
-            >
-              <X className="h-4 w-4" />
-            </a>
-            <span className="text-sm" style={{ color: 'var(--shop-text-subtle)' }}>Retour à la boutique</span>
+            <ShopBackLink />
           </div>
 
           <div className="grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:items-center">
@@ -2165,7 +2133,7 @@ const renderSection = (section: ProductPageSection, product: ShopProduct, sectio
   return null
 }
 
-export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativeProductDetailPageProps) => {
+export const DeclarativeProductDetailPage = ({ product }: DeclarativeProductDetailPageProps) => {
   const config = getProductPageConfig(product)
   if (!config) return null
 
@@ -2176,7 +2144,9 @@ export const DeclarativeProductDetailPage = ({ product, onBack }: DeclarativePro
       <AuthGateProvider>
         <div className={`formation-editorial-page formation-editorial-page--${config.pageId}`} style={{ cursor: 'auto' }}>
           <style>{editorialStyles}</style>
-          <EditorialCloseButton onBack={onBack} />
+          <div className="formation-editorial-container pt-4">
+            <ShopBackLink />
+          </div>
           {config.sections.map((section, i) => renderEditorialSection(section, product, config.sections, i))}
         </div>
       </AuthGateProvider>

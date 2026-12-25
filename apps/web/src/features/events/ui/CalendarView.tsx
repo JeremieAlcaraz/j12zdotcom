@@ -171,7 +171,7 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
             <button
               onClick={handleToday}
               className="text-sm font-semibold px-4 py-2 rounded-full transition-colors hover:opacity-80"
-              style={{ color: 'var(--event-replay-color)', backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)' }}
+              style={{ color: 'var(--event-replay-ink)', backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)' }}
             >
               Aujourd'hui
             </button>
@@ -296,7 +296,7 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
                     <img src={event.image} alt={event.title} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
                   </div>
                   <div className="flex-grow">
-                    <div className="flex items-center gap-2 text-sm font-bold mb-1" style={{ color: 'var(--event-replay-color)' }}>
+                    <div className="flex items-center gap-2 text-sm font-bold mb-1" style={{ color: 'var(--event-replay-ink)' }}>
                       <CalendarIcon className="h-3 w-3" />
                       <span>{day} {capitalizedMonth}</span>
                       {event.time && (
@@ -315,7 +315,7 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
                   </div>
                   <button
                     className="px-5 py-2.5 rounded-full font-medium text-sm transition-colors hover:opacity-80"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)', color: 'var(--event-replay-color)' }}
+                    style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)', color: 'var(--event-replay-ink)' }}
                   >
                     Détails
                   </button>

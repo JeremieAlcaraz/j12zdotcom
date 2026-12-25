@@ -24,7 +24,7 @@ function RewardRow({ reward }: RewardRowProps) {
         <p className="truncate text-xs font-bold text-base-content/85">{reward.label}</p>
         <p className="mt-0.5 truncate text-[11px] font-medium text-base-content/55">{rewardLimitLabel(reward)}</p>
       </div>
-      <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-black tabular-nums text-primary">
+      <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-black tabular-nums text-[var(--ds-primary-ink)]">
         +{reward.amount}
       </span>
     </li>
@@ -61,7 +61,7 @@ export function LoveCoinsRulesSummary() {
             1 Ticket Violet = {rules.ticketRedemption.coinsPerTicket} coins
           </span>
         </span>
-        <span className="shrink-0 rounded-full bg-base-100 px-2.5 py-1 font-bold text-primary shadow-sm shadow-base-content/5 group-open:hidden">
+        <span className="shrink-0 rounded-full bg-base-100 px-2.5 py-1 font-bold text-[var(--ds-primary-ink)] shadow-sm shadow-base-content/5 group-open:hidden">
           Voir
         </span>
         <span className="hidden shrink-0 rounded-full bg-base-100 px-2.5 py-1 font-bold text-base-content/55 shadow-sm shadow-base-content/5 group-open:inline">

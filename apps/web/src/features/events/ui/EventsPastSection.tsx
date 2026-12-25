@@ -1,9 +1,8 @@
-import React, { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
-import type { EventCard as EventCardType } from '../model/types';
-import EventCard from './EventCard';
-import { HandDrawnArrow, HandDrawnUnderline } from './HandDrawnIcons';
-import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus';
+import { useState } from 'react'
+import { motion, MotionConfig } from 'motion/react'
+import type { EventCard } from '../model/types'
+import { formatEventLongDate } from '../lib/formatDate'
+import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus'
 
 const PAST_CAT_MESSAGES = [
   "Un beau souvenir celui-là... 🎞️",
@@ -17,84 +16,88 @@ const PAST_CAT_MESSAGES = [
 const pickPastMessage = (seed: string) =>
   PAST_CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % PAST_CAT_MESSAGES.length, 0)]
 
+const FILTERS = [
+  { label: 'Tous', themes: null },
+  { label: 'Notion', themes: ['notion'] },
+  { label: 'IA et automatisation', themes: ['ai', 'automatisation'] },
+]
+
+const VISIBLE_COUNT = 6
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000
+
 interface EventsPastSectionProps {
-  pastEvents: EventCardType[];
+  /** Du plus récent au plus ancien. */
+  pastEvents: EventCard[]
 }
 
 export default function EventsPastSection({ pastEvents }: EventsPastSectionProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const { scrollXProgress } = useScroll({ container: scrollRef });
+  const [filter, setFilter] = useState(FILTERS[0])
+  const [showAll, setShowAll] = useState(false)
 
-  // Scroll to the right end on mount (most recent = rightmost)
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (el) {
-      el.scrollLeft = el.scrollWidth - el.clientWidth;
-    }
-  }, []);
-
-  // Arrow fades as user scrolls left
-  const opacity = useTransform(scrollXProgress, [0.9, 1], [0, 1]);
+  const filtered = pastEvents.filter(event => !filter.themes || filter.themes.some(theme => event.themes?.includes(theme)))
+  const visible = showAll ? filtered : filtered.slice(0, VISIBLE_COUNT)
 
   return (
-    <section
-      className="pt-12 pb-12 relative overflow-visible"
-      style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
-          style={{ color: 'var(--ds-text)' }}
-        >
-          Événements passés
-          <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--event-replay-color, var(--ds-primary))' }}>
-            <HandDrawnUnderline className="w-full h-3" />
+    <MotionConfig reducedMotion="user">
+      <section className="soft-wrap soft-section">
+        <div className="soft-head">
+          <h2>Les ateliers passés</h2>
+          <div className="soft-chips" role="group" aria-label="Filtrer les ateliers">
+            {FILTERS.map(item => (
+              <button
+                key={item.label}
+                type="button"
+                aria-pressed={item === filter}
+                onClick={() => {
+                  setFilter(item)
+                  setShowAll(false)
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
-        </motion.h2>
-        <p className="mt-4 max-w-md" style={{ color: 'var(--card-text-muted)' }}>
-          Remontez le temps et retrouvez les événements qui ont marqué la communauté.
-        </p>
-      </div>
+        </div>
 
-      {/* Horizontal Scroll Container - Full viewport width */}
-      <div className="w-screen relative left-[50%] right-[50%] -ml-[50vw] -mr-[50vw]">
-        {/* Scroll Indicator Arrow - points left */}
-        <motion.div
-          style={{ opacity }}
-          className="absolute left-12 -bottom-8 z-20 pointer-events-none hidden lg:block"
-        >
-          <div className="relative flex flex-col items-center">
-            <HandDrawnArrow className="w-24 h-12 -scale-y-100 rotate-[192deg]" style={{ color: 'var(--card-text-muted)' }} />
-            <span className="text-xs font-handwriting mt-2 whitespace-nowrap" style={{ color: 'var(--card-text-muted)' }}>
-              Remontez dans le temps
-            </span>
-          </div>
-        </motion.div>
-
-        <div
-          ref={scrollRef}
-          className="flex overflow-x-auto gap-6 pb-12 pt-4 snap-x snap-mandatory no-scrollbar"
-          style={{ paddingLeft: 'max(1rem, calc((100vw - 80rem) / 2 + 2rem))', paddingRight: '1rem' }}
-        >
-          {pastEvents.map((event, index) => (
-            <motion.div
+        <ul className="events-list">
+          {visible.map((event, index) => (
+            <motion.li
               key={event.id}
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.05 }}
-              className="flex-none w-[85vw] sm:w-[400px] snap-center"
+              transition={{ delay: (index % VISIBLE_COUNT) * 0.05 }}
               onMouseEnter={() => dispatchCatMessage(pickPastMessage(event.id), 4000)}
               onMouseLeave={() => clearCatMessage()}
             >
-              <EventCard {...event} isPast={true} />
-            </motion.div>
+              <time dateTime={event.eventDate}>{formatEventLongDate(event.eventDate)}</time>
+              <a className="events-list__title" href={`/events/${event.id}`}>{event.title}</a>
+              <ReplayStatus event={event} />
+            </motion.li>
           ))}
-        </div>
-      </div>
-    </section>
-  );
+        </ul>
+
+        {visible.length < filtered.length && (
+          <div className="soft-actions">
+            <button type="button" className="soft-button soft-button--outline" onClick={() => setShowAll(true)}>
+              Voir les {filtered.length} ateliers
+            </button>
+          </div>
+        )}
+      </section>
+    </MotionConfig>
+  )
+}
+
+function ReplayStatus({ event }: { event: EventCard }) {
+  if (event.replayUrl) {
+    return (
+      <a className="soft-link" href={event.replayUrl} target="_blank" rel="noopener noreferrer">
+        Voir le replay
+      </a>
+    )
+  }
+
+  const endedAt = new Date(event.eventEndDate ?? event.eventDate).getTime()
+  return Date.now() - endedAt < SEVEN_DAYS_MS ? <span className="events-list__soon">Replay bientôt disponible</span> : null
 }

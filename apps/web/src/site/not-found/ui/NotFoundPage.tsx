@@ -150,7 +150,7 @@ export default function NotFoundPage() {
                 position: 'absolute',
                 bottom: '-0.5rem',
                 right: '-1rem',
-                color: 'var(--ds-primary)',
+                color: 'var(--ds-primary-ink)',
                 filter: 'drop-shadow(0 6px 10px color-mix(in oklab, var(--ds-primary) 25%, transparent))',
               }}
               animate={{ rotate: [-10, 10, -10], x: [-5, 5, -5], y: [0, 5, 0] }}
@@ -173,7 +173,7 @@ export default function NotFoundPage() {
               padding: '0.35rem 0.9rem',
               borderRadius: '999px',
               background: 'color-mix(in oklab, var(--ds-primary) 10%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
               fontSize: '0.875rem',
               fontWeight: 700,
               border: '1px solid color-mix(in oklab, var(--ds-primary) 25%, transparent)',
@@ -193,7 +193,7 @@ export default function NotFoundPage() {
               letterSpacing: '-0.03em',
             }}
           >
-            Vous êtes <span style={{ color: 'var(--ds-primary)' }}>perdu·e</span> ?
+            Vous êtes <span style={{ color: 'var(--ds-primary-ink)' }}>perdu·e</span> ?
           </h1>
 
           <p

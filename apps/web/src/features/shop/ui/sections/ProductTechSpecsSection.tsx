@@ -31,7 +31,7 @@ const ICON_STYLES: Record<keyof typeof ICON_MAP, { bg: string; color: string }> 
   },
   heart: {
     bg: 'color-mix(in srgb, var(--ds-primary) 14%, transparent)',
-    color: 'var(--ds-primary)',
+    color: 'var(--ds-primary-ink)',
   },
   zap: {
     bg: 'color-mix(in srgb, #f59e0b 22%, transparent)',

@@ -9,6 +9,8 @@ Ce guide explique comment donner à un produit du shop sa propre page de vente d
 Quand un produit mérite une vraie sales page (formations, coachings, tickets, offres premium).
 Les produits sans config tombent automatiquement sur la vue produit standard — aucune action requise de leur côté.
 
+Exception : `integration-notion` a sa propre page Astro (`ui/IntegrationNotionPage.astro`, textes dans `content/integrationNotion.ts`), branchée dans `src/pages/shop/[slug].astro`.
+
 ---
 
 ## Principe d'architecture (important)

@@ -212,7 +212,7 @@ export default function UserMenu({
           } `}
         >
           <div className="flex flex-col items-start text-xs">
-            <span className="text-base-content group-hover:text-primary font-bold transition-colors">
+            <span className="text-base-content group-hover:text-[var(--ds-primary-ink)] font-bold transition-colors">
               {user.name}
             </span>
             <span className="text-base-content/50 text-[10px] font-medium">{subtitle}</span>
@@ -249,7 +249,7 @@ export default function UserMenu({
 
           <ChevronDown
             size={12}
-            className={`text-base-content/50 ml-2 transition-transform duration-[1500ms] ease-in-out ${isOpen ? 'text-primary rotate-180' : ''} `}
+            className={`text-base-content/50 ml-2 transition-transform duration-[1500ms] ease-in-out ${isOpen ? 'text-[var(--ds-primary-ink)] rotate-180' : ''} `}
           />
         </div>
       </button>
@@ -266,7 +266,7 @@ export default function UserMenu({
       >
         {/* Menu Header with User Info */}
         <div className="from-primary/10 to-secondary/10 mb-1.5 rounded-xl bg-gradient-to-r px-3 py-2">
-          <p className="text-primary mb-0.5 text-[10px] font-semibold uppercase tracking-wider">
+          <p className="text-[var(--ds-primary-ink)] mb-0.5 text-[10px] font-semibold uppercase tracking-wider">
             Connecté en tant que
           </p>
           <p className="text-base-content truncate text-xs font-bold">{user.email}</p>

@@ -30,6 +30,12 @@ export const shopComponentsRegistry = [
     type: 'listing',
   },
   {
+    component: 'IntegrationNotionPage',
+    role: 'Page de vente /shop/integration-notion : étapes, livrables, questions et agenda Cal.com. Textes dans content/integrationNotion.ts.',
+    source: './IntegrationNotionPage.astro',
+    type: 'detail',
+  },
+  {
     component: 'ShopReviews',
     role: 'Bloc d’avis clients partagé par les pages d’accompagnement.',
     source: './ShopReviews.astro',

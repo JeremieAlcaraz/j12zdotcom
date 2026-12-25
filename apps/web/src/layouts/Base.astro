@@ -7,6 +7,8 @@ import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 import { ClientRouter } from 'astro:transitions'
 import FocusModeController from '@site/shell/FocusModeController.astro'
 import LaunchBonusBanner from '@site/shell/LaunchBonusBanner'
+import LaunchBonusGate from '@site/shell/LaunchBonusGate.astro'
+import { MONTHLY_ROSE_TICKET_BONUS_END } from '@jeremie/domain'
 import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
 import AuthToaster from '@features/auth/ui/AuthToaster'
 import CustomCursor from '@/features/blog/ui/CustomCursor'
@@ -80,19 +82,7 @@ const contentContainerClass =
       });
     </script>
 
-    <script is:inline>
-      // Immédiatement masquer la bannière déjà fermée pour éviter le FOUC avant hydratation React
-      try {
-        if (localStorage.getItem('j12z-launch-bonus-banner-dismissed') === 'true') {
-          document.documentElement.classList.add('launch-bonus-banner-dismissed')
-        }
-      } catch {}
-    </script>
-    <style is:inline>
-      html.launch-bonus-banner-dismissed #launch-bonus-banner-container {
-        display: none;
-      }
-    </style>
+    <LaunchBonusGate />
 
     <script is:inline>
       // Immédiatement vérifier si l'animation a été vue pour éviter le FOUC
@@ -288,7 +278,7 @@ const contentContainerClass =
 
       <!-- MAIN avec Hero full-width -->
       <main class:list={["min-w-0 overflow-x-clip", siteChrome && "pt-20"]}>
-        <LaunchBonusBanner client:load />
+        <LaunchBonusBanner client:load endsAt={MONTHLY_ROSE_TICKET_BONUS_END.toISOString()} />
         <!-- Hero full-width -->
         <div id="hero-container" class="relative">
           <slot name="hero" />

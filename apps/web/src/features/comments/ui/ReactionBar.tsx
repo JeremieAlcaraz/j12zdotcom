@@ -21,7 +21,7 @@ function getBadgeClassName(reaction: CommentReactionSummary, variant: CommentsSe
   }
 
   return reaction.viewerReacted
-    ? `${base} border-primary/50 bg-primary/15 text-primary hover:bg-primary/20`
+    ? `${base} border-primary/50 bg-primary/15 text-[var(--ds-primary-ink)] hover:bg-primary/20`
     : `${base} border-base-content/20 bg-base-100 text-base-content/80 hover:border-base-content/30 hover:bg-base-200/80`
 }
 
