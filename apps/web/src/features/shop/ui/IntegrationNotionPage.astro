@@ -4,6 +4,7 @@ import '@features/shop/ui/shop-landing.css'
 import '@features/shop/ui/shop-catalogue.css'
 import '@features/shop/ui/accompagnement.css'
 import '@features/shop/ui/integration-notion.css'
+import '@features/shop/ui/offer-reveal.css'
 import {
   INTEGRATION_DELIVERABLES,
   INTEGRATION_QUESTIONS,
@@ -28,8 +29,7 @@ const review = getLandingTestimonials().find(({ author }) => author === 'Laura H
 const faqSchema = JSON.stringify(buildFaqPageSchema(INTEGRATION_QUESTIONS)).replace(/</g, '\\u003c')
 ---
 
-<div class="shop-landing">
-  <script is:inline type="application/ld+json" set:html={faqSchema} />
+<div class="shop-landing offer-reveal">
   <header class="accomp-hero" data-tone="delegate">
     <div class="shop-landing__wrap">
       <div>
@@ -147,4 +147,5 @@ const faqSchema = JSON.stringify(buildFaqPageSchema(INTEGRATION_QUESTIONS)).repl
     </div>
     <a class="shop-link" href="/accompagnement/notion#me-former">Voir comment me former</a>
   </section>
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
 </div>

@@ -1,6 +1,7 @@
 ---
 /** Page de vente /shop/coaching-notion. Textes et tarif du carnet dans content/coachingNotion.ts. */
 import '@features/shop/ui/offer-page.css'
+import '@features/shop/ui/offer-reveal.css'
 import '@features/shop/ui/coaching-notion.css'
 import {
   COACHING_CALL_LABEL,
@@ -25,7 +26,7 @@ const plans = buildCoachingPlans(formatOfferPrice(product.priceValue, product.cu
 const review = getLandingTestimonials().find(({ author }) => author === 'Delphine D.')
 ---
 
-<div class="soft offer coaching">
+<div class="soft offer offer-reveal coaching">
   <header class="offer-hero" data-tone="blue">
     <div class="soft-wrap">
       <div>

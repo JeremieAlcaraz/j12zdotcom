@@ -1,0 +1,22 @@
+/* Entrée des blocs d'une page de vente : même mouvement que les fiches déclaratives (RevealWrapper), sans JavaScript.
+   Chaque bloc part 140 ms après le précédent. */
+@keyframes offer-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .offer-reveal > * {
+    animation: offer-reveal 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(60ms + 140ms * var(--reveal-index, 0)) backwards;
+  }
+}
+
+.offer-reveal > :nth-child(2) { --reveal-index: 1; }
+.offer-reveal > :nth-child(3) { --reveal-index: 2; }
+.offer-reveal > :nth-child(4) { --reveal-index: 3; }
+.offer-reveal > :nth-child(5) { --reveal-index: 4; }
+.offer-reveal > :nth-child(6) { --reveal-index: 5; }
+.offer-reveal > :nth-child(7) { --reveal-index: 6; }
+.offer-reveal > :nth-child(n + 8) { --reveal-index: 7; }

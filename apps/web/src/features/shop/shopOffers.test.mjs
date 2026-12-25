@@ -214,6 +214,14 @@ describe('integration, coaching and formation offers', () => {
     expect(ui('IntegrationNotionPage')).toContain('buildFaqPageSchema(INTEGRATION_QUESTIONS)')
   })
 
+  it('keeps the entrance animation of the sales pages, except with reduced motion', () => {
+    const ui = (file) => readFileSync(join(webRoot, 'src/features/shop/ui', file), 'utf8')
+    for (const name of ['CoachingNotionPage', 'FormationNotionPage', 'IntegrationNotionPage']) {
+      expect(ui(`${name}.astro`)).toMatch(/<div class="[^"]*\boffer-reveal\b/)
+    }
+    expect(ui('offer-reveal.css')).toMatch(/prefers-reduced-motion: no-preference\) \{\s+\.offer-reveal > \* \{\s+animation: offer-reveal 460ms/)
+  })
+
   it('presents the formation and its financing carefully', () => {
     expect(FORMATION_PARTS.map((part) => part.title)).toEqual(['L’épuration', 'L’architecture', 'La douceur'])
     expect(FORMATION_STEPS).toHaveLength(3)

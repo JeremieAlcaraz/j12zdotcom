@@ -1,6 +1,7 @@
 ---
 /** Page de vente /shop/formation-notion. Textes dans content/formationNotion.ts. */
 import '@features/shop/ui/offer-page.css'
+import '@features/shop/ui/offer-reveal.css'
 import '@features/shop/ui/formation-notion.css'
 import {
   FORMATION_MOODS,
@@ -23,7 +24,7 @@ const coaching = products.find(({ slug }) => slug === 'coaching-notion')
 const testimonials = getLandingTestimonials()
 ---
 
-<div class="soft offer formation">
+<div class="soft offer offer-reveal formation">
   <header class="offer-hero" data-tone="blue">
     <div class="soft-wrap">
       <div>
