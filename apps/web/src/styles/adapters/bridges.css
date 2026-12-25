@@ -14,6 +14,9 @@
 
   --ds-primary: var(--color-primary);
   --ds-primary-content: var(--color-primary-content);
+  /* Encres lisibles (4,5:1) : le rose et le vert restent en fond et en décor, le texte prend ces versions. */
+  --ds-primary-ink: color-mix(in srgb, var(--ds-primary) 35%, var(--ds-text));
+  --ds-secondary-ink: color-mix(in srgb, var(--ds-secondary) 35%, var(--ds-text));
   --ds-secondary: var(--color-secondary);
   --ds-secondary-content: var(--color-secondary-content);
   --ds-accent: var(--color-accent);

@@ -106,7 +106,7 @@ export default function TelegramEventsChannelCta({
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
               style={{
                 backgroundColor: 'color-mix(in srgb, var(--ds-primary) 13%, transparent)',
-                color: 'var(--ds-primary)',
+                color: 'var(--ds-primary-ink)',
               }}
               aria-hidden="true"
             >
@@ -142,7 +142,7 @@ export default function TelegramEventsChannelCta({
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--ds-primary) 12%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
             }}
             aria-hidden="true"
           >
@@ -151,7 +151,7 @@ export default function TelegramEventsChannelCta({
           <div className="min-w-0">
             <p
               className="mb-2 font-mono text-xs font-bold uppercase tracking-[0.16em]"
-              style={{ color: 'var(--ds-primary)' }}
+              style={{ color: 'var(--ds-primary-ink)' }}
             >
               Events & ressources
             </p>

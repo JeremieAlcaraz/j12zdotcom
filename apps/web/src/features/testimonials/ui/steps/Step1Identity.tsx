@@ -51,7 +51,7 @@ export default function Step1Identity({ data, onUpdate }: Step1Props) {
             {data.avatar ? (
               <img src={data.avatar} alt="Avatar" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
             ) : data.name ? (
-              <span className="text-4xl font-bold" style={{ color: 'var(--ds-primary)' }}>
+              <span className="text-4xl font-bold" style={{ color: 'var(--ds-primary-ink)' }}>
                 {getInitials(data.name)}
               </span>
             ) : (

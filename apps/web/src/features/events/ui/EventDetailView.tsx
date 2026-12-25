@@ -405,7 +405,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             {/* Details Bar */}
             <div className="flex flex-col sm:flex-row gap-6 sm:gap-12 mb-10">
                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}>
+                  <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary-ink)' }}>
                     <Calendar className="h-5 w-5" />
                   </div>
                   <div>
@@ -414,7 +414,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     <button
                       onClick={() => { setIsCalendarModalOpen(true); dispatchCatMessage("Note bien la date ! 📅", 2500) }}
                       className="text-sm font-medium mt-1 hover:underline"
-                      style={{ color: 'var(--ds-primary)' }}
+                      style={{ color: 'var(--ds-primary-ink)' }}
                     >
                       Ajouter au calendrier
                     </button>
@@ -423,7 +423,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
                {event.format && (
                  <div className="flex items-start gap-3">
-                    <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}>
+                    <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-ink)' }}>
                       <Video className="h-5 w-5" />
                     </div>
                     <div>
@@ -513,7 +513,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               {body.length > 723 && (
                 <button
                   onClick={() => { const next = !isExpanded; setIsExpanded(next); if (next) dispatchCatMessage("Encore plus de détails... 📖", 2000) }}
-                  className="mt-4 font-medium hover:opacity-80 flex items-center gap-1" style={{ color: 'var(--ds-primary)' }}
+                  className="mt-4 font-medium hover:opacity-80 flex items-center gap-1" style={{ color: 'var(--ds-primary-ink)' }}
                 >
                   {isExpanded ? "Lire moins" : "Lire plus"} <ArrowRight className={cn("h-4 w-4 transition-transform", isExpanded && "rotate-180")} />
                 </button>
@@ -573,7 +573,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                                 referrerPolicy="no-referrer"
                               />
                             ) : (
-                              <div className="h-16 w-16 rounded-full border-2 border-white shadow-md flex items-center justify-center text-lg font-bold" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}>
+                              <div className="h-16 w-16 rounded-full border-2 border-white shadow-md flex items-center justify-center text-lg font-bold" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary-ink)' }}>
                                 {(p.userName ?? '?').charAt(0).toUpperCase()}
                               </div>
                             )}
@@ -645,7 +645,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] flex items-center justify-center gap-2"
-                      style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-color)' }}
+                      style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-ink)' }}
                     >
                       <PlayCircle className="h-5 w-5" />
                       Accéder au replay
@@ -682,7 +682,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                         disabled={walletLoading}
                         onClick={() => setIsNoTicketModalOpen(true)}
                         className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
-                        style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}
+                        style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary-ink)' }}
                       >
                         🎟️ Obtenir un ticket pour participer
                       </button>
@@ -763,7 +763,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 mb-12">
           <div className="flex items-center justify-between mb-8">
              <h2 className="text-2xl font-bold font-display">Événements similaires à proximité</h2>
-             <a href="/events" className="font-medium hover:opacity-80 hidden sm:block" style={{ color: 'var(--ds-primary)' }}>Voir tous les événements</a>
+             <a href="/events" className="font-medium hover:opacity-80 hidden sm:block" style={{ color: 'var(--ds-primary-ink)' }}>Voir tous les événements</a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -782,7 +782,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                        </div>
                      )}
                   </div>
-                  <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--ds-primary)' }}>{relEvent.date}</p>
+                  <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--ds-primary-ink)' }}>{relEvent.date}</p>
                   <h3 className="font-bold var(--ds-text) text-lg leading-tight mb-2 group-hover:opacity-80 transition-colors">
                     {relEvent.title}
                   </h3>
@@ -879,7 +879,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     disabled={walletLoading}
                     onClick={() => setIsNoTicketModalOpen(true)}
                     className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary)' }}
+                    style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary-ink)' }}
                   >
                     🎟️ Ticket
                   </button>

@@ -112,7 +112,7 @@ export default function EventPrerequisitesSection({
       <a
         href={EVENT_LEVEL_GUIDE_HREF}
         className="inline-flex min-h-11 items-center gap-2 rounded-xl font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
-        style={{ color: 'var(--ds-primary)' }}
+        style={{ color: 'var(--ds-primary-ink)' }}
       >
         Comment choisir mon niveau ?
         <ExternalLink aria-hidden="true" className="h-4 w-4" />

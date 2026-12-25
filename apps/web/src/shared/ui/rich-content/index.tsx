@@ -6,7 +6,7 @@ type SoftBadgeColor = 'primary' | 'salmon' | 'sky'
 const softBadgeBaseClass = 'mx-1 inline-block rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wide transition-transform hover:scale-105'
 
 const softBadgeClassByColor: Record<SoftBadgeColor, string> = {
-  primary: 'border-primary/20 bg-primary/10 text-primary',
+  primary: 'border-primary/20 bg-primary/10 text-[var(--ds-primary-ink)]',
   salmon: '',
   sky: '',
 }
@@ -14,12 +14,12 @@ const softBadgeClassByColor: Record<SoftBadgeColor, string> = {
 const softBadgeStyleByColor: Partial<Record<SoftBadgeColor, React.CSSProperties>> = {
   salmon: {
     backgroundColor: 'var(--blog-salmon-bg)',
-    color: 'var(--blog-salmon)',
+    color: 'var(--blog-salmon-ink)',
     borderColor: 'var(--blog-salmon-border)',
   },
   sky: {
     backgroundColor: 'var(--blog-sky-bg)',
-    color: 'var(--blog-sky)',
+    color: 'var(--blog-sky-ink)',
     borderColor: 'var(--blog-sky-border)',
   },
 }
@@ -104,7 +104,7 @@ export const SoftLinkButton: React.FC<{ href: string; children: React.ReactNode 
       className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold no-underline transition-colors hover:brightness-95"
       style={{
         backgroundColor: 'var(--blog-sky-bg, #E0F2FE)',
-        color: 'var(--blog-sky, #0284C7)',
+        color: 'var(--blog-sky-ink, #0284C7)',
         fontFamily: 'Nunito, Inter, sans-serif',
         textDecoration: 'none',
       }}

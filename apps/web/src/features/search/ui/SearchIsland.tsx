@@ -19,7 +19,7 @@ export const KIND_LABEL: Record<string, string> = {
 
 export const KIND_BADGE: Record<string, string> = {
   article: 'bg-base-200 text-base-content',
-  offer: 'bg-primary/10 text-primary',
+  offer: 'bg-primary/10 text-[var(--ds-primary-ink)]',
   event: 'bg-secondary/10 text-secondary',
 }
 
@@ -100,7 +100,7 @@ export default function SearchIsland() {
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="font-semibold leading-snug text-base-content group-hover:text-primary line-clamp-1">
+                            <p className="font-semibold leading-snug text-base-content group-hover:text-[var(--ds-primary-ink)] line-clamp-1">
                               {item.title}
                             </p>
                             {formattedEventDate && (

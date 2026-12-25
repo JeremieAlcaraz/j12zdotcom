@@ -13,10 +13,10 @@ export default function ZenCheckpoint() {
           border: '1px solid var(--blog-sky-border)',
         }}
       >
-        <p className="font-serif text-lg italic" style={{ color: 'var(--blog-sky)' }}>
+        <p className="font-serif text-lg italic" style={{ color: 'var(--blog-sky-ink)' }}>
           "Le calme est la plus haute forme de pouvoir."
         </p>
-        <p className="mt-2 text-xs uppercase tracking-wide" style={{ color: 'var(--blog-sky)' }}>
+        <p className="mt-2 text-xs uppercase tracking-wide" style={{ color: 'var(--blog-sky-ink)' }}>
           Merci d'avoir pris ce temps.
         </p>
       </div>

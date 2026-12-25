@@ -54,7 +54,7 @@ const KIND_BADGE: Record<string, string> = {
           <span class={`badge badge-sm w-fit ${KIND_BADGE[item.kind] ?? 'badge-ghost'}`}>
             {KIND_LABEL[item.kind] ?? item.kind}
           </span>
-          <p class="font-semibold leading-snug text-base-content line-clamp-2 group-hover:text-primary">
+          <p class="font-semibold leading-snug text-base-content line-clamp-2 group-hover:text-[var(--ds-primary-ink)]">
             {item.title}
           </p>
           {item.excerpt && (

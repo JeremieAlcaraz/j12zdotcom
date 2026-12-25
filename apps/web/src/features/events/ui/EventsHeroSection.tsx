@@ -69,7 +69,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           </div>
         </div>
 
-        <a href="/events/calendar" className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 font-semibold transition-colors group md:flex" style={{ color: 'var(--ds-primary)' }}>
+        <a href="/events/calendar" className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 font-semibold transition-colors group md:flex" style={{ color: 'var(--ds-primary-ink)' }}>
           <span>Tout voir</span>
           <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
         </a>
@@ -113,7 +113,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           {/* "See More" Card */}
           <div className="flex-none w-[200px] snap-center flex items-center justify-center">
             <a href="/events/calendar" className="group flex flex-col items-center gap-4 p-8 rounded-[32px] border-2 border-dashed transition-all w-full h-full justify-center" style={{ borderColor: 'var(--card-border)' }}>
-              <div className="h-12 w-12 rounded-full shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform" style={{ backgroundColor: 'var(--event-card-bg)', color: 'var(--ds-primary)' }}>
+              <div className="h-12 w-12 rounded-full shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform" style={{ backgroundColor: 'var(--event-card-bg)', color: 'var(--ds-primary-ink)' }}>
                 <ChevronRight className="h-6 w-6" />
               </div>
               <span className="font-bold transition-colors" style={{ color: 'var(--card-text-muted)' }}>Tout voir</span>

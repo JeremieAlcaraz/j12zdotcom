@@ -78,7 +78,7 @@ export default function InboxPopover({
               <button
                 type="button"
                 onClick={handleMarkAllAsRead}
-                className="btn btn-ghost btn-xs text-primary rounded-full"
+                className="btn btn-ghost btn-xs text-[var(--ds-primary-ink)] rounded-full"
                 aria-label={`Marquer ${unreadCount} messages comme lus`}
               >
                 <CheckCheck className="h-3.5 w-3.5" />
@@ -158,7 +158,7 @@ export default function InboxPopover({
                         <button
                           type="button"
                           onClick={() => onDelete(notification.id)}
-                          className="btn btn-ghost btn-circle btn-xs hover:text-primary absolute right-2 top-2 opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100"
+                          className="btn btn-ghost btn-circle btn-xs hover:text-[var(--ds-primary-ink)] absolute right-2 top-2 opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100"
                           aria-label={`Supprimer ${notification.title}`}
                         >
                           <X className="h-3.5 w-3.5" />

@@ -37,10 +37,10 @@ const {
       
       <!-- Left Column: Fun & Animation -->
       <div class="text-center lg:text-left space-y-6">
-        <div class="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+        <div class="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-[var(--ds-primary-ink)]">
           👋 Discutons ensemble !
         </div>
-        <h2 class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-4xl font-extrabold tracking-tight text-transparent drop-shadow-[0_1px_1px_color-mix(in_srgb,var(--color-base-content)_28%,transparent)] sm:text-5xl">
+        <h2 class="bg-gradient-to-r from-[var(--ds-primary-ink)] to-[var(--ds-secondary-ink)] bg-clip-text text-4xl font-extrabold tracking-tight text-transparent drop-shadow-[0_1px_1px_color-mix(in_srgb,var(--color-base-content)_28%,transparent)] sm:text-5xl">
           {title}
         </h2>
         <p class="text-lg md:text-xl font-medium text-base-content/90 max-w-lg mx-auto lg:mx-0 leading-relaxed">
@@ -64,7 +64,7 @@ const {
             <!-- Champ : Prénom -->
             <div class="form-control w-full">
               <label class="label" for="firstname">
-                <span class="label-text font-medium">Votre prénom</span>
+                <span class="label-text text-base-content/80 font-medium">Votre prénom</span>
               </label>
               <input
                 id="firstname"
@@ -80,7 +80,7 @@ const {
             <!-- Champ : Nom -->
             <div class="form-control w-full">
               <label class="label" for="lastname">
-                <span class="label-text font-medium">Votre nom</span>
+                <span class="label-text text-base-content/80 font-medium">Votre nom</span>
               </label>
               <input
                 id="lastname"
@@ -97,7 +97,7 @@ const {
           <!-- Champ : Email (pleine largeur) -->
           <div class="form-control w-full">
             <label class="label" for="email">
-              <span class="label-text font-medium">Votre e-mail</span>
+              <span class="label-text text-base-content/80 font-medium">Votre e-mail</span>
             </label>
             <input
               id="email"
@@ -113,7 +113,7 @@ const {
           <!-- Champ : Message -->
           <div class="form-control">
             <label class="label" for="message">
-              <span class="label-text font-medium">Votre message</span>
+              <span class="label-text text-base-content/80 font-medium">Votre message</span>
             </label>
             <textarea
               id="message"
@@ -126,7 +126,7 @@ const {
 
           <div id="turnstile-field" class="form-control hidden">
             <label class="label" for="turnstile-container">
-              <span class="label-text font-medium">Vérification anti-spam</span>
+              <span class="label-text text-base-content/80 font-medium">Vérification anti-spam</span>
             </label>
             <div id="turnstile-container" class="min-h-[65px]"></div>
             <p id="turnstile-error" class="text-sm text-error mt-2 hidden"></p>

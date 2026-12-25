@@ -64,7 +64,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
               className="inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-full text-[0.7rem] font-bold uppercase tracking-widest"
               style={{
                 backgroundColor: 'color-mix(in srgb, var(--ds-primary) 12%, transparent)',
-                color: 'var(--ds-primary)',
+                color: 'var(--ds-primary-ink)',
                 border: '1px solid color-mix(in srgb, var(--ds-primary) 25%, transparent)',
               }}
             >
@@ -88,7 +88,7 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
                 className="block font-black font-display tracking-tight"
                 style={{
                   fontSize: 'clamp(3.2rem, 6vw, 6.5rem)',
-                  color: 'var(--ds-primary)',
+                  color: 'var(--ds-primary-ink)',
                   lineHeight: 0.9,
                 }}
               >

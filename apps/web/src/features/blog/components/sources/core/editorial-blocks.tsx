@@ -14,7 +14,7 @@ const applyImageFallback = (event: React.SyntheticEvent<HTMLImageElement>, fallb
 const getToneVars = (tone: ArticleTone = 'salmon') => {
   if (tone === 'sky') {
     return {
-      accent: 'var(--blog-sky)',
+      accent: 'var(--blog-sky-ink)',
       accentBg: 'var(--blog-sky-bg)',
       accentBorder: 'var(--blog-sky-border)',
     }
@@ -29,7 +29,7 @@ const getToneVars = (tone: ArticleTone = 'salmon') => {
   }
 
   return {
-    accent: 'var(--blog-salmon)',
+    accent: 'var(--blog-salmon-ink)',
     accentBg: 'var(--blog-salmon-bg)',
     accentBorder: 'var(--blog-salmon-border)',
   }
@@ -277,7 +277,7 @@ export const ArticleKeyPoints: React.FC<{ points: string[]; title?: string }> = 
             <Star
               size={14}
               className="mt-1 fill-current"
-              style={{ color: 'var(--blog-sky)' }}
+              style={{ color: 'var(--blog-sky-ink)' }}
               aria-hidden="true"
             />
             <span className="text-sm leading-6" style={{ color: 'var(--blog-text-muted)' }}>
@@ -333,7 +333,7 @@ export const ArticleRelatedPosts: React.FC<{
               style={{
                 backgroundColor: 'var(--blog-sky-bg)',
                 border: '1px solid var(--blog-sky-border)',
-                color: 'var(--blog-sky)',
+                color: 'var(--blog-sky-ink)',
               }}
             >
               {post.category}
@@ -368,7 +368,7 @@ export const ArticleVerticalStepper: React.FC<{ steps: { title: string; desc: st
             style={{
               backgroundColor: 'var(--blog-card-bg)',
               border: '2px solid var(--blog-salmon-border)',
-              color: 'var(--blog-salmon)',
+              color: 'var(--blog-salmon-ink)',
               boxShadow: '0 0 0 5px var(--blog-bg)',
             }}
           >

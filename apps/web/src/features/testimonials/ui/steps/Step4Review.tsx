@@ -49,7 +49,7 @@ export default function Step4Review({ data, isSubmitting, onConfirm, error }: St
             {data.avatar ? (
               <img src={data.avatar} alt="Avatar" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
             ) : data.name ? (
-              <span className="text-2xl font-bold" style={{ color: 'var(--ds-primary)' }}>
+              <span className="text-2xl font-bold" style={{ color: 'var(--ds-primary-ink)' }}>
                 {getInitials(data.name)}
               </span>
             ) : (
@@ -67,7 +67,7 @@ export default function Step4Review({ data, isSubmitting, onConfirm, error }: St
             className="ml-auto text-sm font-bold px-3 py-1 rounded-full"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
             }}
           >
             {data.type === 'video' ? '🎥 Vidéo' : '✍️ Écrit'}
@@ -103,7 +103,7 @@ export default function Step4Review({ data, isSubmitting, onConfirm, error }: St
         {/* Coin hint */}
         <p className="text-center text-sm" style={{ color: 'var(--card-text-muted)' }}>
           Une fois approuvé, tu gagneras{' '}
-          <span className="font-bold" style={{ color: 'var(--ds-primary)' }}>
+          <span className="font-bold" style={{ color: 'var(--ds-primary-ink)' }}>
             {coins} Love Coins 💜
           </span>
         </p>

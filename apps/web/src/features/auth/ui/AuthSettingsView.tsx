@@ -308,7 +308,7 @@ export default function AuthSettingsView({
                   <section className="h-full rounded-2xl border border-base-content/10 bg-base-100 p-4 shadow-sm shadow-base-content/5">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-xs font-black uppercase tracking-wide text-base-content">Wallet</h3>
-                  <a href="/shop/ticket-violet" className="text-xs font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                  <a href="/shop/ticket-violet" className="text-xs font-semibold text-[var(--ds-primary-ink)] underline decoration-primary/40 underline-offset-4 hover:text-[var(--ds-text)]">
                     Acheter un ticket
                   </a>
                 </div>
@@ -332,7 +332,7 @@ export default function AuthSettingsView({
                         <img src="/ticket-paid.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                         <span>
                           Ticket Violet permanent, disponible sur la{' '}
-                          <a href="/shop/ticket-violet" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                          <a href="/shop/ticket-violet" className="font-semibold text-[var(--ds-primary-ink)] underline decoration-primary/40 underline-offset-4 hover:text-[var(--ds-text)]">
                             boutique
                           </a>
                           .
@@ -342,7 +342,7 @@ export default function AuthSettingsView({
                         <img src="/love-coin.svg" alt="" aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                         <span>
                           Love Coins utilisables pour obtenir des Tickets Violet ({' '}
-                          <a href="/blog/love-coins" className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary/80">
+                          <a href="/blog/love-coins" className="font-semibold text-[var(--ds-primary-ink)] underline decoration-primary/40 underline-offset-4 hover:text-[var(--ds-text)]">
                             en savoir plus
                           </a>
                           ).

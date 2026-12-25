@@ -28,14 +28,14 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
         <div class="flex items-center gap-3">
           <span class="inline-block rounded-full bg-peach px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-ink/80">{aboutHero.eyebrow}</span>
           <div class="h-[1px] w-12 bg-ink/10"></div>
-          <span class="font-serif text-xs italic text-ink/40">{aboutHero.role}</span>
+          <span class="font-serif text-xs italic text-ink/70">{aboutHero.role}</span>
         </div>
 
         <h1 class="font-serif text-6xl leading-[0.95] tracking-tight text-ink md:text-8xl">
-          {aboutHero.title.beforeLearning} <span class="italic text-coral">{aboutHero.title.learning}</span> {aboutHero.title.beforeSoftness} <span class="text-honey">{aboutHero.title.softness}</span>.
+          {aboutHero.title.beforeLearning} <span class="italic text-coral-ink">{aboutHero.title.learning}</span> {aboutHero.title.beforeSoftness} <span class="text-honey-ink">{aboutHero.title.softness}</span>.
         </h1>
 
-        <p class="max-w-2xl text-lg font-light leading-relaxed text-ink/60 md:text-2xl">
+        <p class="max-w-2xl text-lg font-light leading-relaxed text-ink/70 md:text-2xl">
           {aboutHero.intro.beforeEmphasis} <span class="font-normal text-ink/80">{aboutHero.intro.emphasis}</span>. {aboutHero.intro.afterEmphasis}
         </p>
       </div>
@@ -81,8 +81,8 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
           <div class="h-1.5 w-1.5 rounded-full bg-honey"></div>
           <div class="h-1.5 w-1.5 rounded-full bg-honey"></div>
         </div>
-        <p class="mb-1 text-xs font-medium uppercase tracking-tight text-ink/60">{aboutHero.impact.label}</p>
-        <p class="text-xs leading-tight text-ink/40">{aboutHero.impact.description}</p>
+        <p class="mb-1 text-xs font-medium uppercase tracking-tight text-ink/70">{aboutHero.impact.label}</p>
+        <p class="text-xs leading-tight text-ink/70">{aboutHero.impact.description}</p>
       </div>
     </div>
   </section>
@@ -92,7 +92,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
     <div class="absolute bottom-0 right-0 top-0 z-10 w-32 bg-gradient-to-l from-cream to-transparent" aria-hidden="true"></div>
 
     <div class="mx-auto mb-8 max-w-7xl px-6 text-center">
-      <p class="text-sm font-medium uppercase tracking-widest text-ink/40">{trustedBySection.title}</p>
+      <p class="text-sm font-medium uppercase tracking-widest text-ink/70">{trustedBySection.title}</p>
     </div>
 
     <div class="flex whitespace-nowrap">
@@ -116,7 +116,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
     <div class="flex flex-col items-center gap-16 md:flex-row-reverse lg:gap-32">
       <div class="about-reveal about-reveal-up flex-1 space-y-10" data-about-reveal>
         <div class="space-y-4">
-          <span class="text-sm font-bold uppercase tracking-widest text-coral">{aboutPhilosophy.eyebrow}</span>
+          <span class="text-sm font-bold uppercase tracking-widest text-coral-ink">{aboutPhilosophy.eyebrow}</span>
           <h2 class="font-serif text-5xl leading-tight text-ink md:text-6xl">
             {aboutPhilosophy.title.beforeHighlight} <span class="relative inline-block">
               {aboutPhilosophy.title.highlight}
@@ -157,7 +157,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
               decoding="async"
             />
             <div class="absolute inset-0 bg-gradient-to-tr from-sage/10 via-transparent to-lavender/5 opacity-60 transition-opacity duration-700 group-hover:opacity-35" aria-hidden="true"></div>
-            <div class="absolute right-6 top-6 rotate-12 rounded-lg bg-honey px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-cream shadow-md">{aboutPhilosophy.visual.note}</div>
+            <div class="absolute right-6 top-6 rotate-12 rounded-lg bg-honey px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-honey-content shadow-md">{aboutPhilosophy.visual.note}</div>
           </div>
         </div>
       </div>
@@ -167,7 +167,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
   <section class="mx-auto max-w-6xl px-6 py-32" id="icebreakers">
     <div class="about-reveal about-reveal-up mb-20 text-center md:text-left" data-about-reveal>
       <span class="mb-6 inline-block rounded-full bg-lavender px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-ink/70 shadow-sm">{aboutIcebreakersSection.eyebrow}</span>
-      <h2 class="font-serif text-5xl leading-[1.1] text-ink md:text-7xl">{aboutIcebreakersSection.title.beforeHighlight} <span class="italic text-coral">{aboutIcebreakersSection.title.highlight}</span> {aboutIcebreakersSection.title.afterHighlight}</h2>
+      <h2 class="font-serif text-5xl leading-[1.1] text-ink md:text-7xl">{aboutIcebreakersSection.title.beforeHighlight} <span class="italic text-coral-ink">{aboutIcebreakersSection.title.highlight}</span> {aboutIcebreakersSection.title.afterHighlight}</h2>
     </div>
 
     <div class="grid auto-rows-min grid-cols-1 gap-8 md:grid-cols-3">
@@ -198,7 +198,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
             )}
           </div>
         ))}
-        <div class="about-learner-avatar about-delay-6 z-0 flex h-16 w-16 items-center justify-center rounded-full border-[6px] border-cream bg-ink/5 text-sm font-bold text-ink/30 md:h-20 md:w-20">
+        <div class="about-learner-avatar about-delay-6 z-0 flex h-16 w-16 items-center justify-center rounded-full border-[6px] border-cream bg-ink/5 text-sm font-bold text-ink/70 md:h-20 md:w-20">
           {aboutLearnersSection.extraCount}
         </div>
       </div>
@@ -207,8 +207,8 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
     <div class="about-reveal about-reveal-up about-delay-3 mx-auto max-w-2xl space-y-8" data-about-reveal>
       <h2 class="font-serif text-4xl tracking-tight text-ink md:text-6xl">{aboutLearnersSection.title}</h2>
       <div class="relative">
-        <p class="font-serif text-xl italic leading-snug tracking-tight text-ink/50 md:text-3xl">
-          “{aboutLearnersSection.quote.beforeFirstEmphasis} <span class="text-ink">{aboutLearnersSection.quote.firstEmphasis}</span>, {aboutLearnersSection.quote.middle} <span class="text-coral">{aboutLearnersSection.quote.secondEmphasis}</span>.”
+        <p class="font-serif text-xl italic leading-snug tracking-tight text-ink/70 md:text-3xl">
+          “{aboutLearnersSection.quote.beforeFirstEmphasis} <span class="text-ink">{aboutLearnersSection.quote.firstEmphasis}</span>, {aboutLearnersSection.quote.middle} <span class="text-coral-ink">{aboutLearnersSection.quote.secondEmphasis}</span>.”
         </p>
         <div class="pointer-events-none absolute -left-8 -top-8 rotate-12 font-serif text-6xl text-peach/40" aria-hidden="true">“</div>
         <div class="pointer-events-none absolute -bottom-8 -right-8 -rotate-12 font-serif text-6xl text-peach/40" aria-hidden="true">”</div>
@@ -218,7 +218,7 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
 
   <section class="mx-auto max-w-4xl px-6 py-32" id="parcours">
     <div class="about-reveal about-reveal-up mb-24 text-center" data-about-reveal>
-      <span class="mb-4 block text-xs font-bold uppercase tracking-[0.3em] text-honey">{aboutTimelineSection.eyebrow}</span>
+      <span class="mb-4 block text-xs font-bold uppercase tracking-[0.3em] text-honey-ink">{aboutTimelineSection.eyebrow}</span>
       <h2 class="font-serif text-5xl tracking-tight text-ink md:text-6xl">{aboutTimelineSection.title}</h2>
     </div>
 
@@ -230,9 +230,9 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
             <div class="h-2 w-2 rounded-full bg-ink/10 transition-colors group-hover:bg-coral"></div>
           </div>
           <div class="space-y-4">
-            <div class="inline-block rounded border border-ink/5 bg-white px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-ink/40 shadow-sm">{item.year}</div>
+            <div class="inline-block rounded border border-ink/5 bg-white px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-ink/70 shadow-sm">{item.year}</div>
             <h3 class="font-serif text-3xl tracking-tight text-ink transition-colors group-hover:text-ink/70">{item.title}</h3>
-            <p class="text-xl font-light leading-relaxed text-ink/50">{item.desc}</p>
+            <p class="text-xl font-light leading-relaxed text-ink/70">{item.desc}</p>
           </div>
         </div>
       ))}
@@ -247,9 +247,9 @@ const duplicatedTrustedItems = [...trustedBySection.items, ...trustedBySection.i
 
       <div class="relative z-10 mx-auto max-w-2xl space-y-8">
         <div class="space-y-5">
-          <span class="text-xs font-bold uppercase tracking-[0.28em] text-coral">{aboutContactCta.eyebrow}</span>
+          <span class="text-xs font-bold uppercase tracking-[0.28em] text-coral-ink">{aboutContactCta.eyebrow}</span>
           <h2 class="font-serif text-5xl leading-tight tracking-tight text-ink md:text-7xl">{aboutContactCta.title}</h2>
-          <p class="mx-auto max-w-xl text-xl font-light leading-relaxed text-ink/60 md:text-2xl">{aboutContactCta.description}</p>
+          <p class="mx-auto max-w-xl text-xl font-light leading-relaxed text-ink/70 md:text-2xl">{aboutContactCta.description}</p>
         </div>
 
         <a href={aboutContactCta.cta.href} target="_blank" rel="noreferrer" class="group inline-flex items-center justify-center gap-3 rounded-full bg-ink px-9 py-5 text-lg font-bold text-cream shadow-xl shadow-ink/10 transition-all duration-500 hover:-translate-y-1 hover:bg-coral">

@@ -65,7 +65,7 @@ export default function Step2VideoUrl({ videoUrl, videoDuration, onUpdate, onCha
 
           {/* Preview badge — shown only for recognized hosts */}
           {valid && knownHost && domain && (
-            <p className="text-sm font-semibold" style={{ color: 'var(--ds-primary)' }}>
+            <p className="text-sm font-semibold" style={{ color: 'var(--ds-primary-ink)' }}>
               ✓ Lien détecté — {domain}
             </p>
           )}

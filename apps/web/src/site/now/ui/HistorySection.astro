@@ -51,14 +51,14 @@ if (sortedArchives.length === 0) {
             >
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
-            <span class="hover:text-primary">{formatDate(archive.data.lastUpdate)}</span>
+            <span class="hover:text-[var(--ds-primary-ink)]">{formatDate(archive.data.lastUpdate)}</span>
           </summary>
 
           <div class="mt-8 space-y-6 pl-8">
             <!-- Focus -->
             <div>
               <p class="leading-relaxed text-base-content/80">
-                <span class="font-semibold text-primary">Vie quotidienne :</span> {archive.data.focus.description}
+                <span class="font-semibold text-[var(--ds-primary-ink)]">Vie quotidienne :</span> {archive.data.focus.description}
               </p>
             </div>
 

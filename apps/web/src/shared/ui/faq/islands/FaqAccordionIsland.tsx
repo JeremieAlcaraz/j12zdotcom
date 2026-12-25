@@ -57,7 +57,7 @@ export function FaqAccordionIsland({
 
       {title ? (
         <header className="space-y-2">
-          <h2 className={isArticleVariant ? 'font-serif text-[clamp(1.45rem,2.4vw,1.85rem)] font-bold leading-tight text-[var(--blog-text)]' : 'text-3xl font-bold text-[var(--ds-primary)] md:text-4xl'}>{title}</h2>
+          <h2 className={isArticleVariant ? 'font-serif text-[clamp(1.45rem,2.4vw,1.85rem)] font-bold leading-tight text-[var(--blog-text)]' : 'text-3xl font-bold text-[var(--ds-primary-ink)] md:text-4xl'}>{title}</h2>
           {intro ? (
             <p className={isArticleVariant ? 'max-w-3xl text-sm leading-relaxed text-[var(--blog-text-muted)] md:text-base' : 'max-w-3xl text-sm leading-relaxed text-[var(--ds-text-muted)] md:text-base'}>{intro}</p>
           ) : null}

@@ -151,7 +151,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
           >
             {/* Texte */}
             <div className="flex-1 order-2 lg:order-1 space-y-7">
-              <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-widest" style={{ color: 'var(--blog-sky)' }}>
+              <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-widest" style={{ color: 'var(--blog-sky-ink)' }}>
                 <span>À la une</span>
                 <span className="w-8 h-px inline-block" style={{ backgroundColor: 'var(--blog-sky-border)' }} />
                 <span style={{ color: 'var(--blog-text-light)' }}>{featured.category}</span>
@@ -299,7 +299,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
 
       {/* ── Footer doux ─────────────────────────────────── */}
       <footer className="mt-16 pb-8 text-center text-sm font-semibold tracking-widest uppercase" style={{ color: 'var(--blog-text-muted)' }}>
-        Fait avec soin · <span style={{ color: 'var(--blog-salmon)' }}>Jérémie Alcaraz</span>
+        Fait avec soin · <span style={{ color: 'var(--blog-salmon-ink)' }}>Jérémie Alcaraz</span>
       </footer>
     </div>
   )
