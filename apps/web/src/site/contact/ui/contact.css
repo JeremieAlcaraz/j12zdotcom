@@ -1,0 +1,86 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: center;
+  padding-top: 56px;
+}
+
+.contact__tile {
+  padding: 44px 44px 0;
+}
+
+.contact__cat {
+  position: relative;
+  max-width: 400px;
+  height: 300px;
+  margin: 24px auto 0;
+}
+
+.contact label,
+.contact__captcha {
+  display: block;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.contact .soft-field {
+  display: block;
+  margin-top: 8px;
+}
+
+.contact__names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+.contact__captcha > div {
+  min-height: 65px;
+  margin-top: 8px;
+}
+
+.contact .hidden {
+  display: none;
+}
+
+.contact__error {
+  margin-top: 12px;
+  color: var(--page-error);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.contact form .soft-button {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.contact__promise {
+  margin-top: 24px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.contact__call {
+  align-items: center;
+  padding-top: 36px;
+  border-top: 1.5px solid var(--page-line);
+}
+
+@media (max-width: 900px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 24px;
+  }
+
+  .contact__tile {
+    padding: 28px 24px 0;
+  }
+
+  .contact__names {
+    grid-template-columns: 1fr;
+  }
+}
