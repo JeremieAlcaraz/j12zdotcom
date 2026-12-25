@@ -21,7 +21,7 @@ const current = (href?: string) => (href && isCurrentLink(href, Astro.url.pathna
 <!-- ==========================================
      SECTION TEMPLATE (HTML + COMPOSANTS)
      ========================================== --><!-- Cette section définit la structure HTML du composant --><!-- CONTENEUR PRINCIPAL DE LA NAVBAR --><!-- Utilise les classes DaisyUI pour le styling (navbar, bg-base-100, shadow-md) -->
-<nav class="navbar bg-base-100 min-h-20 shadow-md">
+<nav class="navbar bg-base-100 min-h-20">
   <!-- PARTIE GAUCHE DE LA NAVBAR (logo + nom) -->
   <div class="navbar-start">
     <!-- LIEN LOGO - Retour à l'accueil -->
@@ -75,11 +75,10 @@ const current = (href?: string) => (href && isCurrentLink(href, Astro.url.pathna
             <li class="overflow-visible">
               <a
                 href={link.href} aria-current={current(link.href)}
-                class="nav-link-with-tooltip hover:bg-primary/15 hover:text-[var(--ds-primary-ink)] relative rounded-full px-4 py-2 font-medium transition-all"
+                class="nav-link-with-tooltip nav-link-top relative transition-all"
                 data-tooltip={link.tooltip}
                 data-tooltip-position="bottom"
               >
-                {link.icon && <Icon name={link.icon} size={23} class="opacity-70" />}
                 {link.label}
                 {link.disabled && (
                   <span
@@ -246,41 +245,29 @@ const current = (href?: string) => (href && isCurrentLink(href, Astro.url.pathna
 </script>
 
 <style>
-  /* Petits ordinateurs : le menu prend la place libre à droite au lieu de passer sous le logo */
-  @media (min-width: 1024px) and (max-width: 1379px) {
-    .navbar-start {
+  .navbar {
+    padding-inline: max(8px, calc(50vw - 588px));
+    color: var(--page-ink);
+    font-family: 'Nunito Variable', var(--font-family-sans);
+  }
+
+  /* Ordinateur : menu à gauche, juste après le nom */
+  @media (min-width: 1024px) {
+    .navbar-start,
+    .navbar-end {
       flex: none;
       width: auto;
     }
 
     .navbar-center {
       flex: 1;
-      justify-content: center;
-    }
-
-    .navbar-end {
-      flex: none;
-      width: auto;
     }
 
     .navbar-center .menu {
       flex-wrap: nowrap;
-    }
-
-    .navbar-center .nav-link-with-tooltip {
-      padding-inline: 0.6rem;
-      white-space: nowrap;
-    }
-
-    .navbar-center .tooltip-bubble {
-      white-space: normal;
-    }
-  }
-
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .navbar-center .nav-link-with-tooltip > :global(span[role='presentation']),
-    .navbar-center .nav-link-with-tooltip > :global(span[role='img']) {
-      display: none !important;
+      gap: 1.875rem;
+      padding-inline: 1.5rem;
+      font-size: 1rem;
     }
   }
 
@@ -290,12 +277,27 @@ const current = (href?: string) => (href && isCurrentLink(href, Astro.url.pathna
     }
 
     .navbar-center .menu {
-      font-size: 0.95rem;
+      gap: 1.125rem;
+      padding-inline: 0.5rem;
     }
+  }
 
-    .navbar-center .nav-link-with-tooltip {
-      padding-inline: 0.45rem;
-    }
+  .nav-link-top {
+    padding: 0.5rem 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: none !important;
+    color: var(--page-ink);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .nav-link-top:hover {
+    border-color: var(--page-line);
+  }
+
+  .nav-link-top .tooltip-bubble {
+    white-space: normal;
   }
 
   .nav-link-with-tooltip {
@@ -305,11 +307,15 @@ const current = (href?: string) => (href && isCurrentLink(href, Astro.url.pathna
     gap: 0.5rem !important;
   }
 
-  /* Page en cours : fond rose doux et encre lisible */
-  .nav-link-with-tooltip[aria-current='page'] {
-    background: color-mix(in srgb, var(--ds-primary) 22%, transparent);
-    color: var(--ds-primary-ink);
-    font-weight: 700;
+  /* Page en cours : trait rose sur ordinateur, fond pâle dans le menu du téléphone */
+  .nav-link-top[aria-current='page'] {
+    border-color: var(--page-rose);
+  }
+
+  .dropdown-content .nav-link-with-tooltip[aria-current='page'] {
+    background: var(--page-pale);
+    color: var(--page-ink);
+    font-weight: 800;
   }
 
   /* Neutralise l'espace de ligne du wrapper <span> de l'Icon */

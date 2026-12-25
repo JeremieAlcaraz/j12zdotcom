@@ -68,11 +68,11 @@ export default function AuthNavControls({ variant = 'navbar' }: AuthNavControlsP
     }
 
     return (
-      <div className="flex items-center gap-2">
-        <a href="/auth/signin" className="btn btn-sm btn-primary hidden sm:inline-flex">
+      <div className="hidden items-center gap-5 text-base font-bold sm:flex">
+        <a href="/auth/signin" className="py-2 underline-offset-4 hover:underline">
           Connexion
         </a>
-        <a href="/auth/signup" className="btn btn-sm btn-outline hidden sm:inline-flex">
+        <a href="/auth/signup" className="soft-button soft-button--outline soft-button--small">
           Inscription
         </a>
       </div>

@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 
 const STORAGE_KEY = 'j12z-launch-bonus-banner-dismissed'
-const message = "Pour fêter le lancement tout en douceur, 2 tickets roses sont distribués chaque mois jusqu’à la fin de l’année 💜"
-const marqueeItems = [0, 1, 2]
+const message = 'Jusqu’au 31 décembre, tu reçois 2 Tickets Roses chaque mois.'
+const marqueeItems = [0, 1, 2, 3, 4, 5]
 
-export default function LaunchBonusBanner() {
+interface LaunchBonusBannerProps {
+  /** Fin du bonus (ISO) : le bandeau disparaît tout seul après cette date. */
+  endsAt: string
+}
+
+export default function LaunchBonusBanner({ endsAt }: LaunchBonusBannerProps) {
   const [isVisible, setIsVisible] = useState(true)
 
+  const reduceMotion = useReducedMotion()
+
   useEffect(() => {
-    setIsVisible(localStorage.getItem(STORAGE_KEY) !== 'true')
-  }, [])
+    setIsVisible(localStorage.getItem(STORAGE_KEY) !== 'true' && Date.now() <= Date.parse(endsAt))
+  }, [endsAt])
 
   const dismiss = () => {
     localStorage.setItem(STORAGE_KEY, 'true')
@@ -24,13 +31,13 @@ export default function LaunchBonusBanner() {
     <aside
       id="launch-bonus-banner-container"
       aria-label="Bonus de lancement tickets roses"
-      className="relative z-40 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center border-y border-base-content/35 bg-base-100/95 text-base-content shadow-[0_1px_0_color-mix(in_oklch,var(--color-base-content)_12%,transparent)] backdrop-blur"
+      className="relative z-40 grid w-full grid-cols-[minmax(0,1fr)_auto] items-center bg-[var(--page-sun)] text-[var(--page-ink)]"
     >
       <div className="overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,black_2rem,black_calc(100%-2rem),transparent)]">
         <motion.div
           id="launch-bonus-banner-marquee"
           initial={{ x: '0%' }}
-          animate={{ x: '-50%' }}
+          animate={{ x: reduceMotion ? '0%' : '-50%' }}
           transition={{
             duration: 36,
             ease: 'linear',
@@ -43,7 +50,7 @@ export default function LaunchBonusBanner() {
               {marqueeItems.map((item) => (
                 <span
                   key={`${group}-${item}`}
-                  className="text-xs font-semibold tracking-wide md:text-sm"
+                  className="text-[14px] font-semibold md:text-[16px]"
                 >
                   <span aria-hidden="true">🎟️</span> {message}
                 </span>
@@ -56,7 +63,7 @@ export default function LaunchBonusBanner() {
       <button
         type="button"
         aria-label="Masquer le bonus de lancement"
-        className="mr-3 grid size-7 place-items-center rounded-full border border-base-content/35 bg-base-100/80 text-base leading-none font-bold text-base-content shadow-sm transition hover:bg-base-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content"
+        className="mr-3 grid size-7 place-items-center rounded-full border-2 border-current text-base leading-none font-bold transition hover:bg-[var(--page-paper)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         onClick={dismiss}
       >
         ×
