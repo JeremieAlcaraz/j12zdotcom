@@ -3,31 +3,15 @@ export const prerender = false
 
 import BaseLayout from '@/layouts/Base.astro'
 import AppShell from '@features/shop/ui/AppShell.astro'
+import ShopProductSheet from '@features/shop/ui/ShopProductSheet.astro'
 import ShopExperience from '@features/shop/islands/ShopExperience'
 import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
-import { getCollection } from 'astro:content'
-import { mapAstroOffersToShopProducts } from '@features/shop/model/astro.mapper'
-import { applyOfferPriceOverrides, loadActiveOfferPriceOverrides } from '@features/shop/model/runtimePrice'
-import { isPublicContent } from '@/content/visibility'
+import { loadShopProducts } from '@features/shop/model/loadShopProducts'
 import { buildShopOfferSchema } from '@features/shop/lib/offerSchema'
 
 const { slug } = Astro.params
 
-const entries = await getCollection('offers', ({ data }) =>
-  isPublicContent({
-    editorialStatus: data.editorialStatus,
-    lifecycleStatus: data.lifecycleStatus,
-  })
-)
-const baseProducts = mapAstroOffersToShopProducts(entries)
-
-let products = baseProducts
-try {
-  const overrides = await loadActiveOfferPriceOverrides()
-  products = applyOfferPriceOverrides(baseProducts, overrides)
-} catch (error) {
-  console.warn('[shop/[slug]] failed to load active DB price overrides, fallback to frontmatter', error)
-}
+const products = await loadShopProducts('shop/[slug]')
 
 const current = products.find((p) => p.slug === slug)
 
@@ -44,13 +28,20 @@ const offerSchema = JSON.stringify(buildShopOfferSchema(current)).replace(/</g, 
   description={current.metaDescription ?? current.description}
   image={current.seoImage ?? current.cover}
   contentType="article"
+  noindex={Boolean(current.test)}
   contentWidth="full"
 >
-  <script is:inline type="application/ld+json" set:html={offerSchema} />
+  {!current.test && <script is:inline type="application/ld+json" set:html={offerSchema} />}
   <section class="shop-pastel-page">
     <AppShell>
-      <ShopExperience client:load product={current} />
-      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+      {current.test ? (
+        <ShopProductSheet product={current} products={products} />
+      ) : (
+        <>
+          <ShopExperience client:load product={current} />
+          <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+        </>
+      )}
     </AppShell>
   </section>
 </BaseLayout>

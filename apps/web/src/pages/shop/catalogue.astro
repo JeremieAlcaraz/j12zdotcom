@@ -1,0 +1,45 @@
+---
+export const prerender = false
+
+import BaseLayout from '@/layouts/Base.astro'
+import AppShell from '@features/shop/ui/AppShell.astro'
+import ShopCatalogue from '@features/shop/ui/ShopCatalogue.astro'
+import { loadShopProducts } from '@features/shop/model/loadShopProducts'
+
+const products = await loadShopProducts('shop/catalogue')
+const shelf = Astro.url.searchParams.get('rayon') ?? ''
+const query = (Astro.url.searchParams.get('q') ?? '').slice(0, 80)
+---
+
+<BaseLayout
+  title="Toute la boutique"
+  meta_title="Toute la boutique Notion & IA | Jérémie Alcaraz"
+  description="Formations, coaching, intégration Notion et événements en ligne : parcours toute la boutique et trouve ce qui t’aide vraiment."
+  contentWidth="full"
+>
+  <section class="shop-pastel-page">
+    <AppShell>
+      <ShopCatalogue products={products} shelf={shelf} query={query} />
+    </AppShell>
+  </section>
+</BaseLayout>
+
+<style>
+  :global(body),
+  :global(main) {
+    background-color: var(--color-base-100) !important;
+  }
+
+  :global(main:has(.shop-pastel-page) > div:last-child) {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  @media (max-width: 1024px) {
+    :global(main:has(.shop-pastel-page) > div:last-child) {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+</style>

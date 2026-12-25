@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect } from 'react'
 import { navigate } from 'astro:transitions/client'
 import { clearCatMessage, dispatchCatMessage } from '@features/shop/lib/catBus'
+import { shopReturnHref } from '@features/shop/lib/shopReturn'
 import type { ShopProduct } from '@features/shop/model/types'
 
 const ProductDetailPage = lazy(async () => {
@@ -8,7 +9,7 @@ const ProductDetailPage = lazy(async () => {
   return { default: module.ProductDetailSwitch }
 })
 
-const backToShop = () => void navigate('/shop')
+const backToShop = () => void navigate(shopReturnHref())
 
 export const ShopExperience = ({ product }: { product: ShopProduct }) => {
   useEffect(() => {

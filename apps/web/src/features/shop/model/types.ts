@@ -25,4 +25,6 @@ export type ShopProduct = {
   isNew: boolean
   featured: boolean
   benefits: string[]
+  /** Produit fictif de développement : contenu de sa fiche. Jamais présent en production. */
+  test?: { includes: string[]; idealFor: string }
 }

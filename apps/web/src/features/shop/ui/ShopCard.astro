@@ -1,0 +1,17 @@
+---
+import ShopCover from '@features/shop/ui/ShopCover.astro'
+import type { CatalogueItem } from '@features/shop/lib/catalogue'
+
+type Props = { item: CatalogueItem }
+const { item } = Astro.props
+---
+
+<a class="shop-card" href={item.href}>
+  <ShopCover slug={item.slug} shelf={item.shelf}>
+    {item.isTest && <span class="shop-badge">Test</span>}
+  </ShopCover>
+  <span class="shop-card__kind">{item.kind}</span>
+  <h3 class="shop-card__name">{item.name}</h3>
+  <p class="shop-card__pitch">{item.pitch}</p>
+  <strong class="shop-card__price">{item.price}</strong>
+</a>

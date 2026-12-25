@@ -1,13 +1,17 @@
 ---
 import '@features/shop/ui/shop-landing.css'
+import '@features/shop/ui/shop-catalogue.css'
 import ShopLandingDrawings from '@features/shop/ui/ShopLandingDrawings.astro'
 import { buildShopLanding, DISCOVERY_CALL_URL, getLandingTestimonials } from '@features/shop/content/shopLanding'
 import { LANDING_CALL_IMAGE, LANDING_HERO_IMAGE, LANDING_TILE_IMAGES } from '@features/shop/content/shopLandingImages'
+import { buildCatalogue, catalogueHref } from '@features/shop/lib/catalogue'
 import type { ShopProduct } from '@features/shop/model/types'
 
 type Props = { products: ShopProduct[] }
 
 const { learnRows, learnTeaser, integration, ticket, needs } = buildShopLanding(Astro.props.products)
+const hasTemplates = buildCatalogue(Astro.props.products).some((item) => item.shelf === 'templates')
+const equipHref = catalogueHref({ shelf: hasTemplates ? 'templates' : '' })
 const testimonials = getLandingTestimonials()
 
 const todoux = '/images/reactions/todoux'
@@ -19,7 +23,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
 })
 ---
 
-<div class="shop-landing">
+<div class="shop-landing" data-shop-landing>
   <ShopLandingDrawings />
 
   <header class="shop-landing__hero">
@@ -68,7 +72,7 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
         )}
         {ticket && (
           <li>
-            <a href="#m-equiper" class="shop-landing__door" data-tone="try">
+            <a href={equipHref} class="shop-landing__door" data-tone="try">
               <svg viewBox="0 0 368 230" aria-hidden="true" focusable="false">
                 <use href="#shop-ticket" transform="translate(56 80) rotate(-9) scale(.86)" style="--draw-scale:.86"></use>
                 <use href="#shop-star" x="334" y="192"></use>
@@ -76,12 +80,15 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
               </svg>
               <span class="shop-landing__door-text">
                 <span class="shop-landing__door-title">M’équiper</span>
-                <span class="shop-landing__door-price">{ticket.price}</span>
+                <span class="shop-landing__door-price">Dès {ticket.price}</span>
               </span>
             </a>
           </li>
         )}
       </ul>
+      <p class="shop-landing__browse">
+        <a class="shop-link" href="/shop/catalogue">Parcourir toute la boutique</a>
+      </p>
     </div>
   </nav>
 
@@ -146,16 +153,38 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
   {ticket && (
     <section id="m-equiper" class="shop-landing__wrap shop-landing__section" aria-labelledby="m-equiper-titre">
       <div class="shop-landing__text">
-        <h2 id="m-equiper-titre">Viens essayer<br />en ligne.</h2>
-        <p>Un Ticket Violet te donne ta place pour un événement. Il reste valable tant que tu ne l’utilises pas.</p>
-        <div class="shop-landing__action">
-          <a class="shop-landing__button" href={ticket.href}>Prendre un ticket</a>
-          <strong>{ticket.price}</strong>
-        </div>
+        {hasTemplates ? (
+          <>
+            <h2 id="m-equiper-titre">Pars d’une base déjà rangée.</h2>
+            <p>Des templates Notion prêts à l’emploi, à adapter à ta façon de travailler.</p>
+            <div class="shop-landing__action">
+              <a class="shop-landing__button" href={equipHref}>Voir les templates</a>
+              <a class="shop-link" href={ticket.href}>Ou un Ticket Violet pour un événement, {ticket.price}</a>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 id="m-equiper-titre">Viens essayer<br />en ligne.</h2>
+            <p>Un Ticket Violet te donne ta place pour un événement. Il reste valable tant que tu ne l’utilises pas.</p>
+            <div class="shop-landing__action">
+              <a class="shop-landing__button" href={ticket.href}>Prendre un ticket</a>
+              <strong>{ticket.price}</strong>
+            </div>
+          </>
+        )}
       </div>
       <div class="shop-landing__tile" data-tone="try">
         <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
-          <use href="#shop-ticket" transform="translate(56 178) rotate(-9) scale(1.38)" style="--draw-scale:1.38"></use>
+          {hasTemplates ? (
+            <>
+              <use href="#shop-contacts" transform="translate(44 62) rotate(-5) scale(.86)" style="--draw-scale:.86"></use>
+              <use href="#shop-kanban" transform="translate(236 196) rotate(4) scale(.86)" style="--draw-scale:.86"></use>
+              <use href="#shop-star" transform="translate(420 104) scale(1.3)" style="--draw-scale:1.3"></use>
+              <use href="#shop-star" transform="translate(124 388)"></use>
+            </>
+          ) : (
+            <use href="#shop-ticket" transform="translate(56 178) rotate(-9) scale(1.38)" style="--draw-scale:1.38"></use>
+          )}
         </svg>
       </div>
     </section>
@@ -215,6 +244,17 @@ const tile = ({ place, ...image }: (typeof LANDING_TILE_IMAGES)[keyof typeof LAN
           <img {...LANDING_CALL_IMAGE} loading="lazy" />
         </div>
       </div>
+      <p class="shop-landing__browse shop-landing__browse--end">
+        <a class="shop-link" href="/shop/catalogue">Ou parcours toute la boutique</a>
+      </p>
     </section>
   )}
 </div>
+
+<script>
+  import { rememberShopPage } from '@features/shop/lib/shopReturn'
+
+  document.addEventListener('astro:page-load', () => {
+    if (document.querySelector('[data-shop-landing]')) rememberShopPage()
+  })
+</script>

@@ -269,6 +269,15 @@
   font-weight: 700;
 }
 
+.shop-landing__browse {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.shop-landing__browse--end {
+  margin-block: -56px 72px;
+}
+
 /* Sections : deux colonnes posées sur la page */
 .shop-landing__section {
   display: grid;
@@ -591,6 +600,10 @@
   .shop-landing__call {
     grid-template-columns: 1fr;
     margin-block: 64px;
+  }
+
+  .shop-landing__browse--end {
+    margin-block: -36px 48px;
   }
 
   .shop-landing__call-text {

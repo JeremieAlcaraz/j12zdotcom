@@ -7,6 +7,8 @@ import { getProductPageConfig } from './content/productPageConfig.ts'
 import { formationNotionConfig } from './content/pages/formation-notion.page.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
 import { LANDING_CALL_IMAGE, LANDING_HERO_IMAGE, LANDING_TILE_IMAGES } from './content/shopLandingImages.ts'
+import { TEST_PRODUCTS } from './content/testProducts.ts'
+import { buildCatalogue, catalogueHref, listShelves, matchesCatalogue, relatedItems } from './lib/catalogue.ts'
 import { buildShopOfferSchema } from './lib/offerSchema.ts'
 import { listOfferSitemapUrls } from './lib/offerSitemapUrls.ts'
 import { formatOfferPrice, isPurchasableOnline } from './model/price.ts'
@@ -140,5 +142,53 @@ describe('shop SEO', () => {
       '@type': 'Course',
       offers: { lowPrice: 1000, priceCurrency: 'EUR' },
     })
+  })
+})
+
+describe('shop catalogue', () => {
+  const published = slugs.map((slug) => {
+    const { title, price, priceType, currency, offerType, themes, excerpt } = readOffer(slug)
+    return { slug, title, offerType, priceValue: price, priceType, currency, categories: themes, subtitle: '', description: excerpt }
+  })
+  const items = buildCatalogue([...published, ...TEST_PRODUCTS])
+  const search = (query, shelf = '') => items.filter((item) => matchesCatalogue(item, { shelf, query })).map((item) => item.slug)
+
+  it('lists every published offer once, and hides empty shelves', () => {
+    const live = buildCatalogue(published)
+    expect(live.map((item) => item.slug).sort()).toEqual([...slugs].sort())
+    expect(listShelves(live).map((shelf) => shelf.id)).toEqual(['formations', 'services', 'evenements'])
+    expect(listShelves(items).map((shelf) => shelf.id)).toEqual(['templates', 'formations', 'services', 'evenements'])
+  })
+
+  it('filters by shelf and searches without accents, case or word order', () => {
+    expect(search('')).toHaveLength(items.length)
+    expect(search('', 'services')).toEqual(['integration-notion'])
+    expect(search('crm')).toEqual(['test-crm-starter'])
+    expect(search('INTEGRATION')).toContain('integration-notion')
+    expect(search('notion coaching')).toContain('coaching-notion')
+    expect(search('crm', 'services')).toEqual([])
+    expect(search('zzz')).toEqual([])
+  })
+
+  it('keeps the shelf and the search in a shareable address', () => {
+    expect(catalogueHref()).toBe('/shop/catalogue')
+    expect(catalogueHref({ shelf: 'templates', query: ' crm & devis ' })).toBe('/shop/catalogue?rayon=templates&q=crm+%26+devis')
+  })
+
+  it('suggests three other offers', () => {
+    const related = relatedItems(items, 'test-crm-starter').map((item) => item.slug)
+    expect(related).toHaveLength(3)
+    expect(related).not.toContain('test-crm-starter')
+    expect(related).toContain('integration-notion')
+  })
+
+  it('keeps test products out of production and out of the real offers', () => {
+    for (const product of TEST_PRODUCTS) {
+      expect(product.slug.startsWith('test-')).toBe(true)
+      expect(product.test).toBeDefined()
+      expect(slugs).not.toContain(product.slug)
+    }
+    const loader = readFileSync(join(webRoot, 'src/features/shop/model/loadShopProducts.ts'), 'utf8')
+    expect(loader).toMatch(/if \(import\.meta\.env\.DEV\) \{\s+const \{ TEST_PRODUCTS \} = await import/)
   })
 })
