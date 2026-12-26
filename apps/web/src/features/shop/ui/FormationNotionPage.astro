@@ -1,0 +1,125 @@
+---
+/** Page de vente /shop/formation-notion. Textes dans content/formationNotion.ts. */
+import '@features/shop/ui/offer-page.css'
+import '@features/shop/ui/offer-reveal.css'
+import '@features/shop/ui/formation-notion.css'
+import {
+  FORMATION_MOODS,
+  FORMATION_PARTS,
+  FORMATION_STEPS,
+  buildFormationQuestions,
+} from '@features/shop/content/formationNotion'
+import { getLandingTestimonials } from '@features/shop/content/shopLanding'
+import { LANDING_DOOR_IMAGES, LANDING_TILE_IMAGES } from '@features/shop/content/shopLandingImages'
+import { formatOfferPrice } from '@features/shop/model/price'
+import type { ShopProduct } from '@features/shop/model/types'
+import OfferCall from '@features/shop/ui/OfferCall.astro'
+import OfferNext from '@features/shop/ui/OfferNext.astro'
+import OfferQuestions from '@features/shop/ui/OfferQuestions.astro'
+
+type Props = { product: ShopProduct; products: ShopProduct[] }
+
+const { product, products } = Astro.props
+const coaching = products.find(({ slug }) => slug === 'coaching-notion')
+const testimonials = getLandingTestimonials()
+---
+
+<div class="soft offer offer-reveal formation">
+  <header class="offer-hero" data-tone="blue">
+    <div class="soft-wrap">
+      <div>
+        <a class="soft-link" href="/accompagnement/notion">Retour à l’accompagnement Notion</a>
+        <h1>Apprends Notion sur ton propre espace</h1>
+        <p class="soft-lead">Pas sur un exemple. On construit ensemble un espace simple, qui allège ta tête au lieu de la remplir.</p>
+        <ul class="formation-facts">
+          <li>7&nbsp;h de formation</li>
+          <li>{product.price}</li>
+          <li>Financement possible</li>
+        </ul>
+        <div class="soft-actions">
+          <a class="soft-button" href="#agenda">Réserver un appel découverte</a>
+        </div>
+      </div>
+      <img {...LANDING_TILE_IMAGES.learn} fetchpriority="high" />
+    </div>
+  </header>
+
+  <section class="soft-wrap soft-section formation-moods" aria-label="Avant et après la formation">
+    {FORMATION_MOODS.map(({ tone, image, title, lines }) => (
+      <div data-tone={tone}>
+        <img {...image} loading="lazy" />
+        <h2>{title}</h2>
+        <ul>
+          {lines.map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="soft-wrap soft-section" aria-labelledby="programme-titre">
+    <h2 id="programme-titre">Ce qu’on construit ensemble</h2>
+    <ol class="formation-parts">
+      {FORMATION_PARTS.map(({ tone, image, title, text }) => (
+        <li>
+          <div data-tone={tone}>
+            <img {...image} loading="lazy" />
+          </div>
+          <h3>{title}</h3>
+          <p class="soft-note">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="soft-wrap soft-section formation-steps" aria-labelledby="etapes-titre">
+    <h2 id="etapes-titre">Comment ça se passe</h2>
+    <ol>
+      {FORMATION_STEPS.map(({ title, text }) => (
+        <li>
+          <div>
+            <h3>{title}</h3>
+            <p class="soft-note">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {testimonials.length > 0 && (
+    <section class="soft-section formation-reviews" data-tone="pale" aria-labelledby="avis-titre">
+      <div class="soft-wrap">
+        <h2 id="avis-titre">Ils ont appris avec moi</h2>
+        <div class="soft-three soft-quotes">
+          {testimonials.map(({ quote, author, role, photo }) => (
+            <figure>
+              <blockquote>«&nbsp;{quote}&nbsp;»</blockquote>
+              <figcaption>
+                {photo && <img src={photo} alt="" width="256" height="256" loading="lazy" />}
+                <span>
+                  {author}
+                  {role && <small>{role}</small>}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <OfferQuestions questions={buildFormationQuestions(formatOfferPrice(product.priceValue, product.currency))} />
+
+  <OfferCall
+    title="On regarde si c’est pour toi"
+    text="En 20 minutes, on fait le point sur ton espace et je te dis quel format et quel tarif te conviennent."
+  />
+
+  {coaching && (
+    <OfferNext
+      image={LANDING_DOOR_IMAGES.learn}
+      title={'Juste un point à débloquer\u00a0?'}
+      text={`Une session de coaching d’1\u00a0h suffit souvent. C’est ${formatOfferPrice(coaching.priceValue, coaching.currency)}.`}
+      link={{ label: 'Voir le coaching', href: `/shop/${coaching.slug}` }}
+    />
+  )}
+</div>

@@ -1,5 +1,5 @@
-import { COACHING_PACK_PRICE } from './pages/coaching-notion.page'
-import { formationNotionConfig } from './pages/formation-notion.page'
+import { COACHING_PACK_PRICE } from './coachingNotion'
+import { CLIENT_REVIEWS } from './clientReviews'
 import { FREE_TICKET } from './freeTicket'
 import { formatOfferPrice } from '../model/price'
 import type { ShopProduct } from '../model/types'
@@ -123,20 +123,16 @@ export const buildShopLanding = (products: LandingProduct[]) => {
   }
 }
 
-/** Phrases complètes, mot pour mot, à afficher sur les pages d'accompagnement. Le texte complet, le rôle et la photo restent ceux de la page Formation Notion. */
+/** Phrases complètes, mot pour mot, à afficher sur les pages d'accompagnement. Texte complet, métier et photo dans clientReviews.ts. */
 const TESTIMONIAL_EXCERPTS: Record<string, string> = {
   'Delphine D.': 'Il est super patient, il explique clairement, et surtout, il s’adapte à moi et à mes besoins.',
   'Laura H.': 'Jérémie m’a permis de structurer ma productivité avec Notion.',
   'Carine T.': 'Je ne peux que le recommander pour sa douceur, sa pédagogie, sa patience.',
 }
 
-export const getLandingTestimonials = () => {
-  const section = formationNotionConfig.sections.find((candidate) => candidate.type === 'testimonials')
-  const items = section?.type === 'testimonials' ? (section.content.items ?? []) : []
-
-  return items.flatMap(({ quote, author, role, photo }) => {
+export const getLandingTestimonials = () =>
+  CLIENT_REVIEWS.flatMap(({ quote, author, role, photo }) => {
     const excerpt = TESTIMONIAL_EXCERPTS[author]
     if (!excerpt || !quote.includes(excerpt)) return []
     return [{ author, role, photo, quote: excerpt }]
   })
-}

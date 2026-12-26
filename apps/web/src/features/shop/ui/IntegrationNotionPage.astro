@@ -4,6 +4,7 @@ import '@features/shop/ui/shop-landing.css'
 import '@features/shop/ui/shop-catalogue.css'
 import '@features/shop/ui/accompagnement.css'
 import '@features/shop/ui/integration-notion.css'
+import '@features/shop/ui/offer-reveal.css'
 import {
   INTEGRATION_DELIVERABLES,
   INTEGRATION_QUESTIONS,
@@ -18,15 +19,17 @@ import {
   LANDING_TILE_IMAGES,
 } from '@features/shop/content/shopLandingImages'
 import type { ShopProduct } from '@features/shop/model/types'
+import { buildFaqPageSchema } from '@site/seo/structuredData'
 import { CalScriptBooker } from '@features/shop/ui/CalScriptBooker'
 
 type Props = { product: ShopProduct }
 
 const { product } = Astro.props
 const review = getLandingTestimonials().find(({ author }) => author === 'Laura H.')
+const faqSchema = JSON.stringify(buildFaqPageSchema(INTEGRATION_QUESTIONS)).replace(/</g, '\\u003c')
 ---
 
-<div class="shop-landing">
+<div class="shop-landing offer-reveal">
   <header class="accomp-hero" data-tone="delegate">
     <div class="shop-landing__wrap">
       <div>
@@ -144,4 +147,5 @@ const review = getLandingTestimonials().find(({ author }) => author === 'Laura H
     </div>
     <a class="shop-link" href="/accompagnement/notion#me-former">Voir comment me former</a>
   </section>
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
 </div>

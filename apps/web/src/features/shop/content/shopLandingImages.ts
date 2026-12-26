@@ -4,7 +4,7 @@
  *
  * width / height : proportions du fichier.
  */
-type LandingImage = { src: string; alt: string; width: number; height: number }
+export type LandingImage = { src: string; alt: string; width: number; height: number }
 
 const folder = '/covers/shop/soft-offers'
 
@@ -67,4 +67,29 @@ export const LANDING_AI_IMAGES = {
   practise: doorImage('ia-pratiquer.svg'),
   test: doorImage('ia-tester.svg'),
   build: doorImage('ia-construire.svg'),
+}
+
+/** Page Coaching (/shop/coaching-notion) : décor, le titre voisin suffit (alt vide). */
+const planImage = (name: string): LandingImage => ({ src: `${folder}/coaching-${name}.svg`, alt: '', width: 368, height: 200 })
+const coachingStepImage = (name: string): LandingImage => ({ ...planImage(name), width: 200, height: 130 })
+
+export const COACHING_IMAGES = {
+  session: planImage('session'),
+  pack: planImage('carnet'),
+  question: coachingStepImage('question'),
+  date: coachingStepImage('date'),
+  workspace: coachingStepImage('espace'),
+  formation: doorImage('carte-former.svg'),
+}
+
+/** Page Formation (/shop/formation-notion) : décor, le titre voisin suffit (alt vide). */
+const formationImage = (name: string): LandingImage => ({ src: `${folder}/formation-${name}.svg`, alt: '', width: 320, height: 230 })
+const moodImage = (name: string): LandingImage => ({ ...formationImage(name), width: 480, height: 270 })
+
+export const FORMATION_IMAGES = {
+  before: moodImage('avant'),
+  after: moodImage('apres'),
+  declutter: formationImage('epuration'),
+  build: formationImage('architecture'),
+  soften: formationImage('douceur'),
 }

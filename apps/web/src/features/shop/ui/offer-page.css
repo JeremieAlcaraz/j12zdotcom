@@ -1,0 +1,203 @@
+/* Pages de vente illustrées (/shop/coaching-notion, /shop/formation-notion). Complète soft-page.css, mêmes tokens. */
+
+:where(.offer) img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* L'en-tête du site reste affiché au défilement (80 px) */
+.offer section[id] {
+  scroll-margin-top: 112px;
+}
+
+/* Le bureau est posé sur le bas du bloc */
+.offer-hero > .soft-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: end;
+  padding-top: 56px;
+}
+
+.offer-hero > .soft-wrap > div {
+  padding-bottom: 72px;
+}
+
+.offer-hero h1 {
+  margin-top: 22px;
+}
+
+.offer-hero img {
+  margin-bottom: -6px;
+}
+
+.offer-questions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.offer-questions details {
+  border-bottom: 1.5px solid var(--page-line);
+}
+
+.offer-questions details:first-child {
+  border-top: 1.5px solid var(--page-line);
+}
+
+.offer-questions summary {
+  position: relative;
+  padding: 18px 40px 18px 0;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+
+.offer-questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.offer-questions summary::after {
+  position: absolute;
+  top: 24px;
+  right: 8px;
+  width: 11px;
+  height: 11px;
+  border: solid currentcolor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.offer-questions [open] > summary::after {
+  top: 30px;
+  transform: rotate(225deg);
+}
+
+.offer-questions p {
+  padding: 0 40px 20px 0;
+  color: var(--page-ink-soft);
+}
+
+/* Appel : texte et portrait, puis l'agenda sur toute la largeur */
+.offer-call {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0 40px;
+  align-items: end;
+  padding-inline: 72px;
+}
+
+.offer-call > div:first-child {
+  align-self: center;
+  padding-block: 64px;
+}
+
+.offer-call__promise {
+  margin-top: 24px;
+  font-weight: 800;
+}
+
+.offer-call > img {
+  max-width: 340px;
+  margin: 40px auto 0;
+}
+
+.offer-call__agenda {
+  grid-column: 1 / -1;
+  margin-inline: -36px;
+  padding-bottom: 36px;
+  text-align: center;
+}
+
+.offer-call__agenda > div {
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding-top: 12px;
+  border-radius: 24px;
+  background: var(--page-paper);
+}
+
+/* L'agenda prend la hauteur de son contenu : pas de défilement dans la page */
+.offer-call__agenda .cal-script-booker {
+  --cal-booker-height: auto;
+  min-height: 300px;
+}
+
+.offer-next {
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.offer-next .soft-tile {
+  padding: 14px 10px 0;
+}
+
+.offer .offer-next h2 {
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+@media (max-width: 900px) {
+  .offer {
+    --h1: 42px;
+  }
+
+  .offer-hero > .soft-wrap,
+  .offer-questions,
+  .offer-call,
+  .offer-next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer-hero > .soft-wrap {
+    gap: 20px;
+    padding-top: 28px;
+  }
+
+  .offer-hero > .soft-wrap > div {
+    padding-bottom: 0;
+  }
+
+  .offer-hero .soft-button {
+    width: 100%;
+  }
+
+  .offer-questions {
+    gap: 24px;
+  }
+
+  .offer-call {
+    padding-inline: 12px;
+  }
+
+  .offer-call > div:first-child {
+    padding: 36px 14px 0;
+  }
+
+  .offer-call > img {
+    max-width: 240px;
+    margin-top: 24px;
+  }
+
+  .offer-call__agenda {
+    margin-inline: 0;
+    padding-bottom: 28px;
+  }
+
+  .offer-next {
+    gap: 20px;
+  }
+
+  .offer-next .soft-tile {
+    max-width: 260px;
+  }
+
+  .offer-next .soft-link {
+    justify-self: start;
+  }
+}
