@@ -386,11 +386,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 
           {/* Left Column: Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1"
+          <div
+            className="event-enter-text lg:col-span-5 flex flex-col justify-center order-2 lg:order-1"
           >
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-5 font-display" style={{ color: 'var(--var(--ds-text))' }}>
               {event.title}
@@ -446,14 +443,11 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
 
           {/* Right Column: Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="lg:col-span-7 order-1 lg:order-2"
+          <div
+            className="event-enter-image lg:col-span-7 order-1 lg:order-2"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[40px] shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-500" style={{ boxShadow: 'var(--event-card-glow)' }}>
               <img
@@ -465,7 +459,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
 
             </div>
-          </motion.div>
+          </div>
         </div>
       </header>
 

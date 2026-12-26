@@ -1,13 +1,9 @@
-import { Suspense, lazy, useCallback, useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { navigate } from 'astro:transitions/client'
 import { clearCatMessage, dispatchCatMessage } from '@features/shop/lib/catBus'
 import { shopReturnHref } from '@features/shop/lib/shopReturn'
+import { ProductDetailSwitch } from '@features/shop/ui/ProductDetailSwitch'
 import type { ShopProduct } from '@features/shop/model/types'
-
-const ProductDetailPage = lazy(async () => {
-  const module = await import('@features/shop/ui/ProductDetailSwitch')
-  return { default: module.ProductDetailSwitch }
-})
 
 export const ShopExperience = ({ product }: { product: ShopProduct }) => {
   useEffect(() => {
@@ -24,15 +20,7 @@ export const ShopExperience = ({ product }: { product: ShopProduct }) => {
 
   return (
     <div className="relative z-10">
-      <Suspense
-        fallback={
-          <div className="flex min-h-screen items-center justify-center text-sm tracking-wide text-gray-400">
-            Chargement des détails... 🌙
-          </div>
-        }
-      >
-        <ProductDetailPage product={product} onBack={() => void navigate(shopReturnHref(product.slug))} setCatMessage={setCatMessage} />
-      </Suspense>
+      <ProductDetailSwitch product={product} onBack={() => void navigate(shopReturnHref(product.slug))} setCatMessage={setCatMessage} />
     </div>
   )
 }
