@@ -8,6 +8,7 @@ import CoachingNotionPage from '@features/shop/ui/CoachingNotionPage.astro'
 import CommunicationIaPage from '@features/shop/ui/CommunicationIaPage.astro'
 import FormationNotionPage from '@features/shop/ui/FormationNotionPage.astro'
 import IntegrationNotionPage from '@features/shop/ui/IntegrationNotionPage.astro'
+import TicketVioletPage from '@features/shop/ui/TicketVioletPage.astro'
 import ShopExperience from '@features/shop/islands/ShopExperience'
 import { loadShopProducts } from '@features/shop/model/loadShopProducts'
 import { buildShopOfferSchema } from '@features/shop/lib/offerSchema'
@@ -47,6 +48,8 @@ const offerSchema = JSON.stringify(buildShopOfferSchema(current)).replace(/</g, 
         <FormationNotionPage product={current} products={products} />
       ) : current.slug === 'formation-communication-ia' ? (
         <CommunicationIaPage product={current} />
+      ) : current.slug === 'ticket-violet' ? (
+        <TicketVioletPage product={current} />
       ) : (
         <ShopExperience client:load product={current} />
       )}

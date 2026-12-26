@@ -1,0 +1,178 @@
+/* /shop/ticket-violet. Complète offer-page.css, mêmes tokens. */
+
+.offer .ticket-price {
+  margin-top: 24px;
+  font-family: var(--font-family-display);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ticket .offer-hero .soft-actions {
+  margin-top: 24px;
+}
+
+.ticket .soft-actions astro-island {
+  display: contents;
+}
+
+/* Le ressort gère l'agrandissement au survol */
+.ticket .soft-button {
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ticket .soft-button:disabled {
+  cursor: not-allowed;
+}
+
+.ticket-hint {
+  flex-basis: 100%;
+  font-size: 16px;
+}
+
+.ticket-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.ticket-duo > div {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 40px;
+  border-radius: var(--radius);
+}
+
+.ticket-duo img {
+  margin-top: 12px;
+  transform: rotate(-6deg);
+}
+
+.ticket .ticket-duo h3 {
+  font-size: 32px;
+}
+
+.ticket .ticket-duo ul {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ticket-cards {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.ticket-stack {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 320px;
+  margin: 0 auto 40px;
+}
+
+.ticket-stack article {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  border: 2.5px solid var(--page-ink);
+  border-radius: var(--radius);
+  transform-origin: bottom center;
+  user-select: none;
+}
+
+.ticket .ticket-stack h3 {
+  font-size: 36px;
+}
+
+.ticket-stack p {
+  margin-top: 14px;
+  font-size: 20px;
+}
+
+.ticket-dialog {
+  width: min(92vw, 440px);
+  margin: auto;
+  padding: 0;
+  border: 2.5px solid var(--page-ink);
+  border-radius: 28px;
+  background: var(--page-paper);
+  color: var(--page-ink);
+}
+
+.ticket-dialog::backdrop {
+  background: color-mix(in srgb, var(--page-banner) 55%, transparent);
+}
+
+.ticket-dialog > div {
+  padding: 32px;
+}
+
+.ticket .ticket-dialog h2 {
+  font-size: 32px;
+}
+
+.ticket-dialog p {
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .offer .ticket-price {
+    font-size: 48px;
+  }
+
+  .ticket-duo,
+  .ticket-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ticket-duo {
+    gap: 20px;
+  }
+
+  .ticket-duo > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 28px 24px;
+  }
+
+  .ticket-duo img {
+    max-width: 180px;
+    margin-top: 0;
+  }
+
+  .ticket-cards {
+    gap: 32px;
+  }
+
+  .ticket-stack {
+    height: 300px;
+  }
+
+  .ticket-stack article {
+    padding: 26px;
+  }
+
+  .ticket .ticket-stack h3 {
+    font-size: 28px;
+  }
+
+  .ticket-stack p {
+    font-size: 18px;
+  }
+
+  .ticket .offer-call .soft-button {
+    width: 100%;
+  }
+}
