@@ -126,7 +126,7 @@ export type { Article, CreateArticleInput, UpdateArticleInput, ArticleRepository
 export { makeArticleService, type ArticleService, type ArticleServiceDeps, ArticleCreateSchema, ArticleUpdateSchema } from "./article"
 
 // Order domain
-export type { Order, CreateOrderInput, OrderPaymentStatus, OrderRepository } from "./order"
+export type { Order, CreateOrderInput, OrderPaymentStatus, OrderRepository, PaidTicketOrderResult } from "./order"
 export { makeOrderService, type OrderService, type OrderServiceDeps } from "./order"
 
 // Event domain

@@ -3,10 +3,22 @@
  */
 
 import type { OrderRepository } from "./order.repo"
-import type { Order, CreateOrderInput } from "./order.types"
+import type { Order, CreateOrderInput, PaidTicketOrderResult } from "./order.types"
 
 export type OrderServiceDeps = {
   orders: OrderRepository
+}
+
+function assertValidOrder(input: CreateOrderInput): void {
+  if (!input.stripeSessionId?.trim()) {
+    throw new Error("Stripe session ID is required")
+  }
+  if (!input.customerEmail?.trim()) {
+    throw new Error("Customer email is required")
+  }
+  if (input.amountCents < 0) {
+    throw new Error("Amount cannot be negative")
+  }
 }
 
 export function makeOrderService(deps: OrderServiceDeps) {
@@ -29,15 +41,7 @@ export function makeOrderService(deps: OrderServiceDeps) {
      * deux commandes pour le même paiement.
      */
     async create(input: CreateOrderInput): Promise<{ order: Order; created: boolean }> {
-      if (!input.stripeSessionId?.trim()) {
-        throw new Error("Stripe session ID is required")
-      }
-      if (!input.customerEmail?.trim()) {
-        throw new Error("Customer email is required")
-      }
-      if (input.amountCents < 0) {
-        throw new Error("Amount cannot be negative")
-      }
+      assertValidOrder(input)
 
       const existing = await deps.orders.getBySessionId(input.stripeSessionId)
       if (existing) {
@@ -46,6 +50,12 @@ export function makeOrderService(deps: OrderServiceDeps) {
 
       const order = await deps.orders.create(input)
       return { order, created: true }
+    },
+
+    /** Enregistre la commande et ajoute son ticket payant ensemble : les deux, ou aucun. Rejouable sans doublon. */
+    async createWithPaidTicket(input: CreateOrderInput & { buyerUserId: string }): Promise<PaidTicketOrderResult> {
+      assertValidOrder(input)
+      return deps.orders.createWithPaidTicket(input)
     },
   }
 }

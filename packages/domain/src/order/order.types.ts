@@ -41,3 +41,13 @@ export type CreateOrderInput = {
   offerPriceVersion?: number
   productName?: string
 }
+
+/**
+ * PaidTicketOrderResult - Résultat d'une commande de ticket payant.
+ * `credited` sans `created` : commande enregistrée plus tôt sans compte acheteur, ticket ajouté maintenant.
+ */
+export type PaidTicketOrderResult = {
+  order: Order
+  created: boolean
+  credited: boolean
+}
