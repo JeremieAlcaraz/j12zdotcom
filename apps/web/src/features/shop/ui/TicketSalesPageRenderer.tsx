@@ -293,7 +293,7 @@ export const TicketSalesPageRenderer = ({ product }: TicketSalesPageRendererProp
 
   return (
     <AuthGateProvider>
-      <section className="relative" style={{ backgroundColor: 'var(--ds-bg)', color: 'var(--ds-text)' }}>
+      <section className="ticket-sales relative" style={{ backgroundColor: 'var(--ds-bg)', color: 'var(--ds-text)' }}>
         <main className="relative z-10 max-w-[1200px] mx-auto px-8 pt-6 pb-24 flex flex-col min-h-screen">
           <ShopBackLink className="mb-6" />
           <div className="relative grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-16 flex-grow">

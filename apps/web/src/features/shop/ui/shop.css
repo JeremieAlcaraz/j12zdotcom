@@ -67,7 +67,8 @@ main:has(.shop-pastel-page) {
 
 html:has(.shop-pastel-page),
 body:has(.shop-pastel-page) {
-  overflow-x: hidden;
+  /* clip et non hidden : body ne doit pas devenir une zone de défilement, sinon la navigation ne reste plus en haut */
+  overflow-x: clip;
 }
 
 .shop-pastel-page {

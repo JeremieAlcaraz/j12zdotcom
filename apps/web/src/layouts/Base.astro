@@ -266,19 +266,19 @@ const contentContainerClass =
     <CatLoading />
     <!-- Global controller: resets focus-mode on navigation; only active on posts -->
     <FocusModeController />
-    <!-- Layout principal avec Grid Tailwind -->
-    <div class="grid min-h-screen grid-rows-[auto_1fr_auto]">
+    <!-- Layout principal -->
+    <div class="flex min-h-screen flex-col">
       <DevResponsiveTools />
-      <!-- HEADER fixe -->
+      <LaunchBonusBanner client:load endsAt={MONTHLY_ROSE_TICKET_BONUS_END.toISOString()} />
+      <!-- HEADER flottant, voir site-nav.css -->
       {siteChrome && (
-        <header class="app-header-shell site-header-shell fixed top-0 right-0 left-0 z-50 bg-transparent">
+        <header class="app-header-shell">
           <Header />
         </header>
       )}
 
       <!-- MAIN avec Hero full-width -->
-      <main class:list={["min-w-0 overflow-x-clip", siteChrome && "pt-20"]}>
-        <LaunchBonusBanner client:load endsAt={MONTHLY_ROSE_TICKET_BONUS_END.toISOString()} />
+      <main class="min-w-0 flex-1 overflow-x-clip">
         <!-- Hero full-width -->
         <div id="hero-container" class="relative">
           <slot name="hero" />

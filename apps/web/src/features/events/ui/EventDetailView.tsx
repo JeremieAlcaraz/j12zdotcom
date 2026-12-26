@@ -820,7 +820,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl lg:hidden"
+            className="fixed bottom-[calc(0.5rem+var(--site-tabs-space,0px))] left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl lg:hidden"
           >
             <div className="backdrop-blur-xl rounded-[32px] p-4 shadow-2xl flex items-center justify-between gap-4 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
               <div className="flex flex-col min-w-0 ml-4">

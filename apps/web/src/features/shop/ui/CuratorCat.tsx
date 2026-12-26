@@ -113,7 +113,7 @@ export const CuratorCat = forwardRef<CuratorCatHandle>(function CuratorCat(_prop
   }, [trackingEnabled])
 
   return (
-    <div className="fixed bottom-8 right-8 z-40 pointer-events-none" ref={catRef}>
+    <div className="fixed bottom-[calc(2rem+var(--site-tabs-space,0px))] right-8 z-40 pointer-events-none" ref={catRef}>
       <div className="relative">
         {message && (
           <div className="cat-bubble absolute bottom-full right-0 mb-4 w-48 rounded-2xl rounded-br-none border border-indigo-50 bg-white p-4 shadow-xl">

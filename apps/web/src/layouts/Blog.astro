@@ -42,10 +42,10 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
 
   <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
     <DevResponsiveTools />
-    <div class="app-header-shell blog-header-shell sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
-      <Header />
-    </div>
     <LaunchBonusBanner client:load endsAt={MONTHLY_ROSE_TICKET_BONUS_END.toISOString()} />
+    <div class="app-header-shell">
+      <div style={isArticle ? 'zoom: 0.8;' : ''}><Header /></div>
+    </div>
     <slot />
     <Footer />
     <CustomCursor client:only="react" />
@@ -108,15 +108,6 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
     margin: 0;
     padding: 0;
     transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  /*
-   * Le listing blog a un fond décoratif fixed. Pendant le rubber-band scroll
-   * au-dessus de la page, on prolonge le fond solide du header vers le haut
-   * pour éviter un flash de gradient derrière la navbar sticky.
-   */
-  body.blog-page .blog-header-shell {
-    background-color: var(--color-base-100);
   }
 
   /* max-width none pour les articles prose */

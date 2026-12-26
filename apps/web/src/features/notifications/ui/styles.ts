@@ -1,11 +1,5 @@
 import type { CSSProperties } from 'react'
 
-export const inboxPopoverStyle = {
-  backgroundColor: 'color-mix(in srgb, var(--ds-bg) 96%, var(--ds-primary) 4%)',
-  borderColor: 'color-mix(in srgb, var(--ds-border) 78%, var(--ds-primary) 22%)',
-  boxShadow: '0 24px 60px -34px color-mix(in srgb, var(--ds-primary) 56%, transparent)',
-} satisfies CSSProperties
-
 export const inboxHeaderStyle = {
   backgroundColor: 'color-mix(in srgb, var(--ds-bg-muted) 76%, var(--ds-primary) 8%)',
   borderColor: 'color-mix(in srgb, var(--ds-border) 74%, var(--ds-primary) 18%)',

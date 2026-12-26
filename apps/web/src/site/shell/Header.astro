@@ -1,425 +1,55 @@
 ---
+/** Navigation du site : une bulle flottante sur ordinateur, le nom en haut et une barre d'onglets en bas sur téléphone et tablette. */
+import './site-nav.css'
 import type { NavLink } from '@site/config/types'
 import Icon from '@jeremie/ui/atoms/Icon.astro'
 import Logo from '@jeremie/ui/atoms/Logo.astro'
-import AuthNavControls from '@features/auth/ui/AuthNavControls'
-import { HeaderInbox } from '@features/notifications'
-import { SearchModal } from '@features/search'
-import { defaultLinks } from '@site/config/navigation' // Valeurs par défaut pour les liens
+import { User } from 'lucide-react'
+import { defaultLinks } from '@site/config/navigation'
+import AccountMenu from './AccountMenu'
 import { isCurrentLink } from './currentLink'
 
 interface Props {
   links?: NavLink[]
 }
 
-// ✅ DESTRUCTURATION DES PROPS avec valeurs par défaut
 const { links = defaultLinks } = Astro.props
-const showHeaderInbox = import.meta.env.DEV
 const current = (href?: string) => (href && isCurrentLink(href, Astro.url.pathname) ? 'page' : undefined)
 ---
 
-<!-- ==========================================
-     SECTION TEMPLATE (HTML + COMPOSANTS)
-     ========================================== --><!-- Cette section définit la structure HTML du composant --><!-- CONTENEUR PRINCIPAL DE LA NAVBAR --><!-- Utilise les classes DaisyUI pour le styling (navbar, bg-base-100, shadow-md) -->
-<nav class="navbar bg-base-100 min-h-20">
-  <!-- PARTIE GAUCHE DE LA NAVBAR (logo + nom) -->
-  <div class="navbar-start">
-    <!-- LIEN LOGO - Retour à l'accueil -->
-    <a href="/" class="btn btn-ghost flex items-center gap-1.5 px-1 normal-case sm:gap-3 sm:px-3">
-      <!-- LOGO INLINE SVG -->
-      <Logo height="1.6rem" class="sm:!h-[3.5rem]" />
-      <span class="font-illustration text-sm leading-none sm:text-3xl">Jeremie Alcaraz</span>
-    </a>
-  </div>
+<nav class="site-nav" aria-label="Navigation principale">
+  <a href="/" class="site-nav__name">
+    <Logo />
+    <span class="font-illustration">Jeremie Alcaraz</span>
+  </a>
 
-  <!-- PARTIE CENTRALE DE LA NAVBAR (navigation principale) -->
-  <div class="navbar-center hidden overflow-visible lg:flex">
-    <!-- LISTE DE NAVIGATION HORIZONTALE -->
-    <ul class="menu menu-horizontal overflow-visible px-1 text-base">
+  <div class="site-nav__bar">
+    <ul>
       {
-        /* BOUCLE JAVASCRIPT pour générer les liens de navigation */
-        links.map((link: NavLink) => {
-          // Si le lien a des enfants, créer un dropdown
-          if (link.children && link.children.length > 0) {
-            return (
-              <li>
-                <details class="dropdown">
-                  <summary class="hover:bg-primary hover:text-primary-content rounded-lg">
-                    {link.label}
-                  </summary>
-                  <ul class="menu dropdown-content bg-base-100 rounded-box z-[1] w-52 p-2 shadow">
-                    {link.children.map((child: NavLink) => (
-                      <li>
-                        <a
-                          href={child.href} aria-current={current(child.href)}
-                          class="nav-link-with-tooltip"
-                          data-tooltip={child.tooltip}
-                          data-tooltip-position="right"
-                        >
-                          {child.label}
-                          {child.tooltip && (
-                            <span class="tooltip-bubble" data-position="right">
-                              {child.tooltip}
-                            </span>
-                          )}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              </li>
-            )
-          }
-          // Sinon, créer un lien simple
-          return (
-            <li class="overflow-visible">
-              <a
-                href={link.href} aria-current={current(link.href)}
-                class="nav-link-with-tooltip nav-link-top relative transition-all"
-                data-tooltip={link.tooltip}
-                data-tooltip-position="bottom"
-              >
-                {link.label}
-                {link.disabled && (
-                  <span
-                    class="pointer-events-none absolute -bottom-1 left-2 rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none tracking-wide"
-                    style="background: color-mix(in oklch, var(--color-primary) 12%, transparent); color: var(--color-primary); opacity: 0.85;"
-                  >
-                    bientôt
-                  </span>
-                )}
-                {link.tooltip && (
-                  <span class="tooltip-bubble" data-position="bottom">
-                    {link.tooltip}
-                  </span>
-                )}
-              </a>
-            </li>
-          )
-        })
+        links.map(link => (
+          <li>
+            <a href={link.href} class="site-nav__item" aria-current={current(link.href)}>
+              {link.icon && <Icon name={link.icon} size="1.375rem" class="site-nav__icon" />}
+              {link.label}
+              {link.disabled && <small>bientôt</small>}
+              {link.tooltip && <span class="site-nav__tooltip">{link.tooltip}</span>}
+            </a>
+          </li>
+        ))
       }
     </ul>
-  </div>
 
-  <!-- PARTIE DROITE DE LA NAVBAR (bouton thème + menu mobile) -->
-  <div class="navbar-end gap-2">
-    <!-- AUTH NAV -->
-    <AuthNavControls client:only="react" />
-
-    <!-- SOFT INBOX -->
-    {showHeaderInbox && <HeaderInbox client:only="react" />}
-
-    <!-- BOUTON RECHERCHE -->
-    <SearchModal client:load />
-
-    <!-- CONTRÔLE THÈME : toggle cycle simple -->
-    <button
-      id="theme-toggle"
-      class="btn btn-ghost btn-circle"
-      title="Changer le thème (Cmd+Shift+L)"
-    >
-      <Icon name="sun" id="sun-icon" size={20} class="inline-block" />
-      <Icon name="moon" id="moon-icon" size={20} class="inline-block hidden" />
-    </button>
-
-    <!-- MENU MOBILE (hamburger menu) -->
-    <!-- dropdown-end = alignement à droite, lg:hidden = caché sur grands écrans -->
-    <div class="dropdown dropdown-end lg:hidden">
-      <!-- BOUTON HAMBURGER (3 lignes) -->
-      <!-- tabindex="0" = rend l'élément focusable au clavier -->
-      <label tabindex="0" class="btn btn-ghost btn-circle">
-        <!-- ICÔNE HAMBURGER (3 lignes horizontales) -->
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <!-- Path SVG pour dessiner les 3 lignes du menu hamburger -->
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h8m-8 6h16"></path>
-        </svg>
-      </label>
-
-      <!-- CONTENU DU DROPDOWN (menu déroulant mobile) -->
-      <!-- menu-sm = petite taille, dropdown-content = contenu du dropdown -->
-      <!-- mt-3 = marge top, z-[1] = z-index pour être au-dessus, p-2 = padding -->
-      <!-- shadow = ombre, bg-base-100 = couleur de fond, rounded-box = coins arrondis -->
-      <ul
-        tabindex="0"
-        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
-      >
-        <AuthNavControls variant="mobile-menu" client:only="react" />
-        {
-          /* MÊME BOUCLE que pour le menu desktop mais adapté pour mobile */
-          links.map((link: NavLink) => {
-            // Si le lien a des enfants, créer un sous-menu
-            if (link.children && link.children.length > 0) {
-              return (
-                <li>
-                  <details>
-                    <summary>{link.label}</summary>
-                    <ul>
-                      {link.children.map((child: NavLink) => (
-                        <li>
-                          <a
-                            href={child.href} aria-current={current(child.href)}
-                            class="nav-link-with-tooltip"
-                            data-tooltip={child.tooltip}
-                            data-tooltip-position="right"
-                          >
-                            {child.label}
-                            {child.tooltip && (
-                              <span class="tooltip-bubble" data-position="right">
-                                {child.tooltip}
-                              </span>
-                            )}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </li>
-              )
-            }
-            // Sinon, créer un lien simple
-            return (
-              <li>
-                <a
-                  href={link.href} aria-current={current(link.href)}
-                  class="nav-link-with-tooltip font-medium"
-                  data-tooltip={link.tooltip}
-                  data-tooltip-position="right"
-                >
-                  {link.icon && <Icon name={link.icon} size={20} class="opacity-75" />}
-                  {link.label}
-                  {link.tooltip && (
-                    <span class="tooltip-bubble" data-position="right">
-                      {link.tooltip}
-                    </span>
-                  )}
-                </a>
-              </li>
-            )
-          })
-        }
-      </ul>
-    </div>
+    <AccountMenu client:only="react" showInbox={import.meta.env.DEV}>
+      {/* Même place que le bouton du compte, le temps que React le charge */}
+      <span slot="fallback" class="site-nav__item site-nav__account" aria-hidden="true">
+        <span class="site-nav__avatar"><User size="1.375rem" /></span>
+        <span class="site-nav__account-label">Compte</span>
+      </span>
+    </AccountMenu>
   </div>
 </nav>
 
-<!-- ==========================================
-     SECTION SCRIPT JAVASCRIPT CLIENT
-     ========================================== -->
 <script>
   import '@site/providers/ThemeProvider'
   import '@site/config/shortcuts'
 </script>
-
-<script>
-  // Fermer les dropdowns quand on clique à l'extérieur
-  document.addEventListener('click', event => {
-    const dropdowns = document.querySelectorAll('.navbar details.dropdown')
-
-    dropdowns.forEach(dropdown => {
-      // Si le clic est en dehors du dropdown, le fermer
-      if (!dropdown.contains(event.target as Node)) {
-        dropdown.removeAttribute('open')
-      }
-    })
-  })
-
-  // Fermer les dropdowns quand on appuie sur ESC
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      const dropdowns = document.querySelectorAll('.navbar details.dropdown[open]')
-      dropdowns.forEach(dropdown => {
-        dropdown.removeAttribute('open')
-      })
-    }
-  })
-</script>
-
-<style>
-  .navbar {
-    padding-inline: max(8px, calc(50vw - 588px));
-    color: var(--page-ink);
-    font-family: 'Nunito Variable', var(--font-family-sans);
-  }
-
-  /* Ordinateur : menu à gauche, juste après le nom */
-  @media (min-width: 1024px) {
-    .navbar-start,
-    .navbar-end {
-      flex: none;
-      width: auto;
-    }
-
-    .navbar-center {
-      flex: 1;
-    }
-
-    .navbar-center .menu {
-      flex-wrap: nowrap;
-      gap: 1.875rem;
-      padding-inline: 1.5rem;
-      font-size: 1rem;
-    }
-  }
-
-  @media (min-width: 1024px) and (max-width: 1199px) {
-    .navbar-start .font-illustration {
-      font-size: 1.25rem;
-    }
-
-    .navbar-center .menu {
-      gap: 1.125rem;
-      padding-inline: 0.5rem;
-    }
-  }
-
-  .nav-link-top {
-    padding: 0.5rem 0;
-    border-bottom: 3px solid transparent;
-    border-radius: 0;
-    background: none !important;
-    color: var(--page-ink);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .nav-link-top:hover {
-    border-color: var(--page-line);
-  }
-
-  .nav-link-top .tooltip-bubble {
-    white-space: normal;
-  }
-
-  .nav-link-with-tooltip {
-    position: relative;
-    display: flex !important;
-    align-items: center !important;
-    gap: 0.5rem !important;
-  }
-
-  /* Page en cours : trait rose sur ordinateur, fond pâle dans le menu du téléphone */
-  .nav-link-top[aria-current='page'] {
-    border-color: var(--page-rose);
-  }
-
-  .dropdown-content .nav-link-with-tooltip[aria-current='page'] {
-    background: var(--page-pale);
-    color: var(--page-ink);
-    font-weight: 800;
-  }
-
-  /* Neutralise l'espace de ligne du wrapper <span> de l'Icon */
-  .nav-link-with-tooltip > span[role='presentation'],
-  .nav-link-with-tooltip > span[role='img'] {
-    display: flex !important;
-    align-items: center;
-    line-height: 0;
-    flex-shrink: 0;
-  }
-
-  .tooltip-bubble {
-    visibility: hidden;
-    opacity: 0;
-    z-index: 50;
-
-    width: max-content;
-    max-width: 200px;
-    padding: 8px 16px;
-
-    background: #333;
-    color: #e086d3;
-
-    position: absolute;
-    border-radius: 8px;
-    font-size: 14px;
-    line-height: 1.4;
-
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    pointer-events: none;
-  }
-
-  /* Position bottom (default) */
-  .tooltip-bubble[data-position='bottom'] {
-    top: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%) translateY(-4px);
-  }
-
-  .tooltip-bubble[data-position='bottom']::after {
-    content: '';
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 0 6px 6px 6px;
-    border-color: transparent transparent #333 transparent;
-  }
-
-  /* Position right */
-  .tooltip-bubble[data-position='right'] {
-    top: 50%;
-    left: calc(100% + 8px);
-    transform: translateY(-50%) translateX(-4px);
-  }
-
-  .tooltip-bubble[data-position='right']::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    transform: translateY(-50%);
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 6px 6px 6px 0;
-    border-color: transparent #333 transparent transparent;
-  }
-
-  /* Show on hover */
-  .nav-link-with-tooltip:hover .tooltip-bubble {
-    visibility: visible;
-    opacity: 1;
-  }
-
-  .nav-link-with-tooltip:hover .tooltip-bubble[data-position='bottom'] {
-    transform: translateX(-50%) translateY(0);
-    animation: float-bottom 1s ease-in-out infinite alternate;
-  }
-
-  .nav-link-with-tooltip:hover .tooltip-bubble[data-position='right'] {
-    transform: translateY(-50%) translateX(0);
-    animation: float-right 1s ease-in-out infinite alternate;
-  }
-
-  @keyframes float-bottom {
-    0% {
-      transform: translateX(-50%) translateY(0);
-    }
-    100% {
-      transform: translateX(-50%) translateY(4px);
-    }
-  }
-
-  @keyframes float-right {
-    0% {
-      transform: translateY(-50%) translateX(0);
-    }
-    100% {
-      transform: translateY(-50%) translateX(4px);
-    }
-  }
-</style>

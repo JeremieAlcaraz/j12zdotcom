@@ -9,7 +9,7 @@ const showTools = import.meta.env.DEV && !isEmbeddedPreview
 
 {
   showTools && (
-    <dev-responsive-tools class="fixed bottom-2 right-2 z-[1000] print:hidden">
+    <dev-responsive-tools class="fixed bottom-[calc(0.5rem+var(--site-tabs-space,0px))] right-2 z-[1000] print:hidden">
       <details data-dev-tools-menu class="group relative">
         <summary
           class="border-base-300 bg-base-100 text-base-content hover:border-primary hover:text-primary focus-visible:outline-primary flex cursor-pointer list-none items-center justify-center rounded-lg border font-mono text-[8px] font-black tracking-tight opacity-60 shadow-sm transition hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden"

@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   inboxHeaderStyle,
   inboxIconBubbleStyle,
-  inboxPopoverStyle,
   inboxReadItemStyle,
   inboxUnreadItemStyle,
 } from './styles'
@@ -58,8 +57,7 @@ export default function InboxPopover({
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 340, damping: 25 }}
           id={id}
-          className="text-base-content fixed right-2 top-20 z-50 flex max-h-[min(32rem,calc(100vh-6rem))] w-[min(24rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-[1.5rem] border sm:absolute sm:right-0 sm:top-full sm:mt-3"
-          style={inboxPopoverStyle}
+          className="site-nav__panel text-base-content flex max-h-[min(32rem,calc(100dvh-8.5rem))] flex-col overflow-hidden"
           role="dialog"
           aria-labelledby={`${id}-title`}
         >

@@ -1,16 +1,21 @@
 /**
- * SearchModal — bouton icône navbar + modale de recherche
+ * SearchModal — modale de recherche
  *
- * Bouton loupe dans la navbar → ouvre une modale avec le champ de recherche
- * et les résultats Orama. Fermeture : ESC, clic backdrop, ou bouton ✕.
+ * S'ouvre avec ⌘K ou par `ref.open()` (panneau du compte) : champ de recherche
+ * et résultats Orama. Fermeture : ESC, clic backdrop, ou bouton ✕.
  */
 
-import { useRef, useEffect, useCallback } from 'react'
+import { useRef, useEffect, useCallback, useImperativeHandle } from 'react'
+import type { Ref } from 'react'
 import { SoftBadge } from '../../../shared/ui/rich-content'
 import { useOramaSearch } from '../lib/useOramaSearch'
 import { KIND_LABEL, KIND_BADGE, KIND_ORDER, formatEventSearchDate, isPastEventResult } from './SearchIsland'
 
-export default function SearchModal() {
+export interface SearchModalHandle {
+  open: () => void
+}
+
+export default function SearchModal({ ref }: { ref?: Ref<SearchModalHandle> }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const addedNativeCursorRef = useRef(false)
@@ -32,6 +37,8 @@ export default function SearchModal() {
     // Focus l'input après l'animation d'ouverture
     setTimeout(() => inputRef.current?.focus(), 50)
   }, [])
+
+  useImperativeHandle(ref, () => ({ open }), [open])
 
   const close = useCallback(() => {
     dialogRef.current?.close()
@@ -75,19 +82,6 @@ export default function SearchModal() {
 
   return (
     <>
-      {/* Bouton navbar */}
-      <button
-        onClick={open}
-        className="btn btn-ghost btn-circle"
-        aria-label="Recherche (⌘K)"
-        title="Recherche (⌘K)"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-        </svg>
-      </button>
-
-      {/* Modale */}
       <dialog
         ref={dialogRef}
         onClick={handleBackdropClick}
