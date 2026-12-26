@@ -5,6 +5,7 @@ import BaseLayout from '@/layouts/Base.astro'
 import AppShell from '@features/shop/ui/AppShell.astro'
 import ShopProductSheet from '@features/shop/ui/ShopProductSheet.astro'
 import CoachingNotionPage from '@features/shop/ui/CoachingNotionPage.astro'
+import CommunicationIaPage from '@features/shop/ui/CommunicationIaPage.astro'
 import FormationNotionPage from '@features/shop/ui/FormationNotionPage.astro'
 import IntegrationNotionPage from '@features/shop/ui/IntegrationNotionPage.astro'
 import ShopExperience from '@features/shop/islands/ShopExperience'
@@ -44,6 +45,8 @@ const offerSchema = JSON.stringify(buildShopOfferSchema(current)).replace(/</g, 
         <CoachingNotionPage product={current} products={products} />
       ) : current.slug === 'formation-notion' ? (
         <FormationNotionPage product={current} products={products} />
+      ) : current.slug === 'formation-communication-ia' ? (
+        <CommunicationIaPage product={current} />
       ) : (
         <ShopExperience client:load product={current} />
       )}

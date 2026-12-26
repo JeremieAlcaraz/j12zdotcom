@@ -3,7 +3,6 @@ import type { ShopProduct } from '@features/shop/model/types'
 import { coachingNumeriqueConfig } from './pages/coaching-numerique.page'
 import { formationAutomationDouceConfig } from './pages/formation-automatisation-douce.page'
 import { formationClarteNumeriqueConfig } from './pages/formation-clarte-numerique.page'
-import { formationCommunicationIaConfig } from './pages/formation-communication-ia.page'
 import { ticketVioletConfig } from './pages/ticket-violet.page'
 
 const ctaSchema = z.object({
@@ -287,7 +286,6 @@ export type ProductPageCta = z.output<typeof ctaSchema>
 const pageConfigRegistry: Record<string, ParsedProductPageConfig> = {
   'formation-automatisation-douce': productPageConfigSchema.parse(formationAutomationDouceConfig),
   'formation-clarte-numerique': productPageConfigSchema.parse(formationClarteNumeriqueConfig),
-  'formation-communication-ia': productPageConfigSchema.parse(formationCommunicationIaConfig),
   'coaching-numerique': productPageConfigSchema.parse(coachingNumeriqueConfig),
   'ticket-violet': productPageConfigSchema.parse(ticketVioletConfig),
 }

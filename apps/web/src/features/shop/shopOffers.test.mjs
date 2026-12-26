@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import matter from 'gray-matter'
 import { OFFER_TYPES, PRICE_TYPES } from '../../content/model.ts'
 import { getProductPageConfig } from './content/productPageConfig.ts'
+import { buildCommunicationQuestions, COMMUNICATION_DELIVERABLES, COMMUNICATION_STEPS, COMMUNICATION_TEAM } from './content/communicationIa.ts'
 import { CLIENT_REVIEWS } from './content/clientReviews.ts'
 import { FREE_TICKET } from './content/freeTicket.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
@@ -13,6 +14,8 @@ import { buildFormationQuestions, FORMATION_PARTS, FORMATION_STEPS } from './con
 import { INTEGRATION_STEPS } from './content/integrationNotion.ts'
 import {
   COACHING_IMAGES,
+  COMMUNICATION_HERO_IMAGE,
+  COMMUNICATION_IMAGES,
   FORMATION_IMAGES,
   LANDING_AI_IMAGES,
   LANDING_BEFORE_AFTER_IMAGE,
@@ -114,14 +117,14 @@ describe('shop landing', () => {
   })
 
   it('has a file and an alternative text for every image slot', () => {
-    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), ...Object.values(LANDING_TOPIC_IMAGES), LANDING_CALL_IMAGE, LANDING_BEFORE_AFTER_IMAGE]) {
+    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), ...Object.values(LANDING_TOPIC_IMAGES), LANDING_CALL_IMAGE, LANDING_BEFORE_AFTER_IMAGE, COMMUNICATION_HERO_IMAGE]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).not.toBe('')
     }
   })
 
-  it('has a decorative file for each entry card, AI level, integration step, coaching and formation drawing', () => {
-    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES), ...Object.values(COACHING_IMAGES), ...Object.values(FORMATION_IMAGES)]) {
+  it('has a decorative file for each entry card, AI level, integration step, coaching, formation and communication drawing', () => {
+    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES), ...Object.values(COACHING_IMAGES), ...Object.values(FORMATION_IMAGES), ...Object.values(COMMUNICATION_IMAGES)]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).toBe('')
     }
@@ -168,11 +171,12 @@ describe('accompagnement pages', () => {
   })
 })
 
-describe('integration, coaching and formation offers', () => {
+describe('offers with their own page', () => {
   it.each([
     ['integration-notion', '<IntegrationNotionPage product={current} />'],
     ['coaching-notion', '<CoachingNotionPage product={current} products={products} />'],
     ['formation-notion', '<FormationNotionPage product={current} products={products} />'],
+    ['formation-communication-ia', '<CommunicationIaPage product={current} />'],
   ])('%s is published with its own page and a cover', (slug, page) => {
     const data = readOffer(slug)
     expect(data.editorialStatus).toBe('published')
@@ -203,20 +207,20 @@ describe('integration, coaching and formation offers', () => {
     expect(page).not.toMatch(/checkout|stripe/i)
   })
 
-  it('embeds the booking calendar and the structured questions on both sales pages', () => {
+  it('embeds the booking calendar and the structured questions on the sales pages', () => {
     const ui = (name) => readFileSync(join(webRoot, `src/features/shop/ui/${name}.astro`), 'utf8')
-    for (const name of ['CoachingNotionPage', 'FormationNotionPage']) {
+    for (const name of ['CoachingNotionPage', 'FormationNotionPage', 'CommunicationIaPage']) {
       expect(ui(name)).toContain('<OfferCall')
       expect(ui(name)).toContain('<OfferQuestions')
     }
-    expect(ui('OfferCall')).toContain('calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)}')
+    expect(ui('OfferCall')).toContain('calLink={new URL(bookingUrl).pathname.slice(1)}')
     expect(ui('OfferQuestions')).toContain('buildFaqPageSchema(questions)')
     expect(ui('IntegrationNotionPage')).toContain('buildFaqPageSchema(INTEGRATION_QUESTIONS)')
   })
 
   it('keeps the entrance animation of the sales pages, except with reduced motion', () => {
     const ui = (file) => readFileSync(join(webRoot, 'src/features/shop/ui', file), 'utf8')
-    for (const name of ['CoachingNotionPage', 'FormationNotionPage', 'IntegrationNotionPage']) {
+    for (const name of ['CoachingNotionPage', 'FormationNotionPage', 'IntegrationNotionPage', 'CommunicationIaPage']) {
       expect(ui(`${name}.astro`)).toMatch(/<div class="[^"]*\boffer-reveal\b/)
     }
     expect(ui('offer-reveal.css')).toMatch(/prefers-reduced-motion: no-preference\) \{\s+\.offer-reveal > \* \{\s+animation: offer-reveal 460ms/)
@@ -231,6 +235,18 @@ describe('integration, coaching and formation offers', () => {
       'Oui, c’est possible. Je travaille avec des organismes partenaires certifiés Qualiopi, qui portent la formation et le dossier. La prise en charge dépend de ta situation : on la vérifie ensemble pendant l’appel découverte, avant de commencer.',
     )
     expect(JSON.stringify(questions)).not.toMatch(/CPF/)
+  })
+
+  it('presents the AI training with its own calendar, its duo and a careful financing answer', () => {
+    expect(readOffer('formation-communication-ia').ctaUrl).toBe('https://cal.com/jeremiealcaraz/rdv-decouverte-communication-ia')
+    expect(readFileSync(join(webRoot, 'src/features/shop/ui/CommunicationIaPage.astro'), 'utf8')).toContain('bookingUrl={product.ctaUrl}')
+    expect(COMMUNICATION_STEPS.map((step) => step.title)).toEqual(['Cadrer', 'Sécuriser', 'Construire', 'Transmettre'])
+    expect(COMMUNICATION_DELIVERABLES).toHaveLength(6)
+    for (const { photo } of COMMUNICATION_TEAM) expect(existsSync(join(webRoot, 'public', photo.src))).toBe(true)
+    const questions = buildCommunicationQuestions('À partir de 3 000 €')
+    expect(questions[3].answer).toStartWith('À partir de 3 000 € pour 3 mois')
+    expect(questions[4].answer).toContain('organismes partenaires certifiés Qualiopi, qui portent la formation et le dossier')
+    expect(JSON.stringify(questions)).not.toMatch(/CPF|OPCO/)
   })
 
   it('keeps the coaching prices and conditions', () => {
