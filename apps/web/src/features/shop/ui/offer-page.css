@@ -1,4 +1,4 @@
-/* Pages de vente illustrées (/shop/coaching-notion, /shop/formation-notion). Complète soft-page.css, mêmes tokens. */
+/* Pages de vente illustrées (coaching-notion, formation-notion, formation-communication-ia). Complète soft-page.css, mêmes tokens. */
 
 :where(.offer) img {
   display: block;
@@ -142,6 +142,75 @@
   line-height: 1.1;
 }
 
+/* Les personnages sont coupés au bas du bloc */
+.offer-hero--cast {
+  overflow: hidden;
+}
+
+.offer-hero--cast > .soft-wrap {
+  padding-top: 40px;
+}
+
+.offer-hero--cast img {
+  max-width: 500px;
+  margin-left: auto;
+}
+
+.offer .offer-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.offer-facts li {
+  padding: 6px 18px;
+  border-radius: 99px;
+  background: var(--page-paper);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.offer-moods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.offer-moods > div {
+  padding: 32px 40px 36px;
+  border-radius: var(--radius);
+}
+
+.offer-moods img {
+  max-width: 440px;
+  margin: 0 auto 24px;
+}
+
+.offer .offer-moods ul {
+  margin-top: 18px;
+}
+
+.offer-moods li {
+  padding-block: 12px;
+  border-top: 2px solid color-mix(in srgb, var(--page-ink) 16%, transparent);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.offer-band {
+  padding-block: 72px;
+}
+
+/* De nuit, des fonds plus clairs gardent visibles les traits foncés des dessins */
+[data-theme='night'] .offer-drawn > [data-tone='pale'] {
+  background: var(--page-rose);
+}
+
+[data-theme='night'] .offer-drawn > [data-tone='lilac'] {
+  background: var(--page-violet);
+}
+
 @media (max-width: 900px) {
   .offer {
     --h1: 42px;
@@ -199,5 +268,22 @@
 
   .offer-next .soft-link {
     justify-self: start;
+  }
+
+  .offer-hero--cast > .soft-wrap {
+    padding-top: 28px;
+  }
+
+  .offer-moods {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .offer-moods > div {
+    padding: 24px 22px 26px;
+  }
+
+  .offer-band {
+    padding-block: 52px;
   }
 }

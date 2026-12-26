@@ -93,3 +93,28 @@ export const FORMATION_IMAGES = {
   build: formationImage('architecture'),
   soften: formationImage('douceur'),
 }
+
+/** Page Communication IA (/shop/formation-communication-ia) : l'en-tête, puis le décor (alt vide). */
+export const COMMUNICATION_HERO_IMAGE: LandingImage = {
+  src: `${folder}/ia-equipe.svg`,
+  alt: 'Une cliente, un petit robot et Jérémie autour d’une table, avec des courriers qui circulent',
+  width: 640,
+  height: 400,
+}
+
+const communicationImage = (name: string, width: number, height: number): LandingImage => ({
+  src: `${folder}/communication-${name}.svg`,
+  alt: '',
+  width,
+  height,
+})
+
+export const COMMUNICATION_IMAGES = {
+  before: communicationImage('avant', 480, 250),
+  after: communicationImage('apres', 480, 250),
+  frame: communicationImage('cadrer', 200, 140),
+  secure: communicationImage('securiser', 200, 140),
+  build: communicationImage('construire', 200, 140),
+  handOver: communicationImage('transmettre', 200, 140),
+  kit: communicationImage('mallette', 480, 420),
+}

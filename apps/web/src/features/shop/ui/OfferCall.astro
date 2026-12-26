@@ -4,9 +4,10 @@ import { DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
 import { LANDING_CALL_IMAGE } from '@features/shop/content/shopLandingImages'
 import { CalScriptBooker } from '@features/shop/ui/CalScriptBooker'
 
-type Props = { title: string; text: string }
+/** bookingUrl : agenda propre à l'offre, sinon l'appel découverte commun. promise vide : pas de ligne. */
+type Props = { title: string; text: string; promise?: string; bookingUrl?: string }
 
-const { title, text } = Astro.props
+const { title, text, promise = 'Sans engagement', bookingUrl = DISCOVERY_CALL_URL } = Astro.props
 ---
 
 <section id="agenda" class="soft-wrap soft-section" aria-labelledby="agenda-titre">
@@ -14,14 +15,14 @@ const { title, text } = Astro.props
     <div>
       <h2 id="agenda-titre">{title}</h2>
       <p class="soft-lead">{text}</p>
-      <p class="offer-call__promise">Sans engagement</p>
+      {promise && <p class="offer-call__promise">{promise}</p>}
     </div>
     <img {...LANDING_CALL_IMAGE} loading="lazy" />
     <div class="offer-call__agenda">
       <div>
-        <CalScriptBooker client:visible={{ rootMargin: '600px' }} calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)} />
+        <CalScriptBooker client:visible={{ rootMargin: '600px' }} calLink={new URL(bookingUrl).pathname.slice(1)} />
       </div>
-      <a class="soft-link" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Ouvrir l’agenda dans un nouvel onglet</a>
+      <a class="soft-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">Ouvrir l’agenda dans un nouvel onglet</a>
     </div>
   </div>
 </section>

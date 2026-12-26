@@ -9,7 +9,7 @@ Ce guide explique comment donner à un produit du shop sa propre page de vente d
 Quand un produit mérite une vraie sales page (formations, coachings, tickets, offres premium).
 Les produits sans config tombent automatiquement sur la vue produit standard — aucune action requise de leur côté.
 
-Exceptions : `integration-notion` (`ui/IntegrationNotionPage.astro`, textes dans `content/integrationNotion.ts`), `coaching-notion` (`ui/CoachingNotionPage.astro`, textes dans `content/coachingNotion.ts`) et `formation-notion` (`ui/FormationNotionPage.astro`, textes dans `content/formationNotion.ts`) ont leur propre page Astro, branchée dans `src/pages/shop/[slug].astro`.
+Exceptions : `integration-notion` (`ui/IntegrationNotionPage.astro`, textes dans `content/integrationNotion.ts`), `coaching-notion` (`ui/CoachingNotionPage.astro`, textes dans `content/coachingNotion.ts`), `formation-notion` (`ui/FormationNotionPage.astro`, textes dans `content/formationNotion.ts`) et `formation-communication-ia` (`ui/CommunicationIaPage.astro`, textes dans `content/communicationIa.ts`) ont leur propre page Astro, branchée dans `src/pages/shop/[slug].astro`.
 
 ---
 
@@ -133,7 +133,7 @@ Sections avec fond teinté automatique (bleed band) : `bulletList` avec id `for_
 
 ## Pattern service co-brandé / formation-action
 
-Référence : `formation-communication-ia`.
+`formation-communication-ia` a depuis sa propre page Astro ; les sections décrites ici restent disponibles.
 
 Utiliser ce pattern quand la page décrit un service vivant, co-animé ou sur projet, plutôt qu’un produit standard. L’objectif est de rester **déclaratif** sans créer de route Astro dédiée.
 
@@ -288,7 +288,6 @@ Le schéma impose un chemin de réservation valide dès qu’un CTA `booking` ex
 
 - **Formation** : `pages/formation-automatisation-douce.page.ts`
 - **Coaching** : `pages/coaching-numerique.page.ts`
-- **Formation-action co-brandée** : `pages/formation-communication-ia.page.ts`
 
 ---
 

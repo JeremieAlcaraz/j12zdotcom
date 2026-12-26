@@ -14,6 +14,7 @@ import { LANDING_DOOR_IMAGES, LANDING_TILE_IMAGES } from '@features/shop/content
 import { formatOfferPrice } from '@features/shop/model/price'
 import type { ShopProduct } from '@features/shop/model/types'
 import OfferCall from '@features/shop/ui/OfferCall.astro'
+import OfferMoods from '@features/shop/ui/OfferMoods.astro'
 import OfferNext from '@features/shop/ui/OfferNext.astro'
 import OfferQuestions from '@features/shop/ui/OfferQuestions.astro'
 
@@ -25,13 +26,13 @@ const testimonials = getLandingTestimonials()
 ---
 
 <div class="soft offer offer-reveal formation">
-  <header class="offer-hero" data-tone="blue">
+  <header class="offer-hero offer-hero--cast" data-tone="blue">
     <div class="soft-wrap">
       <div>
         <a class="soft-link" href="/accompagnement/notion">Retour à l’accompagnement Notion</a>
         <h1>Apprends Notion sur ton propre espace</h1>
         <p class="soft-lead">Pas sur un exemple. On construit ensemble un espace simple, qui allège ta tête au lieu de la remplir.</p>
-        <ul class="formation-facts">
+        <ul class="offer-facts">
           <li>7&nbsp;h de formation</li>
           <li>{product.price}</li>
           <li>Financement possible</li>
@@ -44,17 +45,7 @@ const testimonials = getLandingTestimonials()
     </div>
   </header>
 
-  <section class="soft-wrap soft-section formation-moods" aria-label="Avant et après la formation">
-    {FORMATION_MOODS.map(({ tone, image, title, lines }) => (
-      <div data-tone={tone}>
-        <img {...image} loading="lazy" />
-        <h2>{title}</h2>
-        <ul>
-          {lines.map((line) => <li>{line}</li>)}
-        </ul>
-      </div>
-    ))}
-  </section>
+  <OfferMoods label="Avant et après la formation" moods={FORMATION_MOODS} />
 
   <section class="soft-wrap soft-section" aria-labelledby="programme-titre">
     <h2 id="programme-titre">Ce qu’on construit ensemble</h2>
@@ -86,7 +77,7 @@ const testimonials = getLandingTestimonials()
   </section>
 
   {testimonials.length > 0 && (
-    <section class="soft-section formation-reviews" data-tone="pale" aria-labelledby="avis-titre">
+    <section class="soft-section offer-band" data-tone="pale" aria-labelledby="avis-titre">
       <div class="soft-wrap">
         <h2 id="avis-titre">Ils ont appris avec moi</h2>
         <div class="soft-three soft-quotes">

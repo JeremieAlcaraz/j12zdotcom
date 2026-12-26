@@ -515,14 +515,6 @@ const editorialStyles = `
   line-height: 1.08;
 }
 
-.formation-editorial-page--formation-communication-ia-v1 .formation-editorial-hero h1 {
-  max-width: 40rem;
-  margin-right: auto;
-  margin-left: auto;
-  font-size: clamp(2.45rem, 5.5vw, 4.2rem);
-  line-height: 1.12;
-}
-
 .formation-editorial-hero p {
   max-width: 40rem;
   margin: 0 auto;
@@ -742,7 +734,6 @@ const editorialStyles = `
   margin-top: .25rem;
   color: var(--ds-secondary);
 }
-
 
 @keyframes formation-editorial-ornament-sway {
   0%, 100% { transform: rotate(-1.2deg); }
@@ -1135,17 +1126,10 @@ const editorialStyles = `
 
 @media (max-width: 767px) {
   .formation-editorial-hero { padding-top: 2.25rem; }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-hero h1 { font-size: clamp(2.1rem, 9vw, 2.85rem); }
   .formation-editorial-actions { align-items: stretch; }
   .formation-editorial-cta { width: 100%; }
   .formation-editorial-band, .formation-editorial-testimonial, .formation-editorial-faq { padding: 4.5rem 0; }
   .formation-editorial-final { padding: 6rem 0; }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar { gap: 1.5rem; }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar h2 { font-size: clamp(1.85rem, 8vw, 2.35rem); }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calendar p { line-height: 1.65; }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-calbox { border-radius: 1.5rem; }
-  .formation-editorial-page--formation-communication-ia-v1 .cal-script-booker { --cal-booker-height: var(--cal-booker-mobile-height); }
-  .formation-editorial-page--formation-communication-ia-v1 .formation-editorial-final { padding-top: 5rem; }
   .formation-editorial-pricing__amount { font-size: clamp(2.25rem, 11vw, 3rem); }
 }
 }

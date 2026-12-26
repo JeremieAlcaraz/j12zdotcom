@@ -2,9 +2,9 @@
 /** Questions d'une page de vente, avec leurs données structurées. */
 import { buildFaqPageSchema } from '@site/seo/structuredData'
 
-type Props = { questions: { question: string; answer: string }[] }
+type Props = { title?: string; questions: { question: string; answer: string }[] }
 
-const { questions } = Astro.props
+const { title = 'Tes questions, mes réponses', questions } = Astro.props
 /** La ponctuation reste collée au mot précédent en fin de ligne. */
 const glue = (value: string) => value.replace(/ (?=[?!:;»€])/g, '\u00a0').replace(/« /g, '«\u00a0')
 const schema = JSON.stringify(buildFaqPageSchema(questions)).replace(/</g, '\\u003c')
@@ -12,7 +12,7 @@ const schema = JSON.stringify(buildFaqPageSchema(questions)).replace(/</g, '\\u0
 
 <section class="soft-wrap soft-section offer-questions" aria-labelledby="questions-titre">
   <script is:inline type="application/ld+json" set:html={schema} />
-  <h2 id="questions-titre">Tes questions, mes réponses</h2>
+  <h2 id="questions-titre">{title}</h2>
   <div>
     {questions.map(({ question, answer }, index) => (
       <details name="offer-question" open={index === 0}>
