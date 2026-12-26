@@ -1,9 +1,7 @@
+import { enterStyle } from '@features/shop/lib/enterStyle'
 import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
 
-type RevealStyle = (delayMs: number, fromTransform: string, durationMs?: number) => React.CSSProperties
-
 export type ProductConceptSectionProps = {
-  revealStyle: RevealStyle
   videoUrl: string
   videoPoster: string
   eyebrow?: string
@@ -12,7 +10,6 @@ export type ProductConceptSectionProps = {
 }
 
 export const ProductConceptSection = ({
-  revealStyle,
   videoUrl,
   videoPoster,
   eyebrow = 'Le concept',
@@ -26,7 +23,7 @@ export const ProductConceptSection = ({
     <section
       className="relative z-10 rounded-t-[4rem] py-24"
       style={{
-        ...revealStyle(280, 'translate3d(0, 26px, 0) scale(0.995)', 460),
+        ...enterStyle(280, 'translate3d(0, 26px, 0) scale(0.995)', 460),
         backgroundColor: 'var(--shop-surface-1)',
         boxShadow: '0 -20px 40px rgba(0,0,0,0.02)',
       }}

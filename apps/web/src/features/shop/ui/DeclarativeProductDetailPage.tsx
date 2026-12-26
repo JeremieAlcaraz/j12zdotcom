@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import type { ShopProduct } from '@features/shop/model/types'
+import { enterStyle } from '@features/shop/lib/enterStyle'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { TestimonialsSection } from '@features/shop/ui/sections/TestimonialsSection'
 import { CalScriptBooker } from './CalScriptBooker'
@@ -312,24 +313,10 @@ const CtaButton = ({
   )
 }
 
-const RevealWrapper = ({ children, delay = 0 }: { children: ReactNode; delay?: number }) => {
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 60 + delay)
-    return () => clearTimeout(t)
-  }, [delay])
-  return (
-    <div
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translate3d(0,0,0) scale(1)' : 'translate3d(0, 16px, 0) scale(0.98)',
-        transition: `opacity 460ms cubic-bezier(0.22,1,0.36,1) ${delay}ms, transform 460ms cubic-bezier(0.22,1,0.36,1) ${delay}ms`,
-      }}
-    >
-      {children}
-    </div>
-  )
-}
+// Chaque bloc part 60 ms + 2 × delay après l'affichage de la page.
+const RevealWrapper = ({ children, delay = 0 }: { children: ReactNode; delay?: number }) => (
+  <div style={enterStyle(60 + 2 * delay, 'translate3d(0, 16px, 0) scale(0.98)', 460)}>{children}</div>
+)
 
 const SectionHeading = ({ title, centered = false }: { title: string; centered?: boolean }) => (
   <h2

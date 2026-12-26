@@ -70,3 +70,18 @@
     display: none;
   }
 }
+
+/* ── Entrée du haut d'une fiche événement ───────────────────────────────── */
+/* En CSS : le texte et l'image s'affichent sans attendre le JavaScript.     */
+@keyframes event-enter-text {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes event-enter-image {
+  from { opacity: 0; transform: scale(0.95); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .event-enter-text { animation: event-enter-text 600ms ease-out backwards; }
+  .event-enter-image { animation: event-enter-image 800ms ease-out 200ms backwards; }
+}

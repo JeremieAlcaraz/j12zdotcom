@@ -1,3 +1,4 @@
+import { enterStyle } from '@features/shop/lib/enterStyle'
 import { Layers, X } from 'lucide-react'
 import { ParticleButton } from '@features/shop/ui/ParticleButton'
 import { StatBar } from '@features/shop/ui/StatBar'
@@ -6,12 +7,8 @@ import { AuthRequiredAction } from '@features/auth'
 import { MediaDeck } from './MediaDeck'
 import type { ShopProduct } from '@features/shop/model/types'
 
-type RevealStyle = (delayMs: number, fromTransform: string, durationMs?: number) => React.CSSProperties
-
 export type ProductHeroSectionProps = {
   product: ShopProduct
-  entered: boolean
-  revealStyle: RevealStyle
   onBuy: () => void
   isLoading: boolean
   onBack: () => void
@@ -20,7 +17,6 @@ export type ProductHeroSectionProps = {
 
 export const ProductHeroSection = ({
   product,
-  revealStyle,
   onBuy,
   isLoading,
   onBack,
@@ -31,7 +27,7 @@ export const ProductHeroSection = ({
   const stat1 = 70 + (seed % 30)
   const stat2 = 60 + ((seed * 2) % 40)
   const stat3 = 85 + ((seed * 3) % 15)
-  const closeButtonStyle = revealStyle(120, 'translate3d(0, -10px, 0) scale(0.92)', 360)
+  const closeButtonStyle = enterStyle(120, 'translate3d(0, -10px, 0) scale(0.92)', 360)
 
   return (
     <>
@@ -62,7 +58,7 @@ export const ProductHeroSection = ({
       <section className="relative mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-between gap-12 px-6 py-20 md:flex-row">
         <div
           className="relative z-10 order-2 flex w-full flex-col items-start space-y-8 md:order-1 md:w-1/3"
-          style={revealStyle(140, 'translate3d(-28px, 0, 0) scale(0.98)')}
+          style={enterStyle(140, 'translate3d(-28px, 0, 0) scale(0.98)')}
         >
           <div>
             <div
@@ -93,14 +89,14 @@ export const ProductHeroSection = ({
 
         <div
           className="relative z-20 order-1 flex h-[450px] w-full items-center justify-center md:order-2 md:w-1/3 md:h-auto"
-          style={revealStyle(200, 'translate3d(0, 16px, 0) scale(0.94)', 460)}
+          style={enterStyle(200, 'translate3d(0, 16px, 0) scale(0.94)', 460)}
         >
           <MediaDeck product={product} setCatMessage={setCatMessage} />
         </div>
 
         <div
           className="relative z-10 order-3 flex w-full flex-col space-y-8 md:w-1/3"
-          style={revealStyle(240, 'translate3d(28px, 0, 0) scale(0.98)')}
+          style={enterStyle(240, 'translate3d(28px, 0, 0) scale(0.98)')}
         >
           <InteractiveCardFrameReact
             reveal={false}
