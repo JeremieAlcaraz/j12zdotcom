@@ -4,7 +4,7 @@ import MailCats from '@shared/ui/MailCats.astro'
 ---
 
 <BaseLayout title="Message envoyé">
-  <div slot="hero" class="soft">
+  <div slot="hero" class="soft contact-sent__page" data-tone="lilac">
     <div class="soft-wrap contact-sent">
       <div class="contact-sent__message">
         <h1>Merci pour ton message !</h1>
@@ -23,6 +23,11 @@ import MailCats from '@shared/ui/MailCats.astro'
 </BaseLayout>
 
 <style>
+  .contact-sent__page {
+    padding-bottom: 56px;
+    overflow-x: clip;
+  }
+
   .contact-sent {
     display: flex;
     flex-direction: column;
@@ -41,7 +46,7 @@ import MailCats from '@shared/ui/MailCats.astro'
 
   .contact-sent__cat {
     width: 100%;
-    max-width: 480px;
+    max-width: 600px;
     animation: fadeInUp 1s ease-out 0.3s both;
   }
 
