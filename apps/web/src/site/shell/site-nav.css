@@ -199,14 +199,6 @@ body.focus-mode .app-header-shell {
 .account-panel {
   padding: 1rem;
   font-size: 1rem;
-  animation: site-nav-panel 0.18s ease-out;
-}
-
-@keyframes site-nav-panel {
-  from {
-    opacity: 0;
-    transform: translateY(0.375rem);
-  }
 }
 
 .account-panel .soft-button {
@@ -471,7 +463,6 @@ body.focus-mode .app-header-shell {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .account-panel,
   .site-nav__item:is(:hover, :focus-visible) .site-nav__tooltip {
     animation: none;
   }

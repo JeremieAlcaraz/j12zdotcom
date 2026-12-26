@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import type { ReactNode } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { Heart, LogOut, Mail, Moon, Search, Settings, User } from 'lucide-react'
 
 import RedeemDialog from '@features/auth/ui/RedeemDialog'
@@ -10,6 +10,10 @@ import { usePublicProfileMenuTarget } from '@features/public-profile'
 import { SearchModal, type SearchModalHandle } from '@features/search'
 import { currentTheme, toggleTheme } from '@site/providers/ThemeProvider'
 import { authClient } from '@/lib/auth-client'
+import { usePanelPop } from './usePanelPop'
+
+/** Laisse le temps de passer de la photo au panneau sans qu'il se referme. */
+const HOVER_CLOSE_DELAY = 250
 
 function subscribeToTheme(onChange: () => void) {
   const observer = new MutationObserver(onChange)
@@ -43,6 +47,10 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
   const searchRef = useRef<SearchModalHandle>(null)
   const inboxRef = useRef<HeaderInboxHandle>(null)
   const [isOpen, setIsOpen] = useState(false)
+  const { panelRef, isRendered } = usePanelPop(isOpen)
+  /** Ouvert au survol : le panneau se referme quand la souris s'en va. Un clic le garde ouvert. */
+  const openedByHoverRef = useRef(false)
+  const hoverCloseTimerRef = useRef<number | undefined>(undefined)
   const [isRedeemOpen, setIsRedeemOpen] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
 
@@ -59,6 +67,31 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
     setIsOpen(false)
     buttonRef.current?.focus()
   }
+
+  const handlePointerEnter = (event: ReactPointerEvent) => {
+    if (event.pointerType !== 'mouse') return
+    window.clearTimeout(hoverCloseTimerRef.current)
+    // Les messages s'ouvrent à la même place
+    if (isOpen || document.querySelector('.site-nav__panel:not(.account-panel)')) return
+    openedByHoverRef.current = true
+    setIsOpen(true)
+  }
+
+  const handlePointerLeave = (event: ReactPointerEvent) => {
+    if (event.pointerType !== 'mouse' || !openedByHoverRef.current) return
+    window.clearTimeout(hoverCloseTimerRef.current)
+    hoverCloseTimerRef.current = window.setTimeout(() => {
+      if (openedByHoverRef.current && !panelRef.current?.contains(document.activeElement)) setIsOpen(false)
+    }, HOVER_CLOSE_DELAY)
+  }
+
+  const handleButtonClick = () => {
+    const keepsOpen = isOpen && openedByHoverRef.current
+    openedByHoverRef.current = false
+    if (!keepsOpen) setIsOpen(open => !open)
+  }
+
+  useEffect(() => () => window.clearTimeout(hoverCloseTimerRef.current), [])
 
   /** Ferme d'abord le panneau : la fenêtre ouverte rend ensuite le focus au bouton du compte. */
   const closeThen = (open: () => void) => () => {
@@ -95,6 +128,8 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
       <div
         ref={rootRef}
         style={{ display: 'contents' }}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
         onBlur={event => {
           const next = event.relatedTarget
           if (next && !event.currentTarget.contains(next)) setIsOpen(false)
@@ -107,7 +142,7 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
           aria-label={hasUnread ? `Compte, ${unreadCount} messages non lus` : 'Compte'}
           aria-expanded={isOpen}
           aria-controls={panelId}
-          onClick={() => setIsOpen(open => !open)}
+          onClick={handleButtonClick}
         >
           <span className="site-nav__avatar">
             {user ? (
@@ -120,8 +155,15 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
           <span className="site-nav__account-label">Compte</span>
         </button>
 
-        {isOpen && (
-          <div id={panelId} className="site-nav__panel account-panel" role="group" aria-label="Compte">
+        {isRendered && (
+          <div
+            ref={panelRef}
+            id={panelId}
+            className="site-nav__panel account-panel"
+            role="group"
+            aria-label="Compte"
+            inert={!isOpen}
+          >
             {user && (
               <>
                 <p className="account-panel__user">
