@@ -23,7 +23,13 @@ export function HydratedFieldset({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <fieldset ref={ref} disabled={!isReady} style={{ display: 'contents' }}>
+    <fieldset
+      ref={ref}
+      disabled={!isReady}
+      // Pas de voile gris pendant la courte attente, pour éviter un clignotement.
+      className={isReady ? undefined : '[&_:disabled]:!opacity-100'}
+      style={{ display: 'contents' }}
+    >
       {children}
     </fieldset>
   )
