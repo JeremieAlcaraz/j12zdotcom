@@ -27,7 +27,8 @@ main :is(
   .ticket-sales,
   .auth-scene__side,
   .after-checkout__hero,
-  .contact-sent__page
+  .contact-sent__page,
+  .not-found
 ) {
   margin-top: calc(var(--site-nav-space) * -1);
   border-top: var(--site-nav-space) solid transparent;

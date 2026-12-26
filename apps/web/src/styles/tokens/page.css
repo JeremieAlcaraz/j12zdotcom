@@ -25,6 +25,15 @@
   --page-draw-ink: #2b2136;
   --page-draw-table: #f6d471;
   --page-draw-heart: #ee8ba2;
+  --page-draw-paper: #ffffff;
+  --page-draw-blue: #84b8c9;
+  --page-draw-star: #ffd873;
+  --page-draw-cat: #f7c9d4;
+  --page-draw-ear: #f7b9c6;
+  --page-draw-cheek: #ee7f86;
+  --page-draw-mouth: #7a2f3a;
+  --page-draw-hat: #b58055;
+  --page-draw-wood: #8b5a3a;
 }
 
 [data-theme='night'] {

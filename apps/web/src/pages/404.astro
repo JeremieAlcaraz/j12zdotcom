@@ -1,33 +1,12 @@
 ---
-import NotFoundPage from '@site/not-found/ui/NotFoundPage';
-import CustomCursor from '@/features/blog/ui/CustomCursor';
-import '@styles/index.css';
+import BaseLayout from '@/layouts/Base.astro'
+import { NotFoundPage } from '@site/not-found'
 ---
 
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>404: Page introuvable</title>
-    <meta name="description" content="La page que vous cherchez n'existe pas." />
-
-    <script is:inline>
-      function initTheme() {
-        const THEME_STORAGE_KEY = 'theme';
-        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const initialThemeIsDark = savedTheme === 'night' || (!savedTheme && prefersDark);
-        document.documentElement.setAttribute('data-theme', initialThemeIsDark ? 'night' : 'morning');
-      }
-      initTheme();
-      document.addEventListener('astro:after-swap', initTheme);
-    </script>
-  </head>
-
-  <body>
-    <NotFoundPage client:load />
-    <CustomCursor client:only="react" />
-  </body>
-</html>
+<BaseLayout
+  title="Page introuvable"
+  description="Cette page n'existe pas ou a changé d'adresse."
+  noindex
+>
+  <NotFoundPage slot="hero" />
+</BaseLayout>
