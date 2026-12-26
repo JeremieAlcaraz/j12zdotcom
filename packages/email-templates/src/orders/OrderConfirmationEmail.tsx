@@ -3,6 +3,7 @@ import * as React from "react"
 import { BaseEmail } from "../layout/BaseEmail"
 import { renderReactEmail } from "../render"
 import type { OrderConfirmationEmailData, RenderedTransactionalEmail } from "../types"
+import { renderTicketVioletEmail } from "./TicketVioletEmail"
 
 export function orderConfirmationSubject(productName: string): string {
   return `Confirmation de commande — ${productName}`
@@ -77,6 +78,8 @@ function InfoRow({ label, value, highlight = false }: { label: string; value: st
 }
 
 export async function renderOrderConfirmationEmail(data: OrderConfirmationEmailData): Promise<RenderedTransactionalEmail> {
+  if (data.ticketVioletCredited) return renderTicketVioletEmail(data)
+
   const productName = data.productName ?? "votre commande"
   const { html, text } = await renderReactEmail(<OrderConfirmationEmail {...data} productName={productName} />)
   return { subject: orderConfirmationSubject(productName), html, text, attachments: [] }

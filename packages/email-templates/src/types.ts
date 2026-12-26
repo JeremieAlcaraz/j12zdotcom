@@ -4,6 +4,7 @@ export type RenderedTransactionalEmail = {
   subject: string
   text: string
   html: string
+  replyTo?: string
   attachments?: EmailAttachment[]
 }
 
@@ -27,6 +28,10 @@ export type OrderConfirmationEmailData = {
   productImageUrl?: string
   downloadUrl?: string
   testimonialUrl?: string
+  /** Un Ticket Violet vient d'être ajouté au compte : ce mail a son propre modèle. */
+  ticketVioletCredited?: boolean
+  paidAt?: string
+  siteUrl?: string
 }
 
 export type ContactNotificationEmailData = {
