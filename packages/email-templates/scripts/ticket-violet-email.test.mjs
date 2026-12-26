@@ -23,7 +23,6 @@ describe('mail du Ticket Violet', () => {
   test('montre la commande réelle et les liens du site, en HTML et en texte', async () => {
     const mail = await render({ ...order, ticketVioletCredited: true })
     expect(mail.subject).toBe('Ton Ticket Violet est à toi')
-    expect(mail.replyTo).toBe('you@example.com')
     for (const body of [mail.html, mail.text].map(plain)) {
       expect(body).toContain('25,00 €')
       expect(body).toContain('27 décembre 2026') // 23 h 30 UTC : déjà le lendemain à Paris
@@ -56,6 +55,5 @@ describe('mail du Ticket Violet', () => {
     expect(mail.subject).toBe('Confirmation de commande — Template Notion')
     expect(mail.html).toContain('testimonial')
     expect(mail.attachments).toEqual([])
-    expect(mail.replyTo).toBeUndefined()
   })
 })

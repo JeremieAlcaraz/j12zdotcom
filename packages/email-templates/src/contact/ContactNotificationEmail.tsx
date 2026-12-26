@@ -4,6 +4,8 @@ import { BaseEmail } from "../layout/BaseEmail"
 import { renderReactEmail } from "../render"
 import type { ContactNotificationEmailData, RenderedTransactionalEmail } from "../types"
 
+const SINGLE_ADDRESS = /^[^\s@<>"(),:;\\[\]]+@[a-z0-9.-]+\.[a-z0-9-]{2,}$/i
+
 export function ContactNotificationEmail({ firstname, lastname, email, message, submittedAt }: ContactNotificationEmailData) {
   const fullName = [firstname, lastname].filter(Boolean).join(" ").trim() || "Contact inconnu"
   const formattedDate = formatSubmittedAt(submittedAt)
@@ -37,6 +39,8 @@ export async function renderContactNotificationEmail(data: ContactNotificationEm
     subject: "Ding Ding Jeremie, c'est le cha-cteur 🌸🐈💌",
     html,
     text,
+    // Adresse saisie par un visiteur : une seule adresse simple, sinon l'adresse par défaut.
+    replyTo: SINGLE_ADDRESS.test(data.email) ? data.email : undefined,
     attachments: [],
   }
 }

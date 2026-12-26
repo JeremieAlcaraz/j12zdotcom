@@ -7,7 +7,6 @@ import type { OrderConfirmationEmailData, RenderedTransactionalEmail } from "../
 const SUBJECT = "Ton Ticket Violet est à toi"
 const PREVIEW = "Il est déjà dans ton espace, et il n’expire pas."
 const TITLE = "Merci ! Ton Ticket Violet est à toi"
-const REPLY_TO = "you@example.com"
 const IMAGE_CID = "image-ticket-violet"
 const IMAGE_FILE = new URL("../../assets/mail-ticket-violet.png", import.meta.url)
 
@@ -181,7 +180,6 @@ export async function renderTicketVioletEmail(
     subject: SUBJECT,
     html,
     text: ticketVioletText(data),
-    replyTo: REPLY_TO,
     attachments: image
       ? [{ filename: "ticket-violet.png", content: image.toString("base64"), encoding: "base64", contentType: "image/png", cid: IMAGE_CID }]
       : [],
