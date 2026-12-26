@@ -6,6 +6,7 @@ import { AuthPageHeading } from './AuthPageHeading'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
+import { HydratedFieldset } from './HydratedFieldset'
 import WelcomeModal from './welcome/WelcomeModal'
 import { authPageLocalization, authViewLocalization } from './auth-ui.localization'
 import { authPageClassNames, authViewClassNames } from './auth-ui.theme'
@@ -192,19 +193,21 @@ export default function SignUpView({
       }
     >
       <>
-        <AuthView
-          className={className ?? (pageHeading ? undefined : 'mx-auto w-full max-w-[44rem]')}
-          classNames={pageHeading ? authPageClassNames : signUpAuthViewClassNames}
-          localization={pageHeading ? authPageLocalization : authViewLocalization}
-          view="SIGN_UP"
-          cardHeader={
-            pageHeading ? (
-              <AuthPageHeading title={authPageLocalization.SIGN_UP} />
-            ) : undefined
-          }
-          redirectTo={redirectTo}
-          socialLayout={pageHeading ? 'vertical' : 'horizontal'}
-        />
+        <HydratedFieldset>
+          <AuthView
+            className={className ?? (pageHeading ? undefined : 'mx-auto w-full max-w-[44rem]')}
+            classNames={pageHeading ? authPageClassNames : signUpAuthViewClassNames}
+            localization={pageHeading ? authPageLocalization : authViewLocalization}
+            view="SIGN_UP"
+            cardHeader={
+              pageHeading ? (
+                <AuthPageHeading title={authPageLocalization.SIGN_UP} />
+              ) : undefined
+            }
+            redirectTo={redirectTo}
+            socialLayout={pageHeading ? 'vertical' : 'horizontal'}
+          />
+        </HydratedFieldset>
         <WelcomeModal
           isOpen={welcomeModalOpen}
           initialAvatarUrl={welcomeAvatarUrl}

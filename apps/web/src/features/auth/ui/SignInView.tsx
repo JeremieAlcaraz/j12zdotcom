@@ -4,6 +4,7 @@ import { AuthPageHeading } from './AuthPageHeading'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
+import { HydratedFieldset } from './HydratedFieldset'
 import { authPageLocalization, authViewLocalization } from './auth-ui.localization'
 import { authPageClassNames, authViewClassNames } from './auth-ui.theme'
 import type { AuthEntryViewProps } from './auth-ui.types'
@@ -49,19 +50,21 @@ export default function SignInView({
         )
       }
     >
-      <AuthView
-        className={className ?? (pageHeading ? undefined : 'mx-auto w-full max-w-[44rem]')}
-        classNames={pageHeading ? authPageClassNames : resolvedClassNames}
-        localization={pageHeading ? authPageLocalization : authViewLocalization}
-        view="SIGN_IN"
-        cardHeader={
-          pageHeading ? (
-            <AuthPageHeading title={authPageLocalization.SIGN_IN} />
-          ) : undefined
-        }
-        redirectTo={redirectTo}
-        socialLayout={pageHeading ? 'vertical' : 'horizontal'}
-      />
+      <HydratedFieldset>
+        <AuthView
+          className={className ?? (pageHeading ? undefined : 'mx-auto w-full max-w-[44rem]')}
+          classNames={pageHeading ? authPageClassNames : resolvedClassNames}
+          localization={pageHeading ? authPageLocalization : authViewLocalization}
+          view="SIGN_IN"
+          cardHeader={
+            pageHeading ? (
+              <AuthPageHeading title={authPageLocalization.SIGN_IN} />
+            ) : undefined
+          }
+          redirectTo={redirectTo}
+          socialLayout={pageHeading ? 'vertical' : 'horizontal'}
+        />
+      </HydratedFieldset>
     </AuthUiErrorBoundary>
   )
 
