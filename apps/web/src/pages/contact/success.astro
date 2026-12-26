@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
-import SkateCat from '@jeremie/ui/atoms/SkateCat.astro'
+import MailCats from '@shared/ui/MailCats.astro'
 ---
 
 <BaseLayout title="Message envoyé">
@@ -16,7 +16,7 @@ import SkateCat from '@jeremie/ui/atoms/SkateCat.astro'
         </div>
       </div>
       <div class="contact-sent__cat">
-        <SkateCat />
+        <MailCats label="Le chat facteur emporte ton message, avec un chat endormi sur son skateboard" />
       </div>
     </div>
   </div>
@@ -41,7 +41,7 @@ import SkateCat from '@jeremie/ui/atoms/SkateCat.astro'
 
   .contact-sent__cat {
     width: 100%;
-    max-width: 400px;
+    max-width: 480px;
     animation: fadeInUp 1s ease-out 0.3s both;
   }
 

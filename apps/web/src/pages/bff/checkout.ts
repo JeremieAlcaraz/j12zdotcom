@@ -106,8 +106,8 @@ export const POST: APIRoute = async ({ request }) => {
               },
         ],
         mode: "payment",
-        success_url: `${origin}/shop/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${origin}/shop/cancel`,
+        success_url: `${origin}/shop/success?session_id={CHECKOUT_SESSION_ID}&offre=${encodeURIComponent(product.slug)}`,
+        cancel_url: `${origin}/shop/cancel?offre=${encodeURIComponent(product.slug)}`,
         metadata: {
           productSlug: product.slug,
           productName: product.name,

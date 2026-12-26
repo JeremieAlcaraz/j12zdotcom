@@ -1,0 +1,96 @@
+/* /shop/success et /shop/cancel : le retour de Stripe. Complète soft-page.css, mêmes tokens. */
+
+.after-checkout__hero > .soft-wrap {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: end;
+  min-height: 560px;
+  padding-top: 56px;
+}
+
+.after-checkout__hero > .soft-wrap > div {
+  align-self: center;
+  padding-bottom: 64px;
+}
+
+.after-checkout__hero img {
+  justify-self: end;
+  width: min(100%, 540px);
+  height: auto;
+}
+
+.after-checkout__steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.after-checkout .after-checkout__steps {
+  margin-top: 40px;
+}
+
+.after-checkout__steps li {
+  padding: 36px;
+}
+
+.after-checkout__steps p {
+  margin-top: 12px;
+}
+
+.after-checkout__help {
+  margin-top: 56px;
+}
+
+.after-checkout .soft-band h2 {
+  font-size: 32px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .after-checkout__hero > .soft-wrap > div > :not(svg) {
+    animation: after-checkout-up 0.5s ease-out backwards;
+  }
+
+  .after-checkout__hero > .soft-wrap > div > h1:not(svg) { animation-delay: 0.14s; }
+  .after-checkout__hero > .soft-wrap > div > .soft-lead:not(svg) { animation-delay: 0.28s; }
+  .after-checkout__hero > .soft-wrap > div > .soft-actions:not(svg) { animation-delay: 0.42s; }
+}
+
+@keyframes after-checkout-up {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (max-width: 900px) {
+  .after-checkout {
+    --h1: 42px;
+  }
+
+  .after-checkout__hero > .soft-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-height: 0;
+    padding-top: 36px;
+  }
+
+  .after-checkout__hero > .soft-wrap > div {
+    padding-bottom: 16px;
+  }
+
+  .after-checkout__hero img {
+    justify-self: center;
+    width: 290px;
+  }
+
+  .after-checkout__hero .soft-button {
+    width: 100%;
+  }
+
+  .after-checkout__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .after-checkout__steps li {
+    padding: 28px 24px;
+  }
+}

@@ -1,0 +1,70 @@
+---
+/** Courrier parti : le chat facteur, et le chat en skateboard qui arrive de la gauche avec une lettre sur le dos. */
+import SkateCat from '@jeremie/ui/atoms/SkateCat.astro'
+
+type Props = { label: string }
+
+const { label } = Astro.props
+---
+
+<div class="mail-cats" role="img" aria-label={label}>
+  <img src="/covers/pages/chat-facteur.svg" alt="" width="460" height="440" />
+  <div class="mail-cats__skate">
+    <SkateCat>
+      <g slot="back" class="mail-cats__letter" transform="translate(474 252) rotate(-8)">
+        <rect x="-21" y="-14" width="42" height="28" rx="4"></rect>
+        <path d="M-20 -12L0 4L20 -12"></path>
+      </g>
+    </SkateCat>
+  </div>
+</div>
+
+<style>
+  .mail-cats {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 24px auto 0;
+    padding-bottom: 64px;
+  }
+
+  .mail-cats > img {
+    display: block;
+    width: 84%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .mail-cats__skate {
+    position: absolute;
+    right: 0;
+    bottom: -24px;
+    width: 72%;
+  }
+
+  /* Le zoom de l'animation part des roues : elles restent posées au sol */
+  .mail-cats__skate :global(svg) {
+    display: block;
+    transform-origin: 50% 76%;
+  }
+
+  .mail-cats__letter {
+    fill: var(--page-on-banner);
+    stroke: var(--page-draw-ink);
+    stroke-width: 3;
+  }
+
+  .mail-cats__letter path {
+    fill: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mail-cats__skate {
+      animation: mail-cats-roll 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+    }
+  }
+
+  @keyframes mail-cats-roll {
+    from { opacity: 0; transform: translateX(-120%); }
+  }
+</style>

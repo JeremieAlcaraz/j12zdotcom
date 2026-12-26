@@ -1,6 +1,6 @@
 ---
 // src/ui/atoms/SkateCat.astro
-// Composant d'animation de chat en skateboard pour la page de succès
+// Animation de chat en skateboard. Le slot « back » pose un dessin SVG sur son dos : il suit le chat.
 ---
 
 <div class="skate-cat-container">
@@ -129,6 +129,7 @@
       </g>
 
       <g id="cat">
+        <slot name="back" />
         <path
           id="right-hand"
           d="M399.588 305.324s-27.311-.341-25.911 8.246c1.027 6.301 8.592 7.007 14.778 7.167 6.187.16 36.063-.563 11.133-15.413z"
@@ -235,6 +236,12 @@
   import { gsap } from 'gsap'
 
   document.addEventListener('astro:page-load', () => {
+    const container = document.querySelector('.skate-cat-container')
+    if (!container) return
+
+    gsap.set('#fly', { x: 70, y: 50, scale: 1.4 })
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     gsap.defaults({
       ease: 'linear',
       duration: 1,
@@ -352,13 +359,6 @@
     })
 
     // Animation des ZZZ
-    const fly = document.querySelector('#fly')
-    gsap.set(fly, {
-      x: 70,
-      y: 50,
-      scale: 1.4,
-    })
-
     gsap.to(zzzElements, {
       x: 'random(-80, -150)',
       y: 'random(-80, -30)',

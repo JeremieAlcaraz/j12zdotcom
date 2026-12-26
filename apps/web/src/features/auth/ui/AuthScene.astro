@@ -1,5 +1,5 @@
 ---
-/** Page de connexion ou d'inscription : titre et dessin d'un côté, formulaire de l'autre. */
+/** Pages de connexion, d'inscription et de mot de passe : titre et dessin d'un côté, formulaire ou message de l'autre. Le slot « picture » remplace l'image. */
 import './auth-page.css'
 import type { PageTone } from '@shared/types/pageTone'
 
@@ -8,7 +8,7 @@ interface Props {
   lead: string
   points?: string[]
   tone: PageTone
-  image: { src: string; alt: string }
+  image?: { src: string; alt: string }
 }
 
 const { title, lead, points = [], tone, image } = Astro.props
@@ -21,7 +21,7 @@ const { title, lead, points = [], tone, image } = Astro.props
       <p class="soft-lead">{lead}</p>
       {points.length > 0 && <ul>{points.map(point => <li>{point}</li>)}</ul>}
     </div>
-    <img {...image} />
+    <slot name="picture">{image && <img {...image} />}</slot>
   </div>
   <div class="auth-scene__form">
     <slot />

@@ -1,76 +1,41 @@
 ---
+/** Retour de Stripe sans paiement. ?offre= vient de bff/checkout.ts et ramène au produit quitté. */
 import BaseLayout from '@/layouts/Base.astro'
+import '@features/shop/ui/after-checkout.css'
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+import { loadShopProducts } from '@features/shop/model/loadShopProducts'
+
+export const prerender = false
+
+const offer = Astro.url.searchParams.get('offre')
+const product = offer ? (await loadShopProducts('shop/cancel')).find(({ slug }) => slug === offer) : undefined
 ---
 
-<BaseLayout title="Commande annulée — Jérémie Alcaraz">
-  <style>
-    .after-checkout { background: var(--ds-bg); color: var(--ds-text); font-family: var(--font-family-sans); }
-    .after-checkout__title { font-family: var(--font-family-display); font-weight: 900; line-height: 1.05; }
-    .after-checkout__muted { color: var(--card-text-muted); }
-    .after-checkout__glow { background: color-mix(in srgb, var(--ds-primary) 14%, transparent); }
-    .after-checkout__glow--alt { background: color-mix(in srgb, var(--ds-secondary) 14%, transparent); }
-    .after-checkout__icon { background: color-mix(in srgb, var(--ds-secondary) 22%, var(--ds-bg)); color: var(--ds-text); }
-    .after-checkout__cta { background: var(--ds-text); color: var(--ds-bg); transition: opacity 0.2s ease; }
-    .after-checkout__cta:hover { opacity: 0.88; }
-
-    @keyframes fade-up {
-      from { transform: translateY(16px); opacity: 0; }
-      to   { transform: translateY(0);    opacity: 1; }
-    }
-    @keyframes icon-pop {
-      from { transform: scale(0.6); opacity: 0; }
-      to   { transform: scale(1);   opacity: 1; }
-    }
-
-    .animate-icon   { animation: icon-pop  0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
-    .animate-fade-1 { animation: fade-up 0.5s 0.3s ease-out both; }
-    .animate-fade-2 { animation: fade-up 0.5s 0.45s ease-out both; }
-    .animate-fade-3 { animation: fade-up 0.5s 0.6s ease-out both; }
-  </style>
-
-  <main class="after-checkout relative min-h-screen flex flex-col items-center justify-center px-6 text-center">
-
-    <!-- Background blobs -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden">
-      <div class="absolute -top-32 -right-32 w-96 h-96 after-checkout__glow rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-32 -left-32 w-96 h-96 after-checkout__glow rounded-full blur-3xl"></div>
-    </div>
-
-    <div class="relative z-10 flex flex-col items-center max-w-lg mx-auto">
-
-      <!-- Icône -->
-      <div class="animate-icon w-24 h-24 rounded-full after-checkout__icon flex items-center justify-center mb-8">
-        <svg viewBox="0 0 52 52" class="w-10 h-10" fill="none">
-          <line x1="16" y1="16" x2="36" y2="36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-          <line x1="36" y1="16" x2="16" y2="36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+<BaseLayout title="Commande annulée — Jérémie Alcaraz" noindex={true}>
+  <div slot="hero" class="soft after-checkout">
+    <header class="after-checkout__hero" data-tone="pale">
+      <div class="soft-wrap">
+        <div>
+          <h1>Pas de souci, on ne t’a rien débité</h1>
+          <p class="soft-lead">Ta commande n’est pas passée. Tu peux la reprendre quand tu veux.</p>
+          <div class="soft-actions">
+            {product && <a class="soft-button" href={`/shop/${product.slug}`}>Reprendre mon achat</a>}
+            <a class={product ? 'soft-link' : 'soft-button'} href="/shop">Retour à la boutique</a>
+          </div>
+        </div>
+        <img src="/covers/pages/sac-chat.svg" alt="Un chat dort dans un sac de la boutique" width="520" height="440" />
       </div>
+    </header>
 
-      <h1 class="animate-fade-1 after-checkout__title text-5xl md:text-6xl mb-3">
-        Pas de souci.
-      </h1>
-
-      <p class="animate-fade-2 text-lg after-checkout__muted leading-relaxed mb-2">
-        Votre commande n'a pas été passée.
-      </p>
-      <p class="animate-fade-2 text-sm after-checkout__muted mb-10">
-        Rien n'a été débité. La boutique vous attend.
-      </p>
-
-      <div class="animate-fade-3 flex flex-col sm:flex-row gap-3">
-        <a
-          href="/shop"
-          class="px-8 py-4 rounded-full after-checkout__cta font-bold"
-        >
-          Retour à la boutique
-        </a>
+    <section class="soft-wrap soft-section" aria-labelledby="ticket-rose-titre">
+      <div class="soft-band" data-tone="lilac">
+        <img src={FREE_TICKET.image} alt="Ticket Rose" width="300" height="170" loading="lazy" />
+        <div>
+          <h2 id="ticket-rose-titre">Envie d’essayer d’abord&nbsp;?</h2>
+          <p>Ton premier Ticket Rose est gratuit, avec ton compte.</p>
+        </div>
+        <a class="soft-button" href={FREE_TICKET.href}>{FREE_TICKET.cta}</a>
       </div>
-
-    </div>
-
-    <footer class="absolute bottom-6 text-xs after-checkout__muted">
-      Jérémie Alcaraz · Produits numériques
-    </footer>
-
-  </main>
+    </section>
+  </div>
 </BaseLayout>

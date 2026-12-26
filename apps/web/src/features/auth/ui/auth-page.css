@@ -142,3 +142,63 @@
     padding: 36px 20px 0;
   }
 }
+
+/* Mot de passe oublié, nouveau mot de passe, et leurs messages */
+.password-form > .auth-form__label {
+  display: block;
+  margin: 24px 0 8px;
+}
+
+.password-form > .soft-button {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.password-form > .auth-form__or {
+  margin-top: 24px;
+}
+
+.password-form > .auth-form__or + .soft-button {
+  margin-top: 20px;
+}
+
+.password-form__alt {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.password-form .auth-form__error:not(:empty) {
+  margin-top: 10px;
+}
+
+.password-form__hint {
+  margin-top: 10px;
+  color: var(--page-ink-soft);
+  font-size: 16px;
+}
+
+.password-form__secret {
+  position: relative;
+}
+
+.password-form__secret .soft-field {
+  padding-right: 110px;
+}
+
+.password-form__secret .soft-field + button {
+  position: absolute;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--page-ink);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .password-form > * {
+    animation: password-up 0.46s ease-out backwards;
+  }
+}
+
+@keyframes password-up {
+  from { opacity: 0; transform: translateY(16px); }
+}

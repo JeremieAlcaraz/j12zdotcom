@@ -1,95 +1,71 @@
 ---
+/** Retour de Stripe après un paiement. ?offre= vient de bff/checkout.ts. */
 import BaseLayout from '@/layouts/Base.astro'
+import '@features/shop/ui/after-checkout.css'
+import { TICKET_VIOLET_IMAGES } from '@features/shop/content/ticketViolet'
+import SuccessMark from '@shared/ui/SuccessMark.astro'
 
-const sessionId = Astro.url.searchParams.get('session_id')
+export const prerender = false
+
+const isTicket = Astro.url.searchParams.get('offre') === 'ticket-violet'
+
+const steps = [
+  { tone: 'pale', title: 'Choisis ton atelier', text: 'Prends la date et le sujet qui te font envie.' },
+  { tone: 'blue', title: 'Confirme ta place', text: 'Ton ticket part seulement à ce moment-là.' },
+  { tone: 'sun', title: 'Regarde tes mails', text: 'Tu y trouves le lien et une invitation pour ton agenda.' },
+]
 ---
 
-<BaseLayout title="Commande confirmée — Jérémie Alcaraz">
-  <style>
-    .after-checkout { background: var(--ds-bg); color: var(--ds-text); font-family: var(--font-family-sans); }
-    .after-checkout__title { font-family: var(--font-family-display); font-weight: 900; line-height: 1.05; }
-    .after-checkout__muted { color: var(--card-text-muted); }
-    .after-checkout__glow { background: color-mix(in srgb, var(--ds-primary) 14%, transparent); }
-    .after-checkout__glow--alt { background: color-mix(in srgb, var(--ds-secondary) 14%, transparent); }
-    .after-checkout__icon { background: color-mix(in srgb, var(--ds-secondary) 22%, var(--ds-bg)); color: var(--ds-text); }
-    .after-checkout__cta { background: var(--ds-text); color: var(--ds-bg); transition: opacity 0.2s ease; }
-    .after-checkout__cta:hover { opacity: 0.88; }
-
-    @keyframes check-draw {
-      from { stroke-dashoffset: 100; }
-      to   { stroke-dashoffset: 0; }
-    }
-    @keyframes circle-pop {
-      from { transform: scale(0.6); opacity: 0; }
-      to   { transform: scale(1);   opacity: 1; }
-    }
-    @keyframes fade-up {
-      from { transform: translateY(16px); opacity: 0; }
-      to   { transform: translateY(0);    opacity: 1; }
-    }
-
-    .animate-circle { animation: circle-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
-    .animate-check  { stroke-dasharray: 100; animation: check-draw 0.4s 0.4s ease-out both; }
-    .animate-fade-1 { animation: fade-up 0.5s 0.6s ease-out both; }
-    .animate-fade-2 { animation: fade-up 0.5s 0.75s ease-out both; }
-    .animate-fade-3 { animation: fade-up 0.5s 0.9s ease-out both; }
-  </style>
-
-  <main class="after-checkout relative min-h-screen flex flex-col items-center justify-center px-6 text-center">
-
-    <!-- Background blobs -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden">
-      <div class="absolute -top-32 -left-32 w-96 h-96 after-checkout__glow rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-32 -right-32 w-96 h-96 after-checkout__glow after-checkout__glow--alt rounded-full blur-3xl"></div>
-    </div>
-
-    <div class="relative z-10 flex flex-col items-center max-w-lg mx-auto">
-
-      <!-- Checkmark animé -->
-      <div class="animate-circle w-24 h-24 rounded-full after-checkout__icon flex items-center justify-center mb-8">
-        <svg viewBox="0 0 52 52" class="w-12 h-12" fill="none">
-          <polyline
-            class="animate-check"
-            points="14,27 22,35 38,19"
-            stroke="currentColor"
-            stroke-width="3.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+<BaseLayout title="Commande confirmée — Jérémie Alcaraz" noindex={true}>
+  <div slot="hero" class="soft after-checkout">
+    <header class="after-checkout__hero" data-tone={isTicket ? 'lilac' : 'blue'}>
+      <div class="soft-wrap">
+        <div>
+          <SuccessMark />
+          {isTicket ? (
+            <>
+              <h1>Merci&nbsp;! Ton Ticket Violet est à toi</h1>
+              <p class="soft-lead">Dès que ton paiement est confirmé, il arrive dans ton espace, à côté de tes autres tickets.</p>
+              <div class="soft-actions">
+                <a class="soft-button" href="/events">Choisir mon atelier</a>
+                <a class="soft-link" href="/shop">Retour à la boutique</a>
+              </div>
+            </>
+          ) : (
+            <>
+              <h1>Merci, c’est tout bon&nbsp;!</h1>
+              <p class="soft-lead">Dès que ton paiement est confirmé, un email arrive avec tout ce qu’il te faut.</p>
+              <div class="soft-actions">
+                <a class="soft-button" href="/shop">Retour à la boutique</a>
+                <a class="soft-link" href="/events">Voir les ateliers</a>
+              </div>
+            </>
+          )}
+        </div>
+        {isTicket ? (
+          <img {...TICKET_VIOLET_IMAGES.hero} />
+        ) : (
+          <img src="/covers/pages/chat-facteur.svg" alt="Le chat facteur t’apporte ton email" width="460" height="440" />
+        )}
       </div>
+    </header>
 
-      <h1 class="animate-fade-1 after-checkout__title text-5xl md:text-6xl mb-3">
-        Merci ✦
-      </h1>
+    {isTicket && (
+      <section class="soft-wrap soft-section" aria-labelledby="suite-titre">
+        <h2 id="suite-titre">Et maintenant&nbsp;?</h2>
+        <ol class="after-checkout__steps">
+          {steps.map(({ tone, title, text }) => (
+            <li class="soft-tile" data-tone={tone}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
 
-      <p class="animate-fade-2 text-lg after-checkout__muted leading-relaxed mb-2">
-        Votre commande est confirmée.
-      </p>
-      <p class="animate-fade-2 text-sm after-checkout__muted mb-10">
-        Un email de confirmation vous a été envoyé.
-      </p>
-
-      {sessionId && (
-        <p class="animate-fade-2 text-xs after-checkout__muted font-mono mb-8">
-          réf : {sessionId.slice(-12)}
-        </p>
-      )}
-
-      <div class="animate-fade-3 flex flex-col sm:flex-row gap-3">
-        <a
-          href="/shop"
-          class="px-8 py-4 rounded-full after-checkout__cta font-bold"
-        >
-          Retour à la boutique
-        </a>
-      </div>
-
-    </div>
-
-    <footer class="absolute bottom-6 text-xs after-checkout__muted">
-      Jérémie Alcaraz · Produits numériques
-    </footer>
-
-  </main>
+    <p class="soft-wrap after-checkout__help">
+      <strong>Rien reçu&nbsp;?</strong> Regarde dans tes indésirables, ou <a class="soft-link" href="/contact">écris-moi</a>.
+    </p>
+  </div>
 </BaseLayout>
