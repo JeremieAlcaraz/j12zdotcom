@@ -3,6 +3,7 @@ import { AuthView } from '@daveyplate/better-auth-ui'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
+import { HydratedFieldset } from './HydratedFieldset'
 import { authViewLocalization } from './auth-ui.localization'
 import { authViewClassNames } from './auth-ui.theme'
 import type { AuthEntryViewProps } from './auth-ui.types'
@@ -47,14 +48,16 @@ export default function SignInView({
         )
       }
     >
-      <AuthView
-        className={className ?? 'mx-auto w-full max-w-[44rem]'}
-        classNames={resolvedClassNames}
-        localization={authViewLocalization}
-        view="SIGN_IN"
-        redirectTo={redirectTo}
-        socialLayout="horizontal"
-      />
+      <HydratedFieldset>
+        <AuthView
+          className={className ?? 'mx-auto w-full max-w-[44rem]'}
+          classNames={resolvedClassNames}
+          localization={authViewLocalization}
+          view="SIGN_IN"
+          redirectTo={redirectTo}
+          socialLayout="horizontal"
+        />
+      </HydratedFieldset>
     </AuthUiErrorBoundary>
   )
 
