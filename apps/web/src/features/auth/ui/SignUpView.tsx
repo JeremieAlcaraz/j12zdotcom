@@ -5,6 +5,7 @@ import { authClient } from '@/lib/auth-client'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
+import { HydratedFieldset } from './HydratedFieldset'
 import WelcomeModal from './welcome/WelcomeModal'
 import { authViewLocalization } from './auth-ui.localization'
 import { authViewClassNames } from './auth-ui.theme'
@@ -190,14 +191,16 @@ export default function SignUpView({
       }
     >
       <>
-        <AuthView
-          className={className ?? 'mx-auto w-full max-w-[44rem]'}
-          classNames={signUpAuthViewClassNames}
-          localization={authViewLocalization}
-          view="SIGN_UP"
-          redirectTo={redirectTo}
-          socialLayout="horizontal"
-        />
+        <HydratedFieldset>
+          <AuthView
+            className={className ?? 'mx-auto w-full max-w-[44rem]'}
+            classNames={signUpAuthViewClassNames}
+            localization={authViewLocalization}
+            view="SIGN_UP"
+            redirectTo={redirectTo}
+            socialLayout="horizontal"
+          />
+        </HydratedFieldset>
         <WelcomeModal
           isOpen={welcomeModalOpen}
           initialAvatarUrl={welcomeAvatarUrl}
