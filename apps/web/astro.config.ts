@@ -105,7 +105,7 @@ export default defineConfig({
       dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
     server: {
-      allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test', 'dev.jeremiealcaraz.com'],
+      allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test', 'dev.jeremiealcaraz.com', 'host.tailnet.example'],
       // Cloudflare transforme le no-cache de Vite en 4 h de cache navigateur : les anciens styles écrasent les nouveaux
       headers: { 'Cache-Control': 'no-store' },
       // Désactiver le HMR pour les fichiers CSS (évite les reloads intempestifs)
