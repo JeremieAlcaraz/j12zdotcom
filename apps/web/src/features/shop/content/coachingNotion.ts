@@ -25,7 +25,7 @@ export const buildCoachingPlans = (sessionPrice: string) => [
     lines: [
       'Tu viens avec une question ou un blocage',
       'On travaille directement dans ton espace Notion',
-      'On fixe la date ensemble après le paiement',
+      'Tu choisis ta date juste après le paiement',
     ],
     cta: { label: 'Payer 1 session', href: SESSION_PAYMENT_URL },
   },
@@ -52,9 +52,9 @@ export const COACHING_STEPS = [
     text: 'Une question, un blocage ou un espace à revoir : on part de là où tu en es.',
   },
   {
-    title: 'On fixe la date',
+    title: 'Tu choisis ta date',
     image: COACHING_IMAGES.date,
-    text: 'On la choisit ensemble, après le paiement.',
+    text: 'Juste après le paiement, tu prends le créneau qui t’arrange.',
   },
   {
     title: 'On avance dans ton espace',

@@ -20,16 +20,15 @@ export type ResetPasswordEmailData = {
 }
 
 export type OrderConfirmationEmailData = {
-  customerEmail?: string
   productName?: string
   amountTotal?: number
   currency?: string
   stripeSessionId?: string
-  productImageUrl?: string
   downloadUrl?: string
-  testimonialUrl?: string
-  /** Un Ticket Violet vient d'être ajouté au compte : ce mail a son propre modèle. */
-  ticketVioletCredited?: boolean
+  /** Achats qui ont leur propre mail. Les autres reçoivent un mail général. */
+  purchase?: "ticket" | "ticket-without-account" | "coaching" | "template"
+  /** Nombre de sessions de coaching achetées. */
+  sessions?: number
   paidAt?: string
   siteUrl?: string
 }

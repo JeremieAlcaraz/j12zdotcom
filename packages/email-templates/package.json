@@ -11,7 +11,7 @@
     "sync:editorial-emails": "node scripts/sync-j12z-editorial-emails.mjs",
     "check:editorial-emails": "node scripts/sync-j12z-editorial-emails.mjs --check",
     "test:editorial-emails": "bun test scripts/sync-j12z-editorial-emails.test.mjs scripts/editorial-campaign.test.mjs",
-    "test:orders": "bun test scripts/ticket-violet-email.test.mjs scripts/reply-to.test.mjs"
+    "test:orders": "bun test scripts/purchase-email.test.mjs scripts/reply-to.test.mjs"
   },
   "dependencies": {
     "@jeremie/mailing": "workspace:*",
