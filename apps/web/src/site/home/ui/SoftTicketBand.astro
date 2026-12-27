@@ -1,0 +1,22 @@
+---
+/** Bande « Recevoir mon Ticket Rose », partagée par l'accueil et le blog. */
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+
+interface Props {
+  title: string
+  text: string
+}
+
+const { title, text } = Astro.props
+---
+
+<section class="soft-wrap soft-section">
+  <div class="soft-band" data-tone="pale">
+    <img src={FREE_TICKET.image} alt="Ticket Rose" width="300" height="170" loading="lazy" />
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a class="soft-button" href={FREE_TICKET.href}>{FREE_TICKET.cta}</a>
+  </div>
+</section>

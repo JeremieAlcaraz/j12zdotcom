@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, MotionConfig, useScroll, useTransform } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import type { EventCard as EventCardType } from '../model/types';
 import EventCard from './EventCard';
-import { HandDrawnArrow, HandDrawnUnderline } from './HandDrawnIcons';
+import { HandDrawnArrow } from './HandDrawnIcons';
 import GodzillaLazyMode from '@assets/img_opt/godzilla-todoux-lazy-mode.svg?url';
 import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus';
 
@@ -35,26 +35,17 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
   const opacity = useTransform(scrollXProgress, [0, 0.1], [1, 0]);
 
   return (
-    <section
-      className="relative overflow-visible pt-10 pb-8 md:pt-12 md:pb-10"
-      style={{ backgroundColor: 'var(--event-page-bg, var(--color-base-100))' }}
-    >
-      <div className="relative z-10 mx-auto mb-6 flex max-w-7xl items-end justify-between gap-8 px-4 sm:px-6 lg:px-8">
+    <MotionConfig reducedMotion="user">
+    <section className="soft-section relative overflow-visible">
+      <div className="soft-wrap relative z-10 mb-6 flex items-end justify-between gap-8">
         <div>
-          <motion.h1
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold font-display mb-2 relative inline-block"
-            style={{ color: 'var(--ds-text)' }}
           >
-            Événements à venir
-            <div className="absolute -bottom-2 left-0 w-full" style={{ color: 'var(--ds-primary)' }}>
-              <HandDrawnUnderline className="w-full h-3" />
-            </div>
-          </motion.h1>
-          <p className="mt-4 max-w-md" style={{ color: 'var(--card-text-muted)' }}>
-            Découvrez ce qui se passe autour de vous. Rejoignez des communautés qui partagent votre passion.
-          </p>
+            Les dates suivantes
+          </motion.h2>
+          <p className="soft-note">De quoi t’organiser à l’avance, tout en douceur.</p>
         </div>
 
         <div className="hidden md:flex flex-1 justify-center">
@@ -69,7 +60,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           </div>
         </div>
 
-        <a href="/events/calendar" className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 font-semibold transition-colors group md:flex" style={{ color: 'var(--ds-primary)' }}>
+        <a href="/events/calendar" className="soft-link group hidden min-h-11 items-center gap-2 md:flex">
           <span>Tout voir</span>
           <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
         </a>
@@ -85,7 +76,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           <div className="relative flex flex-col items-center">
             <HandDrawnArrow className="w-24 h-12 -scale-y-100 -rotate-12" style={{ color: 'var(--card-text-muted)' }} />
             <span className="mt-2 whitespace-nowrap font-handwriting text-sm font-semibold" style={{ color: 'var(--card-text-muted)' }}>
-              Scrollez pour explorer
+              Fais défiler pour explorer
             </span>
           </div>
         </motion.div>
@@ -93,7 +84,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
         <div
           ref={scrollRef}
           className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-10 pt-2"
-          style={{ paddingLeft: 'max(1rem, calc((100vw - 80rem) / 2 + 2rem))', paddingRight: '1rem' }}
+          style={{ paddingLeft: 'max(1rem, calc((100vw - 1200px) / 2 + 24px))', paddingRight: '1rem' }}
         >
           {upcomingEvents.map((event, index) => (
             <motion.div
@@ -113,7 +104,7 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
           {/* "See More" Card */}
           <div className="flex-none w-[200px] snap-center flex items-center justify-center">
             <a href="/events/calendar" className="group flex flex-col items-center gap-4 p-8 rounded-[32px] border-2 border-dashed transition-all w-full h-full justify-center" style={{ borderColor: 'var(--card-border)' }}>
-              <div className="h-12 w-12 rounded-full shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform" style={{ backgroundColor: 'var(--event-card-bg)', color: 'var(--ds-primary)' }}>
+              <div className="h-12 w-12 rounded-full shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform" style={{ backgroundColor: 'var(--event-card-bg)', color: 'var(--ds-primary-ink)' }}>
                 <ChevronRight className="h-6 w-6" />
               </div>
               <span className="font-bold transition-colors" style={{ color: 'var(--card-text-muted)' }}>Tout voir</span>
@@ -122,5 +113,6 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
         </div>
       </div>
     </section>
+    </MotionConfig>
   );
 }

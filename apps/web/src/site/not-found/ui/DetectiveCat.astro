@@ -1,0 +1,169 @@
+---
+/** Le chat détective, entre deux « 4 » : il est le zéro. Les chiffres sont des tracés, sans police à attendre. */
+type Props = { label: string }
+
+const { label } = Astro.props
+
+const cat = 'M-98 10V-170C-98 -202 -100 -232 -94 -266Q-90 -280 -76 -270L-46 -244Q0 -254 46 -244L76 -270Q90 -280 94 -266C100 -232 98 -202 98 -170V10Z'
+const four = 'M202 366.6H104Q98.8 366.6 98.8 361.4V331.8Q98.8 327.8 99.6 325.6Q100.4 323.4 102.8 319.4L179.6 196.6Q182.4 192.6 186.2 189.6Q190 186.6 197.6 186.6H226Q240 186.6 247 193.8Q254 201 254 213.8V317H263.6Q291.2 317 291.2 343.8V359.8Q291.2 366.6 284.4 366.6H254V403.8Q254 409 249.6 409H206.4Q202 409 202 403.8ZM158.4 317H202V247.4Z'
+const cloud = 'M-62 34A30 30 0 0 1 -58 -24A44 44 0 0 1 26 -34A33 33 0 0 1 66 34Z'
+const star = 'M0-20Q3-3 20 0 3 3 0 20-3 3-20 0-3-3 0-20Z'
+const heart = 'M0 26C-36 4-28-22-12-22c8 0 12 6 12 10 0-4 4-10 12-10 16 0 24 26-12 48Z'
+---
+
+<svg class="detective" viewBox="0 0 900 470" role="img" aria-label={label}>
+  <defs>
+    <clipPath id="detective-coat"><path d={cat} /></clipPath>
+  </defs>
+
+  <g transform="translate(96 74) scale(0.95)">
+    <path class="cat-cloud cat-paper" stroke-width="5.3" d={cloud} />
+  </g>
+  <g transform="translate(806 96) scale(1.15)">
+    <path class="cat-cloud cat-cloud--right cat-paper" stroke-width="4.3" d={cloud} />
+  </g>
+
+  <path class="cat-four cat-blue" d={four} />
+  <path class="cat-four cat-table" transform="translate(508 0)" d={four} />
+
+  <g transform="translate(450 404)">
+    <path class="cat-plain cat-coat" d={cat} />
+    <g class="cat-plain cat-paper" clip-path="url(#detective-coat)">
+      <ellipse cx="-52" cy="-232" rx="46" ry="38" />
+      <ellipse cx="0" cy="-10" rx="56" ry="76" />
+    </g>
+    <path class="cat-ear" d="M-83 -256L-80 -232L-62 -241Z M83 -256L80 -232L62 -241Z" />
+    <path class="cat-outline" d={cat} />
+    <g class="cat-plain cat-cheek">
+      <ellipse cx="-58" cy="-169" rx="11" ry="6.5" />
+      <ellipse cx="58" cy="-169" rx="11" ry="6.5" />
+    </g>
+    <g class="cat-look">
+      {[-43, 43].map((x) => (
+        <g class="cat-blink cat-plain">
+          <ellipse class="cat-ink" cx={x} cy="-188" rx="9" ry="12" />
+          <circle class="cat-paper" cx={x + 3} cy="-193" r="3.6" />
+        </g>
+      ))}
+    </g>
+    <path class="cat-nose" d="M-4 -176H4L0 -171Z" />
+    <ellipse class="cat-mouth" cx="0" cy="-162" rx="7" ry="8" />
+    <g transform="translate(0 -236)">
+      <path class="cat-hat" d="M-64 22Q-70 -52 0 -56Q70 -52 64 22Z" />
+      <path class="cat-outline" stroke-width="3.6" d="M0 -56V8M-36 -44Q-44 -14 -42 14M36 -44Q44 -14 42 14" />
+      <path class="cat-wood" d="M-86 22Q-46 0 0 0Q46 0 86 22Q46 38 0 36Q-46 38 -86 22Z" />
+      <circle class="cat-heart" cx="0" cy="-58" r="8" />
+    </g>
+  </g>
+
+  <g transform="translate(493 216)">
+    <g class="cat-lens">
+      <path class="cat-outline" stroke-width="25" d="M36 38L84 92" />
+      <path class="cat-handle" d="M36 38L84 92" />
+      <circle class="cat-plain cat-paper" r="50" />
+      <circle class="cat-plain cat-blue cat-glass" r="50" />
+      <g class="cat-look">
+        <g class="cat-blink cat-plain">
+          <ellipse class="cat-ink" cx="-2" cy="2" rx="20" ry="27" />
+          <circle class="cat-paper" cx="5" cy="-9" r="8.5" />
+        </g>
+      </g>
+      <circle class="cat-ring" r="50" />
+      <circle class="cat-outline" r="56" />
+      <circle class="cat-outline" r="44" />
+      <g transform="translate(72 82)">
+        <path class="cat-coat" d="M-17 12V-4A17 17 0 0 1 17 -4V12Z" />
+        <path class="cat-outline" stroke-width="4" d="M-6 12V4M6 12V4" />
+      </g>
+    </g>
+  </g>
+
+  <path class="cat-outline" d="M40 414H860" />
+  <g transform="translate(392 416)">
+    <path class="cat-coat" d="M-17 12V-4A17 17 0 0 1 17 -4V12Z" />
+    <path class="cat-outline" stroke-width="4" d="M-6 12V4M6 12V4" />
+  </g>
+
+  <path class="cat-star" transform="translate(322 84) scale(0.9)" d={star} />
+  <path class="cat-star" transform="translate(612 60) scale(0.7)" d={star} />
+  <path class="cat-heart" stroke-width="7.1" transform="translate(52 250) rotate(-10) scale(0.7)" d={heart} />
+  <path class="cat-heart" stroke-width="7.1" transform="translate(852 280) rotate(12) scale(0.7)" d={heart} />
+</svg>
+
+<style>
+  .detective {
+    display: block;
+    width: min(94%, 820px);
+    height: auto;
+    margin: 28px auto 0;
+    overflow: visible;
+    stroke: var(--page-draw-ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cat-outline { fill: none; }
+  .cat-plain { stroke: none; }
+  .cat-ink { fill: var(--page-draw-ink); }
+  .cat-paper { fill: var(--page-draw-paper); }
+  .cat-blue { fill: var(--page-draw-blue); }
+  .cat-table { fill: var(--page-draw-table); }
+  .cat-coat { fill: var(--page-draw-cat); }
+  .cat-star { fill: var(--page-draw-star); }
+  .cat-heart { fill: var(--page-draw-heart); }
+  .cat-hat { fill: var(--page-draw-hat); }
+  .cat-wood { fill: var(--page-draw-wood); }
+  .cat-mouth { fill: var(--page-draw-mouth); }
+  .cat-cheek { fill: var(--page-draw-cheek); opacity: 0.5; }
+  .cat-glass { opacity: 0.35; }
+  .cat-nose { fill: var(--page-draw-ink); stroke-width: 3; }
+  .cat-ear { fill: var(--page-draw-ear); stroke: var(--page-draw-ear); stroke-width: 4; }
+  .cat-handle { fill: none; stroke: var(--page-draw-wood); stroke-width: 15; }
+  .cat-ring { fill: none; stroke: var(--page-draw-table); stroke-width: 12; }
+
+  /* Le trait passe sous la couleur : le chiffre garde son épaisseur */
+  .cat-four { stroke-width: 10; paint-order: stroke; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cat-cloud { animation: detective-drift 6s ease-in-out infinite; }
+    .cat-cloud--right { animation: detective-drift-back 8s ease-in-out infinite; }
+    .cat-lens { animation: detective-search 5s ease-in-out infinite; }
+    .cat-look { animation: detective-look 5s ease-in-out infinite; }
+
+    .cat-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: detective-blink 4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes detective-drift {
+    50% { transform: translate(10px, -20px); }
+  }
+
+  @keyframes detective-drift-back {
+    50% { transform: translate(-15px, 20px); }
+  }
+
+  @keyframes detective-search {
+    25% { transform: translate(-46px, 14px) rotate(-8deg); }
+    50% { transform: translate(-88px, 0) rotate(-3deg); }
+    75% { transform: translate(-34px, 60px) rotate(6deg); }
+  }
+
+  @keyframes detective-look {
+    25% { transform: translateX(5px); }
+    50% { transform: translateX(0); }
+    75% { transform: translateX(-5px); }
+  }
+
+  @keyframes detective-blink {
+    0%, 46%, 54%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.08); }
+  }
+
+  @media (max-width: 900px) {
+    .detective { margin-top: 36px; }
+  }
+</style>

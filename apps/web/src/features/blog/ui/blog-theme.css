@@ -10,7 +10,7 @@
   --blog-card-border: #F0ECEB;
   --blog-text: oklch(32% 0.025 55);
   --blog-text-muted: oklch(52% 0.018 55);
-  --blog-text-light: oklch(65% 0.012 55);
+  --blog-text-light: oklch(52% 0.014 55);
   --blog-salmon: #FF9AA2;
   --blog-salmon-bg: rgba(255, 154, 162, 0.14);
   --blog-salmon-border: rgba(255, 154, 162, 0.30);
@@ -28,7 +28,7 @@
   --blog-card-border: oklch(90% 0.010 60);
   --blog-text: oklch(28% 0.022 55);
   --blog-text-muted: oklch(45% 0.018 55);
-  --blog-text-light: oklch(58% 0.014 55);
+  --blog-text-light: oklch(50% 0.014 55);
   --blog-salmon: #FF8A94;
   --blog-salmon-bg: rgba(255, 138, 148, 0.16);
   --blog-salmon-border: rgba(255, 138, 148, 0.32);
@@ -55,6 +55,31 @@
   --blog-sky-border: rgba(117, 187, 168, 0.28);
   --blog-input-bg: oklch(28% 0.016 252);
   --blog-input-border: oklch(40% 0.014 252);
+}
+
+/* Mêmes encres que le reste du site (styles/tokens/page.css) */
+body.blog-page {
+  --blog-text: var(--page-ink);
+  --blog-text-muted: var(--page-ink-soft);
+  --blog-text-light: var(--page-ink-soft);
+}
+
+/* ── Encres : versions lisibles du rose et du vert pour le texte ── */
+:root {
+  --blog-salmon-ink: color-mix(in srgb, var(--blog-salmon) 40%, var(--blog-text));
+  --blog-sky-ink: color-mix(in srgb, var(--blog-sky) 40%, var(--blog-text));
+}
+
+/* ── Polices : titres en Zain, texte éditorial en Playfair ───────
+   L'utilitaire font-serif pointe sur la police de la page À propos,
+   qui n'est pas chargée sur le blog. */
+body.blog-page .font-serif {
+  font-family: var(--font-family-serif);
+}
+body.blog-page :is(h1, h2, h3, h4).font-serif {
+  font-family: var(--font-family-display);
+  font-weight: 900;
+  letter-spacing: -0.01em;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -96,7 +121,7 @@
 ═══════════════════════════════════════════════════════════════ */
 
 .blog-listing-card:hover .blog-listing-title {
-  color: var(--blog-salmon);
+  color: var(--blog-salmon-ink);
 }
 
 .blog-listing-arrow {
@@ -221,7 +246,7 @@
 /* ── Accent selection states in night ─────────────────────────── */
 [data-theme='night'] body.blog-page .bg-skysoft-100 {
   background-color: oklch(28% 0.025 190) !important;
-  color: var(--blog-sky) !important;
+  color: var(--blog-sky-ink) !important;
 }
 
 /* ═══════════════════════════════════════════════════════════════

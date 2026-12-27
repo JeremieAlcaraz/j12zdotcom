@@ -1,0 +1,192 @@
+---
+import '@features/shop/ui/shop-landing.css'
+import '@features/shop/ui/shop-catalogue.css'
+import ShopCard from '@features/shop/ui/ShopCard.astro'
+import ShopLandingDrawings from '@features/shop/ui/ShopLandingDrawings.astro'
+import { DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
+import { LANDING_CALL_IMAGE } from '@features/shop/content/shopLandingImages'
+import { buildCatalogue, catalogueHref, listShelves, matchesCatalogue, resultLabel } from '@features/shop/lib/catalogue'
+import type { ShopProduct } from '@features/shop/model/types'
+
+type Props = { products: ShopProduct[]; shelf: string; query: string }
+
+const { products, query } = Astro.props
+const items = buildCatalogue(products)
+const shelves = listShelves(items)
+const shelf = shelves.some(({ id }) => id === Astro.props.shelf) ? Astro.props.shelf : ''
+const filters = [{ id: '', label: 'Tout' }, ...shelves]
+const isVisible = (item: (typeof items)[number]) => matchesCatalogue(item, { shelf, query })
+const count = items.filter(isVisible).length
+const elsewhere = count > 0 ? 0 : items.filter((item) => matchesCatalogue(item, { shelf: '', query })).length
+---
+
+<div class="shop-landing shop-catalogue" data-shop-catalogue>
+  <ShopLandingDrawings />
+
+  <header class="shop-catalogue__head">
+    <div class="shop-landing__wrap">
+      <h1>Toute la boutique</h1>
+      <form class="shop-search" role="search" action="/shop" method="get" data-search-form>
+        <label for="shop-search">Chercher dans la boutique</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 21 21"></path>
+        </svg>
+        <input
+          id="shop-search"
+          type="search"
+          name="q"
+          value={query}
+          placeholder="Un template, un coaching…"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <input type="hidden" name="rayon" value={shelf} disabled={!shelf} data-shelf-field />
+      </form>
+    </div>
+  </header>
+
+  <div class="shop-landing__wrap">
+    <div class="shop-catalogue__bar">
+      <nav aria-label="Rayons">
+        <ul class="shop-filters">
+          {filters.map(({ id, label }) => (
+            <li>
+              <a
+                href={catalogueHref({ shelf: id, query })}
+                data-shelf-link={id}
+                aria-current={id === shelf ? 'true' : undefined}
+                data-astro-reload
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p class="shop-catalogue__count" role="status" data-count>{resultLabel(count)}</p>
+    </div>
+
+    <h2 class="shop-sr-only">Offres</h2>
+    <ul class="shop-grid" data-grid hidden={count === 0}>
+      {items.map((item) => (
+        <li data-item data-shelf={item.shelf} data-search={item.search} hidden={!isVisible(item)}>
+          <ShopCard item={item} />
+        </li>
+      ))}
+    </ul>
+
+    <section class="shop-elsewhere" data-elsewhere hidden={elsewhere === 0}>
+      <h2>Rien dans ce rayon, mais j’ai ça ailleurs.</h2>
+      <a class="shop-landing__button" href={catalogueHref({ query })} data-everywhere data-astro-reload>
+        Chercher dans toute la boutique
+      </a>
+    </section>
+
+    <section class="shop-empty" data-empty hidden={count > 0 || elsewhere > 0}>
+      <div class="shop-landing__call-image">
+        <img {...LANDING_CALL_IMAGE} loading="lazy" />
+      </div>
+      <div>
+        <h2>Je n’ai pas encore ça en&nbsp;boutique.</h2>
+        <p>Raconte-moi ce que tu cherches : on regarde ensemble ce qui peut t’aider, en 20 minutes.</p>
+        <div class="shop-landing__action">
+          <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
+            Réserver un appel découverte
+          </a>
+          <a class="shop-link" href="/shop" data-reset data-astro-reload>Revoir toute la boutique</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="shop-help" data-help hidden={count === 0}>
+      <div>
+        <h2>Tu hésites&nbsp;?</h2>
+        <p>On peut avancer ensemble : je te forme, ou je construis ton espace pour toi.</p>
+      </div>
+      <a class="shop-landing__button" href="/accompagnement">Voir l’accompagnement</a>
+    </aside>
+  </div>
+</div>
+
+<script>
+  import { catalogueHref, matchesCatalogue, resultLabel } from '@features/shop/lib/catalogue'
+  import { rememberShopPage } from '@features/shop/lib/shopReturn'
+
+  /* Le serveur rend déjà le bon rayon et la bonne recherche : ce script évite seulement de recharger la page. */
+  const initCatalogue = () => {
+    const root = document.querySelector<HTMLElement>('[data-shop-catalogue]')
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = 'true'
+
+    const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!
+    const form = find<HTMLFormElement>('[data-search-form]')
+    const input = find<HTMLInputElement>('input[type="search"]')
+    const shelfField = find<HTMLInputElement>('[data-shelf-field]')
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-shelf-link]')]
+    const items = [...root.querySelectorAll<HTMLElement>('[data-item]')]
+
+    const update = () => {
+      const state = { shelf: shelfField.value, query: input.value }
+      let count = 0
+      for (const item of items) {
+        item.hidden = !matchesCatalogue({ shelf: item.dataset.shelf!, search: item.dataset.search! }, state)
+        if (!item.hidden) count += 1
+      }
+      for (const link of links) {
+        const id = link.dataset.shelfLink!
+        link.href = catalogueHref({ shelf: id, query: state.query })
+        if (id === state.shelf) link.setAttribute('aria-current', 'true')
+        else link.removeAttribute('aria-current')
+      }
+      shelfField.disabled = !state.shelf
+      find('[data-grid]').hidden = find('[data-help]').hidden = count === 0
+      const elsewhere =
+        count === 0 &&
+        items.some((item) => matchesCatalogue({ shelf: '', search: item.dataset.search! }, { shelf: '', query: state.query }))
+      find('[data-elsewhere]').hidden = !elsewhere
+      find('[data-empty]').hidden = count > 0 || elsewhere
+      find<HTMLAnchorElement>('[data-everywhere]').href = catalogueHref({ query: state.query })
+      const status = find('[data-count]')
+      if (status.textContent !== resultLabel(count)) status.textContent = resultLabel(count)
+      history.replaceState(history.state, '', catalogueHref(state))
+      rememberShopPage()
+    }
+
+    const isPlainClick = (event: MouseEvent) =>
+      event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        if (!isPlainClick(event)) return
+        event.preventDefault()
+        shelfField.value = link.dataset.shelfLink!
+        update()
+        link.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      })
+    }
+    find('[data-everywhere]').addEventListener('click', (event) => {
+      if (!isPlainClick(event)) return
+      event.preventDefault()
+      shelfField.value = ''
+      update()
+      input.focus()
+    })
+    find('[data-reset]').addEventListener('click', (event) => {
+      if (!isPlainClick(event)) return
+      event.preventDefault()
+      input.value = shelfField.value = ''
+      update()
+      input.focus()
+    })
+    input.addEventListener('input', update)
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      update()
+      input.blur()
+    })
+    update()
+  }
+
+  document.addEventListener('astro:page-load', initCatalogue)
+</script>

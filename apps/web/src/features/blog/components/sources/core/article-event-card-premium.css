@@ -127,7 +127,7 @@ body.blog-page .prose .article-event-card--featured .article-event-card__surface
 
 .article-event-card__eyebrow {
   margin-bottom: 0.65rem;
-  color: var(--ds-primary);
+  color: var(--ds-primary-ink);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.13em;

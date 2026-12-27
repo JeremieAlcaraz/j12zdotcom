@@ -1,0 +1,16 @@
+---
+import { loadShopProducts } from '@features/shop/model/loadShopProducts'
+import AccompagnementIa from '@features/shop/ui/AccompagnementIa.astro'
+import AccompagnementPage from '@features/shop/ui/AccompagnementPage.astro'
+
+const products = await loadShopProducts('accompagnement/ia')
+---
+
+<AccompagnementPage
+  title="Accompagnement IA"
+  metaTitle="Accompagnement IA et agents IA, à ton niveau | Jérémie Alcaraz"
+  description="Accompagnement IA en quatre niveaux : comprendre, créer ton agent, tester ton idée, construire ton outil. Pas besoin de savoir coder."
+  crumb="IA"
+>
+  <AccompagnementIa products={products} />
+</AccompagnementPage>

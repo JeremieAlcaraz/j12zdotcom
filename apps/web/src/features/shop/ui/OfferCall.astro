@@ -1,0 +1,28 @@
+---
+/** Appel découverte d'une page de vente, avec l'agenda Cal.com intégré. */
+import { DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
+import { LANDING_CALL_IMAGE } from '@features/shop/content/shopLandingImages'
+import { CalScriptBooker } from '@features/shop/ui/CalScriptBooker'
+
+/** bookingUrl : agenda propre à l'offre, sinon l'appel découverte commun. promise vide : pas de ligne. */
+type Props = { title: string; text: string; promise?: string; bookingUrl?: string }
+
+const { title, text, promise = 'Sans engagement', bookingUrl = DISCOVERY_CALL_URL } = Astro.props
+---
+
+<section id="agenda" class="soft-wrap soft-section" aria-labelledby="agenda-titre">
+  <div class="soft-tile offer-call" data-tone="lilac">
+    <div>
+      <h2 id="agenda-titre">{title}</h2>
+      <p class="soft-lead">{text}</p>
+      {promise && <p class="offer-call__promise">{promise}</p>}
+    </div>
+    <img {...LANDING_CALL_IMAGE} loading="lazy" />
+    <div class="offer-call__agenda">
+      <div>
+        <CalScriptBooker client:visible={{ rootMargin: '600px' }} calLink={new URL(bookingUrl).pathname.slice(1)} />
+      </div>
+      <a class="soft-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">Ouvrir l’agenda dans un nouvel onglet</a>
+    </div>
+  </div>
+</section>

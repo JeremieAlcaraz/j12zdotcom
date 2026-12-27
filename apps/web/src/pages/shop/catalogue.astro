@@ -1,0 +1,6 @@
+---
+/** Ancienne adresse de la boutique : mène à /shop en gardant le rayon et la recherche. */
+export const prerender = false
+
+return Astro.redirect(`/shop${Astro.url.search}`, 301)
+---

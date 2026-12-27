@@ -60,8 +60,15 @@ export const OFFER_TYPES = [
   'formation',
   'coaching',
   'ateliers',
+  'integration',
   'ticket',
 ] as const
+
+/**
+ * - `from`  : prix de départ, affiché « À partir de … »
+ * - `quote` : pas de prix public, affiché « Sur devis ». Jamais gratuit, jamais achetable en ligne.
+ */
+export const PRICE_TYPES = ['from', 'quote'] as const
 
 // Canonical split status model
 export const EDITORIAL_STATUSES = ['dev', 'draft', 'review', 'published'] as const
@@ -120,6 +127,7 @@ export interface EventPrerequisites {
 
 export type Mode = (typeof MODES)[number]
 export type OfferType = (typeof OFFER_TYPES)[number]
+export type PriceType = (typeof PRICE_TYPES)[number]
 export type EditorialStatus = (typeof EDITORIAL_STATUSES)[number]
 export type EventLifecycleStatus = (typeof EVENT_LIFECYCLE_STATUSES)[number]
 export type OfferLifecycleStatus = (typeof OFFER_LIFECYCLE_STATUSES)[number]

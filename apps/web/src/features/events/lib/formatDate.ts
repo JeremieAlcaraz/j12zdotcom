@@ -45,3 +45,16 @@ export function formatEventDate(eventDate: string): string {
   if (!day || !datePart || !month || !hours || !minutes) return eventDate
   return `${day} ${datePart} ${month} · ${hours}h${minutes}`
 }
+
+const longDateFormatter = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: EVENT_TIME_ZONE,
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
+
+/** Ex: "2026-08-27T12:30:00+02:00" → "27 août 2026" */
+export function formatEventLongDate(eventDate: string): string {
+  const date = new Date(eventDate)
+  return Number.isNaN(date.getTime()) ? eventDate : longDateFormatter.format(date)
+}

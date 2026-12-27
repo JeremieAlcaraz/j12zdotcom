@@ -1,0 +1,113 @@
+---
+/** Page de vente /shop/formation-communication-ia. Textes dans content/communicationIa.ts. */
+import '@features/shop/ui/offer-page.css'
+import '@features/shop/ui/offer-reveal.css'
+import '@features/shop/ui/communication-ia.css'
+import {
+  COMMUNICATION_DELIVERABLES,
+  COMMUNICATION_MOODS,
+  COMMUNICATION_STEPS,
+  COMMUNICATION_TEAM,
+  buildCommunicationQuestions,
+} from '@features/shop/content/communicationIa'
+import { COMMUNICATION_HERO_IMAGE, COMMUNICATION_IMAGES, LANDING_TOPIC_IMAGES } from '@features/shop/content/shopLandingImages'
+import type { ShopProduct } from '@features/shop/model/types'
+import OfferCall from '@features/shop/ui/OfferCall.astro'
+import OfferMoods from '@features/shop/ui/OfferMoods.astro'
+import OfferNext from '@features/shop/ui/OfferNext.astro'
+import OfferQuestions from '@features/shop/ui/OfferQuestions.astro'
+
+type Props = { product: ShopProduct }
+
+const { product } = Astro.props
+---
+
+<div class="soft offer offer-reveal communication">
+  <header class="offer-hero offer-hero--cast" data-tone="violet">
+    <div class="soft-wrap">
+      <div>
+        <a class="soft-link" href="/accompagnement/ia">Retour à l’accompagnement IA</a>
+        <h1>L’IA au service de votre équipe</h1>
+        <p class="soft-lead">Un parcours concret pour les TPE, les associations et les petites équipes qui veulent alléger leur communication et leur administratif.</p>
+        <ul class="offer-facts">
+          <li>3&nbsp;mois</li>
+          <li>{product.price}</li>
+          <li>Financement possible</li>
+        </ul>
+        <div class="soft-actions">
+          <a class="soft-button" href="#agenda">Parler de votre projet</a>
+        </div>
+      </div>
+      <img {...COMMUNICATION_HERO_IMAGE} fetchpriority="high" />
+    </div>
+  </header>
+
+  <OfferMoods label="Avant et après la formation" moods={COMMUNICATION_MOODS} />
+
+  <section class="soft-wrap soft-section" aria-labelledby="parcours-titre">
+    <h2 id="parcours-titre">Un parcours en 4 temps</h2>
+    <ol class="communication-path">
+      {COMMUNICATION_STEPS.map(({ tone, image, title, text }) => (
+        <li class="offer-drawn">
+          <div data-tone={tone}>
+            <img {...image} loading="lazy" />
+          </div>
+          <h3>{title}</h3>
+          <p class="soft-note">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="soft-wrap soft-section communication-kit" aria-labelledby="livrables-titre">
+    <div class="soft-tile" data-tone="violet">
+      <img {...COMMUNICATION_IMAGES.kit} loading="lazy" />
+    </div>
+    <div>
+      <h2 id="livrables-titre">Ce avec quoi vous repartez</h2>
+      <ul>
+        {COMMUNICATION_DELIVERABLES.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="soft-section offer-band" data-tone="pale" aria-labelledby="duo-titre">
+    <div class="soft-wrap">
+      <h2 id="duo-titre">Un duo pour vous accompagner</h2>
+      <div class="communication-duo">
+        {COMMUNICATION_TEAM.map(({ name, linkedin, photo, role, company, text }) => (
+          <div>
+            <img {...photo} alt={`Portrait de ${name}`} loading="lazy" />
+            <div>
+              <h3>
+                <a class="soft-link" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name}, profil LinkedIn`}>{name}</a>
+              </h3>
+              <p class="communication-duo__role">
+                {role}
+                {company && <a class="soft-link" href={company.href} target="_blank" rel="noopener noreferrer">{company.label}</a>}
+              </p>
+              <p class="soft-note">{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <OfferQuestions title="Vos questions, nos réponses" questions={buildCommunicationQuestions(product.price)} />
+
+  <OfferCall
+    title="Parlons de votre projet"
+    text="On fait le point sur vos besoins, votre calendrier et le format qui vous convient. Vous recevez ensuite un devis."
+    promise=""
+    bookingUrl={product.ctaUrl}
+  />
+
+  <OfferNext
+    tone="violet"
+    image={{ ...LANDING_TOPIC_IMAGES.ai, alt: '' }}
+    title={'Vous avancez en solo\u00a0?'}
+    text="Je t’accompagne aussi en individuel, pour comprendre l’IA ou créer ton propre agent."
+    link={{ label: 'Voir l’accompagnement IA', href: '/accompagnement/ia' }}
+  />
+</div>

@@ -1,7 +1,7 @@
 export const shopComponentsRegistry = [
   {
     component: 'DeclarativeProductDetailPage',
-    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable, checklist légère, bloc tarifaire, modules en stepper, duo intervenants enrichi (photos/liens sociaux) et CTA calendrier responsive.',
+    role: 'Page détail déclarative des offres shop, avec sections réutilisables dont avant/après configurable, checklist légère, bloc tarifaire avec CTA optionnel, modules en stepper, duo intervenants enrichi (photos/liens sociaux) et CTA calendrier responsive.',
     source: './DeclarativeProductDetailPage',
     type: 'detail',
   },
@@ -12,9 +12,87 @@ export const shopComponentsRegistry = [
     type: 'editorial',
   },
   {
-    component: 'ProductCard',
-    role: 'Carte produit de listing shop avec labels, tags et CTA accessibles pour explorer les offres.',
-    source: './ProductCard',
+    component: 'ShopLanding',
+    role: 'Page /accompagnement/notion : hero avec Jérémie, trois entrées colorées reliées à leur section, témoignages et accordéon Allô. Images à changer dans content/shopLandingImages.ts.',
+    source: './ShopLanding.astro',
+    type: 'listing',
+  },
+  {
+    component: 'AccompagnementHub',
+    role: 'Page /accompagnement : choix entre Notion et IA, aide au choix, avis et bande Ticket Rose.',
+    source: './AccompagnementHub.astro',
+    type: 'listing',
+  },
+  {
+    component: 'AccompagnementIa',
+    role: 'Page /accompagnement/ia : quatre niveaux, offre équipe, règles et questions. Textes dans content/accompagnementIa.ts.',
+    source: './AccompagnementIa.astro',
+    type: 'listing',
+  },
+  {
+    component: 'IntegrationNotionPage',
+    role: 'Page de vente /shop/integration-notion : étapes, livrables, questions et agenda Cal.com. Textes dans content/integrationNotion.ts.',
+    source: './IntegrationNotionPage.astro',
+    type: 'detail',
+  },
+  {
+    component: 'CoachingNotionPage',
+    role: 'Page de vente /shop/coaching-notion : deux formules, étapes, avis, questions et agenda Cal.com. Textes et tarif du carnet dans content/coachingNotion.ts.',
+    source: './CoachingNotionPage.astro',
+    type: 'detail',
+  },
+  {
+    component: 'FormationNotionPage',
+    role: 'Page de vente /shop/formation-notion : avant/après, trois temps, déroulé, avis, questions et agenda. Textes dans content/formationNotion.ts.',
+    source: './FormationNotionPage.astro',
+    type: 'detail',
+  },
+  {
+    component: 'CommunicationIaPage',
+    role: 'Page de vente /shop/formation-communication-ia : avant/après, quatre temps, livrables, duo, questions et agenda dédié. Textes dans content/communicationIa.ts.',
+    source: './CommunicationIaPage.astro',
+    type: 'detail',
+  },
+  {
+    component: 'OfferMoods',
+    role: 'Avant / après illustré d’une page de vente. Partagé par Formation Notion et Communication IA.',
+    source: './OfferMoods.astro',
+    type: 'detail',
+  },
+  {
+    component: 'OfferQuestions',
+    role: 'Questions d’une page de vente avec leurs données structurées. Partagé par Coaching, Formation Notion et Communication IA.',
+    source: './OfferQuestions.astro',
+    type: 'detail',
+  },
+  {
+    component: 'OfferCall',
+    role: 'Appel découverte avec agenda Cal.com intégré. Partagé par Coaching, Formation Notion et Communication IA.',
+    source: './OfferCall.astro',
+    type: 'detail',
+  },
+  {
+    component: 'OfferNext',
+    role: 'Renvoi vers une autre offre en bas de page. Partagé par Coaching, Formation Notion et Communication IA.',
+    source: './OfferNext.astro',
+    type: 'detail',
+  },
+  {
+    component: 'ShopReviews',
+    role: 'Bloc d’avis clients partagé par les pages d’accompagnement.',
+    source: './ShopReviews.astro',
+    type: 'listing',
+  },
+  {
+    component: 'ShopTicketBand',
+    role: 'Bande Ticket Rose gratuit partagée par le choix et la page IA.',
+    source: './ShopTicketBand.astro',
+    type: 'listing',
+  },
+  {
+    component: 'ShopLandingDrawings',
+    role: 'Dessins SVG réutilisables de /shop : fenêtre Notion, blocs et étoile.',
+    source: './ShopLandingDrawings.astro',
     type: 'listing',
   },
   {
@@ -31,7 +109,7 @@ export const shopComponentsRegistry = [
   },
   {
     component: 'CalScriptBooker',
-    role: 'Embed Cal.com inline avec hauteur responsive et fallback externe pour les CTA de rendez-vous shop.',
+    role: 'Embed Cal.com inline avec hauteur responsive pour les CTA de rendez-vous shop.',
     source: './CalScriptBooker',
     type: 'integration',
   },

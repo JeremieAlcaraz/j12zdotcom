@@ -1,0 +1,20 @@
+---
+/** Avant / après illustré d'une page de vente. */
+import type { LandingImage } from '@features/shop/content/shopLandingImages'
+
+type Props = { label: string; moods: { tone: string; image: LandingImage; title: string; lines: string[] }[] }
+
+const { label, moods } = Astro.props
+---
+
+<section class="soft-wrap soft-section offer-moods offer-drawn" aria-label={label}>
+  {moods.map(({ tone, image, title, lines }) => (
+    <div data-tone={tone}>
+      <img {...image} loading="lazy" />
+      <h2>{title}</h2>
+      <ul>
+        {lines.map((line) => <li>{line}</li>)}
+      </ul>
+    </div>
+  ))}
+</section>

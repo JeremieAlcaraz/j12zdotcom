@@ -1,4 +1,5 @@
 import { createClient } from '@jeremie/db'
+import { formatOfferPrice } from './price'
 import type { ShopProduct } from './types'
 
 type ActiveOfferPriceRow = {
@@ -10,7 +11,6 @@ type ActiveOfferPriceRow = {
 type PriceOverride = {
   priceValue: number
   currency: string
-  price: string
 }
 
 const REQUIRED_DB_ENV = [
@@ -45,11 +45,6 @@ function toDisplayCurrency(value?: string | null): string {
   if (normalized === 'eur') return '€'
   if (normalized === 'usd') return '$'
   return normalized.toUpperCase()
-}
-
-function formatDisplayPrice(priceValue: number, currency: string): string {
-  if (priceValue === 0) return 'Gratuit'
-  return `${Number.isInteger(priceValue) ? priceValue : priceValue.toFixed(2)} ${currency}`
 }
 
 async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
@@ -95,7 +90,6 @@ export async function loadActiveOfferPriceOverrides(): Promise<Record<string, Pr
       overrides[slug] = {
         priceValue,
         currency,
-        price: formatDisplayPrice(priceValue, currency),
       }
     }
 
@@ -111,13 +105,14 @@ export function applyOfferPriceOverrides(
 ): ShopProduct[] {
   return products.map(product => {
     const override = overrides[product.slug]
-    if (!override) return product
+    // Une offre sur devis n'a pas de prix public, même si une version de prix traîne en base.
+    if (!override || product.priceType === 'quote') return product
 
     return {
       ...product,
       priceValue: override.priceValue,
       currency: override.currency,
-      price: override.price,
+      price: formatOfferPrice(override.priceValue, override.currency, product.priceType),
     }
   })
 }

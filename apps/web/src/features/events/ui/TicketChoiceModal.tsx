@@ -92,7 +92,7 @@ export default function TicketChoiceModal({ isOpen, onClose }: TicketChoiceModal
               <button
                 onClick={onClose}
                 className="w-full mt-6 font-bold py-3 rounded-2xl transition-all hover:opacity-80 text-sm"
-                style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary)' }}
+                style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, transparent)', color: 'var(--ds-primary-ink)' }}
               >
                 Annuler
               </button>

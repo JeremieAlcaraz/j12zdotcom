@@ -54,15 +54,13 @@ const cases = [
   {
     template: "order_confirmation",
     data: {
-      customerEmail: "client@example.test",
       productName: "Produit démo",
       amountTotal: 4900,
       currency: "eur",
       stripeSessionId: "cs_test_1234567890",
       downloadUrl: "https://jeremiealcaraz.com/download/demo",
-      testimonialUrl: "https://jeremiealcaraz.com/testimonial?offerSlug=demo",
     },
-    expectAttachment: false,
+    expectAttachment: true,
   },
   {
     template: "reset_password",

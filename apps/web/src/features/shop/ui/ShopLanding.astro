@@ -1,0 +1,201 @@
+---
+import '@features/shop/ui/shop-landing.css'
+import '@features/shop/ui/shop-catalogue.css'
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+import { buildShopLanding, DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
+import {
+  LANDING_CALL_IMAGE,
+  LANDING_DOOR_IMAGES,
+  LANDING_HERO_IMAGE,
+  LANDING_TILE_IMAGES,
+} from '@features/shop/content/shopLandingImages'
+import { buildCatalogue, catalogueHref } from '@features/shop/lib/catalogue'
+import type { ShopProduct } from '@features/shop/model/types'
+import ShopReviews from '@features/shop/ui/ShopReviews.astro'
+
+type Props = { products: ShopProduct[] }
+
+const { learnRows, learnTeaser, integration, ticket, needs } = buildShopLanding(Astro.props.products)
+const hasTemplates = buildCatalogue(Astro.props.products).some((item) => item.shelf === 'templates')
+const equipHref = catalogueHref({ shelf: hasTemplates ? 'templates' : '' })
+
+const todoux = '/images/reactions/todoux'
+---
+
+<div class="shop-landing" data-shop-landing>
+  <header class="shop-landing__hero">
+    <div class="shop-landing__wrap shop-landing__hero-grid">
+      <div class="shop-landing__hero-text">
+        <a class="shop-landing__back" href="/accompagnement">Retour à l’accompagnement</a>
+        <h1>Range ton Notion, garde ta&nbsp;douceur.</h1>
+        <p>Formation, coaching et intégration&nbsp;Notion.</p>
+      </div>
+      <img class="shop-landing__hero-image" {...LANDING_HERO_IMAGE} fetchpriority="high" />
+    </div>
+  </header>
+
+  <nav class="shop-landing__doors" aria-label="Choisir une entrée">
+    <div class="shop-landing__wrap">
+      <div class="shop-landing__peek">
+        <img src={`${todoux}/wow.webp`} alt="" width="498" height="437" />
+      </div>
+      <div class="shop-landing__bubble-area">
+        <p class="shop-landing__bubble">Alors, on commence par&nbsp;quoi&nbsp;?</p>
+      </div>
+      <ul>
+        <li>
+          <a href="#me-former" class="shop-landing__door" data-tone="learn">
+            <img {...LANDING_DOOR_IMAGES.learn} />
+            <span class="shop-landing__door-text">
+              <span class="shop-landing__door-title">Me former</span>
+              <span class="shop-landing__door-price">{learnTeaser}</span>
+            </span>
+          </a>
+        </li>
+        {integration && (
+          <li>
+            <a href="#faire-installer" class="shop-landing__door" data-tone="delegate">
+              <img {...LANDING_DOOR_IMAGES.delegate} />
+              <span class="shop-landing__door-text">
+                <span class="shop-landing__door-title">Faire installer</span>
+                <span class="shop-landing__door-price">{integration.price}</span>
+              </span>
+            </a>
+          </li>
+        )}
+        <li>
+          <a href="/shop" class="shop-landing__door" data-tone="try">
+            <img {...LANDING_DOOR_IMAGES.equip} />
+            <span class="shop-landing__door-text">
+              <span class="shop-landing__door-title">M’équiper</span>
+              <span class="shop-landing__door-price">Essai gratuit</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+      <p class="shop-landing__browse">
+        <a class="shop-link" href="/shop">Parcourir toute la boutique</a>
+      </p>
+    </div>
+  </nav>
+
+  <section id="me-former" class="shop-landing__wrap shop-landing__section" aria-labelledby="me-former-titre">
+    <div class="shop-landing__text">
+      <h2 id="me-former-titre">Apprends sur ton propre espace, pas sur un exemple.</h2>
+      <ul class="shop-landing__rows">
+        {learnRows.map((row) => (
+          <li>
+            <a href={row.href}>
+              <span>
+                {row.name}
+                <small>{row.detail}</small>
+              </span>
+              <b>{row.price}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
+        Réserver un appel découverte
+      </a>
+    </div>
+    <div class="shop-landing__tile" data-tone="learn">
+      <img {...LANDING_TILE_IMAGES.learn} loading="lazy" />
+    </div>
+  </section>
+
+  {integration && (
+    <section
+      id="faire-installer"
+      class="shop-landing__wrap shop-landing__section shop-landing__section--reverse"
+      aria-labelledby="faire-installer-titre"
+    >
+      <div class="shop-landing__text">
+        <h2 id="faire-installer-titre">Tu délègues,<br />je construis.</h2>
+        <p>Ton espace Notion installé, relié à tes outils et prêt à&nbsp;l’emploi.</p>
+        <ul class="shop-landing__rows">
+          <li>2 allers-retours de corrections</li>
+          <li>Une session de prise en main et un guide</li>
+          <li>30 jours de suivi après la livraison</li>
+        </ul>
+        <div class="shop-landing__action">
+          <a class="shop-landing__button" href={integration.href}>Découvrir l’intégration</a>
+          <strong>{integration.price}</strong>
+        </div>
+      </div>
+      <div class="shop-landing__tile" data-tone="delegate">
+        <img {...LANDING_TILE_IMAGES.delegate} loading="lazy" />
+      </div>
+    </section>
+  )}
+
+  <section id="m-equiper" class="shop-landing__wrap shop-landing__section" aria-labelledby="m-equiper-titre">
+    <div class="shop-landing__text">
+      <h2 id="m-equiper-titre">Commence par un essai gratuit.</h2>
+      <p>Avec ton compte, tu reçois un Ticket Rose chaque mois : ta place pour un événement en ligne. Il se renouvelle, sans se cumuler.</p>
+      <div class="shop-landing__action">
+        <a class="shop-landing__button" href={FREE_TICKET.href}>{FREE_TICKET.cta}</a>
+        <strong>{FREE_TICKET.price}</strong>
+        <a class="shop-link" href={equipHref}>{hasTemplates ? 'Voir les templates' : 'Parcourir la boutique'}</a>
+      </div>
+      {ticket && (
+        <p class="shop-landing__next">
+          Envie de venir plus souvent&nbsp;? <a href={ticket.href}>Le Ticket Violet ({ticket.price})</a> reste valable tant que tu ne l’utilises pas.
+        </p>
+      )}
+    </div>
+    <div class="shop-landing__tile" data-tone="try">
+      {hasTemplates ? (
+        <img {...LANDING_TILE_IMAGES.equip} loading="lazy" />
+      ) : (
+        <svg viewBox="0 0 540 480" aria-hidden="true" focusable="false">
+          <image href={FREE_TICKET.image} x="60" y="121" width="420" height="238" transform="rotate(-9 270 240)"></image>
+        </svg>
+      )}
+    </div>
+  </section>
+
+  <ShopReviews />
+
+  {needs.length > 0 && (
+    <section class="shop-landing__wrap" aria-labelledby="allo-titre">
+      <div class="shop-landing__call" data-tone="call">
+        <div class="shop-landing__call-text">
+          <h2 id="allo-titre">Allô, tu as besoin de&nbsp;quoi&nbsp;?</h2>
+          {/* Accordéon natif : clavier et lecteurs d'écran gérés par le navigateur, une réponse ouverte à la fois. */}
+          <div class="shop-landing__needs">
+            {needs.map((need, index) => (
+              <details name="shop-need" open={index === 0}>
+                <summary>{need.phrase}</summary>
+                <div class="shop-landing__answer">
+                  <p>
+                    <a href={need.href}>{need.offer}</a>&nbsp;: {need.description}
+                  </p>
+                  <div class="shop-landing__action">
+                    {need.cta ? (
+                      <a class="shop-landing__button" href={need.cta.href}>{need.cta.label}</a>
+                    ) : (
+                      <a class="shop-landing__button" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">
+                        On en parle 20 minutes
+                      </a>
+                    )}
+                    <strong>{need.price}</strong>
+                  </div>
+                  {need.next && (
+                    <p class="shop-landing__next"><a href={need.next.href}>{need.next.label}</a></p>
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+        <div class="shop-landing__call-image">
+          <img {...LANDING_CALL_IMAGE} loading="lazy" />
+        </div>
+      </div>
+      <p class="shop-landing__browse shop-landing__browse--end">
+        <a class="shop-link" href="/shop">Ou parcours toute la boutique</a>
+      </p>
+    </section>
+  )}
+</div>

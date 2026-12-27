@@ -1,9 +1,8 @@
 ---
 import BlogLayout from '@/layouts/Blog.astro'
 import BlogListingClient from '@/features/blog/BlogListingClient'
-import { getSinglePage } from '@shared/utils/contentParser'
-import type { ArticleItem } from '@/features/blog/BlogListingClient'
-import { isPublicContent } from '@/content/visibility'
+import { getArticleItems } from '@/features/blog/model/listing'
+import SoftTicketBand from '@site/home/ui/SoftTicketBand.astro'
 
 // Feature flag — process.env fonctionne en frontmatter server-side
 const blogEnabled = process.env.BLOG_ENABLED !== 'false'
@@ -11,73 +10,18 @@ if (!blogEnabled) {
   return Astro.redirect('/blog/coming-soon', 302)
 }
 
-const BLOG_FOLDER = 'articles'
-
-const allPosts = await getSinglePage(BLOG_FOLDER)
-const published = allPosts
-  .filter(p => isPublicContent({ editorialStatus: p.data.editorialStatus }))
-  .sort((a, b) => {
-    const da = new Date(a.data.publishedAt ?? a.data.date).getTime()
-    const db = new Date(b.data.publishedAt ?? b.data.date).getTime()
-    return db - da || a.id.localeCompare(b.id)
-  })
-
-function getStockCover(slug: string) {
-  return `https://picsum.photos/seed/blog-new-${slug}/800/1000`
-}
-
-function resolvePostImage(slug: string, image: string | undefined) {
-  if (image && image !== '/img_opt/image-placeholder.png') return image
-  return getStockCover(slug)
-}
-
-function themeLabel(themes: string[] | undefined) {
-  const map: Record<string, string> = {
-    creativite: 'Créativité',
-    numerique: 'Numérique',
-    'prendre-soin': 'Prendre soin',
-    productivite: 'Productivité',
-    notion: 'Notion',
-    automatisation: 'Automatisation',
-    ai: 'IA',
-    organisation: 'Organisation',
-    freelance: 'Freelance',
-    sante: 'Santé',
-    design: 'Design',
-    systemes: 'Systèmes',
-    lenteur: 'Lenteur',
-    pensee: 'Pensée',
-    rituels: 'Rituels',
-    outils: 'Outils',
-  }
-  return themes?.[0] ? (map[themes[0]] ?? themes[0]) : 'Article'
-}
-
-function formatDate(d: Date | string | undefined) {
-  if (!d) return ''
-  return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-}
-
-const mdxArticles: ArticleItem[] = published.map(post => {
-  const slug = post.id
-  return {
-    id: slug,
-    title: post.data.title ?? '',
-    desc: post.data.excerpt ?? post.data.description ?? '',
-    img: resolvePostImage(slug, post.data.image),
-    date: formatDate(post.data.publishedAt ?? post.data.date),
-    time: '5 min',
-    category: themeLabel(post.data.themes),
-    href: `/blog/${slug}`,
-  }
-})
-
-const articles: ArticleItem[] = mdxArticles
+const articles = await getArticleItems()
 ---
 
 <BlogLayout
   title="Blog — Douceur & Code"
   description="Des articles rédigés en douceur, entre numérique, créativité et prendre-soin."
 >
-  <BlogListingClient articles={articles} client:load />
+  <main class="soft">
+    <BlogListingClient articles={articles} client:load />
+    <SoftTicketBand
+      title="Passe de la lecture à la pratique"
+      text="Avec ton Ticket Rose, tu participes gratuitement à un atelier en ligne."
+    />
+  </main>
 </BlogLayout>

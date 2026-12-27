@@ -1,0 +1,17 @@
+/* Entrée des blocs d'une fiche de la boutique, réglée bloc par bloc par enterStyle(). */
+@keyframes shop-enter {
+  from {
+    opacity: 0;
+    transform: var(--shop-enter-from);
+  }
+}
+
+:root {
+  --shop-enter: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --shop-enter: shop-enter;
+  }
+}

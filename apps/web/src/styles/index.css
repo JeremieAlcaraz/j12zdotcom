@@ -53,6 +53,8 @@
 @import '@jeremie/tokens/themes/dark.css';
 @import './adapters/bridges.css';
 @import './tokens/card.css';
+@import './tokens/page.css';
+@import './soft-page.css';
 @import './adapters/active.css';
 
 @layer base {
@@ -76,37 +78,6 @@
   /* @import "./navigation.css"; */
   /* @import "./buttons.css"; */
   /* @import "./search.css"; */
-
-  /* Shared header shell protections used by layouts rendering the global Header. */
-  .app-header-shell {
-    isolation: isolate;
-  }
-
-  /*
-   * During rubber-band/overscroll above the page, extend the solid theme
-   * surface above every header shell so decorative page backgrounds cannot
-   * flash behind the navbar.
-   */
-  .app-header-shell::before {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: 100%;
-    height: 100vh;
-    background-color: var(--color-base-100);
-    pointer-events: none;
-    z-index: -1;
-  }
-
-  /* Dark-mode bottom delimiter for shared header shells (subtle white glow on lower edge only). */
-  :root[data-theme='night'] .app-header-shell,
-  [data-theme='night'] .app-header-shell,
-  :root[data-theme='douceurDark'] .app-header-shell,
-  [data-theme='douceurDark'] .app-header-shell {
-    box-shadow:
-      inset 0 -1px 0 rgb(255 255 255 / 0.14),
-      0 14px 24px -22px rgb(255 255 255 / 0.45);
-  }
 
   /* Highlight styles – héritent de la couleur .prose */
   .prose :where(.hl, mark) {

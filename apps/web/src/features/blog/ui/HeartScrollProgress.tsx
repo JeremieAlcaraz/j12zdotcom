@@ -20,7 +20,7 @@ export const HeartScrollProgress: React.FC = () => {
   }, [smoothProgress])
 
   return (
-    <div className="fixed bottom-8 left-8 z-40 hidden md:flex flex-col items-center gap-1.5 pointer-events-none">
+    <div className="fixed bottom-[calc(2rem+var(--site-tabs-space,0px))] left-8 z-40 hidden md:flex flex-col items-center gap-1.5 pointer-events-none">
       <div className="relative w-14 h-14">
         <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-lg">
           <defs>

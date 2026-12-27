@@ -1,0 +1,56 @@
+---
+/** Image d'une offre : un dessin de /shop sur la couleur de son rayon. Demande <ShopLandingDrawings /> dans la page. */
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+import type { ShelfId } from '@features/shop/lib/catalogue'
+
+type Props = { slug: string; shelf: ShelfId }
+type Drawing = { id: string; x: number; y: number; scale: number }
+
+const { slug, shelf } = Astro.props
+
+const TONES: Record<ShelfId, string> = {
+  templates: 'try',
+  outils: 'try',
+  formations: 'learn',
+  services: 'delegate',
+  evenements: 'event',
+}
+
+/* Cadre de 360 x 240 */
+const star = (x: number, y: number, scale = 1): Drawing => ({ id: 'star', x, y, scale })
+const ticketStars = [star(334, 40, 0.7), star(326, 206, 0.9)]
+const byShelf: Record<ShelfId, Drawing[]> = {
+  templates: [{ id: 'window', x: 72, y: 36, scale: 0.72 }, star(318, 52)],
+  outils: [{ id: 'blocks', x: 62, y: 62, scale: 0.71 }],
+  formations: [{ id: 'window', x: 72, y: 36, scale: 0.72 }, star(318, 52)],
+  services: [{ id: 'blocks', x: 62, y: 62, scale: 0.71 }],
+  evenements: ticketStars,
+}
+const bySlug: Record<string, Drawing[]> = {
+  'test-crm-starter': [{ id: 'contacts', x: 72, y: 36, scale: 0.72 }, star(318, 192)],
+  'test-second-cerveau': [{ id: 'brain', x: 90, y: 42, scale: 1 }, star(62, 70, 0.8), star(306, 58)],
+  'test-suivi-projets': [{ id: 'kanban', x: 72, y: 36, scale: 0.72 }, star(318, 192)],
+  'test-atelier-notion': [{ id: 'live', x: 72, y: 36, scale: 0.72 }, star(318, 52)],
+  'coaching-notion': [{ id: 'bubbles', x: 66, y: 44, scale: 1 }],
+  'formation-communication-ia': [{ id: 'spark', x: 92, y: 40, scale: 1 }, star(58, 74, 0.9), star(306, 178)],
+}
+
+const drawings = bySlug[slug] ?? byShelf[shelf]
+
+/* Les mêmes tickets que dans le portefeuille */
+const ticket = bySlug[slug] || shelf !== 'evenements' ? null : slug === FREE_TICKET.slug ? FREE_TICKET.image : '/ticket-paid.svg'
+---
+
+<div class="shop-cover" data-tone={TONES[shelf]}>
+  <svg viewBox="0 0 360 240" aria-hidden="true" focusable="false">
+    {ticket && <image href={ticket} x="45" y="43" width="270" height="153" transform="rotate(-9 180 120)"></image>}
+    {drawings.map(({ id, x, y, scale }) => (
+      <use
+        href={`#shop-${id}`}
+        transform={`translate(${x} ${y}) scale(${scale})`}
+        style={`--draw-scale:${scale}`}
+      ></use>
+    ))}
+  </svg>
+  <slot />
+</div>

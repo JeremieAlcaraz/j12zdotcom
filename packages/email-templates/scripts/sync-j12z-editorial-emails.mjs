@@ -1,16 +1,16 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { isIP } from 'node:net'
-import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { mimicontentExportDir } from '../../../scripts/mimicontent-export-source.mjs'
+
 export const SUPPORTED_SCHEMA_VERSION = '1.0.0-internal-email'
 
-const defaultSourceRoot = resolve(
-  process.env.J12Z_EDITORIAL_EMAIL_EXPORT_DIR ??
-    join(homedir(), 'c/j12zcontent/exports/j12zdotcom/internal')
-)
+// Resolved on use: importing this module must not touch Git.
+const defaultSourceRoot = () =>
+  resolve(process.env.J12Z_EDITORIAL_EMAIL_EXPORT_DIR ?? mimicontentExportDir('internal'))
 const defaultOutputPath = resolve(
   dirname(fileURLToPath(import.meta.url)),
   '../src/generated/j12z-content/editorial-emails.ts'
@@ -319,7 +319,7 @@ export function renderGeneratedModule({
 }
 
 export function syncEditorialEmails({
-  sourceRoot = defaultSourceRoot,
+  sourceRoot = defaultSourceRoot(),
   outputPath = defaultOutputPath,
   check = false,
 } = {}) {
@@ -353,7 +353,7 @@ export function syncEditorialEmails({
 }
 
 function parseArguments(args) {
-  const options = { check: false, sourceRoot: defaultSourceRoot, outputPath: defaultOutputPath }
+  const options = { check: false, sourceRoot: undefined, outputPath: defaultOutputPath }
   for (let index = 0; index < args.length; index += 1) {
     const argument = args[index]
     if (argument === '--check') options.check = true

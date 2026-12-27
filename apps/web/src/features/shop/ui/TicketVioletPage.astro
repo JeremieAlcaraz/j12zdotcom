@@ -1,0 +1,95 @@
+---
+/** Page de vente /shop/ticket-violet. Textes dans content/ticketViolet.ts. */
+import '@features/shop/ui/offer-page.css'
+import '@features/shop/ui/offer-reveal.css'
+import '@features/shop/ui/ticket-violet.css'
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+import { TICKET_VIOLET_CARDS, TICKET_VIOLET_IMAGES, TICKET_VIOLET_QUESTIONS } from '@features/shop/content/ticketViolet'
+import { TicketCards } from '@features/shop/islands/TicketCards'
+import { TicketCheckoutButton } from '@features/shop/islands/TicketCheckoutButton'
+import { TicketRedeemButton } from '@features/shop/islands/TicketRedeemButton'
+import type { ShopProduct } from '@features/shop/model/types'
+import OfferQuestions from '@features/shop/ui/OfferQuestions.astro'
+
+type Props = { product: ShopProduct }
+
+const { product } = Astro.props
+---
+
+<div class="soft offer offer-reveal ticket">
+  <header class="offer-hero offer-hero--cast" data-tone="lilac">
+    <div class="soft-wrap">
+      <div>
+        <a class="soft-link" href="/shop" data-shop-back>Retour à la boutique</a>
+        <h1>Ton Ticket Violet, pour venir quand tu veux</h1>
+        <p class="soft-lead">Une place d’avance pour l’atelier en ligne de ton choix.</p>
+        <p class="ticket-price">{product.price}</p>
+        <div class="soft-actions">
+          <TicketCheckoutButton client:load slug={product.slug} label="Acheter un Ticket Violet" />
+          <TicketRedeemButton client:load />
+        </div>
+      </div>
+      <img {...TICKET_VIOLET_IMAGES.hero} fetchpriority="high" />
+    </div>
+  </header>
+
+  <section class="soft-wrap soft-section" aria-labelledby="tickets-titre">
+    <h2 id="tickets-titre">Rose ou Violet&nbsp;?</h2>
+    <div class="ticket-duo">
+      <div data-tone="pale">
+        <img {...TICKET_VIOLET_IMAGES.rose} loading="lazy" />
+        <div>
+          <h3>Rose, pour découvrir</h3>
+          <ul>
+            <li>Gratuit, avec ton compte</li>
+            <li>Il revient chaque mois</li>
+            <li>Il ne se cumule pas</li>
+          </ul>
+          <a class="soft-link" href={FREE_TICKET.href}>{FREE_TICKET.cta}</a>
+        </div>
+      </div>
+      <div data-tone="lilac">
+        <img {...TICKET_VIOLET_IMAGES.violet} loading="lazy" />
+        <div>
+          <h3>Violet, pour revenir</h3>
+          <ul>
+            <li>{product.price}, quand tu en as besoin</li>
+            <li>Il reste valable jusqu’à ce que tu l’utilises</li>
+            <li>Tu peux en garder plusieurs</li>
+          </ul>
+          <a class="soft-link" href="#acheter">Acheter un Ticket Violet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft-wrap soft-section" aria-labelledby="fonctionnement-titre">
+    <TicketCards client:visible={{ rootMargin: '300px' }} cards={TICKET_VIOLET_CARDS} />
+  </section>
+
+  <OfferQuestions questions={TICKET_VIOLET_QUESTIONS} />
+
+  <section id="acheter" class="soft-wrap soft-section" aria-labelledby="acheter-titre">
+    <div class="soft-tile offer-call" data-tone="lilac">
+      <div>
+        <h2 id="acheter-titre">On se voit au prochain atelier&nbsp;?</h2>
+        <p class="soft-lead">Garde ta place d’avance, et choisis ton atelier quand ça t’arrange.</p>
+        <div class="soft-actions">
+          <TicketCheckoutButton client:visible slug={product.slug} label={`Acheter un Ticket Violet, ${product.price}`} />
+          <a class="soft-link" href="/events">Voir les ateliers</a>
+        </div>
+      </div>
+      <img {...TICKET_VIOLET_IMAGES.call} loading="lazy" />
+    </div>
+  </section>
+</div>
+
+<script>
+  import { shopReturnHref } from '@features/shop/lib/shopReturn'
+
+  document.addEventListener('astro:page-load', () => {
+    const link = document.querySelector<HTMLAnchorElement>('.ticket [data-shop-back]')
+    const href = shopReturnHref()
+    if (link && href.startsWith('/shop')) link.href = href
+  })
+</script>

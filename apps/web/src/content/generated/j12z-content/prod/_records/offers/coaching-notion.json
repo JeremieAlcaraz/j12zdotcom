@@ -1,0 +1,33 @@
+{
+  "id": "offers/coaching-notion",
+  "collection": "offers",
+  "sourceType": "service",
+  "sourcePath": "content/offers/services/coaching-notion.md",
+  "slug": "coaching-notion",
+  "title": "Coaching Notion",
+  "status": "published",
+  "subtitle": "1 session ou un carnet de 5 sessions, à ton rythme.",
+  "excerpt": "Des sessions individuelles pour avancer sur ton espace Notion.",
+  "tags": [
+    "notion"
+  ],
+  "themes": [
+    "notion"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-12-24T12:50:28Z",
+  "body": "## Deux formules\n- 1 session d’1 h à 100 €, pour débloquer un point précis\n- Un carnet de 5 sessions à 420 €, valable 3 mois\n\n## Entre les sessions\nAvec le carnet, tu peux poser des questions courtes par email. Je te réponds sous 2 jours ouvrés.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "active",
+  "offer_type": "coaching",
+  "price": 100,
+  "currency": "€",
+  "priceType": "from",
+  "ctaLabel": "Voir le coaching",
+  "image": "/covers/shop/soft-offers/coaching-notion.webp",
+  "seoTitle": "Coaching Notion individuel",
+  "seoDescription": "Des sessions individuelles pour débloquer un point précis ou avancer sur ton espace Notion. 1 session à 100 €, carnet de 5 sessions à 420 €.",
+  "featured": false,
+  "isNew": false
+}

@@ -1,0 +1,204 @@
+@layer components {
+  .auth-form [data-slot='card-content'] > * + * {
+    margin-top: 24px;
+  }
+}
+
+.auth-scene {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 720px;
+  padding-bottom: 0;
+}
+
+.auth-scene__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 64px 64px 0 max(24px, calc(50vw - 576px));
+}
+
+.auth-scene__side .soft-lead {
+  max-width: 40ch;
+}
+
+.auth-scene__side img {
+  width: min(100%, 520px);
+  height: auto;
+  margin: 24px auto 0;
+}
+
+.auth-scene__side ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  font-weight: 700;
+}
+
+.auth-scene__side li {
+  position: relative;
+  padding-left: 34px;
+}
+
+.auth-scene__side li::before {
+  position: absolute;
+  top: 5px;
+  left: 4px;
+  width: 16px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 0 4px 4px;
+  box-sizing: content-box;
+  content: '';
+  transform: rotate(-45deg);
+}
+
+.auth-scene__form {
+  align-self: center;
+  width: 100%;
+  max-width: 448px;
+  margin-inline: auto;
+  padding: 56px 24px;
+}
+
+.auth-form {
+  color: var(--page-ink);
+  font: inherit;
+}
+
+.auth-form__label {
+  color: var(--page-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.auth-form__submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.auth-form__or {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  align-items: center;
+  color: var(--page-ink-soft);
+  font-size: 16px;
+}
+
+.auth-form__or::before,
+.auth-form__or::after {
+  flex: 1;
+  height: 1.5px;
+  background: var(--page-line);
+  content: '';
+}
+
+.auth-form .soft-field + button {
+  top: 50%;
+  right: 8px;
+  color: var(--page-ink-soft);
+  translate: 0 -50%;
+}
+
+.auth-form .soft-link {
+  font-size: 16px;
+}
+
+.auth-form__alt {
+  color: var(--page-ink);
+  font-size: 16px;
+}
+
+.auth-form__forgot {
+  color: var(--page-ink);
+  font-size: 16px;
+}
+
+.auth-form__error {
+  color: var(--page-error);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .auth-scene {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-bottom: var(--gap);
+  }
+
+  .auth-scene__side {
+    padding: 36px 20px 0;
+  }
+
+  .auth-scene__side img {
+    width: 260px;
+    margin-top: 20px;
+  }
+
+  .auth-scene__form {
+    max-width: 520px;
+    padding: 36px 20px 0;
+  }
+}
+
+/* Mot de passe oublié, nouveau mot de passe, et leurs messages */
+.password-form > .auth-form__label {
+  display: block;
+  margin: 24px 0 8px;
+}
+
+.password-form > .soft-button {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.password-form > .auth-form__or {
+  margin-top: 24px;
+}
+
+.password-form > .auth-form__or + .soft-button {
+  margin-top: 20px;
+}
+
+.password-form__alt {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.password-form .auth-form__error:not(:empty) {
+  margin-top: 10px;
+}
+
+.password-form__hint {
+  margin-top: 10px;
+  color: var(--page-ink-soft);
+  font-size: 16px;
+}
+
+.password-form__secret {
+  position: relative;
+}
+
+.password-form__secret .soft-field {
+  padding-right: 110px;
+}
+
+.password-form__secret .soft-field + button {
+  position: absolute;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--page-ink);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .password-form > * {
+    animation: password-up 0.46s ease-out backwards;
+  }
+}
+
+@keyframes password-up {
+  from { opacity: 0; transform: translateY(16px); }
+}

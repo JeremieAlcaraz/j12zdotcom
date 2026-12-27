@@ -9,6 +9,8 @@ Ce guide explique comment donner à un produit du shop sa propre page de vente d
 Quand un produit mérite une vraie sales page (formations, coachings, tickets, offres premium).
 Les produits sans config tombent automatiquement sur la vue produit standard — aucune action requise de leur côté.
 
+Exceptions : `integration-notion` (`ui/IntegrationNotionPage.astro`, textes dans `content/integrationNotion.ts`), `coaching-notion` (`ui/CoachingNotionPage.astro`, textes dans `content/coachingNotion.ts`), `formation-notion` (`ui/FormationNotionPage.astro`, textes dans `content/formationNotion.ts`) et `formation-communication-ia` (`ui/CommunicationIaPage.astro`, textes dans `content/communicationIa.ts`) ont leur propre page Astro, branchée dans `src/pages/shop/[slug].astro`.
+
 ---
 
 ## Principe d'architecture (important)
@@ -49,7 +51,8 @@ import type { ProductPageConfig } from '../productPageConfig'
 
 export const monProduitConfig: ProductPageConfig = {
   pageId: 'mon-produit-v1',
-  offerType: 'formation', // ou 'coaching' | 'ticket'
+  offerType: 'formation', // ou 'coaching' | 'integration' | 'ticket'
+  layout: 'editorial', // optionnel : 'editorial' (défaut des formations) | 'standard'
   sections: [
     {
       id: 'hero_main',
@@ -130,9 +133,13 @@ Sections avec fond teinté automatique (bleed band) : `bulletList` avec id `for_
 
 ## Pattern service co-brandé / formation-action
 
-Référence : `formation-communication-ia`.
+`formation-communication-ia` a depuis sa propre page Astro ; les sections décrites ici restent disponibles.
 
 Utiliser ce pattern quand la page décrit un service vivant, co-animé ou sur projet, plutôt qu’un produit standard. L’objectif est de rester **déclaratif** sans créer de route Astro dédiée.
+
+### Pages /accompagnement et /shop
+
+La boutique `/shop` liste seule toutes les offres publiées. `/accompagnement` fait choisir entre `/accompagnement/notion` (`shopLanding.ts`) et `/accompagnement/ia` (`accompagnementIa.ts`), composées à la main ; noms et prix viennent des offres. Une nouvelle offre publiée doit y être ajoutée : `shopOffers.test.mjs` échoue sinon.
 
 ### Frontmatter SEO et listing
 
@@ -236,6 +243,10 @@ Pour une offre sur devis ou avec un prix de départ :
 }
 ```
 
+Champs optionnels du bloc : `priceEyebrow` (remplace « Budget indicatif ») et `ctaInline` (bouton sous le prix).
+
+Offre sans prix public : `priceType: quote` dans le frontmatter. Elle affiche « Sur devis » et le checkout la refuse.
+
 Règle éditoriale : rester prudent. Éviter les promesses de financement garanties ; préférer “peut être étudié”, “au cas par cas”, “selon votre situation / éligibilité”.
 
 ### Booking : `calendarCtb`
@@ -277,7 +288,6 @@ Le schéma impose un chemin de réservation valide dès qu’un CTA `booking` ex
 
 - **Formation** : `pages/formation-automatisation-douce.page.ts`
 - **Coaching** : `pages/coaching-numerique.page.ts`
-- **Formation-action co-brandée** : `pages/formation-communication-ia.page.ts`
 
 ---
 

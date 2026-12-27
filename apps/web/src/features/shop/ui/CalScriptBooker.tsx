@@ -6,8 +6,6 @@ type CalScriptBookerProps = {
   minHeight?: number
   layout?: 'month_view' | 'week_view' | 'column_view'
   className?: string
-  fallbackHref?: string
-  fallbackLabel?: string
   locale?: string
   onReady?: () => void
 }
@@ -70,8 +68,6 @@ export const CalScriptBooker = ({
   minHeight = 720,
   layout = 'month_view',
   className,
-  fallbackHref,
-  fallbackLabel = 'Ouvrir l’agenda dans un nouvel onglet',
   locale = 'fr',
   onReady,
 }: CalScriptBookerProps) => {
@@ -123,17 +119,6 @@ export const CalScriptBooker = ({
       style={{ '--cal-booker-min-height': `${minHeight}px` } as React.CSSProperties}
     >
       <div id={elementId} style={{ width: '100%', height: 'var(--cal-booker-height)', overflow: 'auto', overscrollBehavior: 'contain' }} />
-      <noscript>
-        {fallbackHref ? (
-          <p className="px-4 pb-4 text-center text-xs" style={{ color: 'var(--shop-text-subtle, var(--ds-text-muted))' }}>
-            Si l’agenda ne s’affiche pas,{' '}
-            <a href={fallbackHref} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-              {fallbackLabel}
-            </a>
-            .
-          </p>
-        ) : null}
-      </noscript>
     </div>
   )
 }

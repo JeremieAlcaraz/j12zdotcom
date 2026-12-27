@@ -1,0 +1,365 @@
+/* Socle des pages principales. Titres 72 / 44 / 24 (48 / 36 / 24 sur téléphone), textes 20 / 18 / 16 / 14.
+   Couleurs : tokens/page.css. Chaque page complète avec sa propre feuille. */
+
+.soft {
+  --radius: 32px;
+  --gap: 112px;
+  --h1: 72px;
+  --h2: 44px;
+  position: relative;
+  padding-bottom: var(--gap);
+  color: var(--page-ink);
+  font: 500 18px/1.55 'Nunito Variable', var(--font-family-sans);
+}
+
+.soft * {
+  min-width: 0;
+}
+
+.soft :is(h1, h2, h3) {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-family-display);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.soft h1 { font-size: var(--h1); }
+.soft h2 { font-size: var(--h2); }
+.soft h3 { font-size: 24px; line-height: 1.1; }
+
+.soft :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.soft :focus-visible,
+.soft-button:focus-visible {
+  outline: 3px solid var(--page-ink);
+  outline-offset: 3px;
+}
+
+.soft [data-tone='lilac'], .soft[data-tone='lilac'] { background: var(--page-lilac); }
+.soft [data-tone='blue'] { background: var(--page-blue); }
+.soft [data-tone='rose'] { background: var(--page-rose); }
+.soft [data-tone='violet'] { background: var(--page-violet); }
+.soft [data-tone='pale'] { background: var(--page-pale); }
+.soft [data-tone='sun'] { background: var(--page-sun); }
+
+.soft-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.soft-section {
+  margin-top: var(--gap);
+}
+
+.soft-lead {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.soft-note {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--page-ink-soft);
+}
+
+.soft-meta {
+  margin-top: 14px;
+  color: var(--page-ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Trois boutons : plein, contour, lien */
+.soft-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 28px;
+  border: 2.5px solid var(--page-action);
+  border-radius: 99px;
+  background: var(--page-action);
+  color: var(--page-on-action);
+  font: 700 18px/1.2 'Nunito Variable', var(--font-family-sans);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.soft-button:hover {
+  transform: translateY(-2px);
+}
+
+.soft-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.soft-button--outline {
+  background: transparent;
+  color: var(--page-ink);
+}
+
+.soft-button--outline:hover {
+  background: var(--page-paper);
+}
+
+/* En rem : l'en-tête des articles change d'échelle avec la page */
+.soft-button--small {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.25rem;
+  font-size: 1rem;
+}
+
+.soft-link {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+:is(a, button).soft-link:hover,
+a:hover .soft-link {
+  text-decoration-thickness: 4px;
+}
+
+.soft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.soft-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.soft-tile {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.soft-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 40px;
+}
+
+/* Avis clients, avec soft-three */
+.soft-quotes blockquote {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.soft-quotes figcaption {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.soft-quotes figcaption img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.soft-quotes small {
+  display: block;
+  color: var(--page-ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Champs de formulaire */
+.soft-field {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 2px solid var(--page-field-line);
+  border-radius: 18px;
+  background: var(--page-paper);
+  color: var(--page-ink);
+  font: 600 18px 'Nunito Variable', var(--font-family-sans);
+}
+
+textarea.soft-field {
+  height: 150px;
+  padding-block: 14px;
+  resize: vertical;
+}
+
+.soft-field:focus {
+  border-color: var(--page-ink);
+  outline: 3px solid var(--page-rose);
+  outline-offset: 1px;
+}
+
+.soft-field::placeholder {
+  color: var(--page-ink-soft);
+  opacity: 1;
+}
+
+/* Article ou replay : dessin sur fond de couleur, ou couverture plein cadre */
+.soft-card {
+  display: block;
+}
+
+.soft-card__picture {
+  overflow: hidden;
+  aspect-ratio: 368 / 230;
+  margin-bottom: 20px;
+  border-radius: var(--radius);
+  background: var(--page-lilac);
+  transition: transform 0.2s;
+}
+
+.soft-card:hover .soft-card__picture {
+  transform: translateY(-4px);
+}
+
+.soft-card__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.soft-card__picture[data-drawing] img {
+  padding: 18px 20px;
+  object-fit: contain;
+}
+
+/* En-tête : texte et dessin */
+.soft-hero > .soft-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding-block: 56px;
+}
+
+/* Bande Ticket Rose */
+.soft-band {
+  display: grid;
+  grid-template-columns: 260px 1fr auto;
+  gap: 48px;
+  align-items: center;
+  padding: 44px 56px;
+  border-radius: var(--radius);
+}
+
+.soft-band img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-5deg);
+}
+
+.soft-band p {
+  max-width: 46ch;
+  margin-top: 10px;
+}
+
+.soft-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.soft-chips button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--page-line);
+  border-radius: 99px;
+  background: var(--page-paper);
+  color: var(--page-ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.soft-chips button[aria-pressed='true'] {
+  border-color: var(--page-action);
+  background: var(--page-action);
+  color: var(--page-on-action);
+}
+
+@media (max-width: 900px) {
+  .soft {
+    --radius: 28px;
+    --gap: 80px;
+    --h1: 48px;
+    --h2: 36px;
+  }
+
+  .soft-wrap {
+    padding-inline: 20px;
+  }
+
+  .soft .soft-button {
+    padding-inline: 22px;
+  }
+
+  .soft-lead {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+
+  .soft-three,
+  .soft-hero > .soft-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .soft-three {
+    gap: 36px;
+    margin-top: 28px;
+  }
+
+  .soft-hero > .soft-wrap {
+    gap: 28px;
+    padding-block: 36px 32px;
+  }
+
+  .soft-band {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 24px;
+  }
+
+  .soft-band img {
+    width: 200px;
+  }
+
+  .soft-band .soft-button {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soft :is(.soft-button, .soft-card__picture),
+  .soft-button {
+    transition: none;
+  }
+}

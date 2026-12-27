@@ -1,7 +1,6 @@
+import { enterStyle } from '@features/shop/lib/enterStyle'
 import { Heart, Layers, Zap } from 'lucide-react'
 import { InteractiveCardFrameReact } from '@jeremie/ui/molecules/InteractiveCardFrameReact'
-
-type RevealStyle = (delayMs: number, fromTransform: string, durationMs?: number) => React.CSSProperties
 
 export type TechCard = {
   icon: 'layers' | 'heart' | 'zap'
@@ -11,7 +10,6 @@ export type TechCard = {
 }
 
 export type ProductTechSpecsSectionProps = {
-  revealStyle: RevealStyle
   eyebrow?: string
   title?: string
   subtitle?: string
@@ -31,7 +29,7 @@ const ICON_STYLES: Record<keyof typeof ICON_MAP, { bg: string; color: string }> 
   },
   heart: {
     bg: 'color-mix(in srgb, var(--ds-primary) 14%, transparent)',
-    color: 'var(--ds-primary)',
+    color: 'var(--ds-primary-ink)',
   },
   zap: {
     bg: 'color-mix(in srgb, #f59e0b 22%, transparent)',
@@ -40,7 +38,6 @@ const ICON_STYLES: Record<keyof typeof ICON_MAP, { bg: string; color: string }> 
 }
 
 export const ProductTechSpecsSection = ({
-  revealStyle,
   eyebrow = 'Fiche technique',
   title = 'Donnees & dimensions',
   subtitle = 'Trois cartes harmonisees pour lire l essentiel d un coup d oeil.',
@@ -49,7 +46,7 @@ export const ProductTechSpecsSection = ({
   return (
     <section
       className="relative z-10 py-24"
-      style={{ ...revealStyle(340, 'translate3d(0, 26px, 0) scale(0.995)', 460), backgroundColor: 'var(--shop-page-bg-muted)' }}
+      style={{ ...enterStyle(340, 'translate3d(0, 26px, 0) scale(0.995)', 460), backgroundColor: 'var(--shop-page-bg-muted)' }}
     >
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 text-center">

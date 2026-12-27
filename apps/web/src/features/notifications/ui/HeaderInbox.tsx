@@ -1,8 +1,7 @@
 import type { InboxNotification } from '../model/types'
 
-import { Heart, Mail } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useEffect, useId, useRef, useState } from 'react'
+import type { Ref, RefObject } from 'react'
+import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react'
 
 import { initialInboxNotifications } from '../model/seed'
 import FloatingParticles from './FloatingParticles'
@@ -10,11 +9,21 @@ import InboxModal from './InboxModal'
 import InboxPopover from './InboxPopover'
 import InboxToast from './InboxToast'
 
-export default function HeaderInbox() {
+export interface HeaderInboxHandle {
+  open: () => void
+}
+
+interface HeaderInboxProps {
+  ref?: Ref<HeaderInboxHandle>
+  /** Bouton qui reprend le focus à la fermeture. */
+  triggerRef: RefObject<HTMLButtonElement | null>
+  onUnreadCountChange: (count: number) => void
+}
+
+/** Messages du site, ouverts depuis le panneau du compte. */
+export default function HeaderInbox({ ref, triggerRef, onUnreadCountChange }: HeaderInboxProps) {
   const popoverId = useId()
-  const reduceMotion = useReducedMotion()
   const rootRef = useRef<HTMLDivElement>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
   const [isOpen, setIsOpen] = useState(false)
   const [notifications, setNotifications] = useState<InboxNotification[]>(initialInboxNotifications)
   const [expandedId, setExpandedId] = useState<string | null>(null)
@@ -24,8 +33,14 @@ export default function HeaderInbox() {
 
   const unreadCount = notifications.filter(notification => !notification.isRead).length
 
+  useImperativeHandle(ref, () => ({ open: () => setIsOpen(true) }), [])
+
+  useEffect(() => {
+    onUnreadCountChange(unreadCount)
+  }, [onUnreadCountChange, unreadCount])
+
   const focusTrigger = () => {
-    window.requestAnimationFrame(() => buttonRef.current?.focus())
+    window.requestAnimationFrame(() => triggerRef.current?.focus())
   }
 
   const closeInbox = ({ returnFocus = false }: { returnFocus?: boolean } = {}) => {
@@ -123,7 +138,7 @@ export default function HeaderInbox() {
   }
 
   return (
-    <div className="relative" ref={rootRef}>
+    <div ref={rootRef}>
       <FloatingParticles trigger={particleTrigger} />
       <InboxToast message={toastMessage} />
       <InboxModal
@@ -132,69 +147,17 @@ export default function HeaderInbox() {
         onDismiss={handleModalDismiss}
       />
 
-      <motion.button
-        ref={buttonRef}
-        type="button"
-        animate={!reduceMotion && unreadCount > 0 && !isOpen ? 'unread' : 'idle'}
-        variants={{
-          unread: {
-            rotate: [0, -10, 12, -7, 5, 0],
-            scale: [1, 1.04, 1, 1.03, 1],
-          },
-          idle: { rotate: 0, scale: 1 },
-        }}
-        transition={{ duration: 0.55, repeat: Infinity, repeatDelay: 4, ease: 'easeInOut' }}
-        onClick={() => {
-          if (isOpen) {
-            closeInbox()
-            return
-          }
-          setIsOpen(true)
-        }}
-        className="btn btn-ghost btn-circle group relative"
-        aria-label={unreadCount > 0 ? `Ouvrir l'inbox, ${unreadCount} non lus` : "Ouvrir l'inbox"}
-        aria-expanded={isOpen}
-        aria-controls={popoverId}
-        aria-haspopup="dialog"
-      >
-        <span className="relative flex h-6 w-6 items-center justify-center" aria-hidden="true">
-          <Mail
-            className="text-base-content/70 group-hover:text-primary h-6 w-6 transition-colors"
-            strokeWidth={1.7}
-          />
-          <Heart
-            className={`absolute h-3.5 w-3.5 fill-current transition-colors ${
-              unreadCount > 0 ? 'text-primary' : 'text-base-content/25'
-            }`}
-          />
-        </span>
-
-        <AnimatePresence>
-          {unreadCount > 0 && (
-            <motion.span
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0 }}
-              className="border-base-100 bg-primary absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 shadow-sm"
-              aria-hidden="true"
-            />
-          )}
-        </AnimatePresence>
-      </motion.button>
-
-      <div>
-        <InboxPopover
-          id={popoverId}
-          isOpen={isOpen}
-          notifications={notifications}
-          unreadCount={unreadCount}
-          expandedId={expandedId}
-          onNotificationSelect={handleNotificationSelect}
-          onMarkAllAsRead={handleMarkAllAsRead}
-          onDelete={handleDelete}
-          onAction={handleAction}
-        />
-      </div>
+      <InboxPopover
+        id={popoverId}
+        isOpen={isOpen}
+        notifications={notifications}
+        unreadCount={unreadCount}
+        expandedId={expandedId}
+        onNotificationSelect={handleNotificationSelect}
+        onMarkAllAsRead={handleMarkAllAsRead}
+        onDelete={handleDelete}
+        onAction={handleAction}
+      />
     </div>
   )
 }

@@ -5,11 +5,11 @@ export const authViewClassNames: AuthViewClassNames = {
   content: 'grid gap-6 px-6 pb-6 md:px-8 md:pb-8',
   header: 'grid gap-1 px-6 pt-6 md:px-8 md:pt-8',
   title: 'text-2xl font-bold tracking-tight text-base-content md:text-[2rem]',
-  description: 'text-sm text-base-content/65 md:text-base',
-  continueWith: 'flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-base-content/45',
+  description: 'text-sm text-base-content/75 md:text-base',
+  continueWith: 'flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-base-content/75',
   separator: 'bg-base-300/80',
   footer: 'justify-center px-6 pb-6 pt-0 text-sm md:px-8 md:pb-8',
-  footerLink: 'font-semibold text-primary underline underline-offset-4 transition-colors hover:text-primary/80',
+  footerLink: 'font-semibold text-[var(--ds-primary-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ds-text)]',
   form: {
     base: 'grid w-full gap-4 p-0',
     label: 'text-sm font-semibold text-base-content/80',
@@ -23,10 +23,30 @@ export const authViewClassNames: AuthViewClassNames = {
     secondaryButton: 'btn h-11 w-full rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
     outlineButton: 'btn h-11 w-full rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
     providerButton: 'btn h-11 w-full justify-start rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
-    forgotPasswordLink: 'text-sm font-medium text-primary underline underline-offset-4 transition-colors hover:text-primary/80',
+    forgotPasswordLink: 'text-sm font-medium text-[var(--ds-primary-ink)] underline underline-offset-4 transition-colors hover:text-[var(--ds-text)]',
     otpInputContainer: 'flex items-center justify-center gap-2',
     otpInput:
       'input input-bordered h-12 w-12 rounded-xl border-base-300/80 bg-base-100/95 text-center text-lg font-semibold text-base-content shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_1px_rgba(255,255,255,0.08)] transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_1px_rgba(255,255,255,0.14)] focus:border-primary/70 focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_0_0_1px_rgba(255,255,255,0.24),0_0_0_4px_rgba(255,255,255,0.12)] focus:outline-none focus-visible:border-primary/65 focus-visible:ring-[2px] focus-visible:ring-primary/20',
+  },
+}
+
+/** Pages Connexion et Inscription : formulaire sans carte, voir ui/auth-page.css. */
+export const authPageClassNames: AuthViewClassNames = {
+  base: 'auth-form w-full max-w-none border-0 bg-transparent p-0 shadow-none',
+  content: 'grid gap-0 p-0',
+  header: 'p-0',
+  continueWith: 'auth-form__or',
+  separator: 'hidden',
+  footer: 'auth-form__alt justify-center p-0',
+  footerLink: 'soft-link',
+  form: {
+    base: 'grid w-full gap-5 p-0',
+    label: 'auth-form__label',
+    input: 'soft-field',
+    error: 'auth-form__error',
+    primaryButton: 'soft-button auth-form__submit',
+    providerButton: 'soft-button soft-button--outline w-full',
+    forgotPasswordLink: 'soft-link auth-form__forgot',
   },
 }
 
@@ -34,8 +54,8 @@ export const authSettingsCardClassNames: SettingsCardClassNames = {
   base: 'rounded-2xl border border-base-300/70 bg-base-100 shadow-sm',
   header: 'grid gap-1 px-5 pt-5',
   title: 'text-base font-semibold text-base-content',
-  description: 'text-sm text-base-content/65',
-  instructions: 'px-5 text-xs text-base-content/60',
+  description: 'text-sm text-base-content/75',
+  instructions: 'px-5 text-xs text-base-content/75',
   content: 'grid gap-3 px-5 pb-4',
   footer: 'flex flex-wrap items-center gap-2 px-5 pb-5',
   label: 'text-sm font-medium text-base-content/80',

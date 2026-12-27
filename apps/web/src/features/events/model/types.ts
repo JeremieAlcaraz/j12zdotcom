@@ -14,6 +14,7 @@ export interface EventCard {
   eventEndDate?: string
   location?: string
   image: string
+  themes?: string[]
   category?: string
   isPast?: boolean
   format?: string

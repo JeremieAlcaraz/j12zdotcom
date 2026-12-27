@@ -1,0 +1,76 @@
+---
+import DetectiveCat from './DetectiveCat.astro'
+---
+
+<div class="soft not-found" data-tone="lilac">
+  <div class="soft-wrap">
+    <div class="not-found__text">
+      <h1>Oups, cette page s’est envolée</h1>
+      <p class="soft-lead">
+        Mon chat détective l’a cherchée partout. Il continue de chercher. En attendant, choisis où aller.
+      </p>
+    </div>
+    <div class="not-found__ways">
+      <div class="soft-actions">
+        <a class="soft-button" href="/">Retour à l’accueil</a>
+      </div>
+      <p class="not-found__links">
+        <a class="soft-link" href="/accompagnement">Accompagnement</a>
+        <a class="soft-link" href="/shop">Boutique</a>
+        <a class="soft-link" href="/events">Ateliers</a>
+        <a class="soft-link" href="/blog">Blog</a>
+      </p>
+    </div>
+  </div>
+  <DetectiveCat label="Un chat détective cherche la page avec sa loupe" />
+</div>
+
+<style>
+  .not-found {
+    padding-top: 64px;
+    padding-bottom: 0;
+    overflow-x: clip;
+    text-align: center;
+  }
+
+  .not-found .soft-lead {
+    margin-inline: auto;
+  }
+
+  .not-found .soft-actions {
+    justify-content: center;
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .not-found__text,
+    .not-found__ways {
+      animation: not-found-up 0.8s ease-out 0.2s backwards;
+    }
+
+    .not-found__ways {
+      animation-delay: 0.4s;
+    }
+  }
+
+  @keyframes not-found-up {
+    from { opacity: 0; transform: translateY(20px); }
+  }
+
+  @media (max-width: 900px) {
+    .not-found {
+      padding-top: 36px;
+    }
+
+    .not-found .soft-button {
+      width: 100%;
+    }
+  }
+</style>

@@ -38,34 +38,43 @@ export const defaultLinks: NavLink[] = [
     tooltip: 'Des moments pour se retrouver et grandir ensemble 🌱',
   },
   {
+    href: '/accompagnement',
+    label: 'Accompagnement',
+    icon: 'hand-heart',
+    tooltip: 'Je te forme, ou je construis ton espace Notion avec toi 🫶',
+  },
+  {
     href: '/shop',
-    label: "S'équiper",
+    label: 'Boutique',
     icon: 'shopping-bag',
-    tooltip: 'Mes meilleurs outils et systèmes pour gagner du temps en douceur 🫶🌸',
+    tooltip: 'Tout ce que je propose, à parcourir à ton rythme 🌸',
   },
 ] satisfies NavLink[]
 
-/** Liens du footer (À propos + Contact) */
-export const footerLinks: NavLink[] = [
+/** Colonnes du pied de page, liens légaux compris (LCEN, RGPD) */
+export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
-    href: '/about',
-    label: 'Qui suis-je ?',
-    tooltip: 'Apprends à me connaître et découvre mon parcours 💜',
+    title: 'Avancer',
+    links: [
+      { href: '/accompagnement', label: 'Accompagnement' },
+      { href: '/shop', label: 'Boutique' },
+      { href: '/events', label: 'Événements' },
+    ],
   },
   {
-    href: '/now',
-    label: 'Now',
-    tooltip: "Ce qui m'occupe en ce moment 🌿",
+    title: 'Mieux me connaître',
+    links: [
+      { href: '/about', label: 'Qui suis-je ?' },
+      { href: blogEnabled ? '/blog' : '/blog/coming-soon', label: 'Blog' },
+      { href: '/now', label: 'Now' },
+      { href: '/contact', label: 'Contact' },
+    ],
   },
   {
-    href: '/contact',
-    label: 'Contact',
-    tooltip: "Envie d'échanger ? Je serais ravi de te lire 💌",
+    title: 'Infos utiles',
+    links: [
+      { href: '/mentions-legales', label: 'Mentions légales' },
+      { href: '/confidentialite', label: 'Confidentialité' },
+    ],
   },
-] satisfies NavLink[]
-
-/** Liens légaux du footer (LCEN, RGPD) — visibles sur toutes les pages */
-export const legalLinks: NavLink[] = [
-  { href: '/mentions-legales', label: 'Mentions légales' },
-  { href: '/confidentialite', label: 'Confidentialité' },
-] satisfies NavLink[]
+]

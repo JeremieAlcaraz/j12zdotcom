@@ -16,6 +16,7 @@ type ShopFrontmatter = {
   description?: string
   type?: 'product' | 'service'
   price?: number
+  priceType?: 'from' | 'quote'
   currency?: string
   isNew?: boolean
   cover?: string
@@ -102,6 +103,12 @@ async function run() {
     const slug = slugFromPath(file)
     const { data } = matter(readFileSync(file, 'utf8'))
     const fm = data as ShopFrontmatter
+
+    // Sur devis : ni prix public, ni version de prix active, sinon l'offre deviendrait achetable à 0 €.
+    if (fm.priceType === 'quote') {
+      summary.warnings.push(`[skip] ${slug}: quote-only offer`)
+      continue
+    }
 
     const title = fm.title?.trim()
     const offerKind = fm.type === 'service' ? 'service' : 'product'

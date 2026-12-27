@@ -1,0 +1,75 @@
+/* /shop/formation-notion. Complète offer-page.css, mêmes tokens. */
+
+/* Escalier : chaque étape monte d'un cran */
+.formation .formation-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.formation-parts li:nth-child(1) {
+  margin-top: 96px;
+}
+
+.formation-parts li:nth-child(2) {
+  margin-top: 48px;
+}
+
+.formation-parts li > div {
+  padding: 28px;
+  border-radius: var(--radius);
+}
+
+.formation .formation-parts h3 {
+  margin-top: 22px;
+  font-size: 32px;
+}
+
+.formation-steps {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.formation-steps ol {
+  counter-reset: etape;
+}
+
+.formation-steps li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  padding-block: 22px;
+  border-bottom: 1.5px solid var(--page-line);
+  counter-increment: etape;
+}
+
+.formation-steps li:first-child {
+  border-top: 1.5px solid var(--page-line);
+}
+
+.formation-steps li::before {
+  font: 900 48px/1 var(--font-family-display);
+  content: counter(etape);
+}
+
+@media (max-width: 900px) {
+  .formation .formation-parts,
+  .formation-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formation .formation-parts {
+    gap: 36px;
+  }
+
+  .formation-parts li:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .formation-steps {
+    gap: 24px;
+  }
+}

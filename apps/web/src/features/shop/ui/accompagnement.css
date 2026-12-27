@@ -1,0 +1,444 @@
+/* /accompagnement, /accompagnement/ia et /shop/integration-notion. Complète shop-landing.css, mêmes tokens. */
+
+.accomp-tag {
+  display: inline-block;
+  flex: none;
+  padding: 4px 16px;
+  border-radius: 99px;
+  background: var(--tone);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Choix : deux cartes égales */
+.accomp-hub {
+  padding-block: 64px 88px;
+  background: var(--shop-landing-hero);
+}
+
+.shop-landing .accomp-hub h1 {
+  max-width: none;
+  font-size: clamp(54px, 6.6vw, 84px);
+}
+
+.accomp-hub h1 + p {
+  max-width: 46ch;
+  margin-block: 18px 44px;
+  font-size: 21px;
+}
+
+.accomp-topics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.accomp-topic {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--tone);
+  transition: transform 0.2s;
+}
+
+.accomp-topic:hover {
+  transform: translateY(-5px);
+}
+
+.accomp-topic img {
+  width: 100%;
+  height: auto;
+  padding: 26px 30px 18px;
+}
+
+.accomp-topic > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 36px 36px;
+}
+
+.accomp-topic p {
+  max-width: 36ch;
+  margin-block: 10px 22px;
+  font-size: 19px;
+}
+
+.accomp-topic .shop-landing__button {
+  margin-top: auto;
+}
+
+.accomp-topic .shop-landing__button:hover {
+  transform: none;
+}
+
+/* Toute la carte est cliquable, le lien garde un nom court */
+.accomp-topic .shop-landing__button::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+/* Titre à gauche, liste à droite */
+.accomp-split {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(40px, 7vw, 88px);
+  align-items: start;
+  margin-top: var(--section-gap);
+}
+
+.accomp-situations li,
+.accomp-questions details {
+  border-bottom: 1.5px solid var(--shop-landing-line);
+}
+
+.shop-landing .accomp-situations,
+.accomp-questions {
+  border-top: 1.5px solid var(--shop-landing-line);
+}
+
+.accomp-situations a {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 19px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.accomp-situations a:hover span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* En-tête : texte et dessin */
+.accomp-hero {
+  background: var(--tone);
+}
+
+.accomp-hero > div {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: 56px 64px;
+}
+
+.shop-landing .accomp-hero h1 {
+  max-width: none;
+  font-size: clamp(48px, 5.6vw, 72px);
+}
+
+.accomp-hero p {
+  max-width: 44ch;
+  margin-block: 22px 32px;
+  font-size: 20px;
+}
+
+.accomp-hero img {
+  width: 100%;
+  height: auto;
+}
+
+.accomp-section {
+  margin-top: var(--section-gap);
+  scroll-margin-top: 32px;
+}
+
+.accomp-lead {
+  max-width: 64ch;
+  margin-top: 16px;
+  color: var(--shop-landing-ink-soft);
+  font-size: 19px;
+}
+
+/* Niveaux */
+.shop-landing :is(.accomp-levels, .accomp-rules) h3 {
+  font-family: 'Zain', 'Nunito Variable', var(--font-family-sans);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.accomp-levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px 28px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accomp-levels li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  scroll-margin-top: 110px;
+}
+
+.accomp-levels__image {
+  width: 100%;
+  padding: 26px 26px 20px;
+  border-radius: var(--radius);
+  background: var(--tone);
+}
+
+.accomp-levels__image img {
+  width: 100%;
+  height: auto;
+}
+
+.accomp-levels .accomp-tag {
+  margin-block: 22px 14px;
+}
+
+.shop-landing .accomp-levels h3 {
+  font-size: 42px;
+}
+
+.accomp-levels p:not(.accomp-tag) {
+  max-width: 50ch;
+  margin-top: 10px;
+  color: var(--shop-landing-ink-soft);
+}
+
+.accomp-levels .accomp-levels__outcome:not(.accomp-tag) {
+  margin-bottom: 20px;
+  color: inherit;
+  font-weight: 700;
+}
+
+.accomp-levels .accomp-levels__format:not(.accomp-tag) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  max-width: none;
+  /* Aligne les prix d'une même rangée */
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--shop-landing-line);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.accomp-levels__format strong {
+  color: var(--shop-landing-ink);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Offre équipe */
+.accomp-team {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px 40px;
+  align-items: center;
+  margin-top: 64px;
+  padding: 44px 52px;
+  border-radius: var(--radius);
+  background: var(--shop-landing-reviews);
+}
+
+.shop-landing :is(.accomp-team, .accomp-ticket) h2 {
+  font-size: clamp(36px, 3.5vw, 42px);
+}
+
+.accomp-team p {
+  max-width: 62ch;
+  margin-top: 10px;
+  color: var(--shop-landing-ink-soft);
+}
+
+.accomp-team > div:last-child {
+  text-align: right;
+}
+
+.accomp-team strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* Règles */
+.shop-landing .accomp-rules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 36px;
+}
+
+.accomp-rules li {
+  padding-top: 18px;
+  border-top: 4px solid var(--shop-landing-ink);
+}
+
+.shop-landing .accomp-rules h3 {
+  font-size: 30px;
+}
+
+.accomp-rules p {
+  margin-top: 8px;
+  color: var(--shop-landing-ink-soft);
+}
+
+/* Questions */
+.accomp-questions summary {
+  position: relative;
+  padding: 18px 40px 18px 0;
+  font-size: 19px;
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+
+.accomp-questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.accomp-questions summary::after {
+  position: absolute;
+  top: 24px;
+  right: 8px;
+  width: 11px;
+  height: 11px;
+  border: solid currentcolor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  content: '';
+}
+
+.accomp-questions [open] > summary::after {
+  top: 30px;
+  transform: rotate(225deg);
+}
+
+.accomp-questions p {
+  padding: 0 40px 20px 0;
+  color: var(--shop-landing-ink-soft);
+}
+
+.accomp-call {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.accomp-call p {
+  max-width: 44ch;
+  margin-block: 16px 28px;
+  font-size: 19px;
+}
+
+/* Ticket Rose */
+.accomp-ticket {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 40px;
+  align-items: center;
+  margin-block: 72px 96px;
+}
+
+.accomp-ticket img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-4deg);
+}
+
+.accomp-ticket p {
+  margin-top: 8px;
+  color: var(--shop-landing-ink-soft);
+}
+
+@media (max-width: 800px) {
+  .accomp-hub {
+    padding-block: 36px 56px;
+  }
+
+  .accomp-hub h1 + p {
+    margin-block: 14px 28px;
+    font-size: 18px;
+  }
+
+  .accomp-topics,
+  .accomp-split,
+  .accomp-hero > div,
+  .accomp-levels,
+  .accomp-team,
+  .shop-landing .accomp-rules,
+  .accomp-ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .accomp-topics {
+    gap: 20px;
+  }
+
+  .accomp-topic img {
+    padding: 16px 18px 10px;
+  }
+
+  .accomp-topic > div {
+    padding: 4px 22px 26px;
+  }
+
+  .accomp-split {
+    gap: 24px;
+  }
+
+  .accomp-situations a {
+    gap: 16px;
+    font-size: 17px;
+  }
+
+  .accomp-hero > div {
+    gap: 28px;
+    padding-block: 20px 36px;
+  }
+
+  .accomp-hero p {
+    margin-block: 16px 24px;
+    font-size: 18px;
+  }
+
+  .accomp-levels {
+    gap: 52px;
+    margin-top: 32px;
+  }
+
+  .accomp-levels__image {
+    padding: 18px 18px 14px;
+  }
+
+  .shop-landing .accomp-levels h3 {
+    font-size: 36px;
+  }
+
+  .accomp-team {
+    padding: 32px 22px;
+  }
+
+  .accomp-team > div:last-child {
+    text-align: left;
+  }
+
+  .shop-landing .accomp-rules {
+    gap: 28px;
+  }
+
+  .accomp-ticket {
+    gap: 18px;
+    margin-block: 56px 72px;
+  }
+
+  .accomp-ticket img {
+    max-width: 190px;
+  }
+}

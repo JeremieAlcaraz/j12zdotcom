@@ -62,7 +62,7 @@ const emphasisStyles: Record<EmphasisVariant, CSSProperties> = {
 
 const termStyles: Record<TermVariant, CSSProperties> = {
   default: {
-    color: 'var(--blog-sky)',
+    color: 'var(--blog-sky-ink)',
     fontWeight: 700,
     fontStyle: 'normal',
     textDecoration: 'underline',

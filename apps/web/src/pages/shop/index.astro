@@ -1,35 +1,25 @@
 ---
+export const prerender = false
+
 import BaseLayout from '@/layouts/Base.astro'
 import AppShell from '@features/shop/ui/AppShell.astro'
-import ShopExperience from '@features/shop/islands/ShopExperience'
-import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
-import { getCollection } from 'astro:content'
-import { mapAstroOffersToShopProducts } from '@features/shop/model/astro.mapper'
-import { applyOfferPriceOverrides, loadActiveOfferPriceOverrides } from '@features/shop/model/runtimePrice'
-import { isPublicContent } from '@/content/visibility'
+import ShopCatalogue from '@features/shop/ui/ShopCatalogue.astro'
+import { loadShopProducts } from '@features/shop/model/loadShopProducts'
 
-const entries = await getCollection('offers', ({ data }) =>
-  isPublicContent({
-    editorialStatus: data.editorialStatus,
-    lifecycleStatus: data.lifecycleStatus,
-  })
-)
-const baseProducts = mapAstroOffersToShopProducts(entries)
-
-let products = baseProducts
-try {
-  const overrides = await loadActiveOfferPriceOverrides()
-  products = applyOfferPriceOverrides(baseProducts, overrides)
-} catch (error) {
-  console.warn('[shop/index] failed to load active DB price overrides, fallback to frontmatter', error)
-}
+const products = await loadShopProducts('shop')
+const shelf = Astro.url.searchParams.get('rayon') ?? ''
+const query = (Astro.url.searchParams.get('q') ?? '').slice(0, 80)
 ---
 
-<BaseLayout title="S'équiper" contentWidth="full">
-  <section class="shop-pastel-page overflow-x-hidden">
+<BaseLayout
+  title="Boutique"
+  meta_title="Boutique Notion & IA | Jérémie Alcaraz"
+  description="Formations, coaching, intégration Notion et événements en ligne : parcours toute la boutique et trouve ce qui t’aide vraiment."
+  contentWidth="full"
+>
+  <section class="shop-pastel-page">
     <AppShell>
-      <ShopExperience client:load products={products} />
-      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+      <ShopCatalogue products={products} shelf={shelf} query={query} />
     </AppShell>
   </section>
 </BaseLayout>

@@ -96,7 +96,7 @@ export const ArticleCopySnippet: React.FC<{
         <div className="min-w-0 flex-1">
           <p
             className="m-0 text-[0.66rem] font-extrabold uppercase tracking-[0.16em]"
-            style={{ color: 'var(--blog-sky)' }}
+            style={{ color: 'var(--blog-sky-ink)' }}
           >
             {label}
           </p>
@@ -117,7 +117,7 @@ export const ArticleCopySnippet: React.FC<{
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold no-underline transition-colors hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-offset-2"
           style={{
             backgroundColor: 'var(--blog-sky-bg)',
-            color: 'var(--blog-sky)',
+            color: 'var(--blog-sky-ink)',
             fontFamily: 'Nunito, Inter, sans-serif',
           }}
           aria-label={copied ? 'Contenu copié' : copyLabel}

@@ -1,0 +1,19 @@
+---
+/** Renvoi vers une autre offre, en bas d'une page de vente. */
+import type { LandingImage } from '@features/shop/content/shopLandingImages'
+
+type Props = { tone?: string; image: LandingImage; title: string; text: string; link: { label: string; href: string } }
+
+const { tone = 'blue', image, title, text, link } = Astro.props
+---
+
+<section class="soft-wrap soft-section offer-next" aria-labelledby="suite-titre">
+  <div class="soft-tile" data-tone={tone}>
+    <img {...image} loading="lazy" />
+  </div>
+  <div>
+    <h2 id="suite-titre">{title}</h2>
+    <p class="soft-note">{text}</p>
+  </div>
+  <a class="soft-link" href={link.href}>{link.label}</a>
+</section>

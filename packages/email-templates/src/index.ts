@@ -3,7 +3,7 @@ import { renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
 import { renderEditorialCampaignEmail, renderEditorialEventEmail } from "./events/EditorialEventEmail"
 import { renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
 import { renderEventLifecycleEmail } from "./events/render-event-lifecycle-email"
-import { renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
+import { renderPurchaseEmail } from "./orders/PurchaseEmail"
 import { renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 import type {
   ContactNotificationEmailData,
@@ -35,7 +35,7 @@ export {
   resolveEditorialEventEmail,
 } from "./editorial-email-manifests"
 export { renderReactEmail } from "./render"
-export { OrderConfirmationEmail, renderOrderConfirmationEmail } from "./orders/OrderConfirmationEmail"
+export { renderPurchaseEmail } from "./orders/PurchaseEmail"
 export { ResetPasswordEmail, renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
 export { ContactNotificationEmail, renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 export { renderEditorialCampaignEmail, renderEditorialEventEmail } from "./events/EditorialEventEmail"
@@ -75,7 +75,7 @@ export class TransactionalEmailTemplateRenderer implements EmailTemplateRenderer
     }
 
     if (input.template === "order_confirmation") {
-      return renderOrderConfirmationEmail((input.data ?? {}) as OrderConfirmationEmailData)
+      return renderPurchaseEmail((input.data ?? {}) as OrderConfirmationEmailData)
     }
 
     if (input.template === "reset_password") {

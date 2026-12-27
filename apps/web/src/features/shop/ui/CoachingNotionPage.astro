@@ -1,0 +1,113 @@
+---
+/** Page de vente /shop/coaching-notion. Textes et tarif du carnet dans content/coachingNotion.ts. */
+import '@features/shop/ui/offer-page.css'
+import '@features/shop/ui/offer-reveal.css'
+import '@features/shop/ui/coaching-notion.css'
+import {
+  COACHING_CALL_LABEL,
+  COACHING_STEPS,
+  buildCoachingPlans,
+  buildCoachingQuestions,
+} from '@features/shop/content/coachingNotion'
+import { getLandingTestimonials } from '@features/shop/content/shopLanding'
+import { COACHING_IMAGES, LANDING_DOOR_IMAGES } from '@features/shop/content/shopLandingImages'
+import { formatOfferPrice } from '@features/shop/model/price'
+import type { ShopProduct } from '@features/shop/model/types'
+import OfferCall from '@features/shop/ui/OfferCall.astro'
+import OfferNext from '@features/shop/ui/OfferNext.astro'
+import OfferQuestions from '@features/shop/ui/OfferQuestions.astro'
+
+type Props = { product: ShopProduct; products: ShopProduct[] }
+
+const { product, products } = Astro.props
+const formation = products.find(({ slug }) => slug === 'formation-notion')
+const formationPrice = formation && formatOfferPrice(formation.priceValue, formation.currency, formation.priceType, 'à partir de')
+const plans = buildCoachingPlans(formatOfferPrice(product.priceValue, product.currency))
+const review = getLandingTestimonials().find(({ author }) => author === 'Delphine D.')
+---
+
+<div class="soft offer offer-reveal coaching">
+  <header class="offer-hero" data-tone="blue">
+    <div class="soft-wrap">
+      <div>
+        <a class="soft-link" href="/accompagnement/notion">Retour à l’accompagnement Notion</a>
+        <h1>Ton Notion coince&nbsp;?<br />On regarde ensemble.</h1>
+        <p class="soft-lead">Des sessions en individuel, pour débloquer un point précis ou construire ton espace à ton rythme.</p>
+        <div class="soft-actions">
+          <a class="soft-button" href="#formules">Voir les deux formules</a>
+          <a class="soft-link" href="#agenda">{COACHING_CALL_LABEL}</a>
+        </div>
+      </div>
+      <img {...LANDING_DOOR_IMAGES.learn} alt="Jérémie et une cliente travaillent côte à côte devant un ordinateur" fetchpriority="high" />
+    </div>
+  </header>
+
+  <section id="formules" class="soft-wrap soft-section" aria-labelledby="formules-titre">
+    <h2 id="formules-titre">Une session, ou un carnet&nbsp;?</h2>
+    <div class="coaching-plans">
+      {plans.map(({ id, tone, image, title, price, detail, lines, cta }) => (
+        <article aria-labelledby={`formule-${id}`}>
+          <div class="coaching-plans__image" data-tone={tone}>
+            <img {...image} loading="lazy" />
+          </div>
+          <div class="coaching-plans__text">
+            <h3 id={`formule-${id}`}>{title}</h3>
+            <p class="coaching-plans__price">
+              <strong>{price}</strong>
+              <span>{detail}</span>
+            </p>
+            <ul>
+              {lines.map((line) => <li>{line}</li>)}
+            </ul>
+            <a class="soft-button" href={cta.href} {...(cta.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+              {cta.label}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="soft-wrap soft-section" aria-labelledby="etapes-titre">
+    <h2 id="etapes-titre">Comment ça se passe</h2>
+    <ol class="soft-three coaching-steps">
+      {COACHING_STEPS.map(({ title, image, text }) => (
+        <li>
+          <div data-tone="lilac">
+            <img {...image} loading="lazy" />
+          </div>
+          <h3>{title}</h3>
+          <p class="soft-note">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {review && (
+    <section class="soft-section coaching-review" data-tone="pale" aria-label="Avis client">
+      <figure class="soft-wrap">
+        <blockquote>«&nbsp;{review.quote}&nbsp;»</blockquote>
+        <figcaption>
+          {review.photo && <img src={review.photo} alt="" width="256" height="256" loading="lazy" />}
+          <span>
+            {review.author}
+            {review.role && <small>{review.role}</small>}
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+  )}
+
+  <OfferQuestions questions={buildCoachingQuestions(formationPrice)} />
+
+  <OfferCall title={'Tu hésites\u00a0? On en parle'} text="En 20 minutes, on regarde où tu en es et quelle formule te convient." />
+
+  {formation && (
+    <OfferNext
+      image={COACHING_IMAGES.formation}
+      title={'Tu préfères tout apprendre d’un coup\u00a0?'}
+      text={`La formation Notion suit un programme complet de 7\u00a0h, ${formationPrice}.`}
+      link={{ label: 'Voir la formation', href: `/shop/${formation.slug}` }}
+    />
+  )}
+</div>

@@ -54,7 +54,7 @@ function PublicProfileSettingsContent() {
     <div className="public-profile-settings-shell mx-auto grid w-full gap-5">
       <header className="flex flex-col gap-3 rounded-3xl border border-base-content/10 bg-base-100/80 p-4 shadow-sm shadow-base-content/5 sm:p-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-primary">Profil public</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--ds-primary-ink)]">Profil public</p>
           <h1 className="mt-2 text-2xl font-black tracking-tight text-base-content sm:text-3xl">
             Construis ta page membre.
           </h1>

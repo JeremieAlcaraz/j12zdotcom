@@ -11,6 +11,9 @@
   --color-lavender: #EBEBFA;
   --color-coral: #F1A38B;
   --color-honey: #EBB668;
+  --color-coral-ink: color-mix(in srgb, var(--color-coral) 45%, var(--color-ink));
+  --color-honey-content: #1C2331;
+  --color-honey-ink: color-mix(in srgb, var(--color-honey) 45%, var(--color-ink));
 }
 
 :root[data-theme='night'],

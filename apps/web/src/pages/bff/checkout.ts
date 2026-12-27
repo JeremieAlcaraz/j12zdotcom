@@ -6,13 +6,18 @@
 // Deux modes de pricing :
 // - price_id DB    : version active offer_price_version.stripe_price_id (source canonique)
 // - price_data     : fallback dynamique si aucune version Stripe active en DB
+//
+// Ticket Violet : compte obligatoire (401 sinon), transmis au webhook dans metadata.buyerUserId.
 // =============================================================================
 
 export const prerender = false
 
 import type { APIRoute } from "astro"
+import { getEntry } from "astro:content"
 import { createClient, createRepositories } from "@jeremie/db"
 import { stripe } from "@features/shop/lib/stripe"
+import { isPurchasableOnline } from "@features/shop/model/price"
+import { ACCOUNT_OFFER_SLUG, getSignedInUserId } from "@features/shop/lib/checkoutBuyer"
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -20,6 +25,16 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (!slug) {
       return new Response(JSON.stringify({ error: "Missing product slug" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      })
+    }
+
+    // Le read model DB ne distingue pas les services : le contenu fait foi.
+    // Une offre de service ou sur devis ne doit jamais ouvrir de session Stripe.
+    const entry = await getEntry("offers", slug)
+    if (entry && !isPurchasableOnline(entry.data)) {
+      return new Response(JSON.stringify({ error: "This offer is not sold via Stripe checkout" }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       })
@@ -50,6 +65,25 @@ export const POST: APIRoute = async ({ request }) => {
         status: 400,
         headers: { "Content-Type": "application/json" },
       })
+    }
+
+    let buyerUserId: string | null = null
+    if (product.slug === ACCOUNT_OFFER_SLUG) {
+      try {
+        buyerUserId = await getSignedInUserId(request)
+      } catch (err) {
+        console.error('[checkout] session lookup failed:', err)
+        return new Response(JSON.stringify({ error: 'Impossible de vérifier ta connexion pour le moment. Réessaie dans un instant.' }), {
+          status: 503,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      }
+      if (!buyerUserId) {
+        return new Response(JSON.stringify({ error: 'Connecte-toi pour acheter ton Ticket Violet.' }), {
+          status: 401,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      }
     }
 
     const origin = new URL(request.url).origin
@@ -94,8 +128,8 @@ export const POST: APIRoute = async ({ request }) => {
               },
         ],
         mode: "payment",
-        success_url: `${origin}/shop/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${origin}/shop/cancel`,
+        success_url: `${origin}/shop/success?session_id={CHECKOUT_SESSION_ID}&offre=${encodeURIComponent(product.slug)}`,
+        cancel_url: `${origin}/shop/cancel?offre=${encodeURIComponent(product.slug)}`,
         metadata: {
           productSlug: product.slug,
           productName: product.name,
@@ -104,6 +138,7 @@ export const POST: APIRoute = async ({ request }) => {
           offerType: product.offerType ?? '',
           stripePriceId: stripePriceId ?? '',
           offerPriceVersion: activeOfferPriceVersion ? String(activeOfferPriceVersion) : '',
+          ...(buyerUserId ? { buyerUserId } : {}),
         },
       })
 

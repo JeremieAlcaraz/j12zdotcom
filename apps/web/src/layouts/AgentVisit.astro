@@ -1,0 +1,10 @@
+---
+/**
+ * Dev seulement (#1317) : `?agent=1` pose un cookie qui passe l'animation du chat.
+ * Ce cookie ne donne aucun droit et ne connecte personne. Rien n'est servi en production.
+ * À placer dans <head> avant le script qui lit `catAnimationSeen`.
+ */
+import agentVisit from './agentVisit.js?raw'
+---
+
+{import.meta.env.DEV && <script is:inline set:html={agentVisit} />}

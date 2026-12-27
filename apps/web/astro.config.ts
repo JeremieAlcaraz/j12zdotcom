@@ -1,5 +1,5 @@
 // astro.config.ts
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'astro/config'
@@ -15,14 +15,17 @@ import remarkToc from 'remark-toc'
 import remarkDirective from 'remark-directive'
 import remarkHighlight from './src/features/blog/rss/remarkHighlight.ts'
 import node from '@astrojs/node'
+import { j12zContentCollectionBase } from './src/content/j12z-content-mirror.ts'
+import { listOfferSitemapUrls } from './src/features/shop/lib/offerSitemapUrls.ts'
 
 const configRoot = fileURLToPath(new URL('.', import.meta.url))
+const siteUrl = 'https://jeremiealcaraz.com'
 const contentRenderCacheRoot = process.env.J12Z_CONTENT_RENDER_CACHE_ROOT
 const isStaticContentRender = process.env.J12Z_CONTENT_STATIC_RENDER === '1'
 
 export default defineConfig({
   // Configuration Astro - Site statique
-  site: 'https://jeremiealcaraz.com',
+  site: siteUrl,
   ...(contentRenderCacheRoot ? { cacheDir: `${contentRenderCacheRoot}/astro` } : {}),
 
   // Redirections pour les URLs communes de flux RSS/Atom + aliases canoniques
@@ -47,6 +50,7 @@ export default defineConfig({
     react(),
     svelte(),
     sitemap({
+      customPages: listOfferSitemapUrls(resolve(configRoot, j12zContentCollectionBase('offers')), siteUrl),
       filter: (page) => {
         return !(
           page.includes('/search/')
@@ -56,6 +60,9 @@ export default defineConfig({
           || page.includes('/test-')
           || page.includes('/auth/')
           || page.includes('/dev/')
+          || page.includes('/shop/success')
+          || page.includes('/shop/cancel')
+          || page.includes('/shop/catalogue')
         )
       },
     }),
@@ -98,7 +105,9 @@ export default defineConfig({
       dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
     server: {
-      allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test', 'dev.jeremiealcaraz.com'],
+      allowedHosts: ['jeremiealcaraz.com', 'www.jeremiealcaraz.com', 'jeremie.test', 'dev.jeremiealcaraz.com', 'host.tailnet.example'],
+      // Cloudflare transforme le no-cache de Vite en 4 h de cache navigateur : les anciens styles écrasent les nouveaux
+      headers: { 'Cache-Control': 'no-store' },
       // Désactiver le HMR pour les fichiers CSS (évite les reloads intempestifs)
       hmr: {
         overlay: true,

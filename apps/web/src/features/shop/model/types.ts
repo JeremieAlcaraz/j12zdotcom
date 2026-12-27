@@ -1,3 +1,5 @@
+import type { PriceType } from '@/content/model'
+
 export type ShopProductType = 'product' | 'service'
 
 export type ShopProduct = {
@@ -13,6 +15,7 @@ export type ShopProduct = {
   description: string
   price: string
   priceValue: number
+  priceType?: PriceType
   currency: string
   categories: string[]
   cover: string
@@ -22,6 +25,6 @@ export type ShopProduct = {
   isNew: boolean
   featured: boolean
   benefits: string[]
+  /** Produit fictif de développement : contenu de sa fiche. Jamais présent en production. */
+  test?: { includes: string[]; idealFor: string }
 }
-
-export type ShopExperienceView = 'listing' | 'detail'

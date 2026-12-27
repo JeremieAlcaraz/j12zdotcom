@@ -575,7 +575,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-sm font-semibold text-base-content">Adresse publique</p>
-                <a className="mt-1 block break-all text-sm font-black text-primary underline decoration-primary/40 underline-offset-2" href={normalizedProfileName ? `/u/${normalizedProfileName}` : "/u/mon-profil"}>
+                <a className="mt-1 block break-all text-sm font-black text-[var(--ds-primary-ink)] underline decoration-primary/40 underline-offset-2" href={normalizedProfileName ? `/u/${normalizedProfileName}` : "/u/mon-profil"}>
                   {publicUrl}
                 </a>
               </div>
@@ -605,7 +605,7 @@ export default function PublicProfileSettingsCard({ defaultDisplayName, defaultA
                   <span className="text-xs font-medium text-error">Adresse invalide ou réservée.</span>
                 )}
                 {hasCustomProfileName && (
-                  <button type="button" className="justify-self-start text-xs font-bold text-primary underline decoration-primary/50 underline-offset-2" onClick={resetGeneratedProfileName} disabled={isBusy}>
+                  <button type="button" className="justify-self-start text-xs font-bold text-[var(--ds-primary-ink)] underline decoration-primary/50 underline-offset-2" onClick={resetGeneratedProfileName} disabled={isBusy}>
                     Regénérer depuis le nom public
                   </button>
                 )}

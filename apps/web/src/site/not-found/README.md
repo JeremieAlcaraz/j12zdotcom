@@ -10,7 +10,7 @@ Own the branded 404 experience UI.
 
 ## Public API
 
-- No `index.ts` yet (direct import from route file).
+- `NotFoundPage`: page hero (text, links, detective cat). Static HTML, animated in CSS only.
 
 ## Boundaries
 

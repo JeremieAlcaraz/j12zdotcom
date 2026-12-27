@@ -9,11 +9,11 @@ export const ProductDetailSwitch = ({ product, onBack, setCatMessage }: ProductD
   const useDeclarativeMode = hasDeclarativeConfigForProduct(product)
 
   if (useTicketSalesMode) {
-    return <TicketSalesPageRenderer product={product} onBack={onBack} />
+    return <TicketSalesPageRenderer product={product} />
   }
 
   if (useDeclarativeMode) {
-    return <DeclarativeProductDetailPage product={product} onBack={onBack} />
+    return <DeclarativeProductDetailPage product={product} />
   }
 
   return <LegacyProductDetailPage product={product} onBack={onBack} setCatMessage={setCatMessage} />

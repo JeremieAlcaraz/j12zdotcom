@@ -34,7 +34,7 @@ export default function EventLevelBadge({
             style={{
               backgroundColor: 'color-mix(in srgb, var(--ds-primary) 10%, var(--event-card-bg))',
               borderColor: 'color-mix(in srgb, var(--ds-primary) 30%, transparent)',
-              color: 'var(--ds-primary)',
+              color: 'var(--ds-primary-ink)',
             }}
             aria-label={`${visibleLabel}. ${copy.shortDescription} Ouvrir le guide des niveaux.`}
           >

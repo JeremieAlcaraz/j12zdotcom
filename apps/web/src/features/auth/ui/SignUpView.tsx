@@ -2,13 +2,14 @@ import { AuthView } from '@daveyplate/better-auth-ui'
 import { useEffect, useState } from 'react'
 import { authClient } from '@/lib/auth-client'
 
+import { AuthPageHeading } from './AuthPageHeading'
 import AuthProviderBridge from './AuthProviderBridge'
 import { AuthUiErrorBoundary } from './AuthUiErrorBoundary'
 import AuthUiFallback from './AuthUiFallback'
 import { HydratedFieldset } from './HydratedFieldset'
 import WelcomeModal from './welcome/WelcomeModal'
-import { authViewLocalization } from './auth-ui.localization'
-import { authViewClassNames } from './auth-ui.theme'
+import { authPageLocalization, authViewLocalization } from './auth-ui.localization'
+import { authPageClassNames, authViewClassNames } from './auth-ui.theme'
 import { resolveAuthAvatarUrl } from './avatar.utils'
 import type { AuthEntryViewProps } from './auth-ui.types'
 import type { WelcomeEventContext, WelcomeSettings } from './welcome/welcome-modal.types'
@@ -63,6 +64,7 @@ export default function SignUpView({
   redirectTo = '/',
   fallback,
   withProvider = true,
+  pageHeading = false,
 }: AuthEntryViewProps) {
   const [welcomePreviewMode, setWelcomePreviewMode] = useState(isWelcomePreviewEnabled)
   const [welcomeModalOpen, setWelcomeModalOpen] = useState(isWelcomePreviewEnabled)
@@ -193,12 +195,17 @@ export default function SignUpView({
       <>
         <HydratedFieldset>
           <AuthView
-            className={className ?? 'mx-auto w-full max-w-[44rem]'}
-            classNames={signUpAuthViewClassNames}
-            localization={authViewLocalization}
+            className={className ?? (pageHeading ? undefined : 'mx-auto w-full max-w-[44rem]')}
+            classNames={pageHeading ? authPageClassNames : signUpAuthViewClassNames}
+            localization={pageHeading ? authPageLocalization : authViewLocalization}
             view="SIGN_UP"
+            cardHeader={
+              pageHeading ? (
+                <AuthPageHeading title={authPageLocalization.SIGN_UP} />
+              ) : undefined
+            }
             redirectTo={redirectTo}
-            socialLayout="horizontal"
+            socialLayout={pageHeading ? 'vertical' : 'horizontal'}
           />
         </HydratedFieldset>
         <WelcomeModal

@@ -11,6 +11,8 @@ export interface AuthEntryViewProps extends AuthUiSharedProps {
   authViewClassNames?: AuthViewClassNames
   className?: string
   redirectTo?: string
+  /** Page entière : le titre de la carte devient le h1 de la page. */
+  pageHeading?: boolean
 }
 
 export interface AuthSettingsViewProps extends AuthUiSharedProps {

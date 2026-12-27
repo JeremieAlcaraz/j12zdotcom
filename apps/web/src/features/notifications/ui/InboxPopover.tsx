@@ -7,7 +7,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   inboxHeaderStyle,
   inboxIconBubbleStyle,
-  inboxPopoverStyle,
   inboxReadItemStyle,
   inboxUnreadItemStyle,
 } from './styles'
@@ -58,8 +57,7 @@ export default function InboxPopover({
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
           transition={{ type: 'spring', stiffness: 340, damping: 25 }}
           id={id}
-          className="text-base-content fixed right-2 top-20 z-50 flex max-h-[min(32rem,calc(100vh-6rem))] w-[min(24rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-[1.5rem] border sm:absolute sm:right-0 sm:top-full sm:mt-3"
-          style={inboxPopoverStyle}
+          className="site-nav__panel text-base-content flex max-h-[min(32rem,calc(100dvh-8.5rem))] flex-col overflow-hidden"
           role="dialog"
           aria-labelledby={`${id}-title`}
         >
@@ -78,7 +76,7 @@ export default function InboxPopover({
               <button
                 type="button"
                 onClick={handleMarkAllAsRead}
-                className="btn btn-ghost btn-xs text-primary rounded-full"
+                className="btn btn-ghost btn-xs text-[var(--ds-primary-ink)] rounded-full"
                 aria-label={`Marquer ${unreadCount} messages comme lus`}
               >
                 <CheckCheck className="h-3.5 w-3.5" />
@@ -158,7 +156,7 @@ export default function InboxPopover({
                         <button
                           type="button"
                           onClick={() => onDelete(notification.id)}
-                          className="btn btn-ghost btn-circle btn-xs hover:text-primary absolute right-2 top-2 opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100"
+                          className="btn btn-ghost btn-circle btn-xs hover:text-[var(--ds-primary-ink)] absolute right-2 top-2 opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100"
                           aria-label={`Supprimer ${notification.title}`}
                         >
                           <X className="h-3.5 w-3.5" />

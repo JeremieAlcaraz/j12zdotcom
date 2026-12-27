@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ShopProduct } from '@features/shop/model/types'
+import { enterStyle } from '@features/shop/lib/enterStyle'
 import { AuthGateProvider } from '@features/auth'
 import { ProductHeroSection } from '@features/shop/ui/sections/ProductHeroSection'
 import { ProductConceptSection } from '@features/shop/ui/sections/ProductConceptSection'
@@ -13,7 +14,6 @@ export type ProductDetailPageProps = {
 }
 
 export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDetailPageProps) => {
-  const [entered, setEntered] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
   const handleBuy = async () => {
@@ -51,20 +51,6 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
   useEffect(() => {
     setCatMessage("Bienvenue dans l atelier doux 🌷 Glisse les cartes pour explorer.")
   }, [setCatMessage])
-
-  useEffect(() => {
-    setEntered(false)
-    const frame = window.requestAnimationFrame(() => setEntered(true))
-    return () => window.cancelAnimationFrame(frame)
-  }, [product.id])
-
-  const revealStyle = (delayMs: number, fromTransform: string, durationMs = 420) => {
-    return {
-      opacity: entered ? 1 : 0,
-      transform: entered ? 'translate3d(0,0,0) scale(1)' : fromTransform,
-      transition: `opacity ${durationMs}ms cubic-bezier(0.22,1,0.36,1) ${delayMs}ms, transform ${durationMs}ms cubic-bezier(0.22,1,0.36,1) ${delayMs}ms`,
-    }
-  }
 
   const detailVideoUrl =
     product.slug === 'botanical-ink-study'
@@ -141,7 +127,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
       <div
         className="no-scrollbar fixed inset-0 z-50 overflow-y-auto cursor-none"
         style={{
-          ...revealStyle(0, 'translate3d(0, 10px, 0) scale(0.995)', 360),
+          ...enterStyle(0, 'translate3d(0, 10px, 0) scale(0.995)', 360),
           backgroundColor: 'var(--shop-page-bg)',
           color: 'var(--shop-text-primary)',
         }}
@@ -155,8 +141,6 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
 
         <ProductHeroSection
           product={product}
-          entered={entered}
-          revealStyle={revealStyle}
           onBuy={handleBuy}
           isLoading={isLoading}
           onBack={onBack}
@@ -164,20 +148,18 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
         />
 
         <ProductConceptSection
-          revealStyle={revealStyle}
           videoUrl={detailVideoUrl}
           videoPoster={detailVideoPoster}
         />
 
         <ProductTechSpecsSection
-          revealStyle={revealStyle}
           cards={techCards}
         />
 
         <footer
           className="relative z-10 border-t py-12 text-center"
           style={{
-            ...revealStyle(380, 'translate3d(0, 20px, 0) scale(0.995)', 420),
+            ...enterStyle(380, 'translate3d(0, 20px, 0) scale(0.995)', 420),
             borderColor: 'var(--shop-border-subtle)',
             backgroundColor: 'var(--shop-surface-1)',
           }}

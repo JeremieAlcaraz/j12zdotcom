@@ -72,7 +72,7 @@
 .article-related-events__nav-button:hover:not(:disabled) {
   border-color: color-mix(in srgb, var(--ds-primary) 58%, var(--ds-border));
   background: color-mix(in srgb, var(--ds-primary) 12%, var(--ds-bg));
-  color: var(--ds-primary);
+  color: var(--ds-primary-ink);
   transform: translateY(-0.08rem);
 }
 

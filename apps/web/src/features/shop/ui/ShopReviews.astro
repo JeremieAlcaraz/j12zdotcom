@@ -1,0 +1,31 @@
+---
+/** Avis clients, partagés par /accompagnement et /accompagnement/notion. */
+import { getLandingTestimonials } from '@features/shop/content/shopLanding'
+
+const testimonials = getLandingTestimonials()
+---
+
+{testimonials.length > 0 && (
+  <section class="shop-landing__reviews" aria-labelledby="avis-titre">
+    <div class="shop-landing__wrap">
+      <div class="shop-landing__reviews-head">
+        <h2 id="avis-titre">Ils ont avancé avec&nbsp;moi</h2>
+        <img src="/images/reactions/todoux/support.webp" alt="" width="456" height="444" loading="lazy" />
+      </div>
+      <div class="shop-landing__quotes">
+        {testimonials.map(({ quote, author, role, photo }) => (
+          <figure>
+            <blockquote>«&nbsp;{quote}&nbsp;»</blockquote>
+            <figcaption>
+              {photo && <img src={photo} alt="" width="256" height="256" loading="lazy" />}
+              <span>
+                {author}
+                {role && <small>{role}</small>}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

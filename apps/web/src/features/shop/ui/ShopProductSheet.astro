@@ -1,0 +1,73 @@
+---
+/** Fiche simple d'un produit. Sert aujourd'hui aux produits de test : le bouton d'achat est inactif. */
+import '@features/shop/ui/shop-landing.css'
+import '@features/shop/ui/shop-catalogue.css'
+import ShopCard from '@features/shop/ui/ShopCard.astro'
+import ShopCover from '@features/shop/ui/ShopCover.astro'
+import ShopLandingDrawings from '@features/shop/ui/ShopLandingDrawings.astro'
+import { buildCatalogue, CATALOGUE_SHELVES, catalogueHref, relatedItems } from '@features/shop/lib/catalogue'
+import type { ShopProduct } from '@features/shop/model/types'
+
+type Props = { product: ShopProduct; products: ShopProduct[] }
+
+const { product, products } = Astro.props
+const items = buildCatalogue(products)
+const item = items.find(({ slug }) => slug === product.slug)!
+const shelf = CATALOGUE_SHELVES.find(({ id }) => id === item.shelf)!
+const related = relatedItems(items, product.slug)
+---
+
+<div class="shop-landing shop-sheet">
+  <ShopLandingDrawings />
+
+  <div class="shop-landing__wrap">
+    <nav class="shop-crumbs" aria-label="Fil d’Ariane">
+      <a href="/shop" data-shop-return>
+        <span aria-hidden="true">←</span> Retour à la boutique
+      </a>
+      <span aria-hidden="true">/</span>
+      <a href={catalogueHref({ shelf: shelf.id })}>{shelf.label}</a>
+    </nav>
+
+    <article class="shop-sheet__main">
+      <ShopCover slug={item.slug} shelf={item.shelf}>
+        {item.isTest && <span class="shop-badge">Test</span>}
+      </ShopCover>
+      <div>
+        <h1>{item.name}</h1>
+        <p class="shop-sheet__lead">{product.description}</p>
+        <div class="shop-landing__action">
+          <button class="shop-landing__button" type="button" disabled aria-describedby="shop-test-note">
+            Acheter
+          </button>
+          <strong>{item.price}</strong>
+        </div>
+        <p id="shop-test-note" class="shop-sheet__note">Produit de test : l’achat est désactivé.</p>
+
+        <h2>Ce que tu obtiens</h2>
+        <ul class="shop-landing__rows">
+          {product.test?.includes.map((line) => <li>{line}</li>)}
+        </ul>
+        <h2>C’est pour toi si</h2>
+        <p>{product.test?.idealFor}</p>
+      </div>
+    </article>
+
+    <section class="shop-sheet__related" aria-labelledby="shop-related">
+      <h2 id="shop-related">Pour aller plus loin</h2>
+      <ul class="shop-grid">
+        {related.map((other) => <li><ShopCard item={other} /></li>)}
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { shopReturnHref } from '@features/shop/lib/shopReturn'
+
+  document.addEventListener('astro:page-load', () => {
+    const link = document.querySelector<HTMLAnchorElement>('[data-shop-return]')
+    const href = shopReturnHref()
+    if (link && href.startsWith('/shop')) link.href = href
+  })
+</script>

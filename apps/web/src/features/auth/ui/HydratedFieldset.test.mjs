@@ -2,22 +2,18 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'bun:test'
 
-import ForgotPasswordView from './ForgotPasswordView.tsx'
-import ResetPasswordView from './ResetPasswordView.tsx'
 import SignInView from './SignInView.tsx'
 import SignUpView from './SignUpView.tsx'
 
 /** Le HTML servi, avant React : un champ actif pourrait partir dans l'adresse de la page (#1318). */
 describe.each([
-  ['connexion', SignInView, 'password'],
-  ['inscription', SignUpView, 'password'],
-  ['nouveau mot de passe', ResetPasswordView, 'newPassword'],
-  ['mot de passe oublié', ForgotPasswordView, 'email'],
-])('formulaire de %s avant le chargement', (_name, View, field) => {
-  const html = renderToStaticMarkup(React.createElement(View))
+  ['connexion', SignInView],
+  ['inscription', SignUpView],
+])('formulaire de %s avant le chargement', (_name, View) => {
+  const html = renderToStaticMarkup(React.createElement(View, { pageHeading: true }))
 
   it('enferme tout le formulaire dans un fieldset désactivé', () => {
-    expect(html).toContain(`name="${field}"`)
+    expect(html).toContain('name="password"')
 
     const start = html.indexOf('<fieldset disabled=""')
     const end = html.indexOf('</fieldset>', start)

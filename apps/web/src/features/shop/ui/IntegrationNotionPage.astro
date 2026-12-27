@@ -1,0 +1,151 @@
+---
+/** Page de vente /shop/integration-notion. Textes dans content/integrationNotion.ts. */
+import '@features/shop/ui/shop-landing.css'
+import '@features/shop/ui/shop-catalogue.css'
+import '@features/shop/ui/accompagnement.css'
+import '@features/shop/ui/integration-notion.css'
+import '@features/shop/ui/offer-reveal.css'
+import {
+  INTEGRATION_DELIVERABLES,
+  INTEGRATION_QUESTIONS,
+  INTEGRATION_SITUATIONS,
+  INTEGRATION_STEPS,
+} from '@features/shop/content/integrationNotion'
+import { DISCOVERY_CALL_URL, getLandingTestimonials } from '@features/shop/content/shopLanding'
+import {
+  LANDING_BEFORE_AFTER_IMAGE,
+  LANDING_CALL_IMAGE,
+  LANDING_DOOR_IMAGES,
+  LANDING_TILE_IMAGES,
+} from '@features/shop/content/shopLandingImages'
+import type { ShopProduct } from '@features/shop/model/types'
+import { buildFaqPageSchema } from '@site/seo/structuredData'
+import { CalScriptBooker } from '@features/shop/ui/CalScriptBooker'
+
+type Props = { product: ShopProduct }
+
+const { product } = Astro.props
+const review = getLandingTestimonials().find(({ author }) => author === 'Laura H.')
+const faqSchema = JSON.stringify(buildFaqPageSchema(INTEGRATION_QUESTIONS)).replace(/</g, '\\u003c')
+---
+
+<div class="shop-landing offer-reveal">
+  <header class="accomp-hero" data-tone="delegate">
+    <div class="shop-landing__wrap">
+      <div>
+        <a class="shop-landing__back" href="/accompagnement/notion">Retour à l’accompagnement</a>
+        <h1>Ton espace Notion installé, prêt à&nbsp;l’emploi.</h1>
+        <p>Tu expliques comment tu travailles. Je construis ton espace, je le relie à tes outils et je te montre comment t’en servir.</p>
+        <div class="shop-landing__action">
+          <a class="shop-landing__button" href="#agenda">Réserver un appel diagnostic</a>
+          <strong>{product.price}</strong>
+        </div>
+      </div>
+      <img {...LANDING_DOOR_IMAGES.delegate} alt="Jérémie, avec un casque et une clé, installe un espace Notion" fetchpriority="high" />
+    </div>
+  </header>
+
+  <section class="shop-landing__wrap shop-landing__section shop-landing__section--reverse" aria-labelledby="pour-toi-titre">
+    <div class="shop-landing__text">
+      <h2 id="pour-toi-titre">Du vrac à un espace qui&nbsp;t’aide.</h2>
+      <p>C’est pour toi, ou ta petite équipe, si&nbsp;:</p>
+      <ul class="shop-landing__rows">
+        {INTEGRATION_SITUATIONS.map((line) => <li>{line}</li>)}
+      </ul>
+    </div>
+    <div class="integration-before-after" data-tone="delegate">
+      <img {...LANDING_BEFORE_AFTER_IMAGE} loading="lazy" />
+    </div>
+  </section>
+
+  <section class="shop-landing__wrap accomp-section" aria-labelledby="etapes-titre">
+    <h2 id="etapes-titre">Comment ça se passe</h2>
+    <p class="accomp-lead">Tu décides aux moments importants, je m’occupe du reste.</p>
+    <ol class="integration-steps">
+      {INTEGRATION_STEPS.map(({ title, image, text, tag }) => (
+        <li>
+          <div class="integration-steps__image" data-tone="step">
+            <img {...image} loading="lazy" />
+          </div>
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            {tag && <p class="accomp-tag" data-tone="tag">{tag}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="shop-landing__wrap shop-landing__section" aria-labelledby="recois-titre">
+    <div class="shop-landing__text">
+      <h2 id="recois-titre">Ce que tu reçois</h2>
+      <ul class="shop-landing__rows">
+        {INTEGRATION_DELIVERABLES.map((line) => <li>{line}</li>)}
+      </ul>
+    </div>
+    <div class="shop-landing__tile" data-tone="delegate">
+      <img {...LANDING_TILE_IMAGES.delegate} loading="lazy" />
+    </div>
+  </section>
+
+  {review && (
+    <section class="shop-landing__reviews integration-review" aria-label="Avis client">
+      <figure class="shop-landing__wrap">
+        <blockquote>«&nbsp;{review.quote}&nbsp;»</blockquote>
+        <figcaption>
+          {review.photo && <img src={review.photo} alt="" width="256" height="256" loading="lazy" />}
+          <span>
+            {review.author}
+            {review.role && <small>{review.role}</small>}
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+  )}
+
+  <section class="shop-landing__wrap accomp-split" aria-labelledby="questions-titre">
+    <h2 id="questions-titre">Tes questions, mes réponses</h2>
+    <div class="accomp-questions">
+      {INTEGRATION_QUESTIONS.map(({ question, answer }, index) => (
+        <details name="integration-question" open={index === 0}>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section id="agenda" class="shop-landing__wrap integration-call" aria-labelledby="agenda-titre">
+    <div class="shop-landing__call accomp-call" data-tone="call">
+      <div class="shop-landing__call-text">
+        <h2 id="agenda-titre">Parlons de ton&nbsp;espace</h2>
+        <p>En 20 minutes, on regarde tes outils et ce que tu répètes à la main. Si on avance ensemble, tu reçois un devis. Rien ne démarre sans ton accord.</p>
+        <div class="shop-landing__action">
+          <strong>20 min, sans engagement</strong>
+        </div>
+      </div>
+      <div class="shop-landing__call-image">
+        <img {...LANDING_CALL_IMAGE} loading="lazy" />
+      </div>
+      <div class="integration-agenda">
+        <div>
+          <CalScriptBooker client:visible={{ rootMargin: '600px' }} calLink={new URL(DISCOVERY_CALL_URL).pathname.slice(1)} />
+        </div>
+        <a class="shop-link" href={DISCOVERY_CALL_URL} target="_blank" rel="noopener noreferrer">Ouvrir l’agenda dans un nouvel onglet</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop-landing__wrap accomp-ticket integration-learn" aria-labelledby="apprendre-titre">
+    <div data-tone="learn">
+      <img {...LANDING_DOOR_IMAGES.learn} loading="lazy" />
+    </div>
+    <div>
+      <h2 id="apprendre-titre">Tu préfères apprendre à le&nbsp;faire&nbsp;?</h2>
+      <p>Je t’accompagne pour construire ton espace toi-même, en coaching ou en formation.</p>
+    </div>
+    <a class="shop-link" href="/accompagnement/notion#me-former">Voir comment me former</a>
+  </section>
+  <script is:inline type="application/ld+json" set:html={faqSchema} />
+</div>

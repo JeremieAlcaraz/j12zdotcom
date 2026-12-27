@@ -39,6 +39,7 @@ type CollectionReport = {
   current: Map<string, ContentEntry>
   generated: Map<string, ContentEntry>
   missingInGenerated: string[]
+  publicNewInGenerated: string[]
   extraInGenerated: string[]
   bodyDiffs: string[]
   frontmatterDiffs: Array<{ slug: string; field: string; current: string; generated: string }>
@@ -207,7 +208,9 @@ function compareCollection(config: CollectionConfig): CollectionReport {
     publicCurrent,
     publicGenerated,
     publicMissingInGenerated: publicCurrent.filter(slug => !generated.has(slug) || !generated.get(slug)!.public),
-    publicExtraInGenerated: publicGenerated.filter(slug => !current.has(slug) || !current.get(slug)!.public),
+    // A slug unknown to the legacy Astro files is new MimiContent content, not a mismatch.
+    publicExtraInGenerated: publicGenerated.filter(slug => current.has(slug) && !current.get(slug)!.public),
+    publicNewInGenerated: publicGenerated.filter(slug => !current.has(slug)),
   }
 }
 
@@ -305,7 +308,7 @@ function buildReport(reports: CollectionReport[]): string {
         }),
         ...report.extraInGenerated.map(slug => {
           const generated = report.generated.get(slug)
-          return ['extra generated', slug, '—', entryLink(generated), '—', generated?.statusSummary ?? '—', generated?.public ? 'public blocker unless intentional new public content' : 'possibly intentional']
+          return ['extra generated', slug, '—', entryLink(generated), '—', generated?.statusSummary ?? '—', generated?.public ? 'new public content from MimiContent' : 'possibly intentional']
         }),
       ],
     ))
@@ -369,6 +372,7 @@ function main(): void {
   console.log('[compare:j12z-content] wrote parity report')
   console.log(`  report          : ${relative(REPO_ROOT, REPORT_PATH)}`)
   console.log(`  public blockers : ${publicBlockers}`)
+  for (const r of reports) for (const slug of r.publicNewInGenerated) console.log(`  new content     : ${r.config.name}/${slug}`)
   console.log(`  body diffs      : ${bodyDiffs}`)
 
   if (STRICT && publicBlockers > 0) {

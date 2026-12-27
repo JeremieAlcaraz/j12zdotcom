@@ -1,0 +1,74 @@
+---
+import '@features/shop/ui/shop-landing.css'
+import '@features/shop/ui/shop-catalogue.css'
+import '@features/shop/ui/accompagnement.css'
+import { DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
+import { LANDING_TOPIC_IMAGES } from '@features/shop/content/shopLandingImages'
+import ShopReviews from '@features/shop/ui/ShopReviews.astro'
+import ShopTicketBand from '@features/shop/ui/ShopTicketBand.astro'
+
+const topics = [
+  {
+    href: '/accompagnement/notion',
+    tone: 'learn',
+    image: LANDING_TOPIC_IMAGES.notion,
+    title: 'Notion',
+    text: 'Range tes projets, tes notes et tes tâches dans un espace qui te ressemble.',
+    cta: 'Voir l’accompagnement Notion',
+  },
+  {
+    href: '/accompagnement/ia',
+    tone: 'try',
+    image: LANDING_TOPIC_IMAGES.ai,
+    title: 'IA et agents',
+    text: 'Comprends ce que l’IA peut faire, puis confie-lui ce qui te prend du temps.',
+    cta: 'Voir l’accompagnement IA',
+  },
+]
+
+const situations = [
+  { text: 'Mes informations sont éparpillées partout', href: '/accompagnement/notion', tone: 'learn', label: 'Notion' },
+  { text: 'Je répète les mêmes tâches chaque semaine', href: '/accompagnement/ia', tone: 'try', label: 'IA' },
+  { text: 'J’ai une idée d’outil, mais je ne sais pas coder', href: '/accompagnement/ia', tone: 'try', label: 'IA' },
+  { text: 'Un peu des deux, ou je ne sais pas encore', href: DISCOVERY_CALL_URL, tone: 'tag', label: 'On en parle', external: true },
+]
+---
+
+<div class="shop-landing" data-shop-landing>
+  <header class="accomp-hub">
+    <div class="shop-landing__wrap">
+      <h1>On avance sur&nbsp;quoi&nbsp;?</h1>
+      <p>Choisis ton sujet. Je t’accompagne à partir de là où tu en es.</p>
+      <ul class="accomp-topics">
+        {topics.map(({ href, tone, image, title, text, cta }) => (
+          <li class="accomp-topic" data-tone={tone}>
+            <img {...image} fetchpriority="high" />
+            <div>
+              <h2>{title}</h2>
+              <p>{text}</p>
+              {/* Le lien couvre toute la carte (voir accompagnement.css) */}
+              <a class="shop-landing__button" href={href}>{cta}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </header>
+
+  <section class="shop-landing__wrap accomp-split" aria-labelledby="hesites-titre">
+    <h2 id="hesites-titre">Tu hésites&nbsp;?</h2>
+    <ul class="accomp-situations">
+      {situations.map(({ text, href, tone, label, external }) => (
+        <li>
+          <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <span>{text}</span>
+            <span class="accomp-tag" data-tone={tone}>{label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <ShopReviews />
+  <ShopTicketBand />
+</div>

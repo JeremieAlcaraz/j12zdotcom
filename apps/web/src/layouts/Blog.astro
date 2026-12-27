@@ -3,7 +3,10 @@ import '@/styles/index.css'
 import '@/features/blog/ui/blog-theme.css'
 import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
+import Footer from '@site/shell/Footer.astro'
 import LaunchBonusBanner from '@site/shell/LaunchBonusBanner'
+import LaunchBonusGate from '@site/shell/LaunchBonusGate.astro'
+import { MONTHLY_ROSE_TICKET_BONUS_END } from '@jeremie/domain'
 import { ClientRouter } from 'astro:transitions'
 import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
@@ -22,19 +25,7 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <Seo title={title} description={description} image={image} noindex={noindex} />
     <ClientRouter />
-    <script is:inline>
-      // Immédiatement masquer la bannière déjà fermée pour éviter le FOUC avant hydratation React
-      try {
-        if (localStorage.getItem('j12z-launch-bonus-banner-dismissed') === 'true') {
-          document.documentElement.classList.add('launch-bonus-banner-dismissed')
-        }
-      } catch {}
-    </script>
-    <style is:inline>
-      html.launch-bonus-banner-dismissed #launch-bonus-banner-container {
-        display: none;
-      }
-    </style>
+    <LaunchBonusGate />
 
     <script is:inline>
       function initTheme() {
@@ -51,11 +42,12 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
 
   <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
     <DevResponsiveTools />
-    <div class="app-header-shell blog-header-shell sticky top-0 z-50" style={isArticle ? 'zoom: 0.8;' : ''}>
-      <Header />
+    <LaunchBonusBanner client:load endsAt={MONTHLY_ROSE_TICKET_BONUS_END.toISOString()} />
+    <div class="app-header-shell">
+      <div style={isArticle ? 'zoom: 0.8;' : ''}><Header /></div>
     </div>
-    <LaunchBonusBanner client:load />
     <slot />
+    <Footer />
     <CustomCursor client:only="react" />
     {!isArticle && <BlogCatIsland client:idle />}
     {isArticle && <FocusModeController />}
@@ -116,15 +108,6 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
     margin: 0;
     padding: 0;
     transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  /*
-   * Le listing blog a un fond décoratif fixed. Pendant le rubber-band scroll
-   * au-dessus de la page, on prolonge le fond solide du header vers le haut
-   * pour éviter un flash de gradient derrière la navbar sticky.
-   */
-  body.blog-page .blog-header-shell {
-    background-color: var(--color-base-100);
   }
 
   /* max-width none pour les articles prose */
