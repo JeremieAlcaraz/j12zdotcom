@@ -6,7 +6,6 @@
   "slug": "integration-notion",
   "title": "Intégration Notion",
   "status": "published",
-  "subtitle": "Ton espace Notion installé et relié à tes outils.",
   "excerpt": "Ton espace Notion installé, relié à tes outils et prêt à l’emploi.",
   "tags": [
     "notion",
@@ -29,6 +28,7 @@
   "image": "/covers/shop/soft-offers/atelier-sur-mesure.webp",
   "seoTitle": "Consultant Notion : intégration et automatisation",
   "seoDescription": "Je construis ton espace Notion, je le relie à tes outils et j’automatise ce qui se répète. Sur devis, après un appel diagnostic.",
+  "subtitle": "Ton espace Notion installé et relié à tes outils.",
   "featured": false,
   "isNew": true
 }

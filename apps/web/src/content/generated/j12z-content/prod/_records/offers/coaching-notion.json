@@ -6,7 +6,6 @@
   "slug": "coaching-notion",
   "title": "Coaching Notion",
   "status": "published",
-  "subtitle": "1 session ou un carnet de 5 sessions, à ton rythme.",
   "excerpt": "Des sessions individuelles pour avancer sur ton espace Notion.",
   "tags": [
     "notion"
@@ -28,6 +27,7 @@
   "image": "/covers/shop/soft-offers/coaching-notion.webp",
   "seoTitle": "Coaching Notion individuel",
   "seoDescription": "Des sessions individuelles pour débloquer un point précis ou avancer sur ton espace Notion. 1 session à 100 €, carnet de 5 sessions à 420 €.",
+  "subtitle": "1 session ou un carnet de 5 sessions, à ton rythme.",
   "featured": false,
   "isNew": false
 }
