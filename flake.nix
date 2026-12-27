@@ -169,6 +169,9 @@
               || rel == "tsconfig.build.json"
               || rel == "scripts"
               || rel == "scripts/enforce-package-manager.sh"
+              # Importé par apps/web/scripts/sync-j12z-content-export.ts, vérifié par `astro check`.
+              || rel == "scripts/mimicontent-export-source.mjs"
+              || rel == "scripts/mimicontent-export-source.d.mts"
               || rel == "apps"
               || rel == "apps/web"
               || lib.hasPrefix "apps/web/" rel
