@@ -37,7 +37,7 @@ export const TICKET_VIOLET_CARDS: TicketCard[] = [
     id: 'validite',
     tone: 'sun',
     title: 'Il t’attend sagement',
-    text: 'Il ne périme pas. Et si tu annules ton inscription, le remboursement n’est pas automatique.',
+    text: 'Il ne périme pas. Et si tu te désinscris au moins 24 h avant l’atelier, il revient dans ton espace.',
   },
 ]
 
