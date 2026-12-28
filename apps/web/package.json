@@ -26,6 +26,7 @@
     "mermaid:article-check": "node scripts/mermaid-static.mjs article-check",
     "mermaid:precommit": "node scripts/mermaid-static.mjs precommit",
     "e2e:gamification-wallet-redeem": "bun run e2e/gamification-wallet-redeem.e2e.ts",
+    "e2e:parcours": "bun test --timeout 120000 ./e2e/parcours/parcours.e2e.ts",
     "shop:inventory": "bun run scripts/shop-inventory.ts",
     "sync:content": "bun run scripts/sync-content-to-surreal.ts",
     "sync:j12z-content": "bun run scripts/sync-j12z-content-export.ts",
