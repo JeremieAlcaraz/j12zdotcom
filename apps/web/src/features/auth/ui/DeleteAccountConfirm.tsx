@@ -60,7 +60,7 @@ export default function DeleteAccountConfirm({ token }: { token: string }) {
     <div className="auth-message">
       <h2>Supprimer mon compte</h2>
       <p>J’efface pour toujours ton compte, tes connexions (mot de passe et Google), ta page publique, tes tickets, tes Love Coins et tes avis. J’annule aussi tes ateliers à venir.</p>
-      <p>Je garde tes commandes et tes factures pour la comptabilité, tes ateliers passés, et tes commentaires sans ton nom.</p>
+      <p>Je garde tes commandes pour la comptabilité, tes ateliers passés, et tes commentaires sans ton nom.</p>
       {status === 'error' && <p role="alert"><strong>La suppression n’a pas marché. Réessaie dans un instant.</strong></p>}
       <button type="button" className="soft-button" disabled={status === 'loading'} onClick={() => void deleteAccount()}>
         {status === 'loading' ? 'Suppression…' : 'Supprimer mon compte pour toujours'}

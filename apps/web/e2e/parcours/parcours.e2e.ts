@@ -129,36 +129,19 @@ describe('parcours du site', () => {
     await waitForText(page, '100 €')
     expect(await page.$$eval('details.order', (rows: Element[]) => rows.length)).toBe(1)
 
-    // Facture : les informations une seule fois, puis toujours le même PDF.
-    await page.evaluate(() => {
-      const saved: string[] = []
-      Object.assign(window, { saved })
-      HTMLAnchorElement.prototype.click = function () { saved.push(this.download) }
-    })
-    const saved = (count: number) => page.waitForFunction((expected: number) => (window as any).saved.length === expected && (window as any).saved, { timeout: 15_000 }, count).then((handle: any) => handle.jsonValue())
-    await page.click('details.order > summary')
-    await clickText(page, 'Ma facture')
-    await waitForText(page, 'Ta facture est presque prête')
-    for (const [name, value] of Object.entries({ name: 'Lou Acheteur', address: '12 rue des Exemples', postalCode: '75000', city: 'Paris' })) {
-      await page.type(`dialog[open] input[name="${name}"]`, value)
-    }
-    await clickText(page, 'Enregistrer en PDF', 'dialog[open]')
-    const file = `Facture-WEB-${new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()}-0001.pdf`
-    expect(await saved(1)).toEqual([file])
-    await clickText(page, 'Ma facture')
-    expect(await saved(2)).toEqual([file, file])
-
+    // Facture : invisible sur la page, créée par l'API seulement, une seule fois et jamais modifiée.
+    expect(await page.$$eval('details.order button', (buttons: Element[]) => buttons.map(button => button.textContent))).toEqual(['Voir mon reçu'])
     const invoicePath = `/api/me/orders/${(await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data[0].ref))}/invoice`
     const cookieOf = async (address: string) => (await signIn(address)).headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
     const cookie = await cookieOf(email)
-    // Deux nouvelles demandes en même temps, avec un autre nom : rien ne change.
-    const again = await Promise.all([1, 2].map(() => api(invoicePath, { name: 'Autre', address: 'x', postalCode: 'x', city: 'x' }, { cookie })))
-    const [first, second] = await Promise.all(again.map(response => response.arrayBuffer()))
-    expect(Buffer.from(first!).subarray(0, 5).toString()).toBe('%PDF-')
-    expect(Buffer.from(first!).equals(Buffer.from(second!))).toBe(true)
-    const [invoices] = await stack.db.query<[any[]]>('SELECT stripe_session_id, data FROM invoice WHERE stripe_session_id = $id', { id: paid.id })
-    expect(invoices).toHaveLength(1)
-    expect(invoices[0]).toMatchObject({ stripe_session_id: paid.id, data: { totalCents: 10000, customer: { name: 'Lou Acheteur', email }, lines: [{ label: 'Coaching Notion, 1 session' }] } })
+    const customer = { name: 'Lou Acheteur', address: '12 rue des Exemples', postalCode: '75000', city: 'Paris' }
+    const ask = async (name: string) => (await (await api(invoicePath, { ...customer, name }, { cookie })).json()).data
+    const invoice = await ask('Lou Acheteur')
+    const year = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()
+    expect(invoice).toMatchObject({ number: `WEB-${year}-0001`, totalCents: 10000, customer: { ...customer, email }, lines: [{ label: 'Coaching Notion, 1 session' }] })
+    expect(await Promise.all([ask('Autre'), ask('Encore')])).toEqual([invoice, invoice])
+    const [invoices] = await stack.db.query<[any[]]>('SELECT VALUE data FROM invoice WHERE stripe_session_id = $id', { id: paid.id })
+    expect(invoices).toEqual([invoice])
 
     const other = await createAccount('Max Curieux')
     const otherCookie = await cookieOf(other.email)
