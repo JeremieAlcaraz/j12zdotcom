@@ -1,53 +1,40 @@
 import { useState } from 'react'
-import { Star } from 'lucide-react'
 import { motion } from 'motion/react'
 
 interface StarRatingProps {
   rating: number | null
   onChange: (rating: number) => void
-  readonly?: boolean
 }
 
-export default function StarRating({ rating, onChange, readonly = false }: StarRatingProps) {
+/** Cinq étoiles cliquables. */
+export default function StarRating({ rating, onChange }: StarRatingProps) {
   const [hoveredRating, setHoveredRating] = useState<number | null>(null)
 
   return (
-    <div className="flex items-center gap-2">
-      {[1, 2, 3, 4, 5].map((star) => {
-        const isFilled = hoveredRating !== null ? star <= hoveredRating : star <= (rating ?? 0)
-
-        return (
-          <motion.button
-            key={star}
-            type="button"
-            disabled={readonly}
-            whileHover={!readonly ? { scale: 1.2, rotate: 5 } : {}}
-            whileTap={!readonly ? { scale: 0.9 } : {}}
-            onMouseEnter={() => !readonly && setHoveredRating(star)}
-            onMouseLeave={() => !readonly && setHoveredRating(null)}
-            onClick={() => !readonly && onChange(star)}
-            className={`relative p-1 transition-colors ${readonly ? 'cursor-default' : 'cursor-pointer'}`}
-          >
-            <Star
-              size={40}
-              className={`transition-all duration-300 ${
-                isFilled
-                  ? 'fill-yellow-400 stroke-yellow-500'
-                  : 'fill-transparent stroke-slate-300'
-              }`}
-            />
-            {isFilled && (
-              <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                className="absolute inset-0 flex items-center justify-center pointer-events-none"
-              >
-                <div className="w-2 h-2 bg-white rounded-full blur-[2px] opacity-50 translate-x-[-4px] translate-y-[-4px]" />
-              </motion.div>
-            )}
-          </motion.button>
-        )
-      })}
+    <div className="review-stars" role="group" aria-label="Ta note">
+      {[1, 2, 3, 4, 5].map(star => (
+        <motion.button
+          key={star}
+          type="button"
+          aria-label={`${star} sur 5`}
+          aria-pressed={star === rating}
+          whileHover={{ scale: 1.1, rotate: 5 }}
+          whileTap={{ scale: 0.9 }}
+          onMouseEnter={() => setHoveredRating(star)}
+          onMouseLeave={() => setHoveredRating(null)}
+          onClick={() => onChange(star)}
+        >
+          <ReviewStar isFilled={star <= (hoveredRating ?? rating ?? 0)} />
+        </motion.button>
+      ))}
     </div>
+  )
+}
+
+export function ReviewStar({ isFilled }: { isFilled: boolean }) {
+  return (
+    <svg viewBox="0 0 60 60" aria-hidden="true" data-filled={isFilled || undefined}>
+      <path d="M30 6 37 22 54 24 41 36 45 53 30 44 15 53 19 36 6 24 23 22Z" strokeWidth="4" strokeLinejoin="round" />
+    </svg>
   )
 }

@@ -1,0 +1,225 @@
+/* Page « Donner mon avis », dans AuthScene. Complète soft-page.css et auth-page.css. */
+.review,
+.review-step {
+  display: grid;
+  gap: 24px;
+}
+
+.review label,
+.review-step b {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.review label > .soft-field {
+  margin-top: 8px;
+}
+
+.review textarea.soft-field {
+  height: 180px;
+}
+
+.review small {
+  display: block;
+  margin-top: 6px;
+  color: var(--page-ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.review-steps {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.review-steps span {
+  display: flex;
+  gap: 8px;
+}
+
+.review-steps i {
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid var(--page-ink);
+  border-radius: 99px;
+  transition: width 0.3s;
+}
+
+.review-steps .is-current {
+  width: 36px;
+  background: var(--page-action);
+}
+
+.review-who {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.review-who__photo {
+  position: relative;
+}
+
+.review-photo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 104px;
+  height: 104px;
+  border: 5px solid var(--page-ink);
+  border-radius: 50%;
+  background: var(--page-paper);
+  font: 900 36px/1 var(--font-family-display);
+}
+
+.review-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-who__photo button {
+  position: absolute;
+  right: -8px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--color-base-100);
+  border-radius: 50%;
+  background: var(--page-action);
+  color: var(--page-on-action);
+  cursor: pointer;
+}
+
+.review-who__photo svg {
+  width: 22px;
+  height: 22px;
+}
+
+.review-step .review-who b {
+  font: 900 24px/1.1 var(--font-family-display);
+}
+
+.review-formats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.review-formats button {
+  padding: 24px;
+  border: 2.5px solid transparent;
+  border-radius: 28px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.review-formats button:hover {
+  border-color: var(--page-ink);
+}
+
+.review-formats p {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.review-formats span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.review-formats img {
+  width: 26px;
+}
+
+.review-stars {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.review-stars button {
+  cursor: pointer;
+}
+
+.review-stars svg {
+  width: 60px;
+  height: 60px;
+  fill: var(--page-paper);
+  stroke: var(--page-ink);
+  transition: fill 0.2s;
+}
+
+.review-stars [data-filled] {
+  fill: var(--page-draw-star);
+  stroke: var(--page-draw-ink);
+}
+
+.review-stars--small {
+  gap: 2px;
+  margin-top: 0;
+}
+
+.review-stars--small svg {
+  width: 32px;
+  height: 32px;
+}
+
+.review-rating {
+  min-height: 28px;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.review-card {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 28px;
+}
+
+.review-card .review-photo {
+  width: 80px;
+  height: 80px;
+  border-width: 4px;
+}
+
+.review-card > p {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.review-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+}
+
+.review-nav .soft-link {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .review-stars:not(.review-stars--small) svg {
+    width: 54px;
+    height: 54px;
+  }
+
+  .review-formats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
