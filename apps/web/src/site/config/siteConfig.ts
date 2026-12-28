@@ -51,7 +51,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   site: {
-    title: 'Jérémie Alcaraz | Formateur en Productivité Douce',
+    title: 'Jérémie Alcaraz | Consultant, formateur et intégrateur en Productivité Douce',
     baseUrl: 'https://jeremiealcaraz.com',
     basePath: '/',
     trailingSlash: false,
@@ -84,7 +84,7 @@ export const siteConfig: SiteConfig = {
     author: 'Jeremie Alcaraz',
     image: '/og-image.jpg',
     description:
-      'Jérémie Alcaraz, formateur en Productivité Douce : événements, formations et ressources pour entrepreneurs et créateurs, avec des systèmes simples, utiles et durables.',
+      'Jérémie Alcaraz, consultant, formateur et intégrateur en Productivité Douce : événements, formations et ressources pour entrepreneurs et créateurs, avec des systèmes simples, utiles et durables.',
   },
 } as const // « as const » fige les valeurs littérales
 
