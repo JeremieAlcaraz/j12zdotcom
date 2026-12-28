@@ -135,8 +135,23 @@ describe('parcours du site', () => {
     await page.click('details.order > summary')
     await clickText(page, 'Ma facture')
     await waitForText(page, 'Ta facture est presque prête')
-    for (const [name, value] of Object.entries(customer)) await page.type(`dialog[open] input[name="${name}"]`, value)
-    await clickText(page, 'Créer ma facture', 'dialog[open]')
+    // À la souris, comme un membre : elle se voit dans la fenêtre, et chaque clic atteint sa cible.
+    const mouseClick = async (selector: string) => {
+      const target = await page.waitForSelector(selector, { visible: true })
+      await target.hover()
+      const cursor = await target.evaluate((element: Element) => getComputedStyle(element).cursor)
+      await target.click()
+      return cursor
+    }
+    expect(await mouseClick('dialog[open] .soft-dialog__close')).toBe('pointer')
+    await page.waitForFunction(() => !document.querySelector('dialog[open]'))
+    await clickText(page, 'Ma facture')
+    for (const [name, value] of Object.entries(customer)) {
+      expect(await mouseClick(`dialog[open] input[name="${name}"]`)).toBe('auto')
+      await page.keyboard.type(value)
+    }
+    expect(await page.$$eval('.custom-cursor', (cursors: HTMLElement[]) => cursors.filter(cursor => cursor.offsetParent !== null || cursor.getClientRects().length).length)).toBe(0)
+    await mouseClick('dialog[open] button[type="submit"]')
     const year = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()
     const printInvoice = async () => {
       await page.waitForFunction(() => [...document.querySelectorAll('button')].some(button => button.textContent === 'Enregistrer en PDF' && !button.disabled), { timeout: 15_000 })
