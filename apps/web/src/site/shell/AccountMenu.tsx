@@ -1,12 +1,11 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
-import { Heart, LogOut, Mail, Moon, Search, Settings, User } from 'lucide-react'
+import { Heart, LogOut, Mail, Moon, Search, Settings, ShoppingBag, User } from 'lucide-react'
 
 import RedeemDialog from '@features/auth/ui/RedeemDialog'
 import { resolveAuthAvatarUrl } from '@features/auth/ui/avatar.utils'
 import { useWallet } from '@features/gamification'
 import { HeaderInbox, type HeaderInboxHandle } from '@features/notifications'
-import { usePublicProfileMenuTarget } from '@features/public-profile'
 import { SearchModal, type SearchModalHandle } from '@features/search'
 import { currentTheme, toggleTheme } from '@site/providers/ThemeProvider'
 import { authClient } from '@/lib/auth-client'
@@ -56,7 +55,6 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
 
   const session = authClient.useSession()
   const { wallet, setWallet } = useWallet()
-  const publicProfile = usePublicProfileMenuTarget()
   const isNight = useSyncExternalStore(subscribeToTheme, currentTheme) === 'night'
 
   const user = session.data?.user
@@ -172,8 +170,8 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
                 </p>
                 {wallet && (
                   <ul className="account-panel__wallet">
-                    <Balance icon="/ticket-free.svg" name="Tickets gratuits" count={wallet.freeBalance} />
-                    <Balance icon="/ticket-paid.svg" name="Tickets payants" count={wallet.paidBalance} />
+                    <Balance icon="/ticket-free.svg" name="Tickets Roses" count={wallet.freeBalance} />
+                    <Balance icon="/ticket-paid.svg" name="Tickets Violets" count={wallet.paidBalance} />
                     <Balance icon="/love-coin.svg" name="Love Coins" count={wallet.coinBalance} />
                   </ul>
                 )}
@@ -184,17 +182,20 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
                     onClick={closeThen(() => setIsRedeemOpen(true))}
                   >
                     <img src="/love-coin.svg" alt="" />
-                    Échanger {wallet.coinsPerTicket} Love Coins contre 1 ticket
+                    Échanger {wallet.coinsPerTicket} Love Coins contre 1 Ticket Violet
                   </button>
                 )}
                 <LinkRow href="/auth/settings" icon={<Settings aria-hidden="true" />}>
-                  Paramètres
+                  Mon compte
                 </LinkRow>
-                <LinkRow href={publicProfile.href} icon={<User aria-hidden="true" />}>
-                  {publicProfile.label}
+                <LinkRow href="/auth/orders" icon={<ShoppingBag aria-hidden="true" />}>
+                  Mes commandes
+                </LinkRow>
+                <LinkRow href="/auth/profile" icon={<User aria-hidden="true" />}>
+                  Mon profil public
                 </LinkRow>
                 <LinkRow href="/testimonial" icon={<Heart aria-hidden="true" />}>
-                  Partager un témoignage
+                  Donner mon avis
                 </LinkRow>
               </>
             )}

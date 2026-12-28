@@ -1,3 +1,4 @@
+export { default as AccountGreeting } from './AccountGreeting'
 export { default as AuthProviderBridge } from './AuthProviderBridge'
 export { default as AuthCallbackView } from './AuthCallbackView'
 export { default as AuthRedirectToSignIn } from './AuthRedirectToSignIn'
@@ -8,6 +9,7 @@ export { default as AuthSignedIn } from './AuthSignedIn'
 export { default as AuthSignedOut } from './AuthSignedOut'
 export { default as AuthToaster } from './AuthToaster'
 export { default as AuthUserMenu } from './AuthUserMenu'
+export { default as GoogleRetryButton } from './GoogleRetryButton'
 export { default as SignInView } from './SignInView'
 export { default as SignOutView } from './SignOutView'
 export { default as SignUpView } from './SignUpView'
@@ -15,7 +17,6 @@ export { default as SignUpView } from './SignUpView'
 export type {
   AuthEntryViewProps,
   AuthProviderBridgeProps,
-  AuthSettingsViewProps,
   AuthUiSharedProps,
   AuthUserMenuProps,
 } from './auth-ui.types'

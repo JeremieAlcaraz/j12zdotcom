@@ -11,6 +11,8 @@ import {
 } from '@features/shop/content/coachingNotion'
 import { getLandingTestimonials } from '@features/shop/content/shopLanding'
 import { COACHING_IMAGES, LANDING_DOOR_IMAGES } from '@features/shop/content/shopLandingImages'
+import { CheckoutSignInNote } from '@features/shop/islands/CheckoutSignInNote'
+import { TicketCheckoutButton } from '@features/shop/islands/TicketCheckoutButton'
 import { formatOfferPrice } from '@features/shop/model/price'
 import type { ShopProduct } from '@features/shop/model/types'
 import OfferCall from '@features/shop/ui/OfferCall.astro'
@@ -59,9 +61,14 @@ const review = getLandingTestimonials().find(({ author }) => author === 'Delphin
             <ul>
               {lines.map((line) => <li>{line}</li>)}
             </ul>
-            <a class="soft-button" href={cta.href} {...(cta.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
-              {cta.label}
-            </a>
+            {cta.href ? (
+              <a class="soft-button" href={cta.href}>{cta.label}</a>
+            ) : (
+              <>
+                <CheckoutSignInNote client:only="react" />
+                <TicketCheckoutButton client:load slug={product.slug} label={cta.label} />
+              </>
+            )}
           </div>
         </article>
       ))}

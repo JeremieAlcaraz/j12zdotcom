@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/Base.astro";
+import AuthScene from "@features/auth/ui/AuthScene.astro";
 import TestimonialWizardPage from "@features/testimonials/ui/TestimonialWizardPage";
 import { siteConfig } from "@site/config/siteConfig";
 
@@ -7,12 +8,18 @@ export const prerender = false;
 ---
 
 <BaseLayout
-  title="Partager mon témoignage"
-  meta_title={`Partager mon témoignage | ${siteConfig.site.title}`}
-  description="Partagez votre expérience et gagnez des Love Coins."
+  title="Donner mon avis"
+  meta_title={`Donner mon avis | ${siteConfig.site.title}`}
+  description="Raconte-moi ton expérience et gagne des Love Coins."
   image={siteConfig.metadata.image}
 >
-  <section class="mx-auto max-w-4xl px-4 py-8 sm:py-12">
+  <AuthScene
+    slot="hero"
+    tone="pale"
+    title="Raconte-moi ton expérience"
+    lead="Deux minutes, à ta façon. Tu gagnes des Love Coins pour ton prochain atelier."
+    image={{ src: "/covers/pages/avis.svg", alt: "Jérémie tient une pancarte avec cinq étoiles" }}
+  >
     <TestimonialWizardPage client:load />
-  </section>
+  </AuthScene>
 </BaseLayout>

@@ -63,6 +63,11 @@ const cases = [
     expectAttachment: true,
   },
   {
+    template: "delete_account",
+    data: { confirmUrl: "https://jeremiealcaraz.com/auth/delete-account?token=demo" },
+    expectAttachment: true,
+  },
+  {
     template: "reset_password",
     data: {
       userName: "Jérémie",

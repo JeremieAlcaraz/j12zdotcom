@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { motion } from 'motion/react'
 import type { PanInfo } from 'motion/react'
 import { ArrowRight, CircleHelp, Coins } from 'lucide-react'
+import { openCheckout } from '@features/shop/lib/openCheckout'
 import type { ShopProduct } from '@features/shop/model/types'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
 import { AuthGateProvider } from '@features/auth'
@@ -43,20 +44,7 @@ const TicketCtaButton = ({ cta, product, tone = 'primary' }: { cta: ProductPageC
     if (isLoading) return
     setIsLoading(true)
     try {
-      const res = await fetch('/bff/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: product.slug }),
-      })
-      const raw = await res.text()
-      let data: any = null
-      try {
-        data = raw ? JSON.parse(raw) : null
-      } catch {
-        data = null
-      }
-      if (!res.ok || !data?.url) throw new Error(data?.error ?? 'Checkout indisponible')
-      window.location.href = data.url
+      await openCheckout(product.slug)
     } catch (error: any) {
       setIsLoading(false)
       window.alert(error?.message ?? 'Impossible d’ouvrir le checkout.')

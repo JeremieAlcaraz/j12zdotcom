@@ -3,11 +3,14 @@
 import BaseLayout from '@/layouts/Base.astro'
 import '@features/shop/ui/after-checkout.css'
 import { TICKET_VIOLET_IMAGES } from '@features/shop/content/ticketViolet'
+import { COACHING_SESSION } from '@features/shop/model/price'
 import SuccessMark from '@shared/ui/SuccessMark.astro'
 
 export const prerender = false
 
-const isTicket = Astro.url.searchParams.get('offre') === 'ticket-violet'
+const offer = Astro.url.searchParams.get('offre')
+const isTicket = offer === 'ticket-violet'
+const isCoaching = offer === COACHING_SESSION.slug
 
 const steps = [
   { tone: 'pale', title: 'Choisis ton atelier', text: 'Prends la date et le sujet qui te font envie.' },
@@ -29,6 +32,15 @@ const steps = [
               <div class="soft-actions">
                 <a class="soft-button" href="/events">Choisir mon atelier</a>
                 <a class="soft-link" href="/shop">Retour à la boutique</a>
+              </div>
+            </>
+          ) : isCoaching ? (
+            <>
+              <h1>Merci, ta session est payée&nbsp;!</h1>
+              <p class="soft-lead">Choisis ta date maintenant. Tu retrouves aussi ce lien dans l’email que je t’envoie.</p>
+              <div class="soft-actions">
+                <a class="soft-button" href="https://cal.com/jeremiealcaraz/coaching-notion">Choisir ma date</a>
+                <a class="soft-link" href="/auth/orders">Voir mes commandes</a>
               </div>
             </>
           ) : (

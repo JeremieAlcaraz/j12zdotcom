@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { MotionConfig, motion } from 'motion/react'
+import { openCheckout } from '@features/shop/lib/openCheckout'
 
-/** Ouvre le paiement Stripe d'une offre de type ticket. Sans compte connecté, passe par la connexion puis revient sur la page. */
+/** Bouton d'achat d'une offre : voir openCheckout pour le passage par la connexion. */
 export const TicketCheckoutButton = ({ slug, label }: { slug: string; label: string }) => {
   const [isLoading, setIsLoading] = useState(false)
 
@@ -9,18 +10,7 @@ export const TicketCheckoutButton = ({ slug, label }: { slug: string; label: str
     if (isLoading) return
     setIsLoading(true)
     try {
-      const res = await fetch('/bff/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug }),
-      })
-      if (res.status === 401) {
-        window.location.href = `/auth/signin?redirect=${encodeURIComponent(window.location.pathname)}`
-        return
-      }
-      const data: { url?: string; error?: string } | null = await res.json().catch(() => null)
-      if (!res.ok || !data?.url) throw new Error(data?.error ?? 'Checkout indisponible')
-      window.location.href = data.url
+      await openCheckout(slug)
     } catch (error) {
       setIsLoading(false)
       window.alert(error instanceof Error ? error.message : 'Impossible d’ouvrir le checkout.')

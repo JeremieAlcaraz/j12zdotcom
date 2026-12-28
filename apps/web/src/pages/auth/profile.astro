@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/Base.astro"
+import AccountHero from "@features/auth/ui/AccountHero.astro"
 import { PublicProfileSettingsView } from "@features/public-profile"
 import { siteConfig } from "@site/config/siteConfig"
 
@@ -9,11 +10,18 @@ export const prerender = false
 <BaseLayout
   title="Mon profil public"
   meta_title={`Mon profil public | ${siteConfig.site.title}`}
-  description="Crée, modifie et publie ton profil public."
+  description="Crée ta page, et mets-la en ligne quand elle te plaît."
   image={siteConfig.metadata.image}
   noindex={true}
 >
-  <section class="mx-auto max-w-7xl px-4 py-8 sm:py-10 lg:px-6">
+  <div slot="hero" class="soft">
+    <AccountHero
+      tone="pale"
+      current="/auth/profile"
+      title="Ta page, à ton image"
+      lead="Écris, et regarde ta page se dessiner. Tu la mets en ligne quand elle te plaît."
+      image={{ src: "/covers/shop/soft-offers/perso-montre.svg", alt: "Jérémie montre ta page", width: 380, height: 380 }}
+    />
     <PublicProfileSettingsView client:load />
-  </section>
+  </div>
 </BaseLayout>

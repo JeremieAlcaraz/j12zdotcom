@@ -19,6 +19,11 @@ export type ResetPasswordEmailData = {
   resetUrl: string
 }
 
+export type DeleteAccountEmailData = {
+  confirmUrl: string
+  siteUrl?: string
+}
+
 export type OrderConfirmationEmailData = {
   productName?: string
   amountTotal?: number

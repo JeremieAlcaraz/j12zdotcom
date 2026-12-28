@@ -188,3 +188,6 @@ export type {
   GamificationTicketRedemptionRule,
   GamificationWalletDto,
 } from "./gamification"
+
+// Invoice domain (facture d'une commande, sans son dessin)
+export * from "./invoice"

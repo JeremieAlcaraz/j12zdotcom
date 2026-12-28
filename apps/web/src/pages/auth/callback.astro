@@ -1,21 +1,48 @@
 ---
 import BaseLayout from "@/layouts/Base.astro";
-import { AuthCallbackView } from "@features/auth";
+import { AuthCallbackView, GoogleRetryButton } from "@features/auth";
+import AuthScene from "@features/auth/ui/AuthScene.astro";
+import { describeCallbackError } from "@features/auth/ui/authCallbackError";
 import { siteConfig } from "@site/config/siteConfig";
 
 export const prerender = false;
 
 const redirectTo = Astro.url.searchParams.get("redirectTo") ?? "/auth/settings";
+const error = describeCallbackError(Astro.url.searchParams.get("error"));
 ---
 
 <BaseLayout
-  title="Callback authentification"
-  meta_title={`Callback authentification | ${siteConfig.site.title}`}
-  description="Traitement du retour de connexion sociale."
+  title={error ? "Connexion à relancer" : "Connexion en cours"}
+  meta_title={`Connexion | ${siteConfig.site.title}`}
+  description="Retour de connexion avec Google."
   image={siteConfig.metadata.image}
   noindex={true}
 >
-  <section class="mx-auto max-w-xl py-12">
-    <AuthCallbackView client:load redirectTo={redirectTo} withProvider={false} />
-  </section>
+  {error ? (
+    <AuthScene
+      slot="hero"
+      tone="pale"
+      title="La connexion s’est endormie"
+      lead={error.lead}
+      image={{ src: "/covers/pages/cadenas-dort.svg", alt: "Un cadenas et un chat endormis" }}
+    >
+      <div class="auth-message">
+        <h2>On réessaie ?</h2>
+        <p>{error.help}</p>
+        {error.code && <p class="soft-meta">Code donné par Google : {error.code}</p>}
+        <GoogleRetryButton client:load redirectTo={redirectTo} />
+        <a class="soft-button soft-button--outline" href={`/auth/signin?redirect=${encodeURIComponent(redirectTo)}`}>Utiliser mon email</a>
+      </div>
+    </AuthScene>
+  ) : (
+    <AuthScene
+      slot="hero"
+      tone="lilac"
+      title="Je t’ouvre la porte"
+      lead="Google vient de te reconnaître."
+      image={{ src: "/covers/pages/connexion-porte.svg", alt: "Jérémie t’accueille à la porte avec deux chats" }}
+    >
+      <AuthCallbackView client:load redirectTo={redirectTo} />
+    </AuthScene>
+  )}
 </BaseLayout>

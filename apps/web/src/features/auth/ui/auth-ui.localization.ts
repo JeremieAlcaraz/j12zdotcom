@@ -9,7 +9,7 @@ export const authViewLocalization: AuthLocalization = {
   SIGN_IN: "Connexion 💗",
   SIGN_IN_DESCRIPTION: "Entre ton email, on s'occupe du reste avec douceur ✨",
   SIGN_IN_ACTION: "Se connecter",
-  SIGN_OUT: "Se deconnecter",
+  SIGN_OUT: "Se déconnecter",
 
   SIGN_UP: "Inscription ✨",
   SIGN_UP_DESCRIPTION: "Crée ton compte, on t'accueille avec douceur 💖",
@@ -20,7 +20,7 @@ export const authViewLocalization: AuthLocalization = {
   EMAIL_PLACEHOLDER: "toi@exemple.com",
   EMAIL_REQUIRED: "L'email est requis",
   INVALID_EMAIL: "Cet email semble invalide",
-  EMAIL_NOT_VERIFIED: "Ton email n'est pas encore verifié",
+  EMAIL_NOT_VERIFIED: "Ton email n'est pas encore vérifié",
   EMAIL_DESCRIPTION: "Voici l'adresse utilisée pour te connecter.",
   EMAIL_INSTRUCTIONS: "Prends ton temps, on demandera une confirmation avant validation.",
   EMAIL_IS_THE_SAME: "C'est déjà ton adresse actuelle.",
@@ -120,4 +120,24 @@ export const authPageLocalization: AuthLocalization = {
   SIGN_IN_ACTION: 'Me connecter',
   SIGN_UP: 'Créer mon compte',
   OR_CONTINUE_WITH: 'ou',
+}
+
+/** Lignes « Connexion et sécurité » de Mon compte. */
+export const accountSecurityLocalization: AuthLocalization = {
+  ...authViewLocalization,
+  NEW_PASSWORD_PLACEHOLDER: '8 caractères minimum',
+  CHANGE_PASSWORD_INSTRUCTIONS: 'Tes autres appareils seront déconnectés.',
+  CHANGE_PASSWORD_SUCCESS: 'C’est fait, ton mot de passe est changé.',
+  SET_PASSWORD: 'Recevoir le lien',
+  FORGOT_PASSWORD_EMAIL: 'Email envoyé. Regarde ta boîte mail pour continuer.',
+  LINK: 'Relier Google',
+  UNLINK: 'Délier',
+  CURRENT_SESSION: 'Cet appareil',
+  REVOKE: 'Déconnecter',
+  SIGN_OUT: 'Me déconnecter',
+  UNKNOWN: 'Appareil inconnu',
+  DELETE_ACCOUNT: 'Supprimer mon compte',
+  DELETE_ACCOUNT_INSTRUCTIONS: 'Je t’envoie un mail pour confirmer. Rien n’est effacé avant.',
+  DELETE_ACCOUNT_VERIFY: 'Regarde tes mails : le lien pour confirmer marche pendant 1 heure.',
+  SESSION_NOT_FRESH: 'Pour te protéger, reconnecte-toi avant de supprimer ton compte.',
 }

@@ -1,0 +1,258 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import Stripe from 'stripe'
+
+import { assertIsolated, LOCAL_DATABASE, LOCAL_STRIPE_KEY, LOCAL_WEBHOOK_SECRET } from './isolation'
+import { clickText, onPage, openBrowser, waitForText, warmUp } from './navigateur'
+import { startStack } from './stack'
+
+test('refuse une vraie base, un vrai mail ou une vraie clé Stripe', () => {
+  const env = {
+    DATABASE_URL: 'ws://127.0.0.1:9/rpc', DATABASE_NAME: LOCAL_DATABASE, DATABASE_NAMESPACE: LOCAL_DATABASE,
+    EMAIL_PROVIDER: 'maildev', EMAIL_TRANSPORT: 'smtp', SMTP_HOST: '127.0.0.1',
+    STRIPE_SECRET_KEY_TEST: LOCAL_STRIPE_KEY, STRIPE_WEBHOOK_SECRET_TEST: LOCAL_WEBHOOK_SECRET,
+  }
+  expect(() => assertIsolated(env, 9)).not.toThrow()
+  for (const [change, reason] of [
+    [{ DATABASE_URL: 'ws://acacia:8000/rpc' }, 'base'], [{ DATABASE_URL: 'ws://127.0.0.1:8000/rpc' }, 'base'], [{ DATABASE_NAME: 'dev' }, 'base'],
+    [{ EMAIL_PROVIDER: 'gmail' }, 'mail'], [{ SMTP_HOST: 'smtp.gmail.com' }, 'mail'], [{ RESEND_API_KEY: 'x' }, 'mail'],
+    [{ STRIPE_SECRET_KEY_LIVE: 'sk_live_x' }, 'Stripe'], [{ STRIPE_SECRET_KEY_TEST: 'sk_test_x' }, 'Stripe'],
+  ] as const) {
+    expect(() => assertIsolated({ ...env, ...change } as Record<string, string>, 9)).toThrow(reason)
+  }
+})
+
+describe('parcours du site', () => {
+  let stack: Awaited<ReturnType<typeof startStack>>
+  let browser: any
+  const password = crypto.randomUUID()
+
+  beforeAll(async () => {
+    ;[stack, browser] = await Promise.all([startStack(), openBrowser()])
+    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/shop/coaching-notion'].map(path => stack.siteUrl + path))
+  }, 120_000)
+
+  afterAll(async () => {
+    await browser?.close()
+    stack?.stop()
+  })
+
+  const api = (path: string, body?: unknown, headers: Record<string, string> = {}) => fetch(`${stack.siteUrl}${path}`, {
+    method: body ? 'POST' : 'GET',
+    headers: { origin: stack.siteUrl, ...(body ? { 'content-type': 'application/json' } : {}), ...headers },
+    ...(body ? { body: typeof body === 'string' ? body : JSON.stringify(body) } : {}),
+  })
+  const signIn = (email: string) => api('/api/auth/sign-in/email', { email, password })
+  const createAccount = async (name: string) => {
+    const email = `${name.toLowerCase().replace(' ', '.')}@example.com`
+    expect((await api('/api/auth/sign-up/email', { name, email, password })).status).toBe(200)
+    const [ids] = await stack.db.query<[string[]]>('SELECT VALUE <string>record::id(id) FROM user WHERE email = $email', { email })
+    return { email, uid: `user:${ids[0]}` }
+  }
+  const newPage = async () => {
+    const page = await (await browser.createBrowserContext()).newPage()
+    await page.setViewport({ width: 1280, height: 900 })
+    // Deux pages travaillent en même temps : chacune se croit au premier plan.
+    await (await page.createCDPSession()).send('Emulation.setFocusEmulationEnabled', { enabled: true })
+    page.on('dialog', (dialog: any) => dialog.dismiss())
+    return page
+  }
+  const fillSignIn = async (page: any, email: string) => {
+    // Le formulaire n'accepte rien tant que l'animation d'ouverture et React n'ont pas fini.
+    await page.waitForFunction(() => {
+      const input = document.querySelector<HTMLInputElement>('input[name="email"]')
+      input?.focus()
+      return input && document.activeElement === input && !document.querySelector('astro-island[ssr][client="load"]')
+    }, { timeout: 15_000 })
+    await page.type('input[name="email"]', email)
+    await page.type('input[name="password"]', password)
+    expect(await page.$eval('input[name="email"]', (input: HTMLInputElement) => input.value)).toBe(email)
+    await page.keyboard.press('Enter')
+  }
+  const mailTo = async (email: string, count = 1) => {
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const mails = stack.mails.filter(mail => mail.to === email)
+      if (mails.length >= count) return mails
+      await Bun.sleep(100)
+    }
+    throw new Error(`Aucun mail pour ${email}`)
+  }
+
+  test.concurrent('achat : une session de coaching à 100 €, avec connexion en chemin', async () => {
+    await stack.db.query(`CREATE content:\`coaching-notion\` SET kind = 'offer', slug = 'coaching-notion', title = 'Coaching Notion', url = '/shop/coaching-notion',
+      editorial_status = 'published', offer_price_cents = 10000, offer_currency = 'eur'`)
+    const { email, uid } = await createAccount('Lou Acheteur')
+    const page = await newPage()
+    await onPage(page, async () => {
+      await page.goto(`${stack.siteUrl}/shop/coaching-notion`, { waitUntil: 'domcontentloaded' })
+      await clickText(page, 'Payer 1 session')
+      await page.waitForFunction(() => location.pathname === '/auth/signin', { timeout: 15_000 })
+      expect(stack.stripe.sessions).toHaveLength(0)
+      await fillSignIn(page, email)
+      await page.waitForFunction(() => location.pathname === '/shop/coaching-notion', { timeout: 15_000 })
+      await clickText(page, 'Payer 1 session')
+      await waitForText(page, 'Page de paiement locale')
+
+      expect(stack.stripe.sessions).toHaveLength(1)
+      const paid = stack.stripe.sessions[0]!
+      expect(paid).toMatchObject({
+        mode: 'payment', 'line_items[0][quantity]': '1', 'line_items[0][price_data][unit_amount]': '10000', 'line_items[0][price_data][currency]': 'eur',
+        'line_items[0][price_data][product_data][name]': 'Coaching Notion · 1 session', 'metadata[productSlug]': 'coaching-notion',
+    })
+    expect(paid['metadata[buyerUserId]']!.replace(/^user:/, '')).toBe(uid.replace(/^user:/, ''))
+    expect(paid.success_url).toStartWith(`${stack.siteUrl}/shop/success?`)
+
+    // Stripe confirme : même paiement annoncé trois fois, dont une sous un autre numéro d'événement.
+    stack.stripe.charges.pi_parcours = { amount_refunded: 0, refunded: false }
+    const confirm = async (eventId: string, secret = LOCAL_WEBHOOK_SECRET) => {
+      const metadata = Object.fromEntries(Object.entries(paid).flatMap(([key, value]) => {
+        const name = key.match(/^metadata\[(.+)\]$/)?.[1]
+        return name ? [[name, value]] : []
+      }))
+      const payload = JSON.stringify({
+        id: eventId, object: 'event', type: 'checkout.session.completed', created: Math.floor(Date.now() / 1000),
+        data: { object: { id: paid.id, object: 'checkout.session', amount_total: 10000, currency: 'eur', payment_intent: 'pi_parcours', customer_details: { email }, metadata } },
+      })
+      const signature = await Stripe.webhooks.generateTestHeaderStringAsync({ payload, secret })
+      return (await api('/stripe/webhook', payload, { 'stripe-signature': signature })).status
+    }
+    expect(await confirm('evt_0', 'whsec_autre')).toBe(400)
+    expect((await stack.db.query<[unknown[]]>('SELECT VALUE id FROM order WHERE stripe_session_id = $id', { id: paid.id }))[0]).toHaveLength(0)
+    expect(await Promise.all([confirm('evt_1'), confirm('evt_1')])).toEqual([200, 200])
+    expect(await confirm('evt_2')).toBe(200)
+
+    const [orders] = await stack.db.query<[unknown[]]>('SELECT VALUE [buyer_user_id, amount_cents, payment_status] FROM order WHERE stripe_session_id = $id', { id: paid.id })
+    expect(orders).toEqual([[uid, 10000, 'paid']])
+    expect((await mailTo(email))).toHaveLength(1)
+
+    await page.goto(`${stack.siteUrl}/auth/orders`, { waitUntil: 'domcontentloaded' })
+    await waitForText(page, 'Coaching Notion, 1 session')
+    await waitForText(page, '100 €')
+    expect(await page.$$eval('details.order', (rows: Element[]) => rows.length)).toBe(1)
+
+    // Facture : invisible sur la page, créée par l'API seulement, une seule fois et jamais modifiée.
+    expect(await page.$$eval('details.order button', (buttons: Element[]) => buttons.map(button => button.textContent))).toEqual(['Voir mon reçu'])
+    const invoicePath = `/api/me/orders/${(await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data[0].ref))}/invoice`
+    const cookieOf = async (address: string) => (await signIn(address)).headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
+    const cookie = await cookieOf(email)
+    const customer = { name: 'Lou Acheteur', address: '12 rue des Exemples', postalCode: '75000', city: 'Paris' }
+    const ask = async (name: string) => (await (await api(invoicePath, { ...customer, name }, { cookie })).json()).data
+    const invoice = await ask('Lou Acheteur')
+    const year = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()
+    expect(invoice).toMatchObject({ number: `WEB-${year}-0001`, totalCents: 10000, customer: { ...customer, email }, lines: [{ label: 'Coaching Notion, 1 session' }] })
+    expect(await Promise.all([ask('Autre'), ask('Encore')])).toEqual([invoice, invoice])
+    const [invoices] = await stack.db.query<[any[]]>('SELECT VALUE data FROM invoice WHERE stripe_session_id = $id', { id: paid.id })
+    expect(invoices).toEqual([invoice])
+
+    const other = await createAccount('Max Curieux')
+    const otherCookie = await cookieOf(other.email)
+    expect((await api(invoicePath, undefined, { cookie: otherCookie })).status).toBe(404)
+    expect((await api(invoicePath)).status).toBe(401)
+    })
+  }, 90_000)
+
+  test.concurrent('suppression : du bouton au dernier clic, puis tout est contrôlé', async () => {
+    const alice = await createAccount('Alice Martin')
+    const bob = await createAccount('Bob Durand')
+    await stack.db.query(
+      `CREATE content:futur SET kind = 'event', slug = 'futur', title = 'x', url = '/x', event_start_at = time::now() + 1d;
+       CREATE content:passe SET kind = 'event', slug = 'passe', title = 'x', url = '/x', event_start_at = time::now() - 1d, event_end_at = time::now() - 1h;
+       CREATE comment:alice SET target_type = 'blog', target_ref = 'blog/parcours', author_id = $alice, content = 'Merci ! Alice Martin', status = 'approved';
+       CREATE comment:bob SET target_type = 'blog', target_ref = 'blog/parcours', parent_id = 'comment:alice', author_id = $bob, content = 'Avec plaisir', status = 'approved';
+       CREATE order SET stripe_session_id = 'cs_live_alice', customer_email = $email, buyer_user_id = $alice, amount_cents = 2500, currency = 'eur', payment_status = 'paid';
+       CREATE invoice SET number = 'WEB-2000-0001', stripe_session_id = 'cs_live_alice', data = {};
+       FOR $user IN [$alice, $bob] {
+         CREATE coin_wallet SET user_id = $user, balance = 10;
+         CREATE testimonial SET userId = $user, quote = 'x', author = 'x', rating = 5, photo = '/x.png';
+         CREATE event_registration SET user_id = $user, event_slug = 'futur';
+         CREATE event_registration SET user_id = $user, event_slug = 'passe';
+         CREATE user_event_log SET user_id = $user, entity_type = 'event', entity_id = 'x', action = 'registered', metadata = {};
+       };`,
+      { alice: alice.uid, bob: bob.uid, email: alice.email },
+    )
+    // Ce qui reste au nom de ce compte, table par table.
+    const traces = async (uid: string) => {
+      const bare = uid.replace(/^user:/, '')
+      const [result] = await stack.db.query<[Record<string, number>]>(
+        `RETURN {
+           user: count(SELECT id FROM user WHERE <string>record::id(id) = $bare),
+           account: count(SELECT id FROM account WHERE string::contains(userId, $bare)),
+           session: count(SELECT id FROM session WHERE string::contains(<string>userId, $bare)),
+           wallets: count(SELECT id FROM coin_wallet WHERE user_id = $uid) + count(SELECT id FROM ticket_wallet WHERE user_id = $uid),
+           testimonial: count(SELECT id FROM testimonial WHERE userId = $uid),
+           comment: count(SELECT id FROM comment WHERE author_id = $uid),
+           futur: count(SELECT id FROM event_registration WHERE user_id = $uid AND event_slug = 'futur' AND status = 'confirmed'),
+           passe: count(SELECT id FROM event_registration WHERE user_id = $uid AND event_slug = 'passe' AND status = 'confirmed'),
+           order: count(SELECT id FROM order WHERE buyer_user_id = $uid),
+           invoice: count(SELECT id FROM invoice WHERE stripe_session_id IN (SELECT VALUE stripe_session_id FROM order WHERE buyer_user_id = $uid)),
+           log: count(SELECT id FROM user_event_log WHERE user_id = $uid),
+         }`, { uid, bare },
+      )
+      return result
+    }
+
+    const page = await newPage()
+    const openSettings = async () => {
+      await page.goto(`${stack.siteUrl}/auth/settings`, { waitUntil: 'domcontentloaded' })
+      await clickText(page, 'Supprimer mon compte', 'details.account-row')
+    }
+    const askForLink = async (count: number) => {
+      await openSettings()
+      await page.waitForFunction(() => document.querySelector('details.account-row[open] button'), { timeout: 15_000 })
+      await clickText(page, 'Supprimer mon compte', 'details.account-row[open] .account-row__content')
+      await page.waitForSelector('[role="dialog"] input[type="password"]', { timeout: 15_000 })
+      await page.type('[role="dialog"] input[type="password"]', password)
+      await page.keyboard.press('Enter')
+      const mails = await mailTo(alice.email, count)
+      const link = mails[count - 1]!.body.match(/http:\/\/127\.0\.0\.1:\d+\/auth\/delete-account\?token=[\w-]+/)?.[0]
+      expect(link).toBeDefined()
+      return link!
+    }
+    const confirm = async (link: string) => {
+      await page.goto(link, { waitUntil: 'domcontentloaded' })
+      await clickText(page, 'Supprimer mon compte pour toujours')
+    }
+
+    await onPage(page, async () => {
+      await page.goto(`${stack.siteUrl}/auth/signin`, { waitUntil: 'domcontentloaded' })
+      await fillSignIn(page, alice.email)
+      await page.waitForFunction(() => location.pathname !== '/auth/signin', { timeout: 15_000 })
+      const before = await traces(alice.uid)
+      const bobBefore = await traces(bob.uid)
+
+      // Lien trop vieux : refusé, rien n'est effacé.
+      const oldLink = await askForLink(1)
+      await stack.db.query('UPDATE verification SET expiresAt = time::now() - 1m WHERE string::contains(identifier, $linkToken)', { linkToken: new URL(oldLink).searchParams.get('token') })
+      await confirm(oldLink)
+      await waitForText(page, 'Ce lien ne marche plus')
+      expect(await traces(alice.uid)).toEqual(before)
+
+      // Bon lien : rien avant le dernier clic, puis tout d'un coup.
+      const link = await askForLink(2)
+      expect(await traces(alice.uid)).toEqual(before)
+      await confirm(link)
+      await waitForText(page, 'Ton compte est supprimé')
+      expect(await traces(alice.uid)).toEqual({ user: 0, account: 0, session: 0, wallets: 0, testimonial: 0, comment: 0, futur: 0, passe: 1, order: 1, invoice: 1, log: 1 })
+      expect(await traces(bob.uid)).toEqual(bobBefore)
+
+      const { data: comments } = await (await api('/api/comments?targetType=blog&targetRef=blog/parcours')).json() as { data: any[] }
+      expect(comments).toHaveLength(1)
+      expect(comments[0]).toMatchObject({ authorName: 'Ancien membre', authorAvatar: null, content: 'Merci ! Ancien membre' })
+      expect(comments[0].replies).toMatchObject([{ authorName: 'Bob Durand', content: 'Avec plaisir' }])
+      expect(JSON.stringify(comments)).not.toContain(alice.uid.replace(/^user:/, ''))
+
+      // Connexion impossible et lien déjà utilisé refusé, même depuis un autre compte.
+      expect((await signIn(alice.email)).status).toBe(401)
+      const bobSession = await signIn(bob.email)
+      expect(bobSession.status).toBe(200)
+      const cookie = bobSession.headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
+      const reused = await api(`/api/auth/delete-user/callback?token=${new URL(link).searchParams.get('token')}`, undefined, { cookie })
+      expect(reused.status).toBeGreaterThanOrEqual(400)
+      expect((await traces(bob.uid)).user).toBe(1)
+      expect(stack.mails.filter(mail => mail.to === alice.email)).toHaveLength(2)
+    })
+  }, 90_000)
+
+  test('le site n’a rien demandé d’autre à Stripe', () => {
+    expect(stack.stripe.unexpected).toEqual([])
+  })
+})

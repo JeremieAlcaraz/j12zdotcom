@@ -1,18 +1,8 @@
-import type { ReactNode } from 'react'
-import type { InboxNotification, InboxNotificationIcon } from '../model/types'
+import type { InboxNotification } from '../model/types'
 
-import { Coffee, Heart, Sparkles, Star, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
-
-import { inboxModalIconStyle, inboxModalStyle } from './styles'
-
-const iconMap: Record<InboxNotificationIcon, ReactNode> = {
-  heart: <Heart className="h-10 w-10 fill-current" />,
-  star: <Star className="h-10 w-10 fill-current" />,
-  coffee: <Coffee className="h-10 w-10" />,
-  sparkles: <Sparkles className="h-10 w-10 fill-current" />,
-}
 
 function getFocusableElements(container: HTMLElement) {
   return Array.from(
@@ -90,7 +80,7 @@ export default function InboxModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="bg-base-100/70 fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+          className="soft-dialog-backdrop"
           onClick={onDismiss}
         >
           <motion.div
@@ -99,8 +89,7 @@ export default function InboxModal({
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
             transition={{ type: 'spring', damping: 25, stiffness: 340 }}
-            className="text-base-content relative flex w-full max-w-[22rem] flex-col items-center rounded-[2rem] border p-8 text-center"
-            style={inboxModalStyle}
+            className="soft-dialog text-center"
             role="dialog"
             aria-modal="true"
             aria-labelledby="header-inbox-modal-title"
@@ -112,32 +101,27 @@ export default function InboxModal({
               type="button"
               autoFocus
               onClick={onDismiss}
-              className="btn btn-ghost btn-circle btn-sm absolute right-4 top-4"
+              className="soft-dialog__close"
               aria-label="Fermer le mot doux"
             >
-              <X className="h-5 w-5" />
+              <X aria-hidden="true" />
             </button>
 
-            <div
-              className="mb-6 flex h-20 w-20 rotate-3 items-center justify-center rounded-[1.5rem] shadow-sm"
-              style={inboxModalIconStyle}
-            >
-              {iconMap[notification.icon]}
+            <img
+              className="mx-auto mb-5"
+              src="/covers/mascots/todoux-ticket-free-offert.webp"
+              alt="To-Doux te tend un ticket"
+              width="190"
+            />
+
+            <h2 id="header-inbox-modal-title">{notification.title}</h2>
+            <p id="header-inbox-modal-description" className="mt-3 text-balance">{notification.message}</p>
+
+            <div className="soft-dialog__actions">
+              <button type="button" onClick={onClose} className="soft-button">
+                Garder ce mot doux
+              </button>
             </div>
-
-            <h2 id="header-inbox-modal-title" className="mb-2 text-2xl font-bold tracking-tight">
-              {notification.title}
-            </h2>
-            <p
-              id="header-inbox-modal-description"
-              className="text-base-content/70 mb-8 text-balance leading-relaxed"
-            >
-              {notification.message}
-            </p>
-
-            <button type="button" onClick={onClose} className="btn btn-primary w-full rounded-2xl">
-              Garder ce mot doux
-            </button>
           </motion.div>
         </motion.div>
       )}

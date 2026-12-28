@@ -1,0 +1,37 @@
+---
+/** En-tête des pages du compte : titre, onglets et dessin. Le slot « title » remplace le titre. */
+import './account-page.css'
+import type { PageTone } from '@shared/types/pageTone'
+
+const TABS = [
+  { label: 'Mon compte', href: '/auth/settings' },
+  { label: 'Mes commandes', href: '/auth/orders' },
+  { label: 'Mon profil public', href: '/auth/profile' },
+  { label: 'Donner mon avis', href: '/testimonial' },
+]
+
+interface Props {
+  title?: string
+  lead: string
+  tone: PageTone
+  current: '/auth/settings' | '/auth/orders' | '/auth/profile'
+  image: { src: string; alt: string; width: number; height: number }
+}
+
+const { title, lead, tone, current, image } = Astro.props
+---
+
+<header class="account-hero" data-tone={tone}>
+  <div class="soft-wrap">
+    <div class="account-hero__text">
+      <slot name="title"><h1>{title}</h1></slot>
+      <p class="soft-lead">{lead}</p>
+      <nav class="account-tabs" aria-label="Mon espace">
+        {TABS.map(({ label, href }) => (
+          <a href={href} aria-current={href === current ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </div>
+    <img {...image} />
+  </div>
+</header>

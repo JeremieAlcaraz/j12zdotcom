@@ -7,7 +7,9 @@
 // - price_id DB    : version active offer_price_version.stripe_price_id (source canonique)
 // - price_data     : fallback dynamique si aucune version Stripe active en DB
 //
-// Ticket Violet : compte obligatoire (401 sinon), transmis au webhook dans metadata.buyerUserId.
+// Une session de coaching est le seul service vendu ici, toujours en price_data et à son prix affiché.
+//
+// Compte obligatoire pour toutes les offres (401 sinon), transmis au webhook dans metadata.buyerUserId.
 // =============================================================================
 
 export const prerender = false
@@ -16,8 +18,8 @@ import type { APIRoute } from "astro"
 import { getEntry } from "astro:content"
 import { createClient, createRepositories } from "@jeremie/db"
 import { stripe } from "@features/shop/lib/stripe"
-import { isPurchasableOnline } from "@features/shop/model/price"
-import { ACCOUNT_OFFER_SLUG, getSignedInUserId } from "@features/shop/lib/checkoutBuyer"
+import { COACHING_SESSION, isPurchasableOnline } from "@features/shop/model/price"
+import { getSignedInUserId } from "@features/shop/lib/checkoutBuyer"
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -31,9 +33,10 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     // Le read model DB ne distingue pas les services : le contenu fait foi.
-    // Une offre de service ou sur devis ne doit jamais ouvrir de session Stripe.
+    // Une offre de service ou sur devis ne doit jamais ouvrir de session Stripe, sauf une session de coaching.
+    const isCoachingSession = slug === COACHING_SESSION.slug
     const entry = await getEntry("offers", slug)
-    if (entry && !isPurchasableOnline(entry.data)) {
+    if (entry && !isCoachingSession && !isPurchasableOnline(entry.data)) {
       return new Response(JSON.stringify({ error: "This offer is not sold via Stripe checkout" }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
@@ -60,30 +63,37 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     // Les services sans ctaUrl ne passent pas par Stripe
-    if (product.type === "service") {
+    if (product.type === "service" && !isCoachingSession) {
       return new Response(JSON.stringify({ error: "Services are not sold via Stripe checkout" }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       })
     }
 
-    let buyerUserId: string | null = null
-    if (product.slug === ACCOUNT_OFFER_SLUG) {
-      try {
-        buyerUserId = await getSignedInUserId(request)
-      } catch (err) {
-        console.error('[checkout] session lookup failed:', err)
-        return new Response(JSON.stringify({ error: 'Impossible de vérifier ta connexion pour le moment. Réessaie dans un instant.' }), {
-          status: 503,
-          headers: { 'Content-Type': 'application/json' },
-        })
-      }
-      if (!buyerUserId) {
-        return new Response(JSON.stringify({ error: 'Connecte-toi pour acheter ton Ticket Violet.' }), {
-          status: 401,
-          headers: { 'Content-Type': 'application/json' },
-        })
-      }
+    if (isCoachingSession && (product.priceCents !== COACHING_SESSION.priceCents || product.currency.toLowerCase() !== 'eur')) {
+      console.error('[checkout] coaching session price mismatch:', product.priceCents, product.currency)
+      return new Response(JSON.stringify({ error: 'Le paiement de cette session est indisponible pour le moment. Écris-moi et je m’en occupe.' }), {
+        status: 409,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    }
+    const productName = isCoachingSession ? COACHING_SESSION.name : product.name
+
+    let buyerUserId: string | null
+    try {
+      buyerUserId = await getSignedInUserId(request)
+    } catch (err) {
+      console.error('[checkout] session lookup failed:', err)
+      return new Response(JSON.stringify({ error: 'Impossible de vérifier ta connexion pour le moment. Réessaie dans un instant.' }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    }
+    if (!buyerUserId) {
+      return new Response(JSON.stringify({ error: 'Connecte-toi pour retrouver ton achat dans ton compte.' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' },
+      })
     }
 
     const origin = new URL(request.url).origin
@@ -105,7 +115,9 @@ export const POST: APIRoute = async ({ request }) => {
       console.warn("[checkout] failed to read active offer_price_version, fallback to dynamic price_data", err)
     }
 
-    const stripePriceId = stripePriceIdFromDb
+    // Le prix versionné du coaching peut dater d'une ancienne formule : il ne sert pas à la session.
+    const stripePriceId = isCoachingSession ? undefined : stripePriceIdFromDb
+    if (isCoachingSession) activeOfferPriceVersion = undefined
 
     try {
       const session = await stripe.checkout.sessions.create({
@@ -118,7 +130,7 @@ export const POST: APIRoute = async ({ request }) => {
                 price_data: {
                   currency: product.currency.toLowerCase(),
                   product_data: {
-                    name: product.name,
+                    name: productName,
                     description: product.description ?? product.name,
                     ...(product.cover ? { images: [product.cover.startsWith('http') ? product.cover : `${origin}${product.cover}`] } : {}),
                   },
@@ -132,13 +144,13 @@ export const POST: APIRoute = async ({ request }) => {
         cancel_url: `${origin}/shop/cancel?offre=${encodeURIComponent(product.slug)}`,
         metadata: {
           productSlug: product.slug,
-          productName: product.name,
+          productName,
           productImageUrl: product.cover ?? "",
-          downloadUrl: product.ctaUrl ?? "",
+          downloadUrl: isCoachingSession ? "" : product.ctaUrl ?? "",
           offerType: product.offerType ?? '',
           stripePriceId: stripePriceId ?? '',
           offerPriceVersion: activeOfferPriceVersion ? String(activeOfferPriceVersion) : '',
-          ...(buyerUserId ? { buyerUserId } : {}),
+          buyerUserId,
         },
       })
 

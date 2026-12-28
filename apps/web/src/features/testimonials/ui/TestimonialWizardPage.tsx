@@ -40,7 +40,7 @@ export default function TestimonialWizardPage() {
 
         setSession({
           status: 'ready',
-          userName: String(sessionUser.name ?? 'Utilisateur'),
+          userName: String(sessionUser.name ?? ''),
           userAvatar: resolveAuthAvatarUrl(sessionUser),
         })
       } catch {
@@ -66,11 +66,7 @@ export default function TestimonialWizardPage() {
   const offerType = params.get('offerType') ?? undefined
 
   if (session.status === 'loading') {
-    return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-base-300 border-t-primary" />
-      </div>
-    )
+    return <p role="status">Je prépare ta page…</p>
   }
 
   if (session.status !== 'ready') return null

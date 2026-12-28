@@ -1,4 +1,5 @@
 import type { EmailTemplateRenderer, RenderedTemplate, SendTemplateEmailInput } from "@jeremie/mailing"
+import { renderDeleteAccountEmail } from "./auth/DeleteAccountEmail"
 import { renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
 import { renderEditorialCampaignEmail, renderEditorialEventEmail } from "./events/EditorialEventEmail"
 import { renderEventMeetingFallbackEmail } from "./events/EventMeetingFallbackEmail"
@@ -7,6 +8,7 @@ import { renderPurchaseEmail } from "./orders/PurchaseEmail"
 import { renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 import type {
   ContactNotificationEmailData,
+  DeleteAccountEmailData,
   EditorialCampaignEmailRequest,
   EditorialEventEmailRequest,
   EventEmailData,
@@ -17,6 +19,7 @@ import type {
 
 export type {
   ContactNotificationEmailData,
+  DeleteAccountEmailData,
   EditorialCampaignEmailRequest,
   EditorialEventEmailData,
   EditorialEventEmailRequest,
@@ -36,6 +39,7 @@ export {
 } from "./editorial-email-manifests"
 export { renderReactEmail } from "./render"
 export { renderPurchaseEmail } from "./orders/PurchaseEmail"
+export { renderDeleteAccountEmail } from "./auth/DeleteAccountEmail"
 export { ResetPasswordEmail, renderResetPasswordEmail } from "./auth/ResetPasswordEmail"
 export { ContactNotificationEmail, renderContactNotificationEmail } from "./contact/ContactNotificationEmail"
 export { renderEditorialCampaignEmail, renderEditorialEventEmail } from "./events/EditorialEventEmail"
@@ -80,6 +84,10 @@ export class TransactionalEmailTemplateRenderer implements EmailTemplateRenderer
 
     if (input.template === "reset_password") {
       return renderResetPasswordEmail((input.data ?? {}) as ResetPasswordEmailData)
+    }
+
+    if (input.template === "delete_account") {
+      return renderDeleteAccountEmail(input.data as DeleteAccountEmailData)
     }
 
     if (input.template === "contact_notification") {

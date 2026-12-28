@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@/layouts/Base.astro";
+import AuthScene from "@features/auth/ui/AuthScene.astro";
+import DeleteAccountConfirm from "@features/auth/ui/DeleteAccountConfirm";
+import { siteConfig } from "@site/config/siteConfig";
+
+export const prerender = false;
+
+const token = Astro.url.searchParams.get("token") ?? "";
+---
+
+<BaseLayout
+  title="Supprimer mon compte"
+  meta_title={`Supprimer mon compte | ${siteConfig.site.title}`}
+  description="Confirme la suppression de ton compte."
+  image={siteConfig.metadata.image}
+  noindex={true}
+>
+  <AuthScene
+    slot="hero"
+    tone="pale"
+    title="Tu veux vraiment partir ?"
+    lead="Prends ton temps : rien n’est effacé avant ton dernier clic."
+    image={{ src: "/covers/pages/cadenas-dort.svg", alt: "Un cadenas et un chat endormis" }}
+  >
+    <DeleteAccountConfirm client:load token={token} />
+  </AuthScene>
+</BaseLayout>

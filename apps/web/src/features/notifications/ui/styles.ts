@@ -20,17 +20,6 @@ export const inboxIconBubbleStyle = {
   boxShadow: 'var(--card-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.06))',
 } satisfies CSSProperties
 
-export const inboxModalStyle = {
-  backgroundColor: 'var(--ds-bg)',
-  borderColor: 'color-mix(in srgb, var(--ds-border) 76%, var(--ds-primary) 18%)',
-  boxShadow: '0 26px 68px -34px color-mix(in srgb, var(--ds-primary) 60%, transparent)',
-} satisfies CSSProperties
-
-export const inboxModalIconStyle = {
-  backgroundColor: 'color-mix(in srgb, var(--ds-primary) 14%, var(--ds-bg) 86%)',
-  color: 'var(--ds-primary-ink)',
-} satisfies CSSProperties
-
 export const inboxToastStyle = {
   backgroundColor: 'color-mix(in srgb, var(--ds-text) 92%, var(--ds-primary) 8%)',
   color: 'var(--ds-bg)',

@@ -60,6 +60,8 @@ export type PublicProfileEventDto = {
   slug: string
   title: string
   date?: string
+  /** Début de l'atelier (ISO), quand il est connu. */
+  startAt?: string
   format?: string
   location?: string
   topic?: string

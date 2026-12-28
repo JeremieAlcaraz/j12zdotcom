@@ -1,19 +1,28 @@
 ---
 import BaseLayout from "@/layouts/Base.astro";
-import { AuthSettingsView } from "@features/auth";
+import { AccountGreeting, AuthSettingsView } from "@features/auth";
+import AccountHero from "@features/auth/ui/AccountHero.astro";
 import { siteConfig } from "@site/config/siteConfig";
 
 export const prerender = false;
 ---
 
 <BaseLayout
-  title="Parametres du compte"
-  meta_title={`Parametres du compte | ${siteConfig.site.title}`}
-  description="Gere ton profil, ta securite et tes sessions de connexion."
+  title="Mon compte"
+  meta_title={`Mon compte | ${siteConfig.site.title}`}
+  description="Retrouve tes tickets, ton profil et tes accès."
   image={siteConfig.metadata.image}
   noindex={true}
 >
-  <section class="mx-auto max-w-7xl px-4 py-8 sm:py-10 lg:px-6">
+  <div slot="hero" class="soft">
+    <AccountHero
+      tone="lilac"
+      current="/auth/settings"
+      lead="Tes tickets, ton profil et tes accès sont réunis ici."
+      image={{ src: "/covers/shop/soft-offers/perso-salut.svg", alt: "Jérémie te salue", width: 380, height: 380 }}
+    >
+      <AccountGreeting slot="title" client:load />
+    </AccountHero>
     <AuthSettingsView client:load />
-  </section>
+  </div>
 </BaseLayout>

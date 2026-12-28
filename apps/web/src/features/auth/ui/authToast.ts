@@ -2,11 +2,11 @@ import { authLocalization } from '@daveyplate/better-auth-ui'
 import { toast } from 'sonner'
 
 import { authErrorMessages } from './auth-ui.errors'
-import { authPageLocalization, authViewLocalization } from './auth-ui.localization'
+import { accountSecurityLocalization, authPageLocalization, authViewLocalization } from './auth-ui.localization'
 
 const englishTexts = new Set<string>(Object.values(authLocalization))
 const frenchTexts = new Set(
-  [authViewLocalization, authPageLocalization]
+  [authViewLocalization, authPageLocalization, accountSecurityLocalization]
     .flatMap((localization) => Object.values(localization))
     .filter((text) => !englishTexts.has(text)),
 )
