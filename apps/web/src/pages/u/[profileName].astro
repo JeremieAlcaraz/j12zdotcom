@@ -2,7 +2,8 @@
 export const prerender = false
 
 import BaseLayout from "@/layouts/Base.astro"
-import { PublicProfileState, PublicProfileView } from "@features/public-profile"
+import AuthScene from "@features/auth/ui/AuthScene.astro"
+import { PublicProfileView } from "@features/public-profile"
 import { loadPublicProfile } from "@features/public-profile/server"
 import "@features/public-profile/ui/public-profile.css"
 import { siteConfig } from "@site/config/siteConfig"
@@ -17,11 +18,11 @@ if (state.status === "not-found") {
 }
 
 const title = state.status === "found"
-  ? `${state.profile.displayName} | Profil public`
-  : "Profil public indisponible"
+  ? state.profile.displayName
+  : "Page introuvable"
 const description = state.status === "found"
-  ? (state.profile.headline || state.profile.bio || `Profil public de ${state.profile.displayName}.`)
-  : "Ce profil public n'est pas disponible ou n'a pas encore été publié."
+  ? (state.profile.headline || state.profile.bio || `La page de ${state.profile.displayName}.`)
+  : "Cette page n’est pas en ligne."
 ---
 
 <BaseLayout
@@ -30,23 +31,38 @@ const description = state.status === "found"
   description={description}
   image={state.status === "found" ? (state.profile.avatarUrl ?? siteConfig.metadata.image) : siteConfig.metadata.image}
   noindex={state.status !== "found"}
-  contentWidth="raw"
 >
-  <section class="public-profile-page" aria-label="Profil public membre">
-    {state.status === "found" ? (
-      <PublicProfileView profile={state.profile} client:load />
-    ) : state.status === "not-found" ? (
-      <PublicProfileState
-        title="Profil introuvable"
-        message="Ce profil n'existe pas, n'est pas public, ou a été désactivé par son propriétaire."
-        status="not-found"
-      />
-    ) : (
-      <PublicProfileState
-        title="Impossible de charger ce profil"
-        message="Le service des profils publics ne répond pas pour le moment. Tu peux réessayer dans quelques instants."
-        status="error"
-      />
-    )}
-  </section>
+  {state.status === "found" ? (
+    <PublicProfileView slot="hero" profile={state.profile} />
+  ) : state.status === "not-found" ? (
+    <AuthScene
+      slot="hero"
+      tone="pale"
+      title="Cette page joue à cache-cache"
+      lead="Elle a peut-être changé d’adresse, ou son auteur préfère la garder privée."
+      image={{ src: "/covers/pages/perdu.svg", alt: "Un chat détective cherche avec sa loupe" }}
+    >
+      <div class="auth-message">
+        <h2>On continue ailleurs ?</h2>
+        <p>Les ateliers sont un bon endroit pour rencontrer du monde.</p>
+        <a class="soft-button" href="/events">Voir les ateliers</a>
+        <a class="soft-link" href="/">Retour à l’accueil</a>
+      </div>
+    </AuthScene>
+  ) : (
+    <AuthScene
+      slot="hero"
+      tone="pale"
+      title="Cette page fait une petite sieste"
+      lead="Je n’arrive pas à l’ouvrir pour le moment."
+      image={{ src: "/covers/pages/cadenas-dort.svg", alt: "Un cadenas et un chat endormis" }}
+    >
+      <div class="auth-message">
+        <h2>On réessaie ?</h2>
+        <p>Attends quelques instants, puis recharge la page.</p>
+        <a class="soft-button" href={Astro.url.pathname}>Recharger la page</a>
+        <a class="soft-link" href="/">Retour à l’accueil</a>
+      </div>
+    </AuthScene>
+  )}
 </BaseLayout>
