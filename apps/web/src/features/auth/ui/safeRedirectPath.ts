@@ -1,9 +1,11 @@
-/** Garde une adresse du site, jamais celle d'un autre site. À utiliser dans le navigateur. */
-export function safeRedirectPath(input: string | undefined, fallback: string): string {
+/** Garde une adresse du site, jamais celle d'un autre site. Côté serveur, donner l'origine (Astro.url.origin). */
+export function safeRedirectPath(input: string | null | undefined, fallback: string, origin = window.location.origin): string {
   if (!input) return fallback
   try {
-    const url = new URL(input, window.location.origin)
-    return url.origin === window.location.origin ? `${url.pathname}${url.search}${url.hash}` : fallback
+    const url = new URL(input, origin)
+    // « /.//autre.site » reste sur le site, mais son chemin « //autre.site » en sortirait.
+    if (url.origin !== origin || url.pathname.startsWith('//')) return fallback
+    return `${url.pathname}${url.search}${url.hash}`
   } catch {
     return fallback
   }

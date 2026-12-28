@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { openCheckout } from '@features/shop/lib/openCheckout'
 import type { ShopProduct } from '@features/shop/model/types'
 import { enterStyle } from '@features/shop/lib/enterStyle'
 import { AuthGateProvider } from '@features/auth'
@@ -33,14 +34,7 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
     setCatMessage('Ouverture du paiement sécurisé... 🔒')
 
     try {
-      const res = await fetch('/bff/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: product.slug }),
-      })
-      const data = await res.json()
-      if (!res.ok || !data.url) throw new Error(data.error ?? 'Erreur inconnue')
-      window.location.href = data.url
+      await openCheckout(product.slug)
     } catch (err: any) {
       console.error('[checkout]', err)
       setCatMessage('Oups, une erreur est survenue 😔', 3000)

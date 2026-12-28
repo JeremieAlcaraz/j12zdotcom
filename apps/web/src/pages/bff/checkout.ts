@@ -7,7 +7,7 @@
 // - price_id DB    : version active offer_price_version.stripe_price_id (source canonique)
 // - price_data     : fallback dynamique si aucune version Stripe active en DB
 //
-// Ticket Violet : compte obligatoire (401 sinon), transmis au webhook dans metadata.buyerUserId.
+// Compte obligatoire pour toutes les offres (401 sinon), transmis au webhook dans metadata.buyerUserId.
 // =============================================================================
 
 export const prerender = false
@@ -17,7 +17,7 @@ import { getEntry } from "astro:content"
 import { createClient, createRepositories } from "@jeremie/db"
 import { stripe } from "@features/shop/lib/stripe"
 import { isPurchasableOnline } from "@features/shop/model/price"
-import { ACCOUNT_OFFER_SLUG, getSignedInUserId } from "@features/shop/lib/checkoutBuyer"
+import { getSignedInUserId } from "@features/shop/lib/checkoutBuyer"
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -67,23 +67,21 @@ export const POST: APIRoute = async ({ request }) => {
       })
     }
 
-    let buyerUserId: string | null = null
-    if (product.slug === ACCOUNT_OFFER_SLUG) {
-      try {
-        buyerUserId = await getSignedInUserId(request)
-      } catch (err) {
-        console.error('[checkout] session lookup failed:', err)
-        return new Response(JSON.stringify({ error: 'Impossible de vérifier ta connexion pour le moment. Réessaie dans un instant.' }), {
-          status: 503,
-          headers: { 'Content-Type': 'application/json' },
-        })
-      }
-      if (!buyerUserId) {
-        return new Response(JSON.stringify({ error: 'Connecte-toi pour acheter ton Ticket Violet.' }), {
-          status: 401,
-          headers: { 'Content-Type': 'application/json' },
-        })
-      }
+    let buyerUserId: string | null
+    try {
+      buyerUserId = await getSignedInUserId(request)
+    } catch (err) {
+      console.error('[checkout] session lookup failed:', err)
+      return new Response(JSON.stringify({ error: 'Impossible de vérifier ta connexion pour le moment. Réessaie dans un instant.' }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    }
+    if (!buyerUserId) {
+      return new Response(JSON.stringify({ error: 'Connecte-toi pour retrouver ton achat dans ton compte.' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' },
+      })
     }
 
     const origin = new URL(request.url).origin
@@ -138,7 +136,7 @@ export const POST: APIRoute = async ({ request }) => {
           offerType: product.offerType ?? '',
           stripePriceId: stripePriceId ?? '',
           offerPriceVersion: activeOfferPriceVersion ? String(activeOfferPriceVersion) : '',
-          ...(buyerUserId ? { buyerUserId } : {}),
+          buyerUserId,
         },
       })
 

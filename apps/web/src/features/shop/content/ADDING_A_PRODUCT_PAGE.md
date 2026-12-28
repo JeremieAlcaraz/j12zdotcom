@@ -124,7 +124,7 @@ Actions CTA supportées:
 - `booking` (doit être accompagné d’un chemin `calendarCtb` valide)
 - `anchor`
 - `url`
-- `checkout` (POST `/bff/checkout` avec slug produit)
+- `checkout` (POST `/bff/checkout` avec slug produit ; compte connecté obligatoire, sinon passage par la connexion puis retour sur la page)
 - `redeemCoins` (conversion Love Coins → ticket, pour les offres compatibles)
 
 Sections avec fond teinté automatique (bleed band) : `bulletList` avec id `for_whom` ou `proofs`, `modules`, `booking`, `finalCta`.

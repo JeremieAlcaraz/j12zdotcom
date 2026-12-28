@@ -17,6 +17,8 @@ mock.module('@features/shop/lib/stripe', () => ({
 }))
 
 const { POST } = await import('../../pages/bff/checkout')
+const { openCheckout } = await import('./lib/openCheckout')
+const { safeRedirectPath } = await import('../auth/ui/safeRedirectPath')
 const realFetch = globalThis.fetch
 let sessionReply
 
@@ -55,8 +57,29 @@ describe('/bff/checkout', () => {
     expect(sessions).toHaveLength(0)
   })
 
-  it('laisse les autres produits s’acheter sans compte', async () => {
-    expect((await checkout('template-notion')).status).toBe(200)
-    expect(sessions[0]?.metadata).not.toHaveProperty('buyerUserId')
+  it.each(['ticket-violet', 'template-notion', 'autre-offre'])('exige un compte pour acheter %s, et y relie la commande', async (slug) => {
+    expect((await checkout(slug)).status).toBe(401)
+    expect(sessions).toHaveLength(0)
+    expect((await checkout(slug, 'session=ok')).status).toBe(200)
+    expect(sessions[0]?.metadata).toMatchObject({ productSlug: slug, productName: slug, buyerUserId: 'user:connecte' })
   })
+
+  it('passe par la connexion puis revient sur la page de l’achat', async () => {
+    const page = { pathname: '/shop/template-notion', search: '?rayon=notion', href: '' }
+    globalThis.window = { location: page }
+    try {
+      globalThis.fetch = async () => Response.json({ error: 'Connecte-toi' }, { status: 401 })
+      await openCheckout('template-notion')
+      const redirect = new URL(page.href, 'https://site.example').searchParams.get('redirect')
+      expect(page.href).toStartWith('/auth/signin?')
+      expect(safeRedirectPath(redirect, '/', 'https://site.example')).toBe('/shop/template-notion?rayon=notion')
+    } finally {
+      delete globalThis.window
+    }
+  })
+
+  it.each(['https://autre.example/x', '//autre.example', '/\\autre.example', '/.//autre.example', 'javascript:alert(1)', '', null])(
+    'refuse de revenir vers %p',
+    (input) => { expect(safeRedirectPath(input, '/', 'https://site.example')).toBe('/') },
+  )
 })

@@ -5,6 +5,7 @@ import '@features/shop/ui/offer-reveal.css'
 import '@features/shop/ui/ticket-violet.css'
 import { FREE_TICKET } from '@features/shop/content/freeTicket'
 import { TICKET_VIOLET_CARDS, TICKET_VIOLET_IMAGES, TICKET_VIOLET_QUESTIONS } from '@features/shop/content/ticketViolet'
+import { CheckoutSignInNote } from '@features/shop/islands/CheckoutSignInNote'
 import { TicketCards } from '@features/shop/islands/TicketCards'
 import { TicketCheckoutButton } from '@features/shop/islands/TicketCheckoutButton'
 import { TicketRedeemButton } from '@features/shop/islands/TicketRedeemButton'
@@ -28,6 +29,7 @@ const { product } = Astro.props
           <TicketCheckoutButton client:load slug={product.slug} label="Acheter un Ticket Violet" />
           <TicketRedeemButton client:load />
         </div>
+        <CheckoutSignInNote client:only="react" />
       </div>
       <img {...TICKET_VIOLET_IMAGES.hero} fetchpriority="high" />
     </div>
@@ -78,6 +80,7 @@ const { product } = Astro.props
           <TicketCheckoutButton client:visible slug={product.slug} label={`Acheter un Ticket Violet, ${product.price}`} />
           <a class="soft-link" href="/events">Voir les ateliers</a>
         </div>
+        <CheckoutSignInNote client:only="react" />
       </div>
       <img {...TICKET_VIOLET_IMAGES.call} loading="lazy" />
     </div>

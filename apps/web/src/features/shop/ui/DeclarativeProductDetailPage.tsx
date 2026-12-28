@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
+import { openCheckout } from '@features/shop/lib/openCheckout'
 import type { ShopProduct } from '@features/shop/model/types'
 import { enterStyle } from '@features/shop/lib/enterStyle'
 import { getProductPageConfig, type ProductPageCta, type ProductPageSection } from '@features/shop/content/productPageConfig'
@@ -95,25 +96,7 @@ const CtaButton = ({
     if (isLoading) return
     setIsLoading(true)
     try {
-      const res = await fetch('/bff/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: product.slug }),
-      })
-
-      const raw = await res.text()
-      let data: any = null
-      try {
-        data = raw ? JSON.parse(raw) : null
-      } catch {
-        data = null
-      }
-
-      if (!res.ok || !data?.url) {
-        throw new Error(data?.error ?? 'Le checkout est indisponible pour le moment. Réessaie dans un instant.')
-      }
-
-      window.location.href = data.url
+      await openCheckout(product.slug)
     } catch (error: any) {
       console.error('[declarative-checkout]', error)
       setIsLoading(false)

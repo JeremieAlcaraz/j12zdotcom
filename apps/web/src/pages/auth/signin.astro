@@ -2,11 +2,12 @@
 import BaseLayout from "@/layouts/Base.astro";
 import { SignInView } from "@features/auth";
 import AuthScene from "@features/auth/ui/AuthScene.astro";
+import { safeRedirectPath } from "@features/auth/ui/safeRedirectPath";
 import { siteConfig } from "@site/config/siteConfig";
 
 export const prerender = false;
 
-const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
+const redirectTo = safeRedirectPath(Astro.url.searchParams.get("redirect"), "/", Astro.url.origin);
 ---
 
 <BaseLayout
