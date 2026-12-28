@@ -71,7 +71,7 @@ export const CustomCursor = () => {
     <>
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none will-change-transform"
+        className="custom-cursor fixed top-0 left-0 pointer-events-none will-change-transform"
         style={{ transform: 'translate3d(-100px,-100px,0)', zIndex: 2147483646 }}
       >
         <div
@@ -86,7 +86,7 @@ export const CustomCursor = () => {
       </div>
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 pointer-events-none will-change-transform"
+        className="custom-cursor fixed top-0 left-0 pointer-events-none will-change-transform"
         style={{ transform: 'translate3d(-100px,-100px,0)', zIndex: 2147483645 }}
       >
         <div

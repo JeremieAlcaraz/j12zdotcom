@@ -77,6 +77,10 @@
   margin-top: 24px;
 }
 
+.soft-dialog:has(.billing-form) h2 {
+  padding-right: 48px;
+}
+
 @media (max-width: 900px) {
   .orders {
     margin-top: 32px;

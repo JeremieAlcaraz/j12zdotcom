@@ -23,9 +23,10 @@ async function waitFor(name: string, url: string, logPath: string, seconds: numb
   throw new Error(`${name} ne démarre pas :\n${readFileSync(logPath, 'utf8').slice(-2000)}`)
 }
 
-/** Répond comme Stripe à la création d'un paiement. Rien d'autre n'est accepté. */
+/** Répond comme Stripe à la création d'un client ou d'un paiement, et au changement d'une adresse. Rien d'autre n'est accepté. */
 function startFakeStripe() {
   const sessions: Record<string, string>[] = []
+  const customers: Record<string, string>[] = []
   const unexpected: string[] = []
   /** Paiements connus de Stripe, relus par « Mes commandes » et par la facture. */
   const charges: Record<string, { amount_refunded: number; refunded: boolean }> = {}
@@ -43,6 +44,13 @@ function startFakeStripe() {
       if (hasLocalKey && request.method === 'GET' && charge) {
         return Response.json({ object: 'payment_intent', latest_charge: { object: 'charge', created: Math.floor(Date.now() / 1000), payment_method_details: { type: 'card' }, ...charge } })
       }
+      const customer = pathname.match(/^\/v1\/customers(?:\/cus_parcours_(\d+))?$/)
+      if (hasLocalKey && request.method === 'POST' && customer) {
+        const fields = Object.fromEntries(new URLSearchParams(await request.text()))
+        const index = customer[1] ? Number(customer[1]) - 1 : customers.length
+        customers[index] = { ...customers[index], ...fields }
+        return Response.json({ id: `cus_parcours_${index + 1}`, object: 'customer' })
+      }
       const isAllowed = hasLocalKey && request.method === 'POST' && pathname === '/v1/checkout/sessions'
       if (!isAllowed) {
         unexpected.push(`${request.method} ${pathname}`)
@@ -54,7 +62,7 @@ function startFakeStripe() {
       return Response.json({ id, object: 'checkout.session', url: new URL(`/payer/${id}`, request.url).href })
     },
   })
-  return { port: server.port!, sessions, charges, unexpected, stop: () => server.stop(true) }
+  return { port: server.port!, sessions, customers, charges, unexpected, stop: () => server.stop(true) }
 }
 
 /** Base, core et site jetables sur 127.0.0.1, avec faux Stripe et boîte mail en mémoire. */
@@ -153,8 +161,9 @@ export async function startStack() {
     const { closeClient, createClient } = await import('@jeremie/db')
     const db = await createClient()
     cleanups.push(() => void closeClient())
-    // Comme en ligne, la table des factures vient seulement de sa migration.
+    // Comme en ligne, les tables des factures et des adresses viennent seulement de leur migration.
     await (await import('../../../../packages/db/migrations/2026-12-28-invoices')).default.up(db)
+    await (await import('../../../../packages/db/migrations/2026-12-28-billing-profiles')).default.up(db)
     const [users] = await db.query<[unknown[]]>('SELECT VALUE id FROM user')
     if (users.length) throw new Error('Parcours refusé : la base contient déjà des comptes')
 

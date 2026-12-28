@@ -1,0 +1,41 @@
+/* Nom et adresse de facturation : fenêtre « Ma facture » et page « Mon compte ». */
+.billing-form {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.billing-form > * {
+  grid-column: 1 / -1;
+}
+
+.billing-form > label:has([name='postalCode']) {
+  grid-column: 1;
+}
+
+.billing-form > label:has([name='city']) {
+  grid-column: 2;
+}
+
+.billing-form > label {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.billing-form__note {
+  color: var(--page-ink-soft);
+  font-size: 16px;
+}
+
+.billing-form .soft-dialog__actions {
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .billing-form {
+    grid-template-columns: 120px 1fr;
+  }
+}

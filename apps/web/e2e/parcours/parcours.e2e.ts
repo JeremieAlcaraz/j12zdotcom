@@ -28,7 +28,7 @@ describe('parcours du site', () => {
 
   beforeAll(async () => {
     ;[stack, browser] = await Promise.all([startStack(), openBrowser()])
-    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/shop/coaching-notion'].map(path => stack.siteUrl + path))
+    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/auth/orders/x', '/shop/coaching-notion', '/events/clarifier-base-notion-vrac-septembre-2026'].map(path => stack.siteUrl + path))
   }, 120_000)
 
   afterAll(async () => {
@@ -99,6 +99,9 @@ describe('parcours du site', () => {
         'line_items[0][price_data][product_data][name]': 'Coaching Notion · 1 session', 'metadata[productSlug]': 'coaching-notion',
     })
     expect(paid['metadata[buyerUserId]']!.replace(/^user:/, '')).toBe(uid.replace(/^user:/, ''))
+    // Premier achat : Stripe demande l'adresse complète et la garde avec le client du compte.
+    expect(paid).toMatchObject({ customer: 'cus_parcours_1', billing_address_collection: 'required', 'customer_update[address]': 'auto' })
+    expect(stack.stripe.customers[0]).toMatchObject({ email })
     expect(paid.success_url).toStartWith(`${stack.siteUrl}/shop/success?`)
 
     // Stripe confirme : même paiement annoncé trois fois, dont une sous un autre numéro d'événement.
@@ -110,7 +113,7 @@ describe('parcours du site', () => {
       }))
       const payload = JSON.stringify({
         id: eventId, object: 'event', type: 'checkout.session.completed', created: Math.floor(Date.now() / 1000),
-        data: { object: { id: paid.id, object: 'checkout.session', amount_total: 10000, currency: 'eur', payment_intent: 'pi_parcours', customer_details: { email }, metadata } },
+        data: { object: { id: paid.id, object: 'checkout.session', amount_total: 10000, currency: 'eur', payment_intent: 'pi_parcours', customer_details: { email, name: 'Lou Acheteur', address: { line1: '12 rue des Exemples', line2: null, postal_code: '75000', city: 'Paris', country: 'FR' } }, metadata } },
       })
       const signature = await Stripe.webhooks.generateTestHeaderStringAsync({ payload, secret })
       return (await api('/stripe/webhook', payload, { 'stripe-signature': signature })).status
@@ -129,15 +132,52 @@ describe('parcours du site', () => {
     await waitForText(page, '100 €')
     expect(await page.$$eval('details.order', (rows: Element[]) => rows.length)).toBe(1)
 
-    // Facture : invisible sur la page, créée par l'API seulement, une seule fois et jamais modifiée.
-    expect(await page.$$eval('details.order button', (buttons: Element[]) => buttons.map(button => button.textContent))).toEqual(['Voir mon reçu'])
-    const invoicePath = `/api/me/orders/${(await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data[0].ref))}/invoice`
+    // Facture : les informations une seule fois, puis sa page, qui s'imprime sur une feuille A4.
+    const orderRef = await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data[0].ref)
+    const customer = { name: 'Lou Acheteur', address: '12 rue des Exemples', postalCode: '75000', city: 'Paris' }
+    await page.click('details.order > summary')
+    await clickText(page, 'Ma facture')
+    await waitForText(page, 'Ta facture est presque prête')
+    // À la souris, comme un membre : elle se voit dans la fenêtre, et chaque clic atteint sa cible.
+    const mouseClick = async (selector: string) => {
+      const target = await page.waitForSelector(selector, { visible: true })
+      await target.hover()
+      const cursor = await target.evaluate((element: Element) => getComputedStyle(element).cursor)
+      await target.click()
+      return cursor
+    }
+    expect(await mouseClick('dialog[open] .soft-dialog__close')).toBe('pointer')
+    await page.waitForFunction(() => !document.querySelector('dialog[open]'))
+    await clickText(page, 'Ma facture')
+    // L'adresse donnée à Stripe est déjà là : il reste à vérifier et à cliquer.
+    for (const [name, value] of Object.entries(customer)) {
+      expect(await mouseClick(`dialog[open] input[name="${name}"]`)).toBe('auto')
+      expect(await page.$eval(`dialog[open] input[name="${name}"]`, (input: HTMLInputElement) => input.value)).toBe(value)
+    }
+    expect(await page.$$eval('.custom-cursor', (cursors: HTMLElement[]) => cursors.filter(cursor => cursor.offsetParent !== null || cursor.getClientRects().length).length)).toBe(0)
+    await mouseClick('dialog[open] button[type="submit"]')
+    const year = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()
+    const printInvoice = async () => {
+      await page.waitForFunction(() => [...document.querySelectorAll('button')].some(button => button.textContent === 'Enregistrer en PDF' && !button.disabled), { timeout: 15_000 })
+      const pdf = Buffer.from(await page.pdf({ printBackground: true, preferCSSPageSize: true })).toString('latin1')
+      return [...pdf.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)].map(([, width, height]) => [Math.round(Number(width)), Math.round(Number(height))])
+    }
+    const A4 = [595, 842]
+    expect(await printInvoice()).toEqual([A4])
+    expect(new URL(page.url()).pathname).toBe(`/auth/orders/${orderRef}`)
+    expect(await page.title()).toBe(`Facture-WEB-${year}-0001`)
+    await waitForText(page, 'Page 1/1')
+    // À l'impression, il ne reste que la feuille.
+    await page.emulateMediaType('print')
+    expect(await page.evaluate(() => document.body.innerText.trim())).toStartWith('Jeremie Alcaraz')
+    expect(await page.$$eval('header.app-header-shell, .invoice__bar', (elements: HTMLElement[]) => elements.map(element => element.offsetHeight))).toEqual([0, 0])
+    await page.emulateMediaType()
+
+    const invoicePath = `/api/me/orders/${orderRef}/invoice`
     const cookieOf = async (address: string) => (await signIn(address)).headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
     const cookie = await cookieOf(email)
-    const customer = { name: 'Lou Acheteur', address: '12 rue des Exemples', postalCode: '75000', city: 'Paris' }
     const ask = async (name: string) => (await (await api(invoicePath, { ...customer, name }, { cookie })).json()).data
     const invoice = await ask('Lou Acheteur')
-    const year = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()
     expect(invoice).toMatchObject({ number: `WEB-${year}-0001`, totalCents: 10000, customer: { ...customer, email }, lines: [{ label: 'Coaching Notion, 1 session' }] })
     expect(await Promise.all([ask('Autre'), ask('Encore')])).toEqual([invoice, invoice])
     const [invoices] = await stack.db.query<[any[]]>('SELECT VALUE data FROM invoice WHERE stripe_session_id = $id', { id: paid.id })
@@ -147,6 +187,43 @@ describe('parcours du site', () => {
     const otherCookie = await cookieOf(other.email)
     expect((await api(invoicePath, undefined, { cookie: otherCookie })).status).toBe(404)
     expect((await api(invoicePath)).status).toBe(401)
+
+    // Une longue liste : deux feuilles, chacune avec les titres des colonnes et son numéro.
+    const lines = Array.from({ length: 12 }, (_, index) => ({ label: `Achat ${index + 1}`, detail: 'Une ligne de détail', quantity: 1, unitPriceCents: 1000 }))
+    await stack.db.query(
+      `CREATE order SET stripe_session_id = 'cs_live_longue', customer_email = $email, buyer_user_id = $uid, amount_cents = 12000, currency = 'eur', payment_status = 'paid', product_name = 'Longue liste';
+       CREATE invoice SET number = 'WEB-2000-0002', stripe_session_id = 'cs_live_longue', data = $data;`,
+      { email, uid, data: { ...invoice, number: 'WEB-2000-0002', lines, totalCents: 12000 } },
+    )
+    const longRef = await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data.find((order: any) => order.productName === 'Longue liste').ref)
+    await page.goto(`${stack.siteUrl}/auth/orders/${longRef}`, { waitUntil: 'domcontentloaded' })
+    expect(await printInvoice()).toEqual([A4, A4])
+    expect(await page.$$eval('.invoice-sheet', (sheets: HTMLElement[]) => sheets.map(sheet => [sheet.querySelectorAll('thead').length, sheet.innerText.match(/Page \d\/\d/)?.[0]]))).toEqual([[1, 'Page 1/2'], [1, 'Page 2/2']])
+    expect(await page.$$eval('.invoice-sheet tbody tr', (rows: Element[]) => rows.length)).toBe(12)
+
+    // Il déménage : « Mon compte » change l'adresse, Stripe suit, la facture déjà faite ne bouge pas.
+    await page.goto(`${stack.siteUrl}/auth/settings`, { waitUntil: 'domcontentloaded' })
+    await waitForText(page, '12 rue des Exemples, 75000 Paris')
+    await page.evaluate(() => [...document.querySelectorAll('details.account-row > summary')].find(row => row.textContent?.includes('Adresse de facturation'))?.scrollIntoView({ block: 'start' }))
+    await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('details.account-row > summary')].find(row => row.textContent?.includes('Adresse de facturation'))?.click())
+    const street = await page.waitForSelector('.billing-form input[name="address"]', { visible: true })
+    await street.click({ count: 3 })
+    await page.keyboard.type('3 place Inventée')
+    if (process.env.PARCOURS_SCREENSHOT) await page.screenshot({ path: process.env.PARCOURS_SCREENSHOT })
+    await clickText(page, 'Enregistrer', '.billing-form')
+    await waitForText(page, 'C’est enregistré')
+    await waitForText(page, '3 place Inventée, 75000 Paris')
+    for (let attempt = 0; attempt < 50 && !stack.stripe.customers[0]!['address[line1]']; attempt++) await Bun.sleep(100)
+    expect(stack.stripe.customers[0]).toMatchObject({ 'address[line1]': '3 place Inventée', 'address[city]': 'Paris' })
+    expect((await (await api(invoicePath, undefined, { cookie })).json()).data).toEqual(invoice)
+    expect((await (await api('/api/me/billing-address', undefined, { cookie: otherCookie })).json()).data).toBeNull()
+
+    // Deuxième achat : même client Stripe, plus d'adresse à donner.
+    await page.goto(`${stack.siteUrl}/shop/coaching-notion`, { waitUntil: 'domcontentloaded' })
+    await clickText(page, 'Payer 1 session')
+    await waitForText(page, 'Page de paiement locale')
+    expect(stack.stripe.sessions[1]).toMatchObject({ customer: 'cus_parcours_1', billing_address_collection: 'auto', 'saved_payment_method_options[payment_method_save]': 'enabled' })
+    expect(stack.stripe.customers).toHaveLength(1)
     })
   }, 90_000)
 
@@ -250,6 +327,79 @@ describe('parcours du site', () => {
       expect((await traces(bob.uid)).user).toBe(1)
       expect(stack.mails.filter(mail => mail.to === alice.email)).toHaveLength(2)
     })
+  }, 90_000)
+
+  test.concurrent('désinscription : le Ticket Violet est rendu une fois, jamais le Rose', async () => {
+    // Aucun atelier à venir n'est publié : la page d'un ancien atelier s'ouvre quelques jours avant sa date.
+    const slug = 'clarifier-base-notion-vrac-septembre-2026'
+    const { email, uid } = await createAccount('Nora Violette')
+    await stack.db.query(
+      `CREATE type::record('content', $slug) SET kind = 'event', slug = $slug, title = 'Atelier', url = '/x', editorial_status = 'published', event_start_at = time::now() + 1d;
+       UPDATE ticket_wallet SET free_balance = 1, paid_balance = 1 WHERE user_id = $uid;`,
+      { slug, uid },
+    )
+    const state = async () => (await stack.db.query<[unknown[]]>(
+      `RETURN [
+         (SELECT VALUE status FROM event_registration WHERE user_id = $uid AND event_slug = $slug)[0] ?? 'aucune',
+         (SELECT VALUE free_balance FROM ticket_wallet WHERE user_id = $uid)[0],
+         (SELECT VALUE paid_balance FROM ticket_wallet WHERE user_id = $uid)[0],
+       ]`, { uid, slug },
+    ))[0]
+    const cookie = (await signIn(email)).headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
+    const request = (method: string) => fetch(`${stack.siteUrl}/api/events/${slug}/join`, { method, headers: { origin: stack.siteUrl, cookie } })
+
+    const page = await newPage()
+    await page.evaluateOnNewDocument((start: number) => {
+      const shift = start - Date.now()
+      const RealDate = Date
+      // @ts-expect-error horloge de la page seulement
+      window.Date = class extends RealDate {
+        constructor(...args: []) { super(...(args.length ? args : [RealDate.now() + shift] as unknown as [])) }
+        static now() { return RealDate.now() + shift }
+      }
+    }, new Date('2026-09-01T10:00:00+02:00').getTime())
+    const leave = async (notice: string) => {
+      await page.goto(`${stack.siteUrl}/events/${slug}`, { waitUntil: 'domcontentloaded' })
+      await clickText(page, 'Se désinscrire')
+      await waitForText(page, notice)
+    }
+
+    await onPage(page, async () => {
+      await page.goto(`${stack.siteUrl}/auth/signin`, { waitUntil: 'domcontentloaded' })
+      await fillSignIn(page, email)
+      await page.waitForFunction(() => location.pathname !== '/auth/signin', { timeout: 15_000 })
+
+      // Rose : annoncé, puis gardé. Fermer la fenêtre ne change rien.
+      expect((await request('POST')).status).toBe(201)
+      await leave('Ton Ticket Rose ne te sera pas rendu.')
+      await clickText(page, 'Garder ma place', '[role="dialog"]')
+      expect(await state()).toEqual(['confirmed', 0, 1])
+      await leave('Ton Ticket Rose ne te sera pas rendu.')
+      await clickText(page, 'Me désinscrire', '[role="dialog"]')
+      await page.waitForFunction(() => !document.body.innerText.includes('Se désinscrire'), { timeout: 15_000 })
+      expect(await state()).toEqual(['cancelled', 0, 1])
+
+      // Violet : annoncé, puis rendu.
+      expect((await request('POST')).status).toBe(201)
+      expect(await state()).toEqual(['confirmed', 0, 0])
+      await leave('Ton Ticket Violet te sera rendu.')
+      await clickText(page, 'Me désinscrire', '[role="dialog"]')
+      await page.waitForFunction(() => !document.body.innerText.includes('Se désinscrire'), { timeout: 15_000 })
+      expect(await state()).toEqual(['cancelled', 0, 1])
+    })
+
+    // Plusieurs demandes en même temps : un seul ticket.
+    expect((await request('POST')).status).toBe(201)
+    await Promise.all(Array.from({ length: 5 }, () => request('DELETE')))
+    expect(await state()).toEqual(['cancelled', 0, 1])
+    await request('DELETE')
+    expect(await state()).toEqual(['cancelled', 0, 1])
+
+    // Atelier commencé : le Violet n'est plus rendu.
+    expect((await request('POST')).status).toBe(201)
+    await stack.db.query(`UPDATE type::record('content', $slug) SET event_start_at = time::now() - 1m`, { slug })
+    expect((await (await request('DELETE')).json()).data).toEqual({ ticketRefunded: false })
+    expect(await state()).toEqual(['cancelled', 0, 0])
   }, 90_000)
 
   test('le site n’a rien demandé d’autre à Stripe', () => {

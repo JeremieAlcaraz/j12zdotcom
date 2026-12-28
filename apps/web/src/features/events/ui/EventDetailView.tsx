@@ -7,6 +7,8 @@ import ShareModal from './ShareModal';
 import CalendarModal from './CalendarModal';
 import NoTicketModal from './NoTicketModal';
 import TicketChoiceModal from './TicketChoiceModal';
+import UnregisterModal from './UnregisterModal';
+import type { RegistrationTicketInfo } from '../lib/unregisterNotice'
 import EventCommentsSection from './EventCommentsSection';
 import EventRegistrationConfirmation from './EventRegistrationConfirmation'
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
@@ -279,8 +281,11 @@ function useJoinEvent(
         credentials: 'include',
       })
       if (res.ok) {
+        const json = await res.json().catch(() => null)
         setStatus('idle')
-        dispatchCatMessage("Tu t'es désinscrit(e)... dommage ! 😿", 3000)
+        dispatchCatMessage(json?.data?.ticketRefunded
+          ? "Tu t'es désinscrit(e), et ton Ticket Violet est de retour 💜"
+          : "Tu t'es désinscrit(e)... dommage ! 😿", 4000)
         onUnregisterSuccess?.()
       } else {
         setStatus('already_registered')
@@ -302,6 +307,9 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isTicketChoiceModalOpen, setIsTicketChoiceModalOpen] = useState(false);
   const [registrationConfirmation, setRegistrationConfirmation] = useState<EventRegistrationOutcome | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [unregisterTicket, setUnregisterTicket] = useState<RegistrationTicketInfo | null>(null);
+  const [isCheckingTicket, setIsCheckingTicket] = useState(false);
+  const { wallet, isLoading: walletLoading, refresh: refreshWallet } = useGamificationWallet()
   const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, registrationStatus, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
   const { status: joinStatus, join, unregister } = useJoinEvent(
     event.id,
@@ -315,9 +323,25 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     () => {
       optimisticUnregister()
       setRegistrationConfirmation(null)
+      void refreshWallet()
       setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
     }
   );
+
+  // La fenêtre annonce ce que devient le ticket : sans cette réponse, on ne désinscrit pas.
+  const askUnregister = async () => {
+    setIsCheckingTicket(true)
+    try {
+      const res = await fetch(`/api/events/${event.id}/join`, { credentials: 'include' })
+      const json = res.ok ? await res.json() : null
+      if (!json?.success) throw new Error('ticket unavailable')
+      setUnregisterTicket(json.data)
+    } catch {
+      dispatchCatMessage("Je n'arrive pas à vérifier ton ticket. Réessaie dans un instant 🐾", 4000)
+    } finally {
+      setIsCheckingTicket(false)
+    }
+  }
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -358,7 +382,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     window.history.replaceState({}, '', nextUrl)
   }, [optimisticJoin, refetchRegistrations]);
 
-  const { wallet, isLoading: walletLoading } = useGamificationWallet()
   const hasTicket = wallet !== null && (wallet.freeBalance + wallet.paidBalance) > 0
   const isMasterclass = event.format?.trim().toLowerCase() === 'masterclass'
 
@@ -731,7 +754,8 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                           </a>
                         )}
                         <button
-                          onClick={unregister}
+                          onClick={() => void askUnregister()}
+                          disabled={isCheckingTicket || joinStatus === 'loading'}
                           className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
                           style={{
                             backgroundColor: 'color-mix(in srgb, var(--color-error) 15%, transparent)',
@@ -806,9 +830,14 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
         isOpen={isTicketChoiceModalOpen}
         onClose={() => setIsTicketChoiceModalOpen(false)}
       />
+      <UnregisterModal
+        ticketInfo={unregisterTicket}
+        onClose={() => setUnregisterTicket(null)}
+        onConfirm={() => { setUnregisterTicket(null); void unregister() }}
+      />
       {/* Floating Sticky Action Bar */}
       <AnimatePresence>
-        {!(isShareModalOpen || isCalendarModalOpen || isNoTicketModalOpen || isTicketChoiceModalOpen) && (
+        {!(isShareModalOpen || isCalendarModalOpen || isNoTicketModalOpen || isTicketChoiceModalOpen || unregisterTicket) && (
           <motion.div
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

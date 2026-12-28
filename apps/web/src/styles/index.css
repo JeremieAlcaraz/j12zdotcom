@@ -69,6 +69,21 @@
     body:not(.native-cursor) *:hover {
       cursor: none !important;
     }
+
+    /* Une fenêtre <dialog> passe devant toute la page, curseur dessiné compris : la souris normale y revient. */
+    body:not(.native-cursor) dialog:modal,
+    body:not(.native-cursor) dialog:modal * {
+      cursor: auto !important;
+    }
+
+    body:not(.native-cursor) dialog:modal :is(a, button, summary, label, select, [role='button']):not(:disabled),
+    body:not(.native-cursor) dialog:modal :is(a, button) * {
+      cursor: pointer !important;
+    }
+
+    body:has(dialog:modal) .custom-cursor {
+      display: none;
+    }
   }
 }
 

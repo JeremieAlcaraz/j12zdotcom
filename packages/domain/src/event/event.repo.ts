@@ -10,7 +10,8 @@ export interface EventRegistrationRepository {
   getByEvent(eventSlug: string): Promise<EventRegistration[]>
   getByUser(userId: string): Promise<EventRegistration[]>
   count(eventSlug: string): Promise<number>
-  unregister(userId: string, eventSlug: string): Promise<{ registrationId: string | null }>
+  /** Annule l'inscription et, si demandé, rend un Ticket Violet : les deux ensemble ou rien, une seule fois. */
+  unregister(userId: string, eventSlug: string, options?: { refundPaidTicket?: boolean }): Promise<{ registrationId: string | null }>
 }
 
 export interface UserEventLogRepository {

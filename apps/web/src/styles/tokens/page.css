@@ -56,3 +56,18 @@
   --page-on-banner: #fbf5fa;
   --page-footer: #211a35;
 }
+
+/* La facture : une feuille de papier, avec les mêmes couleurs de jour, de nuit et à l'impression. */
+:root {
+  --invoice-ink: #241c3d;
+  --invoice-ink-soft: #5d5670;
+  --invoice-line: #ded8ea;
+  --invoice-paper: #ffffff;
+  --invoice-lilac: #ddd4f3;
+  --invoice-pale: #f8e8ed;
+  --invoice-sun: #fce7a9;
+  --invoice-green: #9dcb7c;
+  --invoice-example: #ece8f4;
+  --invoice-missing: #fff3c4;
+  --invoice-missing-line: #a88b1e;
+}

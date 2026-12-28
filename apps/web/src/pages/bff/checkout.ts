@@ -10,6 +10,7 @@
 // Une session de coaching est le seul service vendu ici, toujours en price_data et à son prix affiché.
 //
 // Compte obligatoire pour toutes les offres (401 sinon), transmis au webhook dans metadata.buyerUserId.
+// Chaque compte a son client Stripe : l'adresse n'est demandée qu'au premier achat (voir checkoutCustomer.ts).
 // =============================================================================
 
 export const prerender = false
@@ -17,9 +18,9 @@ export const prerender = false
 import type { APIRoute } from "astro"
 import { getEntry } from "astro:content"
 import { createClient, createRepositories } from "@jeremie/db"
-import { stripe } from "@features/shop/lib/stripe"
+import { openCustomerCheckout, type CheckoutBuyer } from "@features/shop/lib/checkoutCustomer"
 import { COACHING_SESSION, isPurchasableOnline } from "@features/shop/model/price"
-import { getSignedInUserId } from "@features/shop/lib/checkoutBuyer"
+import { getSignedInBuyer } from "@features/shop/lib/checkoutBuyer"
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -44,8 +45,9 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     let product: any
+    let repos: Awaited<ReturnType<typeof createRepositories>>
     try {
-      const repos = await createRepositories()
+      repos = await createRepositories()
       product = await repos.offers.getBySlug(slug)
     } catch (err) {
       console.error('[checkout] offer lookup failed:', err)
@@ -79,9 +81,9 @@ export const POST: APIRoute = async ({ request }) => {
     }
     const productName = isCoachingSession ? COACHING_SESSION.name : product.name
 
-    let buyerUserId: string | null
+    let buyer: CheckoutBuyer | null
     try {
-      buyerUserId = await getSignedInUserId(request)
+      buyer = await getSignedInBuyer(request)
     } catch (err) {
       console.error('[checkout] session lookup failed:', err)
       return new Response(JSON.stringify({ error: 'Impossible de vérifier ta connexion pour le moment. Réessaie dans un instant.' }), {
@@ -89,7 +91,7 @@ export const POST: APIRoute = async ({ request }) => {
         headers: { 'Content-Type': 'application/json' },
       })
     }
-    if (!buyerUserId) {
+    if (!buyer) {
       return new Response(JSON.stringify({ error: 'Connecte-toi pour retrouver ton achat dans ton compte.' }), {
         status: 401,
         headers: { 'Content-Type': 'application/json' },
@@ -120,7 +122,7 @@ export const POST: APIRoute = async ({ request }) => {
     if (isCoachingSession) activeOfferPriceVersion = undefined
 
     try {
-      const session = await stripe.checkout.sessions.create({
+      const session = await openCustomerCheckout(repos.billingProfiles, buyer, {
         line_items: [
           stripePriceId
             // Mode price_id fixe — produit persisté sur Stripe (rapports propres, coupons possibles)
@@ -150,7 +152,7 @@ export const POST: APIRoute = async ({ request }) => {
           offerType: product.offerType ?? '',
           stripePriceId: stripePriceId ?? '',
           offerPriceVersion: activeOfferPriceVersion ? String(activeOfferPriceVersion) : '',
-          buyerUserId,
+          buyerUserId: buyer.id,
         },
       })
 

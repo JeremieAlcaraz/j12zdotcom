@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@/layouts/Base.astro";
+import { InvoiceView } from "@features/orders";
+import { siteConfig } from "@site/config/siteConfig";
+
+export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+
+<BaseLayout
+  title="Ma facture"
+  meta_title={`Ma facture | ${siteConfig.site.title}`}
+  description="Ta facture, à enregistrer en PDF."
+  image={siteConfig.metadata.image}
+  noindex={true}
+>
+  <div slot="hero" class="soft">
+    <InvoiceView client:load orderRef={Astro.params.ref!} />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+</style>

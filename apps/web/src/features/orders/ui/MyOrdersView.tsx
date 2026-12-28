@@ -4,6 +4,7 @@ import AccountPage from '@features/auth/ui/AccountPage'
 import AccountRow from '@features/auth/ui/AccountRow'
 import { getMyOrders, getMyReceiptUrl, getMyRefunds, type MyOrder, type MyOrderRefund } from '../api/myOrders'
 import { describeOrder, formatAmount, formatDay, formatTime, orderStatus } from '../lib/orderDisplay'
+import InvoiceButton from './InvoiceButton'
 import './orders.css'
 
 function ReceiptButton({ orderRef }: { orderRef: string }) {
@@ -78,7 +79,8 @@ function OrderRow({ order, refund }: { order: MyOrder; refund?: MyOrderRefund })
         {wasPaid && (
           <div className="soft-actions">
             {next && <a className="soft-button soft-button--small" href={next.href}>{next.label}</a>}
-            <ReceiptButton orderRef={order.ref} />
+            {order.hasInvoice && <InvoiceButton orderRef={order.ref} isRefunded={Boolean(refund)} />}
+            {(!order.hasInvoice || refund) && <ReceiptButton orderRef={order.ref} />}
           </div>
         )}
       </div>
