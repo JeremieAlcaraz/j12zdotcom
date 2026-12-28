@@ -9,8 +9,6 @@ export {
   type GamificationRewardReason,
 } from "./gamification.rules"
 
-export { MONTHLY_ROSE_TICKET_BONUS_END } from "./launch-bonus"
-
 export type {
   GamificationIdempotencyStrategy,
   GamificationMonthlyFreeTicketRule,

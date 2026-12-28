@@ -82,7 +82,7 @@ export const COMMUNICATION_TEAM: TeamMember[] = [
     name: 'Jérémie Alcaraz',
     linkedin: 'https://www.linkedin.com/in/jeremie-alcaraz/',
     photo: { src: '/images/about/jeremie-portrait.webp', width: 1100, height: 1100 },
-    role: 'Formateur Notion et IA',
+    role: 'Consultant, formateur et intégrateur Notion et IA',
     text: 'Il met en place les outils, les prompts et les automatisations, en douceur, puis vous les transmet.',
   },
 ]

@@ -59,7 +59,7 @@ export const aboutTimelineSection = {
   items: [
     {
       period: 'De 2023 à aujourd’hui',
-      title: 'Formateur et créateur indépendant',
+      title: 'Consultant, formateur, intégrateur et créateur indépendant',
       text: 'J’anime des formations et je crée des outils pour aider à mieux s’organiser, sans s’épuiser.',
     },
     {

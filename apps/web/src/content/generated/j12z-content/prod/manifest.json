@@ -1,16 +1,16 @@
 {
   "generatedFrom": "j12z-content",
-  "sourceExportDir": "../j12zcontent/exports/j12zdotcom/prod",
+  "sourceExportDir": "mimicontent/exports/j12zdotcom/prod",
   "sourceSchemaVersion": "1.0.0",
   "sourceExportMode": "public",
-  "sourceGeneratedAt": "2026-08-27T14:02:42Z",
-  "generatedAt": "2026-08-27T14:02:42Z",
+  "sourceGeneratedAt": "2026-12-24T12:50:28Z",
+  "generatedAt": "2026-12-24T12:50:28Z",
   "mirrorMode": "prod",
   "outputDir": "apps/web/src/content/generated/j12z-content/prod",
   "collections": {
     "articles": 3,
     "events": 33,
-    "offers": 3,
+    "offers": 5,
     "pages": 1,
     "topics": 3
   },

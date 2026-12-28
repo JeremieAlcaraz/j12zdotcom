@@ -4,9 +4,6 @@ import '@/features/blog/ui/blog-theme.css'
 import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
 import Footer from '@site/shell/Footer.astro'
-import LaunchBonusBanner from '@site/shell/LaunchBonusBanner'
-import LaunchBonusGate from '@site/shell/LaunchBonusGate.astro'
-import { MONTHLY_ROSE_TICKET_BONUS_END } from '@jeremie/domain'
 import { ClientRouter } from 'astro:transitions'
 import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
@@ -25,7 +22,6 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <Seo title={title} description={description} image={image} noindex={noindex} />
     <ClientRouter />
-    <LaunchBonusGate />
 
     <script is:inline>
       function initTheme() {
@@ -42,7 +38,6 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
 
   <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
     <DevResponsiveTools />
-    <LaunchBonusBanner client:load endsAt={MONTHLY_ROSE_TICKET_BONUS_END.toISOString()} />
     <div class="app-header-shell">
       <div style={isArticle ? 'zoom: 0.8;' : ''}><Header /></div>
     </div>

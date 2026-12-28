@@ -175,7 +175,6 @@ export {
   GAMIFICATION_REWARD_RULES,
   GAMIFICATION_RULES,
   GAMIFICATION_TICKET_REDEMPTION_RULE,
-  MONTHLY_ROSE_TICKET_BONUS_END,
   type GamificationReason,
   type GamificationRedemptionReason,
   type GamificationRewardKey,
