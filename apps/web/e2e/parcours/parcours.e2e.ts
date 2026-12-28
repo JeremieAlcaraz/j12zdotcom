@@ -3,7 +3,7 @@ import Stripe from 'stripe'
 
 import { assertIsolated, LOCAL_DATABASE, LOCAL_STRIPE_KEY, LOCAL_WEBHOOK_SECRET } from './isolation'
 import { clickText, onPage, openBrowser, waitForText, warmUp } from './navigateur'
-import { startStack } from './stack'
+import { startStack, withoutSecrets } from './stack'
 
 test('refuse une vraie base, un vrai mail ou une vraie clé Stripe', () => {
   const env = {
@@ -21,17 +21,33 @@ test('refuse une vraie base, un vrai mail ou une vraie clé Stripe', () => {
   }
 })
 
+test('les journaux gardés ne contiennent ni clé, ni lien secret', () => {
+  const text = withoutSecrets('GET /auth/delete-account?token=abc&x=1 cookie: a.b=c Authorization: Bearer clef /reset-password/lien?y {"password":"mdp"} cle-du-test', ['cle-du-test'])
+  for (const secret of ['abc', 'a.b=c', 'clef', 'lien', 'mdp', 'cle-du-test']) expect(text).not.toContain(secret)
+  expect(text).toContain('GET /auth/delete-account?token=…&x=1')
+})
+
 describe('parcours du site', () => {
   let stack: Awaited<ReturnType<typeof startStack>>
   let browser: any
   const password = crypto.randomUUID()
+  // Bun ne dit pas à afterAll si un test a échoué, ni s'il a dépassé son délai : on compte ceux qui vont au bout.
+  const unfinished = new Set<string>()
+  const journey = (runner: typeof test | typeof test.concurrent, name: string, run: () => unknown, timeout?: number) => runner(name, async () => {
+    unfinished.add(name)
+    await run()
+    unfinished.delete(name)
+  }, timeout)
 
   beforeAll(async () => {
+    unfinished.add('préparation')
     ;[stack, browser] = await Promise.all([startStack(), openBrowser()])
     await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/auth/orders/x', '/shop/coaching-notion', '/events/clarifier-base-notion-vrac-septembre-2026'].map(path => stack.siteUrl + path))
+    unfinished.delete('préparation')
   }, 120_000)
 
   afterAll(async () => {
+    if (stack && unfinished.size) console.error(`📁 Journaux gardés : ${stack.keepLogs([password])}\n   Échec : ${[...unfinished].join(' ; ')}`)
     await browser?.close()
     stack?.stop()
   })
@@ -77,7 +93,7 @@ describe('parcours du site', () => {
     throw new Error(`Aucun mail pour ${email}`)
   }
 
-  test.concurrent('achat : une session de coaching à 100 €, avec connexion en chemin', async () => {
+  journey(test.concurrent, 'achat : une session de coaching à 100 €, avec connexion en chemin', async () => {
     await stack.db.query(`CREATE content:\`coaching-notion\` SET kind = 'offer', slug = 'coaching-notion', title = 'Coaching Notion', url = '/shop/coaching-notion',
       editorial_status = 'published', offer_price_cents = 10000, offer_currency = 'eur'`)
     const { email, uid } = await createAccount('Lou Acheteur')
@@ -227,7 +243,7 @@ describe('parcours du site', () => {
     })
   }, 90_000)
 
-  test.concurrent('suppression : du bouton au dernier clic, puis tout est contrôlé', async () => {
+  journey(test.concurrent, 'suppression : du bouton au dernier clic, puis tout est contrôlé', async () => {
     const alice = await createAccount('Alice Martin')
     const bob = await createAccount('Bob Durand')
     await stack.db.query(
@@ -329,7 +345,7 @@ describe('parcours du site', () => {
     })
   }, 90_000)
 
-  test.concurrent('désinscription : le Ticket Violet est rendu une fois, jamais le Rose', async () => {
+  journey(test.concurrent, 'désinscription : le Ticket Violet est rendu une fois, jamais le Rose', async () => {
     // Aucun atelier à venir n'est publié : la page d'un ancien atelier s'ouvre quelques jours avant sa date.
     const slug = 'clarifier-base-notion-vrac-septembre-2026'
     const { email, uid } = await createAccount('Nora Violette')
@@ -407,7 +423,7 @@ describe('parcours du site', () => {
     expect(await state()).toEqual(['cancelled', 0, 0])
   }, 90_000)
 
-  test('le site n’a rien demandé d’autre à Stripe', () => {
+  journey(test, 'le site n’a rien demandé d’autre à Stripe', () => {
     expect(stack.stripe.unexpected).toEqual([])
   })
 })
