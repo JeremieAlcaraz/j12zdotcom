@@ -8,7 +8,7 @@ import CalendarModal from './CalendarModal';
 import NoTicketModal from './NoTicketModal';
 import TicketChoiceModal from './TicketChoiceModal';
 import UnregisterModal from './UnregisterModal';
-import type { RegistrationTicketInfo } from '../lib/unregisterNotice'
+import { getRefundRuleNotice, type RegistrationTicketInfo } from '../lib/unregisterNotice'
 import EventCommentsSection from './EventCommentsSection';
 import EventRegistrationConfirmation from './EventRegistrationConfirmation'
 import { dispatchCatMessage } from '@features/shop/lib/catBus'
@@ -231,6 +231,7 @@ function useJoinEvent(
   onUnregisterSuccess?: () => void,
 ) {
   const [status, setStatus] = useState<JoinStatus>('idle')
+  const [ticketNotice, setTicketNotice] = useState<string | null>(null)
   const initialized = React.useRef(false)
 
   // Initialize once from live data — but never downgrade an active join
@@ -250,6 +251,8 @@ function useJoinEvent(
         credentials: 'include',
       })
       if (res.status === 201) {
+        const json = await res.json().catch(() => null)
+        setTicketNotice(json?.ticket ? getRefundRuleNotice(json.ticket) : null)
         setStatus('registered')
         setTimeout(() => {
           confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#a855f7', '#ec4899', '#f97316', '#22c55e', '#3b82f6'] })
@@ -297,7 +300,7 @@ function useJoinEvent(
     }
   }, [eventSlug, onUnregisterSuccess])
 
-  return { status, join, unregister }
+  return { status, ticketNotice, join, unregister }
 }
 
 function EventDetailViewContent({ event, body }: EventDetailViewProps) {
@@ -311,7 +314,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isCheckingTicket, setIsCheckingTicket] = useState(false);
   const { wallet, isLoading: walletLoading, refresh: refreshWallet } = useGamificationWallet()
   const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, registrationStatus, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
-  const { status: joinStatus, join, unregister } = useJoinEvent(
+  const { status: joinStatus, ticketNotice, join, unregister } = useJoinEvent(
     event.id,
     isAlreadyRegistered ? 'already_registered' : 'idle',
     outcome => {
@@ -739,6 +742,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                         {registrationConfirmation && (
                           <EventRegistrationConfirmation
                             outcome={registrationConfirmation}
+                            ticketNotice={ticketNotice}
                             className="mt-3"
                           />
                         )}
