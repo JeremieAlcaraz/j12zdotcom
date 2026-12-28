@@ -6,9 +6,6 @@ import Seo from '@site/seo/Seo.astro'
 import DevResponsiveTools from '@/dev/ui/DevResponsiveTools.astro'
 import { ClientRouter } from 'astro:transitions'
 import FocusModeController from '@site/shell/FocusModeController.astro'
-import LaunchBonusBanner from '@site/shell/LaunchBonusBanner'
-import LaunchBonusGate from '@site/shell/LaunchBonusGate.astro'
-import { MONTHLY_ROSE_TICKET_BONUS_END } from '@jeremie/domain'
 import CatLoading from '@jeremie/ui/atoms/CatLoading.astro'
 import AgentVisit from './AgentVisit.astro'
 import AuthToaster from '@features/auth/ui/AuthToaster'
@@ -83,7 +80,6 @@ const contentContainerClass =
       });
     </script>
 
-    <LaunchBonusGate />
     <AgentVisit />
 
     <script is:inline>
@@ -271,7 +267,6 @@ const contentContainerClass =
     <!-- Layout principal -->
     <div class="flex min-h-screen flex-col">
       <DevResponsiveTools />
-      <LaunchBonusBanner client:load endsAt={MONTHLY_ROSE_TICKET_BONUS_END.toISOString()} />
       <!-- HEADER flottant, voir site-nav.css -->
       {siteChrome && (
         <header class="app-header-shell">
