@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { authClient } from '@/lib/auth-client'
 
 import type { AuthProviderBridgeProps } from './auth-ui.types'
+import { showAuthToast } from './authToast'
 import { resolveAuthAvatarUrl } from './avatar.utils'
 
 const webAuthViewPaths = {
@@ -73,6 +74,7 @@ export default function AuthProviderBridge({
       viewPaths={webAuthViewPaths}
       hooks={hooks}
       navigate={navigate}
+      toast={showAuthToast}
       avatar={true}
       deleteUser={true}
       persistClient={true}
