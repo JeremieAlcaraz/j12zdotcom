@@ -31,7 +31,7 @@ import { buildCatalogue, catalogueHref, listShelves, matchesCatalogue, relatedIt
 import { buildShopOfferSchema } from './lib/offerSchema.ts'
 import { listOfferSitemapUrls } from './lib/offerSitemapUrls.ts'
 import { shopReturnHref } from './lib/shopReturn.ts'
-import { formatOfferPrice, isPurchasableOnline } from './model/price.ts'
+import { COACHING_SESSION, formatOfferPrice, isPurchasableOnline } from './model/price.ts'
 import { applyOfferPriceOverrides } from './model/runtimePrice.ts'
 
 const webRoot = join(import.meta.dir, '../../..')
@@ -199,12 +199,14 @@ describe('offers with their own page', () => {
     expect(INTEGRATION_STEPS.flatMap((step) => step.tag ?? [])).toEqual(['Tu reçois un devis clair', 'Tu la valides', 'Tu es autonome'])
   })
 
-  it('exposes only the single-session payment link', () => {
+  it('sells the single session through the site checkout, never a public Stripe link', () => {
     const [session, pack] = buildCoachingPlans('100 €')
-    expect(session.cta.href).toBe('https://buy.stripe.com/bJeaEP1L569m9wFgsb7ok0a')
+    expect(session.cta.href).toBeNull()
     expect(pack.cta.href).toBe('#agenda')
     const page = readFileSync(join(webRoot, 'src/features/shop/ui/CoachingNotionPage.astro'), 'utf8')
-    expect(page).not.toMatch(/checkout|stripe/i)
+    expect(page).toContain('<TicketCheckoutButton client:load slug={product.slug}')
+    expect(page + readFileSync(join(webRoot, 'src/features/shop/content/coachingNotion.ts'), 'utf8')).not.toContain('buy.stripe.com')
+    expect(readOffer(COACHING_SESSION.slug).price * 100).toBe(COACHING_SESSION.priceCents)
   })
 
   it('embeds the booking calendar and the structured questions on the sales pages', () => {

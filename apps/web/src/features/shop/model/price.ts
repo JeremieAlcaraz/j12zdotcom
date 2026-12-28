@@ -18,6 +18,12 @@ export const formatOfferPrice = (
   return priceType === 'from' ? `${fromLabel} ${amount}` : amount
 }
 
+/**
+ * Seul service payé sur le site : une session, au prix affiché sur sa page. Le checkout refuse tout autre montant.
+ * Le webhook reconnaît le coaching à ce nom, que montrent aussi le mail et « Mes commandes ».
+ */
+export const COACHING_SESSION = { slug: 'coaching-notion', name: 'Coaching Notion · 1 session', priceCents: 100_00 }
+
 /** Seuls les produits à prix public passent par le checkout Stripe du site. */
 export const isPurchasableOnline = (offer: { type: 'product' | 'service'; priceType?: PriceType }): boolean =>
   offer.type === 'product' && offer.priceType !== 'quote'

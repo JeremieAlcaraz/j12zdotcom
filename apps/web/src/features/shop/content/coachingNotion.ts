@@ -9,11 +9,9 @@ const PACK = { price: 420, sessions: 5, months: 3 }
 
 export const COACHING_PACK_PRICE = formatOfferPrice(PACK.price, '€')
 
-/** Lien Stripe d'une session. Le carnet se réserve pendant l'appel découverte. */
-const SESSION_PAYMENT_URL = 'https://buy.stripe.com/bJeaEP1L569m9wFgsb7ok0a'
-
 export const COACHING_CALL_LABEL = 'Réserver un appel découverte'
 
+/** Sans href, le bouton ouvre le paiement de la session. Le carnet se réserve pendant l'appel découverte. */
 export const buildCoachingPlans = (sessionPrice: string) => [
   {
     id: 'session',
@@ -27,7 +25,7 @@ export const buildCoachingPlans = (sessionPrice: string) => [
       'On travaille directement dans ton espace Notion',
       'Tu choisis ta date juste après le paiement',
     ],
-    cta: { label: 'Payer 1 session', href: SESSION_PAYMENT_URL },
+    cta: { label: 'Payer 1 session', href: null },
   },
   {
     id: 'carnet',

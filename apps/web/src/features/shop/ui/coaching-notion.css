@@ -67,6 +67,15 @@
   margin-top: auto;
 }
 
+.coaching-plans .soft-note {
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+.coaching-plans astro-island:has(.soft-note) + astro-island .soft-button {
+  margin-top: 0;
+}
+
 .coaching-steps {
   gap: 32px;
 }
