@@ -48,8 +48,15 @@ export function makeOrderService(deps: OrderServiceDeps) {
         return { order: existing, created: false }
       }
 
-      const order = await deps.orders.create(input)
-      return { order, created: true }
+      try {
+        const order = await deps.orders.create(input)
+        return { order, created: true }
+      } catch (error) {
+        // Stripe peut envoyer deux fois le même paiement au même instant : l'autre envoi vient de l'enregistrer
+        const saved = await deps.orders.getBySessionId(input.stripeSessionId)
+        if (saved) return { order: saved, created: false }
+        throw error
+      }
     },
 
     /** Enregistre la commande et ajoute son ticket payant ensemble : les deux, ou aucun. Rejouable sans doublon. */
