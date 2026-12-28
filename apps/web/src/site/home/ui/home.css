@@ -24,14 +24,20 @@
   border-bottom: 5px solid var(--page-ink);
 }
 
-/* Toute la rangée respire doucement, la base reste sur le trait */
-.home__cats img {
-  display: block;
+.home__cats-row {
+  position: relative;
   width: min(1180px, 96vw);
+  margin-inline: auto;
+}
+
+/* Toute la rangée respire doucement, la base reste sur le trait */
+.home__cats-banner {
+  position: relative;
+  display: block;
+  width: 100%;
   max-width: none;
   height: auto;
   aspect-ratio: 3072 / 616;
-  margin-inline: auto;
   object-fit: cover;
   object-position: top;
   transform-origin: bottom;
@@ -41,6 +47,44 @@
 @keyframes home-cats-breathe {
   0%, 100% { transform: scaleY(1); }
   50% { transform: scaleY(1.02); }
+}
+
+/*
+ * Le cœur de droite de la rangée s'envole et emporte un chaton caché derrière.
+ * Le style de base est la position d'arrivée : sans animation, il est déjà en place.
+ */
+.home__balloon {
+  --balloon-x: clamp(-64px, calc((900px - 100vw) * 0.2), 0px);
+  --balloon-y: -352px;
+  --balloon-scale: 1.35;
+  --balloon-start-scale: 1;
+
+  position: absolute;
+  top: 17.2%;
+  left: 83.79%;
+  width: 7.682%;
+  pointer-events: none;
+  translate: var(--balloon-x) var(--balloon-y);
+  scale: var(--balloon-scale);
+  transform-origin: 39% 63%;
+  animation: home-balloon-rise 5.5s cubic-bezier(0.45, 0.05, 0.3, 1) 0.9s backwards;
+}
+
+.home__balloon img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 45% 20%;
+  animation: home-balloon-float 5s ease-in-out infinite;
+}
+
+@keyframes home-balloon-rise {
+  from { translate: 0 0; scale: var(--balloon-start-scale); }
+}
+
+@keyframes home-balloon-float {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-9px) rotate(2.5deg); }
 }
 
 .home-question {
@@ -155,13 +199,25 @@
     width: 100%;
   }
 
+  /* La place libre au-dessus de la rangée est pour le ballon */
   .home__cats {
-    margin-top: 44px;
+    margin-top: 124px;
   }
 
-  .home__cats img {
+  .home__cats-row {
     width: 760px;
     margin-left: calc(50% - 380px);
+  }
+
+  /* Pas de place à côté du titre : il sort de derrière le chaton jaune */
+  .home__balloon {
+    --balloon-x: 0px;
+    --balloon-y: -126px;
+    --balloon-scale: 1.2;
+    --balloon-start-scale: 0.9;
+
+    top: 30.5%;
+    left: 30.6%;
   }
 
   .home-question .soft-wrap {
@@ -194,7 +250,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home__cats img,
+  .home__cats-banner,
+  .home__balloon,
+  .home__balloon img,
   .home-question__bubble > * {
     animation: none;
   }

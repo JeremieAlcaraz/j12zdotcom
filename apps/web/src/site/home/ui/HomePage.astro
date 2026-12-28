@@ -1,7 +1,8 @@
 ---
 import './home.css'
 import { Image } from 'astro:assets'
-import catsBanner from '@/assets/img_opt/cat-banner.webp'
+import catBalloon from '@/assets/img_opt/cat-balloon.webp'
+import catsBanner from '@/assets/img_opt/cat-banner-sans-coeur.webp'
 import { getLandingTestimonials } from '@features/shop/content/shopLanding'
 import HomeQuestion from './HomeQuestion.astro'
 
@@ -19,14 +20,20 @@ const testimonials = getLandingTestimonials()
       </div>
     </div>
     <div class="home__cats">
-      <Image
-        src={catsBanner}
-        alt="Huit chatons peints côte à côte"
-        widths={[1180, 2360]}
-        sizes="(max-width: 900px) 760px, min(1180px, 96vw)"
-        loading="eager"
-        fetchpriority="high"
-      />
+      <div class="home__cats-row">
+        <span class="home__balloon">
+          <Image src={catBalloon} alt="" loading="eager" />
+        </span>
+        <Image
+          class="home__cats-banner"
+          src={catsBanner}
+          alt="Huit chatons peints côte à côte"
+          widths={[1180, 2360]}
+          sizes="(max-width: 900px) 760px, min(1180px, 96vw)"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
     </div>
   </div>
 
