@@ -1,7 +1,10 @@
 import { authLocalization, type AuthLocalization } from '@daveyplate/better-auth-ui'
 
+import { authErrorMessages } from './auth-ui.errors'
+
 export const authViewLocalization: AuthLocalization = {
   ...authLocalization,
+  ...authErrorMessages,
 
   SIGN_IN: "Connexion 💗",
   SIGN_IN_DESCRIPTION: "Entre ton email, on s'occupe du reste avec douceur ✨",
