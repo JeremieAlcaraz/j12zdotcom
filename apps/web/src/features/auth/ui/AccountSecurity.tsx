@@ -40,8 +40,9 @@ export default function AccountSecurity() {
         >
           <SessionsCard classNames={classNames} localization={localization} />
         </AccountRow>
-        <AccountRow title="Supprimer mon compte" description="Ton compte et son contenu partent pour toujours" action="Continuer">
-          <p>Tes tickets, tes Love Coins et ta page publique seront effacés. Je te demande une dernière confirmation juste après.</p>
+        <AccountRow title="Supprimer mon compte" description="Je t’envoie un mail pour confirmer" action="Continuer">
+          <p>J’efface pour toujours ton compte, tes connexions (mot de passe et Google), ta page publique, tes tickets et tes Love Coins.</p>
+          <p>Tes commandes sont conservées pour la comptabilité. Tes commentaires, tes avis et tes inscriptions aux ateliers restent aussi.</p>
           <DeleteAccountCard {...shared} />
         </AccountRow>
       </div>

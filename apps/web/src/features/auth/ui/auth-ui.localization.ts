@@ -137,6 +137,7 @@ export const accountSecurityLocalization: AuthLocalization = {
   SIGN_OUT: 'Me déconnecter',
   UNKNOWN: 'Appareil inconnu',
   DELETE_ACCOUNT: 'Supprimer mon compte',
-  DELETE_ACCOUNT_INSTRUCTIONS: 'Tes tickets, tes Love Coins et ta page publique seront effacés pour toujours.',
+  DELETE_ACCOUNT_INSTRUCTIONS: 'Je t’envoie un mail pour confirmer. Rien n’est effacé avant.',
+  DELETE_ACCOUNT_VERIFY: 'Regarde tes mails : le lien pour confirmer marche pendant 1 heure.',
   SESSION_NOT_FRESH: 'Pour te protéger, reconnecte-toi avant de supprimer ton compte.',
 }

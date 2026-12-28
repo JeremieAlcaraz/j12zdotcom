@@ -78,7 +78,7 @@ export default function AuthProviderBridge({
       localization={localization}
       toast={showAuthToast}
       avatar={true}
-      deleteUser={true}
+      deleteUser={{ verification: true }}
       persistClient={true}
       social={social}
       credentials={{ forgotPassword: true }}
