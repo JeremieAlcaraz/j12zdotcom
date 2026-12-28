@@ -10,7 +10,7 @@ const LEAD = ["Tu as demandé à supprimer ton compte.", "Rien n’est effacé t
 const BUTTON = "Continuer la suppression"
 const BLOCKS = [
   { title: "Ce qui sera effacé", text: "Ton compte, tes connexions (mot de passe et Google), ta page publique, tes tickets, tes Love Coins et tes avis. Tes ateliers à venir sont annulés.", color: "#f8e9ee" },
-  { title: "Ce qui est conservé", text: "Tes commandes pour la comptabilité, tes ateliers passés, et tes commentaires sans ton nom.", color: "#c9e1e9" },
+  { title: "Ce qui est conservé", text: "Tes commandes et tes factures pour la comptabilité, tes ateliers passés, et tes commentaires sans ton nom.", color: "#c9e1e9" },
 ]
 const LINK_NOTE = "Le lien marche pendant 1 heure, sur un appareil où tu es connecté·e."
 const NOT_YOU = "Ce n’est pas toi ? Ignore ce mail, ton compte ne bouge pas."

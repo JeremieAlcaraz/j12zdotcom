@@ -27,6 +27,8 @@ async function waitFor(name: string, url: string, logPath: string, seconds: numb
 function startFakeStripe() {
   const sessions: Record<string, string>[] = []
   const unexpected: string[] = []
+  /** Paiements connus de Stripe, relus par « Mes commandes » et par la facture. */
+  const charges: Record<string, { amount_refunded: number; refunded: boolean }> = {}
   const server = Bun.serve({
     port: 0,
     hostname: '127.0.0.1',
@@ -36,17 +38,23 @@ function startFakeStripe() {
       if (pathname.startsWith('/payer/')) {
         return new Response('<!doctype html><title>Faux Stripe</title><h1>Page de paiement locale</h1>', { headers: { 'content-type': 'text/html' } })
       }
-      const isAllowed = request.method === 'POST' && pathname === '/v1/checkout/sessions' && request.headers.get('authorization') === `Bearer ${LOCAL_STRIPE_KEY}`
+      const hasLocalKey = request.headers.get('authorization') === `Bearer ${LOCAL_STRIPE_KEY}`
+      const charge = charges[pathname.match(/^\/v1\/payment_intents\/(\w+)$/)?.[1] ?? '']
+      if (hasLocalKey && request.method === 'GET' && charge) {
+        return Response.json({ object: 'payment_intent', latest_charge: { object: 'charge', created: Math.floor(Date.now() / 1000), payment_method_details: { type: 'card' }, ...charge } })
+      }
+      const isAllowed = hasLocalKey && request.method === 'POST' && pathname === '/v1/checkout/sessions'
       if (!isAllowed) {
         unexpected.push(`${request.method} ${pathname}`)
         return Response.json({ error: { type: 'invalid_request_error', message: 'Refusé par le faux Stripe' } }, { status: 400 })
       }
-      const id = `cs_test_parcours_${sessions.length + 1}`
+      // « live » comme un vrai paiement : une facture n'est créée que pour lui. Le numéro n'existe que sur ce faux Stripe.
+      const id = `cs_live_parcours_${sessions.length + 1}`
       sessions.push({ id, ...Object.fromEntries(new URLSearchParams(await request.text())) })
       return Response.json({ id, object: 'checkout.session', url: new URL(`/payer/${id}`, request.url).href })
     },
   })
-  return { port: server.port!, sessions, unexpected, stop: () => server.stop(true) }
+  return { port: server.port!, sessions, charges, unexpected, stop: () => server.stop(true) }
 }
 
 /** Base, core et site jetables sur 127.0.0.1, avec faux Stripe et boîte mail en mémoire. */
@@ -114,6 +122,8 @@ export async function startStack() {
       EMAIL_PROVIDER: 'maildev', EMAIL_TRANSPORT: 'smtp', EMAIL_FROM: 'parcours@example.com', SMTP_HOST: '127.0.0.1', SMTP_PORT: String(mailbox.port),
       STRIPE_SECRET_KEY_TEST: LOCAL_STRIPE_KEY, STRIPE_WEBHOOK_SECRET_TEST: LOCAL_WEBHOOK_SECRET, PARCOURS_STRIPE_PORT: String(stripe.port),
       NTFY_ENABLED: 'false', TELEGRAM_MIRROR_ENABLED: 'false', CALENDAR_ENABLED: 'false', COMMENT_CAPTCHA_ENABLED: 'false',
+      // Vendeur inventé : seule la clé de contrôle du SIRET est juste.
+      INVOICES_ENABLED: 'true', INVOICE_SELLER_NAME: 'Vendeur Fictif EI', INVOICE_SELLER_ADDRESS: '1 rue Inventée|00000 Nulle-Part', INVOICE_SELLER_SIRET: '12345678900007',
       EVENT_REMINDERS_CRON_ENABLED: 'false', EVENT_ATTENDANCE_CREDIT_CRON_ENABLED: 'false',
     }
     assertIsolated(env, databasePort)
@@ -133,7 +143,7 @@ export async function startStack() {
     const web = start('site', ['node', '--import', join(import.meta.dir, 'stripe-local.mjs'), 'node_modules/astro/astro.js', 'dev', '--port', String(webPort)], 'apps/web')
     const schemas = start('schemas', [process.execPath, '--no-env-file', 'src/surreal/init.ts'], 'packages/db')
     if (await schemas.child.exited !== 0) throw new Error(`Schémas refusés :\n${readFileSync(schemas.logPath, 'utf8').slice(-2000)}`)
-    const core = start('core', [process.execPath, '--no-env-file', 'src/index.ts'], 'apps/core')
+    const core = start('core', [process.execPath, '--no-env-file', '--preload', join(import.meta.dir, 'stripe-local-core.ts'), 'src/index.ts'], 'apps/core')
     await Promise.all([
       waitFor('Core', `http://127.0.0.1:${corePort}/api/health`, core.logPath, 20),
       waitFor('Le site', `http://127.0.0.1:${webPort}/auth/signin`, web.logPath, 90),
@@ -143,6 +153,8 @@ export async function startStack() {
     const { closeClient, createClient } = await import('@jeremie/db')
     const db = await createClient()
     cleanups.push(() => void closeClient())
+    // Comme en ligne, la table des factures vient seulement de sa migration.
+    await (await import('../../../../packages/db/migrations/2026-12-28-invoices')).default.up(db)
     const [users] = await db.query<[unknown[]]>('SELECT VALUE id FROM user')
     if (users.length) throw new Error('Parcours refusé : la base contient déjà des comptes')
 

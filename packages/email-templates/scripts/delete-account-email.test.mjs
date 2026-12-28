@@ -8,7 +8,7 @@ test('le mail de suppression dit ce qui part, ce qui reste et combien de temps m
   const mail = await new TransactionalEmailTemplateRenderer().render({ to: 'membre@example.test', template: 'delete_account', data })
   expect(mail.subject).toBe('Confirme la suppression de ton compte')
   for (const body of [mail.html, mail.text]) {
-    for (const text of [data.confirmUrl, 'page publique', 'Love Coins', 'tes avis', 'ateliers à venir sont annulés', 'commentaires sans ton nom', 'Tes commandes pour la comptabilité', '1 heure', 'https://site.example/contact']) {
+    for (const text of [data.confirmUrl, 'page publique', 'Love Coins', 'tes avis', 'ateliers à venir sont annulés', 'commentaires sans ton nom', 'Tes commandes et tes factures pour la comptabilité', '1 heure', 'https://site.example/contact']) {
       expect(body).toContain(text)
     }
     expect(body).not.toMatch(/\b(vous|votre)\b/i)

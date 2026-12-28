@@ -30,3 +30,33 @@ export async function getMyReceiptUrl(ref: string): Promise<string | null> {
     throw error
   }
 }
+
+export type InvoiceCustomer = { name: string; address: string; postalCode: string; city: string }
+export type InvoiceProblem = 'refunded' | 'invalid_customer' | 'no_invoice' | 'unavailable'
+export type InvoiceResult =
+  | { status: 'ready'; pdf: Blob; fileName: string }
+  /** Pas encore créée. `isExample` : seul un exemple sans valeur est possible pour l'instant. */
+  | { status: 'to_create'; isExample: boolean }
+  | { status: 'problem'; problem: InvoiceProblem }
+
+/** Sans client : la facture déjà créée. Avec client : la crée si besoin, sinon rend la même. */
+export async function getMyInvoice(ref: string, customer?: InvoiceCustomer): Promise<InvoiceResult> {
+  const response = await fetch(`/api/me/orders/${ref}/invoice`, {
+    credentials: 'include',
+    ...(customer && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(customer) }),
+  }).catch(() => null)
+  if (response?.ok && response.headers.get('content-type') === 'application/pdf') {
+    const fileName = response.headers.get('content-disposition')?.match(/filename="([^"]+)"/)?.[1] ?? 'Facture.pdf'
+    return { status: 'ready', pdf: await response.blob(), fileName }
+  }
+  const payload = (await response?.json().catch(() => null)) as { code?: string; example?: boolean } | null | undefined
+  switch (payload?.code) {
+    case 'to_create': return { status: 'to_create', isExample: payload.example !== false }
+    case 'refunded':
+    case 'invalid_customer': return { status: 'problem', problem: payload.code }
+    case 'not_paid':
+    case 'unknown_item':
+    case 'unknown_payment': return { status: 'problem', problem: 'no_invoice' }
+    default: return { status: 'problem', problem: 'unavailable' }
+  }
+}

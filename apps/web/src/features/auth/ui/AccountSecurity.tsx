@@ -42,7 +42,7 @@ export default function AccountSecurity() {
         </AccountRow>
         <AccountRow title="Supprimer mon compte" description="Je t’envoie un mail pour confirmer" action="Continuer">
           <p>J’efface pour toujours ton compte, tes connexions (mot de passe et Google), ta page publique, tes tickets, tes Love Coins et tes avis. J’annule aussi tes ateliers à venir.</p>
-          <p>Je garde tes commandes pour la comptabilité, tes ateliers passés, et tes commentaires sans ton nom.</p>
+          <p>Je garde tes commandes et tes factures pour la comptabilité, tes ateliers passés, et tes commentaires sans ton nom.</p>
           <DeleteAccountCard {...shared} />
         </AccountRow>
       </div>

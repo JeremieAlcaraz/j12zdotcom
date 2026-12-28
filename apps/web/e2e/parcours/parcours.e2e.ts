@@ -102,6 +102,7 @@ describe('parcours du site', () => {
     expect(paid.success_url).toStartWith(`${stack.siteUrl}/shop/success?`)
 
     // Stripe confirme : même paiement annoncé trois fois, dont une sous un autre numéro d'événement.
+    stack.stripe.charges.pi_parcours = { amount_refunded: 0, refunded: false }
     const confirm = async (eventId: string, secret = LOCAL_WEBHOOK_SECRET) => {
       const metadata = Object.fromEntries(Object.entries(paid).flatMap(([key, value]) => {
         const name = key.match(/^metadata\[(.+)\]$/)?.[1]
@@ -127,6 +128,42 @@ describe('parcours du site', () => {
     await waitForText(page, 'Coaching Notion, 1 session')
     await waitForText(page, '100 €')
     expect(await page.$$eval('details.order', (rows: Element[]) => rows.length)).toBe(1)
+
+    // Facture : les informations une seule fois, puis toujours le même PDF.
+    await page.evaluate(() => {
+      const saved: string[] = []
+      Object.assign(window, { saved })
+      HTMLAnchorElement.prototype.click = function () { saved.push(this.download) }
+    })
+    const saved = (count: number) => page.waitForFunction((expected: number) => (window as any).saved.length === expected && (window as any).saved, { timeout: 15_000 }, count).then((handle: any) => handle.jsonValue())
+    await page.click('details.order > summary')
+    await clickText(page, 'Ma facture')
+    await waitForText(page, 'Ta facture est presque prête')
+    for (const [name, value] of Object.entries({ name: 'Lou Acheteur', address: '12 rue des Exemples', postalCode: '75000', city: 'Paris' })) {
+      await page.type(`dialog[open] input[name="${name}"]`, value)
+    }
+    await clickText(page, 'Enregistrer en PDF', 'dialog[open]')
+    const file = `Facture-WEB-${new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()}-0001.pdf`
+    expect(await saved(1)).toEqual([file])
+    await clickText(page, 'Ma facture')
+    expect(await saved(2)).toEqual([file, file])
+
+    const invoicePath = `/api/me/orders/${(await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data[0].ref))}/invoice`
+    const cookieOf = async (address: string) => (await signIn(address)).headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
+    const cookie = await cookieOf(email)
+    // Deux nouvelles demandes en même temps, avec un autre nom : rien ne change.
+    const again = await Promise.all([1, 2].map(() => api(invoicePath, { name: 'Autre', address: 'x', postalCode: 'x', city: 'x' }, { cookie })))
+    const [first, second] = await Promise.all(again.map(response => response.arrayBuffer()))
+    expect(Buffer.from(first!).subarray(0, 5).toString()).toBe('%PDF-')
+    expect(Buffer.from(first!).equals(Buffer.from(second!))).toBe(true)
+    const [invoices] = await stack.db.query<[any[]]>('SELECT stripe_session_id, data FROM invoice WHERE stripe_session_id = $id', { id: paid.id })
+    expect(invoices).toHaveLength(1)
+    expect(invoices[0]).toMatchObject({ stripe_session_id: paid.id, data: { totalCents: 10000, customer: { name: 'Lou Acheteur', email }, lines: [{ label: 'Coaching Notion, 1 session' }] } })
+
+    const other = await createAccount('Max Curieux')
+    const otherCookie = await cookieOf(other.email)
+    expect((await api(invoicePath, undefined, { cookie: otherCookie })).status).toBe(404)
+    expect((await api(invoicePath)).status).toBe(401)
     })
   }, 90_000)
 
@@ -138,7 +175,8 @@ describe('parcours du site', () => {
        CREATE content:passe SET kind = 'event', slug = 'passe', title = 'x', url = '/x', event_start_at = time::now() - 1d, event_end_at = time::now() - 1h;
        CREATE comment:alice SET target_type = 'blog', target_ref = 'blog/parcours', author_id = $alice, content = 'Merci ! Alice Martin', status = 'approved';
        CREATE comment:bob SET target_type = 'blog', target_ref = 'blog/parcours', parent_id = 'comment:alice', author_id = $bob, content = 'Avec plaisir', status = 'approved';
-       CREATE order SET stripe_session_id = 'cs_alice', customer_email = $email, buyer_user_id = $alice, amount_cents = 2500, currency = 'eur', payment_status = 'paid';
+       CREATE order SET stripe_session_id = 'cs_live_alice', customer_email = $email, buyer_user_id = $alice, amount_cents = 2500, currency = 'eur', payment_status = 'paid';
+       CREATE invoice SET number = 'WEB-2000-0001', stripe_session_id = 'cs_live_alice', data = {};
        FOR $user IN [$alice, $bob] {
          CREATE coin_wallet SET user_id = $user, balance = 10;
          CREATE testimonial SET userId = $user, quote = 'x', author = 'x', rating = 5, photo = '/x.png';
@@ -162,6 +200,7 @@ describe('parcours du site', () => {
            futur: count(SELECT id FROM event_registration WHERE user_id = $uid AND event_slug = 'futur' AND status = 'confirmed'),
            passe: count(SELECT id FROM event_registration WHERE user_id = $uid AND event_slug = 'passe' AND status = 'confirmed'),
            order: count(SELECT id FROM order WHERE buyer_user_id = $uid),
+           invoice: count(SELECT id FROM invoice WHERE stripe_session_id IN (SELECT VALUE stripe_session_id FROM order WHERE buyer_user_id = $uid)),
            log: count(SELECT id FROM user_event_log WHERE user_id = $uid),
          }`, { uid, bare },
       )
@@ -209,7 +248,7 @@ describe('parcours du site', () => {
       expect(await traces(alice.uid)).toEqual(before)
       await confirm(link)
       await waitForText(page, 'Ton compte est supprimé')
-      expect(await traces(alice.uid)).toEqual({ user: 0, account: 0, session: 0, wallets: 0, testimonial: 0, comment: 0, futur: 0, passe: 1, order: 1, log: 1 })
+      expect(await traces(alice.uid)).toEqual({ user: 0, account: 0, session: 0, wallets: 0, testimonial: 0, comment: 0, futur: 0, passe: 1, order: 1, invoice: 1, log: 1 })
       expect(await traces(bob.uid)).toEqual(bobBefore)
 
       const { data: comments } = await (await api('/api/comments?targetType=blog&targetRef=blog/parcours')).json() as { data: any[] }
