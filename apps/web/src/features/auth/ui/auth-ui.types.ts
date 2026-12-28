@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { AuthViewClassNames } from '@daveyplate/better-auth-ui'
+import type { AuthLocalization, AuthViewClassNames } from '@daveyplate/better-auth-ui'
 import type { SocialProvider } from 'better-auth/social-providers'
 
 export interface AuthUiSharedProps {
@@ -13,10 +13,6 @@ export interface AuthEntryViewProps extends AuthUiSharedProps {
   redirectTo?: string
   /** Page entière : le titre de la carte devient le h1 de la page. */
   pageHeading?: boolean
-}
-
-export interface AuthSettingsViewProps extends AuthUiSharedProps {
-  className?: string
 }
 
 export interface AuthUserMenuProps extends AuthUiSharedProps {
@@ -33,4 +29,6 @@ export interface AuthProviderBridgeProps {
   redirectTo?: string
   socialProviders?: SocialProvider[]
   navigate?: (href: string) => void
+  /** Textes de better-auth-ui que certaines cartes ne lisent que dans le contexte. */
+  localization?: AuthLocalization
 }

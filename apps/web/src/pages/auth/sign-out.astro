@@ -1,21 +1,28 @@
 ---
 import BaseLayout from "@/layouts/Base.astro";
 import { SignOutView } from "@features/auth";
+import AuthScene from "@features/auth/ui/AuthScene.astro";
 import { siteConfig } from "@site/config/siteConfig";
 
 export const prerender = false;
 
-const redirectTo = Astro.url.searchParams.get("redirect") ?? "/";
+const redirectTo = Astro.url.searchParams.get("redirect") ?? undefined;
 ---
 
 <BaseLayout
   title="Déconnexion"
   meta_title={`Déconnexion | ${siteConfig.site.title}`}
-  description="Deconnexion en cours."
+  description="Déconnexion de ton compte."
   image={siteConfig.metadata.image}
   noindex={true}
 >
-  <section class="mx-auto max-w-xl py-12">
+  <AuthScene
+    slot="hero"
+    tone="lilac"
+    title="À peluche !"
+    lead="Tu peux fermer cette page, tout est bien rangé."
+    image={{ src: "/covers/shop/soft-offers/perso-salut.svg", alt: "Jérémie te dit au revoir" }}
+  >
     <SignOutView client:load redirectTo={redirectTo} />
-  </section>
+  </AuthScene>
 </BaseLayout>

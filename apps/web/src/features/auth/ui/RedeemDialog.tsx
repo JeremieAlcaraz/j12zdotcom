@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { ArrowRight, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useRedeemCoins, type WalletDto } from '@features/gamification'
+import './dialogs.css'
 
 interface RedeemDialogProps {
   coinsPerTicket: number
@@ -8,71 +10,64 @@ interface RedeemDialogProps {
   onClose: () => void
 }
 
-/** Confirme l'échange de Love Coins contre un ticket événement. */
+/** Propose d'échanger des Love Coins contre un Ticket Violet. */
 export default function RedeemDialog({ coinsPerTicket, onRedeem, onClose }: RedeemDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const { redeem, isRedeeming } = useRedeemCoins({
     onSuccess: nextWallet => {
-      toast.success(`✨ 1 ticket gagné ! Tu as échangé ${nextWallet.coinsPerTicket} Love Coins.`)
+      toast.success('Ton Ticket Violet est arrivé.')
       onRedeem(nextWallet)
     },
-    onError: message => {
-      toast.error(message || "Échec de l'échange")
+    onError: () => {
+      toast.error('L’échange n’a pas marché. Tes Love Coins sont toujours là.')
     },
   })
 
   useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-
-    document.addEventListener('keydown', handleEscape)
-    return () => document.removeEventListener('keydown', handleEscape)
-  }, [onClose])
+    const dialog = dialogRef.current
+    dialog?.showModal()
+    return () => dialog?.close()
+  }, [])
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center">
-      <button
-        type="button"
-        className="absolute inset-0 bg-black/35 backdrop-blur-[1px]"
-        aria-label="Fermer"
-        tabIndex={-1}
-        onClick={onClose}
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="redeem-dialog-title"
-        className="relative w-[min(92vw,420px)] rounded-2xl border border-base-300/70 bg-base-100 p-5 shadow-2xl"
-      >
-        <h3 id="redeem-dialog-title" className="text-base font-bold text-base-content">
-          Confirmer l'échange ?
-        </h3>
-        <p className="mt-2 text-sm text-base-content/70">
-          Tu vas échanger <strong>{coinsPerTicket} Love Coins</strong> contre <strong>1 ticket événement</strong>.
-        </p>
-        <div className="mt-5 flex justify-end gap-2">
-          <button
-            type="button"
-            autoFocus
-            className="rounded-xl border border-base-300 px-4 py-2 text-sm font-semibold text-base-content/70 hover:bg-base-200"
-            onClick={onClose}
-            disabled={isRedeeming}
-          >
-            Non
-          </button>
-          <button
-            type="button"
-            className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-content hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-            onClick={async () => {
-              await redeem()
-              onClose()
-            }}
-            disabled={isRedeeming}
-          >
-            {isRedeeming ? 'Échange...' : 'Oui'}
-          </button>
-        </div>
+    <dialog
+      ref={dialogRef}
+      className="soft-dialog"
+      aria-labelledby="redeem-dialog-title"
+      onCancel={event => {
+        event.preventDefault()
+        if (!isRedeeming) onClose()
+      }}
+      onClick={event => {
+        if (event.target === event.currentTarget && !isRedeeming) onClose()
+      }}
+    >
+      <button type="button" className="soft-dialog__close" aria-label="Fermer" disabled={isRedeeming} onClick={onClose}>
+        <X aria-hidden="true" />
+      </button>
+      <div className="redeem-swap">
+        <img src="/love-coin.svg" alt={`${coinsPerTicket} Love Coins`} />
+        <ArrowRight aria-hidden="true" />
+        <img src="/ticket-paid.svg" alt="Un Ticket Violet" />
       </div>
-    </div>
+      <h2 id="redeem-dialog-title">Tu as gagné un Ticket Violet</h2>
+      <p className="soft-dialog__text">Échange {coinsPerTicket} Love Coins contre un ticket. Il reste valable tant que tu le gardes.</p>
+      <div className="soft-dialog__actions">
+        <button
+          type="button"
+          className="soft-button"
+          disabled={isRedeeming}
+          onClick={async () => {
+            await redeem()
+            onClose()
+          }}
+        >
+          {isRedeeming ? 'J’échange…' : 'Échanger mes Love Coins'}
+        </button>
+        <button type="button" autoFocus className="soft-button soft-button--outline" disabled={isRedeeming} onClick={onClose}>
+          Les garder pour plus tard
+        </button>
+      </div>
+    </dialog>
   )
 }

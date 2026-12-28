@@ -1,0 +1,123 @@
+/* Dans les fenêtres du compte : échange de Love Coins et Bienvenue. Complète .soft-dialog (soft-page.css). */
+.redeem-swap {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 8px 44px 24px 0;
+}
+
+.redeem-swap img:first-child {
+  width: 104px;
+}
+
+.redeem-swap img:last-child {
+  flex: 0 1 210px;
+  min-width: 0;
+  transform: rotate(-5deg);
+}
+
+.redeem-swap svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.welcome-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--page-rose);
+  pointer-events: none;
+}
+
+.welcome-hearts svg {
+  position: absolute;
+}
+
+.welcome-body {
+  position: relative;
+}
+
+.welcome-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 44px;
+  margin-bottom: 20px;
+}
+
+.welcome-dots i {
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid var(--page-ink);
+  border-radius: 99px;
+  transition: width 0.5s;
+}
+
+.welcome-dots .is-current {
+  width: 36px;
+  background: var(--page-action);
+}
+
+.welcome-body .account-avatar {
+  width: 120px;
+  margin-bottom: 24px;
+}
+
+.welcome-body .account-camera {
+  border-color: var(--page-paper);
+}
+
+.welcome-body label {
+  display: block;
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.welcome-body .soft-field {
+  margin-top: 8px;
+}
+
+.welcome-ticket {
+  width: 260px;
+  max-width: 100%;
+  margin: 12px 0 32px;
+  transform: rotate(-5deg);
+}
+
+.welcome-event {
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--page-sun);
+}
+
+.welcome-event img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.welcome-event div {
+  padding: 20px 24px;
+}
+
+.welcome-event h3 {
+  font: 900 24px/1.1 var(--font-family-display);
+}
+
+.welcome-event p {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-hearts svg {
+    animation: welcome-float ease-in-out infinite;
+  }
+}
+
+@keyframes welcome-float {
+  50% { translate: 0 -20px; scale: 1.05; }
+}

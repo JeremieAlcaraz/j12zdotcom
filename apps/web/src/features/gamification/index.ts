@@ -2,7 +2,6 @@ export { fetchGamificationRules, fetchWallet, redeemCoinsForTicket } from './api
 export { useGamificationRules, type UseGamificationRulesResult } from './hooks/useGamificationRules'
 export { useWallet, type UseWalletResult } from './hooks/useWallet'
 export { useRedeemCoins, notifyWalletUpdated, WALLET_UPDATED_EVENT, type RedeemCoinsStatus, type UseRedeemCoinsResult } from './hooks/useRedeemCoins'
-export { WalletSummary, type WalletSummaryProps } from './ui/WalletSummary'
 export { RedeemCoinsButton, type RedeemCoinsButtonProps } from './ui/RedeemCoinsButton'
 export { LoveCoinsRulesSummary } from './ui/LoveCoinsRulesSummary'
 export type { WalletDto, WalletLoadStatus, GamificationRulesDto, GamificationRewardRuleDto, ApiResult, ApiSuccess, ApiFailure } from './model/types'

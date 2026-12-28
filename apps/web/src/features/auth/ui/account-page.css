@@ -1,0 +1,438 @@
+/* Pages du compte : Mon compte, Mes commandes, Mon profil public. Complète soft-page.css, mêmes tokens. */
+.account-hero > .soft-wrap {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 48px;
+  align-items: end;
+  padding-top: 40px;
+}
+
+.account-hero__text {
+  padding-bottom: 56px;
+}
+
+.account-hero .soft-wrap > img {
+  width: 380px;
+  height: auto;
+}
+
+.account-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.account-tabs :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--page-ink);
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.account-tabs :is(a, button):not([aria-current='page'], [aria-pressed='true']):hover {
+  background: var(--page-paper);
+}
+
+.account-tabs :is([aria-current='page'], [aria-pressed='true']) {
+  background: var(--page-action);
+  color: var(--page-on-action);
+}
+
+.account-section {
+  margin-top: 72px;
+}
+
+/* Photo */
+.account-who {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.account-who h1 {
+  overflow-wrap: anywhere;
+}
+
+.account-avatar {
+  position: relative;
+  flex: none;
+  width: 124px;
+}
+
+.account-disc {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 5px solid var(--page-ink);
+  border-radius: 50%;
+  background: var(--page-paper);
+}
+
+.account-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-camera {
+  position: absolute;
+  right: -8px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--page-lilac);
+  border-radius: 50%;
+  background: var(--page-action);
+  color: var(--page-on-action);
+  cursor: pointer;
+}
+
+.account-camera svg {
+  width: 22px;
+  height: 22px;
+}
+
+.account-photo-remove {
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.account-error {
+  margin-top: 12px;
+  color: var(--page-error);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Tickets */
+.account-tickets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.account-ticket {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px;
+  border-radius: var(--radius);
+}
+
+.account-ticket__count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 92px;
+}
+
+.account-ticket__count img {
+  width: auto;
+  height: 88px;
+  transform: rotate(-5deg);
+}
+
+.account-ticket__count b {
+  font: 900 72px/1 var(--font-family-display);
+}
+
+.account-ticket h3 {
+  margin-top: 18px;
+}
+
+.account-ticket p {
+  margin: 8px 0 20px;
+  font-size: 16px;
+}
+
+.account-ticket > :last-child:not(p) {
+  margin-top: auto;
+}
+
+.account-progress {
+  overflow: hidden;
+  width: 100%;
+  height: 18px;
+  border: 2.5px solid var(--page-ink);
+  border-radius: 99px;
+  background: var(--page-paper);
+}
+
+.account-progress i {
+  display: block;
+  height: 100%;
+  background: var(--page-draw-heart);
+}
+
+/* Lignes qui s'ouvrent */
+.account-rows {
+  margin-top: 32px;
+  border-top: 1.5px solid var(--page-line);
+}
+
+.account-row {
+  border-bottom: 1.5px solid var(--page-line);
+}
+
+.account-row > summary {
+  display: grid;
+  grid-template-columns: 260px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.account-row > summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-row > summary b {
+  font-weight: 800;
+}
+
+.account-row__description {
+  color: var(--page-ink-soft);
+}
+
+details[open] > summary .account-toggle > :first-child,
+details:not([open]) > summary .account-toggle > :last-child {
+  display: none;
+}
+
+.account-row__content {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  max-width: 760px;
+  padding: 0 0 32px 284px;
+}
+
+.account-row__content > :is(form, div, ul) {
+  width: 100%;
+}
+
+.account-gains li,
+.account-cell {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--page-line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--page-ink);
+  font-size: 16px;
+}
+
+.account-gains b {
+  font-weight: 800;
+}
+
+.account-gains small {
+  display: block;
+  color: var(--page-ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.account-gains li > span:last-child {
+  font: 900 24px/1.4 var(--font-family-display);
+}
+
+/* Cartes de better-auth-ui */
+.account-card {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+}
+
+.account-card__footer {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 16px 24px;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.account-card__footer > button {
+  order: -1;
+  margin: 0;
+}
+
+.account-card__footer:empty {
+  display: none;
+}
+
+/* Afficher le mot de passe */
+.account-card .soft-field + button {
+  width: 56px;
+  height: 100%;
+  color: var(--page-ink-soft);
+}
+
+form .account-card__footer {
+  margin-top: 24px;
+}
+
+.account-cell :is(div, span) {
+  font-size: 16px;
+}
+
+.account-cell :is(div, span) + span,
+.account-cell div > div + span {
+  color: var(--page-ink-soft);
+  font-size: 14px;
+}
+
+/* Une fois Google relié, la carte propose encore de le relier : une seule ligne suffit */
+.account-providers .account-cell ~ .account-cell {
+  display: none;
+}
+
+.soft-button.account-danger {
+  border-color: var(--page-error);
+  background: transparent;
+  color: var(--page-error);
+}
+
+/* Bande « Ta page publique » et liste vide */
+.account-band {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 40px;
+  align-items: center;
+  padding: 40px 48px;
+  border-radius: var(--radius);
+}
+
+.account-band--large {
+  grid-template-columns: 220px 1fr auto;
+}
+
+.account-band p {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.account-band .soft-actions {
+  margin-top: 0;
+}
+
+.account-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border: 2px solid var(--page-ink);
+  border-radius: 99px;
+  background: var(--page-sun);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.account-tag[data-ok] {
+  background: var(--page-success);
+  color: var(--page-draw-ink);
+}
+
+@media (max-width: 900px) {
+  .account-hero > .soft-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 36px;
+  }
+
+  .account-hero__text {
+    padding-bottom: 0;
+  }
+
+  .account-hero .soft-wrap > img {
+    justify-self: center;
+    width: 230px;
+  }
+
+  .account-tabs {
+    gap: 8px;
+    margin-top: 26px;
+  }
+
+  .account-tabs :is(a, button) {
+    padding: 0 15px;
+  }
+
+  .account-section {
+    margin-top: 56px;
+  }
+
+  .account-who {
+    gap: 18px;
+  }
+
+  .account-avatar {
+    width: 92px;
+  }
+
+  .account-tickets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .account-ticket {
+    padding: 26px 24px;
+  }
+
+  .account-row > summary {
+    grid-template-columns: 1fr auto;
+    gap: 2px 16px;
+  }
+
+  .account-row__description {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    font-size: 16px;
+  }
+
+  .account-row__content {
+    padding: 0 0 28px;
+  }
+
+  .account-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 32px 24px;
+  }
+
+  .account-band > :is(.account-disc, img) {
+    width: 110px;
+  }
+
+  .account-band > .soft-button {
+    justify-self: start;
+  }
+}

@@ -50,32 +50,22 @@ export const authPageClassNames: AuthViewClassNames = {
   },
 }
 
-export const authSettingsCardClassNames: SettingsCardClassNames = {
-  base: 'rounded-2xl border border-base-300/70 bg-base-100 shadow-sm',
-  header: 'grid gap-1 px-5 pt-5',
-  title: 'text-base font-semibold text-base-content',
-  description: 'text-sm text-base-content/75',
-  instructions: 'px-5 text-xs text-base-content/75',
-  content: 'grid gap-3 px-5 pb-4',
-  footer: 'flex flex-wrap items-center gap-2 px-5 pb-5',
-  label: 'text-sm font-medium text-base-content/80',
-  input:
-    'input input-bordered h-11 w-full rounded-xl border-base-300/80 bg-base-100/95 text-base-content placeholder:text-base-content/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_1px_rgba(255,255,255,0.08)] transition-all duration-200 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_0_1px_rgba(255,255,255,0.14)] focus:border-primary/70 focus:shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_0_0_1px_rgba(255,255,255,0.24),0_0_0_4px_rgba(255,255,255,0.12)] focus:outline-none focus-visible:border-primary/65 focus-visible:ring-[2px] focus-visible:ring-primary/20',
-  icon: 'text-base-content/60',
-  checkbox: 'checkbox checkbox-primary',
-  cell: 'rounded-xl border border-base-300/70 bg-base-100 p-3',
-  button:
-    'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-[0_10px_24px_-14px_rgba(0,0,0,0.5)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
-  primaryButton:
-    'btn h-10 rounded-xl border-0 bg-primary text-primary-content shadow-[0_10px_24px_-14px_rgba(0,0,0,0.5)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-primary/90',
-  secondaryButton: 'btn h-10 rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
-  outlineButton: 'btn h-10 rounded-xl border border-base-300 bg-base-100 text-base-content hover:bg-base-200',
-  destructiveButton: 'btn h-10 rounded-xl border-0 bg-error text-error-content hover:bg-error/90',
-  error: 'text-xs font-medium text-error',
-  skeleton: 'animate-pulse rounded-xl bg-base-300/70',
+/** Lignes « Connexion et sécurité » : le titre est dans la ligne, voir ui/account-page.css. */
+export const accountSecurityClassNames: SettingsCardClassNames = {
+  base: 'account-card',
+  header: 'hidden',
+  title: 'soft-dialog__title',
+  description: 'soft-dialog__text',
+  instructions: 'account-card__hint',
+  content: 'grid gap-5 p-0',
+  footer: 'account-card__footer',
+  label: 'auth-form__label',
+  input: 'soft-field',
+  error: 'auth-form__error',
+  cell: 'account-cell',
+  button: 'soft-button soft-button--small',
+  outlineButton: 'soft-button--outline',
+  secondaryButton: 'soft-button--outline',
+  destructiveButton: 'account-danger',
+  dialog: { content: 'soft-dialog', footer: 'soft-dialog__actions' },
 }
-
-export const authSettingsCardsClassNames = {
-  cards: 'grid gap-4',
-  card: authSettingsCardClassNames,
-} as const

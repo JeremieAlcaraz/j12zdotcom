@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/Base.astro";
+import AccountHero from "@features/auth/ui/AccountHero.astro";
+import { MyOrdersView } from "@features/orders";
+import { siteConfig } from "@site/config/siteConfig";
+
+export const prerender = false;
+---
+
+<BaseLayout
+  title="Mes commandes"
+  meta_title={`Mes commandes | ${siteConfig.site.title}`}
+  description="Retrouve tes achats et tes reçus."
+  image={siteConfig.metadata.image}
+  noindex={true}
+>
+  <div slot="hero" class="soft">
+    <AccountHero
+      tone="pale"
+      current="/auth/orders"
+      title="Tes commandes"
+      lead="Tes achats et tes reçus, au même endroit."
+      image={{ src: "/covers/shop/soft-offers/perso-tient.svg", alt: "Jérémie tient un planning", width: 380, height: 380 }}
+    />
+    <MyOrdersView client:load />
+  </div>
+</BaseLayout>

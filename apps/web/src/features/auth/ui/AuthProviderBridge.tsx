@@ -20,6 +20,7 @@ export default function AuthProviderBridge({
   redirectTo = '/',
   socialProviders = defaultSocialProviders,
   navigate,
+  localization,
 }: AuthProviderBridgeProps) {
   const social = useMemo(() => ({
     providers: socialProviders,
@@ -73,6 +74,7 @@ export default function AuthProviderBridge({
       viewPaths={webAuthViewPaths}
       hooks={hooks}
       navigate={navigate}
+      localization={localization}
       avatar={true}
       deleteUser={true}
       persistClient={true}
