@@ -21,4 +21,12 @@ async function getData<T>(path: string): Promise<T> {
 export const getMyOrders = () => getData<MyOrder[]>('')
 /** Par référence de commande. Une commande absente n'a pas de remboursement connu. */
 export const getMyRefunds = () => getData<Record<string, MyOrderRefund>>('/refunds')
-export const getMyReceiptUrl = async (ref: string) => (await getData<{ url: string }>(`/${ref}/receipt`)).url
+/** Null quand la commande n'a pas de reçu chez Stripe. Lève une erreur si on n'a pas pu le savoir. */
+export async function getMyReceiptUrl(ref: string): Promise<string | null> {
+  try {
+    return (await getData<{ url: string }>(`/${ref}/receipt`)).url
+  } catch (error) {
+    if (error instanceof Error && error.message === 'orders_404') return null
+    throw error
+  }
+}

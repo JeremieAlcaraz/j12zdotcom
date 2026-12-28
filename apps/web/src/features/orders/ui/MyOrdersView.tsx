@@ -7,7 +7,7 @@ import { describeOrder, formatAmount, formatDay, formatTime, orderStatus } from 
 import './orders.css'
 
 function ReceiptButton({ orderRef }: { orderRef: string }) {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'loading' | 'missing' | 'error'>('idle')
 
   const openReceipt = async () => {
     setStatus('loading')
@@ -16,6 +16,11 @@ function ReceiptButton({ orderRef }: { orderRef: string }) {
     if (tab) tab.opener = null
     try {
       const url = await getMyReceiptUrl(orderRef)
+      if (!url) {
+        tab?.close()
+        setStatus('missing')
+        return
+      }
       if (tab) tab.location.href = url
       else window.location.assign(url)
       setStatus('idle')
@@ -23,6 +28,14 @@ function ReceiptButton({ orderRef }: { orderRef: string }) {
       tab?.close()
       setStatus('error')
     }
+  }
+
+  if (status === 'missing') {
+    return (
+      <p role="status">
+        Cette commande n’a pas de reçu en ligne. Si tu en as besoin, <a className="soft-link" href="/contact">écris-moi</a>.
+      </p>
+    )
   }
 
   return (
