@@ -28,7 +28,7 @@ describe('parcours du site', () => {
 
   beforeAll(async () => {
     ;[stack, browser] = await Promise.all([startStack(), openBrowser()])
-    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/auth/orders/x', '/shop/coaching-notion'].map(path => stack.siteUrl + path))
+    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/auth/orders/x', '/shop/coaching-notion', '/events/clarifier-base-notion-vrac-septembre-2026'].map(path => stack.siteUrl + path))
   }, 120_000)
 
   afterAll(async () => {
@@ -299,6 +299,79 @@ describe('parcours du site', () => {
       expect((await traces(bob.uid)).user).toBe(1)
       expect(stack.mails.filter(mail => mail.to === alice.email)).toHaveLength(2)
     })
+  }, 90_000)
+
+  test.concurrent('désinscription : le Ticket Violet est rendu une fois, jamais le Rose', async () => {
+    // Aucun atelier à venir n'est publié : la page d'un ancien atelier s'ouvre quelques jours avant sa date.
+    const slug = 'clarifier-base-notion-vrac-septembre-2026'
+    const { email, uid } = await createAccount('Nora Violette')
+    await stack.db.query(
+      `CREATE type::record('content', $slug) SET kind = 'event', slug = $slug, title = 'Atelier', url = '/x', editorial_status = 'published', event_start_at = time::now() + 1d;
+       UPDATE ticket_wallet SET free_balance = 1, paid_balance = 1 WHERE user_id = $uid;`,
+      { slug, uid },
+    )
+    const state = async () => (await stack.db.query<[unknown[]]>(
+      `RETURN [
+         (SELECT VALUE status FROM event_registration WHERE user_id = $uid AND event_slug = $slug)[0] ?? 'aucune',
+         (SELECT VALUE free_balance FROM ticket_wallet WHERE user_id = $uid)[0],
+         (SELECT VALUE paid_balance FROM ticket_wallet WHERE user_id = $uid)[0],
+       ]`, { uid, slug },
+    ))[0]
+    const cookie = (await signIn(email)).headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
+    const request = (method: string) => fetch(`${stack.siteUrl}/api/events/${slug}/join`, { method, headers: { origin: stack.siteUrl, cookie } })
+
+    const page = await newPage()
+    await page.evaluateOnNewDocument((start: number) => {
+      const shift = start - Date.now()
+      const RealDate = Date
+      // @ts-expect-error horloge de la page seulement
+      window.Date = class extends RealDate {
+        constructor(...args: []) { super(...(args.length ? args : [RealDate.now() + shift] as unknown as [])) }
+        static now() { return RealDate.now() + shift }
+      }
+    }, new Date('2026-09-01T10:00:00+02:00').getTime())
+    const leave = async (notice: string) => {
+      await page.goto(`${stack.siteUrl}/events/${slug}`, { waitUntil: 'domcontentloaded' })
+      await clickText(page, 'Se désinscrire')
+      await waitForText(page, notice)
+    }
+
+    await onPage(page, async () => {
+      await page.goto(`${stack.siteUrl}/auth/signin`, { waitUntil: 'domcontentloaded' })
+      await fillSignIn(page, email)
+      await page.waitForFunction(() => location.pathname !== '/auth/signin', { timeout: 15_000 })
+
+      // Rose : annoncé, puis gardé. Fermer la fenêtre ne change rien.
+      expect((await request('POST')).status).toBe(201)
+      await leave('Ton Ticket Rose ne te sera pas rendu.')
+      await clickText(page, 'Garder ma place', '[role="dialog"]')
+      expect(await state()).toEqual(['confirmed', 0, 1])
+      await leave('Ton Ticket Rose ne te sera pas rendu.')
+      await clickText(page, 'Me désinscrire', '[role="dialog"]')
+      await page.waitForFunction(() => !document.body.innerText.includes('Se désinscrire'), { timeout: 15_000 })
+      expect(await state()).toEqual(['cancelled', 0, 1])
+
+      // Violet : annoncé, puis rendu.
+      expect((await request('POST')).status).toBe(201)
+      expect(await state()).toEqual(['confirmed', 0, 0])
+      await leave('Ton Ticket Violet te sera rendu.')
+      await clickText(page, 'Me désinscrire', '[role="dialog"]')
+      await page.waitForFunction(() => !document.body.innerText.includes('Se désinscrire'), { timeout: 15_000 })
+      expect(await state()).toEqual(['cancelled', 0, 1])
+    })
+
+    // Plusieurs demandes en même temps : un seul ticket.
+    expect((await request('POST')).status).toBe(201)
+    await Promise.all(Array.from({ length: 5 }, () => request('DELETE')))
+    expect(await state()).toEqual(['cancelled', 0, 1])
+    await request('DELETE')
+    expect(await state()).toEqual(['cancelled', 0, 1])
+
+    // Atelier commencé : le Violet n'est plus rendu.
+    expect((await request('POST')).status).toBe(201)
+    await stack.db.query(`UPDATE type::record('content', $slug) SET event_start_at = time::now() - 1m`, { slug })
+    expect((await (await request('DELETE')).json()).data).toEqual({ ticketRefunded: false })
+    expect(await state()).toEqual(['cancelled', 0, 0])
   }, 90_000)
 
   test('le site n’a rien demandé d’autre à Stripe', () => {
