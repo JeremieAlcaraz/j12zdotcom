@@ -334,7 +334,7 @@ describe('parcours du site', () => {
     const slug = 'clarifier-base-notion-vrac-septembre-2026'
     const { email, uid } = await createAccount('Nora Violette')
     await stack.db.query(
-      `CREATE type::record('content', $slug) SET kind = 'event', slug = $slug, title = 'Atelier', url = '/x', editorial_status = 'published', event_start_at = time::now() + 1d;
+      `CREATE type::record('content', $slug) SET kind = 'event', slug = $slug, title = 'Atelier', url = '/x', editorial_status = 'published', event_start_at = time::now() + 3d;
        UPDATE ticket_wallet SET free_balance = 1, paid_balance = 1 WHERE user_id = $uid;`,
       { slug, uid },
     )
@@ -379,8 +379,10 @@ describe('parcours du site', () => {
       await page.waitForFunction(() => !document.body.innerText.includes('Se désinscrire'), { timeout: 15_000 })
       expect(await state()).toEqual(['cancelled', 0, 1])
 
-      // Violet : annoncé, puis rendu.
-      expect((await request('POST')).status).toBe(201)
+      // Violet : la règle est annoncée dès l'inscription, puis le ticket est rendu.
+      await page.goto(`${stack.siteUrl}/events/${slug}`, { waitUntil: 'networkidle0' })
+      await clickText(page, 'Participer en ligne')
+      await waitForText(page, 'Ticket Violet rendu si tu te désinscris au moins 24 h avant.')
       expect(await state()).toEqual(['confirmed', 0, 0])
       await leave('Ton Ticket Violet te sera rendu.')
       await clickText(page, 'Me désinscrire', '[role="dialog"]')
@@ -395,9 +397,12 @@ describe('parcours du site', () => {
     await request('DELETE')
     expect(await state()).toEqual(['cancelled', 0, 1])
 
-    // Atelier commencé : le Violet n'est plus rendu.
+    // Moins de 24 h avant, puis atelier commencé : annoncé, et le Violet n'est plus rendu.
     expect((await request('POST')).status).toBe(201)
+    await stack.db.query(`UPDATE type::record('content', $slug) SET event_start_at = time::now() + 23h`, { slug })
+    await onPage(page, () => leave('L’événement commence dans moins de 24 h : ton Ticket Violet ne te sera pas rendu.'))
     await stack.db.query(`UPDATE type::record('content', $slug) SET event_start_at = time::now() - 1m`, { slug })
+    await onPage(page, () => leave('L’événement a déjà commencé : ton Ticket Violet ne te sera pas rendu.'))
     expect((await (await request('DELETE')).json()).data).toEqual({ ticketRefunded: false })
     expect(await state()).toEqual(['cancelled', 0, 0])
   }, 90_000)
