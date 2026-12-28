@@ -77,50 +77,11 @@
   margin-top: 24px;
 }
 
-.soft-dialog:has(.invoice-form) h2 {
+.soft-dialog:has(.billing-form) h2 {
   padding-right: 48px;
 }
 
-.invoice-form {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.invoice-form > * {
-  grid-column: 1 / -1;
-}
-
-.invoice-form > label:has([name='postalCode']) {
-  grid-column: 1;
-}
-
-.invoice-form > label:has([name='city']) {
-  grid-column: 2;
-}
-
-.invoice-form > label {
-  display: grid;
-  gap: 6px;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.invoice-form__note {
-  color: var(--page-ink-soft);
-  font-size: 16px;
-}
-
-.invoice-form .soft-dialog__actions {
-  margin-top: 4px;
-}
-
 @media (max-width: 900px) {
-  .invoice-form {
-    grid-template-columns: 120px 1fr;
-  }
-
   .orders {
     margin-top: 32px;
   }

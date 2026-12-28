@@ -99,6 +99,9 @@ describe('parcours du site', () => {
         'line_items[0][price_data][product_data][name]': 'Coaching Notion · 1 session', 'metadata[productSlug]': 'coaching-notion',
     })
     expect(paid['metadata[buyerUserId]']!.replace(/^user:/, '')).toBe(uid.replace(/^user:/, ''))
+    // Premier achat : Stripe demande l'adresse complète et la garde avec le client du compte.
+    expect(paid).toMatchObject({ customer: 'cus_parcours_1', billing_address_collection: 'required', 'customer_update[address]': 'auto' })
+    expect(stack.stripe.customers[0]).toMatchObject({ email })
     expect(paid.success_url).toStartWith(`${stack.siteUrl}/shop/success?`)
 
     // Stripe confirme : même paiement annoncé trois fois, dont une sous un autre numéro d'événement.
@@ -110,7 +113,7 @@ describe('parcours du site', () => {
       }))
       const payload = JSON.stringify({
         id: eventId, object: 'event', type: 'checkout.session.completed', created: Math.floor(Date.now() / 1000),
-        data: { object: { id: paid.id, object: 'checkout.session', amount_total: 10000, currency: 'eur', payment_intent: 'pi_parcours', customer_details: { email }, metadata } },
+        data: { object: { id: paid.id, object: 'checkout.session', amount_total: 10000, currency: 'eur', payment_intent: 'pi_parcours', customer_details: { email, name: 'Lou Acheteur', address: { line1: '12 rue des Exemples', line2: null, postal_code: '75000', city: 'Paris', country: 'FR' } }, metadata } },
       })
       const signature = await Stripe.webhooks.generateTestHeaderStringAsync({ payload, secret })
       return (await api('/stripe/webhook', payload, { 'stripe-signature': signature })).status
@@ -146,9 +149,10 @@ describe('parcours du site', () => {
     expect(await mouseClick('dialog[open] .soft-dialog__close')).toBe('pointer')
     await page.waitForFunction(() => !document.querySelector('dialog[open]'))
     await clickText(page, 'Ma facture')
+    // L'adresse donnée à Stripe est déjà là : il reste à vérifier et à cliquer.
     for (const [name, value] of Object.entries(customer)) {
       expect(await mouseClick(`dialog[open] input[name="${name}"]`)).toBe('auto')
-      await page.keyboard.type(value)
+      expect(await page.$eval(`dialog[open] input[name="${name}"]`, (input: HTMLInputElement) => input.value)).toBe(value)
     }
     expect(await page.$$eval('.custom-cursor', (cursors: HTMLElement[]) => cursors.filter(cursor => cursor.offsetParent !== null || cursor.getClientRects().length).length)).toBe(0)
     await mouseClick('dialog[open] button[type="submit"]')
@@ -196,6 +200,30 @@ describe('parcours du site', () => {
     expect(await printInvoice()).toEqual([A4, A4])
     expect(await page.$$eval('.invoice-sheet', (sheets: HTMLElement[]) => sheets.map(sheet => [sheet.querySelectorAll('thead').length, sheet.innerText.match(/Page \d\/\d/)?.[0]]))).toEqual([[1, 'Page 1/2'], [1, 'Page 2/2']])
     expect(await page.$$eval('.invoice-sheet tbody tr', (rows: Element[]) => rows.length)).toBe(12)
+
+    // Il déménage : « Mon compte » change l'adresse, Stripe suit, la facture déjà faite ne bouge pas.
+    await page.goto(`${stack.siteUrl}/auth/settings`, { waitUntil: 'domcontentloaded' })
+    await waitForText(page, '12 rue des Exemples, 75000 Paris')
+    await page.evaluate(() => [...document.querySelectorAll('details.account-row > summary')].find(row => row.textContent?.includes('Adresse de facturation'))?.scrollIntoView({ block: 'start' }))
+    await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('details.account-row > summary')].find(row => row.textContent?.includes('Adresse de facturation'))?.click())
+    const street = await page.waitForSelector('.billing-form input[name="address"]', { visible: true })
+    await street.click({ count: 3 })
+    await page.keyboard.type('3 place Inventée')
+    if (process.env.PARCOURS_SCREENSHOT) await page.screenshot({ path: process.env.PARCOURS_SCREENSHOT })
+    await clickText(page, 'Enregistrer', '.billing-form')
+    await waitForText(page, 'C’est enregistré')
+    await waitForText(page, '3 place Inventée, 75000 Paris')
+    for (let attempt = 0; attempt < 50 && !stack.stripe.customers[0]!['address[line1]']; attempt++) await Bun.sleep(100)
+    expect(stack.stripe.customers[0]).toMatchObject({ 'address[line1]': '3 place Inventée', 'address[city]': 'Paris' })
+    expect((await (await api(invoicePath, undefined, { cookie })).json()).data).toEqual(invoice)
+    expect((await (await api('/api/me/billing-address', undefined, { cookie: otherCookie })).json()).data).toBeNull()
+
+    // Deuxième achat : même client Stripe, plus d'adresse à donner.
+    await page.goto(`${stack.siteUrl}/shop/coaching-notion`, { waitUntil: 'domcontentloaded' })
+    await clickText(page, 'Payer 1 session')
+    await waitForText(page, 'Page de paiement locale')
+    expect(stack.stripe.sessions[1]).toMatchObject({ customer: 'cus_parcours_1', billing_address_collection: 'auto', 'saved_payment_method_options[payment_method_save]': 'enabled' })
+    expect(stack.stripe.customers).toHaveLength(1)
     })
   }, 90_000)
 

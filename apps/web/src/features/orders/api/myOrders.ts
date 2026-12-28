@@ -1,4 +1,4 @@
-import type { InvoiceCustomer, InvoiceData } from '@jeremie/domain'
+import type { BillingAddress, InvoiceData } from '@jeremie/domain'
 
 export type MyOrder = {
   ref: string
@@ -39,19 +39,19 @@ export type InvoiceProblem = 'refunded' | 'invalid_customer' | 'no_invoice' | 'u
 export type InvoiceResult =
   | { status: 'ready'; invoice: InvoiceData }
   /** Pas encore créée. `isExample` : seul un exemple sans valeur est possible. */
-  | { status: 'to_create'; isExample: boolean }
+  | { status: 'to_create'; isExample: boolean; known: Partial<BillingAddress> }
   | { status: 'problem'; problem: InvoiceProblem }
 
 /** Sans client : la facture déjà créée. Avec client : la crée si besoin, sinon rend la même. */
-export async function getMyInvoice(ref: string, customer?: Omit<InvoiceCustomer, 'email'>): Promise<InvoiceResult> {
+export async function getMyInvoice(ref: string, customer?: BillingAddress): Promise<InvoiceResult> {
   const response = await fetch(`/api/me/orders/${ref}/invoice`, {
     credentials: 'include',
     ...(customer && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(customer) }),
   }).catch(() => null)
-  const payload = (await response?.json().catch(() => null)) as { data?: InvoiceData; code?: string; example?: boolean } | null | undefined
+  const payload = (await response?.json().catch(() => null)) as { data?: InvoiceData; code?: string; example?: boolean; customer?: Partial<BillingAddress> } | null | undefined
   if (response?.ok && payload?.data) return { status: 'ready', invoice: payload.data }
   switch (payload?.code) {
-    case 'to_create': return { status: 'to_create', isExample: payload.example !== false }
+    case 'to_create': return { status: 'to_create', isExample: payload.example !== false, known: payload.customer ?? {} }
     case 'refunded':
     case 'invalid_customer': return { status: 'problem', problem: payload.code }
     case 'not_paid':

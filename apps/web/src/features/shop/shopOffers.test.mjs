@@ -71,7 +71,7 @@ describe('shop prices', () => {
     const guard = source.indexOf('!isPurchasableOnline(entry.data)')
     expect(guard).toBeGreaterThan(-1)
     expect(guard).toBeLessThan(source.indexOf('createRepositories()'))
-    expect(guard).toBeLessThan(source.indexOf('stripe.checkout.sessions.create'))
+    expect(guard).toBeLessThan(source.indexOf('await openCustomerCheckout('))
   })
 })
 

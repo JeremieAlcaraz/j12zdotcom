@@ -191,3 +191,6 @@ export type {
 
 // Invoice domain (facture d'une commande, sans son dessin)
 export * from "./invoice"
+
+// Billing domain (adresse de facturation et client Stripe d'un compte)
+export * from "./billing"
