@@ -1,0 +1,396 @@
+/* Page « Ma facture ». La feuille suit la maquette validée : une page A4 de 794 × 1123 pixels. */
+.invoice {
+  padding-top: 40px;
+}
+
+.invoice__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 210mm;
+  margin: 0 auto 32px;
+}
+
+.invoice__bar p {
+  margin-top: 10px;
+  color: var(--page-ink-soft);
+  font-size: 16px;
+}
+
+.invoice__bar > div {
+  text-align: right;
+}
+
+.invoice-pages {
+  display: grid;
+  justify-content: center;
+  gap: 32px;
+}
+
+.invoice-measure {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  visibility: hidden;
+}
+
+.invoice-sheet {
+  --sheet-next-top: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 210mm;
+  /* Un peu moins que 297 mm : un arrondi ne doit pas créer de page blanche. */
+  min-height: 296.8mm;
+  background: var(--invoice-paper);
+  color: var(--invoice-ink);
+  font: 400 15px/1.5 'Nunito Variable', var(--font-family-sans);
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.invoice-sheet > * {
+  position: relative;
+  margin-inline: 56px;
+}
+
+.invoice-sheet strong,
+.invoice-sheet dd {
+  font-weight: 800;
+}
+
+.soft .invoice-sheet :is(h1, h2) {
+  letter-spacing: 0;
+}
+
+.soft .invoice-sheet h1 {
+  font-size: 52px;
+}
+
+.soft .invoice-sheet h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.invoice-sheet > .invoice-sheet__example {
+  position: absolute;
+  top: 700px;
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: var(--invoice-example);
+  font: 900 150px/1 var(--font-family-display);
+  text-align: center;
+  transform: rotate(-18deg);
+}
+
+.invoice-sheet > .invoice-sheet__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0;
+  padding: 44px 56px 36px;
+  background: var(--invoice-lilac);
+}
+
+.invoice-sheet__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font: 400 26px/1 var(--font-family-illustration);
+}
+
+.invoice-sheet__brand img {
+  width: auto;
+  height: 46px;
+  aspect-ratio: 390 / 545;
+}
+
+.invoice-sheet__name {
+  text-align: right;
+}
+
+.invoice-sheet__name p {
+  margin-top: 8px;
+  font-weight: 800;
+}
+
+.invoice-sheet__parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 34px;
+}
+
+.invoice-sheet__missing {
+  padding: 0 5px;
+  outline: 1.5px dashed var(--invoice-missing-line);
+  border-radius: 4px;
+  background: var(--invoice-missing);
+  font-weight: 400;
+}
+
+.invoice-sheet__dates {
+  display: flex;
+  gap: 44px;
+  margin-top: 28px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: var(--invoice-pale);
+}
+
+.invoice-sheet__dates dt,
+.invoice-sheet th {
+  color: var(--invoice-ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.invoice-sheet table {
+  width: calc(100% - 112px);
+  margin-top: 30px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.invoice-sheet th {
+  padding: 0 0 10px;
+  border-bottom: 2.5px solid var(--invoice-ink);
+  text-align: left;
+}
+
+.invoice-sheet th:nth-child(2) { width: 74px; }
+.invoice-sheet th:nth-child(3) { width: 118px; }
+.invoice-sheet th:nth-child(4) { width: 90px; }
+
+.invoice-sheet td {
+  padding: 18px 0;
+  border-bottom: 1.5px solid var(--invoice-line);
+  font-size: 16px;
+  line-height: normal;
+  vertical-align: top;
+}
+
+.invoice-sheet :is(th, td):not(:first-child) {
+  text-align: right;
+}
+
+.invoice-sheet td strong {
+  display: block;
+  font-size: 17px;
+}
+
+/* Deuxième feuille et suivantes : pas d'en-tête, la feuille commence par les titres des colonnes. */
+.invoice-sheet > :is(table, .invoice-sheet__closing):first-child,
+.invoice-sheet > .invoice-sheet__example + :is(table, .invoice-sheet__closing) {
+  margin-top: calc(30px + var(--sheet-next-top));
+}
+
+.invoice-sheet__closing {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 26px;
+}
+
+.invoice-sheet__stamp {
+  padding: 8px 22px;
+  border: 3px solid var(--invoice-ink);
+  border-radius: 99px;
+  background: var(--invoice-green);
+  font: 900 24px/1 var(--font-family-display);
+  transform: rotate(-4deg);
+}
+
+.invoice-sheet__closing dl {
+  width: 300px;
+  padding: 18px 24px;
+  border-radius: 22px;
+  background: var(--invoice-sun);
+}
+
+.invoice-sheet__closing dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.invoice-sheet__closing div:first-child dd {
+  font-weight: 400;
+}
+
+.invoice-sheet__closing div + div {
+  margin-top: 10px;
+  font-weight: 800;
+}
+
+.invoice-sheet__closing div + div dd {
+  font: 900 34px/1 var(--font-family-display);
+}
+
+.invoice-sheet > .invoice-sheet__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: auto;
+  padding-bottom: 34px;
+  color: var(--invoice-ink-soft);
+  font-size: 13px;
+}
+
+.invoice-sheet__footer p:last-child {
+  margin-top: 1.5em;
+}
+
+.invoice-sheet__footer img {
+  flex: none;
+  width: 150px;
+  height: auto;
+  /* La place du dessin est connue avant son chargement : les feuilles sont mesurées tout de suite. */
+  aspect-ratio: 520 / 440;
+}
+
+/* Petit écran : tout se lit sans zoomer. L'impression garde la feuille A4. */
+@media screen and (max-width: 860px) {
+  .invoice__bar > div {
+    text-align: left;
+  }
+
+  .invoice-pages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .invoice-pages .invoice-sheet {
+    width: 100%;
+    min-height: 0;
+    border-radius: 22px;
+    font-size: 16px;
+  }
+
+  .invoice-pages .invoice-sheet > * {
+    margin-inline: 20px;
+  }
+
+  .invoice-pages .invoice-sheet > .invoice-sheet__example {
+    top: 45%;
+    margin: 0;
+    font-size: 72px;
+  }
+
+  .invoice-pages .invoice-sheet > .invoice-sheet__top {
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+    padding: 28px 20px;
+  }
+
+  .invoice-pages .invoice-sheet__name {
+    text-align: left;
+  }
+
+  .invoice-pages .invoice-sheet__parties {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .invoice-pages .invoice-sheet__dates {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .invoice-pages .invoice-sheet table {
+    display: block;
+    width: auto;
+  }
+
+  .invoice-pages .invoice-sheet tbody {
+    display: block;
+  }
+
+  .invoice-pages .invoice-sheet thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .invoice-pages .invoice-sheet tr {
+    display: block;
+    padding: 18px 0;
+    border-bottom: 1.5px solid var(--invoice-line);
+  }
+
+  .invoice-pages .invoice-sheet td {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .invoice-pages .invoice-sheet td:first-child {
+    display: block;
+    padding-bottom: 10px;
+  }
+
+  .invoice-pages .invoice-sheet td::before {
+    content: attr(data-label);
+    color: var(--invoice-ink-soft);
+  }
+
+  .invoice-pages .invoice-sheet__closing {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  .invoice-pages .invoice-sheet__stamp {
+    align-self: flex-start;
+  }
+
+  .invoice-pages .invoice-sheet__closing dl {
+    width: auto;
+  }
+
+  .invoice-pages .invoice-sheet > .invoice-sheet__footer {
+    margin-top: 28px;
+    padding-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .invoice-pages .invoice-sheet__footer img {
+    width: 96px;
+  }
+}
+
+/* Impression : seulement les feuilles, sans menu, bouton ni marge. Le format A4 est réglé dans la page Astro. */
+@media print {
+  body:has(.invoice-pages) *:not(:has(.invoice-pages), .invoice-pages, .invoice-pages *) {
+    display: none !important;
+  }
+
+  html:has(.invoice-pages),
+  html:has(.invoice-pages) *:has(.invoice-pages),
+  .invoice-pages {
+    display: block !important;
+    overflow: visible !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--invoice-paper) !important;
+    color-scheme: light !important;
+  }
+
+  .invoice-pages .invoice-sheet:not(:last-child) {
+    break-after: page;
+  }
+}

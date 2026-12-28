@@ -28,7 +28,7 @@ describe('parcours du site', () => {
 
   beforeAll(async () => {
     ;[stack, browser] = await Promise.all([startStack(), openBrowser()])
-    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/shop/coaching-notion'].map(path => stack.siteUrl + path))
+    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/auth/orders/x', '/shop/coaching-notion'].map(path => stack.siteUrl + path))
   }, 120_000)
 
   afterAll(async () => {
@@ -129,15 +129,36 @@ describe('parcours du site', () => {
     await waitForText(page, '100 €')
     expect(await page.$$eval('details.order', (rows: Element[]) => rows.length)).toBe(1)
 
-    // Facture : invisible sur la page, créée par l'API seulement, une seule fois et jamais modifiée.
-    expect(await page.$$eval('details.order button', (buttons: Element[]) => buttons.map(button => button.textContent))).toEqual(['Voir mon reçu'])
-    const invoicePath = `/api/me/orders/${(await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data[0].ref))}/invoice`
+    // Facture : les informations une seule fois, puis sa page, qui s'imprime sur une feuille A4.
+    const orderRef = await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data[0].ref)
+    const customer = { name: 'Lou Acheteur', address: '12 rue des Exemples', postalCode: '75000', city: 'Paris' }
+    await page.click('details.order > summary')
+    await clickText(page, 'Ma facture')
+    await waitForText(page, 'Ta facture est presque prête')
+    for (const [name, value] of Object.entries(customer)) await page.type(`dialog[open] input[name="${name}"]`, value)
+    await clickText(page, 'Créer ma facture', 'dialog[open]')
+    const year = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()
+    const printInvoice = async () => {
+      await page.waitForFunction(() => [...document.querySelectorAll('button')].some(button => button.textContent === 'Enregistrer en PDF' && !button.disabled), { timeout: 15_000 })
+      const pdf = Buffer.from(await page.pdf({ printBackground: true, preferCSSPageSize: true })).toString('latin1')
+      return [...pdf.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)].map(([, width, height]) => [Math.round(Number(width)), Math.round(Number(height))])
+    }
+    const A4 = [595, 842]
+    expect(await printInvoice()).toEqual([A4])
+    expect(new URL(page.url()).pathname).toBe(`/auth/orders/${orderRef}`)
+    expect(await page.title()).toBe(`Facture-WEB-${year}-0001`)
+    await waitForText(page, 'Page 1/1')
+    // À l'impression, il ne reste que la feuille.
+    await page.emulateMediaType('print')
+    expect(await page.evaluate(() => document.body.innerText.trim())).toStartWith('Jeremie Alcaraz')
+    expect(await page.$$eval('header.app-header-shell, .invoice__bar', (elements: HTMLElement[]) => elements.map(element => element.offsetHeight))).toEqual([0, 0])
+    await page.emulateMediaType()
+
+    const invoicePath = `/api/me/orders/${orderRef}/invoice`
     const cookieOf = async (address: string) => (await signIn(address)).headers.getSetCookie().map(value => value.split(';')[0]).join('; ')
     const cookie = await cookieOf(email)
-    const customer = { name: 'Lou Acheteur', address: '12 rue des Exemples', postalCode: '75000', city: 'Paris' }
     const ask = async (name: string) => (await (await api(invoicePath, { ...customer, name }, { cookie })).json()).data
     const invoice = await ask('Lou Acheteur')
-    const year = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Paris', year: 'numeric' }).format()
     expect(invoice).toMatchObject({ number: `WEB-${year}-0001`, totalCents: 10000, customer: { ...customer, email }, lines: [{ label: 'Coaching Notion, 1 session' }] })
     expect(await Promise.all([ask('Autre'), ask('Encore')])).toEqual([invoice, invoice])
     const [invoices] = await stack.db.query<[any[]]>('SELECT VALUE data FROM invoice WHERE stripe_session_id = $id', { id: paid.id })
@@ -147,6 +168,19 @@ describe('parcours du site', () => {
     const otherCookie = await cookieOf(other.email)
     expect((await api(invoicePath, undefined, { cookie: otherCookie })).status).toBe(404)
     expect((await api(invoicePath)).status).toBe(401)
+
+    // Une longue liste : deux feuilles, chacune avec les titres des colonnes et son numéro.
+    const lines = Array.from({ length: 12 }, (_, index) => ({ label: `Achat ${index + 1}`, detail: 'Une ligne de détail', quantity: 1, unitPriceCents: 1000 }))
+    await stack.db.query(
+      `CREATE order SET stripe_session_id = 'cs_live_longue', customer_email = $email, buyer_user_id = $uid, amount_cents = 12000, currency = 'eur', payment_status = 'paid', product_name = 'Longue liste';
+       CREATE invoice SET number = 'WEB-2000-0002', stripe_session_id = 'cs_live_longue', data = $data;`,
+      { email, uid, data: { ...invoice, number: 'WEB-2000-0002', lines, totalCents: 12000 } },
+    )
+    const longRef = await page.evaluate(async () => (await (await fetch('/api/me/orders')).json()).data.find((order: any) => order.productName === 'Longue liste').ref)
+    await page.goto(`${stack.siteUrl}/auth/orders/${longRef}`, { waitUntil: 'domcontentloaded' })
+    expect(await printInvoice()).toEqual([A4, A4])
+    expect(await page.$$eval('.invoice-sheet', (sheets: HTMLElement[]) => sheets.map(sheet => [sheet.querySelectorAll('thead').length, sheet.innerText.match(/Page \d\/\d/)?.[0]]))).toEqual([[1, 'Page 1/2'], [1, 'Page 2/2']])
+    expect(await page.$$eval('.invoice-sheet tbody tr', (rows: Element[]) => rows.length)).toBe(12)
     })
   }, 90_000)
 
