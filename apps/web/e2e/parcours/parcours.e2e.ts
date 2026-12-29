@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import Stripe from 'stripe'
 
-import { assertIsolated, LOCAL_DATABASE, LOCAL_STRIPE_KEY, LOCAL_WEBHOOK_SECRET } from './isolation'
+import { assertIsolated, findNetworkDoubt, LOCAL_DATABASE, LOCAL_STRIPE_KEY, LOCAL_WEBHOOK_SECRET } from './isolation'
 import { clickText, onPage, openBrowser, waitForText, warmUp } from './navigateur'
 import { startStack, withoutSecrets } from './stack'
 
@@ -18,6 +18,35 @@ test('refuse une vraie base, un vrai mail ou une vraie clé Stripe', () => {
     [{ STRIPE_SECRET_KEY_LIVE: 'sk_live_x' }, 'Stripe'], [{ STRIPE_SECRET_KEY_TEST: 'sk_test_x' }, 'Stripe'],
   ] as const) {
     expect(() => assertIsolated({ ...env, ...change } as Record<string, string>, 9)).toThrow(reason)
+  }
+})
+
+test('sous Linux, refuse au moindre doute sur le réseau', () => {
+  const head = 'Inter-|   Receive\n face |bytes\n'
+  const zero = '0'.repeat(32)
+  const facts = {
+    interfaces: `${head}    lo:       0 0\n`,
+    routes: 'Iface\tDestination\tGateway\n',
+    routes6: `${zero} 00 ${zero} 00 ${zero} ffffffff 00000001 00000000 00200200       lo\n`,
+    hasTailscale: false,
+    localPort: { code: 0, error: '' },
+    localName: { code: 0, error: '' },
+    outsidePort: { code: 1, error: 'bash: connect: Network is unreachable' },
+    outsideName: { code: 2, error: '' },
+  }
+  expect(findNetworkDoubt(facts)).toBeNull()
+  for (const [change, reason] of [
+    [{ interfaces: `${facts.interfaces}  eth0: 12 3\n` }, 'eth0'], [{ interfaces: '' }, 'interfaces'], [{ interfaces: `${head}?` }, 'illisible'],
+    [{ routes: `${facts.routes}eth0\t00000000\t0101A8C0\n` }, 'IPv4'], [{ routes: '' }, 'IPv4'],
+    [{ routes6: facts.routes6.replace('lo\n', 'eth0\n') }, 'IPv6'], [{ routes6: 'illisible' }, 'IPv6'],
+    [{ hasTailscale: true }, 'Tailscale'],
+    [{ outsidePort: { code: 0, error: '' } }, 'joignable'], [{ outsideName: { code: 0, error: '' } }, 'résolu'],
+    // Commande absente ou bloquée : son échec ne prouve pas l'absence de réseau.
+    [{ localPort: { code: null, error: 'ENOENT' } }, 'connexions'], [{ localPort: { code: 127, error: 'bash: not found' } }, 'connexions'],
+    [{ outsidePort: { code: 124, error: '' } }, 'connexions'], [{ outsidePort: { code: 1, error: '' } }, 'connexions'],
+    [{ localName: { code: 127, error: '' } }, 'noms'], [{ outsideName: { code: 124, error: '' } }, 'noms'],
+  ] as const) {
+    expect(findNetworkDoubt({ ...facts, ...change })).toContain(reason)
   }
 })
 
