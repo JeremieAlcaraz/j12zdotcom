@@ -591,6 +591,47 @@ describe('parcours du site', () => {
     })
   }, 120_000)
 
+  journey(test.concurrent, 'pages du compte : React reprend le HTML du serveur, même si le compte est connu avant', async () => {
+    const { email } = await createAccount('Ines Rapide')
+    const start = await newPage()
+    await start.goto(`${stack.siteUrl}/confidentialite`, { waitUntil: 'domcontentloaded' })
+    expect(await start.evaluate(async (body: string) => (await fetch('/api/auth/sign-in/email', { method: 'POST', headers: { 'content-type': 'application/json' }, body })).status, JSON.stringify({ email, password }))).toBe(200)
+
+    for (const path of ['/auth/settings', '/auth/orders', '/auth/orders/x', '/auth/profile']) {
+      const page = await start.browserContext().newPage()
+      const problems: string[] = []
+      const note = (text: string) => { if (/hydrat|did not match|didn't match|Minified React error/i.test(text)) problems.push(text.slice(0, 200)) }
+      page.on('pageerror', (error: Error) => note(error.message))
+      page.on('console', (message: any) => { if (message.type() === 'error') note(message.text()) })
+
+      // Les parties de la page arrivent après la réponse sur le compte, que le menu a déjà demandée.
+      const html = await fetch(`${stack.siteUrl}${path}`).then(response => response.text())
+      const islands = [...html.matchAll(/component-url="([^"]+)"[^>]*client="load"/g)].map(([, url]) => url)
+      expect(islands.length).toBeGreaterThan(1)
+      let sessionIsKnown = () => {}
+      const session = new Promise<void>(done => { sessionIsKnown = done })
+      page.on('response', (response: any) => { if (response.url().includes('/api/auth/get-session')) setTimeout(sessionIsKnown, 300) })
+      await page.setRequestInterception(true)
+      page.on('request', async (request: any) => {
+        const { pathname, search } = new URL(request.url())
+        if (islands.includes(pathname) || islands.includes(pathname + search)) await session
+        await request.continue().catch(() => undefined)
+      })
+
+      await onPage(page, async () => {
+        await page.goto(`${stack.siteUrl}${path}`, { waitUntil: 'domcontentloaded' })
+        await page.waitForFunction(() => !document.querySelector('astro-island[ssr][client="load"]'), { timeout: 15_000 })
+        if (path === '/auth/settings') {
+          await waitForText(page, 'Bonjour Ines')
+          await page.waitForSelector('.account-avatar img[alt="Ta photo"]', { timeout: 15_000 })
+        }
+        await Bun.sleep(300)
+        expect([path, problems]).toEqual([path, []])
+      })
+      await page.close()
+    }
+  }, 90_000)
+
   journey(test, 'le site n’a rien demandé d’autre à Stripe', () => {
     expect(stack.stripe.unexpected).toEqual([])
   })
