@@ -664,6 +664,12 @@ describe('parcours du site', () => {
     })
   }, 90_000)
 
+  journey(test.concurrent, 'membre inexistant : sa page dit « cache-cache », avec le code 404', async () => {
+    const response = await api('/u/profil-inexistant')
+    const html = await response.text()
+    expect([response.status, html.includes('Cette page joue à cache-cache'), html.includes('s’est envolée')]).toEqual([404, true, false])
+  })
+
   journey(test, 'le site n’a rien demandé d’autre à Stripe', () => {
     expect(stack.stripe.unexpected).toEqual([])
   })
