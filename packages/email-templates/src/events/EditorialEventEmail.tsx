@@ -45,14 +45,14 @@ async function renderEditorialEmailData(
 export async function renderEditorialEventEmail({ request }: { request: EditorialEventEmailRequest }): Promise<RenderedTransactionalEmail> {
   return renderEditorialEmailData(
     resolveEditorialEventEmail(request.editorialId, request.firstName),
-    "Vous recevez cet email car vous êtes inscrit·e à un événement.",
+    "Tu reçois ce mail car tu es inscrit·e à un événement.",
   )
 }
 
 export async function renderEditorialCampaignEmail({ request }: { request: EditorialCampaignEmailRequest }): Promise<RenderedTransactionalEmail> {
   return renderEditorialEmailData(
     resolveEditorialCampaignEmail(request.campaignId, request.firstName),
-    "Vous recevez cet email car vous avez un compte sur jeremiealcaraz.com.",
+    "Tu reçois ce mail car tu as un compte sur jeremiealcaraz.com.",
   )
 }
 

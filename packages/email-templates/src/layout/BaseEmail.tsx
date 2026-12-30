@@ -21,7 +21,7 @@ export function BaseEmail({ preview, children, footerReason, jsonLd }: BaseEmail
           <Section style={styles.content}>{children}</Section>
           <Section style={styles.footer}>
             <Text style={styles.footerText}>Jérémie Alcaraz</Text>
-            <Text style={styles.footerText}>{footerReason ?? "Vous recevez cet email suite à une action sur jeremiealcaraz.com."}</Text>
+            <Text style={styles.footerText}>{footerReason ?? "Tu reçois ce mail après une action sur jeremiealcaraz.com."}</Text>
           </Section>
         </Container>
       </Body>

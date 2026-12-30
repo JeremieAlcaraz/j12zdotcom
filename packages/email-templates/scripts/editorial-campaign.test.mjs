@@ -28,7 +28,7 @@ test('audience campaigns personalize with a non-event footer', async () => {
 
   assert.equal(rendered.subject, 'Tes 2 tickets roses sont bien disponibles 🌸')
   assert.match(rendered.text, /Chalut Léa !/)
-  assert.match(rendered.html, /car vous avez un compte sur jeremiealcaraz.com/)
+  assert.match(rendered.html, /car tu as un compte sur jeremiealcaraz.com/)
   assert.doesNotMatch(rendered.html, /inscrit·e à un événement/)
 })
 
