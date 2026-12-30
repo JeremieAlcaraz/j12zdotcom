@@ -331,6 +331,8 @@ describe('parcours du site', () => {
     }
     const confirm = async (link: string) => {
       await page.goto(link, { waitUntil: 'domcontentloaded' })
+      await waitForText(page, 'ton adresse de facturation, ta carte enregistrée pour payer')
+      await waitForText(page, 'Je garde tes commandes et tes factures pour la comptabilité')
       await clickText(page, 'Supprimer mon compte pour toujours')
     }
 
