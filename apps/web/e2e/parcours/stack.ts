@@ -1,4 +1,4 @@
-import { closeSync, mkdtempSync, openSync, readFileSync, rmSync } from 'node:fs'
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -14,6 +14,13 @@ const freePort = () => new Promise<number>(done => {
     server.close(() => done(port))
   })
 })
+
+/** Les journaux restent sur le Mac, mais un lien ou une clé n'a rien à y faire. */
+export const withoutSecrets = (text: string, secrets: string[]) => secrets
+  .filter(Boolean)
+  .reduce((result, secret) => result.replaceAll(secret, '…'), text)
+  .replace(/\b(token|secret|password|cookie|authorization|signature)(["']?\s*[=:]\s*["']?)(?:Bearer\s+)?[^\s"'&,;]+/gi, '$1$2…')
+  .replace(/(\/reset-password\/)[^\s?"']+/g, '$1…')
 
 async function waitFor(name: string, url: string, logPath: string, seconds: number) {
   for (let attempt = 0; attempt < seconds * 5; attempt++) {
@@ -84,6 +91,7 @@ export async function startStack() {
     cleanups.push(stripe.stop)
 
     // Une seule adresse pour le navigateur, comme sur le vrai site : /api et /stripe/webhook vont à core.
+    const relayed: string[] = []
     const gateway = Bun.serve<{ upstream: WebSocket }>({
       port: 0,
       hostname: '127.0.0.1',
@@ -98,9 +106,15 @@ export async function startStack() {
           return
         }
         const port = pathname.startsWith('/api/') || pathname.startsWith('/stripe/webhook') ? corePort : webPort
+        const target = `${new Date().toISOString()} ${request.method} ${pathname}`
         const response = await fetch(`http://127.0.0.1:${port}${pathname}${search}`, {
           method: request.method, headers: request.headers, body: request.body, redirect: 'manual',
+        }).catch((error: Error & { code?: string }) => {
+          // Sans cela, Bun répond 500 à la place du serveur, et l'erreur semble venir de lui.
+          relayed.push(`${target} : le relais n'a pas eu de réponse (${error.code ?? error.name})`)
+          return new Response('Relais de test : pas de réponse du serveur', { status: 502 })
         })
+        if (response.status >= 500) relayed.push(`${target} : ${response.status}`)
         const headers = new Headers(response.headers)
         headers.delete('content-encoding')
         headers.delete('content-length')
@@ -161,13 +175,26 @@ export async function startStack() {
     const { closeClient, createClient } = await import('@jeremie/db')
     const db = await createClient()
     cleanups.push(() => void closeClient())
-    // Comme en ligne, les tables des factures et des adresses viennent seulement de leur migration.
+    // Comme en ligne, les tables des factures et des adresses, et les champs des liens, viennent seulement de leur migration.
     await (await import('../../../../packages/db/migrations/2026-12-28-invoices')).default.up(db)
     await (await import('../../../../packages/db/migrations/2026-12-28-billing-profiles')).default.up(db)
+    await (await import('../../../../packages/db/migrations/2026-12-30-public-profile-link-fields')).default.up(db)
     const [users] = await db.query<[unknown[]]>('SELECT VALUE id FROM user')
     if (users.length) throw new Error('Parcours refusé : la base contient déjà des comptes')
 
-    return { siteUrl, db, mails: mailbox.mails, stripe, stop, log: (name: string) => readFileSync(join(logs, `${name}.log`), 'utf8') }
+    const log = (name: string) => readFileSync(join(logs, `${name}.log`), 'utf8')
+    /** Garde les journaux de cet essai dans tmp/, ignoré par git, et rend le chemin du dossier. */
+    const keepLogs = (secrets: string[] = []) => {
+      const folder = join(ROOT, 'tmp/parcours', new Date().toISOString().replace(/[:.]/g, '-'))
+      mkdirSync(folder, { recursive: true })
+      const hidden = [env.BETTER_AUTH_SECRET!, LOCAL_STRIPE_KEY, LOCAL_WEBHOOK_SECRET, ...secrets]
+      for (const name of ['core', 'site', 'base']) {
+        if (existsSync(join(logs, `${name}.log`))) writeFileSync(join(folder, `${name}.log`), withoutSecrets(log(name), hidden))
+      }
+      writeFileSync(join(folder, 'relais.log'), withoutSecrets(relayed.join('\n') || 'Aucune erreur 5xx passée par le relais.', hidden) + '\n')
+      return folder
+    }
+    return { siteUrl, db, mails: mailbox.mails, stripe, stop, log, keepLogs }
   } catch (error) {
     stop()
     throw error

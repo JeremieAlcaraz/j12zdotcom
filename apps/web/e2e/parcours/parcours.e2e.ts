@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import Stripe from 'stripe'
 
-import { assertIsolated, LOCAL_DATABASE, LOCAL_STRIPE_KEY, LOCAL_WEBHOOK_SECRET } from './isolation'
+import { assertIsolated, findNetworkDoubt, LOCAL_DATABASE, LOCAL_STRIPE_KEY, LOCAL_WEBHOOK_SECRET } from './isolation'
 import { clickText, onPage, openBrowser, waitForText, warmUp } from './navigateur'
-import { startStack } from './stack'
+import { startStack, withoutSecrets } from './stack'
 
 test('refuse une vraie base, un vrai mail ou une vraie clé Stripe', () => {
   const env = {
@@ -21,17 +21,62 @@ test('refuse une vraie base, un vrai mail ou une vraie clé Stripe', () => {
   }
 })
 
+test('sous Linux, refuse au moindre doute sur le réseau', () => {
+  const head = 'Inter-|   Receive\n face |bytes\n'
+  const zero = '0'.repeat(32)
+  const facts = {
+    interfaces: `${head}    lo:       0 0\n`,
+    routes: 'Iface\tDestination\tGateway\n',
+    routes6: `${zero} 00 ${zero} 00 ${zero} ffffffff 00000001 00000000 00200200       lo\n`,
+    hasTailscale: false,
+    localPort: { code: 0, error: '' },
+    localName: { code: 0, error: '' },
+    outsidePort: { code: 1, error: 'bash: connect: Network is unreachable' },
+    outsideName: { code: 2, error: '' },
+  }
+  expect(findNetworkDoubt(facts)).toBeNull()
+  for (const [change, reason] of [
+    [{ interfaces: `${facts.interfaces}  eth0: 12 3\n` }, 'eth0'], [{ interfaces: '' }, 'interfaces'], [{ interfaces: `${head}?` }, 'illisible'],
+    [{ routes: `${facts.routes}eth0\t00000000\t0101A8C0\n` }, 'IPv4'], [{ routes: '' }, 'IPv4'],
+    [{ routes6: facts.routes6.replace('lo\n', 'eth0\n') }, 'IPv6'], [{ routes6: 'illisible' }, 'IPv6'],
+    [{ hasTailscale: true }, 'Tailscale'],
+    [{ outsidePort: { code: 0, error: '' } }, 'joignable'], [{ outsideName: { code: 0, error: '' } }, 'résolu'],
+    // Commande absente ou bloquée : son échec ne prouve pas l'absence de réseau.
+    [{ localPort: { code: null, error: 'ENOENT' } }, 'connexions'], [{ localPort: { code: 127, error: 'bash: not found' } }, 'connexions'],
+    [{ outsidePort: { code: 124, error: '' } }, 'connexions'], [{ outsidePort: { code: 1, error: '' } }, 'connexions'],
+    [{ localName: { code: 127, error: '' } }, 'noms'], [{ outsideName: { code: 124, error: '' } }, 'noms'],
+  ] as const) {
+    expect(findNetworkDoubt({ ...facts, ...change })).toContain(reason)
+  }
+})
+
+test('les journaux gardés ne contiennent ni clé, ni lien secret', () => {
+  const text = withoutSecrets('GET /auth/delete-account?token=abc&x=1 cookie: a.b=c Authorization: Bearer clef /reset-password/lien?y {"password":"mdp"} cle-du-test', ['cle-du-test'])
+  for (const secret of ['abc', 'a.b=c', 'clef', 'lien', 'mdp', 'cle-du-test']) expect(text).not.toContain(secret)
+  expect(text).toContain('GET /auth/delete-account?token=…&x=1')
+})
+
 describe('parcours du site', () => {
   let stack: Awaited<ReturnType<typeof startStack>>
   let browser: any
   const password = crypto.randomUUID()
+  // Bun ne dit pas à afterAll si un test a échoué, ni s'il a dépassé son délai : on compte ceux qui vont au bout.
+  const unfinished = new Set<string>()
+  const journey = (runner: typeof test | typeof test.concurrent, name: string, run: () => unknown, timeout?: number) => runner(name, async () => {
+    unfinished.add(name)
+    await run()
+    unfinished.delete(name)
+  }, timeout)
 
   beforeAll(async () => {
+    unfinished.add('préparation')
     ;[stack, browser] = await Promise.all([startStack(), openBrowser()])
-    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/auth/orders/x', '/shop/coaching-notion', '/events/clarifier-base-notion-vrac-septembre-2026'].map(path => stack.siteUrl + path))
+    await warmUp(browser, ['/auth/signin', '/auth/settings', '/auth/orders', '/auth/orders/x', '/auth/profile', '/shop/coaching-notion', '/events/clarifier-base-notion-vrac-septembre-2026'].map(path => stack.siteUrl + path))
+    unfinished.delete('préparation')
   }, 120_000)
 
   afterAll(async () => {
+    if (stack && unfinished.size) console.error(`📁 Journaux gardés : ${stack.keepLogs([password])}\n   Échec : ${[...unfinished].join(' ; ')}`)
     await browser?.close()
     stack?.stop()
   })
@@ -77,7 +122,7 @@ describe('parcours du site', () => {
     throw new Error(`Aucun mail pour ${email}`)
   }
 
-  test.concurrent('achat : une session de coaching à 100 €, avec connexion en chemin', async () => {
+  journey(test.concurrent, 'achat : une session de coaching à 100 €, avec connexion en chemin', async () => {
     await stack.db.query(`CREATE content:\`coaching-notion\` SET kind = 'offer', slug = 'coaching-notion', title = 'Coaching Notion', url = '/shop/coaching-notion',
       editorial_status = 'published', offer_price_cents = 10000, offer_currency = 'eur'`)
     const { email, uid } = await createAccount('Lou Acheteur')
@@ -227,7 +272,7 @@ describe('parcours du site', () => {
     })
   }, 90_000)
 
-  test.concurrent('suppression : du bouton au dernier clic, puis tout est contrôlé', async () => {
+  journey(test.concurrent, 'suppression : du bouton au dernier clic, puis tout est contrôlé', async () => {
     const alice = await createAccount('Alice Martin')
     const bob = await createAccount('Bob Durand')
     await stack.db.query(
@@ -329,7 +374,7 @@ describe('parcours du site', () => {
     })
   }, 90_000)
 
-  test.concurrent('désinscription : le Ticket Violet est rendu une fois, jamais le Rose', async () => {
+  journey(test.concurrent, 'désinscription : le Ticket Violet est rendu une fois, jamais le Rose', async () => {
     // Aucun atelier à venir n'est publié : la page d'un ancien atelier s'ouvre quelques jours avant sa date.
     const slug = 'clarifier-base-notion-vrac-septembre-2026'
     const { email, uid } = await createAccount('Nora Violette')
@@ -407,7 +452,146 @@ describe('parcours du site', () => {
     expect(await state()).toEqual(['cancelled', 0, 0])
   }, 90_000)
 
-  test('le site n’a rien demandé d’autre à Stripe', () => {
+  journey(test.concurrent, 'profil public : ce que je tape reste, même si le site répond lentement', async () => {
+    const { email, uid } = await createAccount('Zoe Lenoir')
+    const page = await newPage()
+    // Chaque enregistrement répond en retard, ou échoue : `saves` garde ce qui est parti, dans l'ordre.
+    await page.evaluateOnNewDocument(() => {
+      const state = Object.assign(window, { saves: [] as string[], running: 0, overlaps: 0, saveDelay: 0, saveFails: false, loadFails: localStorage.getItem('loadFails') === '1' })
+      const realFetch = window.fetch.bind(window) as typeof fetch
+      window.fetch = Object.assign(async (input: string | URL | Request, init?: RequestInit) => {
+        if (!String(input).endsWith('/api/me/public-profile')) return realFetch(input, init)
+        if (init?.method !== 'PUT') return state.loadFails ? new Response(null, { status: 503 }) : realFetch(input, init)
+        state.saves.push(String(init.body))
+        if (state.running++) state.overlaps++
+        const { saveDelay, saveFails } = state
+        const response = saveFails ? new Response(null, { status: 503 }) : await realFetch(input, init)
+        await new Promise(done => setTimeout(done, saveDelay))
+        state.running--
+        return response
+      }, realFetch)
+    })
+    const set = (values: Record<string, unknown>) => page.evaluate((next: object) => { Object.assign(window, next) }, values)
+    const focus = async (label: string) => {
+      const handle = await page.waitForFunction((text: string) => [...document.querySelectorAll('.profile-form label')]
+        .find(element => element.textContent?.trim().startsWith(text))?.querySelector('input:not(:disabled), textarea:not(:disabled), select:not(:disabled)') ?? null, { timeout: 15_000 }, label)
+      await handle.click({ count: 3 })
+    }
+    const type = async (label: string, text: string, delay = 60) => {
+      await focus(label)
+      await page.keyboard.type(text, { delay })
+    }
+    const value = (label: string) => page.evaluate((text: string) => [...document.querySelectorAll('.profile-form label')]
+      .find(element => element.textContent?.trim().startsWith(text))?.querySelector<HTMLInputElement>('input, textarea')?.value ?? null, label)
+    const rows = () => page.$$eval('.profile-link', (elements: Element[]) => elements.length)
+    const stored = async () => {
+      const [found] = await stack.db.query<[any[]]>('SELECT * FROM public_profile WHERE user_id = $uid', { uid })
+      return found[0]
+    }
+    const links = async () => (await stored())?.social_links.map((link: any) => [link.label, link.url])
+    const eventually = async (check: () => Promise<void>) => {
+      for (let attempt = 0; ; attempt++) {
+        try { return await check() } catch (error) { if (attempt >= 60) throw error }
+        await Bun.sleep(200)
+      }
+    }
+
+    await onPage(page, async () => {
+      await page.goto(`${stack.siteUrl}/auth/signin`, { waitUntil: 'domcontentloaded' })
+      await fillSignIn(page, email)
+      await page.waitForFunction(() => location.pathname !== '/auth/signin', { timeout: 15_000 })
+      await page.goto(`${stack.siteUrl}/auth/profile`, { waitUntil: 'domcontentloaded' })
+      await focus('Ton nom')
+
+      // Une ligne vide attend, même après un enregistrement.
+      await clickText(page, 'Ajouter un lien')
+      await Bun.sleep(2_500)
+      expect(await rows()).toBe(1)
+      expect(await stored()).toBeUndefined()
+
+      // Titre, attente, puis adresse lente pendant que les réponses tardent : rien ne bouge.
+      await set({ saveDelay: 1_000 })
+      await page.select('.profile-link select', 'other')
+      await type('Nom du lien', 'Mon journal ')
+      await Bun.sleep(1_500)
+      expect(await value('Nom du lien')).toBe('Mon journal ')
+      await type('Adresse', 'exemple.fr/mon', 200)
+      await Bun.sleep(2_300)
+      expect(await value('Adresse')).toBe('exemple.fr/mon')
+      await page.keyboard.type('-journal', { delay: 200 })
+      await page.keyboard.press('Tab')
+      expect([await rows(), await value('Adresse')]).toEqual([1, 'https://exemple.fr/mon-journal'])
+      await eventually(async () => expect(await links()).toEqual([['Mon journal', 'https://exemple.fr/mon-journal']]))
+
+      // Les autres champs, avec une espace à la fin et une pause plus longue que l'enregistrement.
+      for (const [label, start, end] of [
+        ['Ce que tu fais', 'Je dessine ', 'des cartes'], ['Quelques mots', 'Bonjour ! ', 'Bienvenue ici.'], ['Ton nom', 'Zoe ', 'Lenoir'], [new URL(stack.siteUrl).host, 'zoe-', 'dessine'],
+      ] as const) {
+        await type(label, start)
+        await Bun.sleep(2_300)
+        expect(await value(label)).toBe(start)
+        await page.keyboard.type(end, { delay: 60 })
+        expect(await value(label)).toBe(start + end)
+      }
+      // Deux changements rapides pendant un enregistrement : le dernier gagne.
+      const clickSwitch = async (index: number) => (await page.$$('.profile-switch input'))[index].click()
+      await clickSwitch(0)
+      await clickSwitch(1)
+      await clickSwitch(1)
+      await clickSwitch(1)
+      await eventually(async () => expect(await stored()).toMatchObject({
+        headline: 'Je dessine des cartes', bio: 'Bonjour ! Bienvenue ici.', display_name: 'Zoe Lenoir', profile_name: 'zoe-dessine', visibility: { show_badges: true, show_public_events: true },
+      }))
+      expect(await page.evaluate('overlaps')).toBe(0)
+
+      // Une adresse impossible s'explique, reste à l'écran et n'abîme pas ce qui est déjà enregistré.
+      await set({ saveDelay: 0 })
+      await clickText(page, 'Ajouter un lien')
+      const second = (await page.$$('.profile-link input[type="url"]'))[1]
+      for (const [typed, message] of [['pas une adresse', 'Cette adresse est incomplète'], ['javascript:alert(1)', 'commence par https://']] as const) {
+        await second.click({ count: 3 })
+        await page.keyboard.type(typed)
+        await type('Ce que tu fais', `Avec ${typed.length} lettres`)
+        await waitForText(page, message)
+        await eventually(async () => expect((await stored()).headline).toBe(`Avec ${typed.length} lettres`))
+        expect(await second.evaluate((input: HTMLInputElement) => input.value)).toBe(typed)
+        expect(await links()).toEqual([['Mon journal', 'https://exemple.fr/mon-journal']])
+      }
+      await second.click({ count: 3 })
+      await page.keyboard.type('http://exemple.org/')
+      await page.keyboard.press('Tab')
+      const both = [['Mon journal', 'https://exemple.fr/mon-journal'], ['Site', 'http://exemple.org/']]
+      await eventually(async () => expect(await links()).toEqual(both))
+      expect(await page.$$('.profile-form [role="alert"]')).toHaveLength(0)
+
+      // Le serveur refuse : c'est dit, et le texte attend.
+      await set({ saveFails: true })
+      await type('Quelques mots', 'Texte à garder')
+      await waitForText(page, 'Ce que tu as écrit reste ici.')
+      expect(await value('Quelques mots')).toBe('Texte à garder')
+      await set({ saveFails: false })
+      await clickText(page, 'Réessayer')
+      await eventually(async () => expect((await stored()).bio).toBe('Texte à garder'))
+
+      // La page ne se charge pas : on ne peut pas remplacer ce qui est enregistré par des champs vides.
+      await page.evaluate(() => localStorage.setItem('loadFails', '1'))
+      await page.reload({ waitUntil: 'domcontentloaded' })
+      await waitForText(page, 'Ta page ne se charge pas')
+      expect(await page.$$('.profile-form :is(input:not([type="file"]), textarea):not(:disabled)')).toHaveLength(0)
+      await set({ loadFails: false })
+      await clickText(page, 'Réessayer')
+      await focus('Quelques mots')
+      expect([await value('Quelques mots'), await rows()]).toEqual(['Texte à garder', 2])
+
+      // En ligne, la page publique montre les deux liens.
+      await clickText(page, 'Mettre ma page en ligne')
+      await waitForText(page, 'Voir ma page')
+      await page.goto(`${stack.siteUrl}/u/zoe-dessine`, { waitUntil: 'domcontentloaded' })
+      expect(await page.$$eval('nav[aria-label="Liens de Zoe Lenoir"] a', (items: HTMLAnchorElement[]) => items.map(item => [item.textContent!.trim(), item.href]))).toEqual(both)
+    })
+  }, 120_000)
+
+  journey(test, 'le site n’a rien demandé d’autre à Stripe', () => {
     expect(stack.stripe.unexpected).toEqual([])
   })
 })
