@@ -672,6 +672,20 @@ describe('parcours du site', () => {
     expect([response.status, html.includes('Cette page joue à cache-cache'), html.includes('s’est envolée')]).toEqual([404, true, false])
   })
 
+  journey(test.concurrent, 'recherche : un lien en haut du blog et en pied de page, sur ordinateur et téléphone', async () => {
+    const page = await newPage()
+    await onPage(page, async () => {
+      for (const width of [1280, 375]) {
+        await page.setViewport({ width, height: 800 })
+        for (const scope of ['main', 'footer']) {
+          await page.goto(`${stack.siteUrl}/blog`, { waitUntil: 'domcontentloaded' })
+          await clickText(page, 'Rechercher', scope)
+          await page.waitForFunction(() => location.pathname === '/search', { timeout: 15_000 })
+        }
+      }
+    })
+  }, 60_000)
+
   journey(test, 'le site n’a rien demandé d’autre à Stripe', () => {
     expect(stack.stripe.unexpected).toEqual([])
   })
