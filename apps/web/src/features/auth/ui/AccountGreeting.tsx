@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { Camera } from 'lucide-react'
 
 import { authClient } from '@/lib/auth-client'
@@ -10,9 +10,14 @@ const UPLOAD_ERRORS: Record<string, string> = {
   invalid_type: 'Choisis une image JPG, PNG, GIF ou WebP.',
 }
 
+const neverChanges = () => () => {}
+
 /** « Bonjour » et photo du compte, avec le changement de photo. */
 export default function AccountGreeting() {
-  const user = authClient.useSession().data?.user
+  // Le menu peut connaître le compte avant cette partie : React part du HTML du serveur, sans compte, puis l'affiche aussitôt.
+  const isHydrated = useSyncExternalStore(neverChanges, () => true, () => false)
+  const session = authClient.useSession()
+  const user = isHydrated ? session.data?.user : undefined
   const inputRef = useRef<HTMLInputElement>(null)
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)

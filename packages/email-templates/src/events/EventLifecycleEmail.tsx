@@ -21,9 +21,9 @@ export const lifecycleDefinitions: Record<EventLifecycleTemplate, EventLifecycle
   event_confirmation: {
     template: "event_confirmation",
     subject: eventTitle => `Confirmation d'inscription — ${eventTitle}`,
-    preview: eventTitle => `Votre inscription à ${eventTitle} est confirmée`,
-    introText: eventTitle => `Votre inscription à l'événement "${eventTitle}" est bien confirmée ✅`,
-    introNode: eventTitle => <>Votre inscription à l'événement <strong>{eventTitle}</strong> est bien confirmée ✅</>,
+    preview: eventTitle => `Ton inscription à ${eventTitle} est confirmée`,
+    introText: eventTitle => `Ton inscription à l'événement "${eventTitle}" est bien confirmée ✅`,
+    introNode: eventTitle => <>Ton inscription à l'événement <strong>{eventTitle}</strong> est bien confirmée ✅</>,
     closing: "À très vite,",
     includeTestimonialCta: false,
     includeEventDetails: true,

@@ -6,6 +6,11 @@
   max-width: 12ch;
 }
 
+.blog-listing__search {
+  display: inline-block;
+  margin-top: 16px;
+}
+
 .blog-listing__featured {
   display: grid;
   grid-template-columns: 1.25fr 1fr;

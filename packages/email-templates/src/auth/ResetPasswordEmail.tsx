@@ -8,11 +8,11 @@ export function ResetPasswordEmail({ userName, resetUrl }: ResetPasswordEmailDat
   const greeting = userName?.trim() ? `Bonjour ${userName.trim()},` : "Bonjour,"
 
   return (
-    <BaseEmail preview="Configuration de votre mot de passe" footerReason="Vous recevez cet email car une configuration de mot de passe a été demandée.">
+    <BaseEmail preview="Choisis ton mot de passe" footerReason="Tu reçois ce mail parce qu’un nouveau mot de passe a été demandé pour ton compte.">
       <Text style={styles.body}>{greeting}</Text>
-      <Text style={styles.body}>Vous avez demandé à configurer ou mettre à jour le mot de passe de votre compte.</Text>
+      <Text style={styles.body}>Tu as demandé à choisir ou changer ton mot de passe.</Text>
       <Button href={resetUrl} style={styles.button}>Choisir mon mot de passe →</Button>
-      <Text style={styles.muted}>Ce lien est valable 1 heure. Si vous n'avez pas fait cette demande, ignorez cet email.</Text>
+      <Text style={styles.muted}>Ce lien marche pendant 1 heure. Ce n’est pas toi ? Ignore ce mail.</Text>
       <Text style={styles.signature}>Jérémie</Text>
     </BaseEmail>
   )
@@ -20,7 +20,7 @@ export function ResetPasswordEmail({ userName, resetUrl }: ResetPasswordEmailDat
 
 export async function renderResetPasswordEmail(data: ResetPasswordEmailData): Promise<RenderedTransactionalEmail> {
   const { html, text } = await renderReactEmail(<ResetPasswordEmail {...data} />)
-  return { subject: "Configuration de votre mot de passe", html, text, attachments: [] }
+  return { subject: "Choisis ton mot de passe", html, text, attachments: [] }
 }
 
 const styles = {

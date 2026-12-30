@@ -13,6 +13,8 @@ const state = await loadPublicProfile(profileName)
 
 if (state.status === "not-found") {
   Astro.response.status = 404
+  // Sinon Astro remplace cette page par celle de 404.astro.
+  Astro.response.headers.set("X-Astro-Reroute", "no")
 } else if (state.status === "error") {
   Astro.response.status = 502
 }

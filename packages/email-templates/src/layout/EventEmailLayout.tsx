@@ -12,7 +12,7 @@ export function EventEmailLayout({ preview, children, jsonLd }: EventEmailLayout
     <BaseEmail
       preview={preview}
       jsonLd={jsonLd}
-      footerReason="Vous recevez cet email car vous êtes inscrit·e à un événement."
+      footerReason="Tu reçois ce mail car tu es inscrit·e à un événement."
     >
       {children}
     </BaseEmail>

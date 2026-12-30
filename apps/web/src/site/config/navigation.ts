@@ -73,6 +73,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: 'Infos utiles',
     links: [
+      { href: '/search', label: 'Rechercher' },
       { href: '/mentions-legales', label: 'Mentions légales' },
       { href: '/confidentialite', label: 'Confidentialité' },
     ],

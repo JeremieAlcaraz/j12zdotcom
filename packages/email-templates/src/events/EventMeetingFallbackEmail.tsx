@@ -21,7 +21,7 @@ export function EventMeetingFallbackEmail({
   eventUrl: string
 }) {
   return (
-    <EventEmailLayout preview="Nouveau lien visio pour votre événement">
+    <EventEmailLayout preview="Nouveau lien visio pour ton événement">
       <Text style={styles.body}>{greeting}</Text>
       <Section style={styles.warningCard}>
         <Text style={styles.warningTitle}>⚠️ Information importante</Text>

@@ -97,7 +97,7 @@ export function lifecycleDescription(template: EventLifecycleTemplate, eventUrl:
     : template === "event_reminder_h1"
       ? "Rappel H-1"
       : template === "event_post_event_h1"
-        ? "Merci pour votre participation"
+        ? "Merci pour ta participation"
         : "Inscription confirmée"
   return `${label} — ${eventUrl || ""}`.trim()
 }

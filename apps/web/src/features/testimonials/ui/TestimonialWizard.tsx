@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
+import { authClient } from '@/lib/auth-client'
 import type { WizardData } from './types'
 import { isValidUrl } from './isValidUrl'
 import Step1Identity from './steps/Step1Identity'
@@ -25,6 +26,8 @@ export default function TestimonialWizard({ userName, userAvatar, offerSlug, off
     offerSlugs: offerSlug ? [offerSlug] : undefined,
     offerType,
   })
+  const [savedName, setSavedName] = useState(userName)
+  const [isSavingName, setIsSavingName] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isFinished, setIsFinished] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -32,11 +35,32 @@ export default function TestimonialWizard({ userName, userAvatar, offerSlug, off
   const updateData = (patch: Partial<WizardData>) => setData(current => ({ ...current, ...patch }))
 
   const hasWords = data.type === 'video' ? isValidUrl(data.videoUrl ?? '') : (data.quote?.trim().length ?? 0) >= 10
-  const canContinue = step === 1 ? Boolean(data.name) : hasWords && (data.rating ?? 0) >= 1
+  const canContinue = step === 1 ? Boolean(data.name?.trim()) && !isSavingName : hasWords && (data.rating ?? 0) >= 1
 
   const goTo = (next: number) => {
     setError(null)
     setStep(next)
+  }
+
+  /** L'avis est signé avec le nom du compte : un nom choisi ici y est d'abord enregistré. */
+  const handleContinue = async () => {
+    const name = data.name?.trim() ?? ''
+    if (step === 1 && name !== savedName) {
+      setError(null)
+      setIsSavingName(true)
+      try {
+        const result = await authClient.updateUser({ name })
+        if (result.error) throw new Error('update_failed')
+        setSavedName(name)
+        updateData({ name })
+      } catch {
+        setError('Ton nom n’est pas enregistré. Réessaie dans un instant.')
+        return
+      } finally {
+        setIsSavingName(false)
+      }
+    }
+    goTo(step + 1)
   }
 
   const handleSelectFormat = (type: 'text' | 'video') => {
@@ -104,7 +128,7 @@ export default function TestimonialWizard({ userName, userAvatar, offerSlug, off
           exit={{ x: -20, opacity: 0 }}
           transition={{ duration: 0.3 }}
         >
-          {step === 1 && <Step1Identity data={{ name: data.name ?? userName, role: data.role, avatar: data.avatar }} onUpdate={updateData} />}
+          {step === 1 && <Step1Identity data={{ name: data.name ?? userName, role: data.role, avatar: data.avatar }} asksName={!userName} onUpdate={updateData} />}
           {step === 2 && <Step2Format onSelect={handleSelectFormat} />}
           {step === 3 && <Step3Words data={data} onUpdate={updateData} />}
           {step === 4 && <Step4Review data={data} />}
@@ -119,7 +143,7 @@ export default function TestimonialWizard({ userName, userAvatar, offerSlug, off
             {isSubmitting ? 'J’envoie ton avis…' : 'Envoyer mon avis'}
           </button>
         ) : step !== 2 && (
-          <button type="button" className="soft-button" disabled={!canContinue} onClick={() => goTo(step + 1)}>Continuer</button>
+          <button type="button" className="soft-button" disabled={!canContinue} onClick={() => void handleContinue()}>Continuer</button>
         )}
         {step > 1 && <button type="button" className="soft-link" disabled={isSubmitting} onClick={() => goTo(step - 1)}>Revenir</button>}
       </div>

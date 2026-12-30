@@ -5,10 +5,12 @@ import ReviewPhoto from '../ReviewPhoto'
 
 interface Step1Props {
   data: Pick<WizardData, 'name' | 'role' | 'avatar'>
+  /** Le compte n'a pas de nom : il se choisit ici. */
+  asksName: boolean
   onUpdate: (patch: Partial<WizardData>) => void
 }
 
-export default function Step1Identity({ data, onUpdate }: Step1Props) {
+export default function Step1Identity({ data, asksName, onUpdate }: Step1Props) {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleFile = (file: File | undefined) => {
@@ -32,11 +34,28 @@ export default function Step1Identity({ data, onUpdate }: Step1Props) {
           </button>
           <input ref={fileInputRef} type="file" accept="image/*" hidden onChange={event => handleFile(event.target.files?.[0])} />
         </div>
-        <p>
-          <b>{data.name}</b>
-          <small>Le nom de ton compte</small>
-        </p>
+        {!asksName && (
+          <p>
+            <b>{data.name}</b>
+            <small>Le nom de ton compte</small>
+          </p>
+        )}
       </div>
+      {asksName && (
+        <label>
+          Ton prénom ou ton surnom
+          <input
+            type="text"
+            className="soft-field"
+            placeholder="Camille"
+            autoComplete="nickname"
+            maxLength={18}
+            value={data.name ?? ''}
+            onChange={event => onUpdate({ name: event.target.value })}
+          />
+          <small>Il apparaîtra à côté de ton avis</small>
+        </label>
+      )}
       <label>
         Ton métier ou ton entreprise
         <input
