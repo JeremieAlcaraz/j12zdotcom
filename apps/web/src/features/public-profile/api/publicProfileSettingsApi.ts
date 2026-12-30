@@ -24,15 +24,19 @@ type ApiResult<T> = {
   error?: unknown
 }
 
+const SAVE_ERROR = "Ta page ne s’enregistre pas pour le moment. Ce que tu as écrit reste ici."
+
 function apiErrorMessage(response: Response): string {
   if (response.status === 409) return "Cette adresse est déjà prise."
-  return "Ta page ne s’enregistre pas pour le moment."
+  return SAVE_ERROR
 }
 
 export async function getMyPublicProfile(): Promise<EditablePublicProfile | null> {
   const response = await fetch("/api/me/public-profile", {
     credentials: "include",
     headers: { Accept: "application/json" },
+  }).catch(() => {
+    throw new Error("Ta page ne se charge pas pour le moment.")
   })
 
   if (!response.ok) throw new Error("Ta page ne se charge pas pour le moment.")
@@ -43,6 +47,7 @@ export async function getMyPublicProfile(): Promise<EditablePublicProfile | null
 }
 
 export async function saveMyPublicProfile(patch: PublicProfileSettingsPatch): Promise<EditablePublicProfile> {
+  const body = JSON.stringify(patch)
   const response = await fetch("/api/me/public-profile", {
     method: "PUT",
     credentials: "include",
@@ -50,13 +55,19 @@ export async function saveMyPublicProfile(patch: PublicProfileSettingsPatch): Pr
       Accept: "application/json",
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(patch),
+    body,
+    // Finit même si la personne change de page. Le navigateur refuse au-delà de 64 Ko, par exemple avec une photo.
+    keepalive: body.length < 20_000,
+    // Une réponse qui n'arrive jamais bloquerait les enregistrements suivants
+    signal: AbortSignal.timeout(30_000),
+  }).catch(() => {
+    throw new Error(SAVE_ERROR)
   })
 
   if (!response.ok) throw new Error(apiErrorMessage(response))
 
   const payload = await response.json() as ApiResult<EditablePublicProfile>
-  if (!payload.success || !payload.data) throw new Error("Ta page ne s’enregistre pas pour le moment.")
+  if (!payload.success || !payload.data) throw new Error(SAVE_ERROR)
   return payload.data
 }
 

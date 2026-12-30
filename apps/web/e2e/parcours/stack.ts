@@ -175,9 +175,10 @@ export async function startStack() {
     const { closeClient, createClient } = await import('@jeremie/db')
     const db = await createClient()
     cleanups.push(() => void closeClient())
-    // Comme en ligne, les tables des factures et des adresses viennent seulement de leur migration.
+    // Comme en ligne, les tables des factures et des adresses, et les champs des liens, viennent seulement de leur migration.
     await (await import('../../../../packages/db/migrations/2026-12-28-invoices')).default.up(db)
     await (await import('../../../../packages/db/migrations/2026-12-28-billing-profiles')).default.up(db)
+    await (await import('../../../../packages/db/migrations/2026-12-30-public-profile-link-fields')).default.up(db)
     const [users] = await db.query<[unknown[]]>('SELECT VALUE id FROM user')
     if (users.length) throw new Error('Parcours refusé : la base contient déjà des comptes')
 
