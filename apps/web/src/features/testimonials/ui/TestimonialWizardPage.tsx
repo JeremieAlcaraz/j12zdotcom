@@ -40,7 +40,7 @@ export default function TestimonialWizardPage() {
 
         setSession({
           status: 'ready',
-          userName: String(sessionUser.name ?? ''),
+          userName: String(sessionUser.name ?? '').trim(),
           userAvatar: resolveAuthAvatarUrl(sessionUser),
         })
       } catch {

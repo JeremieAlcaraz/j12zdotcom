@@ -1,7 +1,6 @@
 type AuthAvatarUser = {
   id?: unknown
   name?: unknown
-  email?: unknown
   image?: unknown
   avatarUrl?: unknown
 }
@@ -35,10 +34,10 @@ function loadImage(dataUrl: string): Promise<HTMLImageElement> {
   })
 }
 
+/** L'adresse mail n'y entre jamais : ce texte part chez DiceBear et reste lisible dans l'adresse de l'image. */
 export function buildAuthAvatarSeed(user: AuthAvatarUser): string {
   return (
     nonEmptyString(user.name) ??
-    nonEmptyString(user.email) ??
     nonEmptyString(user.id) ??
     'user'
   )

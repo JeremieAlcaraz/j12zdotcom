@@ -632,6 +632,38 @@ describe('parcours du site', () => {
     }
   }, 90_000)
 
+  journey(test.concurrent, 'avis : un compte sans nom en choisit un, et son mail ne sort jamais', async () => {
+    const { email, uid } = await createAccount('Nora Discrete')
+    await stack.db.query(`UPDATE type::record('user', $id) SET name = ''`, { id: uid.replace(/^user:/, '') })
+    const page = await newPage()
+    const asked: string[] = []
+    page.on('request', (request: any) => asked.push(decodeURIComponent(request.url())))
+    const canContinue = () => page.evaluate(() => [...document.querySelectorAll('button')].some(button => button.innerText.trim() === 'Continuer' && !button.disabled))
+    await onPage(page, async () => {
+      await page.goto(`${stack.siteUrl}/testimonial`, { waitUntil: 'domcontentloaded' })
+      await page.waitForFunction(() => location.pathname === '/auth/signin', { timeout: 15_000 })
+      await fillSignIn(page, email)
+      await waitForText(page, 'Il apparaîtra à côté de ton avis')
+      expect(await canContinue()).toBe(false)
+      await page.type('input[autocomplete="nickname"]', '  ')
+      expect(await canContinue()).toBe(false)
+      await page.type('input[autocomplete="nickname"]', 'Nora')
+      await clickText(page, 'Continuer')
+      await clickText(page, 'J’écris')
+      await page.waitForSelector('.review textarea', { timeout: 15_000 })
+      expect((await stack.db.query<[string[]]>(`SELECT VALUE name FROM user WHERE email = $email`, { email }))[0]).toEqual(['Nora'])
+      await page.type('.review textarea', 'Un atelier très doux.')
+      await page.click('.review-stars button[aria-label="5 sur 5"]')
+      await clickText(page, 'Continuer')
+      await clickText(page, 'Envoyer mon avis')
+      await waitForText(page, 'Merci pour tes mots !')
+      const [reviews] = await stack.db.query<[{ author: string; avatar?: string }[]]>('SELECT * FROM testimonial WHERE userId = $uid', { uid })
+      expect(reviews.map(review => review.author)).toEqual(['Nora'])
+      expect(JSON.stringify(reviews)).not.toContain(encodeURIComponent(email))
+      expect(asked.filter(url => url.includes('dicebear') && url.includes('@'))).toEqual([])
+    })
+  }, 90_000)
+
   journey(test, 'le site n’a rien demandé d’autre à Stripe', () => {
     expect(stack.stripe.unexpected).toEqual([])
   })
