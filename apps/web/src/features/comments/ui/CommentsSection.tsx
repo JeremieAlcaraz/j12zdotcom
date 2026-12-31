@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
 import { toast } from 'sonner'
 
 import { usePublicCaptchaConfig } from '@shared/captcha/usePublicCaptchaConfig'
@@ -8,6 +7,8 @@ import type { CommentReactionEmoji } from '../model/reactions'
 import type { CommentReactionSummary, CommentsApiResponse, CommentTargetType, CommentsSectionVariant, PublicComment } from '../model/types'
 import CommentCard from './CommentCard'
 import CommentComposer from './CommentComposer'
+import CommentNote from './CommentNote'
+import './comments-wall.css'
 
 const COMMENTS_API_BASE = '/bff'
 const DRAFT_STORAGE_PREFIX = 'comments:draft:'
@@ -22,88 +23,10 @@ function formatDate(value: string) {
   }).format(date)
 }
 
-function getSectionClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'rounded-[32px] p-8 soft-shadow'
-  return 'mx-auto mt-12 max-w-3xl rounded-3xl border border-base-300 bg-base-100/90 p-6 shadow-sm md:p-8'
-}
+const PAGE_SIZE = 5
 
-function getSectionStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return {
-    backgroundColor: 'var(--event-card-bg)',
-    borderColor: 'var(--card-border)',
-    boxShadow: 'var(--event-card-glow)',
-  }
-}
-
-function getTitleClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'text-2xl font-bold mb-6 font-display'
-  return 'text-2xl font-semibold'
-}
-
-function getListWrapperClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'space-y-4'
-  return 'mb-6 space-y-4'
-}
-
-function getLoadingNode(variant: CommentsSectionVariant) {
-  if (variant === 'event') return <p style={{ color: 'var(--card-text-muted)' }}>Chargement des commentaires…</p>
-  return <p className="text-sm text-base-content/60">Chargement des commentaires…</p>
-}
-
-function getErrorNode(variant: CommentsSectionVariant, error: string) {
-  if (variant === 'event') {
-    return (
-      <p
-        className="rounded-xl border px-3 py-2 text-sm"
-        style={{ borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}
-      >
-        {error}
-      </p>
-    )
-  }
-
-  return (
-    <p className="rounded-xl border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning-content">
-      {error}
-    </p>
-  )
-}
-
-function getEmptyNode(variant: CommentsSectionVariant, message: string) {
-  if (variant === 'event') {
-    return <p className="text-base" style={{ color: 'var(--card-text-muted)' }}>{message}</p>
-  }
-
-  return (
-    <p className="rounded-xl border border-base-300 bg-base-200/40 px-3 py-3 text-sm text-base-content/70">
-      {message}
-    </p>
-  )
-}
-
-function getSuccessNode(variant: CommentsSectionVariant, message: string) {
-  if (variant === 'event') {
-    return (
-      <p
-        className="mb-4 rounded-xl border px-3 py-2 text-sm"
-        style={{ borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}
-      >
-        {message}
-      </p>
-    )
-  }
-
-  return (
-    <p className="mb-4 rounded-xl border border-success/30 bg-success/10 px-3 py-2 text-sm text-success-content">
-      {message}
-    </p>
-  )
-}
-
-function getLoadMoreStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return { borderColor: 'var(--card-border)', color: 'var(--card-text)' }
+function countMessages(comments: PublicComment[]) {
+  return comments.reduce((total, comment) => total + 1 + (comment.replies?.length ?? 0), 0)
 }
 
 function applyReactionToggle(
@@ -211,7 +134,7 @@ export default function CommentsSection({
   const reactionMutationSeqRef = useRef<Map<string, number>>(new Map())
 
   const [comments, setComments] = useState<PublicComment[]>([])
-  const [displayCount, setDisplayCount] = useState(5)
+  const [displayCount, setDisplayCount] = useState(PAGE_SIZE)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [content, setContent] = useState('')
@@ -378,7 +301,9 @@ export default function CommentsSection({
       setContent('')
       setCaptchaToken(null)
       setCaptchaResetSignal(value => value + 1)
-      setSubmitMessage('Commentaire envoyé ✅ Il est en attente de modération.')
+      setSubmitMessage(variant === 'event'
+        ? 'Merci\u00a0! Ton message apparaîtra après relecture.'
+        : 'Commentaire envoyé ✅ Il est en attente de modération.')
       if (typeof window !== 'undefined') window.sessionStorage.removeItem(draftStorageKey)
       await fetchComments()
     } catch {
@@ -386,7 +311,7 @@ export default function CommentsSection({
     } finally {
       setSubmitting(false)
     }
-  }, [captchaConfig.enabled, captchaToken, content, draftStorageKey, fetchComments, submitting, targetRef, targetType])
+  }, [captchaConfig.enabled, captchaToken, content, draftStorageKey, fetchComments, submitting, targetRef, targetType, variant])
 
   useEffect(() => {
     void fetchComments()
@@ -427,24 +352,100 @@ export default function CommentsSection({
     }
   }, [content, draftStorageKey])
 
-  return (
-    <section id="comments-section" className={getSectionClassName(variant)} style={getSectionStyle(variant)}>
-      {variant === 'blog' ? (
-        <div className="mb-6">
-          <h2 className={getTitleClassName(variant)}>Commentaires ({comments.length})</h2>
+  const composer = (
+    <CommentComposer
+      variant={variant}
+      textareaRef={textareaRef}
+      content={content}
+      setContent={setContent}
+      captchaEnabled={captchaConfig.enabled}
+      turnstileSiteKey={turnstileSiteKey}
+      setCaptchaToken={setCaptchaToken}
+      captchaResetSignal={captchaResetSignal}
+      submitting={submitting}
+      submitMessage={submitMessage}
+      redirectTo={redirectTo}
+      returnFocusKey={returnFocusKey}
+      onSubmit={submitComment}
+      placeholder={placeholder}
+      showCharacterCount={showCharacterCount}
+    />
+  )
+
+  if (variant === 'event') {
+    const messageCount = countMessages(comments)
+    // Un rechargement garde les notes en place : l'accusé d'envoi d'une réponse vit dans sa note.
+    const status = comments.length > 0
+      ? null
+      : loading ? 'Chargement des commentaires…' : error ?? emptyMessage
+
+    return (
+      <section id="comments-section" className="comments-wall">
+        <div className="comments-wall__head">
+          <h2>Commentaires</h2>
+          {messageCount > 0 && (
+            <p>{messageCount > 1 ? `${messageCount} messages, les plus récents d’abord` : '1 message'}</p>
+          )}
         </div>
-      ) : (
-        <h2 className={getTitleClassName(variant)}>Commentaires ({comments.length})</h2>
+
+        <ul className="comments-wall__notes">
+          <li>{composer}</li>
+          {status && <li className="comment-note"><p>{status}</p></li>}
+          {comments.slice(0, displayCount).map((comment, index) => (
+            <CommentNote
+              key={comment.id}
+              comment={comment}
+              index={index}
+              onReact={toggleReaction}
+              targetType={targetType}
+              targetRef={targetRef}
+              redirectTo={redirectTo}
+              captchaEnabled={captchaConfig.enabled}
+              turnstileSiteKey={turnstileSiteKey}
+              onReplySubmitted={fetchComments}
+            />
+          ))}
+        </ul>
+
+        {displayCount < comments.length && (
+          <button
+            type="button"
+            className="comments-wall__more soft-button soft-button--outline"
+            onClick={() => setDisplayCount(count => count + PAGE_SIZE + 1)}
+          >
+            Voir plus de messages ({comments.length - displayCount})
+          </button>
+        )}
+      </section>
+    )
+  }
+
+  return (
+    <section id="comments-section" className="mx-auto mt-12 max-w-3xl rounded-3xl border border-base-300 bg-base-100/90 p-6 shadow-sm md:p-8">
+      <div className="mb-6">
+        <h2 className="text-2xl font-semibold">Commentaires ({comments.length})</h2>
+      </div>
+
+      {replySubmitMessage && (
+        <p className="mb-4 rounded-xl border border-success/30 bg-success/10 px-3 py-2 text-sm text-success-content">
+          {replySubmitMessage}
+        </p>
       )}
 
-      {replySubmitMessage && getSuccessNode(variant, replySubmitMessage)}
+      <div className="mb-6 space-y-4">
+        {loading && <p className="text-sm text-base-content/60">Chargement des commentaires…</p>}
 
-      <div className={getListWrapperClassName(variant)}>
-        {loading && getLoadingNode(variant)}
+        {!loading && error && (
+          <p className="rounded-xl border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning-content">
+            {error}
+          </p>
+        )}
 
-        {!loading && error && getErrorNode(variant, error)}
-
-        {!loading && !error && comments.length === 0 && getEmptyNode(variant, emptyMessage)}
+        {!loading && !error && comments.length === 0 && (
+          <p className="rounded-xl border border-base-300 bg-base-200/40 px-3 py-3 text-sm text-base-content/70">
+            {emptyMessage}
+          </p>
+        )}
 
         {!loading && !error && comments.length > 0 && (
           <ul className="space-y-3">
@@ -452,7 +453,6 @@ export default function CommentsSection({
               <CommentCard
                 key={comment.id}
                 comment={comment}
-                variant={variant}
                 formatDate={formatDate}
                 onReact={toggleReaction}
                 targetType={targetType}
@@ -469,32 +469,15 @@ export default function CommentsSection({
         {displayCount < comments.length && (
           <button
             type="button"
-            onClick={() => setDisplayCount(d => d + 5)}
+            onClick={() => setDisplayCount(d => d + PAGE_SIZE)}
             className="btn btn-outline btn-sm mt-2"
-            style={getLoadMoreStyle(variant)}
           >
             Voir plus ({comments.length - displayCount})
           </button>
         )}
       </div>
 
-      <CommentComposer
-        variant={variant}
-        textareaRef={textareaRef}
-        content={content}
-        setContent={setContent}
-        captchaEnabled={captchaConfig.enabled}
-        turnstileSiteKey={turnstileSiteKey}
-        setCaptchaToken={setCaptchaToken}
-        captchaResetSignal={captchaResetSignal}
-        submitting={submitting}
-        submitMessage={submitMessage}
-        redirectTo={redirectTo}
-        returnFocusKey={returnFocusKey}
-        onSubmit={submitComment}
-        placeholder={placeholder}
-        showCharacterCount={showCharacterCount}
-      />
+      {composer}
     </section>
   )
 }

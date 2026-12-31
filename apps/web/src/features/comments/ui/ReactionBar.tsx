@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import { AuthRequiredAction } from '@features/auth'
@@ -16,24 +15,11 @@ type ReactionBarProps = {
 function getBadgeClassName(reaction: CommentReactionSummary, variant: CommentsSectionVariant) {
   const base = 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40'
 
-  if (variant === 'event') {
-    return `${base} hover:bg-base-100/15`
-  }
+  if (variant === 'event') return 'comment-reaction'
 
   return reaction.viewerReacted
     ? `${base} border-primary/50 bg-primary/15 text-[var(--ds-primary-ink)] hover:bg-primary/20`
     : `${base} border-base-content/20 bg-base-100 text-base-content/80 hover:border-base-content/30 hover:bg-base-200/80`
-}
-
-function getBadgeStyle(reaction: CommentReactionSummary, variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return {
-    backgroundColor: reaction.viewerReacted
-      ? 'color-mix(in srgb, var(--card-text) 8%, transparent)'
-      : 'transparent',
-    borderColor: reaction.viewerReacted ? 'var(--card-text)' : 'var(--card-border)',
-    color: 'var(--card-text)',
-  }
 }
 
 export default function ReactionBar({ reactions, variant, onReact }: ReactionBarProps) {
@@ -41,7 +27,7 @@ export default function ReactionBar({ reactions, variant, onReact }: ReactionBar
   const visibleReactions = reactions.filter(reaction => reaction.count > 0)
 
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-2">
+    <div className={variant === 'event' ? 'contents' : 'mt-4 flex flex-wrap items-center gap-2'}>
       <AnimatePresence initial={false}>
         {visibleReactions.map(reaction => {
           const reactionMeta = getCommentReactionMeta(reaction.emoji)
@@ -64,7 +50,6 @@ export default function ReactionBar({ reactions, variant, onReact }: ReactionBar
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
                   transition={shouldReduceMotion ? { duration: 0.1 } : { type: 'spring', bounce: 0.5 }}
                   className={getBadgeClassName(reaction, variant)}
-                  style={getBadgeStyle(reaction, variant)}
                   aria-pressed={reaction.viewerReacted}
                   aria-label={`${reaction.viewerReacted ? 'Retirer' : 'Ajouter'} la réaction ${reactionMeta.label}`}
                   title={reactionMeta.label}

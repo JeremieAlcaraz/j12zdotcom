@@ -15,6 +15,8 @@ export type PublicComment = {
   authorId?: string
   authorName: string | null
   authorAvatar: string | null
+  /** Calculé par le core d'après le rôle, jamais d'après le nom affiché. */
+  authorIsHost?: boolean
   content: string
   createdAt: string
   status?: CommentStatus

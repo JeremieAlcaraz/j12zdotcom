@@ -35,6 +35,8 @@ export type CommentRecord = BaseEntity & {
   authorId: string
   authorName: string | null
   authorAvatar: string | null
+  /** Vrai seulement si l'auteur est admin ; calculé dans la requête, le rôle ne sort pas. */
+  authorIsHost: boolean
   content: string
   status: CommentStatus
   replies?: CommentReplyRecord[]

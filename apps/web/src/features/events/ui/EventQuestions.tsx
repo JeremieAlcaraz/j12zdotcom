@@ -31,8 +31,10 @@ const COMMENTS_ID = 'comments-section'
 function focusComments() {
   const comments = document.getElementById(COMMENTS_ID)
   const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-  comments?.scrollIntoView({ behavior, block: 'center' })
-  comments?.querySelector('textarea')?.focus({ preventScroll: true })
+  const textarea = comments?.querySelector('textarea')
+  const target = textarea ?? comments
+  target?.scrollIntoView({ behavior, block: 'center' })
+  textarea?.focus({ preventScroll: true })
 }
 
 /** La même FAQ avant et après ; une question disparaît quand sa réponse ne vaut plus. */

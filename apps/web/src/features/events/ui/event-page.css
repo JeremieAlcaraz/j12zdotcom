@@ -758,18 +758,6 @@ h2 + .event-checks {
   margin-bottom: 14px;
 }
 
-.event-questions__faq + #comments-section {
-  margin-top: 40px;
-}
-
-.event-questions #comments-section {
-  border: 0;
-  background: var(--page-pale) !important;
-  box-shadow: none !important;
-  color: var(--page-ink);
-  scroll-margin-top: 120px;
-}
-
 /* Les ateliers suivants */
 .event-next {
   display: grid;

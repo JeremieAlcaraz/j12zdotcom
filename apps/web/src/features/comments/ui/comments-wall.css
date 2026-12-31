@@ -1,0 +1,319 @@
+/* Commentaires d'un atelier : un mur de notes colorées, la première sert à écrire. */
+.event-questions #comments-section.comments-wall {
+  margin-top: 88px;
+  padding: 0;
+  border: 0;
+  background: none !important;
+  color: var(--page-ink);
+  font: 500 18px/1.5 'Nunito Variable', var(--font-family-sans);
+  scroll-margin-top: 120px;
+  container-type: inline-size;
+}
+
+.comments-wall__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.comments-wall__head p {
+  color: var(--page-ink-soft);
+}
+
+.comments-wall .comments-wall__notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comments-wall__more {
+  display: flex;
+  margin: 28px auto 0;
+}
+
+.comment-note {
+  min-width: 0;
+  padding: 26px 26px 20px;
+  border-radius: 28px;
+  background: var(--page-pale);
+}
+
+.comment-note[data-note-tone='lilac'] { background: var(--page-lilac); }
+.comment-note[data-note-tone='sun'] { background: var(--page-sun); }
+.comment-note[data-note-tone='blue'] { background: color-mix(in srgb, var(--page-blue) 60%, var(--page-paper)); }
+
+.comment-note--new {
+  padding-bottom: 26px;
+  border: 2.5px solid var(--page-ink);
+  background: var(--page-paper);
+}
+
+.comment-note label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--page-ink);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.comment-note textarea {
+  display: block;
+  width: 100%;
+  min-height: 104px;
+  padding: 14px 18px;
+  border: 2px solid var(--page-field-line);
+  border-radius: 20px;
+  background: var(--page-paper);
+  color: var(--page-ink);
+  font: 600 18px/1.45 'Nunito Variable', var(--font-family-sans);
+  resize: vertical;
+}
+
+.comment-note textarea::placeholder {
+  color: var(--page-ink-soft);
+  opacity: 1;
+}
+
+.comments-wall :is(button, textarea):focus-visible {
+  outline: 3px solid var(--page-ink);
+  outline-offset: 2px;
+}
+
+.comment-note__submit {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.comment-note__submit small {
+  color: var(--page-ink-soft);
+  font-size: 15px;
+}
+
+.comment-note .comment-notice {
+  flex-basis: 100%;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--page-paper);
+  color: var(--page-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.comment-note--new .comment-notice {
+  background: var(--page-pale);
+}
+
+.comment-note__author {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.comment-note__author img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--page-paper);
+  object-fit: cover;
+}
+
+.comment-note__author > div {
+  min-width: 0;
+}
+
+.comment-note__author b,
+.comment-note__author time {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.comment-note__author b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.comment-note__author time {
+  font-size: 15px;
+}
+
+.comment-note__host {
+  display: inline-block;
+  padding: 1px 11px 2px;
+  border-radius: 99px;
+  background: var(--page-action);
+  color: var(--page-on-action);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.comment-note__text {
+  margin-bottom: 16px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.comment-note__actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.comment-reaction {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 44px;
+  margin-right: -6px;
+  padding: 0 12px 0 8px;
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background: var(--page-paper);
+  color: var(--page-ink);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.comment-reaction[aria-pressed='true'] {
+  border-color: var(--page-ink);
+}
+
+.comment-reaction img {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.comment-action {
+  min-width: 44px;
+  height: 44px;
+  color: var(--page-ink);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.comment-action:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.comment-picker {
+  display: flex;
+  gap: 2px;
+  padding: 4px 8px;
+  border: 2.5px solid var(--page-ink);
+  border-radius: 99px;
+  background: var(--page-paper);
+}
+
+.comment-picker__choice {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.comment-reply-form {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.comment-reply-form__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.comment-note__toggle {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  border: 2.5px solid var(--page-ink);
+  border-radius: 99px;
+  color: var(--page-ink);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.comments-wall .comment-note__replies {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment-note__replies[hidden] {
+  display: none;
+}
+
+.comment-note__replies > li {
+  padding: 16px 16px 10px;
+  border-radius: 20px;
+  background: var(--page-paper);
+}
+
+.comment-note__replies .comment-note__author img {
+  width: 38px;
+  height: 38px;
+}
+
+.comment-note__replies .comment-note__text {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.comment-note__replies .comment-reaction {
+  border-color: var(--page-line);
+}
+
+.comment-note__replies .comment-reaction[aria-pressed='true'] {
+  border-color: var(--page-ink);
+}
+
+@container (max-width: 1000px) {
+  .comments-wall .comments-wall__notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 680px) {
+  .comments-wall .comments-wall__notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .comment-note {
+    padding-inline: 20px;
+  }
+
+  /* Le captcha mesure 300px : il lui faut la place sur un petit téléphone. */
+  .comment-note--new {
+    padding-inline: 14px;
+  }
+}

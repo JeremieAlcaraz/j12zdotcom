@@ -1,9 +1,11 @@
-import type { CSSProperties, RefObject } from 'react'
+import type { RefObject } from 'react'
 
 import { AuthRequiredAction } from '@features/auth'
 import TurnstileField from '@shared/ui/turnstile/TurnstileField'
 
 import type { CommentsSectionVariant } from '../model/types'
+
+const COMPOSER_ID = 'comment-content'
 
 type CommentComposerProps = {
   variant: CommentsSectionVariant
@@ -24,38 +26,23 @@ type CommentComposerProps = {
 }
 
 function getComposerClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'mt-6 rounded-2xl border p-4'
+  if (variant === 'event') return 'comment-note comment-note--new'
   return 'rounded-2xl border border-base-300 bg-base-200/30 p-4'
 }
 
-function getComposerStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return { borderColor: 'var(--card-border)' }
-}
-
 function getSubmitWrapperClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'mt-3 flex items-center justify-end'
+  if (variant === 'event') return 'comment-note__submit'
   return 'mt-3 flex justify-end'
 }
 
 function getSubmitButtonClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'btn'
+  if (variant === 'event') return 'soft-button soft-button--small'
   return 'btn btn-primary'
 }
 
-function getSubmitButtonStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return { backgroundColor: 'var(--event-join-btn-bg)', color: 'var(--event-join-btn-text)' }
-}
-
 function getSubmitMessageClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'mt-3 rounded-xl border px-3 py-2 text-sm'
+  if (variant === 'event') return 'comment-notice'
   return 'mt-3 rounded-xl border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80'
-}
-
-function getSubmitMessageStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return { borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }
 }
 
 export default function CommentComposer({
@@ -76,16 +63,19 @@ export default function CommentComposer({
   showCharacterCount,
 }: CommentComposerProps) {
   return (
-    <div className={getComposerClassName(variant)} style={getComposerStyle(variant)}>
-      <label className="mb-2 block text-sm font-medium">Ajouter un commentaire</label>
+    <div className={getComposerClassName(variant)}>
+      <label htmlFor={COMPOSER_ID} className={variant === 'event' ? undefined : 'mb-2 block text-sm font-medium'}>
+        {variant === 'event' ? 'À toi\u00a0!' : 'Ajouter un commentaire'}
+      </label>
       <textarea
+        id={COMPOSER_ID}
         ref={textareaRef}
         value={content}
         onChange={event => setContent(event.target.value)}
         rows={4}
         maxLength={2000}
         placeholder={placeholder}
-        className="textarea textarea-bordered min-h-28 w-full"
+        className={variant === 'event' ? undefined : 'textarea textarea-bordered min-h-28 w-full'}
       />
       {showCharacterCount && (
         <p className="mt-1 text-xs text-base-content/75">{content.trim().length}/2000 caractères</p>
@@ -101,6 +91,7 @@ export default function CommentComposer({
       )}
 
       <div className={getSubmitWrapperClassName(variant)}>
+        {variant === 'event' && <small>Je relis chaque message avant de le publier.</small>}
         <AuthRequiredAction
           reason="comment_create"
           onUnauthenticated="modal"
@@ -118,7 +109,6 @@ export default function CommentComposer({
               onClick={() => void onClick()}
               disabled={isPending || submitting || content.trim().length < 3}
               className={getSubmitButtonClassName(variant)}
-              style={getSubmitButtonStyle(variant)}
             >
               {isPending || submitting ? 'Envoi…' : 'Envoyer'}
             </button>
@@ -127,7 +117,7 @@ export default function CommentComposer({
       </div>
 
       {submitMessage && (
-        <p className={getSubmitMessageClassName(variant)} style={getSubmitMessageStyle(variant)}>
+        <p role="status" className={getSubmitMessageClassName(variant)}>
           {submitMessage}
         </p>
       )}
