@@ -6,10 +6,10 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/atelier-notion-structurer-son-emploi-du-temps-2024-10.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Structurer son Emploi du Temps"
-excerpt: "📍 Vous avez du mal à structurer votre emploi du temps et à gérer vos priorités ?"
+excerpt: "Tu as du mal à structurer ton emploi du temps et à gérer tes priorités ? On organise tes journées avec Notion."
 themes:
   - "organisation"
 tags:
@@ -35,11 +35,19 @@ host:
 📍 Vous avez du mal à structurer votre emploi du temps et à gérer vos priorités ?
 Cet atelier pratique vous montrera comment organiser efficacement votre temps avec Notion, en appliquant des techniques comme le Time Blocking et la Matrice d'Eisenhower pour mieux gérer vos tâches, tout en réduisant le stress et la charge mentale.
 
+## En deux mots
+
+Cet atelier pratique te montre comment organiser ton temps avec Notion, en appliquant des techniques comme le Time Blocking et la Matrice d’Eisenhower, pour mieux gérer tes tâches et réduire le stress.
+
+## Tu repars avec
+
+Tu repars avec des outils concrets pour mieux gérer ton emploi du temps.
+
 ## Ce que tu vas apprendre
 
-- Créer des dashboards personnalisés dans Notion pour suivre vos priorités et avoir une vue d’ensemble de votre semaine.
-- Appliquer des méthodes éprouvées comme le Time Blocking et la Matrice d'Eisenhower pour mieux structurer votre emploi du temps.
-- Comprendre comment la Loi de Parkinson peut vous aider à limiter la surcharge de travail.
+- Créer des dashboards personnalisés dans Notion pour suivre tes priorités et avoir une vue d’ensemble de ta semaine.
+- Appliquer des méthodes éprouvées comme le Time Blocking et la Matrice d'Eisenhower pour mieux structurer ton emploi du temps.
+- Comprendre comment la Loi de Parkinson peut t’aider à limiter la surcharge de travail.
 
 ## Pour qui
 
@@ -49,7 +57,8 @@ Cet atelier pratique vous montrera comment organiser efficacement votre temps av
 
 - **Date** : 31/10/2024
 - **Durée** : 1h
-- **Lieu** : En ligne · **Prix** : Gratuit
+- **Lieu** : En ligne
+- **Prix** : Gratuit
 
 ---
 

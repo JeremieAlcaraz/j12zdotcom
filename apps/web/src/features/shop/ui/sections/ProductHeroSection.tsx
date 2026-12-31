@@ -12,7 +12,6 @@ export type ProductHeroSectionProps = {
   onBuy: () => void
   isLoading: boolean
   onBack: () => void
-  setCatMessage: (msg: string) => void
 }
 
 export const ProductHeroSection = ({
@@ -20,7 +19,6 @@ export const ProductHeroSection = ({
   onBuy,
   isLoading,
   onBack,
-  setCatMessage,
 }: ProductHeroSectionProps) => {
   const typeLabel = product.type === 'service' ? 'Service' : 'Produit'
   const seed = product.id.length + product.title.length
@@ -91,7 +89,7 @@ export const ProductHeroSection = ({
           className="relative z-20 order-1 flex h-[450px] w-full items-center justify-center md:order-2 md:w-1/3 md:h-auto"
           style={enterStyle(200, 'translate3d(0, 16px, 0) scale(0.94)', 460)}
         >
-          <MediaDeck product={product} setCatMessage={setCatMessage} />
+          <MediaDeck product={product} />
         </div>
 
         <div

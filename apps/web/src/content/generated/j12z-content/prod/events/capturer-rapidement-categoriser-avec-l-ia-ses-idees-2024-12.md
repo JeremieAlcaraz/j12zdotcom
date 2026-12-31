@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/capturer-rapidement-categoriser-avec-l-ia-ses-idees-2024-12.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Capturer ses Idées avec l'IA"
 excerpt: "Découvre comment capturer, analyser et organiser tes idées avec Todoist, l'IA et Notion – rapidement et automatiquement ! 🔥"
@@ -42,6 +42,14 @@ Capturer tes idées en un clic avec Todoist (ou 2 touches)…
 Les analyser automatiquement avec l'IA pour les catégoriser en quelques secondes.
 Envoyer tes idées dans Notion avec une organisation claire et prête à l’emploi.
 
+## En deux mots
+
+Une méthode simple pour capturer tes idées en un clic avec Todoist, les faire catégoriser par l’IA, puis les envoyer dans Notion avec une organisation claire.
+
+## Tu repars avec
+
+Tu repars avec un système automatisé pour tes idées.
+
 ## Ce que tu vas apprendre
 
 - Créer un workflow de capture d’idées avec Todoist, le rendant rapide et intuitif ✍️
@@ -54,13 +62,14 @@ Envoyer tes idées dans Notion avec une organisation claire et prête à l’emp
 
 ## Prérequis
 
-- Avoir un compte Todoist → Créer un compte ici
-- Avoir un compte Notion → Créer un compte ici
-- Avoir un compte OpenRouter → Créer un compte ici · Avoir un compte Make → Créer un compte ici
+- Avoir un compte Todoist
+- Avoir un compte Notion
+- Avoir un compte OpenRouter
+- Avoir un compte Make
 
 ## Infos pratiques
 
-- Le Samedi 14 Décembre de 11h à 12h00
+- **Date** : Le Samedi 14 Décembre de 11h à 12h00
 
 ---
 

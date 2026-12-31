@@ -1,8 +1,6 @@
-import { useEffect } from 'react'
 import { motion, MotionConfig } from 'motion/react'
 import { CircleDollarSign } from 'lucide-react'
 import type { EventCard as EventCardType } from '../model/types'
-import { dispatchCatMessage } from '@features/shop/lib/catBus'
 import { formatEventDate } from '../lib/formatDate'
 import EventLevelBadge from './EventLevelBadge'
 
@@ -14,13 +12,6 @@ interface TheEventFeaturedSectionProps {
 export default function TheEventFeaturedSection({ event }: TheEventFeaturedSectionProps) {
   const imageSrc = event.image?.trim() || '/og-image.jpg'
   const href = `/events/${event.id}`
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      dispatchCatMessage("L'événement du moment est là ! 🌟", 4000)
-    }, 4500)
-    return () => window.clearTimeout(timer)
-  }, [])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -76,7 +67,6 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="soft-button"
-            onMouseEnter={() => dispatchCatMessage("Oh là là, ça a l'air incroyable ! 🤩", 3000)}
           >
             Réserver avec un ticket
           </motion.a>
@@ -88,7 +78,6 @@ export default function TheEventFeaturedSection({ event }: TheEventFeaturedSecti
             animate={{ opacity: 1, scale: 1, y: 0, rotate: 2 }}
             transition={{ delay: 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ rotate: 0, scale: 1.015, y: -2 }}
-            onMouseEnter={() => dispatchCatMessage(`Waouh… ${event.title} 😻 ça a l'air trop bien !`, 3500)}
             className="events-next__picture"
           >
             <motion.img

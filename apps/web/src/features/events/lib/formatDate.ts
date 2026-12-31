@@ -58,3 +58,50 @@ export function formatEventLongDate(eventDate: string): string {
   const date = new Date(eventDate)
   return Number.isNaN(date.getTime()) ? eventDate : longDateFormatter.format(date)
 }
+
+const ticketDateFormatter = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: EVENT_TIME_ZONE,
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
+export interface EventTicketDate {
+  weekday: string
+  day: string
+  month: string
+  year: string
+  hours: string
+}
+
+function formatHour(parts: Intl.DateTimeFormatPart[]): string {
+  const minutes = partValue(parts, 'minute')
+  return `${Number(partValue(parts, 'hour'))}\u00a0h${minutes && minutes !== '00' ? `\u00a0${minutes}` : ''}`
+}
+
+/** Ex: { weekday: 'Mercredi', day: '13', month: 'janvier', year: '2027', hours: '11 h à 12 h' }, heure de Paris. */
+export function getEventTicketDate(eventDate: string, eventEndDate?: string): EventTicketDate | null {
+  const start = new Date(eventDate)
+  if (Number.isNaN(start.getTime())) return null
+
+  const parts = ticketDateFormatter.formatToParts(start)
+  const end = eventEndDate ? new Date(eventEndDate) : null
+  const endHour = end && !Number.isNaN(end.getTime()) ? formatHour(ticketDateFormatter.formatToParts(end)) : null
+  return {
+    weekday: formatWeekday(partValue(parts, 'weekday')),
+    day: partValue(parts, 'day') ?? '',
+    month: partValue(parts, 'month') ?? '',
+    year: partValue(parts, 'year') ?? '',
+    hours: endHour ? `${formatHour(parts)} à ${endHour}` : formatHour(parts),
+  }
+}
+
+/** Ex: "2027-02-10T11:00:00+01:00" → "Mer. 10 février, 11 h" */
+export function formatEventShortDate(eventDate: string): string {
+  const date = getEventTicketDate(eventDate)
+  return date ? `${date.weekday.slice(0, 3)}. ${date.day} ${date.month}, ${date.hours}` : eventDate
+}

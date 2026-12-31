@@ -6,7 +6,7 @@
   "slug": "construis-ton-premier-assistant-ia-avec-chatgpt-les-bases",
   "title": "Débuter avec ChatGPT",
   "status": "published",
-  "excerpt": "⚠️ ATTENTION : Pour participer à cet atelier, il te faudra un compte ChatGPT Plus (avec abonnement !). Assure-toi d’avoir accès à cette version avant de t’in...",
+  "excerpt": "Pose les bases de ton premier assistant IA avec ChatGPT, même si tu débutes totalement.",
   "tags": [
     "notion"
   ],
@@ -14,13 +14,30 @@
     "notion"
   ],
   "exportMode": "public",
-  "exportedAt": "2026-08-01T14:50:49Z",
-  "body": "⚠️ ATTENTION : Pour participer à cet atelier, il te faudra un compte ChatGPT Plus (avec abonnement !). Assure-toi d’avoir accès à cette version avant de t’inscrire. ⚠️\n📍 Tu as envie de plonger dans l'univers fascinant de l'intelligence artificielle pour créer ton propre assistant (alias GPT sur ChatGPT), mais tu ne sais pas par où commencer ?\nCet atelier est fait pour toi. 🌟\nDans un cadre bienveillant et accessible, je t’accompagne pour poser les bases de la création d’un Assistant IA avec ChatGPT. Tu découvriras comment un assistant peut devenir un outil ultraaaaa pratique dans tes projets, même si tu débutes totalement.\n\n## Ce que tu vas apprendre\n\n- Les fondamentaux pour comprendre le fonctionnement d’un Assistant IA.\n\n## Pour qui\n\n- Les possibilités et évolutions (différents \"levels\") pour aller plus loin à ton rythme.\n- ⚠️ ATTENTION : Pour participer à cet atelier, il te faudra un compte ChatGPT Plus (avec abonnement !).\n- Débutants curieux d’explorer l’intelligence artificielle. · Professionnels qui veulent automatiser ou optimiser leur travail avec des assistants IA. · Toute personne qui souhaite s’initier en douceur à des outils innovants.\n\n## Infos pratiques\n\n- **Date** : Samedi 25 Janvier\n- **Durée** : 1h.\n- **Lieu** : En ligne. · **Niveau** : Débutant. · **Prix** : Gratuit. · Ce que tu en retiendras : · Une première version de ton Assistant IA. · Des idées pour personnaliser et développer tes compétences dans ce domaine. · Pourquoi participer ? · Parce que l’intelligence artificielle peut devenir un outil doux et efficace pour améliorer ton quotidien et ton travail, et il n’a jamais été aussi simple de commencer.\n\n---\n\nInscris-toi dès maintenant et fais tes premiers pas dans l’univers des assistants IA !\n\nAvec 💜 et bienveillance,\n\nJeremie",
+  "exportedAt": "2026-12-31T13:05:00Z",
+  "body": "⚠️ ATTENTION : Pour participer à cet atelier, il te faudra un compte ChatGPT Plus (avec abonnement !). Assure-toi d’avoir accès à cette version avant de t’inscrire. ⚠️\n\n📍 Tu as envie de plonger dans l'univers fascinant de l'intelligence artificielle pour créer ton propre assistant (alias GPT sur ChatGPT), mais tu ne sais pas par où commencer ?\nCet atelier est fait pour toi. 🌟\nDans un cadre bienveillant et accessible, je t’accompagne pour poser les bases de la création d’un Assistant IA avec ChatGPT. Tu découvriras comment un assistant peut devenir un outil ultraaaaa pratique dans tes projets, même si tu débutes totalement.\n\n## En deux mots\n\nTu veux créer ton propre assistant IA (alias GPT sur ChatGPT), mais tu ne sais pas par où commencer ? Dans un cadre bienveillant, je t’accompagne pour poser les bases, même si tu débutes totalement.\n\n## Tu repars avec\n\nTu repars avec une première version de ton assistant IA.\n\n## Ce que tu vas apprendre\n\n- Les fondamentaux pour comprendre le fonctionnement d’un Assistant IA.\n- Les possibilités et évolutions (différents \"levels\") pour aller plus loin à ton rythme.\n\n## Pour qui\n\n- Débutants curieux d’explorer l’intelligence artificielle.\n- Professionnels qui veulent automatiser ou optimiser leur travail avec des assistants IA.\n- Toute personne qui souhaite s’initier en douceur à des outils innovants.\n\n## Ce que tu en retiendras\n\n- Une première version de ton Assistant IA.\n- Des idées pour personnaliser et développer tes compétences dans ce domaine.\n\n## Pourquoi participer ?\n\nParce que l’intelligence artificielle peut devenir un outil doux et efficace pour améliorer ton quotidien et ton travail, et il n’a jamais été aussi simple de commencer.\n\n## Infos pratiques\n\n- **Date** : Samedi 25 Janvier\n- **Durée** : 1h.\n- **Lieu** : En ligne.\n- **Niveau** : Débutant.\n- **Prix** : Gratuit.\n\n---\n\nInscris-toi dès maintenant et fais tes premiers pas dans l’univers des assistants IA !\n\nAvec 💜 et bienveillance,\n\nJeremie",
   "bodyFormat": "markdown",
   "editorialStatus": "published",
   "lifecycleStatus": "past",
   "eventDate": "2025-01-25T11:00:00+01:00",
   "eventEndDate": "2025-01-25T12:00:00+01:00",
+  "level": "beginner",
+  "prerequisites": {
+    "paidToolsRequired": true,
+    "preparationRequired": false,
+    "tools": [
+      {
+        "id": "chatgpt",
+        "label": "ChatGPT",
+        "required": true,
+        "access": "paid",
+        "acceptedPlans": [
+          "plus"
+        ]
+      }
+    ],
+    "preparation": []
+  },
   "canonicalFormat": "atelier",
   "mode": "en-ligne",
   "location": "En ligne",

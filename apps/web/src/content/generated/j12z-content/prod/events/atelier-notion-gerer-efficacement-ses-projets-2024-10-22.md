@@ -6,10 +6,10 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/atelier-notion-gerer-efficacement-ses-projets-2024-10-22.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Gérer ses Projets avec Notion"
-excerpt: "📍 Vous débutez dans la gestion de projet et cherchez un moyen simple d’organiser vos tâches et priorités ? Cet atelier pratique vous montrera comment utilise..."
+excerpt: "Apprends à organiser tes tâches, tes priorités et tes projets avec Notion, même si tu débutes."
 themes:
   - "organisation"
 tags:
@@ -34,10 +34,18 @@ host:
 
 📍 Vous débutez dans la gestion de projet et cherchez un moyen simple d’organiser vos tâches et priorités ? Cet atelier pratique vous montrera comment utiliser Notion pour structurer vos projets avec une page dédiée et apprendre des méthodes essentielles pour mieux gérer vos projets.
 
+## En deux mots
+
+Cet atelier pratique te montre comment utiliser Notion pour structurer tes projets avec une page dédiée, et t’apprend des méthodes essentielles pour mieux les gérer.
+
+## Tu repars avec
+
+Tu repars avec une organisation de projet claire.
+
 ## Ce que tu vas apprendre
 
 - Créer une page "Gestion de Projets" dans Notion
-- Suivre vos tâches et deadlines avec une base de données
+- Suivre tes tâches et deadlines avec une base de données
 - Appliquer des méthodes de gestion de projet essentielles
 
 ## Pour qui
@@ -48,7 +56,8 @@ host:
 
 - **Date** : 22/10/2024
 - **Durée** : 1h
-- **Lieu** : En ligne · **Prix** : Gratuit
+- **Lieu** : En ligne
+- **Prix** : Gratuit
 
 ---
 

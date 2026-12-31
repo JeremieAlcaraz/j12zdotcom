@@ -1,24 +1,9 @@
 import React, { useState } from 'react'
 import './ui/blog-listing.css'
-import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus'
 import { toJpegFallback } from '@features/blog/lib/image-fallback'
 import type { ArticleDrawing } from './model/article-drawings'
 
 const CARDS_PER_PAGE = 4
-
-const CAT_MESSAGES = [
-  "Un bel article à découvrir ✨",
-  "Celui-là est particulièrement doux...",
-  "J'adore cet essai !",
-  "Une lecture parfaite pour ce soir 🌙",
-  "Psst... tu vas adorer ça",
-  "Très inspirant, celui-ci 📖",
-  "Un de mes préférés !",
-  "Prends le temps de le lire 🍵",
-]
-
-const pickCatMessage = (seed: string) =>
-  CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % CAT_MESSAGES.length, 0)]
 
 const applyImageFallback = (event: React.SyntheticEvent<HTMLImageElement>, fallback: string | null) => {
   if (!fallback) return
@@ -57,12 +42,6 @@ const ArticlePicture = ({ article, featured = false }: { article: ArticleItem; f
   )
 }
 
-/** Au survol, le chat donne son avis sur l'article. */
-const catHandlers = (id: string) => ({
-  onMouseEnter: () => dispatchCatMessage(pickCatMessage(id), 4000),
-  onMouseLeave: () => clearCatMessage(),
-})
-
 export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ articles }) => {
   const [activeFilter, setActiveFilter] = useState('Tous')
   const [visibleCount, setVisibleCount] = useState(CARDS_PER_PAGE)
@@ -79,7 +58,6 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
 
   const loadMore = () => {
     setVisibleCount(prev => prev + CARDS_PER_PAGE)
-    dispatchCatMessage('On ouvre encore quelques douceurs 🌸', 2500)
   }
 
   return (
@@ -98,7 +76,6 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
           className="soft-card blog-listing__card blog-listing__featured"
           style={{ animationDelay: '100ms' }}
           data-hoverable="true"
-          {...catHandlers(featured.id)}
         >
           <ArticlePicture article={featured} featured />
           <div>
@@ -134,7 +111,6 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
             className="soft-card blog-listing__card"
             style={{ animationDelay: `${(i % 4) * 80}ms` }}
             data-hoverable="true"
-            {...catHandlers(article.id)}
           >
             <ArticlePicture article={article} />
             <h3>{article.title}</h3>

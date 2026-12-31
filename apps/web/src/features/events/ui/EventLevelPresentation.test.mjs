@@ -43,7 +43,8 @@ describe('event level presentation', () => {
     )
 
     const text = visibleText(html)
-    expect(text).toContain('Niveau et prérequis')
+    expect(text).toContain('Ce qu’il te faut')
+    expect(html).toContain('href="/events/niveaux-et-prerequis#level-beginner"')
     expect(text).toContain('Compte gratuit accepté · requis')
     expect(text).toContain('Aucune préparation particulière n’est nécessaire.')
     expect(text).not.toContain('Outil payant requis')

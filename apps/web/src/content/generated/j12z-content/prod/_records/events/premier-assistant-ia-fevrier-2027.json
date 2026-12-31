@@ -1,0 +1,42 @@
+{
+  "id": "events/premier-assistant-ia-fevrier-2027",
+  "collection": "events",
+  "sourceType": "event",
+  "sourcePath": "content/events/premier-assistant-ia-fevrier-2027.md",
+  "slug": "premier-assistant-ia-fevrier-2027",
+  "title": "Ton premier assistant IA",
+  "status": "published",
+  "excerpt": "Donne ton contexte, ton ton et un bon exemple à une IA, puis teste ton assistant sur une vraie demande.",
+  "tags": [
+    "ai",
+    "assistant-ia",
+    "productivite"
+  ],
+  "themes": [
+    "ai",
+    "productivite"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-12-31T13:05:00Z",
+  "body": "Quand on doit tout réexpliquer à l’IA à chaque fois, on perd vite l’envie. Dans cet atelier, on prépare un assistant qui connaît déjà ton contexte et ta façon d’écrire.\n\n## Est-ce pour toi ?\n\n- Tu as déjà posé quelques questions à une IA comme ChatGPT, Claude ou Gemini.\n- Tu réexpliques souvent les mêmes choses sur ton activité.\n- Tu veux des réponses qui te ressemblent un peu plus.\n\n## Ce qu'on va faire ensemble\n\n- Écrire une présentation simple de ton activité et de ton ton.\n- Ajouter un bon exemple pour guider l’assistant.\n- Le tester sur une vraie demande, puis corriger ce qui cloche.\n\n## Les petites infos pratiques\n\n- **Date** : Mercredi 10 février 2027\n- **Heure** : 11h à 12h (heure de Paris)\n- **Lieu** : En ligne (lien envoyé après inscription)\n\n---\n\nCet atelier est accessible aux débutants, sans coder. Pense à une demande que tu reçois souvent : elle servira d’essai, sans nom ni information confidentielle. Tu repars avec une première version de ton assistant.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "upcoming",
+  "eventDate": "2027-02-10T11:00:00+01:00",
+  "eventEndDate": "2027-02-10T12:00:00+01:00",
+  "level": "beginner",
+  "canonicalFormat": "atelier",
+  "mode": "en-ligne",
+  "location": "En ligne",
+  "image": "/covers/events/premier-assistant-ia-fevrier-2027.svg",
+  "socialImage": "/covers/events/premier-assistant-ia-fevrier-2027.og.jpg",
+  "time": "11h à 12h",
+  "host": {
+    "name": "Jérémie Alcaraz",
+    "avatar": "/images/jeremie-avatar.webp",
+    "role": "Organisateur"
+  },
+  "mascotPosture": "pointing",
+  "coverStyle": "event-hero-v1",
+  "coverGenerated": false
+}

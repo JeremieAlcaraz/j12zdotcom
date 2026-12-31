@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/atelier-automatisation-ia-automatise-la-creation-de-reels.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Automatiser ses Réels avec l'IA"
 excerpt: "Découvre comment utiliser l'IA et l’automatisation pour créer des réels captivants et rapidement GRATUITEMENT ! ;)"
@@ -37,21 +37,31 @@ host:
 Découvre comment utiliser l'IA et l’automatisation pour créer des réels captivants et rapidement GRATUITEMENT ! ;)
 Cet atelier, destiné aux débutants comme aux intermédiaires, te dévoilera une méthode simple pour automatiser la création de contenu, sans besoin de compétences techniques :)
 
+## En deux mots
+
+Découvre comment utiliser l’IA et l’automatisation pour créer des réels rapidement. Une méthode simple pour automatiser la création de contenu, sans besoin de compétences techniques.
+
+## Tu repars avec
+
+Tu repars avec les clés pour booster ta création de contenu.
+
 ## Ce que tu vas apprendre
 
 - Tirer parti de ChatGPT (ou une IA similaire) pour générer le contenu des réels ;)
 - Gérer tes données générées avec Airtable 📊
-- Concevoir des réels percutants grâce à Canva 🖌️ · Automatiser le processus avec Make🤖
+- Concevoir des réels percutants grâce à Canva 🖌️
+- Automatiser le processus avec Make🤖
 
 ## Prérequis
 
 - Avoir un compte Canva
-- Avoir un compte Make (pas besoin de savoir l'utiliser) → (tu peux créer un compte ici en quelques clics)
-- Avoir un compte Airtable (pas besoin de connaître non plus) → (tu peux créer un compte ici en quelques clics) · Avoir un compte ChatGPT ou une IA similaire
+- Avoir un compte Make (pas besoin de savoir l'utiliser)
+- Avoir un compte Airtable (pas besoin de connaître non plus)
+- Avoir un compte ChatGPT ou une IA similaire
 
 ## Infos pratiques
 
-- **Quand** : Samedi de 11h à 12h
+- **Date** : Samedi de 11h à 12h
 
 ---
 
@@ -59,4 +69,8 @@ Rejoins-nous pour une heure interactive et repars avec les clés pour booster ta
 
 👉 Inscris-toi maintenant et révolutionne ta création de contenu héhé !
 
-PS : Certains liens sont des liens d’affiliations qui permettent de soutenir ces ateliers 🙏 · Merci de ta compréhension 💜 · With 💜 by Jeremie
+PS : Certains liens sont des liens d’affiliations qui permettent de soutenir ces ateliers 🙏
+
+Merci de ta compréhension 💜
+
+With 💜 by Jeremie

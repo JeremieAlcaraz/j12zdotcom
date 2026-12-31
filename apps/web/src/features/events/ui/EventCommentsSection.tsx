@@ -11,7 +11,7 @@ export default function EventCommentsSection({ eventSlug }: { eventSlug: string 
       targetRef={targetRef}
       variant="event"
       emptyMessage="Pas encore de commentaires approuvés. Soyez le premier à dire bonjour !"
-      placeholder="Partage ton retour sur l'événement"
+      placeholder="Écris ta question ou ton retour"
     />
   )
 }

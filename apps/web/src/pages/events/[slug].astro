@@ -2,8 +2,10 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/Base.astro'
 import { DEFAULT_EVENT_HOST, EventDetailView } from '@features/events'
-import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
+import { EVENT_DRAWINGS } from '@features/events/model/event-drawings'
+import { formatEventShortDate } from '@features/events/lib/formatDate'
 import '@features/events/ui/events.css'
+import '@features/events/ui/event-page.css'
 import { isPastEvent, isPublicContent } from '@/content/visibility'
 
 export async function getStaticPaths() {
@@ -30,6 +32,28 @@ const isPast = isPastEvent({
   now,
 })
 
+// La page est statique : le choix entre « prochains » et replays se fait à l'affichage.
+const others = (
+  await getCollection('events', ({ data }) =>
+    isPublicContent({ editorialStatus: data.editorialStatus, lifecycleStatus: data.lifecycleStatus })
+  )
+).filter(({ id }) => id !== entry.id)
+const time = ({ data: { eventDate } }: { data: { eventDate?: string } }) => new Date(eventDate ?? 0).getTime()
+const upcoming = others
+  .filter(({ data: other }) => !isPastEvent({ lifecycleStatus: other.lifecycleStatus, eventDate: other.eventDate, now }))
+  .sort((a, b) => time(a) - time(b))
+const replays = others
+  .filter(({ id, data: other }) => other.replayUrl && EVENT_DRAWINGS[id] && !upcoming.some(event => event.id === id))
+  .sort((a, b) => time(b) - time(a))
+const toRelated = ({ id, data: other }: (typeof others)[number]) => ({
+  id,
+  title: other.title,
+  eventDate: other.eventDate,
+  date: formatEventShortDate(other.eventDate),
+  image: EVENT_DRAWINGS[id]?.src ?? `/covers/events/${id}.4x3.svg`,
+  tone: EVENT_DRAWINGS[id]?.tone,
+})
+
 const event = {
   id: entry.id,
   ...data,
@@ -37,15 +61,18 @@ const event = {
   image: data.image?.trim() || '/og-image.jpg',
   host: DEFAULT_EVENT_HOST,
   isPast,
+  upcomingEvents: upcoming.map(toRelated),
+  replays: replays.map(toRelated),
   attendees: data.attendees?.map(a => ({ ...a, id: String(a.id) })),
 } as import('@features/events').EventDetail
 const body = entry.body ?? ''
 
 const title = data.title
-const description = body.substring(0, 160).trim()
+const description = data.excerpt || body.substring(0, 160).trim()
 ---
 
 <BaseLayout title={title} description={description} image={data.socialImage ?? event.image}>
-  <EventDetailView client:load event={event} body={body} />
-  <CuratorCatIsland client:idle={{ timeout: 2000 }} />
+  <div slot="hero">
+    <EventDetailView client:load event={event} body={body} />
+  </div>
 </BaseLayout>

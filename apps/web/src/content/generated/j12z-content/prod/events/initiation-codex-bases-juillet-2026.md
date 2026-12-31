@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/initiation-codex-bases-juillet-2026.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Initiation Codex : les bases"
 excerpt: "Une masterclass pour voir ce que Codex rend possible, apprivoiser le vocabulaire et garder la main sans se perdre dans le bruit de l’IA."
@@ -44,6 +44,14 @@ Mais parfois, on a surtout besoin d’une lampe de poche.
 Cette masterclass est une porte d’entrée pour regarder Codex calmement : voir ce que l’outil rend possible, apprivoiser quelques mots nouveaux, et comprendre comment garder la main sans ajouter plus de bruit dans ton cerveau.
 
 Ce n’est pas un atelier pratique. C’est une masterclass dense, accessible et concrète. Il faudra peut-être s’accrocher un peu, mais crois-moi : ça vaut le détour.
+
+## En deux mots
+
+Une porte d’entrée pour regarder Codex, l’outil d’IA d’OpenAI, calmement : voir ce qu’il rend possible, apprivoiser quelques mots nouveaux et comprendre comment garder la main.
+
+## Tu repars avec
+
+Tu repars avec une vision plus claire de ce que Codex peut apporter.
 
 ## Est-ce pour toi ?
 - Tu es curieux·se de Codex, mais tu ne sais pas encore par où commencer.

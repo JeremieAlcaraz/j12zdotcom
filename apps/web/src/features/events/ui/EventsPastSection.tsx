@@ -2,19 +2,6 @@ import { useState } from 'react'
 import { motion, MotionConfig } from 'motion/react'
 import type { EventCard } from '../model/types'
 import { formatEventLongDate } from '../lib/formatDate'
-import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus'
-
-const PAST_CAT_MESSAGES = [
-  "Un beau souvenir celui-là... 🎞️",
-  "J'aurais adoré y être !",
-  "Ah, les bons moments 🌸",
-  "Ça devait être super !",
-  "Une belle aventure passée ✨",
-  "Dommage de l'avoir raté...",
-]
-
-const pickPastMessage = (seed: string) =>
-  PAST_CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % PAST_CAT_MESSAGES.length, 0)]
 
 const FILTERS = [
   { label: 'Tous', themes: null },
@@ -67,8 +54,6 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: (index % VISIBLE_COUNT) * 0.05 }}
-              onMouseEnter={() => dispatchCatMessage(pickPastMessage(event.id), 4000)}
-              onMouseLeave={() => clearCatMessage()}
             >
               <time dateTime={event.eventDate}>{formatEventLongDate(event.eventDate)}</time>
               <a className="events-list__title" href={`/events/${event.id}`}>{event.title}</a>

@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/automatiser-la-redaction-de-dms-linkedin-depuis-notion-2025-01.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "DMs LinkedIn depuis Notion"
 excerpt: "Découvre comment automatiser la rédaction DMs LinkedIn personnalisés depuis Notion – simplement et efficacement ! 🚀"
@@ -37,6 +37,14 @@ host:
 Découvre comment automatiser la rédaction DMs LinkedIn personnalisés depuis Notion – simplement et efficacement ! 🚀
 Dans cet atelier, accessible aux débutants comme aux utilisateurs intermédiaires, tu apprendras une méthode claire, fun et puissante pour transformer ta base de données Notion en un véritable générateur de messages prêts à l’emploi. Et tout ça GRATUITEMENT ! 😄
 
+## En deux mots
+
+Une méthode claire pour transformer ta base de données Notion en un véritable générateur de messages LinkedIn prêts à l’emploi.
+
+## Tu repars avec
+
+Tu repars avec un mini système prêt à l’emploi.
+
 ## Ce que tu vas apprendre
 
 - Créer une base de données Notion (avec l’IA) pour gérer tes contacts et centraliser les informations clés 📋
@@ -49,13 +57,14 @@ Dans cet atelier, accessible aux débutants comme aux utilisateurs intermédiair
 
 ## Prérequis
 
-- Avoir un compte Notion → Créer un compte ici
-- Avoir un compte Make → Créer un compte ici
-- Avoir un compte ChatGPT → Créer un compte ici · Avoir un compte OpenRouter → Créer un compte ici
+- Avoir un compte Notion
+- Avoir un compte Make
+- Avoir un compte ChatGPT
+- Avoir un compte OpenRouter
 
 ## Infos pratiques
 
-- Le Samedi 7 Décembre de 11h à 12h00
+- **Date** : Le Samedi 7 Décembre de 11h à 12h00
 
 ---
 

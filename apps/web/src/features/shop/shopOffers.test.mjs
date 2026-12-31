@@ -9,6 +9,7 @@ import { CLIENT_REVIEWS } from './content/clientReviews.ts'
 import { FREE_TICKET } from './content/freeTicket.ts'
 import { buildShopLanding, getLandingTestimonials } from './content/shopLanding.ts'
 import { AI_LEVELS } from './content/accompagnementIa.ts'
+import { PAST_WORKSHOPS, PUBLIC_HELP, WORKSHOPS, WORKSHOPS_HREF } from './content/ateliersIa.ts'
 import { buildCoachingPlans, buildCoachingQuestions, COACHING_STEPS } from './content/coachingNotion.ts'
 import { buildFormationQuestions, FORMATION_PARTS, FORMATION_STEPS } from './content/formationNotion.ts'
 import { INTEGRATION_STEPS } from './content/integrationNotion.ts'
@@ -25,6 +26,8 @@ import {
   LANDING_STEP_IMAGES,
   LANDING_TILE_IMAGES,
   LANDING_TOPIC_IMAGES,
+  WORKSHOP_HERO_IMAGE,
+  WORKSHOP_IMAGES,
 } from './content/shopLandingImages.ts'
 import { TEST_PRODUCTS } from './content/testProducts.ts'
 import { buildCatalogue, catalogueHref, listShelves, matchesCatalogue, relatedItems } from './lib/catalogue.ts'
@@ -117,14 +120,14 @@ describe('shop landing', () => {
   })
 
   it('has a file and an alternative text for every image slot', () => {
-    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), ...Object.values(LANDING_TOPIC_IMAGES), LANDING_CALL_IMAGE, LANDING_BEFORE_AFTER_IMAGE, COMMUNICATION_HERO_IMAGE]) {
+    for (const image of [LANDING_HERO_IMAGE, ...Object.values(LANDING_TILE_IMAGES), ...Object.values(LANDING_TOPIC_IMAGES), LANDING_CALL_IMAGE, LANDING_BEFORE_AFTER_IMAGE, COMMUNICATION_HERO_IMAGE, WORKSHOP_HERO_IMAGE]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).not.toBe('')
     }
   })
 
   it('has a decorative file for each entry card, AI level, integration step, coaching, formation and communication drawing', () => {
-    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES), ...Object.values(COACHING_IMAGES), ...Object.values(FORMATION_IMAGES), ...Object.values(COMMUNICATION_IMAGES)]) {
+    for (const image of [...Object.values(LANDING_DOOR_IMAGES), ...Object.values(LANDING_AI_IMAGES), ...Object.values(LANDING_STEP_IMAGES), ...Object.values(COACHING_IMAGES), ...Object.values(FORMATION_IMAGES), ...Object.values(COMMUNICATION_IMAGES), ...Object.values(WORKSHOP_IMAGES)]) {
       expect(existsSync(join(webRoot, 'public', image.src))).toBe(true)
       expect(image.alt).toBe('')
     }
@@ -158,10 +161,32 @@ describe('accompagnement pages', () => {
   })
 
   it('gives each page its own title and description', () => {
-    const values = ['index', 'notion', 'ia'].flatMap((name) => page(name).match(/(?:metaTitle|description)="([^"]+)"/g))
-    expect(new Set(values).size).toBe(6)
+    const values = ['index', 'notion', 'ia', 'ateliers-ia'].flatMap((name) => page(name).match(/(?:metaTitle|description)="([^"]+)"/g))
+    expect(new Set(values).size).toBe(8)
     expect(page('notion')).toContain('accompagnement Notion')
     expect(page('ia')).toContain('agents IA')
+  })
+
+  it('presents free AI workshops without any price or paid offer', () => {
+    const source = ['ui/AteliersIa.astro', 'content/ateliersIa.ts'].map((file) => readFileSync(join(webRoot, 'src/features/shop', file), 'utf8')).join()
+    expect(source).not.toMatch(/€|["'`]\/shop|checkout|stripe/i)
+    expect(WORKSHOPS).toHaveLength(3)
+    expect(existsSync(join(webRoot, `src/pages${WORKSHOPS_HREF}.astro`))).toBe(true)
+    for (const { href } of PUBLIC_HELP) expect(href).toStartWith('https://')
+  })
+
+  it('books each dated workshop on its own event page', () => {
+    const slugs = WORKSHOPS.flatMap(({ date }) => (date ? [date.slug] : []))
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const slug of slugs) expect(existsSync(join(webRoot, `public/covers/events/${slug}.svg`))).toBe(true)
+    expect(readFileSync(join(webRoot, 'src/features/shop/ui/AteliersIa.astro'), 'utf8')).toContain('`/events/${date.slug}`')
+  })
+
+  it('links every past AI workshop to a published event', () => {
+    for (const { slug } of PAST_WORKSHOPS) {
+      const { data } = matter(readFileSync(join(webRoot, `src/content/generated/j12z-content/prod/events/${slug}.md`), 'utf8'))
+      expect(data.editorialStatus).toBe('published')
+    }
   })
 
   it('returns from an offer opened directly to the page that presents it', () => {

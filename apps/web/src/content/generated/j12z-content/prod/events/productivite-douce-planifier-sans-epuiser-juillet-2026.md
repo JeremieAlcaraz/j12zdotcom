@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/productivite-douce-planifier-sans-epuiser-juillet-2026.md"
 exportMode: "public"
-exportedAt: "2026-08-05T08:45:28Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Productivité douce : planifier"
 excerpt: "Apprends à planifier tes semaines avec clarté, sans surcharge ni culpabilité."
@@ -39,6 +39,14 @@ host:
 ---
 
 Planifier ne devrait pas être une source de stress. Dans cet atelier, on va construire un cadre de semaine plus respirable, pour avancer avec clarté sans te surcharger.
+
+## En deux mots
+
+Planifier ne devrait pas être une source de stress. Dans cet atelier, on construit un cadre de semaine plus respirable, pour avancer avec clarté sans te surcharger.
+
+## Tu repars avec
+
+Tu repars avec un rituel simple de planification.
 
 ## Est-ce pour toi ?
 - Tu as l’impression de courir après ta to-do list.
