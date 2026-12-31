@@ -175,6 +175,13 @@ describe('accompagnement pages', () => {
     for (const { href } of PUBLIC_HELP) expect(href).toStartWith('https://')
   })
 
+  it('books each dated workshop on its own event page', () => {
+    const slugs = WORKSHOPS.flatMap(({ date }) => (date ? [date.slug] : []))
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const slug of slugs) expect(existsSync(join(webRoot, `public/covers/events/${slug}.svg`))).toBe(true)
+    expect(readFileSync(join(webRoot, 'src/features/shop/ui/AteliersIa.astro'), 'utf8')).toContain('`/events/${date.slug}`')
+  })
+
   it('links every past AI workshop to a published event', () => {
     for (const { slug } of PAST_WORKSHOPS) {
       const { data } = matter(readFileSync(join(webRoot, `src/content/generated/j12z-content/prod/events/${slug}.md`), 'utf8'))

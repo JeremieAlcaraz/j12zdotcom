@@ -15,7 +15,8 @@ type Workshop = {
   title: string
   text: string
   outcome: string
-  date: { iso: string; label: string } | null
+  /** `slug` : fiche de l'événement dans /events. */
+  date: { iso: string; label: string; slug: string } | null
 }
 
 export const WORKSHOPS: Workshop[] = [
@@ -27,7 +28,7 @@ export const WORKSHOPS: Workshop[] = [
     title: 'L’IA, par où commencer\u00a0?',
     text: 'On prend trois tâches de tous les jours\u00a0: répondre à un client, résumer un document, préparer un devis. On regarde où l’IA aide, et où elle invente.',
     outcome: 'Tu repars avec un premier usage à essayer dès le lendemain.',
-    date: { iso: '2027-01-13T11:00:00+01:00', label: 'Mer. 13 janvier, 11\u00a0h' },
+    date: { iso: '2027-01-13T11:00:00+01:00', label: 'Mer. 13 janvier, 11\u00a0h', slug: 'ia-par-ou-commencer-janvier-2027' },
   },
   {
     id: 'assistant',
@@ -37,7 +38,7 @@ export const WORKSHOPS: Workshop[] = [
     title: 'Ton premier assistant IA',
     text: 'On lui donne ton contexte, ton ton et un bon exemple. Puis on le teste ensemble sur une vraie demande.',
     outcome: 'Tu repars avec une première version de ton assistant.',
-    date: { iso: '2027-02-10T11:00:00+01:00', label: 'Mer. 10 février, 11\u00a0h' },
+    date: { iso: '2027-02-10T11:00:00+01:00', label: 'Mer. 10 février, 11\u00a0h', slug: 'premier-assistant-ia-fevrier-2027' },
   },
   {
     id: 'agent',
@@ -47,7 +48,7 @@ export const WORKSHOPS: Workshop[] = [
     title: 'Un agent IA, pour quoi faire\u00a0?',
     text: 'Je t’en montre un au travail. Il lit, il trie, il prépare. Et il attend mon accord avant d’envoyer.',
     outcome: 'Tu repars en sachant quoi confier, quoi vérifier, quoi garder.',
-    date: { iso: '2027-03-10T11:00:00+01:00', label: 'Mer. 10 mars, 11\u00a0h' },
+    date: { iso: '2027-03-10T11:00:00+01:00', label: 'Mer. 10 mars, 11\u00a0h', slug: 'agent-ia-pour-quoi-faire-mars-2027' },
   },
 ]
 

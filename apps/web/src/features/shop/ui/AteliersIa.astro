@@ -37,7 +37,7 @@ import { LANDING_CALL_IMAGE, WORKSHOP_HERO_IMAGE } from '@features/shop/content/
           <p class="accomp-levels__outcome">{outcome}</p>
           <div class="ateliers-when">
             {date ? <time datetime={date.iso}>{date.label}</time> : <span>Date bientôt annoncée</span>}
-            <a class="shop-link" href="/events">{date ? 'Réserver ma place' : 'Voir les dates'}</a>
+            <a class="shop-link" href={date ? `/events/${date.slug}` : '/events'}>{date ? 'Réserver ma place' : 'Voir les dates'}</a>
           </div>
         </li>
       ))}
