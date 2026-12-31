@@ -72,10 +72,6 @@ export default function EventCard({ id, title, eventDate, eventEndDate, location
               {category}
             </div>
           )}
-
-          {!isPast && (
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-40" />
-          )}
         </div>
 
         <div className="flex h-full min-h-0 flex-col p-6">
