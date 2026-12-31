@@ -130,10 +130,9 @@ const CardItem = ({
 
 export type MediaDeckProps = {
   product: ShopProduct
-  setCatMessage: (msg: string) => void
 }
 
-export const MediaDeck = ({ product, setCatMessage }: MediaDeckProps) => {
+export const MediaDeck = ({ product }: MediaDeckProps) => {
   const [cards, setCards] = useState([0, 1, 2])
   const [showVideoPreview, setShowVideoPreview] = useState(false)
   const resetTimerRef = useRef<number | null>(null)
@@ -184,7 +183,6 @@ export const MediaDeck = ({ product, setCatMessage }: MediaDeckProps) => {
       }
       return next
     })
-    setCatMessage('On feuillette les archives tout en douceur 🌸')
   }
 
   useEffect(

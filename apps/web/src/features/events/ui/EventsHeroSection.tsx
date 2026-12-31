@@ -1,24 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion, MotionConfig, useScroll, useTransform } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import type { EventCard as EventCardType } from '../model/types';
 import EventCard from './EventCard';
 import { HandDrawnArrow } from './HandDrawnIcons';
 import GodzillaLazyMode from '@assets/img_opt/godzilla-todoux-lazy-mode.svg?url';
-import { dispatchCatMessage, clearCatMessage } from '@features/shop/lib/catBus';
-
-const HERO_CAT_MESSAGES = [
-  "Cet événement a l'air génial ! 🎉",
-  "Oh, ça donne envie d'y aller !",
-  "Je note la date dans mon agenda 📅",
-  "Une belle communauté t'attend 🌸",
-  "On y va ensemble ? 🐾",
-  "Ça a l'air trop chouette !",
-  "Un événement à ne pas manquer ✨",
-]
-
-const pickCatMessage = (seed: string) =>
-  HERO_CAT_MESSAGES[seed.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % HERO_CAT_MESSAGES.length, 0)]
 
 interface EventsHeroSectionProps {
   upcomingEvents: EventCardType[];
@@ -27,10 +13,6 @@ interface EventsHeroSectionProps {
 export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const { scrollXProgress } = useScroll({ container: scrollRef });
-
-  useEffect(() => {
-    dispatchCatMessage("Des événements à ne pas manquer ! 🎉", 4000)
-  }, []);
 
   const opacity = useTransform(scrollXProgress, [0, 0.1], [1, 0]);
 
@@ -94,8 +76,6 @@ export default function EventsHeroSection({ upcomingEvents }: EventsHeroSectionP
               viewport={{ once: true, amount: 0.25 }}
               transition={{ delay: index * 0.07, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="flex-none w-[85vw] sm:w-[400px] snap-center"
-              onMouseEnter={() => dispatchCatMessage(pickCatMessage(event.id), 4000)}
-              onMouseLeave={() => clearCatMessage()}
             >
               <EventCard {...event} />
             </motion.div>

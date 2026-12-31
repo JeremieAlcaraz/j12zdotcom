@@ -137,37 +137,6 @@ body:has(.shop-pastel-page) {
   scrollbar-width: none;
 }
 
-@keyframes cat-float {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes cat-bubble-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.cat-float {
-  animation: cat-float 4s ease-in-out infinite;
-}
-
-.cat-bubble {
-  animation: cat-bubble-in 180ms ease-out both;
-}
-
 .shop-product-card {
   box-shadow: var(--shop-card-glow-idle), var(--shop-shadow-card);
   transition:

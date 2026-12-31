@@ -6,12 +6,12 @@ Composants réutilisables extraits du legacy ProductDetailPage.
 
 ### `MediaDeck`
 Galerie interactive de cartes empilées (swipe pour feuilleter).
-- Props: `product: ShopProduct`, `setCatMessage: (msg: string) => void`
+- Props: `product: ShopProduct`
 - Utilisation: hero de page produit, galerie visuelle.
 
 ### `ProductHeroSection`
 Section hero complète: info produit + MediaDeck + stats + CTA achat.
-- Props: `product`, `entered`, `revealStyle`, `onBuy`, `isLoading`, `onBack`, `setCatMessage`
+- Props: `product`, `entered`, `revealStyle`, `onBuy`, `isLoading`, `onBack`
 - Utilisation: page détail produit avec animations d'entrée.
 
 ### `ProductConceptSection`

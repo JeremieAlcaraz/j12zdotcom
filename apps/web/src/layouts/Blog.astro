@@ -5,7 +5,6 @@ import Seo from '@site/seo/Seo.astro'
 import Header from '@site/shell/Header.astro'
 import Footer from '@site/shell/Footer.astro'
 import { ClientRouter } from 'astro:transitions'
-import BlogCatIsland from '@/features/blog/ui/BlogCatIsland'
 import FocusModeController from '@site/shell/FocusModeController.astro'
 import HeartScrollProgress from '@/features/blog/ui/HeartScrollProgress'
 import CustomCursor from '@/features/blog/ui/CustomCursor'
@@ -44,7 +43,6 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
     <slot />
     <Footer />
     <CustomCursor client:only="react" />
-    {!isArticle && <BlogCatIsland client:idle />}
     {isArticle && <FocusModeController />}
     {isArticle && <HeartScrollProgress client:load />}
     {isArticle && (

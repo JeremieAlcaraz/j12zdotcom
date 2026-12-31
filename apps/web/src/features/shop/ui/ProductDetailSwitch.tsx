@@ -4,7 +4,7 @@ import { DeclarativeProductDetailPage } from '@features/shop/ui/DeclarativeProdu
 import { isTicketSalesProduct, TicketSalesPageRenderer } from '@features/shop/ui/TicketSalesPageRenderer'
 import { hasDeclarativeConfigForProduct } from '@features/shop/content/productPageConfig'
 
-export const ProductDetailSwitch = ({ product, onBack, setCatMessage }: ProductDetailPageProps) => {
+export const ProductDetailSwitch = ({ product, onBack }: ProductDetailPageProps) => {
   const useTicketSalesMode = isTicketSalesProduct(product) && hasDeclarativeConfigForProduct(product)
   const useDeclarativeMode = hasDeclarativeConfigForProduct(product)
 
@@ -16,5 +16,5 @@ export const ProductDetailSwitch = ({ product, onBack, setCatMessage }: ProductD
     return <DeclarativeProductDetailPage product={product} />
   }
 
-  return <LegacyProductDetailPage product={product} onBack={onBack} setCatMessage={setCatMessage} />
+  return <LegacyProductDetailPage product={product} onBack={onBack} />
 }

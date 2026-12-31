@@ -11,7 +11,7 @@ import UnregisterModal from './UnregisterModal';
 import { getRefundRuleNotice, type RegistrationTicketInfo } from '../lib/unregisterNotice'
 import EventCommentsSection from './EventCommentsSection';
 import EventRegistrationConfirmation from './EventRegistrationConfirmation'
-import { dispatchCatMessage } from '@features/shop/lib/catBus'
+import EventActionNotice from './EventActionNotice'
 import { formatEventDate } from '../lib/formatDate'
 import {
   isEventRegistrationOutcome,
@@ -21,21 +21,6 @@ import {
 import EventMarkdownContent from './EventMarkdownContent'
 import EventLevelBadge from './EventLevelBadge'
 import EventPrerequisitesSection from './EventPrerequisitesSection'
-
-const JOIN_HOVER_MESSAGES = [
-  "Psst... clique, je te juge pas si tu hésites 🐾",
-  "Oh oh, quelqu'un s'intéresse... 👀",
-  "T'as l'air intéressé(e)... vas-y ! 😏",
-  "Ton ticket t’attend peut-être déjà 🎟️",
-  "Je sens que tu vas adorer ça... 🔮",
-  "Mon instinct de chat dit : fonce ! 🚀",
-  "Un petit clic pour voir si tu peux participer 😺",
-  "Tu survoles depuis un moment là... 🙈",
-]
-
-function randomJoinHoverMessage() {
-  return JOIN_HOVER_MESSAGES[Math.floor(Math.random() * JOIN_HOVER_MESSAGES.length)]
-};
 
 function buildEventSignupUrl(event: EventDetail): string {
   const returnTo = `/events/${event.id}`
@@ -232,6 +217,7 @@ function useJoinEvent(
 ) {
   const [status, setStatus] = useState<JoinStatus>('idle')
   const [ticketNotice, setTicketNotice] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const initialized = React.useRef(false)
 
   // Initialize once from live data — but never downgrade an active join
@@ -245,6 +231,7 @@ function useJoinEvent(
   const join = useCallback(async () => {
     if (status !== 'idle') return
     setStatus('loading')
+    setNotice(null)
     try {
       const res = await fetch(`/api/events/${eventSlug}/join`, {
         method: 'POST',
@@ -257,27 +244,26 @@ function useJoinEvent(
         setTimeout(() => {
           confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#a855f7', '#ec4899', '#f97316', '#22c55e', '#3b82f6'] })
         }, 150)
-        dispatchCatMessage("Yesss ! Tu es inscrit(e) ! 🎉", 4000)
         notifyEventRegistrationOutcomeSafely(onJoinSuccess, 'registered')
       } else if (res.status === 409) {
         setStatus('already_registered')
-        dispatchCatMessage("Tu es déjà inscrit(e) à cet événement ! 😄", 3000)
         notifyEventRegistrationOutcomeSafely(onJoinSuccess, 'already_registered')
       } else if (res.status === 404) {
         setStatus('idle')
-        dispatchCatMessage("Cet événement est en cours de préparation. Réessaie dans un instant 💜", 4000)
+        setNotice("Cet événement est en cours de préparation. Réessaie dans un instant 💜")
       } else {
         setStatus('idle')
-        dispatchCatMessage("Oups, une erreur s'est produite... 😬", 3000)
+        setNotice("Oups, une erreur s'est produite... 😬")
       }
     } catch {
       setStatus('idle')
-      dispatchCatMessage("Problème de connexion... réessaie ! 🐾", 3000)
+      setNotice("Problème de connexion... réessaie ! 🐾")
     }
   }, [eventSlug, status, onJoinSuccess])
 
   const unregister = useCallback(async () => {
     setStatus('loading')
+    setNotice(null)
     try {
       const res = await fetch(`/api/events/${eventSlug}/join`, {
         method: 'DELETE',
@@ -286,21 +272,21 @@ function useJoinEvent(
       if (res.ok) {
         const json = await res.json().catch(() => null)
         setStatus('idle')
-        dispatchCatMessage(json?.data?.ticketRefunded
+        setNotice(json?.data?.ticketRefunded
           ? "Tu t'es désinscrit(e), et ton Ticket Violet est de retour 💜"
-          : "Tu t'es désinscrit(e)... dommage ! 😿", 4000)
+          : "Tu t'es désinscrit(e)... dommage ! 😿")
         onUnregisterSuccess?.()
       } else {
         setStatus('already_registered')
-        dispatchCatMessage("Oups, erreur lors de la désinscription... 😬", 3000)
+        setNotice("Oups, erreur lors de la désinscription... 😬")
       }
     } catch {
       setStatus('already_registered')
-      dispatchCatMessage("Problème de connexion... réessaie ! 🐾", 3000)
+      setNotice("Problème de connexion... réessaie ! 🐾")
     }
   }, [eventSlug, onUnregisterSuccess])
 
-  return { status, ticketNotice, join, unregister }
+  return { status, ticketNotice, notice, setNotice, join, unregister }
 }
 
 function EventDetailViewContent({ event, body }: EventDetailViewProps) {
@@ -314,7 +300,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const [isCheckingTicket, setIsCheckingTicket] = useState(false);
   const { wallet, isLoading: walletLoading, refresh: refreshWallet } = useGamificationWallet()
   const { count, isAlreadyRegistered, participantsLabel, urgencyLabel, participants: liveParticipants, registrationStatus, isLoading: registrationsLoading, optimisticJoin, optimisticUnregister, refetch: refetchRegistrations } = useEventRegistrations(event.id, event.capacity);
-  const { status: joinStatus, ticketNotice, join, unregister } = useJoinEvent(
+  const { status: joinStatus, ticketNotice, notice, setNotice, join, unregister } = useJoinEvent(
     event.id,
     isAlreadyRegistered ? 'already_registered' : 'idle',
     outcome => {
@@ -334,13 +320,14 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   // La fenêtre annonce ce que devient le ticket : sans cette réponse, on ne désinscrit pas.
   const askUnregister = async () => {
     setIsCheckingTicket(true)
+    setNotice(null)
     try {
       const res = await fetch(`/api/events/${event.id}/join`, { credentials: 'include' })
       const json = res.ok ? await res.json() : null
       if (!json?.success) throw new Error('ticket unavailable')
       setUnregisterTicket(json.data)
     } catch {
-      dispatchCatMessage("Je n'arrive pas à vérifier ton ticket. Réessaie dans un instant 🐾", 4000)
+      setNotice("Je n'arrive pas à vérifier ton ticket. Réessaie dans un instant 🐾")
     } finally {
       setIsCheckingTicket(false)
     }
@@ -348,7 +335,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    dispatchCatMessage("Cet événement a l'air super ! 🎉", 4000)
   }, []);
 
   useEffect(() => {
@@ -357,26 +343,20 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
     if (!welcomeEventJoin) return
 
     if (isEventRegistrationOutcome(welcomeEventJoin)) {
-      dispatchCatMessage(
-        welcomeEventJoin === 'registered'
-          ? "Yesss ! Ta participation est validée 🎉"
-          : "Tu es déjà inscrit(e) à cet événement ! 😄",
-        4000,
-      )
       optimisticJoin()
       setRegistrationConfirmation(welcomeEventJoin)
       if (welcomeEventJoin === 'registered') setIsCalendarModalOpen(true)
       setTimeout(() => { void refetchRegistrations({ silent: true }) }, 800)
     } else if (welcomeEventJoin === 'declined') {
-      dispatchCatMessage("Pas de pression, ton ticket reste au chaud 🎟️", 4000)
+      setNotice("Pas de pression, ton ticket reste au chaud 🎟️")
     } else if (welcomeEventJoin === 'ticket_unavailable') {
-      dispatchCatMessage("Ton ticket n’est plus disponible, mais tu peux revoir l’événement 💜", 5000)
+      setNotice("Ton ticket n’est plus disponible, mais tu peux revoir l’événement 💜")
     } else if (welcomeEventJoin === 'event_ended') {
-      dispatchCatMessage("Cet événement est déjà terminé, Todoux garde un œil sur les prochains 🐾", 5000)
+      setNotice("Cet événement est déjà terminé, Todoux garde un œil sur les prochains 🐾")
     } else if (welcomeEventJoin === 'event_unavailable') {
-      dispatchCatMessage("Cet événement est en cours de préparation. Réessaie dans un instant 💜", 4000)
+      setNotice("Cet événement est en cours de préparation. Réessaie dans un instant 💜")
     } else if (welcomeEventJoin === 'error') {
-      dispatchCatMessage("Oups, la participation n’a pas pu être validée. Tu peux réessayer ici 💜", 5000)
+      setNotice("Oups, la participation n’a pas pu être validée. Tu peux réessayer ici 💜")
     }
 
     params.delete('welcomeEventJoin')
@@ -435,7 +415,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{formatEventDate(event.eventDate)}</p>
                     {event.time && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.time}</p>}
                     <button
-                      onClick={() => { setIsCalendarModalOpen(true); dispatchCatMessage("Note bien la date ! 📅", 2500) }}
+                      onClick={() => setIsCalendarModalOpen(true)}
                       className="text-sm font-medium mt-1 hover:underline"
                       style={{ color: 'var(--ds-primary-ink)' }}
                     >
@@ -532,7 +512,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
               </motion.div>
               {body.length > 723 && (
                 <button
-                  onClick={() => { const next = !isExpanded; setIsExpanded(next); if (next) dispatchCatMessage("Encore plus de détails... 📖", 2000) }}
+                  onClick={() => setIsExpanded(!isExpanded)}
                   className="mt-4 font-medium hover:opacity-80 flex items-center gap-1" style={{ color: 'var(--ds-primary-ink)' }}
                 >
                   {isExpanded ? "Lire moins" : "Lire plus"} <ArrowRight className={cn("h-4 w-4 transition-transform", isExpanded && "rotate-180")} />
@@ -629,7 +609,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                 <div className="mb-6 flex justify-end">
                    <div className="flex gap-2">
                       <button
-                        onClick={() => { setIsShareModalOpen(true); dispatchCatMessage("Partage la bonne nouvelle ! ✨", 2500) }}
+                        onClick={() => setIsShareModalOpen(true)}
                         aria-label="Partager l'événement"
                         className="p-2.5 rounded-full hover:bg-gray-50 text-gray-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
                       >
@@ -717,7 +697,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                         {({ onClick, isPending }) => (
                           <button
                             onClick={event => void onClick(event)}
-                            onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
                             disabled={isPending || (!isMasterclass && walletLoading) || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
                             className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
                             style={{
@@ -772,6 +751,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     )}
                   </>
                 )}
+                {notice && <EventActionNotice message={notice} className="mt-3 hidden lg:block" />}
               </div>
 
             </div>
@@ -849,6 +829,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="fixed bottom-[calc(0.5rem+var(--site-tabs-space,0px))] left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl lg:hidden"
           >
+            {notice && <EventActionNotice message={notice} className="mb-2 shadow-2xl" />}
             <div className="backdrop-blur-xl rounded-[32px] p-4 shadow-2xl flex items-center justify-between gap-4 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
               <div className="flex flex-col min-w-0 ml-4">
                 <p className="text-xs font-medium uppercase tracking-wider truncate" style={{ color: 'var(--card-text-muted)' }}>
@@ -921,7 +902,6 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
                     {({ onClick, isPending }) => (
                       <button
                         onClick={event => void onClick(event)}
-                        onMouseEnter={() => { if (joinStatus === 'idle') dispatchCatMessage(randomJoinHoverMessage(), 3000) }}
                         disabled={isPending || walletLoading || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
                         className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
                         style={{

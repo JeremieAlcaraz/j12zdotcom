@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/Base.astro'
 import AppShell from '@features/shop/ui/AppShell.astro'
-import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import BlogExperience from '@features/blog/islands/BlogExperience'
 import { getCollection } from 'astro:content'
 import { humanize, smartTruncate } from '@shared/utils/text'
@@ -49,7 +48,6 @@ const items = blogEntries.map((post) => {
   <section class="shop-pastel-page">
     <AppShell>
       <BlogExperience client:load items={items} />
-      <CuratorCatIsland client:idle={{ timeout: 2000 }} />
     </AppShell>
   </section>
 </BaseLayout>

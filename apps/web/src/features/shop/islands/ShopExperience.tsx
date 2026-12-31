@@ -1,6 +1,5 @@
-import { useCallback, useEffect } from 'react'
+import { useEffect } from 'react'
 import { navigate } from 'astro:transitions/client'
-import { clearCatMessage, dispatchCatMessage } from '@features/shop/lib/catBus'
 import { shopReturnHref } from '@features/shop/lib/shopReturn'
 import { ProductDetailSwitch } from '@features/shop/ui/ProductDetailSwitch'
 import type { ShopProduct } from '@features/shop/model/types'
@@ -13,14 +12,9 @@ export const ShopExperience = ({ product }: { product: ShopProduct }) => {
     document.body.scrollLeft = 0
   }, [])
 
-  const setCatMessage = useCallback((msg: string | null, durationMs = 0) => {
-    if (msg === null) clearCatMessage()
-    else dispatchCatMessage(msg, durationMs)
-  }, [])
-
   return (
     <div className="relative z-10">
-      <ProductDetailSwitch product={product} onBack={() => void navigate(shopReturnHref(product.slug))} setCatMessage={setCatMessage} />
+      <ProductDetailSwitch product={product} onBack={() => void navigate(shopReturnHref(product.slug))} />
     </div>
   )
 }

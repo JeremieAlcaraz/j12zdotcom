@@ -82,39 +82,7 @@ body.blog-page :is(h1, h2, h3, h4).font-serif {
   letter-spacing: -0.01em;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   Cursor & Chat cat
-═══════════════════════════════════════════════════════════════ */
-
 /* cursor: none géré globalement dans index.css */
-
-@keyframes cat-float {
-  0%   { transform: translateY(0); }
-  50%  { transform: translateY(-4px); }
-  100% { transform: translateY(0); }
-}
-
-@keyframes cat-bubble-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.92); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.cat-float {
-  animation: cat-float 4s ease-in-out infinite;
-}
-
-.cat-bubble {
-  animation: cat-bubble-in 180ms ease-out both;
-}
-
-/* ── Night mode : bulle du chat ───────────────────────────────── */
-[data-theme='night'] body.blog-page .cat-bubble {
-  background-color: var(--blog-card-bg) !important;
-  border-color: var(--blog-card-border) !important;
-}
-[data-theme='night'] body.blog-page .cat-bubble p {
-  color: var(--blog-text) !important;
-}
 
 /* ═══════════════════════════════════════════════════════════════
    Card hover effects (listing)

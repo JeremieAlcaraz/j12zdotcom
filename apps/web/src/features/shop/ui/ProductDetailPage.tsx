@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { openCheckout } from '@features/shop/lib/openCheckout'
 import type { ShopProduct } from '@features/shop/model/types'
 import { enterStyle } from '@features/shop/lib/enterStyle'
@@ -11,10 +11,9 @@ import { ShieldCheck } from 'lucide-react'
 export type ProductDetailPageProps = {
   product: ShopProduct
   onBack: () => void
-  setCatMessage: (msg: string | null, durationMs?: number) => void
 }
 
-export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDetailPageProps) => {
+export const ProductDetailPage = ({ product, onBack }: ProductDetailPageProps) => {
   const [isLoading, setIsLoading] = useState(false)
 
   const handleBuy = async () => {
@@ -26,25 +25,18 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
     }
 
     if (product.type === 'service' && !product.ctaUrl) {
-      setCatMessage('Ce service se réserve sur devis — contacte-moi directement 🌷', 4000)
       return
     }
 
     setIsLoading(true)
-    setCatMessage('Ouverture du paiement sécurisé... 🔒')
 
     try {
       await openCheckout(product.slug)
     } catch (err: any) {
       console.error('[checkout]', err)
-      setCatMessage('Oups, une erreur est survenue 😔', 3000)
       setIsLoading(false)
     }
   }
-
-  useEffect(() => {
-    setCatMessage("Bienvenue dans l atelier doux 🌷 Glisse les cartes pour explorer.")
-  }, [setCatMessage])
 
   const detailVideoUrl =
     product.slug === 'botanical-ink-study'
@@ -138,7 +130,6 @@ export const ProductDetailPage = ({ product, onBack, setCatMessage }: ProductDet
           onBuy={handleBuy}
           isLoading={isLoading}
           onBack={onBack}
-          setCatMessage={(msg) => setCatMessage(msg)}
         />
 
         <ProductConceptSection

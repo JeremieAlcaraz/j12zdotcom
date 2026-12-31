@@ -7,7 +7,6 @@ import { formatEventLongDate } from '@features/events/lib/formatDate'
 import { FREE_TICKET } from '@features/shop/content/freeTicket'
 import { loadShopProducts } from '@features/shop/model/loadShopProducts'
 import { formatOfferPrice } from '@features/shop/model/price'
-import CuratorCatIsland from '@features/shop/islands/CuratorCatIsland'
 import '@features/events/ui/events.css'
 import '@features/events/ui/events-page.css'
 import { isPastEvent, isPublicContent } from '@/content/visibility'
@@ -140,5 +139,4 @@ const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des co
     <EventsPastSection client:load pastEvents={pastEvents} />
   </div>
 
-  <CuratorCatIsland client:idle={{ timeout: 2000 }} />
 </BaseLayout>
