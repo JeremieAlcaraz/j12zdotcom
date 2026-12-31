@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/h-ia-loween-liberons-les-fantomes-de-ta-productivite-avec.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "H-IA-loween : Notion & IA"
 excerpt: "🧙♂️ À l’approche d’Halloween, il est temps d’invoquer les pouvoirs magiques de l'IA pour donner vie à tes projets sur Notion !"
@@ -36,11 +36,35 @@ host:
 ---
 
 🧙♂️ À l’approche d’Halloween, il est temps d’invoquer les pouvoirs magiques de l'IA pour donner vie à tes projets sur Notion !
-Cet atelier est pour toi si… Tu ne veux pas que tes idées restent des esprits errants, jamais bien structurées ! Outch...
 Dans cet atelier, je te propose que l’on découvre comment utiliser l'IA (ChatGPT, Claude 3.5 Sonnet) pour accélérer la création de bases de données via des fichiers CSV tout prêts.
+
+## En deux mots
+
+On découvre comment utiliser l’IA (ChatGPT, Claude) pour accélérer la création de bases de données Notion, via des fichiers CSV tout prêts.
+
+## Tu repars avec
+
+Tu repars avec des projets bien ficelés.
+
+## Pendant cet atelier ensorcelant, tu vas apprendre à
+
+- Faire apparaître tes idées en un clin d'œil grâce à l'IA, et à les transformer en projets concrets dans Notion 🎩✨.
+- Créer des bases de données en quelques minutes avec des fichiers CSV générés par l’IA 📊.
+- Et surtout, à te débarrasser des fantômes de la désorganisation qui hantent tes projets 👻!
+
+## Pour qui
+
+- Tu ne veux pas que tes idées restent des esprits errants, jamais bien structurées ! Outch...
 
 ## Infos pratiques
 
 - **Date** : 29 octobre
 - **Durée** : 1 heure – 15 min de présentation et 45 min de pratique guidée
-- Pendant cet atelier ensorcelant, tu apprendras à : · Faire apparaître tes idées en un clin d'œil grâce à l'IA, et à les transformer en projets concrets dans Notion 🎩✨. · Créer des bases de données en quelques minutes avec des fichiers CSV générés par l’IA 📊. · Et surtout, à te débarrasser des fantômes de la désorganisation qui hantent tes projets 👻! · Aloooooooors ? 🎃 · Prêts à exorciser tes to-do lists et à repartir avec des projets bien ficelés ? Rejoins-nous pour un atelier qui promet d’être… effroyablement efficace ! 💀✨ · MOUHAHAHAHAHA (tousse-tousse 🧙♀️)
+
+---
+
+Aloooooooors ? 🎃
+
+Prêts à exorciser tes to-do lists et à repartir avec des projets bien ficelés ? Rejoins-nous pour un atelier qui promet d’être… effroyablement efficace ! 💀✨
+
+MOUHAHAHAHAHA (tousse-tousse 🧙♀️)

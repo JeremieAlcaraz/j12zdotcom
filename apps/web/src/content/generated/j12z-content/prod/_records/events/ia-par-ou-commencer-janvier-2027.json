@@ -1,0 +1,56 @@
+{
+  "id": "events/ia-par-ou-commencer-janvier-2027",
+  "collection": "events",
+  "sourceType": "event",
+  "sourcePath": "content/events/ia-par-ou-commencer-janvier-2027.md",
+  "slug": "ia-par-ou-commencer-janvier-2027",
+  "title": "L’IA, par où commencer ?",
+  "status": "published",
+  "excerpt": "Trois tâches de tous les jours, essayées ensemble avec une IA, pour voir où elle aide et où elle invente.",
+  "tags": [
+    "ai",
+    "debutant",
+    "productivite"
+  ],
+  "themes": [
+    "ai",
+    "productivite"
+  ],
+  "exportMode": "public",
+  "exportedAt": "2026-12-31T13:05:00Z",
+  "body": "On entend parler d’IA partout, et c’est difficile de savoir par quel bout la prendre. Pendant une heure, on part de trois tâches de tous les jours et on regarde calmement ce que l’IA sait faire, et ce qu’elle fait mal.\n\n## Est-ce pour toi ?\n\n- Tu es indépendant ou tu diriges une petite entreprise.\n- Tu n’as jamais vraiment essayé l’IA, ou juste une fois pour voir.\n- Tu veux comprendre avant de choisir un outil.\n\n## Ce qu'on va faire ensemble\n\n- Répondre à un client, résumer un document et préparer un devis avec une IA.\n- Repérer les moments où elle aide, et ceux où elle invente.\n- Voir quelles informations ne pas lui confier.\n\n## Les petites infos pratiques\n\n- **Date** : Mercredi 13 janvier 2027\n- **Heure** : 11h à 12h (heure de Paris)\n- **Lieu** : En ligne (lien envoyé après inscription)\n\n---\n\nCet atelier est pensé pour les débutants. Tu peux essayer en même temps que moi ou simplement regarder, et poser toutes tes questions. Tu repars avec un premier usage à essayer dès le lendemain.",
+  "bodyFormat": "markdown",
+  "editorialStatus": "published",
+  "lifecycleStatus": "upcoming",
+  "eventDate": "2027-01-13T11:00:00+01:00",
+  "eventEndDate": "2027-01-13T12:00:00+01:00",
+  "level": "novice",
+  "prerequisites": {
+    "paidToolsRequired": false,
+    "preparationRequired": false,
+    "tools": [
+      {
+        "id": "chatgpt",
+        "label": "ChatGPT",
+        "required": false,
+        "access": "free",
+        "acceptedPlans": []
+      }
+    ],
+    "preparation": []
+  },
+  "canonicalFormat": "atelier",
+  "mode": "en-ligne",
+  "location": "En ligne",
+  "image": "/covers/events/ia-par-ou-commencer-janvier-2027.svg",
+  "socialImage": "/covers/events/ia-par-ou-commencer-janvier-2027.og.jpg",
+  "time": "11h à 12h",
+  "host": {
+    "name": "Jérémie Alcaraz",
+    "avatar": "/images/jeremie-avatar.webp",
+    "role": "Organisateur"
+  },
+  "mascotPosture": "waving",
+  "coverStyle": "event-hero-v1",
+  "coverGenerated": false
+}

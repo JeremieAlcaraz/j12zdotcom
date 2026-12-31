@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/second-cerveau-notion-version-legere-aout-2026.md"
 exportMode: "public"
-exportedAt: "2026-08-31T13:36:57Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Second Cerveau Notion léger"
 excerpt: "Crée un second cerveau Notion simple et léger pour capturer, organiser et retrouver l’essentiel."
@@ -39,6 +39,14 @@ host:
 ---
 
 Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couche de complexité. Cet atelier te propose une version légère du second cerveau, pensée pour rester simple à utiliser au quotidien.
+
+## En deux mots
+
+Si ton Notion est devenu trop dense, l’idée n’est pas d’ajouter une couche de complexité. Cet atelier te propose une version légère du second cerveau, pensée pour rester simple à utiliser au quotidien.
+
+## Tu repars avec
+
+Tu repars avec une routine courte pour garder ton système vivant.
 
 ## Est-ce pour toi ?
 

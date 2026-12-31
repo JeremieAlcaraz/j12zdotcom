@@ -6,10 +6,10 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/atelier-notion-structurer-votre-emploi-du-temps.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Structurer son Emploi du Temps"
-excerpt: "🗓️ Atelier Notion - Structurer Votre Emploi du Temps"
+excerpt: "Tu as du mal à structurer ton emploi du temps et à gérer tes priorités ? On organise tes journées avec Notion."
 themes:
   - "notion"
 tags:
@@ -35,10 +35,18 @@ host:
 🗓️ Atelier Notion - Structurer Votre Emploi du Temps
 📍 Vous vous sentez parfois submergé par les tâches ? Besoin de reprendre le contrôle de votre emploi du temps ? Cet atelier pratique vous montrera comment organiser vos journées efficacement avec Notion.
 
+## En deux mots
+
+Tu te sens parfois submergé par les tâches ? Cet atelier pratique te montre comment organiser tes journées efficacement avec Notion.
+
+## Tu repars avec
+
+Tu repars avec un emploi du temps structuré et moins de stress.
+
 ## Ce que tu vas apprendre
 
 - Créer un planning personnalisé
-- Prioriser vos tâches essentielles
+- Prioriser tes tâches essentielles
 - Réduire le stress et la charge mentale
 
 ## Pour qui
@@ -49,7 +57,8 @@ host:
 
 - **Date** : 24/09/2024
 - **Durée** : 1h
-- **Lieu** : En ligne · **Prix** : Gratuit
+- **Lieu** : En ligne
+- **Prix** : Gratuit
 
 ---
 

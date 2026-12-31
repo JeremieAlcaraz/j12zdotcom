@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/clarifier-base-notion-vrac-septembre-2026.md"
 exportMode: "public"
-exportedAt: "2026-09-02T09:09:31Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Clarifier une base Notion en vrac"
 excerpt: "Transforme une base Notion remplie d’éléments mélangés en un système clair où chaque information retrouve sa place."
@@ -50,6 +50,14 @@ host:
 ---
 
 Quand les idées, les tâches, les projets et les ressources se retrouvent dans la même base, tout finit par se ressembler. Cet atelier propose une méthode simple pour comprendre ce que contient réellement ton système et décider quoi faire de chaque élément.
+
+## En deux mots
+
+Quand les idées, les tâches et les projets se retrouvent dans la même base, tout finit par se ressembler. Cet atelier propose une méthode simple pour comprendre ce que contient ton système et décider quoi faire de chaque élément.
+
+## Tu repars avec
+
+Tu repars avec une base plus claire, sans repartir de zéro.
 
 ## Est-ce pour toi ?
 

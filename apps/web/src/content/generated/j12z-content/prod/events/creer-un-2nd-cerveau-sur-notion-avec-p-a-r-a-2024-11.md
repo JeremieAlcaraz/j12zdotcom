@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/creer-un-2nd-cerveau-sur-notion-avec-p-a-r-a-2024-11.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "2nd Cerveau Notion avec P.A.R.A."
 excerpt: "Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de tâches à gérer au quotidien ?"
@@ -34,13 +34,20 @@ host:
 
 Tu as l'impression d'être noyé sous une montagne de projets, d'idées et de tâches à gérer au quotidien ?
 Cet atelier va te permettre d'y voir plus clair et de tout organiser efficacement grâce à la méthode PARA de Tiago Forte ! 🌱
-En 1 heure, tu vas :
-Comprendre comment la méthode PARA (Projets, Archives, Ressources, Actions) peut t'aider à structurer ton propre espace digital et à ne plus rien laisser au hasard.
-Passer à l'action ! On va directement bâtir ensemble ton second cerveau dans Notion, pas de chichi que de l’actions, mais à un rythme souple pour que chacun puisse suivre.
+Te donner les outils pour créer un système clair et structuré, où tu sauras exactement où trouver chaque information au bon moment.
 
-## Ce que tu vas apprendre
+## En deux mots
 
-- Te donner les outils pour créer un système clair et structuré, où tu sauras exactement où trouver chaque information au bon moment.
+Cet atelier te permet d’y voir plus clair et de tout organiser grâce à la méthode PARA de Tiago Forte : 10 à 15 minutes pour te guider sur la méthode, puis 45 minutes de pratique pour construire ton second cerveau dans Notion.
+
+## Tu repars avec
+
+Tu repars avec un système clair, où tu sais où trouver chaque information.
+
+## Ce que tu vas apprendre en 1 heure
+
+- Comprendre comment la méthode PARA (Projets, Areas ou domaines, Ressources, Archives) peut t'aider à structurer ton propre espace digital et à ne plus rien laisser au hasard.
+- Passer à l'action ! On va directement bâtir ensemble ton second cerveau dans Notion, pas de chichi que de l’actions, mais à un rythme souple pour que chacun puisse suivre.
 
 ## Pour qui
 
@@ -49,4 +56,7 @@ Passer à l'action ! On va directement bâtir ensemble ton second cerveau dans N
 ## Infos pratiques
 
 - **Durée** : 10-15 minutes pour te guider sur la méthode, et 45 minutes de pratique pour construire ce second cerveau ;)
-- On se retrouve de l’autre côté !
+
+---
+
+On se retrouve de l’autre côté !

@@ -6,7 +6,7 @@ exportCollection: "events"
 sourceType: "event"
 sourcePath: "content/events/notion-reset-ete-juin-2026.md"
 exportMode: "public"
-exportedAt: "2026-08-01T14:50:49Z"
+exportedAt: "2026-12-31T13:05:00Z"
 bodyFormat: "markdown"
 title: "Notion Reset d’été"
 excerpt: "Repars avec un espace Notion simplifié, trié et prêt à l’usage quotidien."
@@ -38,6 +38,14 @@ host:
 ---
 
 Avant l’été, ton espace Notion s’est peut-être rempli petit à petit, jusqu’à devenir moins agréable à utiliser. Pendant cet atelier, on va revenir à l’essentiel pour retrouver un système simple, clair et agréable à maintenir.
+
+## En deux mots
+
+Ton espace Notion s’est peut-être rempli petit à petit, jusqu’à devenir moins agréable à utiliser. Pendant cet atelier, on revient à l’essentiel pour retrouver un système simple, clair et agréable à maintenir.
+
+## Tu repars avec
+
+Tu repars avec une routine simple pour garder ton Notion clair.
 
 ## Est-ce pour toi ?
 - Tu débutes sur Notion et tu veux repartir sur une base saine.

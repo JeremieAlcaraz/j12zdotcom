@@ -3,13 +3,13 @@
   "sourceExportDir": "mimicontent/exports/j12zdotcom/prod",
   "sourceSchemaVersion": "1.0.0",
   "sourceExportMode": "public",
-  "sourceGeneratedAt": "2026-12-24T12:50:28Z",
-  "generatedAt": "2026-12-24T12:50:28Z",
+  "sourceGeneratedAt": "2026-12-31T13:05:00Z",
+  "generatedAt": "2026-12-31T13:05:00Z",
   "mirrorMode": "prod",
   "outputDir": "apps/web/src/content/generated/j12z-content/prod",
   "collections": {
     "articles": 3,
-    "events": 33,
+    "events": 36,
     "offers": 5,
     "pages": 1,
     "topics": 3
