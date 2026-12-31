@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { SmilePlus } from 'lucide-react'
 
@@ -15,42 +14,19 @@ type ReactionPillProps = {
 }
 
 function getTriggerClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') {
-    return 'inline-flex h-8 w-8 items-center justify-center rounded-full border text-sm transition-colors hover:bg-base-100/20 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2'
-  }
+  if (variant === 'event') return 'comment-action'
 
   return 'inline-flex h-8 w-8 items-center justify-center rounded-full border border-base-content/20 bg-base-100 text-base-content/75 transition-colors hover:border-base-content/30 hover:bg-base-200/80 hover:text-base-content focus:outline-none focus:ring-2 focus:ring-primary/40'
 }
 
-function getTriggerStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return {
-    backgroundColor: 'transparent',
-    borderColor: 'var(--card-border)',
-    color: 'var(--card-text)',
-  }
-}
-
 function getPickerClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') {
-    return 'flex origin-top items-center gap-1 rounded-full border p-1.5 shadow-xl backdrop-blur-md'
-  }
+  if (variant === 'event') return 'comment-picker'
 
   return 'flex origin-top items-center gap-1 rounded-full border border-base-content/20 bg-base-100 p-1.5 shadow-xl backdrop-blur-md'
 }
 
-function getPickerStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return {
-    backgroundColor: 'color-mix(in srgb, var(--event-card-bg) 92%, transparent)',
-    borderColor: 'var(--card-border)',
-  }
-}
-
 function getEmojiButtonClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') {
-    return 'rounded-full p-1 transition-colors hover:bg-base-100/20 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:ring-offset-2'
-  }
+  if (variant === 'event') return 'comment-picker__choice'
 
   return 'rounded-full p-1 transition-colors hover:bg-base-200 focus:outline-none focus:ring-2 focus:ring-primary/40'
 }
@@ -102,20 +78,19 @@ export default function ReactionPill({ variant, onReact, className = '' }: React
   return (
     <div
       ref={rootRef}
-      className={`relative inline-flex items-center justify-center ${className}`}
-      onMouseEnter={open}
-      onMouseLeave={scheduleClose}
+      className={`${variant === 'event' ? '' : 'relative '}inline-flex items-center justify-center ${className}`}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') open() }}
+      onPointerLeave={event => { if (event.pointerType === 'mouse') scheduleClose() }}
     >
       <button
         type="button"
         className={getTriggerClassName(variant)}
-        style={getTriggerStyle(variant)}
-        aria-label="Ajouter une réaction"
+        aria-label={variant === 'event' ? undefined : 'Ajouter une réaction'}
         aria-expanded={isOpen}
-        onClick={() => setIsOpen(value => !value)}
+        onClick={open}
         onFocus={open}
       >
-        <SmilePlus size={18} strokeWidth={2.25} aria-hidden="true" />
+        {variant === 'event' ? 'Réagir' : <SmilePlus size={18} strokeWidth={2.25} aria-hidden="true" />}
       </button>
 
       <AnimatePresence>
@@ -127,7 +102,6 @@ export default function ReactionPill({ variant, onReact, className = '' }: React
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.9, filter: 'blur(2px)' }}
               transition={shouldReduceMotion ? { duration: 0.12 } : { type: 'spring', bounce: 0.5, duration: 0.5 }}
               className={getPickerClassName(variant)}
-              style={getPickerStyle(variant)}
             >
               {COMMENT_REACTIONS.map((reaction, index) => (
                 <AuthRequiredAction

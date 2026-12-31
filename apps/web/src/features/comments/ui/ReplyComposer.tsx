@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
 import { MessageSquare, X } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -22,46 +21,24 @@ type ReplyComposerProps = {
 }
 
 function getActionClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') {
-    return 'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-base-100/15 focus:outline-none focus:ring-2 focus:ring-offset-2'
-  }
+  if (variant === 'event') return 'comment-action'
 
   return 'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content focus:outline-none focus:ring-2 focus:ring-primary/30'
 }
 
-function getActionStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return { color: 'var(--card-text-muted)' }
-}
-
 function getPanelClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'mt-3 border-l-2 py-1 pl-4'
+  if (variant === 'event') return 'comment-reply-form'
   return 'mt-3 border-l-2 border-base-300 py-1 pl-4'
 }
 
-function getPanelStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return { borderColor: 'var(--card-border)' }
-}
-
 function getMessageClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'mt-2 rounded-xl border px-3 py-2 text-xs'
+  if (variant === 'event') return 'comment-notice'
   return 'mt-2 rounded-xl border border-base-300 bg-base-100 px-3 py-2 text-xs text-base-content/80'
 }
 
-function getMessageStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return { borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }
-}
-
 function getSubmitButtonClassName(variant: CommentsSectionVariant) {
-  if (variant === 'event') return 'btn btn-sm'
+  if (variant === 'event') return 'soft-button soft-button--small'
   return 'btn btn-primary btn-sm'
-}
-
-function getSubmitButtonStyle(variant: CommentsSectionVariant): CSSProperties | undefined {
-  if (variant !== 'event') return undefined
-  return { backgroundColor: 'var(--event-join-btn-bg)', color: 'var(--event-join-btn-text)' }
 }
 
 export default function ReplyComposer({
@@ -163,7 +140,7 @@ export default function ReplyComposer({
       setCaptchaToken(null)
       setCaptchaResetSignal(value => value + 1)
       setIsOpen(false)
-      setMessage(null)
+      setMessage(variant === 'event' ? 'Merci\u00a0! Ta réponse apparaîtra après relecture.' : null)
       setSubmitting(false)
       shouldResetSubmitting = false
       void onSubmitted()
@@ -172,10 +149,10 @@ export default function ReplyComposer({
     } finally {
       if (shouldResetSubmitting) setSubmitting(false)
     }
-  }, [captchaEnabled, captchaToken, content, onSubmitted, parentId, submitting, targetRef, targetType])
+  }, [captchaEnabled, captchaToken, content, onSubmitted, parentId, submitting, targetRef, targetType, variant])
 
   return (
-    <div className="mt-3">
+    <div className={variant === 'event' ? 'contents' : 'mt-3'}>
       {!isOpen && (
         <AuthRequiredAction
           reason="comment_reply"
@@ -191,10 +168,9 @@ export default function ReplyComposer({
               type="button"
               disabled={isPending}
               className={getActionClassName(variant)}
-              style={getActionStyle(variant)}
               onClick={event => void onClick(event)}
             >
-              <MessageSquare size={16} strokeWidth={2.4} aria-hidden="true" />
+              {variant === 'blog' && <MessageSquare size={16} strokeWidth={2.4} aria-hidden="true" />}
               Répondre
             </button>
           )}
@@ -202,21 +178,23 @@ export default function ReplyComposer({
       )}
 
       {isOpen && (
-        <div className={getPanelClassName(variant)} style={getPanelStyle(variant)}>
+        <div className={getPanelClassName(variant)}>
           <div className="mb-2 flex items-center justify-between gap-3">
-            <label className="text-sm font-medium text-base-content/70" htmlFor={`reply-${parentId}`}>Répondre à ce commentaire</label>
-            <button
-              type="button"
-              className="btn btn-ghost btn-xs"
-              onClick={() => {
-                setIsOpen(false)
-                setContent('')
-                setCaptchaToken(null)
-              }}
-              aria-label="Annuler la réponse"
-            >
-              <X size={14} aria-hidden="true" />
-            </button>
+            <label className={variant === 'event' ? undefined : 'text-sm font-medium text-base-content/70'} htmlFor={`reply-${parentId}`}>Répondre à ce commentaire</label>
+            {variant === 'blog' && (
+              <button
+                type="button"
+                className="btn btn-ghost btn-xs"
+                onClick={() => {
+                  setIsOpen(false)
+                  setContent('')
+                  setCaptchaToken(null)
+                }}
+                aria-label="Annuler la réponse"
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+            )}
           </div>
 
           <textarea
@@ -227,7 +205,7 @@ export default function ReplyComposer({
             rows={3}
             maxLength={2000}
             placeholder="Réponds avec douceur et précision 💛"
-            className="textarea textarea-bordered min-h-24 w-full rounded-2xl bg-base-100/70"
+            className={variant === 'event' ? undefined : 'textarea textarea-bordered min-h-24 w-full rounded-2xl bg-base-100/70'}
           />
 
           {captchaEnabled && (
@@ -239,10 +217,10 @@ export default function ReplyComposer({
             />
           )}
 
-          <div className="mt-3 flex justify-end gap-2">
+          <div className={variant === 'event' ? 'comment-reply-form__buttons' : 'mt-3 flex justify-end gap-2'}>
             <button
               type="button"
-              className="btn btn-ghost btn-sm"
+              className={variant === 'event' ? 'comment-action' : 'btn btn-ghost btn-sm'}
               onClick={() => {
                 setIsOpen(false)
                 setContent('')
@@ -261,11 +239,10 @@ export default function ReplyComposer({
                 <button
                   type="button"
                   className={getSubmitButtonClassName(variant)}
-                  style={getSubmitButtonStyle(variant)}
                   disabled={isPending || submitting || content.trim().length < 3}
                   onClick={event => void onClick(event)}
                 >
-                  {isPending || submitting ? 'Envoi…' : 'Envoyer la réponse'}
+                  {isPending || submitting ? 'Envoi…' : variant === 'event' ? 'Envoyer' : 'Envoyer la réponse'}
                 </button>
               )}
             </AuthRequiredAction>
@@ -274,7 +251,7 @@ export default function ReplyComposer({
       )}
 
       {message && (
-        <p className={getMessageClassName(variant)} style={getMessageStyle(variant)}>
+        <p role="status" className={getMessageClassName(variant)}>
           {message}
         </p>
       )}
