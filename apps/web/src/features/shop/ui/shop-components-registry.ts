@@ -25,8 +25,14 @@ export const shopComponentsRegistry = [
   },
   {
     component: 'AccompagnementIa',
-    role: 'Page /accompagnement/ia : quatre niveaux, offre équipe, règles et questions. Textes dans content/accompagnementIa.ts.',
+    role: 'Page /accompagnement/ia : quatre niveaux, bloc ateliers gratuits, offre équipe, règles et questions. Textes dans content/accompagnementIa.ts.',
     source: './AccompagnementIa.astro',
+    type: 'listing',
+  },
+  {
+    component: 'AteliersIa',
+    role: 'Page /accompagnement/ateliers-ia : ateliers IA gratuits, sans tarif. Textes et dates dans content/ateliersIa.ts.',
+    source: './AteliersIa.astro',
     type: 'listing',
   },
   {
@@ -85,7 +91,7 @@ export const shopComponentsRegistry = [
   },
   {
     component: 'ShopTicketBand',
-    role: 'Bande Ticket Rose gratuit partagée par le choix et la page IA.',
+    role: 'Bande Ticket Rose gratuit, en bas de /accompagnement.',
     source: './ShopTicketBand.astro',
     type: 'listing',
   },

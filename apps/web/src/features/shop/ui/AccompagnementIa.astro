@@ -2,12 +2,13 @@
 import '@features/shop/ui/shop-landing.css'
 import '@features/shop/ui/shop-catalogue.css'
 import '@features/shop/ui/accompagnement.css'
+import '@features/shop/ui/ateliers-ia.css'
 import { AI_LEVELS, AI_QUESTIONS, AI_RULES } from '@features/shop/content/accompagnementIa'
+import { WORKSHOPS, WORKSHOPS_HREF } from '@features/shop/content/ateliersIa'
 import { buildShopLanding, DISCOVERY_CALL_URL } from '@features/shop/content/shopLanding'
-import { LANDING_CALL_IMAGE, LANDING_TOPIC_IMAGES } from '@features/shop/content/shopLandingImages'
+import { LANDING_CALL_IMAGE, LANDING_TOPIC_IMAGES, WORKSHOP_HERO_IMAGE } from '@features/shop/content/shopLandingImages'
 import { formatOfferPrice } from '@features/shop/model/price'
 import type { ShopProduct } from '@features/shop/model/types'
-import ShopTicketBand from '@features/shop/ui/ShopTicketBand.astro'
 
 type Props = { products: ShopProduct[] }
 
@@ -49,6 +50,23 @@ const onQuote = formatOfferPrice(0, '€', 'quote')
       ))}
     </ol>
 
+    <aside class="ateliers-block" data-tone="pale" aria-labelledby="ateliers-titre">
+      <img {...WORKSHOP_HERO_IMAGE} loading="lazy" />
+      <div>
+        <h2 id="ateliers-titre">Envie d’essayer d’abord&nbsp;?</h2>
+        <p>Viens à un atelier gratuit. Une heure, en ligne, avec tes questions.</p>
+        <ul>
+          {WORKSHOPS.map(({ situation, title }) => (
+            <li>
+              <small>{situation}</small>
+              <strong>{title}</strong>
+            </li>
+          ))}
+        </ul>
+        <a class="shop-landing__button" href={WORKSHOPS_HREF}>Voir les ateliers gratuits</a>
+      </div>
+    </aside>
+
     {communication && (
       <aside class="accomp-team" aria-labelledby="equipe-titre">
         <div>
@@ -89,7 +107,7 @@ const onQuote = formatOfferPrice(0, '€', 'quote')
     </div>
   </section>
 
-  <section class="shop-landing__wrap" aria-labelledby="appel-titre">
+  <section class="shop-landing__wrap ateliers-end" aria-labelledby="appel-titre">
     <div class="shop-landing__call accomp-call" data-tone="call">
       <div class="shop-landing__call-text">
         <h2 id="appel-titre">Parlons de ton idée</h2>
@@ -104,6 +122,4 @@ const onQuote = formatOfferPrice(0, '€', 'quote')
       </div>
     </div>
   </section>
-
-  <ShopTicketBand />
 </div>

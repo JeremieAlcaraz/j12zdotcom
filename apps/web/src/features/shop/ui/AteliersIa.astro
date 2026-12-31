@@ -1,0 +1,115 @@
+---
+import '@features/shop/ui/shop-landing.css'
+import '@features/shop/ui/shop-catalogue.css'
+import '@features/shop/ui/accompagnement.css'
+import '@features/shop/ui/ateliers-ia.css'
+import { PAST_WORKSHOPS, PUBLIC_HELP, WORKSHOP_FACTS, WORKSHOP_STEPS, WORKSHOPS } from '@features/shop/content/ateliersIa'
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+import { LANDING_CALL_IMAGE, WORKSHOP_HERO_IMAGE } from '@features/shop/content/shopLandingImages'
+---
+
+<div class="shop-landing">
+  <header class="accomp-hero" data-tone="try">
+    <div class="shop-landing__wrap">
+      <div>
+        <a class="shop-landing__back" href="/accompagnement/ia">Retour à l’accompagnement IA</a>
+        <h1>Une heure pour y voir clair avec l’IA</h1>
+        <p>Des ateliers gratuits pour les indépendants et les petites entreprises. Tu viens avec tes questions, on essaie ensemble.</p>
+        <ul class="ateliers-facts">{WORKSHOP_FACTS.map((fact) => <li>{fact}</li>)}</ul>
+        <a class="shop-landing__button" href="#ateliers">Choisir mon atelier</a>
+      </div>
+      <img {...WORKSHOP_HERO_IMAGE} fetchpriority="high" />
+    </div>
+  </header>
+
+  <section id="ateliers" class="shop-landing__wrap accomp-section" aria-labelledby="ateliers-titre">
+    <h2 id="ateliers-titre">Trois ateliers, trois points de départ</h2>
+    <p class="accomp-lead">Prends celui qui te ressemble. Pas besoin de suivre les autres.</p>
+    <ul class="accomp-levels ateliers-cards">
+      {WORKSHOPS.map(({ id, tone, image, situation, title, text, outcome, date }) => (
+        <li id={id}>
+          <div class="accomp-levels__image" data-tone={tone}>
+            <img {...image} loading="lazy" />
+          </div>
+          <p class="accomp-tag" data-tone="tag">«&nbsp;{situation}&nbsp;»</p>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <p class="accomp-levels__outcome">{outcome}</p>
+          <div class="ateliers-when">
+            {date ? <time datetime={date.iso}>{date.label}</time> : <span>Date bientôt annoncée</span>}
+            <a class="shop-link" href="/events">{date ? 'Réserver ma place' : 'Voir les dates'}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="shop-landing__wrap accomp-split" aria-labelledby="deroule-titre">
+    <div>
+      <h2 id="deroule-titre">Comment ça se passe</h2>
+      <img class="ateliers-ticket" src={FREE_TICKET.image} alt={FREE_TICKET.name} width="300" height="170" loading="lazy" />
+    </div>
+    <ol class="ateliers-steps">
+      {WORKSHOP_STEPS.map(({ title, text }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="ateliers-help" aria-labelledby="apres-titre">
+    <div class="shop-landing__wrap">
+      <h2 id="apres-titre">Et après l’atelier&nbsp;?</h2>
+      <p class="accomp-lead">
+        Tu n’as rien à acheter. Si tu veux continuer, l’État aide aussi les entreprises à se lancer avec l’IA. Voici trois sites pour commencer.
+      </p>
+      <ul>
+        {PUBLIC_HELP.map(({ name, text, href }) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              <strong>{name}</strong>
+              <span>{text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="shop-landing__wrap accomp-split" aria-labelledby="passes-titre">
+    <div>
+      <h2 id="passes-titre">Déjà animés</h2>
+      <p class="accomp-lead">Quelques ateliers IA passés. Certains se regardent en replay.</p>
+    </div>
+    <ul class="ateliers-past">
+      {PAST_WORKSHOPS.map(({ when, title, slug, replay }) => (
+        <li>
+          <a href={`/events/${slug}`}>
+            <small>{when}</small>
+            <strong>{title}</strong>
+          </a>
+          {replay && (
+            <a class="shop-link" href={replay} target="_blank" rel="noopener noreferrer" aria-label={`Voir le replay : ${title}`}>
+              Voir le replay
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="shop-landing__wrap ateliers-end" aria-labelledby="reseau-titre">
+    <div class="shop-landing__call accomp-call" data-tone="call">
+      <div class="shop-landing__call-text">
+        <h2 id="reseau-titre">Tu animes un réseau d’entreprises&nbsp;?</h2>
+        <p>Je peux venir faire un atelier chez vous, à Montpellier et autour. C’est gratuit aussi.</p>
+        <a class="shop-landing__button" href="/contact">M’inviter</a>
+      </div>
+      <div class="shop-landing__call-image">
+        <img {...LANDING_CALL_IMAGE} loading="lazy" />
+      </div>
+    </div>
+  </section>
+</div>

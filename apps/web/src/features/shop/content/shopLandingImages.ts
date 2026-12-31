@@ -69,6 +69,20 @@ export const LANDING_AI_IMAGES = {
   build: doorImage('ia-construire.svg'),
 }
 
+/** Page /accompagnement/ateliers-ia : l'en-tête (repris sur /accompagnement/ia), puis une image par atelier (alt vide). */
+export const WORKSHOP_HERO_IMAGE: LandingImage = {
+  src: `${folder}/atelier-visio.svg`,
+  alt: 'Jérémie anime un atelier en visio, un petit robot salue à côté de l’écran',
+  width: 600,
+  height: 420,
+}
+
+export const WORKSHOP_IMAGES = {
+  start: doorImage('atelier-debut.svg'),
+  assistant: doorImage('atelier-assistant.svg'),
+  agent: doorImage('atelier-agent.svg'),
+}
+
 /** Page Coaching (/shop/coaching-notion) : décor, le titre voisin suffit (alt vide). */
 const planImage = (name: string): LandingImage => ({ src: `${folder}/coaching-${name}.svg`, alt: '', width: 368, height: 200 })
 const coachingStepImage = (name: string): LandingImage => ({ ...planImage(name), width: 200, height: 130 })
