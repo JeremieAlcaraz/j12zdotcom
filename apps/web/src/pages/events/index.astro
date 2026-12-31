@@ -17,7 +17,7 @@ const allEvents = await getCollection('events', ({ data }) =>
     lifecycleStatus: data.lifecycleStatus,
   })
 )
-const cardCoverPath = (slug: string) => `/covers/events/${slug}.4x3.svg?v=2`
+const cardCoverPath = (slug: string) => `/covers/events/${slug}.4x3.svg?v=3`
 
 const now = new Date()
 const isPast = (e: (typeof allEvents)[number]) =>

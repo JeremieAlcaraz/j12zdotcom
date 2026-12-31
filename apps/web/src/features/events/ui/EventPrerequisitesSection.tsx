@@ -1,15 +1,20 @@
-import { CircleDollarSign, ClipboardCheck, ExternalLink, Wrench } from 'lucide-react'
 import type { EventLevel, EventPrerequisites } from '../model/types'
 import {
+  EVENT_LEVEL_COPY,
   EVENT_LEVEL_GUIDE_HREF,
   formatAcceptedPlans,
   getEventLevelCopy,
 } from '../lib/eventLevels'
-import EventLevelBadge from './EventLevelBadge'
 
 export interface EventPrerequisitesSectionProps {
   level?: EventLevel
   prerequisites?: EventPrerequisites
+  toolNote?: string
+}
+
+const TOOL_LOGOS: Record<string, string> = {
+  chatgpt: '/images/tools/chatgpt.svg',
+  notion: '/images/about/logos/notion.svg',
 }
 
 function toolRequirement(tool: EventPrerequisites['tools'][number]): string {
@@ -23,100 +28,59 @@ function toolRequirement(tool: EventPrerequisites['tools'][number]): string {
 export default function EventPrerequisitesSection({
   level,
   prerequisites,
+  toolNote,
 }: EventPrerequisitesSectionProps) {
   if (!level && !prerequisites) return null
 
-  const levelCopy = level ? getEventLevelCopy(level) : null
+  const tools = prerequisites?.tools ?? []
 
   return (
-    <section
-      aria-labelledby="event-prerequisites-title"
-      className="rounded-[32px] border p-6 soft-shadow sm:p-8"
-      style={{
-        backgroundColor: 'var(--event-card-bg)',
-        borderColor: 'var(--card-border)',
-        boxShadow: 'var(--event-card-glow)',
-      }}
-    >
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="event-prerequisites-title" className="text-2xl font-bold font-display">
-          Niveau et prérequis
-        </h2>
-        {level ? <EventLevelBadge level={level} /> : null}
+    <section aria-labelledby="event-prerequisites-title" className="soft-wrap soft-section">
+      <h2 id="event-prerequisites-title">Ce qu’il te faut</h2>
+      <div className="event-before">
+        {level ? (
+          <div data-tone="pale">
+            <p className="event-before__label">Le niveau</p>
+            <h3>{getEventLevelCopy(level).label}</h3>
+            <ol className="event-levels" aria-label="Les quatre niveaux">
+              {Object.entries(EVENT_LEVEL_COPY).map(([id, { label }]) => (
+                <li key={id} aria-current={id === level ? 'true' : undefined}>{label}</li>
+              ))}
+            </ol>
+            <p>{getEventLevelCopy(level).shortDescription} {getEventLevelCopy(level).detailDescription}</p>
+            <a className="soft-link" href={`${EVENT_LEVEL_GUIDE_HREF}#level-${level}`}>Comprendre les niveaux</a>
+          </div>
+        ) : null}
+
+        {prerequisites ? (
+          <div data-tone="sun">
+            <p className="event-before__label">{tools.length > 1 ? 'Tes outils' : tools.length === 1 ? 'Ton outil' : 'À prévoir'}</p>
+            {tools.length > 0 ? (
+              <ul className="event-tools">
+                {tools.map(tool => (
+                  <li key={tool.id}>
+                    {TOOL_LOGOS[tool.id] ? <span><img src={TOOL_LOGOS[tool.id]} alt="" loading="lazy" /></span> : null}
+                    <div>
+                      <h3>{tool.label}</h3>
+                      <p>{toolRequirement(tool)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {tools.length > 0 && toolNote ? <p>{toolNote}</p> : null}
+            {prerequisites.paidToolsRequired ? <p><strong>Outil payant requis</strong></p> : null}
+            {prerequisites.preparationRequired ? (
+              <>
+                <p><strong>À préparer avant l’atelier</strong></p>
+                <ol className="event-checks">{prerequisites.preparation.map(step => <li key={step}>{step}</li>)}</ol>
+              </>
+            ) : (
+              <p>Aucune préparation particulière n’est nécessaire.</p>
+            )}
+          </div>
+        ) : null}
       </div>
-
-      {levelCopy ? (
-        <div className="mb-6">
-          <p className="font-semibold" style={{ color: 'var(--ds-text)' }}>
-            {levelCopy.shortDescription}
-          </p>
-          <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--card-text-muted)' }}>
-            {levelCopy.detailDescription}
-          </p>
-        </div>
-      ) : null}
-
-      {prerequisites?.paidToolsRequired ? (
-        <div
-          className="mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-bold"
-          style={{
-            backgroundColor: 'color-mix(in srgb, var(--ds-warning) 12%, var(--event-card-bg))',
-            borderColor: 'color-mix(in srgb, var(--ds-warning) 40%, transparent)',
-            color: 'color-mix(in srgb, var(--ds-warning) 65%, var(--ds-text))',
-          }}
-        >
-          <CircleDollarSign aria-hidden="true" className="h-4 w-4" />
-          Outil payant requis
-        </div>
-      ) : null}
-
-      {prerequisites?.tools.length ? (
-        <div className="mb-6">
-          <h3 className="mb-3 flex items-center gap-2 font-bold">
-            <Wrench aria-hidden="true" className="h-4 w-4" style={{ color: 'var(--ds-primary)' }} />
-            Outils nécessaires
-          </h3>
-          <ul className="space-y-2">
-            {prerequisites.tools.map(tool => (
-              <li
-                key={tool.id}
-                className="flex flex-col gap-0.5 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 6%, transparent)' }}
-              >
-                <span className="font-semibold">{tool.label}</span>
-                <span className="text-sm" style={{ color: 'var(--card-text-muted)' }}>
-                  {toolRequirement(tool)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      {prerequisites?.preparationRequired && prerequisites.preparation.length > 0 ? (
-        <div className="mb-6">
-          <h3 className="mb-3 flex items-center gap-2 font-bold">
-            <ClipboardCheck aria-hidden="true" className="h-4 w-4" style={{ color: 'var(--ds-primary)' }} />
-            À préparer avant l’atelier
-          </h3>
-          <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed" style={{ color: 'var(--card-text-muted)' }}>
-            {prerequisites.preparation.map(step => <li key={step}>{step}</li>)}
-          </ul>
-        </div>
-      ) : (
-        <p className="mb-6 text-sm" style={{ color: 'var(--card-text-muted)' }}>
-          Aucune préparation particulière n’est nécessaire.
-        </p>
-      )}
-
-      <a
-        href={EVENT_LEVEL_GUIDE_HREF}
-        className="inline-flex min-h-11 items-center gap-2 rounded-xl font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
-        style={{ color: 'var(--ds-primary-ink)' }}
-      >
-        Comment choisir mon niveau ?
-        <ExternalLink aria-hidden="true" className="h-4 w-4" />
-      </a>
     </section>
   )
 }

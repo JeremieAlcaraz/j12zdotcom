@@ -4,6 +4,7 @@
  */
 
 import type { EventLevel, EventPrerequisites } from '@/content/model'
+import type { PageTone } from '@shared/types/pageTone'
 
 export type { EventLevel, EventPrerequisiteTool, EventPrerequisites } from '@/content/model'
 
@@ -27,10 +28,11 @@ export interface EventCard {
 export interface RelatedEvent {
   id: string
   title: string
+  eventDate: string
   date: string
   image: string
-  format?: string
-  location?: string
+  /** Fond du dessin ; sans lui, `image` est une couverture plein cadre. */
+  tone?: PageTone
 }
 
 export interface EventHost {
@@ -63,5 +65,7 @@ export interface EventDetail extends EventCard {
   attendeesCount?: number
   capacity?: number
   attendees?: EventAttendee[]
-  relatedEvents?: RelatedEvent[]
+  /** Les autres événements à venir, du plus proche au plus lointain. */
+  upcomingEvents?: RelatedEvent[]
+  replays?: RelatedEvent[]
 }

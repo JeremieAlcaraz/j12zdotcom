@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, Clock, Video, Share2, ArrowRight, ArrowLeft, Check, PlayCircle } from 'lucide-react';
+import { Video, Share2, Check, PlayCircle } from 'lucide-react';
 import type { EventDetail } from '../model/types';
 import { DEFAULT_EVENT_HOST_AVATAR } from '../model/defaultHost';
 import ShareModal from './ShareModal';
@@ -9,7 +9,6 @@ import NoTicketModal from './NoTicketModal';
 import TicketChoiceModal from './TicketChoiceModal';
 import UnregisterModal from './UnregisterModal';
 import { getRefundRuleNotice, type RegistrationTicketInfo } from '../lib/unregisterNotice'
-import EventCommentsSection from './EventCommentsSection';
 import EventRegistrationConfirmation from './EventRegistrationConfirmation'
 import EventActionNotice from './EventActionNotice'
 import { formatEventDate } from '../lib/formatDate'
@@ -19,8 +18,17 @@ import {
   type EventRegistrationOutcome,
 } from '../lib/registrationOutcome'
 import EventMarkdownContent from './EventMarkdownContent'
-import EventLevelBadge from './EventLevelBadge'
 import EventPrerequisitesSection from './EventPrerequisitesSection'
+import EventQuestions from './EventQuestions'
+import { NumberedSteps, WorkshopPath } from './EventSteps'
+import EventTicket from './EventTicket'
+import EventOverBanner from './EventOverBanner'
+import EventWelcome from './EventWelcome'
+import WorkshopDemo from './WorkshopDemo'
+import { FREE_TICKET } from '@features/shop/content/freeTicket'
+import { WORKSHOP_PAGES, illustrateSteps } from '../model/workshop-pages'
+import { isEventOver, pickRelatedEvents } from '../lib/relatedEvents'
+import { splitEventBody } from '../lib/eventSections'
 
 function buildEventSignupUrl(event: EventDetail): string {
   const returnTo = `/events/${event.id}`
@@ -46,19 +54,12 @@ interface EventDetailViewProps {
   body: string;
 }
 
-function EventHostAvatar({ name, className }: { name: string; className: string }) {
+function EventHostAvatar({ name }: { name: string }) {
   return (
     <picture>
       <source srcSet={DEFAULT_EVENT_HOST_AVATAR.webp} type="image/webp" />
       <source srcSet={DEFAULT_EVENT_HOST_AVATAR.jpg} type="image/jpeg" />
-      <img
-        src={DEFAULT_EVENT_HOST_AVATAR.png}
-        alt={name}
-        className={className}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-      />
+      <img src={DEFAULT_EVENT_HOST_AVATAR.png} alt={name} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
     </picture>
   )
 }
@@ -369,430 +370,199 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const isMasterclass = event.format?.trim().toLowerCase() === 'masterclass'
 
   const isEventPast = event.eventDate
-    ? Date.now() > new Date(event.eventDate).getTime() + 2 * 60 * 60 * 1000
+    ? isEventOver(event.eventDate, Date.now())
     : (event.isPast ?? false)
 
-  const relatedEvents = event.relatedEvents ?? [];
+  const related = pickRelatedEvents({ eventDate: event.eventDate, upcoming: event.upcomingEvents ?? [], replays: event.replays ?? [] }, Date.now())
   const eventSignupUrl = buildEventSignupUrl(event);
   const eventReturnTo = `/events/${event.id}`;
   const isRegistrationConfirmed = isAlreadyRegistered || joinStatus === 'registered' || joinStatus === 'already_registered';
+  const workshop = WORKSHOP_PAGES[event.id]
+  const sections = useMemo(() => splitEventBody(body), [body])
+  const drawnSteps = illustrateSteps(sections.steps, event.themes)
+  const stepsTitle = 'Ce qu’on fait ensemble'
+  const isLongText = sections.rest.length > 723
+
+  const openCalendar = () => setIsCalendarModalOpen(true)
+  const openShare = () => setIsShareModalOpen(true)
+
+  /** Le même bouton dans le talon du billet et dans la barre du téléphone. */
+  const renderMainAction = (compact: boolean) => {
+    if (isEventPast) {
+      return event.replayUrl ? (
+        <a href={event.replayUrl} target="_blank" rel="noopener noreferrer" className="soft-button">
+          <PlayCircle className="h-5 w-5" aria-hidden="true" />
+          {compact ? 'Replay' : 'Voir le replay'}
+        </a>
+      ) : <p className="event-action__off">{compact ? 'Terminé' : 'Événement terminé'}</p>
+    }
+    if (registrationStatus === 'preparing') {
+      return <p className="event-action__off" role="status">{compact ? 'Préparation…' : 'Préparation de l’inscription…'}</p>
+    }
+    if (registrationStatus === 'closed') {
+      return <p className="event-action__off">{compact ? 'Indisponible' : 'Inscriptions indisponibles'}</p>
+    }
+    if (isRegistrationConfirmed && joinStatus !== 'loading') {
+      return <p className="event-action__done"><Check aria-hidden="true" />{compact ? 'Inscrit(e)' : 'Ta place est réservée'}</p>
+    }
+    if (!isMasterclass && wallet !== null && !hasTicket && joinStatus === 'idle') {
+      return (
+        <button type="button" disabled={walletLoading} onClick={() => setIsNoTicketModalOpen(true)} className="soft-button">
+          {compact ? 'Ticket' : 'Obtenir un ticket'}
+        </button>
+      )
+    }
+    return (
+      <AuthRequiredAction
+        reason="event_join"
+        onUnauthenticated="redirect"
+        redirectTo={eventReturnTo}
+        unauthenticatedRedirectUrl={eventSignupUrl}
+        onAllowed={join}
+      >
+        {({ onClick, isPending }) => (
+          <button
+            type="button"
+            onClick={event => void onClick(event)}
+            disabled={isPending || (!isMasterclass && walletLoading) || joinStatus === 'loading'}
+            className="soft-button"
+          >
+            {joinStatus === 'loading' || isPending ? 'Inscription...' : compact ? 'Réserver' : 'Réserver ma place'}
+          </button>
+        )}
+      </AuthRequiredAction>
+    )
+  }
 
   return (
-    <div className="min-h-screen pb-20 bg-pastel-bg">
-      {/* Hero Section */}
-      <header className="relative pt-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <a
-          href="/events"
-          className="inline-flex items-center gap-2 transition-colors font-medium mb-8"
-          style={{ color: 'var(--card-text-muted)' }}
-        >
-          <ArrowLeft className="h-5 w-5" />
-          Retour aux événements
-        </a>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-
-          {/* Left Column: Content */}
-          <div
-            className="event-enter-text lg:col-span-5 flex flex-col justify-center order-2 lg:order-1"
-          >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-5 font-display" style={{ color: 'var(--var(--ds-text))' }}>
-              {event.title}
-            </h1>
-
-            {event.level ? (
-              <div className="mb-8">
-                <EventLevelBadge level={event.level} showAccessibilityLabel />
-              </div>
-            ) : null}
-
-            {/* Details Bar */}
-            <div className="flex flex-col sm:flex-row gap-6 sm:gap-12 mb-10">
-               <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary-ink)' }}>
-                    <Calendar className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{formatEventDate(event.eventDate)}</p>
-                    {event.time && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.time}</p>}
-                    <button
-                      onClick={() => setIsCalendarModalOpen(true)}
-                      className="text-sm font-medium mt-1 hover:underline"
-                      style={{ color: 'var(--ds-primary-ink)' }}
-                    >
-                      Ajouter au calendrier
-                    </button>
-                  </div>
-               </div>
-
-               {event.format && (
-                 <div className="flex items-start gap-3">
-                    <div className="p-2 rounded-lg" style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-ink)' }}>
-                      <Video className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.format}</p>
-                      {event.formatDetails && <p className="text-sm" style={{ color: 'var(--card-text-muted)' }}>{event.formatDetails}</p>}
-                    </div>
-                 </div>
-               )}
-            </div>
-
-            {event.host && (
-              <div className="flex items-center gap-4 mb-8">
-                <EventHostAvatar
-                  name={event.host.name}
-                  className="h-12 w-12 rounded-full border-2 border-white shadow-sm object-cover"
-                />
-                <div>
-                  <p className="text-base font-medium uppercase tracking-wide" style={{ color: 'var(--card-text-muted)' }}>Organisé par</p>
-                  <p className="font-semibold" style={{ color: 'var(--var(--ds-text))' }}>{event.host.name}</p>
-                </div>
-              </div>
+    <>
+      <div className="soft event-page">
+        <header className="soft-wrap event-page__top">
+          <a href="/events" className="soft-link">Retour aux événements</a>
+          {isEventPast && <EventOverBanner replayUrl={event.replayUrl} />}
+          <EventTicket event={event} isPast={isEventPast} isMasterclass={isMasterclass}>
+            {participantsLabel && <p className="event-ticket__people">{participantsLabel}</p>}
+            {urgencyLabel && !isEventPast && <p className="event-ticket__people"><strong>{urgencyLabel}</strong></p>}
+            {!isEventPast && renderMainAction(false)}
+            {notice && <EventActionNotice message={notice} className="hidden lg:block" />}
+            {registrationConfirmation && isRegistrationConfirmed && !isEventPast && (
+              <EventRegistrationConfirmation outcome={registrationConfirmation} ticketNotice={ticketNotice} />
             )}
+            {isRegistrationConfirmed && !isEventPast && event.meetingUrl && (
+              <a href={event.meetingUrl} target="_blank" rel="noopener noreferrer" className="soft-button">
+                <Video className="h-5 w-5" aria-hidden="true" />
+                Rejoindre la visio
+              </a>
+            )}
+            {!isEventPast && <button type="button" onClick={openCalendar} className="soft-link">Ajouter à mon agenda</button>}
+            {isRegistrationConfirmed && !isEventPast && (
+              <button type="button" onClick={() => void askUnregister()} disabled={isCheckingTicket || joinStatus === 'loading'} className="soft-link">
+                Me désinscrire
+              </button>
+            )}
+          </EventTicket>
+          <div className="event-page__note">
+            {!isEventPast && !isMasterclass && (
+              <>
+                <img src={FREE_TICKET.image} alt="" width="300" height="170" />
+                <p>
+                  {isRegistrationConfirmed
+                    ? 'Le lien de la visio t’attend dans ton mail de confirmation.'
+                    : 'Le Ticket Rose est gratuit. Tu le reçois en créant ton compte, et il te donne ta place.'}
+                </p>
+              </>
+            )}
+            <button type="button" onClick={openShare} className="soft-link"><Share2 className="h-5 w-5" aria-hidden="true" />Partager</button>
           </div>
+        </header>
 
-          {/* Right Column: Image */}
-          <div
-            className="event-enter-image lg:col-span-7 order-1 lg:order-2"
-          >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[40px] shadow-2xl rotate-1 hover:rotate-0 transition-transform duration-500" style={{ boxShadow: 'var(--event-card-glow)' }}>
-              <img
-                src={event.image.replace('.svg', '.4x3.svg')}
-                alt="Event Hero"
-                className="h-full w-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+        <EventWelcome takeaway={workshop?.takeaway ?? (sections.takeaway || undefined)} isMasterclass={isMasterclass} />
 
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content Grid */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 lg:mt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-
-          {/* Left Column: Details & Description */}
-          <div className="lg:col-span-8 space-y-12">
-
-            <EventPrerequisitesSection
-              level={event.level}
-              prerequisites={event.prerequisites}
-            />
-
-            {/* Description */}
-            <section>
-              <h2 className="text-2xl font-bold mb-3 font-display">Détails</h2>
-              <motion.div
-                layout
-                initial={false}
-                transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                className="overflow-hidden"
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={isExpanded ? 'expanded' : 'collapsed'}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+        {workshop ? (
+          <>
+            <WorkshopDemo page={workshop} title={workshop.demoTitle} />
+            <WorkshopPath title="Une heure, trois étapes" steps={workshop.steps} />
+          </>
+        ) : (
+          <>
+            {drawnSteps
+              ? <WorkshopPath title={stepsTitle} summary={sections.summary} steps={drawnSteps} />
+              : sections.steps.length > 0 && <NumberedSteps title={stepsTitle} summary={sections.summary} steps={sections.steps} />}
+            {sections.steps.length === 0 && sections.rest && (
+              <section className="soft-wrap soft-section event-text">
+                <h2>En détail</h2>
+                <motion.div layout initial={false} transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={isExpanded ? 'expanded' : 'collapsed'}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <EventMarkdownContent markdown={isExpanded || !isLongText ? sections.rest : `${sections.rest.substring(0, 723)}...`} />
+                    </motion.div>
+                  </AnimatePresence>
+                </motion.div>
+                {isLongText && (
+                  <button
+                    type="button"
+                    onClick={() => setIsExpanded(!isExpanded)}
+                    className="soft-link"
+                    aria-expanded={isExpanded}
                   >
-                    <EventMarkdownContent
-                      markdown={
-                        isExpanded
-                          ? body
-                          : body.length > 723
-                            ? body.substring(0, 723) + "..."
-                            : body
-                      }
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </motion.div>
-              {body.length > 723 && (
-                <button
-                  onClick={() => setIsExpanded(!isExpanded)}
-                  className="mt-4 font-medium hover:opacity-80 flex items-center gap-1" style={{ color: 'var(--ds-primary-ink)' }}
-                >
-                  {isExpanded ? "Lire moins" : "Lire plus"} <ArrowRight className={cn("h-4 w-4 transition-transform", isExpanded && "rotate-180")} />
-                </button>
-              )}
-            </section>
-
-            {/* Participants */}
-            {!registrationsLoading && (
-              <section>
-                <div className="mb-6">
-                  <h2 className="text-2xl font-bold font-display">Participants ({count})</h2>
-                </div>
-
-                <div className="rounded-[32px] p-8 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
-                  {liveParticipants.length === 0 ? (
-                    <div className="flex flex-wrap items-center gap-6">
-                      {event.host && (
-                        <div className="flex flex-col items-center gap-2">
-                          <div className="relative">
-                            <EventHostAvatar
-                              name={event.host.name}
-                              className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
-                            />
-                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
-                              Hôte
-                            </span>
-                          </div>
-                          <span className="text-base font-medium" style={{ color: 'var(--var(--ds-text))' }}>{event.host.name}</span>
-                        </div>
-                      )}
-
-                    </div>
-                  ) : (
-                    <div className="flex flex-wrap gap-6">
-                      {event.host && (
-                        <div className="flex flex-col items-center gap-2">
-                          <div className="relative">
-                            <EventHostAvatar
-                              name={event.host.name}
-                              className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
-                            />
-                            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 text-xs font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" style={{ backgroundColor: 'var(--ds-primary)', color: 'var(--ds-primary-content)' }}>
-                              Hôte
-                            </span>
-                          </div>
-                          <span className="text-base font-medium" style={{ color: 'var(--var(--ds-text))' }}>{event.host.name}</span>
-                        </div>
-                      )}
-                      {liveParticipants.map((p) => (
-                        <div key={p.userId} className="flex flex-col items-center gap-2">
-                          <div className="relative">
-                            {p.userImage ? (
-                              <img
-                                src={p.userImage}
-                                alt={p.userName ?? ''}
-                                className="h-16 w-16 rounded-full border-2 border-white shadow-md object-cover"
-                                referrerPolicy="no-referrer"
-                              />
-                            ) : (
-                              <div className="h-16 w-16 rounded-full border-2 border-white shadow-md flex items-center justify-center text-lg font-bold" style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary-ink)' }}>
-                                {(p.userName ?? '?').charAt(0).toUpperCase()}
-                              </div>
-                            )}
-                          </div>
-                          <span className="text-base font-medium" style={{ color: 'var(--var(--ds-text))' }}>{p.userName ?? 'Anonyme'}</span>
-                        </div>
-                      ))}
-
-                      {count > liveParticipants.length && (
-                        <div className="flex flex-col items-center gap-2">
-                          <div className="h-16 w-16 rounded-full bg-pink-50 flex items-center justify-center border-2 border-white shadow-md text-pink-500 font-bold">
-                            +{count - liveParticipants.length}
-                          </div>
-                          <span className="text-sm font-medium text-gray-400">plus</span>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
+                    {isExpanded ? 'Lire moins' : 'Lire plus'}
+                  </button>
+                )}
               </section>
             )}
+          </>
+        )}
 
-            <EventCommentsSection eventSlug={event.id} />
+        <EventPrerequisitesSection level={event.level} prerequisites={event.prerequisites} toolNote={workshop?.toolNote} />
 
-          </div>
+        {!registrationsLoading && count > 0 && (
+          <section className="soft-wrap soft-section">
+            <h2>Les participants</h2>
+            <ul className="event-people">
+              <li><EventHostAvatar name={event.host.name} /><span>{event.host.name}</span></li>
+              {liveParticipants.map(participant => (
+                <li key={participant.userId}>
+                  {participant.userImage
+                    ? <img src={participant.userImage} alt="" referrerPolicy="no-referrer" />
+                    : <i aria-hidden="true">{(participant.userName ?? '?').charAt(0).toUpperCase()}</i>}
+                  <span>{participant.userName ?? 'Anonyme'}</span>
+                </li>
+              ))}
+              {count > liveParticipants.length && <li><i aria-hidden="true">+{count - liveParticipants.length}</i><span>et d’autres</span></li>}
+            </ul>
+          </section>
+        )}
 
-          {/* Right Column: Sticky Action Card */}
-          <div className="lg:col-span-4 relative">
-            <div className="sticky top-24 space-y-6">
+        <EventQuestions eventSlug={event.id} sections={sections} isPast={isEventPast} hasReplay={Boolean(event.replayUrl)} />
 
-              {/* Action Card */}
-              <div className="rounded-[32px] p-6 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}>
-                <div className="mb-6 flex justify-end">
-                   <div className="flex gap-2">
-                      <button
-                        onClick={() => setIsShareModalOpen(true)}
-                        aria-label="Partager l'événement"
-                        className="p-2.5 rounded-full hover:bg-gray-50 text-gray-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
-                      >
-                        <Share2 className="h-5 w-5" />
-                      </button>
-
-                   </div>
-                </div>
-
-                <h3 className="text-xl font-bold font-display mb-2">{event.title}</h3>
-
-                <div className="flex items-center gap-2 mb-4 text-base" style={{ color: 'var(--card-text-muted)' }}>
-                   <Clock className="h-4 w-4" />
-                   <span>{formatEventDate(event.eventDate)}</span>
-                </div>
-
-                {participantsLabel && (
-                  <div className="mb-2 px-4 py-3 rounded-2xl bg-orange-50 text-orange-700 text-sm font-medium text-center">
-                    {participantsLabel}
-                  </div>
-                )}
-                {urgencyLabel && (
-                  <div className="mb-6 px-4 py-2 rounded-2xl bg-red-50 text-red-600 text-sm font-bold text-center">
-                    {urgencyLabel}
-                  </div>
-                )}
-                {!participantsLabel && !urgencyLabel && <div className="mb-6" />}
-
-                {isEventPast ? (
-                  event.replayUrl ? (
-                    <a
-                      href={event.replayUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] flex items-center justify-center gap-2"
-                      style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 15%, transparent)', color: 'var(--event-replay-ink)' }}
-                    >
-                      <PlayCircle className="h-5 w-5" />
-                      Accéder au replay
-                    </a>
-                  ) : (
-                    <button
-                      disabled
-                      className="w-full font-bold py-4 rounded-2xl disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-2"
-                      style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
-                    >
-                      Événement terminé
-                    </button>
-                  )
-                ) : (
-                  <>
-                    {registrationStatus === 'preparing' ? (
-                      <button
-                        disabled
-                        className="w-full font-bold py-4 rounded-2xl disabled:cursor-wait disabled:opacity-70 flex items-center justify-center gap-2"
-                        style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
-                      >
-                        Préparation de l’inscription…
-                      </button>
-                    ) : registrationStatus === 'closed' ? (
-                      <button
-                        disabled
-                        className="w-full font-bold py-4 rounded-2xl disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
-                        style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
-                      >
-                        Inscriptions indisponibles
-                      </button>
-                    ) : !isMasterclass && wallet !== null && !hasTicket && joinStatus === 'idle' ? (
-                      <button
-                        disabled={walletLoading}
-                        onClick={() => setIsNoTicketModalOpen(true)}
-                        className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
-                        style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary-ink)' }}
-                      >
-                        🎟️ Obtenir un ticket pour participer
-                      </button>
-                    ) : (
-                      <AuthRequiredAction
-                        reason="event_join"
-                        onUnauthenticated="redirect"
-                        redirectTo={eventReturnTo}
-                        unauthenticatedRedirectUrl={eventSignupUrl}
-                        onAllowed={join}
-                      >
-                        {({ onClick, isPending }) => (
-                          <button
-                            onClick={event => void onClick(event)}
-                            disabled={isPending || (!isMasterclass && walletLoading) || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
-                            className="w-full font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 flex items-center justify-center gap-2"
-                            style={{
-                              backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
-                              color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
-                              boxShadow: 'var(--event-join-btn-shadow)',
-                            }}
-                          >
-                            {joinStatus === 'registered' || joinStatus === 'already_registered'
-                              ? <><Check className="h-5 w-5" /> Inscrit(e) !</>
-                              : joinStatus === 'loading' || isPending
-                                ? 'Inscription...'
-                                : 'Participer en ligne'
-                            }
-                          </button>
-                        )}
-                      </AuthRequiredAction>
-                    )}
-
-                    {isRegistrationConfirmed && (
-                      <>
-                        {registrationConfirmation && (
-                          <EventRegistrationConfirmation
-                            outcome={registrationConfirmation}
-                            ticketNotice={ticketNotice}
-                            className="mt-3"
-                          />
-                        )}
-                        {event.meetingUrl && !isEventPast && (
-                          <a
-                            href={event.meetingUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] flex items-center justify-center gap-2 text-white"
-                            style={{ backgroundColor: '#1a73e8' }}
-                          >
-                            <span>📹</span> Rejoindre Google Meet
-                          </a>
-                        )}
-                        <button
-                          onClick={() => void askUnregister()}
-                          disabled={isCheckingTicket || joinStatus === 'loading'}
-                          className="w-full mt-3 font-bold py-4 rounded-2xl transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
-                          style={{
-                            backgroundColor: 'color-mix(in srgb, var(--color-error) 15%, transparent)',
-                            color: 'var(--color-error)',
-                          }}
-                        >
-                          Se désinscrire
-                        </button>
-                      </>
-                    )}
-                  </>
-                )}
-                {notice && <EventActionNotice message={notice} className="mt-3 hidden lg:block" />}
-              </div>
-
+        {related.events.length > 0 && (
+          <section className="soft-wrap soft-section">
+            <div className="soft-head">
+              <h2>{related.title}</h2>
+              <a href="/events" className="soft-link">Voir tous les événements</a>
             </div>
-          </div>
-
-        </div>
-      </main>
-
-      {/* Related Events */}
-      {relatedEvents.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 mb-12">
-          <div className="flex items-center justify-between mb-8">
-             <h2 className="text-2xl font-bold font-display">Événements similaires à proximité</h2>
-             <a href="/events" className="font-medium hover:opacity-80 hidden sm:block" style={{ color: 'var(--ds-primary-ink)' }}>Voir tous les événements</a>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-             {relatedEvents.map((relEvent) => (
-               <div key={relEvent.id} className="group cursor-pointer">
-                  <div className="relative aspect-[3/2] overflow-hidden rounded-2xl mb-4">
-                     <img
-                       src={relEvent.image}
-                       alt={relEvent.title}
-                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                       referrerPolicy="no-referrer"
-                     />
-                     {relEvent.format && (
-                       <div className="absolute top-3 right-3 backdrop-blur px-2 py-1 rounded-lg text-xs font-bold shadow-sm" style={{ backgroundColor: 'var(--event-card-bg)' }}>
-                         {relEvent.format}
-                       </div>
-                     )}
-                  </div>
-                  <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: 'var(--ds-primary-ink)' }}>{relEvent.date}</p>
-                  <h3 className="font-bold var(--ds-text) text-lg leading-tight mb-2 group-hover:opacity-80 transition-colors">
-                    {relEvent.title}
-                  </h3>
-               </div>
-             ))}
-          </div>
-        </section>
-      )}
+            <ul className="event-next">
+              {related.events.map(other => (
+                <li key={other.id}>
+                  <a href={`/events/${other.id}`}>
+                    <div data-tone={other.tone} data-cover={other.tone ? undefined : ''}><img src={other.image} alt="" loading="lazy" /></div>
+                    <div>
+                      <small>{other.date}</small>
+                      <h3>{other.title.replace(/ ([?!:])/g, '\u00A0$1')}</h3>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
 
       {/* Modals */}
       <ShareModal
@@ -830,105 +600,19 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
             className="fixed bottom-[calc(0.5rem+var(--site-tabs-space,0px))] left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl lg:hidden"
           >
             {notice && <EventActionNotice message={notice} className="mb-2 shadow-2xl" />}
-            <div className="backdrop-blur-xl rounded-[32px] p-4 shadow-2xl flex items-center justify-between gap-4 soft-shadow" style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)' }}>
-              <div className="flex flex-col min-w-0 ml-4">
-                <p className="text-xs font-medium uppercase tracking-wider truncate" style={{ color: 'var(--card-text-muted)' }}>
-                  {formatEventDate(event.eventDate)}{event.time ? ` • ${event.time}` : ''}
-                </p>
-                <h3 className="text-sm md:text-base font-bold var(--ds-text) truncate font-display">
-                  {event.title}
-                </h3>
+            <div className="event-bar">
+              <div>
+                <p>{formatEventDate(event.eventDate)}</p>
+                <p>{event.title}</p>
               </div>
-
-              <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 mr-2">
-                <div className="hidden sm:flex items-center gap-2">
-                  {participantsLabel && (
-                    <span className="px-3 py-1 rounded-full bg-orange-50 text-xs font-bold text-orange-600 uppercase">{participantsLabel}</span>
-                  )}
-                </div>
-
-
-
-                <button
-                  onClick={() => setIsShareModalOpen(true)}
-                  aria-label="Partager l'événement"
-                  className="p-2.5 rounded-full border transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-primary)] focus-visible:ring-offset-2"
-                  style={{ borderColor: 'var(--card-border)', backgroundColor: 'var(--event-card-bg)', color: 'var(--card-text-muted)' }}
-                >
-                  <Share2 className="h-5 w-5" />
-                </button>
-
-                {isEventPast ? (
-                  <button
-                    disabled
-                    className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base disabled:cursor-not-allowed disabled:opacity-60 flex items-center gap-2"
-                    style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
-                  >
-                    Événement terminé
-                  </button>
-                ) : registrationStatus === 'preparing' ? (
-                  <button
-                    disabled
-                    className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base disabled:cursor-wait disabled:opacity-70 flex items-center gap-2"
-                    style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
-                  >
-                    Préparation…
-                  </button>
-                ) : registrationStatus === 'closed' ? (
-                  <button
-                    disabled
-                    className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
-                    style={{ backgroundColor: 'var(--card-bg-muted, #e5e7eb)', color: 'var(--card-text-muted, #6b7280)' }}
-                  >
-                    Indisponible
-                  </button>
-                ) : wallet !== null && !hasTicket && joinStatus === 'idle' ? (
-                  <button
-                    disabled={walletLoading}
-                    onClick={() => setIsNoTicketModalOpen(true)}
-                    className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--ds-primary) 15%, transparent)', color: 'var(--ds-primary-ink)' }}
-                  >
-                    🎟️ Ticket
-                  </button>
-                ) : (
-                  <AuthRequiredAction
-                    reason="event_join"
-                    onUnauthenticated="redirect"
-                    redirectTo={eventReturnTo}
-                    unauthenticatedRedirectUrl={eventSignupUrl}
-                    onAllowed={join}
-                  >
-                    {({ onClick, isPending }) => (
-                      <button
-                        onClick={event => void onClick(event)}
-                        disabled={isPending || walletLoading || joinStatus === 'loading' || joinStatus === 'registered' || joinStatus === 'already_registered'}
-                        className="px-6 md:px-10 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 flex items-center gap-2"
-                        style={{
-                          backgroundColor: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#16a34a' : 'var(--event-join-btn-bg)',
-                          color: joinStatus === 'registered' || joinStatus === 'already_registered' ? '#ffffff' : 'var(--event-join-btn-text)',
-                          boxShadow: 'var(--event-join-btn-shadow)',
-                        }}
-                      >
-                        {joinStatus === 'registered' || joinStatus === 'already_registered'
-                          ? <><Check className="h-4 w-4" /> Inscrit(e)</>
-                          : joinStatus === 'loading' || isPending
-                            ? 'Inscription...'
-                            : 'Participer'
-                        }
-                      </button>
-                    )}
-                  </AuthRequiredAction>
-                )}
-              </div>
+              <button type="button" onClick={() => setIsShareModalOpen(true)} aria-label="Partager l'événement">
+                <Share2 className="h-5 w-5" aria-hidden="true" />
+              </button>
+              {renderMainAction(true)}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </>
   );
-}
-
-function cn(...inputs: (string | undefined | null | false)[]) {
-  return inputs.filter(Boolean).join(' ');
 }
