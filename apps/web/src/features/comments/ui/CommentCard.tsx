@@ -1,3 +1,4 @@
+import { getAuthorName } from '../model/authorName'
 import type { CommentReactionEmoji } from '../model/reactions'
 import type { CommentTargetType, PublicComment } from '../model/types'
 import ReactionBar from './ReactionBar'
@@ -39,10 +40,10 @@ export default function CommentCard({
       <div className="mb-3 flex items-center gap-3">
         <img
           src={comment.authorAvatar ?? '/cat-public-avatar.jpeg'}
-          alt={comment.authorName ?? 'Anonyme'}
+          alt={getAuthorName(comment.authorName)}
           className="h-8 w-8 rounded-full object-cover"
         />
-        <span className="text-sm font-medium text-base-content">{comment.authorName ?? 'Anonyme'}</span>
+        <span className="text-sm font-medium text-base-content">{getAuthorName(comment.authorName)}</span>
       </div>
       <p className="whitespace-pre-wrap text-sm leading-relaxed text-base-content">{comment.content}</p>
       <p className="mt-2 text-xs text-base-content/50">

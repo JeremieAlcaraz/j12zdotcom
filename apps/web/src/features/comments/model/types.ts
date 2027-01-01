@@ -12,7 +12,6 @@ export type CommentReactionSummary = {
 
 export type PublicComment = {
   id: string
-  authorId?: string
   authorName: string | null
   authorAvatar: string | null
   /** Calculé par le core d'après le rôle, jamais d'après le nom affiché. */

@@ -407,7 +407,7 @@ describe('parcours du site', () => {
     }, new Date('2026-09-01T10:00:00+02:00').getTime())
     const leave = async (notice: string) => {
       await page.goto(`${stack.siteUrl}/events/${slug}`, { waitUntil: 'domcontentloaded' })
-      await clickText(page, 'Se désinscrire')
+      await clickText(page, 'Me désinscrire')
       await waitForText(page, notice)
     }
 
@@ -423,17 +423,17 @@ describe('parcours du site', () => {
       expect(await state()).toEqual(['confirmed', 0, 1])
       await leave('Ton Ticket Rose ne te sera pas rendu.')
       await clickText(page, 'Me désinscrire', '[role="dialog"]')
-      await page.waitForFunction(() => !document.body.innerText.includes('Se désinscrire'), { timeout: 15_000 })
+      await page.waitForFunction(() => !document.body.innerText.includes('Me désinscrire'), { timeout: 15_000 })
       expect(await state()).toEqual(['cancelled', 0, 1])
 
       // Violet : la règle est annoncée dès l'inscription, puis le ticket est rendu.
       await page.goto(`${stack.siteUrl}/events/${slug}`, { waitUntil: 'networkidle0' })
-      await clickText(page, 'Participer en ligne')
+      await clickText(page, 'Réserver ma place')
       await waitForText(page, 'Ticket Violet rendu si tu te désinscris au moins 24 h avant.')
       expect(await state()).toEqual(['confirmed', 0, 0])
       await leave('Ton Ticket Violet te sera rendu.')
       await clickText(page, 'Me désinscrire', '[role="dialog"]')
-      await page.waitForFunction(() => !document.body.innerText.includes('Se désinscrire'), { timeout: 15_000 })
+      await page.waitForFunction(() => !document.body.innerText.includes('Me désinscrire'), { timeout: 15_000 })
       expect(await state()).toEqual(['cancelled', 0, 1])
     })
 

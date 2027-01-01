@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { getAuthorName } from '../model/authorName'
 import type { CommentReactionEmoji } from '../model/reactions'
 import type { CommentTargetType, PublicComment } from '../model/types'
 import ReactionBar from './ReactionBar'
@@ -32,7 +33,7 @@ function NoteMessage({ comment }: { comment: PublicComment }) {
         <img src={comment.authorAvatar ?? '/cat-public-avatar.jpeg'} alt="" />
         <div>
           <b>
-            {comment.authorName ?? 'Anonyme'}
+            {getAuthorName(comment.authorName)}
             {comment.authorIsHost && <span className="comment-note__host">Animateur</span>}
           </b>
           <time dateTime={comment.createdAt}>{formatDay(comment.createdAt)}</time>
