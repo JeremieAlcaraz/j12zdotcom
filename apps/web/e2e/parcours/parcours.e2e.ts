@@ -672,7 +672,7 @@ describe('parcours du site', () => {
     expect([response.status, html.includes('Cette page joue à cache-cache'), html.includes('s’est envolée')]).toEqual([404, true, false])
   })
 
-  journey(test.concurrent, 'recherche : un lien en haut du blog et en pied de page, sur ordinateur et téléphone', async () => {
+  journey(test.concurrent, 'recherche : les liens en haut du blog et en pied de page ouvrent la fenêtre, sur ordinateur et téléphone', async () => {
     const page = await newPage()
     await onPage(page, async () => {
       for (const width of [1280, 375]) {
@@ -680,7 +680,8 @@ describe('parcours du site', () => {
         for (const scope of ['main', 'footer']) {
           await page.goto(`${stack.siteUrl}/blog`, { waitUntil: 'domcontentloaded' })
           await clickText(page, 'Rechercher', scope)
-          await page.waitForFunction(() => location.pathname === '/search', { timeout: 15_000 })
+          await page.waitForSelector('dialog.search-dialog[open] .search-field input', { timeout: 15_000 })
+          expect(new URL(page.url()).pathname).toBe('/blog')
         }
       }
     })

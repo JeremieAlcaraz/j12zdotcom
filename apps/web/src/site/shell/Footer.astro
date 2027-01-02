@@ -104,7 +104,7 @@ const isProd = import.meta.env.PROD
                       {link.label}
                     </span>
                   ) : (
-                    <a href={link.href}>{link.label}</a>
+                    <a href={link.href} data-open-search={link.opensSearch}>{link.label}</a>
                   )}
                   {isComingSoon && <small>Bientôt</small>}
                 </li>

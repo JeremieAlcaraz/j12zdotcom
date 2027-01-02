@@ -5,4 +5,6 @@ export type NavLink = {
   children?: NavLink[]
   tooltip?: string
   disabled?: boolean
+  /** Ouvre la fenêtre de recherche. `href` sert sans JavaScript. */
+  opensSearch?: boolean
 }

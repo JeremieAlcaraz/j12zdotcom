@@ -70,7 +70,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: 'Infos utiles',
     links: [
-      { href: '/search', label: 'Rechercher' },
+      { href: blogEnabled ? '/blog' : '/blog/coming-soon', label: 'Rechercher', opensSearch: true },
       { href: '/mentions-legales', label: 'Mentions légales' },
       { href: '/confidentialite', label: 'Confidentialité' },
     ],
