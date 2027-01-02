@@ -123,13 +123,16 @@ const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des co
       <section class="soft-wrap soft-section">
         <h2>À revoir quand tu veux</h2>
         <div class="soft-three">
-          {replays.map(({ title, eventDate, replayUrl, image, drawing }) => (
-            <a class="soft-card" href={replayUrl} target="_blank" rel="noopener noreferrer">
+          {replays.map(({ id, title, eventDate, image, drawing }) => (
+            <a class="soft-card" href={`/events/${id}`}>
               <div class="soft-card__picture" data-tone={drawing?.tone} data-drawing={drawing ? '' : undefined}>
                 <img src={drawing?.src ?? image} alt="" loading="lazy" />
               </div>
               <h3>{title}</h3>
-              <p class="soft-meta">{formatEventLongDate(eventDate)}, replay</p>
+              <div class="events-replay">
+                <p class="soft-meta">{formatEventLongDate(eventDate)}</p>
+                <span class="events-replay__tag">Replay disponible</span>
+              </div>
             </a>
           ))}
         </div>

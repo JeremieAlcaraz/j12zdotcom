@@ -91,12 +91,36 @@
   font-size: 16px;
 }
 
+/* Carte de replay : elle mène à la fiche, le replay s'ouvre depuis la fiche. */
+.events-replay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.events-replay .soft-meta {
+  margin-top: 0;
+}
+
+.events-replay__tag {
+  padding: 3px 14px;
+  border-radius: 99px;
+  background: var(--page-pale);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 .events-list {
   margin-top: 28px !important;
   border-top: 1.5px solid var(--page-line);
 }
 
 .events-list li {
+  position: relative;
   display: grid;
   grid-template-columns: 180px 1fr auto;
   gap: 24px;
@@ -105,16 +129,23 @@
   border-bottom: 1.5px solid var(--page-line);
 }
 
-.events-list :is(time, .soft-link, .events-list__soon) {
+.events-list :is(time, .events-list__status) {
   font-size: 16px;
 }
 
-.events-list :is(time, .events-list__soon) {
+.events-list :is(time, .events-list__status) {
   color: var(--page-ink-soft);
 }
 
 .events-list__title {
   font-weight: 800;
+}
+
+/* Toute la ligne est cliquable. */
+.events-list__title::after {
+  position: absolute;
+  inset: 0;
+  content: '';
 }
 
 .events-list__title:hover {

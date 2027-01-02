@@ -74,15 +74,10 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
   )
 }
 
+/** Simple mention : toute la ligne mène à la fiche, où se trouve le bouton du replay. */
 function ReplayStatus({ event }: { event: EventCard }) {
-  if (event.replayUrl) {
-    return (
-      <a className="soft-link" href={event.replayUrl} target="_blank" rel="noopener noreferrer">
-        Voir le replay
-      </a>
-    )
-  }
+  if (event.replayUrl) return <span className="events-list__status">Replay disponible</span>
 
   const endedAt = new Date(event.eventEndDate ?? event.eventDate).getTime()
-  return Date.now() - endedAt < SEVEN_DAYS_MS ? <span className="events-list__soon">Replay bientôt disponible</span> : null
+  return Date.now() - endedAt < SEVEN_DAYS_MS ? <span className="events-list__status">Replay bientôt disponible</span> : null
 }
