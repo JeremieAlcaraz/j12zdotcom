@@ -1,24 +1,17 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
-import { Heart, LogOut, Mail, Moon, Search, Settings, ShoppingBag, User } from 'lucide-react'
+import { Heart, LogOut, Mail, Search, Settings, ShoppingBag, User } from 'lucide-react'
 
 import RedeemDialog from '@features/auth/ui/RedeemDialog'
 import { resolveAuthAvatarUrl } from '@features/auth/ui/avatar.utils'
 import { useWallet } from '@features/gamification'
 import { HeaderInbox, type HeaderInboxHandle } from '@features/notifications'
 import { SearchModal, type SearchModalHandle } from '@features/search'
-import { currentTheme, toggleTheme } from '@site/providers/ThemeProvider'
 import { authClient } from '@/lib/auth-client'
 import { usePanelPop } from './usePanelPop'
 
 /** Laisse le temps de passer de la photo au panneau sans qu'il se referme. */
 const HOVER_CLOSE_DELAY = 250
-
-function subscribeToTheme(onChange: () => void) {
-  const observer = new MutationObserver(onChange)
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  return () => observer.disconnect()
-}
 
 function Balance({ icon, name, count }: { icon: string; name: string; count: number }) {
   return (
@@ -38,7 +31,7 @@ function LinkRow({ href, icon, children }: { href: string; icon: ReactNode; chil
   )
 }
 
-/** Bouton du compte et son panneau : connexion ou menu du compte, messages, recherche et mode nuit. */
+/** Bouton du compte et son panneau : connexion ou menu du compte, messages et recherche. */
 export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
   const panelId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
@@ -55,7 +48,6 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
 
   const session = authClient.useSession()
   const { wallet, setWallet } = useWallet()
-  const isNight = useSyncExternalStore(subscribeToTheme, currentTheme) === 'night'
 
   const user = session.data?.user
   const hasInbox = showInbox && Boolean(user)
@@ -238,18 +230,6 @@ export default function AccountMenu({ showInbox }: { showInbox: boolean }) {
               <span className="account-panel__end account-panel__shortcut" aria-hidden="true">
                 ⌘K
               </span>
-            </button>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={isNight}
-              className="account-panel__row"
-              // Au clavier, le clic n'a pas de position : le cercle part alors du centre
-              onClick={event => toggleTheme(event.detail > 0 ? event.nativeEvent : undefined)}
-            >
-              <Moon aria-hidden="true" />
-              Mode nuit
-              <span className="account-panel__switch" />
             </button>
 
             {user && (

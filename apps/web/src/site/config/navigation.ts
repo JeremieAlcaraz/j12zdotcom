@@ -10,11 +10,8 @@
 import type { NavLink } from '@site/config/types'
 import mainLogo from '@assets/logos/logo.svg'
 
-/** Logo par défaut pour le thème clair */
+/** Logo par défaut */
 export const defaultLogo: string = mainLogo.src
-
-/** Variante utilisée automatiquement en mode sombre */
-export const defaultLogoDark: string = mainLogo.src
 
 /** Blog enabled flag — false en prod jusqu'au lancement */
 // process.env fonctionne en server-side Astro (import.meta.env ne lit pas les vars custom sans PUBLIC_)

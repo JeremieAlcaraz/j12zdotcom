@@ -219,7 +219,8 @@ body.focus-mode .prose img {
   filter: saturate(1.2) brightness(1.05) hue-rotate(-10deg) sepia(0.15);
 }
 
-[data-theme='night'] .godzilla-themed {
-  /* night: fond sombre — on booste le contraste et on glisse vers le violet */
-  filter: saturate(0.85) brightness(0.88) hue-rotate(200deg) contrast(1.1);
+/* Cal.com pose data-theme="light" sur son cadre : sans ceci, daisyUI lui donnerait le fond et le texte de son thème. */
+cal-inline[data-theme] {
+  background: transparent;
+  color: inherit;
 }

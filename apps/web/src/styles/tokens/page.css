@@ -1,4 +1,4 @@
-/* Couleurs des pages du site (accueil, boutique, accompagnement, blog…) : une seule source, jour et nuit. */
+/* Couleurs des pages du site (accueil, boutique, accompagnement, blog…) : une seule source. */
 :root {
   --page-ink: #241c3d;
   --page-ink-soft: #5b5470;
@@ -36,28 +36,7 @@
   --page-draw-wood: #8b5a3a;
 }
 
-[data-theme='night'] {
-  --page-ink: #fbf5fa;
-  --page-ink-soft: #cfc6dd;
-  --page-line: #564b75;
-  --page-paper: #211a35;
-  --page-field-line: #9a8fb8;
-  --page-error: #ffb3c4;
-  --page-lilac: #40346e;
-  --page-pale: #38233a;
-  --page-sun: #5e4a1c;
-  --page-blue: #2b6076;
-  --page-rose: #86425b;
-  --page-violet: #5f4e9c;
-  --page-action: #fbf5fa;
-  --page-on-action: #241c3d;
-  --page-banner: #241c3d;
-  --page-banner-line: #7a68bd;
-  --page-on-banner: #fbf5fa;
-  --page-footer: #211a35;
-}
-
-/* La facture : une feuille de papier, avec les mêmes couleurs de jour, de nuit et à l'impression. */
+/* La facture : une feuille de papier, avec les mêmes couleurs à l'écran et à l'impression. */
 :root {
   --invoice-ink: #241c3d;
   --invoice-ink-soft: #5d5670;

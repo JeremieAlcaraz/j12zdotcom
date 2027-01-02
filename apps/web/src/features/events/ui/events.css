@@ -19,12 +19,11 @@
   --font-handwriting: 'Excalidraw', 'Nunito', system-ui, sans-serif;
 }
 
-/* ── Theme-aware tokens ─────────────────────────────────────────────────── */
-/* Card background: white in light, base-200 in dark */
+/* ── Tokens de la feature ───────────────────────────────────────────────── */
 :root {
   --event-page-bg: var(--color-base-100);
   --event-card-bg: var(--color-base-white);
-  --event-replay-color: var(--ds-primary); /* pink in light */
+  --event-replay-color: var(--ds-primary);
   --event-replay-ink: var(--ds-primary-ink);
   --event-card-glow: none;
   --calendar-event-day-bg: color-mix(in srgb, var(--ds-secondary) 7%, white);
@@ -36,23 +35,6 @@
   --event-join-btn-bg: #111827;
   --event-join-btn-text: #ffffff;
   --event-join-btn-shadow: 0 10px 25px -12px rgba(17, 24, 39, 0.55);
-}
-
-[data-theme='night'] {
-  --event-page-bg: var(--color-base-100);
-  --event-card-bg: var(--color-base-200);
-  --event-replay-color: var(--ds-accent); /* green in dark */
-  --event-replay-ink: var(--ds-accent);
-  --event-card-glow: 0 0 20px rgba(255, 255, 255, 0.08), 0 0 40px rgba(255, 255, 255, 0.04);
-  --calendar-event-day-bg: #ffffff;
-  --calendar-event-day-border: #e5e7eb;
-  --calendar-event-day-number: #1f2937;
-  --calendar-event-card-bg: #ffffff;
-  --calendar-event-card-text: #0f172a;
-  --calendar-event-card-muted: #475569;
-  --event-join-btn-bg: color-mix(in srgb, var(--event-replay-color) 15%, transparent);
-  --event-join-btn-text: var(--event-replay-color);
-  --event-join-btn-shadow: none;
 }
 
 /* ── Utilitaires custom ──────────────────────────────────────────────────── */

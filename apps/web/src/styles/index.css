@@ -45,12 +45,17 @@
 @source inline('checkbox-{primary,secondary,accent,neutral,success,warning,error}');
 
 @plugin "@tailwindcss/forms";
-@plugin "daisyui";
+/* Sans cette option, daisyUI ajoute un thème sombre qui suit l'appareil. */
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+/* Le site est toujours clair : les utilitaires `dark:` (packages/ui, better-auth-ui) ne s'appliquent jamais. */
+@custom-variant dark (@media not all);
 
 /* Tokens agnostiques + adapter Daisy local */
 @import '@jeremie/tokens/css';
 @import '@jeremie/tokens/themes/light.css';
-@import '@jeremie/tokens/themes/dark.css';
 @import './adapters/bridges.css';
 @import './tokens/card.css';
 @import './tokens/page.css';
@@ -109,14 +114,5 @@
     padding: 0 0.05em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .prose :where(.hl, mark) {
-      @apply bg-primary-content/10; /* plus lisible en dark */
-    }
-    .prose :where(.hl-underline) {
-      box-shadow: inset 0 -0.5em 0 rgb(var(--pc) / 0.1); /* --pc = primary-content */
-    }
   }
 }

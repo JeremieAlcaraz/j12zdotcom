@@ -224,20 +224,6 @@
   font-style: italic;
 }
 
-/* ── Dark mode ──────────────────────────────────────────────────────────────── */
-[data-theme="night"] .prose,
-.dark .prose {
-  --prose-body:    oklch(91% 0.004 255);
-  --prose-heading: oklch(98% 0.002 255);
-  --prose-muted:   oklch(76% 0.006 255);
-  --prose-border:  oklch(30% 0.015 55);
-  --prose-code-bg: oklch(25% 0.035 20);
-  --prose-pre-bg:  oklch(18% 0.015 55);
-  --prose-pre-fg:  oklch(85% 0.010 55);
-}
-[data-theme="night"] .prose :where(blockquote),
-.dark .prose :where(blockquote) { background: oklch(22% 0.035 20); }
-
 /* ── Morning theme ──────────────────────────────────────────────────────────── */
 [data-theme="morning"] .prose {
   --prose-body:       oklch(35% 0.022 55);   /* brun chaud lisible sur cream */

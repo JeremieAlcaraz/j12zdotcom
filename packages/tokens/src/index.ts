@@ -5,6 +5,5 @@
 //   import '@jeremie/tokens/css'
 //   import '@jeremie/tokens/typography.css'
 //   import '@jeremie/tokens/themes/light.css'
-//   import '@jeremie/tokens/themes/dark.css'
 
 export {}

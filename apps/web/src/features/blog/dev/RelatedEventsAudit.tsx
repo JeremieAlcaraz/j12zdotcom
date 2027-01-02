@@ -63,19 +63,16 @@ const widths = {
   article: { label: 'Article · 720 px', value: 720 },
 } as const
 
-type Theme = 'morning' | 'night'
 type Width = keyof typeof widths
 
 export default function RelatedEventsAudit() {
-  const [theme, setTheme] = useState<Theme>('morning')
   const [count, setCount] = useState<(typeof counts)[number]>(5)
   const [width, setWidth] = useState<Width>('article')
   const selectedEvents = useMemo(() => events.slice(0, count), [count])
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
     document.dispatchEvent(new CustomEvent('related-events:refresh'))
-  }, [count, theme, width])
+  }, [count, width])
 
   return (
     <main className="min-h-screen bg-base-200 px-4 py-8 text-base-content md:px-8">
@@ -84,22 +81,11 @@ export default function RelatedEventsAudit() {
           <p className="text-xs font-black uppercase tracking-[0.18em] text-primary">Audit dev · #1215</p>
           <h1 className="mt-2 text-3xl font-black">ArticleRelatedEvents — audit premium</h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed opacity-75">
-            Surface reproductible pour contrôler la cardinalité, le thème, le reflow, les statuts et la netteté des covers sans créer d’articles temporaires.
+            Surface reproductible pour contrôler la cardinalité, le reflow, les statuts et la netteté des covers sans créer d’articles temporaires.
           </p>
         </header>
 
-        <section className="grid gap-4 rounded-3xl border border-base-300 bg-base-100 p-5 shadow-sm md:grid-cols-3">
-          <fieldset>
-            <legend className="mb-2 text-xs font-black uppercase tracking-wide opacity-60">Thème</legend>
-            <div className="flex flex-wrap gap-2">
-              {(['morning', 'night'] as Theme[]).map(value => (
-                <button key={value} type="button" className={`btn btn-sm ${theme === value ? 'btn-primary' : 'btn-outline'}`} onClick={() => setTheme(value)}>
-                  {value === 'night' ? 'Dark / night' : 'Morning'}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-
+        <section className="grid gap-4 rounded-3xl border border-base-300 bg-base-100 p-5 shadow-sm md:grid-cols-2">
           <fieldset>
             <legend className="mb-2 text-xs font-black uppercase tracking-wide opacity-60">Événements</legend>
             <div className="flex flex-wrap gap-2">

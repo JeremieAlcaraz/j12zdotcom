@@ -34,10 +34,11 @@ const contentContainerClass =
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="morning">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light" />
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -98,19 +99,6 @@ const contentContainerClass =
           document.documentElement.classList.remove('cat-seen')
         }
       })
-    </script>
-
-    <script is:inline>
-      function initTheme() {
-        const VALID_THEMES = ['morning', 'night']
-        const saved = localStorage.getItem('theme')
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const theme = VALID_THEMES.includes(saved) ? saved : (prefersDark ? 'night' : 'morning')
-        document.documentElement.setAttribute('data-theme', theme)
-      }
-
-      initTheme()
-      document.addEventListener('astro:after-swap', initTheme)
     </script>
 
     <!-- Global initializer for FAB Speed Dial (works across ViewTransitions) -->

@@ -301,33 +301,6 @@ body.focus-mode .app-header-shell {
   font-size: 0.875rem;
 }
 
-.account-panel__switch {
-  width: 2.75rem;
-  height: 1.625rem;
-  margin-left: auto;
-  padding: 0.1875rem;
-  border: 2px solid var(--page-ink);
-  border-radius: 99px;
-}
-
-.account-panel__switch::before {
-  display: block;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background: var(--page-ink);
-  content: '';
-  transition: transform 0.2s;
-}
-
-[aria-checked='true'] > .account-panel__switch {
-  background: var(--page-lilac);
-}
-
-[aria-checked='true'] > .account-panel__switch::before {
-  transform: translateX(1.125rem);
-}
-
 @media (max-width: 1023px) {
   .account-panel__shortcut {
     display: none;

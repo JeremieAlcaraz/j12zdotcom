@@ -202,15 +202,6 @@
   padding-block: 72px;
 }
 
-/* De nuit, des fonds plus clairs gardent visibles les traits foncés des dessins */
-[data-theme='night'] .offer-drawn > [data-tone='pale'] {
-  background: var(--page-rose);
-}
-
-[data-theme='night'] .offer-drawn > [data-tone='lilac'] {
-  background: var(--page-violet);
-}
-
 @media (max-width: 900px) {
   .offer {
     --h1: 42px;
