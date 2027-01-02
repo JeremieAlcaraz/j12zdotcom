@@ -7,7 +7,7 @@ interface TokenItem {
 }
 
 interface Props {
-  themeId: 'morning' | 'night'
+  themeId: 'morning'
   themeLabel: string
   description: string
 }
@@ -16,7 +16,6 @@ const { themeId, themeLabel, description } = Astro.props as Props
 
 const themeLinks = [
   { href: '/dev/ds/morning', label: 'Morning', id: 'morning' },
-  { href: '/dev/ds/night', label: 'Night', id: 'night' },
 ]
 
 const paletteTokens: TokenItem[] = [
@@ -88,7 +87,6 @@ const themeOverrides: Record<Props['themeId'], Record<string, string>> = {
   morning: {
     '--radius-box': '1.25rem',
   },
-  night: {},
 }
 
 const defaultTokens = [...radiusTokens, ...spacingTokens, ...globalDefaultTokens].filter(

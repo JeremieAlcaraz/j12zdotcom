@@ -69,10 +69,6 @@
   opacity: 1;
 }
 
-[data-theme='night'] .about-brand-logo {
-  filter: grayscale(1) invert(1);
-}
-
 .about-two {
   display: grid;
   grid-template-columns: 1fr 1fr;

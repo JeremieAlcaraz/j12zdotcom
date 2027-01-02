@@ -61,12 +61,6 @@
   --text-muted: color-mix(in oklab, var(--text-foreground) 70%, transparent);
 }
 
-:root[data-theme='douceurDark'],
-[data-theme='douceurDark'] {
-  --text-foreground: var(--color-base-content, #e2e8f0);
-  --text-muted: color-mix(in oklab, var(--text-foreground) 65%, transparent);
-}
-
 .font-sans {
   font-family: var(--font-family-sans);
 }

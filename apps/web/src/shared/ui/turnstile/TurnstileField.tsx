@@ -95,7 +95,7 @@ export default function TurnstileField({
             onTokenChange(null)
             setLoadError('Le captcha a rencontré une erreur. Réessaie.')
           },
-          theme: 'auto',
+          theme: 'light',
           size: 'normal',
         })
       })

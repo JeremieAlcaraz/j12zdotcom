@@ -86,13 +86,13 @@ export const CalScriptBooker = ({
     w.Cal('init', namespace, { origin: 'https://app.cal.com' })
     w.Cal.ns?.[namespace]?.('inline', {
       elementOrSelector: `#${elementId}`,
-      config: { layout, locale, language: locale, useSlotsViewOnSmallScreen: 'true' },
+      config: { theme: 'light', layout, locale, language: locale, useSlotsViewOnSmallScreen: 'true' },
       calLink,
     })
     w.Cal.ns?.[namespace]?.('ui', {
+      theme: 'light',
       cssVarsPerTheme: {
         light: { 'cal-brand': brandPrimary },
-        dark: { 'cal-brand': brandPrimary },
       },
       hideEventTypeDetails: true,
       locale,

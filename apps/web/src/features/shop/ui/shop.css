@@ -77,46 +77,6 @@ body:has(.shop-pastel-page) {
   overflow-x: clip;
 }
 
-[data-theme='night'] .shop-pastel-shell {
-  --shop-page-bg: var(--color-base-100);
-  --shop-page-bg-muted: var(--color-base-100);
-  --shop-surface-1: color-mix(in srgb, var(--ds-card-bg) 86%, black);
-  --shop-surface-2: color-mix(in srgb, var(--ds-bg-muted) 82%, black);
-  --shop-text-primary: var(--ds-text);
-  --shop-text-muted: color-mix(in srgb, var(--ds-text) 88%, transparent);
-  --shop-text-subtle: color-mix(in srgb, var(--ds-text) 72%, transparent);
-  --shop-label-bg: color-mix(in srgb, var(--shop-surface-1) 64%, transparent);
-  --shop-label-text: color-mix(in srgb, var(--ds-text) 90%, transparent);
-  --shop-border-subtle: color-mix(in srgb, var(--ds-border) 72%, transparent);
-  --shop-accent-main: var(--ds-secondary);
-  --shop-accent-soft: color-mix(in srgb, var(--ds-secondary) 18%, transparent);
-  --shop-glow-soft: color-mix(in srgb, var(--ds-secondary) 18%, transparent);
-  --shop-glow-strong: color-mix(in srgb, var(--ds-secondary) 32%, transparent);
-  --shop-corner-glow-a: color-mix(in srgb, var(--ds-primary) 20%, transparent);
-  --shop-corner-glow-b: color-mix(in srgb, var(--ds-secondary) 24%, transparent);
-  --shop-corner-glow-opacity: 0.3;
-  --shop-card-glow-idle: 0 0 20px rgba(255, 255, 255, 0.08), 0 0 40px rgba(255, 255, 255, 0.04);
-  --shop-card-glow-hover: 0 0 26px color-mix(in srgb, var(--shop-accent-main) 40%, transparent);
-  --shop-close-glow: 0 0 14px rgba(255, 255, 255, 0.16), 0 0 28px rgba(255, 255, 255, 0.09);
-  --shop-shadow-card: 0 12px 28px -18px rgba(0, 0, 0, 0.52);
-  --shop-shadow-elevated: 0 22px 52px -24px rgba(0, 0, 0, 0.58);
-
-  /* Nuit : les teintes viennent de styles/tokens/page.css */
-  --shop-landing-step: var(--shop-brand-violet);
-
-  /* Dessins : papier lavande et teintes un peu baissées, le trait reste sombre */
-  --shop-draw-ink: #2b2136;
-  --shop-draw-halo: #8a78c8;
-  --shop-draw-paper: #ece5f6;
-  --shop-draw-bar: #b9a9e3;
-  --shop-draw-blue: #6ba3b6;
-  --shop-draw-rose: #d58fa3;
-  --shop-draw-pink: #e07c95;
-  --shop-draw-lilac: #b3a3e0;
-  --shop-draw-green: #8abb69;
-  --shop-draw-yellow: #e6c25c;
-}
-
 .shop-pastel-shell {
   position: relative;
   min-height: 100vh;

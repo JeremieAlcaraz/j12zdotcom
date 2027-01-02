@@ -14,25 +14,15 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="morning">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <Seo title={title} description={description} image={image} noindex={noindex} />
     <ClientRouter />
 
-    <script is:inline>
-      function initTheme() {
-        const VALID_THEMES = ['morning', 'night']
-        const saved = localStorage.getItem('theme')
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        const theme = VALID_THEMES.includes(saved) ? saved : (prefersDark ? 'night' : 'morning')
-        document.documentElement.setAttribute('data-theme', theme)
-      }
-      initTheme()
-      document.addEventListener('astro:after-swap', initTheme)
-    </script>
   </head>
 
   <body class={`blog-page${isArticle ? ' blog-article' : ''}`}>
@@ -114,30 +104,6 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
     margin-top: 0 !important;
   }
 
-  /* ── Night : override des classes Tailwind slate hardcodées dans les headers MDX ── */
-  [data-theme="night"] .blog-article .prose header h1,
-  [data-theme="night"] .blog-article .prose header h1 .text-slate-800 {
-    color: var(--prose-heading) !important;
-  }
-  [data-theme="night"] .blog-article .prose .lead {
-    color: var(--prose-muted) !important;
-  }
-  [data-theme="night"] .blog-article .prose header .text-slate-400,
-  [data-theme="night"] .blog-article .prose header .text-slate-500 {
-    color: var(--prose-muted) !important;
-  }
-  [data-theme="night"] .blog-article .prose header .text-slate-600,
-  [data-theme="night"] .blog-article .prose header .font-medium {
-    color: var(--prose-body) !important;
-  }
-  [data-theme="night"] .blog-article .prose header .text-slate-800 {
-    color: var(--prose-heading) !important;
-  }
-  /* Badges et bordures en night */
-  [data-theme="night"] .blog-article .prose header .border-slate-100 {
-    border-color: oklch(35% 0.015 55) !important;
-  }
-
   /* ── Morning : override pour la palette cream ── */
   [data-theme="morning"] .blog-article .prose header h1,
   [data-theme="morning"] .blog-article .prose header .text-slate-800 {
@@ -150,15 +116,6 @@ const { title, description, image, isArticle = false, noindex = false } = Astro.
   [data-theme="morning"] .blog-article .prose header .text-slate-400,
   [data-theme="morning"] .blog-article .prose header .text-slate-600 {
     color: var(--prose-muted) !important;
-  }
-
-  /* ── Next article card : fond adaptatif ── */
-  [data-theme="night"] .blog-article .prose a.group.rounded-3xl {
-    background: linear-gradient(to right, oklch(28% 0.018 55), oklch(25% 0.015 55)) !important;
-    border-color: oklch(35% 0.015 55) !important;
-  }
-  [data-theme="night"] .blog-article .prose a.group.rounded-3xl h3 {
-    color: var(--prose-heading) !important;
   }
 
   /* scrollbar-hide */

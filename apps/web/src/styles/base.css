@@ -4,15 +4,9 @@
   .swiper-pagination-bullet {
     @apply h-2.5 w-2.5 opacity-100 bg-base-300;
   }
-  .dark .swiper-pagination-bullet {
-    @apply bg-base-200;
-  }
 
   .swiper-pagination-bullet-active {
     @apply h-4 w-4 !bg-primary;
-  }
-  .dark .swiper-pagination-bullet-active {
-    @apply !bg-primary; /* le thème Daisy ajuste le contraste */
   }
 }
 

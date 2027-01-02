@@ -11,7 +11,6 @@ export interface Settings {
   search: boolean
   stickyHeader: boolean
   themeSwitcher: boolean
-  defaultTheme: 'light' | 'dark' | 'system'
   pagination: number
   summaryLength: number
   blogFolder: string
@@ -61,7 +60,6 @@ export const siteConfig: SiteConfig = {
     search: true,
     stickyHeader: true,
     themeSwitcher: true,
-    defaultTheme: 'system',
     pagination: 3,
     summaryLength: 200,
     blogFolder: 'blog',

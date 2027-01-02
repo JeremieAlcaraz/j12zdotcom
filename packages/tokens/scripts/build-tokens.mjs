@@ -36,7 +36,6 @@ function buildThemeCss(mode) {
 }
 
 function buildTypographyCss() {
-  const darkThemeName = tokens.meta.themes.dark
   const typo = tokens.typography
   return `@font-face {
   font-family: 'Nunito';
@@ -60,12 +59,6 @@ function buildTypographyCss() {
   --font-family-illustration: ${typo['font-family-illustration']};
   --text-foreground: ${typo['text-foreground'].light};
   --text-muted: ${typo['text-muted'].light};
-}
-
-:root[${tokens.meta.themeAttribute}='${darkThemeName}'],
-[${tokens.meta.themeAttribute}='${darkThemeName}'] {
-  --text-foreground: ${typo['text-foreground'].dark};
-  --text-muted: ${typo['text-muted'].dark};
 }
 
 .font-sans {
@@ -99,7 +92,6 @@ body {
 
 write('tokens.css', buildBaseTokensCss())
 write('themes/light.css', buildThemeCss('light'))
-write('themes/dark.css', buildThemeCss('dark'))
 write('typography.css', buildTypographyCss())
 
 console.log('Generated CSS from src/tokens.json')
