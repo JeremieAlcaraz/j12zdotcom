@@ -67,7 +67,7 @@ export const BlogListingClient: React.FC<{ articles: ArticleItem[] }> = ({ artic
         <p className="soft-lead">
           Des idées pour t’organiser en douceur : des systèmes simples, et des automatisations utiles.
         </p>
-        <a className="soft-link blog-listing__search" href="/search">Rechercher</a>
+        <a className="soft-link blog-listing__search" href="/blog" data-open-search>Rechercher</a>
       </div>
 
       {featured && (

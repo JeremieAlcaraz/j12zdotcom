@@ -41,6 +41,7 @@ export default defineConfig({
     '/event': '/events',
     '/articles': '/blog',
     '/products': '/shop',
+    '/search': '/blog',
 
     // Event slug corrected from the provisional August edition name.
     '/events/clarifier-base-notion-vrac-aout-2026': '/events/clarifier-base-notion-vrac-septembre-2026',
@@ -53,8 +54,7 @@ export default defineConfig({
       customPages: listOfferSitemapUrls(resolve(configRoot, j12zContentCollectionBase('offers')), siteUrl),
       filter: (page) => {
         return !(
-          page.includes('/search/')
-          || page.includes('/theme/')
+          page.includes('/theme/')
           || page.includes('/categories/')
           || page.includes('/wip/')
           || page.includes('/test-')

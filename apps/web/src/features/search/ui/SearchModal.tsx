@@ -1,16 +1,21 @@
 /**
  * SearchModal — fenêtre de recherche
  *
- * S'ouvre avec ⌘K ou par `ref.open()` (panneau du compte). Flèches et Entrée
- * pour choisir, filtres par type. Fermeture : Échap, clic à côté ou bouton.
+ * S'ouvre avec ⌘K, par `ref.open()` (panneau du compte) ou par un lien
+ * `data-open-search` (pied de page, blog). Flèches et Entrée pour choisir, filtres par type. Fermeture : Échap, clic à côté ou bouton.
  */
 
 import { useRef, useState, useEffect, useCallback, useId, useImperativeHandle } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, Ref } from 'react'
 import { ArrowRight, Calendar, Search, X } from 'lucide-react'
-import { isPastEventResult, type SearchDocument } from '../lib/searchDocuments'
+import {
+  KIND_LABEL,
+  KIND_ORDER,
+  formatEventSearchDate,
+  isPastEventResult,
+  type SearchDocument,
+} from '../lib/searchDocuments'
 import { useOramaSearch } from '../lib/useOramaSearch'
-import { KIND_LABEL, KIND_ORDER, formatEventSearchDate } from './SearchIsland'
 import './search-modal.css'
 
 export interface SearchModalHandle {
@@ -114,6 +119,18 @@ export default function SearchModal({ ref }: { ref?: Ref<SearchModalHandle> }) {
       restoreGlobalCursor()
     }
   }, [open, close, restoreGlobalCursor])
+
+  // En phase de capture : passe avant la navigation d'Astro. Un clic avec ⌘ ou Ctrl suit le lien.
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      if (!(e.target as Element).closest('[data-open-search]')) return
+      e.preventDefault()
+      open()
+    }
+    document.addEventListener('click', handler, true)
+    return () => document.removeEventListener('click', handler, true)
+  }, [open])
 
   const hasQuery = query.trim().length > 0
   const hasResults = hasQuery && results.length > 0

@@ -16,6 +16,30 @@ export type SearchDocument = {
   tone: PageTone | ''
 }
 
+export const KIND_LABEL: Record<string, string> = {
+  article: 'Articles',
+  offer: 'Ressources',
+  event: 'Ateliers',
+}
+
+export const KIND_ORDER = ['article', 'offer', 'event']
+
+const eventDateFormatter = new Intl.DateTimeFormat('fr-FR', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+})
+
+/** « 13 janvier 2027 », ou null hors ateliers. */
+export function formatEventSearchDate(item: Pick<SearchDocument, 'kind' | 'eventDate'>) {
+  if (item.kind !== 'event' || !item.eventDate) return null
+
+  const date = new Date(item.eventDate)
+  if (Number.isNaN(date.getTime())) return null
+
+  return eventDateFormatter.format(date)
+}
+
 type EventFields = Pick<SearchDocument, 'kind' | 'lifecycleStatus' | 'eventDate'>
 
 /** La date compte autant que le statut : un atelier passé peut rester noté « upcoming ». */

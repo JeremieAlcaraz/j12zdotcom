@@ -1,7 +1,7 @@
 /**
- * Hook partagé — initialisation Orama + recherche
+ * Initialisation Orama + recherche
  *
- * Utilisé par SearchIsland (page /search) et SearchModal (navbar).
+ * Utilisé par SearchModal.
  * L'index est chargé une fois au montage et mis en cache dans dbRef.
  */
 
