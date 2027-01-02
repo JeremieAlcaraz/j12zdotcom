@@ -79,6 +79,31 @@ export function formatEventLongDate(eventDate: string): string {
   return Number.isNaN(date.getTime()) ? eventDate : longDateFormatter.format(date)
 }
 
+const mediumDateFormatter = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: EVENT_TIME_ZONE,
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+})
+
+/** Ex: "2026-09-10T12:30:00+02:00" → "10 sept. 2026" */
+export function formatEventMediumDate(eventDate: string): string {
+  const date = new Date(eventDate)
+  return Number.isNaN(date.getTime()) ? eventDate : mediumDateFormatter.format(date)
+}
+
+const todayFormatter = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: EVENT_TIME_ZONE,
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+})
+
+/** Ex: "samedi 2 janvier", à Paris. */
+export function formatToday(now: number): string {
+  return todayFormatter.format(now)
+}
+
 const ticketDateFormatter = new Intl.DateTimeFormat('fr-FR', {
   timeZone: EVENT_TIME_ZONE,
   weekday: 'long',

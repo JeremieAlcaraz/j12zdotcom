@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 
-import { buildGoogleCalendarIntentUrl, buildGoogleCalendarUrl } from './calendar.ts'
+import { buildFeedSubscriptionLinks, buildGoogleCalendarIntentUrl, buildGoogleCalendarUrl } from './calendar.ts'
 
 const event = {
   id: 'atelier-calendrier',
@@ -36,5 +36,16 @@ describe('Google Calendar Android intent URL', () => {
     const invalidEvent = { ...event, eventDate: 'not-a-date' }
 
     expect(buildGoogleCalendarIntentUrl(invalidEvent, pageUrl)).toBeNull()
+  })
+})
+
+describe('abonnement au flux', () => {
+  it('donne un lien à chaque agenda', () => {
+    const feedUrl = 'https://jeremiealcaraz.com/events.ics'
+    const links = buildFeedSubscriptionLinks(feedUrl)
+
+    expect(new URL(links.google).searchParams.get('cid')).toBe('webcal://jeremiealcaraz.com/events.ics')
+    expect(links.apple).toBe('webcal://jeremiealcaraz.com/events.ics')
+    expect(new URL(links.outlook).searchParams.get('url')).toBe(feedUrl)
   })
 })

@@ -1,0 +1,744 @@
+/* Le chemin des ateliers (/events/calendar). Complète soft-page.css ; couleurs : tokens/page.css. */
+
+.workshop-path {
+  /* Le chemin passe par ces deux colonnes : mêmes valeurs que LEFT et RIGHT dans CalendarView.tsx */
+  --path-left: 36.46%;
+  --path-right: 63.54%;
+  --path-border: 4px solid var(--page-draw-ink);
+}
+
+/* Fonds plus soutenus que dans le reste du site, pour que les ronds ressortent */
+.workshop-path [data-tone='pale'] { background: var(--page-draw-cat); }
+.workshop-path [data-tone='sun'] { background: var(--page-draw-table); }
+.workshop-path [data-tone='violet'] { background: color-mix(in srgb, var(--page-violet) 75%, var(--page-paper)); }
+
+.workshop-path img {
+  display: block;
+  height: auto;
+}
+
+.path-hero {
+  border-bottom: var(--path-border);
+  background: color-mix(in srgb, var(--page-draw-cat) 28%, var(--page-pale));
+}
+
+.path-hero > .soft-wrap {
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  align-items: end;
+  padding-block: 60px 0;
+}
+
+.path-hero > .soft-wrap > div {
+  padding-bottom: 84px;
+}
+
+.path-hero > .soft-wrap > img {
+  width: 100%;
+  margin-bottom: -6px;
+}
+
+.path-hero .soft-link {
+  display: inline-block;
+  margin-bottom: 22px;
+  font-size: 17px;
+}
+
+.path-hero .soft-lead {
+  font-size: 22px;
+  text-wrap: balance;
+}
+
+.path-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.path-jumps a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 8px 0 18px;
+  border: 2.5px solid var(--page-draw-ink);
+  border-radius: 99px;
+  background: var(--page-paper);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.path-jumps a:hover {
+  background: var(--page-sun);
+}
+
+.path-jumps span {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 99px;
+  background: var(--page-lilac);
+  font-size: 16px;
+}
+
+/* Pointillés */
+.path-line {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.path-line path {
+  fill: none;
+  stroke: var(--page-draw-ink);
+  stroke-dasharray: 3 17;
+  stroke-linecap: round;
+  stroke-width: 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.path-line--bend {
+  position: static;
+  display: block;
+  height: 92px;
+}
+
+/* Aujourd'hui */
+.path-today {
+  position: relative;
+  height: 214px;
+}
+
+.path-today > div {
+  position: absolute;
+  left: var(--path-left);
+  width: 330px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.path-today img {
+  position: relative;
+  z-index: 1;
+  width: 130px;
+  margin: 34px auto -13px;
+}
+
+.path-today p {
+  padding: 9px 12px;
+  border: var(--path-border);
+  border-radius: 99px;
+  background: var(--page-paper);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Étapes */
+.path-large-steps {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.path-step {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 330px;
+  padding-block: 40px;
+  scroll-margin-top: 24px;
+}
+
+.path-step--month {
+  min-height: 148px;
+  padding-block: 0;
+  scroll-margin-top: 96px;
+}
+
+.path-date {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--path-left);
+  display: grid;
+  place-content: center;
+  width: 176px;
+  height: 176px;
+  border: var(--path-border);
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.path-step[data-side='right'] .path-date {
+  left: var(--path-right);
+}
+
+.path-date time {
+  display: block;
+  width: min-content;
+  margin: auto;
+}
+
+.path-date b {
+  display: block;
+  font: 900 82px/0.82 var(--font-family-display);
+}
+
+.path-step--month .path-date {
+  width: 148px;
+  height: 148px;
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.path-date small {
+  display: block;
+  font-size: 22px;
+}
+
+.path-aside {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--path-right) + 104px);
+  font: 900 46px/1 var(--font-family-display);
+  letter-spacing: -0.01em;
+  text-align: right;
+  transform: translateY(-50%);
+}
+
+.path-step[data-side='right'] .path-aside {
+  right: auto;
+  left: calc(var(--path-right) + 104px);
+  text-align: left;
+}
+
+.path-aside small {
+  display: block;
+  color: var(--page-ink-soft);
+  font: 800 18px/1.3 'Nunito Variable', var(--font-family-sans);
+  letter-spacing: 0;
+}
+
+.path-box {
+  width: calc(var(--path-right) - 116px);
+  margin-left: auto;
+}
+
+.path-step[data-side='right'] .path-box {
+  margin-left: 0;
+}
+
+.path-step--month .path-box {
+  position: relative;
+  padding: 8px 10px;
+  border: var(--path-border);
+  border-radius: 32px;
+  background: var(--page-paper);
+}
+
+.path-card {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 18px;
+  border: var(--path-border);
+  border-radius: 32px;
+  background: var(--page-paper);
+  transition: translate 0.2s;
+}
+
+.path-card:hover {
+  translate: 0 -4px;
+}
+
+.workshop-path :is(.path-card h2, .path-row h3, .path-past h3) {
+  overflow-wrap: anywhere;
+}
+
+.workshop-path .path-card h2 {
+  margin-block: 6px;
+  font-size: 31px;
+}
+
+.path-card__time {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.path-card .soft-link {
+  font-size: 17px;
+}
+
+.path-tag {
+  display: inline-block;
+  padding: 2px 14px;
+  border: 2.5px solid var(--page-draw-ink);
+  border-radius: 99px;
+  background: var(--page-paper);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Une couverture remplit son cadre, un dessin garde son fond de couleur */
+.path-picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.path-picture img {
+  width: 100%;
+}
+
+.path-card .path-picture[data-drawing] {
+  padding: 14px 8px;
+}
+
+/* Un mois, une ligne par atelier */
+.path-step li + li {
+  border-top: 2px solid var(--page-line);
+}
+
+.path-row {
+  display: grid;
+  grid-template-columns: 54px 92px minmax(0, 1fr) 24px;
+  gap: 16px;
+  align-items: center;
+  padding: 11px 12px;
+  border-radius: 22px;
+}
+
+.path-row:hover {
+  background: color-mix(in srgb, var(--page-lilac) 30%, var(--page-paper));
+}
+
+.path-row time {
+  color: var(--page-ink-soft);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.path-row time b {
+  display: block;
+  color: var(--page-ink);
+  font: 900 36px/0.9 var(--font-family-display);
+}
+
+.path-row .path-picture {
+  border-radius: 14px;
+}
+
+.path-row .path-picture[data-drawing] {
+  padding: 7px 4px;
+}
+
+.workshop-path .path-row h3 {
+  font-size: 23px;
+  line-height: 1.08;
+}
+
+.path-row__time {
+  color: var(--page-ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* La suite se prépare */
+.path-end {
+  text-align: center;
+}
+
+.path-end--alone {
+  padding-top: 64px;
+}
+
+.path-end .path-line {
+  position: static;
+  display: block;
+  height: 110px;
+}
+
+.path-end .path-line--short {
+  height: 60px;
+}
+
+.path-end > img {
+  position: relative;
+  width: 270px;
+  margin: 20px auto -8px;
+}
+
+.path-end > div {
+  max-width: 620px;
+  margin-inline: auto;
+  padding: 28px 36px 32px;
+  border: var(--path-border);
+  border-radius: 32px;
+  background: var(--page-lilac);
+}
+
+.workshop-path .path-end h2 {
+  font-size: 36px;
+}
+
+.path-end p {
+  margin-top: 8px;
+  font-size: 20px;
+  text-wrap: balance;
+}
+
+/* Abonnement à l'agenda */
+.path-agenda {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 28px;
+  align-items: end;
+  max-width: 960px;
+  margin: 96px auto 0;
+  border-bottom: var(--path-border);
+}
+
+.path-agenda > img {
+  width: 200px;
+  margin-bottom: -4px;
+}
+
+.path-agenda > div {
+  position: relative;
+  margin-bottom: 36px;
+  padding: 30px 36px 34px;
+  border: var(--path-border);
+  border-radius: 32px;
+  background: var(--page-sun);
+}
+
+.path-agenda > div::after {
+  position: absolute;
+  bottom: 44px;
+  left: -17px;
+  width: 26px;
+  height: 26px;
+  border: solid var(--page-draw-ink);
+  border-width: 0 4px 4px 0;
+  background: inherit;
+  content: '';
+  transform: rotate(135deg) skewY(20deg);
+}
+
+.workshop-path .path-agenda h2 {
+  font-size: 38px;
+}
+
+.path-agenda p {
+  max-width: 46ch;
+  margin-block: 10px 20px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.path-agenda > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.path-agenda .soft-button {
+  border-color: var(--page-ink);
+  background: var(--page-paper);
+}
+
+/* Le chemin déjà parcouru */
+.path-past {
+  margin-top: 104px;
+}
+
+.path-past .soft-head .soft-link {
+  font-size: 20px;
+}
+
+.path-past ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.path-past li a {
+  display: grid;
+  grid-template-columns: 96px 130px minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: center;
+  padding: 10px 22px 10px 10px;
+  border: var(--path-border);
+  border-radius: 26px;
+  background: var(--page-paper);
+}
+
+.path-past li a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.path-past .path-picture {
+  border-radius: 14px;
+}
+
+.path-past .path-picture[data-drawing] {
+  padding: 8px 6px;
+}
+
+.path-past time {
+  color: var(--page-ink-soft);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.workshop-path .path-past h3 {
+  font-size: 25px;
+}
+
+@media (max-width: 1100px) {
+  .path-card {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .workshop-path .path-card h2 {
+    font-size: 26px;
+  }
+
+  .path-aside {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  .path-hero > .soft-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 40px 0;
+  }
+
+  .path-hero > .soft-wrap > div {
+    padding-bottom: 0;
+  }
+
+  .path-hero .soft-lead {
+    font-size: 19px;
+  }
+
+  .path-jumps {
+    gap: 8px;
+  }
+
+  /* Un seul trait vertical, derrière les ronds */
+  .workshop-path .path-line {
+    display: none;
+  }
+
+  .path-today {
+    height: 190px;
+  }
+
+  .path-today > div {
+    left: 0;
+    width: 290px;
+    transform: none;
+  }
+
+  .path-today img {
+    width: 108px;
+    margin: 22px auto -11px;
+  }
+
+  .path-today::after,
+  .path-step::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 64px;
+    border-left: 5px dotted var(--page-draw-ink);
+    content: '';
+  }
+
+  .path-today::after {
+    top: 168px;
+  }
+
+  .path-large-steps {
+    display: block;
+  }
+
+  .path-step {
+    display: block;
+    min-height: 0;
+    padding-block: 0 44px;
+    scroll-margin-top: 88px;
+  }
+
+  .path-step .path-date,
+  .path-step[data-side='right'] .path-date {
+    position: relative;
+    top: 0;
+    left: 12px;
+    width: 108px;
+    height: 108px;
+    font-size: 16px;
+    transform: none;
+  }
+
+  .path-date b {
+    font-size: 50px;
+  }
+
+  .path-step--month[data-side] .path-date {
+    font-size: 23px;
+  }
+
+  .path-date small {
+    font-size: 18px;
+  }
+
+  .path-step .path-aside,
+  .path-step[data-side='right'] .path-aside {
+    top: 54px;
+    right: 0;
+    left: 138px;
+    font-size: 31px;
+    text-align: left;
+  }
+
+  .path-aside small {
+    font-size: 16px;
+  }
+
+  .path-box {
+    position: relative;
+    width: auto;
+    margin-top: 14px;
+  }
+
+  .path-step--month .path-box {
+    padding: 6px;
+    border-radius: 28px;
+  }
+
+  .path-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 14px 20px;
+    border-radius: 28px;
+  }
+
+  .path-card > span:last-child {
+    padding-inline: 6px;
+  }
+
+  .path-card .path-picture[data-drawing] img {
+    max-width: 250px;
+    margin-inline: auto;
+  }
+
+  .path-row {
+    grid-template-columns: 42px 74px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 8px;
+  }
+
+  .path-row > svg {
+    display: none;
+  }
+
+  .workshop-path .path-row h3 {
+    font-size: 21px;
+  }
+
+  .path-end > div {
+    padding: 24px 20px 28px;
+  }
+
+  .path-end p,
+  .path-agenda p {
+    font-size: 18px;
+  }
+
+  .path-agenda {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 72px;
+  }
+
+  .path-agenda > img {
+    order: 2;
+    width: 170px;
+    margin: 0 auto -4px;
+  }
+
+  .path-agenda > div {
+    margin-bottom: 24px;
+    padding: 24px 24px 28px;
+  }
+
+  .path-agenda > div::after {
+    bottom: -17px;
+    left: calc(50% - 13px);
+    transform: skewX(20deg) rotate(45deg);
+  }
+
+  .workshop-path .path-agenda h2 {
+    font-size: 32px;
+  }
+
+  .path-agenda .soft-button {
+    flex: 1 1 100%;
+  }
+
+  .path-past {
+    margin-top: 72px;
+  }
+
+  .path-past li a {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 2px 14px;
+    padding: 10px 14px 10px 10px;
+  }
+
+  .path-past .path-picture {
+    grid-row: 1 / 4;
+  }
+
+  .workshop-path .path-past h3 {
+    font-size: 22px;
+  }
+
+  .path-past time {
+    font-size: 16px;
+  }
+
+  .path-past .path-tag {
+    justify-self: start;
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .path-card {
+    transition: none;
+  }
+}

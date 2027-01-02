@@ -109,6 +109,17 @@ export function buildIcsContent(event: CalendarEventInput, pageUrl: string): str
   return buildIcsCalendarContent(eventLines)
 }
 
+/** Abonnement au flux : chaque nouvel événement arrive tout seul dans l'agenda. */
+export function buildFeedSubscriptionLinks(feedUrl: string): { google: string; apple: string; outlook: string } {
+  const webcalUrl = feedUrl.replace(/^https?:\/\//, 'webcal://')
+  const name = encodeURIComponent('Jérémie Alcaraz — Events')
+  return {
+    google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcalUrl)}`,
+    apple: webcalUrl,
+    outlook: `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(feedUrl)}&name=${name}`,
+  }
+}
+
 export function buildIcsFeedContent(events: CalendarFeedInput[]): string {
   const nowStamp = toUtcStamp(new Date())
   const eventLines = events

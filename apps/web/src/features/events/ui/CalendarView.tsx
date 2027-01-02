@@ -1,336 +1,305 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { ChevronLeft, ChevronRight, LayoutList, Calendar as CalendarIcon, MapPin, Clock, Rss } from 'lucide-react';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-import type { EventCard as EventCardType } from '../model/types';
-import { getParisDay } from '../lib/formatDate';
-import { useNow } from '../lib/useNow';
-import ICalModal from './ICalModal';
-import { SegmentedControl } from '@jeremie/ui/molecules/SegmentedControl';
-
-export function cn(...inputs: (string | undefined | null | false)[]) {
-  return twMerge(clsx(inputs));
-}
+import type { ReactNode } from 'react'
+import { ChevronRight } from 'lucide-react'
+import { motion, MotionConfig } from 'motion/react'
+import { buildFeedSubscriptionLinks } from '../lib/calendar'
+import { getEventLevelCopy } from '../lib/eventLevels'
+import { formatEventMediumDate, formatToday, getEventTicketDate } from '../lib/formatDate'
+import { useNow } from '../lib/useNow'
+import {
+  buildWorkshopPath,
+  type LargeStep,
+  type MonthStep,
+  type PathMonth,
+  type PathWorkshop,
+  type WorkshopPath,
+} from '../lib/workshopPath'
 
 interface CalendarViewProps {
-  upcomingEvents: EventCardType[];
-  pastEvents: EventCardType[];
-  iCalFeedUrl: string;
+  workshops: PathWorkshop[]
+  /** Adresse complète du flux iCal. */
+  feedUrl: string
   /** Date du build, en millisecondes. */
-  builtAt: number;
+  builtAt: number
 }
 
-export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl, builtAt }: CalendarViewProps) {
-  const [view, setView] = useState<'month' | 'list'>('month');
-  const [activeFilter, setActiveFilter] = useState('Tous');
-  const [isICalModalOpen, setIsICalModalOpen] = useState(false);
+/** Le chemin passe d'un côté à l'autre, en pourcentage de la largeur (voir --path-left et --path-right). */
+const LEFT = 36.46
+const RIGHT = 63.54
+const CENTER = 50
 
-  const today = getParisDay(useNow(builtAt))!;
-  // Mois affiché, compté à partir du mois en cours.
-  const [monthOffset, setMonthOffset] = useState(0);
-  const currentDate = new Date(today.year, today.month + monthOffset, 1);
+const sideOf = (index: number) => (index % 2 === 0 ? 'left' : 'right')
+const xOf = (index: number) => (index % 2 === 0 ? LEFT : RIGHT)
 
-  const days = ['L', 'M', 'M', 'J', 'V']; // Lun, Mar, Mer, Jeu, Ven
-
-  const filters = ['Tous', 'Bien-être', 'Art', 'Social', 'Musique', 'Atelier', 'Tech', 'Bénévolat'];
-
-  // Combine all events
-  const allEvents = [...upcomingEvents, ...pastEvents];
-
-  // Helper to parse date string to day number for a given month/year
-  const getEventDay = (dateStr: string, month: number, year: number) => {
-    const eventDay = getParisDay(dateStr);
-    if (eventDay?.month === month && eventDay.year === year) return eventDay.day;
-    // Fallback for French/English month abbreviations in date strings
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const monthsFr = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"];
-    const monthStr = months[month];
-    const monthStrFr = monthsFr[month];
-    if (dateStr.includes(monthStr) || dateStr.includes(monthStrFr)) {
-      const match = dateStr.match(/\d+/);
-      return match ? parseInt(match[0], 10) : null;
-    }
-    return null;
-  };
-
-  const currentMonth = currentDate.getMonth();
-  const currentYear = currentDate.getFullYear();
-
-  // Map events to days
-  const eventsByDay: Record<number, any> = {};
-  allEvents.forEach(event => {
-    const day = getEventDay(event.eventDate, currentMonth, currentYear);
-    if (day) {
-      eventsByDay[day] = event;
-    }
-  });
-
-  // Generate days for the current month, filtering out weekends
-  const getDaysInMonth = (month: number, year: number) => {
-    const date = new Date(year, month, 1);
-    const days = [];
-    while (date.getMonth() === month) {
-      const dayOfWeek = date.getDay();
-      if (dayOfWeek !== 0 && dayOfWeek !== 6) {
-        days.push(date.getDate());
-      }
-      date.setDate(date.getDate() + 1);
-    }
-    return days;
-  };
-
-  const calendarDays = getDaysInMonth(currentMonth, currentYear);
-
-  const handlePrevMonth = () => {
-    setMonthOffset(monthOffset - 1);
-  };
-
-  const handleNextMonth = () => {
-    setMonthOffset(monthOffset + 1);
-  };
-
-  const handleToday = () => {
-    setMonthOffset(0);
-  };
-
-  const monthName = currentDate.toLocaleString('fr-FR', { month: 'long' });
-  const capitalizedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
-
-  const handleEventClick = (eventId: string) => {
-    window.location.href = `/events/${eventId}`;
-  };
+export default function CalendarView({ workshops, feedUrl, builtAt }: CalendarViewProps) {
+  const now = useNow(builtAt)
+  const path = buildWorkshopPath(workshops, now)
+  const { upcomingCount, largeSteps, monthSteps, lastMonth } = path
+  const stepCount = largeSteps.length + monthSteps.length
 
   return (
-    <div className="w-full py-12" style={{ color: 'var(--ds-text)' }}>
-      {/* Header Section */}
-      <div className="flex flex-col gap-8 mb-8">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <h2 className="text-3xl font-bold font-display tracking-tight" style={{ color: 'var(--ds-text)' }}>Calendrier</h2>
-            <button
-              onClick={() => setIsICalModalOpen(true)}
-              className="p-2 rounded-full border transition-all soft-shadow hover:opacity-80"
-              style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', color: 'var(--card-text-muted)' }}
-              title="S'abonner à l'iCal"
-            >
-              <Rss className="h-5 w-5" />
-            </button>
-          </div>
+    <MotionConfig reducedMotion="user">
+      <div className="soft workshop-path">
+        <PathHero path={path} />
 
-          {/* View Toggle */}
-          <SegmentedControl
-            value={view}
-            onChange={setView}
-            options={[
-              { value: 'list', label: 'Liste', icon: <LayoutList className="h-4 w-4" /> },
-              { value: 'month', label: 'Mois', icon: <CalendarIcon className="h-4 w-4" />, activeColor: 'var(--event-replay-color)' },
-            ]}
-          />
-        </div>
-
-        {/* Filters */}
-        <div className="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              onClick={() => setActiveFilter(filter)}
-              className={cn(
-                "px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all border",
-                activeFilter === filter
-                  ? "shadow-md"
-                  : "hover:opacity-90"
-              )}
-              style={
-                activeFilter === filter
-                  ? { backgroundColor: 'var(--ds-text)', color: 'var(--ds-bg)', borderColor: 'var(--ds-text)' }
-                  : { backgroundColor: 'var(--event-card-bg)', color: 'var(--card-text-muted)', borderColor: 'var(--card-border)' }
-              }
-            >
-              {filter}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Calendar Controls (Month Navigation) */}
-      <div
-        className="rounded-[40px] p-8 soft-shadow border"
-        style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
-      >
-        <div className="flex items-center justify-between mb-8">
-          <h3 className="text-2xl font-bold font-display" style={{ color: 'var(--ds-text)' }}>
-            {capitalizedMonth} <span style={{ color: 'var(--card-text-muted)' }}>{currentYear}</span>
-          </h3>
-          <div className="flex items-center gap-4">
-            <button
-              onClick={handleToday}
-              className="text-sm font-semibold px-4 py-2 rounded-full transition-colors hover:opacity-80"
-              style={{ color: 'var(--event-replay-ink)', backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)' }}
-            >
-              Aujourd'hui
-            </button>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handlePrevMonth}
-                className="p-2 rounded-full transition-colors hover:opacity-80"
-                style={{ color: 'var(--card-text-muted)' }}
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                onClick={handleNextMonth}
-                className="p-2 rounded-full transition-colors hover:opacity-80"
-                style={{ color: 'var(--card-text-muted)' }}
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* View Content */}
-        {view === 'month' ? (
-          <>
-            {/* Days Header */}
-            <div className="grid grid-cols-5 mb-4">
-              {days.map((day, i) => (
-                <div key={i} className="text-center text-sm font-medium py-4" style={{ color: 'var(--card-text-muted)' }}>
-                  {day}
-                </div>
-              ))}
-            </div>
-
-            {/* Days Grid */}
-            <div className="grid grid-cols-5 gap-4">
-              {calendarDays.map((day, index) => {
-                const event = eventsByDay[day];
-                const isToday = day === today.day && monthOffset === 0;
-
-                return (
-                  <div
-                    key={day}
-                    className={cn(
-                      "aspect-[3/4] relative flex flex-col p-2 rounded-[24px] border transition-all duration-200 group hover:-translate-y-1"
-                    )}
-                    style={{
-                      // Le premier jour ouvré se place sous son vrai jour (lundi = 1), les autres suivent.
-                      gridColumnStart: index === 0 ? new Date(currentYear, currentMonth, day).getDay() : undefined,
-                      borderColor: event ? 'var(--calendar-event-day-border)' : 'var(--card-border)',
-                      backgroundColor: isToday
-                        ? `color-mix(in srgb, var(--event-replay-color) 16%, ${event ? 'white' : 'var(--event-card-bg)'})`
-                        : event
-                          ? 'var(--calendar-event-day-bg)'
-                          : 'var(--event-card-bg)',
-                      boxShadow: 'var(--event-card-glow)',
-                    }}
-                  >
-                    <span className={cn(
-                      "text-xs font-medium w-6 h-6 flex items-center justify-center rounded-full mb-2 ml-auto"
-                    )}
-                    style={
-                      isToday
-                        ? { backgroundColor: 'var(--event-replay-color)', color: 'var(--ds-bg)' }
-                        : { color: event ? 'var(--calendar-event-day-number)' : 'var(--card-text-muted)' }
-                    }>
-                      {day}
-                    </span>
-
-                    {event && (
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        onClick={() => handleEventClick(event.id)}
-                        className="flex-1 flex flex-col w-full overflow-hidden rounded-xl shadow-sm border cursor-pointer transition-colors hover:opacity-95"
-                        style={{
-                          backgroundColor: isToday
-                            ? 'color-mix(in srgb, var(--event-replay-color) 14%, white)'
-                            : 'var(--calendar-event-card-bg)',
-                          borderColor: isToday
-                            ? 'color-mix(in srgb, var(--event-replay-color) 35%, var(--calendar-event-day-border))'
-                            : 'var(--calendar-event-day-border)',
-                        }}
-                      >
-                        {/* Image */}
-                        <div className="relative h-1/2 w-full flex-shrink-0">
-                          <img
-                            src={event.image}
-                            alt={event.title}
-                            className="absolute inset-0 w-full h-full object-cover"
-                            referrerPolicy="no-referrer"
-                          />
-                        </div>
-
-                        {/* Scrollable Content */}
-                        <div className="h-1/2 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-200 scrollbar-track-transparent p-2">
-                           <h4 className="text-[11px] font-bold mb-1 leading-tight" style={{ color: 'var(--calendar-event-card-text)' }}>
-                             {event.title}
-                           </h4>
-                           <p className="text-[9px] leading-relaxed" style={{ color: 'var(--calendar-event-card-muted)' }}>
-                             {event.excerpt}
-                           </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </>
-        ) : (
-          /* List View */
-          <div className="flex flex-col gap-4">
-            {Object.values(eventsByDay).length > 0 ? (
-              Object.entries(eventsByDay).map(([day, event]: [string, any]) => (
-                <div
-                  key={day}
-                  onClick={() => handleEventClick(event.id)}
-                  className="flex items-center gap-4 p-4 rounded-2xl transition-colors border cursor-pointer hover:opacity-95"
-                  style={{ backgroundColor: 'var(--event-card-bg)', borderColor: 'var(--card-border)', boxShadow: 'var(--event-card-glow)' }}
-                >
-                  <div className="h-20 w-20 rounded-2xl overflow-hidden flex-shrink-0 shadow-sm">
-                    <img src={event.image} alt={event.title} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
-                  </div>
-                  <div className="flex-grow">
-                    <div className="flex items-center gap-2 text-sm font-bold mb-1" style={{ color: 'var(--event-replay-ink)' }}>
-                      <CalendarIcon className="h-3 w-3" />
-                      <span>{day} {capitalizedMonth}</span>
-                      {event.time && (
-                        <>
-                          <span>•</span>
-                          <Clock className="h-3 w-3" />
-                          <span>{event.time.replace(/.*(\d{1,2}:\d{2}).*/, '$1')}</span>
-                        </>
-                      )}
-                    </div>
-                    <h4 className="text-lg font-bold mb-1" style={{ color: 'var(--ds-text)' }}>{event.title}</h4>
-                    <div className="flex items-center gap-1 text-sm" style={{ color: 'var(--card-text-muted)' }}>
-                      <MapPin className="h-3 w-3" />
-                      <span>{event.location}</span>
-                    </div>
-                  </div>
-                  <button
-                    className="px-5 py-2.5 rounded-full font-medium text-sm transition-colors hover:opacity-80"
-                    style={{ backgroundColor: 'color-mix(in srgb, var(--event-replay-color) 14%, transparent)', color: 'var(--event-replay-ink)' }}
-                  >
-                    Détails
-                  </button>
-                </div>
-              ))
-            ) : (
-              <div className="text-center py-12" style={{ color: 'var(--card-text-muted)' }}>
-                Aucun événement ce mois-ci pour les filtres sélectionnés.
+        <div className="soft-wrap">
+          {upcomingCount > 0 && (
+            <div className="path-today">
+              <PathLine d={`M${LEFT} 92V100`} />
+              <div>
+                <img src="/covers/pages/chat-avance.svg" alt="" width="180" height="162" />
+                <p>Aujourd’hui, {formatToday(now)}</p>
               </div>
-            )}
-          </div>
-        )}
-      </div>
+            </div>
+          )}
 
-      <ICalModal
-        isOpen={isICalModalOpen}
-        onClose={() => setIsICalModalOpen(false)}
-        feedUrl={iCalFeedUrl}
-      />
+          <div className="path-large-steps">
+            {largeSteps.map((step, index) => (
+              <LargeStepView key={step.workshop.id} step={step} index={index} stepCount={stepCount} isLast={index === largeSteps.length - 1} />
+            ))}
+          </div>
+
+          {monthSteps.map((step, monthIndex) => {
+            const index = largeSteps.length + monthIndex
+            return (
+              <div key={step.month.anchor}>
+                <PathBend from={xOf(index - 1)} to={xOf(index)} />
+                <MonthStepView step={step} index={index} />
+              </div>
+            )
+          })}
+          {monthSteps.length > 0 && <PathBend from={xOf(stepCount - 1)} to={CENTER} />}
+
+          <div className={`path-end ${upcomingCount > 0 ? '' : 'path-end--alone'}`}>
+            {upcomingCount > 0 && <PathLine d={`M${CENTER} 0V100`} className={monthSteps.length > 0 ? 'path-line--short' : ''} />}
+            <img src="/covers/pages/chat-dort.svg" alt="" width="310" height="120" />
+            <div>
+              <h2>La suite se prépare</h2>
+              <p>De nouvelles étapes arrivent {lastMonth ? `après ${monthInSentence(lastMonth)}` : 'bientôt'}.</p>
+            </div>
+          </div>
+        </div>
+
+        <Subscription feedUrl={feedUrl} />
+        <PastPath workshops={path.recentPast} count={path.pastCount} />
+      </div>
+    </MotionConfig>
+  )
+}
+
+const monthLabel = ({ name, year }: PathMonth) => (year ? `${name} ${year}` : name)
+const monthInSentence = (month: PathMonth) => monthLabel(month).toLowerCase()
+
+function leadText(count: number): string {
+  if (count === 0) return 'Petit pas par petit pas : les prochaines dates se préparent.'
+  if (count === 1) return 'Petit pas par petit pas : voici la prochaine date, en direct et en ligne.'
+  if (count <= 3) return 'Petit pas par petit pas : voici les prochaines dates, en direct et en ligne.'
+  return `Petit pas par petit pas : voici les ${count} prochains ateliers, en direct et en ligne.`
+}
+
+function PathHero({ path }: { path: WorkshopPath }) {
+  return (
+    <div className="soft-hero path-hero">
+      <div className="soft-wrap">
+        <div>
+          <a className="soft-link" href="/events">Tous les événements</a>
+          <h1>Un atelier après l’autre</h1>
+          <p className="soft-lead">{leadText(path.upcomingCount)}</p>
+          {path.jumps.length > 0 && (
+            <nav className="path-jumps" aria-label="Aller à un mois">
+              {path.jumps.map(({ month, count }) => (
+                <a key={month.anchor} href={`#${month.anchor}`} aria-label={`${monthLabel(month)}, ${countLabel(count)}`}>
+                  {monthLabel(month)} <span>{count}</span>
+                </a>
+              ))}
+            </nav>
+          )}
+        </div>
+        <img src="/covers/pages/evenements-visio.svg" alt="" width="600" height="440" />
+      </div>
     </div>
-  );
+  )
+}
+
+const countLabel = (count: number) => `${count} atelier${count > 1 ? 's' : ''}`
+const otherCountLabel = (count: number) => (count > 1 ? `${count} autres ateliers` : '1 autre atelier')
+
+/** Les pointillés ne portent aucune information. Les traits suivent la hauteur de leur étape. */
+function PathLine({ d, className = '' }: { d: string; className?: string }) {
+  return (
+    <svg className={`path-line ${className}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  )
+}
+
+function PathBend({ from, to }: { from: number; to: number }) {
+  return <PathLine className="path-line--bend" d={`M${from} 0C${from} 62 ${to} 38 ${to} 100`} />
+}
+
+/** Les grandes étapes ont toutes la même hauteur : 150 % tombe au centre de la suivante. */
+function largeStepLine(index: number, isLast: boolean, stepCount: number): string {
+  const x = xOf(index)
+  const start = index === 0 ? `M${x} 0V50` : `M${x} 50`
+  if (!isLast) return `${start}C${x} 130 ${xOf(index + 1)} 70 ${xOf(index + 1)} 150`
+  return index === stepCount - 1 ? `${start}C${x} 90 ${CENTER} 80 ${CENTER} 100` : `${start}V100`
+}
+
+function Reveal({ side, className, children }: { side: 'left' | 'right'; className: string; children: ReactNode }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, x: side === 'left' ? 50 : -50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+function Picture({ workshop }: { workshop: PathWorkshop }) {
+  return (
+    <span className="path-picture" data-tone={workshop.tone} data-drawing={workshop.tone ? '' : undefined}>
+      <img src={workshop.image} alt="" loading="lazy" />
+    </span>
+  )
+}
+
+interface LargeStepViewProps {
+  step: LargeStep
+  index: number
+  stepCount: number
+  isLast: boolean
+}
+
+function LargeStepView({ step: { workshop, daysLeft, month, anchor }, index, stepCount, isLast }: LargeStepViewProps) {
+  const date = getEventTicketDate(workshop.eventDate, workshop.eventEndDate)!
+  const place = workshop.location === 'En ligne' ? 'en ligne' : workshop.location
+
+  return (
+    <article className="path-step" id={anchor} data-side={sideOf(index)}>
+      <PathLine d={largeStepLine(index, isLast, stepCount)} />
+      <p className="path-date" data-tone={workshop.tone ?? 'lilac'}>
+        <time dateTime={workshop.eventDate}>
+          <b>{date.day}</b> {date.month} {month.year}
+        </time>
+      </p>
+      <TimeLeft days={daysLeft} isNext={index === 0} />
+      <Reveal side={sideOf(index)} className="path-box">
+        <a className="path-card" href={`/events/${workshop.id}`}>
+          <Picture workshop={workshop} />
+          <span>
+            {workshop.level && <span className="path-tag">{getEventLevelCopy(workshop.level).label}</span>}
+            <h2>{workshop.title}</h2>
+            <span className="path-card__time">{[date.weekday, date.hours].join(', ')}{place && `, ${place}`}</span>
+            <span className="soft-link">Réserver ma place</span>
+          </span>
+        </a>
+      </Reveal>
+    </article>
+  )
+}
+
+function TimeLeft({ days, isNext }: { days: number; isNext: boolean }) {
+  if (days > 1) {
+    return <p className="path-aside"><small>{isNext ? 'Le prochain, dans' : 'Dans'}</small> {days} jours</p>
+  }
+  const word = days === 1 ? 'demain' : 'aujourd’hui'
+  return (
+    <p className="path-aside">
+      {isNext ? <><small>Le prochain,</small> {word}</> : word.charAt(0).toUpperCase() + word.slice(1)}
+    </p>
+  )
+}
+
+function MonthStepView({ step, index }: { step: MonthStep; index: number }) {
+  const { month, tone, workshops, isContinued, anchor } = step
+  const titleId = `mois-${month.anchor}`
+
+  return (
+    <section className="path-step path-step--month" id={anchor} aria-labelledby={titleId} data-side={sideOf(index)}>
+      <PathLine d={`M${xOf(index)} 0V100`} />
+      <h2 className="path-date" id={titleId} data-tone={tone}>
+        <span>{month.name} {month.year && <small>{month.year}</small>}</span>
+      </h2>
+      <p className="path-aside">{isContinued ? otherCountLabel(workshops.length) : countLabel(workshops.length)}</p>
+      <Reveal side={sideOf(index)} className="path-box">
+        <ul>
+          {workshops.map(workshop => <MonthRow key={workshop.id} workshop={workshop} />)}
+        </ul>
+      </Reveal>
+    </section>
+  )
+}
+
+function MonthRow({ workshop }: { workshop: PathWorkshop }) {
+  const date = getEventTicketDate(workshop.eventDate, workshop.eventEndDate)!
+  return (
+    <li>
+      <a className="path-row" href={`/events/${workshop.id}`}>
+        <time dateTime={workshop.eventDate}>
+          <b>{date.day}</b> {date.weekday.slice(0, 3).toLowerCase()}.
+        </time>
+        <Picture workshop={workshop} />
+        <span>
+          <h3>{workshop.title}</h3>
+          <span className="path-row__time">{date.hours}</span>
+        </span>
+        <ChevronRight aria-hidden="true" strokeWidth={4} />
+      </a>
+    </li>
+  )
+}
+
+function Subscription({ feedUrl }: { feedUrl: string }) {
+  const links = buildFeedSubscriptionLinks(feedUrl)
+  const newTab = { target: '_blank', rel: 'noopener noreferrer' }
+
+  return (
+    <section className="soft-wrap">
+      <div className="path-agenda">
+        <img src="/covers/pages/perso-buste.svg" alt="" width="700" height="760" loading="lazy" />
+        <div>
+          <h2>Je te garde la date ?</h2>
+          <p>Abonne-toi une fois : chaque nouvel atelier se pose tout seul dans ton agenda.</p>
+          <div>
+            <a className="soft-button soft-button--outline soft-button--small" href={links.google} {...newTab}>Google Agenda</a>
+            <a className="soft-button soft-button--outline soft-button--small" href={links.apple}>Apple Calendrier</a>
+            <a className="soft-button soft-button--outline soft-button--small" href={links.outlook} {...newTab}>Outlook</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function PastPath({ workshops, count }: { workshops: PathWorkshop[]; count: number }) {
+  if (count === 0) return null
+
+  return (
+    <section className="soft-wrap path-past">
+      <div className="soft-head">
+        <h2>Le chemin déjà parcouru</h2>
+        <a className="soft-link" href="/events">{count > 1 ? `Voir les ${count} ateliers` : 'Voir tous les événements'}</a>
+      </div>
+      <ul>
+        {workshops.map((workshop, index) => (
+          <motion.li
+            key={workshop.id}
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.05 }}
+          >
+            <a href={`/events/${workshop.id}`}>
+              <Picture workshop={workshop} />
+              <time dateTime={workshop.eventDate}>{formatEventMediumDate(workshop.eventDate)}</time>
+              <h3>{workshop.title}</h3>
+              {workshop.hasReplay && <span className="path-tag">Replay disponible</span>}
+            </a>
+          </motion.li>
+        ))}
+      </ul>
+    </section>
+  )
 }
