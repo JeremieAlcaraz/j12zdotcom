@@ -20,6 +20,10 @@ Routes UI:
 > afin de prévisualiser sans passer par la CLI.
 
 ### CLI — Génération réelle (`just covers`)
+
+> Désactivée pour les events : les dessins sont faits à la main et seraient écrasés.
+> TODO : refaire ce générateur selon la nouvelle charte. `COVERS_GENERATOR=1` le relance.
+
 Lit les fichiers `.md` de `apps/web/src/content/events/` et génère les SVG dans
 `apps/web/public/covers/events/`. À relancer après tout changement de métadonnées d'event.
 

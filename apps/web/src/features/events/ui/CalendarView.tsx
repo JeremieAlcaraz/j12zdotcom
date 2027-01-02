@@ -208,7 +208,7 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
 
             {/* Days Grid */}
             <div className="grid grid-cols-5 gap-4">
-              {calendarDays.map((day) => {
+              {calendarDays.map((day, index) => {
                 const event = eventsByDay[day];
                 const isToday = day === today && currentMonth === now.getMonth() && currentYear === now.getFullYear();
 
@@ -219,6 +219,8 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
                       "aspect-[3/4] relative flex flex-col p-2 rounded-[24px] border transition-all duration-200 group hover:-translate-y-1"
                     )}
                     style={{
+                      // Le premier jour ouvré se place sous son vrai jour (lundi = 1), les autres suivent.
+                      gridColumnStart: index === 0 ? new Date(currentYear, currentMonth, day).getDay() : undefined,
                       borderColor: event ? 'var(--calendar-event-day-border)' : 'var(--card-border)',
                       backgroundColor: isToday
                         ? `color-mix(in srgb, var(--event-replay-color) 16%, ${event ? 'white' : 'var(--event-card-bg)'})`
@@ -262,7 +264,6 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
                             className="absolute inset-0 w-full h-full object-cover"
                             referrerPolicy="no-referrer"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                         </div>
 
                         {/* Scrollable Content */}
@@ -271,7 +272,7 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
                              {event.title}
                            </h4>
                            <p className="text-[9px] leading-relaxed" style={{ color: 'var(--calendar-event-card-muted)' }}>
-                             {event.description || "Aucune description disponible pour cet événement."}
+                             {event.excerpt}
                            </p>
                         </div>
                       </motion.div>

@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/Base.astro'
 import { DEFAULT_EVENT_HOST, EventDetailView } from '@features/events'
@@ -67,11 +69,16 @@ const event = {
 } as import('@features/events').EventDetail
 const body = entry.body ?? ''
 
+// Les réseaux sociaux n'affichent pas le SVG : le JPG de l'événement passe avant.
+const shareImage = `/covers/events/${entry.id}.og.jpg`
+const socialImage =
+  data.socialImage ?? (existsSync(join(process.cwd(), 'public', shareImage)) ? shareImage : event.image)
+
 const title = data.title
 const description = data.excerpt || body.substring(0, 160).trim()
 ---
 
-<BaseLayout title={title} description={description} image={data.socialImage ?? event.image}>
+<BaseLayout title={title} description={description} image={socialImage}>
   <div slot="hero">
     <EventDetailView client:load event={event} body={body} />
   </div>
