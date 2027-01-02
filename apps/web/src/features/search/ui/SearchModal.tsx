@@ -1,31 +1,82 @@
 /**
- * SearchModal — modale de recherche
+ * SearchModal — fenêtre de recherche
  *
- * S'ouvre avec ⌘K ou par `ref.open()` (panneau du compte) : champ de recherche
- * et résultats Orama. Fermeture : ESC, clic backdrop, ou bouton ✕.
+ * S'ouvre avec ⌘K ou par `ref.open()` (panneau du compte). Flèches et Entrée
+ * pour choisir, filtres par type. Fermeture : Échap, clic à côté ou bouton.
  */
 
-import { useRef, useEffect, useCallback, useImperativeHandle } from 'react'
-import type { Ref } from 'react'
-import { SoftBadge } from '../../../shared/ui/rich-content'
+import { useRef, useState, useEffect, useCallback, useId, useImperativeHandle } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent, Ref } from 'react'
+import { ArrowRight, Calendar, Search, X } from 'lucide-react'
+import { isPastEventResult, type SearchDocument } from '../lib/searchDocuments'
 import { useOramaSearch } from '../lib/useOramaSearch'
-import { KIND_LABEL, KIND_BADGE, KIND_ORDER, formatEventSearchDate, isPastEventResult } from './SearchIsland'
+import { KIND_LABEL, KIND_ORDER, formatEventSearchDate } from './SearchIsland'
+import './search-modal.css'
 
 export interface SearchModalHandle {
   open: () => void
 }
 
+const SUGGESTIONS = ['Notion', 'IA', 'Productivité', 'Ticket']
+
+function Result({ id, item, isActive, onHover, onOpen }: {
+  id: string
+  item: SearchDocument
+  isActive: boolean
+  onHover: () => void
+  onOpen: () => void
+}) {
+  const date = formatEventSearchDate(item)
+
+  return (
+    <a
+      id={id}
+      href={item.url}
+      role="option"
+      aria-selected={isActive}
+      tabIndex={-1}
+      className="search-result"
+      onMouseMove={onHover}
+      onClick={onOpen}
+    >
+      <img src={item.image} alt="" data-tone={item.tone || undefined} loading="lazy" />
+      <span className="search-result__text">
+        <span className="search-result__title">{item.title}</span>
+        {date && (
+          <span className="search-result__date">
+            <Calendar aria-hidden="true" />
+            {date}
+          </span>
+        )}
+        {item.excerpt && <span className="search-result__excerpt">{item.excerpt}</span>}
+      </span>
+      {isPastEventResult(item) && <span className="search-result__past">Terminé</span>}
+      <ArrowRight className="search-result__go" aria-hidden="true" />
+    </a>
+  )
+}
+
 export default function SearchModal({ ref }: { ref?: Ref<SearchModalHandle> }) {
+  const baseId = useId()
+  const listId = `${baseId}-list`
   const dialogRef = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const addedNativeCursorRef = useRef(false)
-  const { query, setQuery, results, status, reset } = useOramaSearch()
+  const [kindFilter, setKindFilter] = useState<string | null>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const { query, setQuery, results, upcomingEvents, status, reset } = useOramaSearch()
 
   const restoreGlobalCursor = useCallback(() => {
     if (!addedNativeCursorRef.current) return
     document.body.classList.remove('native-cursor')
     addedNativeCursorRef.current = false
   }, [])
+
+  const search = useCallback((nextQuery: string) => {
+    setQuery(nextQuery)
+    setKindFilter(null)
+    setActiveIndex(0)
+  }, [setQuery])
 
   const open = useCallback(() => {
     if (!document.body.classList.contains('native-cursor')) {
@@ -34,34 +85,27 @@ export default function SearchModal({ ref }: { ref?: Ref<SearchModalHandle> }) {
     }
 
     dialogRef.current?.showModal()
-    // Focus l'input après l'animation d'ouverture
-    setTimeout(() => inputRef.current?.focus(), 50)
+    inputRef.current?.focus()
   }, [])
 
   useImperativeHandle(ref, () => ({ open }), [open])
 
-  const close = useCallback(() => {
-    dialogRef.current?.close()
+  const close = useCallback(() => dialogRef.current?.close(), [])
+
+  const handleDialogClose = () => {
     restoreGlobalCursor()
     reset()
-  }, [reset, restoreGlobalCursor])
-
-  // Fermeture sur clic backdrop (click sur la modale hors du contenu)
-  const handleBackdropClick = useCallback((e: React.MouseEvent<HTMLDialogElement>) => {
-    if (e.target === dialogRef.current) close()
-  }, [close])
-
-  const handleDialogClose = useCallback(() => {
-    restoreGlobalCursor()
-    reset()
-  }, [reset, restoreGlobalCursor])
+    setKindFilter(null)
+    setActiveIndex(0)
+  }
 
   // Raccourci clavier global : Cmd/Ctrl+K
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
-        dialogRef.current?.open ? close() : open()
+        if (dialogRef.current?.open) close()
+        else open()
       }
     }
     document.addEventListener('keydown', handler)
@@ -71,120 +115,177 @@ export default function SearchModal({ ref }: { ref?: Ref<SearchModalHandle> }) {
     }
   }, [open, close, restoreGlobalCursor])
 
-  const grouped = KIND_ORDER.reduce<Record<string, typeof results>>((acc, kind) => {
-    const items = results.filter(r => r.kind === kind)
-    if (items.length > 0) acc[kind] = items
-    return acc
-  }, {})
+  const hasQuery = query.trim().length > 0
+  const hasResults = hasQuery && results.length > 0
+  const isEmpty = hasQuery && !hasResults && status === 'ready'
 
-  const hasResults = results.length > 0
-  const isEmpty = query.trim().length > 0 && !hasResults && status === 'ready'
+  const sections = hasQuery
+    ? KIND_ORDER.filter(kind => !kindFilter || kind === kindFilter).map(kind => ({
+        title: KIND_LABEL[kind],
+        items: results.filter(item => item.kind === kind),
+      }))
+    : [{ title: 'Prochains ateliers', items: upcomingEvents }]
+  const visibleSections = sections.filter(({ items }) => items.length > 0)
+  const visibleItems = visibleSections.flatMap(({ items }) => items)
+  const selectedIndex = Math.min(activeIndex, visibleItems.length - 1)
+  const optionId = (index: number) => `${baseId}-option-${index}`
+
+  const filters = [
+    { kind: null, label: 'Tout', count: results.length },
+    ...KIND_ORDER.map(kind => ({
+      kind,
+      label: KIND_LABEL[kind],
+      count: results.filter(item => item.kind === kind).length,
+    })),
+  ]
+
+  const handleInputKeyDown = (e: ReactKeyboardEvent) => {
+    if (e.nativeEvent.isComposing || visibleItems.length === 0) return
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      const step = e.key === 'ArrowDown' ? 1 : -1
+      const nextIndex = Math.max(0, Math.min(visibleItems.length - 1, selectedIndex + step))
+      setActiveIndex(nextIndex)
+      document.getElementById(optionId(nextIndex))?.scrollIntoView({ block: 'nearest' })
+    } else if (e.key === 'Enter') {
+      e.preventDefault()
+      document.getElementById(optionId(selectedIndex))?.click()
+    }
+  }
+
+  const suggestions = (
+    <div className="search-dialog__chips">
+      {SUGGESTIONS.map(suggestion => (
+        <button
+          key={suggestion}
+          type="button"
+          className="search-chip"
+          onClick={() => {
+            search(suggestion)
+            inputRef.current?.focus()
+          }}
+        >
+          {suggestion}
+        </button>
+      ))}
+    </div>
+  )
 
   return (
-    <>
-      <dialog
-        ref={dialogRef}
-        onClick={handleBackdropClick}
-        onClose={handleDialogClose}
-        className="modal"
-      >
-        <div className="modal-box w-full max-w-xl p-0 overflow-hidden">
-          {/* Header modale : input + fermer */}
-          <div className="flex items-center gap-3 border-b border-base-300 px-4 py-3">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-base-content/40">
-              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-            </svg>
+    <dialog
+      ref={dialogRef}
+      className="search-dialog"
+      aria-labelledby={`${baseId}-title`}
+      onClick={e => {
+        if (e.target === e.currentTarget) close()
+      }}
+      onClose={handleDialogClose}
+    >
+      <img className="search-dialog__cat" src="/covers/pages/chat-detective.svg" alt="" width="185" height="200" />
+      <div className="search-dialog__panel">
+        <div className="search-dialog__head">
+          <h2 id={`${baseId}-title`}>Tu cherches quoi ?</h2>
+          <button type="button" className="search-dialog__close" aria-label="Fermer" onClick={close}>
+            <span aria-hidden="true">Échap</span>
+            <X aria-hidden="true" />
+          </button>
+
+          <div className="search-field">
+            <Search aria-hidden="true" />
             <input
               ref={inputRef}
-              type="search"
+              type="text"
+              role="combobox"
+              aria-label="Rechercher"
+              aria-expanded={visibleItems.length > 0}
+              aria-controls={listId}
+              aria-autocomplete="list"
+              aria-activedescendant={visibleItems.length > 0 ? optionId(selectedIndex) : undefined}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              enterKeyHint="search"
               value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder={status === 'loading' ? 'Chargement…' : 'notion, crm, atelier…'}
-              disabled={status !== 'ready'}
-              className="flex-1 bg-transparent text-base outline-none placeholder:text-base-content/40"
+              onChange={e => search(e.target.value)}
+              onKeyDown={handleInputKeyDown}
+              placeholder="notion, IA, ticket…"
             />
-            <button
-              onClick={close}
-              className="btn btn-ghost btn-xs text-base-content/50"
-              aria-label="Fermer"
-            >
-              ESC
-            </button>
+            {query && (
+              <button
+                type="button"
+                className="search-field__clear"
+                aria-label="Effacer"
+                onClick={() => {
+                  search('')
+                  inputRef.current?.focus()
+                }}
+              >
+                <X aria-hidden="true" />
+              </button>
+            )}
           </div>
 
-          {/* Corps : résultats */}
-          <div className="max-h-[60vh] overflow-y-auto px-4 py-3">
-            {hasResults && (
-              <div className="space-y-5">
-                {Object.entries(grouped).map(([kind, items]) => (
-                  <section key={kind}>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-base-content/40">
-                      {KIND_LABEL[kind] ?? kind}
-                    </h3>
-                    <ul className="space-y-1">
-                      {items.map(item => {
-                        const formattedEventDate = formatEventSearchDate(item)
+          {hasResults && (
+            <div className="search-dialog__filters" role="group" aria-label="Filtrer les résultats">
+              {filters.map(({ kind, label, count }) => (
+                <button
+                  key={label}
+                  type="button"
+                  className="search-chip"
+                  aria-pressed={kindFilter === kind}
+                  disabled={count === 0}
+                  onClick={() => {
+                    setKindFilter(kind)
+                    setActiveIndex(0)
+                  }}
+                >
+                  {label} {count}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
-                        return (
-                          <li key={item.id}>
-                            <a
-                              href={item.url}
-                              onClick={close}
-                              className="group flex items-start justify-between gap-3 rounded-lg px-3 py-2 transition hover:bg-base-200"
-                            >
-                              <div className="min-w-0">
-                                <p className="font-medium leading-snug text-base-content group-hover:text-[var(--ds-primary-ink)] line-clamp-1 text-sm">
-                                  {item.title}
-                                </p>
-                                {formattedEventDate && (
-                                  <p className="mt-0.5 text-xs font-medium text-base-content/50">
-                                    {formattedEventDate}
-                                  </p>
-                                )}
-                                {item.excerpt && (
-                                  <p className="text-xs text-base-content/50 line-clamp-1 mt-0.5">{item.excerpt}</p>
-                                )}
-                              </div>
-                              <div className="mt-0.5 flex shrink-0 items-center gap-2">
-                                {isPastEventResult(item) && (
-                                  <SoftBadge color="primary" className="mx-0 px-2 py-0.5 text-[0.68rem]">
-                                    Terminé
-                                  </SoftBadge>
-                                )}
-                                <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${KIND_BADGE[item.kind] ?? 'bg-base-200'}`}>
-                                  {KIND_LABEL[item.kind] ?? item.kind}
-                                </span>
-                              </div>
-                            </a>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </section>
-                ))}
+        <div className="search-dialog__body">
+          {!hasQuery && suggestions}
+
+          <div id={listId} role="listbox" aria-label={hasQuery ? 'Résultats' : 'Prochains ateliers'}>
+            {visibleSections.map(({ title, items }) => (
+              <section key={title} role="group" aria-label={title}>
+                <h3 aria-hidden="true">{title}</h3>
+                {items.map(item => {
+                  const index = visibleItems.indexOf(item)
+                  return (
+                    <Result
+                      key={item.url}
+                      id={optionId(index)}
+                      item={item}
+                      isActive={index === selectedIndex}
+                      onHover={() => setActiveIndex(index)}
+                      onOpen={close}
+                    />
+                  )
+                })}
+              </section>
+            ))}
+          </div>
+
+          <div role="status">
+            {isEmpty && (
+              <div className="search-dialog__message">
+                <p className="search-dialog__message-title">Rien trouvé pour « {query.trim()} »</p>
+                <p>Essaie un mot plus court, ou l’une de ces idées.</p>
               </div>
             )}
-
-            {isEmpty && (
-              <p className="py-6 text-center text-sm text-base-content/50">
-                Aucun résultat pour « {query} »
-              </p>
-            )}
-
-            {!query.trim() && status === 'ready' && (
-              <p className="py-6 text-center text-sm text-base-content/40">
-                Tapez pour rechercher dans les articles, ressources et ateliers.
-              </p>
-            )}
-
+            {hasQuery && status === 'loading' && <p className="search-dialog__message">Je cherche…</p>}
             {status === 'error' && (
-              <p className="py-6 text-center text-sm text-error">
-                Impossible de charger l'index.
-              </p>
+              <p className="search-dialog__message">La recherche ne répond pas. Recharge la page pour réessayer.</p>
             )}
           </div>
+          {isEmpty && suggestions}
         </div>
-      </dialog>
-    </>
+      </div>
+    </dialog>
   )
 }

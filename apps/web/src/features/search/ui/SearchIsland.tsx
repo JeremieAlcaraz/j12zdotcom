@@ -5,6 +5,7 @@
  */
 
 import { SoftBadge } from '../../../shared/ui/rich-content'
+import { isPastEventResult } from '../lib/searchDocuments'
 import { useOramaSearch } from '../lib/useOramaSearch'
 
 // ---------------------------------------------------------------------------
@@ -17,7 +18,7 @@ export const KIND_LABEL: Record<string, string> = {
   event: 'Ateliers',
 }
 
-export const KIND_BADGE: Record<string, string> = {
+const KIND_BADGE: Record<string, string> = {
   article: 'bg-base-200 text-base-content',
   offer: 'bg-primary/10 text-[var(--ds-primary-ink)]',
   event: 'bg-secondary/10 text-secondary',
@@ -25,23 +26,20 @@ export const KIND_BADGE: Record<string, string> = {
 
 export const KIND_ORDER = ['article', 'offer', 'event']
 
-export function isPastEventResult(item: { kind: string; lifecycleStatus: string }) {
-  return item.kind === 'event' && item.lifecycleStatus === 'past'
-}
-
 const eventSearchDateFormatter = new Intl.DateTimeFormat('fr-FR', {
   day: '2-digit',
   month: 'long',
   year: 'numeric',
 })
 
+/** « 13 janvier 2027 », ou null hors ateliers. */
 export function formatEventSearchDate(item: { kind: string; eventDate: string }) {
   if (item.kind !== 'event' || !item.eventDate) return null
 
   const date = new Date(item.eventDate)
   if (Number.isNaN(date.getTime())) return null
 
-  return `📆 ${eventSearchDateFormatter.format(date)}`
+  return eventSearchDateFormatter.format(date)
 }
 
 // ---------------------------------------------------------------------------
@@ -105,7 +103,7 @@ export default function SearchIsland() {
                             </p>
                             {formattedEventDate && (
                               <p className="mt-0.5 text-xs font-medium text-base-content/50">
-                                {formattedEventDate}
+                                📆 {formattedEventDate}
                               </p>
                             )}
                           </div>

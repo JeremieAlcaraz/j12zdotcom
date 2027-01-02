@@ -8,21 +8,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { create, insertMultiple, search } from '@orama/orama'
 import type { Orama } from '@orama/orama'
-
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-export type SearchDocument = {
-  id: string
-  title: string
-  excerpt: string
-  kind: string
-  themes: string[]
-  url: string
-  lifecycleStatus: string
-  eventDate: string
-}
+import { nextEvents, sortSearchResults, type SearchDocument } from './searchDocuments'
 
 const SCHEMA = {
   id: 'string',
@@ -40,35 +26,7 @@ export type OramaStatus = 'idle' | 'loading' | 'ready' | 'error'
 const SEARCH_RESULT_LIMIT = 12
 // Larger candidate pool lets upcoming events survive Orama ranking before final display slicing.
 const SEARCH_CANDIDATE_LIMIT = 36
-
-function eventStatusRank(item: SearchDocument) {
-  return item.lifecycleStatus === 'upcoming' ? 0 : 1
-}
-
-function eventTime(item: SearchDocument) {
-  const time = Date.parse(item.eventDate)
-  return Number.isNaN(time) ? Number.POSITIVE_INFINITY : time
-}
-
-function sortSearchResults(documents: SearchDocument[]) {
-  const sortedEvents = documents
-    .map((item, index) => ({ item, index }))
-    .filter(({ item }) => item.kind === 'event')
-    .sort((a, b) => {
-      const statusDelta = eventStatusRank(a.item) - eventStatusRank(b.item)
-      if (statusDelta !== 0) return statusDelta
-
-      if (a.item.lifecycleStatus === 'upcoming' && b.item.lifecycleStatus === 'upcoming') {
-        const dateDelta = eventTime(a.item) - eventTime(b.item)
-        if (dateDelta !== 0) return dateDelta
-      }
-
-      return a.index - b.index
-    })
-    .map(({ item }) => item)
-
-  return documents.map(item => item.kind === 'event' ? sortedEvents.shift()! : item)
-}
+const NEXT_EVENTS_LIMIT = 3
 
 // ---------------------------------------------------------------------------
 // Hook
@@ -77,6 +35,7 @@ function sortSearchResults(documents: SearchDocument[]) {
 export function useOramaSearch() {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<SearchDocument[]>([])
+  const [upcomingEvents, setUpcomingEvents] = useState<SearchDocument[]>([])
   const [status, setStatus] = useState<OramaStatus>('idle')
   const dbRef = useRef<Orama<typeof SCHEMA> | null>(null)
 
@@ -95,6 +54,7 @@ export function useOramaSearch() {
 
         if (!cancelled) {
           dbRef.current = db
+          setUpcomingEvents(nextEvents(documents, NEXT_EVENTS_LIMIT))
           setStatus('ready')
         }
       } catch {
@@ -116,7 +76,8 @@ export function useOramaSearch() {
     const result = await search(db, {
       term,
       properties: ['title', 'excerpt', 'themes'],
-      tolerance: 1,
+      // Sur un mot très court comme « IA », une faute tolérée ferait tout remonter
+      tolerance: term.trim().length > 3 ? 1 : 0,
       limit: SEARCH_CANDIDATE_LIMIT,
     })
 
@@ -124,14 +85,15 @@ export function useOramaSearch() {
     setResults(sortSearchResults(documents).slice(0, SEARCH_RESULT_LIMIT))
   }, [])
 
+  // `status` : relance la recherche si on a tapé avant la fin du chargement de l'index
   useEffect(() => {
     runSearch(query)
-  }, [query, runSearch])
+  }, [query, status, runSearch])
 
   const reset = useCallback(() => {
     setQuery('')
     setResults([])
   }, [])
 
-  return { query, setQuery, results, status, reset }
+  return { query, setQuery, results, upcomingEvents, status, reset }
 }

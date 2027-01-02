@@ -11,18 +11,20 @@
 import { getCollection } from 'astro:content'
 import { normalizeArticle, normalizeOffer, normalizeEvent } from '@/content/normalize'
 import { isPublicContent } from '@/content/visibility'
+import { ARTICLE_DRAWINGS } from '@features/blog/model/article-drawings'
+import { EVENT_DRAWINGS } from '@features/events/model/event-drawings'
+import type { SearchDocument } from '@features/search/lib/searchDocuments'
+import { OFFER_DRAWINGS } from '@features/shop/content/offerDrawings'
+import type { PageTone } from '@shared/types/pageTone'
 
 export const prerender = true
 
-export type SearchDocument = {
-  id: string
-  title: string
-  excerpt: string
-  kind: string
-  themes: string[]
-  url: string
-  lifecycleStatus: string
-  eventDate: string
+/** Le dessin de la page quand il existe, sinon la couverture. */
+function pickImage(
+  drawing: { src: string; tone: PageTone } | undefined,
+  cover = ''
+): Pick<SearchDocument, 'image' | 'tone'> {
+  return drawing ? { image: drawing.src, tone: drawing.tone } : { image: cover, tone: '' }
 }
 
 export async function GET() {
@@ -61,6 +63,7 @@ export async function GET() {
       url: r.url,
       lifecycleStatus: r.lifecycleStatus ?? '',
       eventDate: '',
+      ...pickImage(ARTICLE_DRAWINGS[r.id], r.image),
     })),
     ...offerRecords.map(r => ({
       id: r.id,
@@ -71,6 +74,7 @@ export async function GET() {
       url: r.url,
       lifecycleStatus: r.lifecycleStatus ?? '',
       eventDate: '',
+      ...pickImage(OFFER_DRAWINGS[r.id], r.image),
     })),
     ...eventRecords.map(r => ({
       id: r.id,
@@ -81,6 +85,7 @@ export async function GET() {
       url: r.url,
       lifecycleStatus: r.lifecycleStatus ?? '',
       eventDate: r.eventDate,
+      ...pickImage(EVENT_DRAWINGS[r.id], `/covers/events/${r.id}.4x3.svg`),
     })),
   ].sort((a, b) => a.kind.localeCompare(b.kind) || a.id.localeCompare(b.id))
 
