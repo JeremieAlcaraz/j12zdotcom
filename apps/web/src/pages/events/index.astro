@@ -139,7 +139,7 @@ const description = 'Découvrez ce qui se passe autour de vous. Rejoignez des co
       </section>
     )}
 
-    <EventsPastSection client:load pastEvents={pastEvents} />
+    <EventsPastSection client:load pastEvents={pastEvents} builtAt={now.getTime()} />
   </div>
 
 </BaseLayout>

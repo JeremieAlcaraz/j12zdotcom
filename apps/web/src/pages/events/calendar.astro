@@ -50,6 +50,7 @@ const iCalFeedUrl = new URL('/events.ics', Astro.url).href
         upcomingEvents={upcomingEvents}
         pastEvents={pastEvents}
         iCalFeedUrl={iCalFeedUrl}
+        builtAt={now.getTime()}
       />
     </div>
   </div>

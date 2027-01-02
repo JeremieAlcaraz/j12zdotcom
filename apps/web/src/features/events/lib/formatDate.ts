@@ -46,6 +46,26 @@ export function formatEventDate(eventDate: string): string {
   return `${day} ${datePart} ${month} · ${hours}h${minutes}`
 }
 
+const calendarDayFormatter = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: EVENT_TIME_ZONE,
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+})
+
+/** Le jour à Paris, avec le mois compté à partir de 0 comme dans `Date`. */
+export function getParisDay(date: number | string): { year: number; month: number; day: number } | null {
+  const value = new Date(date)
+  if (Number.isNaN(value.getTime())) return null
+
+  const parts = calendarDayFormatter.formatToParts(value)
+  return {
+    year: Number(partValue(parts, 'year')),
+    month: Number(partValue(parts, 'month')) - 1,
+    day: Number(partValue(parts, 'day')),
+  }
+}
+
 const longDateFormatter = new Intl.DateTimeFormat('fr-FR', {
   timeZone: EVENT_TIME_ZONE,
   day: 'numeric',

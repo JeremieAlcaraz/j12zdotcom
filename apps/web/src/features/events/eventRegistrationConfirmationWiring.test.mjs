@@ -10,7 +10,7 @@ describe('event registration confirmation wiring', () => {
 
     expect(source).not.toContain('getWebTelegramEventsChannelConfig')
     expect(source).not.toContain('telegramEventsChannelUrl')
-    expect(source).toMatch(/<EventDetailView\s+client:load\s+event=\{event\}\s+body=\{body\}\s*\/>/s)
+    expect(source).toMatch(/<EventDetailView\s+client:load\s+event=\{event\}\s+body=\{body\}\s+builtAt=\{now\.getTime\(\)\}\s*\/>/s)
   })
 
   it('shows the inline confirmation for direct joins and signup returns without a Telegram dialog', async () => {
