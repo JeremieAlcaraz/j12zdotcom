@@ -29,6 +29,7 @@ import { FREE_TICKET } from '@features/shop/content/freeTicket'
 import { WORKSHOP_PAGES, illustrateSteps } from '../model/workshop-pages'
 import { isEventOver, pickRelatedEvents } from '../lib/relatedEvents'
 import { splitEventBody } from '../lib/eventSections'
+import { useNow } from '../lib/useNow'
 
 function buildEventSignupUrl(event: EventDetail): string {
   const returnTo = `/events/${event.id}`
@@ -52,6 +53,8 @@ import confetti from 'canvas-confetti';
 interface EventDetailViewProps {
   event: EventDetail;
   body: string;
+  /** Date du build, en millisecondes. */
+  builtAt: number;
 }
 
 function EventHostAvatar({ name }: { name: string }) {
@@ -64,10 +67,10 @@ function EventHostAvatar({ name }: { name: string }) {
   )
 }
 
-export default function EventDetailView({ event, body }: EventDetailViewProps) {
+export default function EventDetailView({ event, body, builtAt }: EventDetailViewProps) {
   return (
     <AuthGateProvider>
-      <EventDetailViewContent event={event} body={body} />
+      <EventDetailViewContent event={event} body={body} builtAt={builtAt} />
     </AuthGateProvider>
   )
 }
@@ -290,7 +293,8 @@ function useJoinEvent(
   return { status, ticketNotice, notice, setNotice, join, unregister }
 }
 
-function EventDetailViewContent({ event, body }: EventDetailViewProps) {
+function EventDetailViewContent({ event, body, builtAt }: EventDetailViewProps) {
+  const now = useNow(builtAt)
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
   const [isNoTicketModalOpen, setIsNoTicketModalOpen] = useState(false);
@@ -370,10 +374,10 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
   const isMasterclass = event.format?.trim().toLowerCase() === 'masterclass'
 
   const isEventPast = event.eventDate
-    ? isEventOver(event.eventDate, Date.now())
+    ? isEventOver(event.eventDate, now)
     : (event.isPast ?? false)
 
-  const related = pickRelatedEvents({ eventDate: event.eventDate, upcoming: event.upcomingEvents ?? [], replays: event.replays ?? [] }, Date.now())
+  const related = pickRelatedEvents({ eventDate: event.eventDate, upcoming: event.upcomingEvents ?? [], replays: event.replays ?? [] }, now)
   const eventSignupUrl = buildEventSignupUrl(event);
   const eventReturnTo = `/events/${event.id}`;
   const isRegistrationConfirmed = isAlreadyRegistered || joinStatus === 'registered' || joinStatus === 'already_registered';
@@ -440,7 +444,7 @@ function EventDetailViewContent({ event, body }: EventDetailViewProps) {
         <header className="soft-wrap event-page__top">
           <a href="/events" className="soft-link">Retour aux événements</a>
           {isEventPast && <EventOverBanner replayUrl={event.replayUrl} />}
-          <EventTicket event={event} isPast={isEventPast} isMasterclass={isMasterclass}>
+          <EventTicket event={event} now={now} isPast={isEventPast} isMasterclass={isMasterclass}>
             {participantsLabel && <p className="event-ticket__people">{participantsLabel}</p>}
             {urgencyLabel && !isEventPast && <p className="event-ticket__people"><strong>{urgencyLabel}</strong></p>}
             {!isEventPast && renderMainAction(false)}

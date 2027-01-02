@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight, LayoutList, Calendar as CalendarIcon, MapPin
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import type { EventCard as EventCardType } from '../model/types';
+import { getParisDay } from '../lib/formatDate';
+import { useNow } from '../lib/useNow';
 import ICalModal from './ICalModal';
 import { SegmentedControl } from '@jeremie/ui/molecules/SegmentedControl';
 
@@ -15,24 +17,21 @@ interface CalendarViewProps {
   upcomingEvents: EventCardType[];
   pastEvents: EventCardType[];
   iCalFeedUrl: string;
+  /** Date du build, en millisecondes. */
+  builtAt: number;
 }
 
-const getCurrentMonthStart = () => {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth(), 1);
-};
-
-export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }: CalendarViewProps) {
+export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl, builtAt }: CalendarViewProps) {
   const [view, setView] = useState<'month' | 'list'>('month');
   const [activeFilter, setActiveFilter] = useState('Tous');
   const [isICalModalOpen, setIsICalModalOpen] = useState(false);
 
-  // Current date state for navigation. Defaults to the visitor's current month.
-  const [currentDate, setCurrentDate] = useState(getCurrentMonthStart);
+  const today = getParisDay(useNow(builtAt))!;
+  // Mois affiché, compté à partir du mois en cours.
+  const [monthOffset, setMonthOffset] = useState(0);
+  const currentDate = new Date(today.year, today.month + monthOffset, 1);
 
   const days = ['L', 'M', 'M', 'J', 'V']; // Lun, Mar, Mer, Jeu, Ven
-  const now = new Date();
-  const today = now.getDate();
 
   const filters = ['Tous', 'Bien-être', 'Art', 'Social', 'Musique', 'Atelier', 'Tech', 'Bénévolat'];
 
@@ -41,12 +40,8 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
 
   // Helper to parse date string to day number for a given month/year
   const getEventDay = (dateStr: string, month: number, year: number) => {
-    const eventDate = new Date(dateStr);
-    if (!isNaN(eventDate.getTime())) {
-      if (eventDate.getMonth() === month && eventDate.getFullYear() === year) {
-        return eventDate.getDate();
-      }
-    }
+    const eventDay = getParisDay(dateStr);
+    if (eventDay?.month === month && eventDay.year === year) return eventDay.day;
     // Fallback for French/English month abbreviations in date strings
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const monthsFr = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"];
@@ -88,15 +83,15 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
   const calendarDays = getDaysInMonth(currentMonth, currentYear);
 
   const handlePrevMonth = () => {
-    setCurrentDate(new Date(currentYear, currentMonth - 1, 1));
+    setMonthOffset(monthOffset - 1);
   };
 
   const handleNextMonth = () => {
-    setCurrentDate(new Date(currentYear, currentMonth + 1, 1));
+    setMonthOffset(monthOffset + 1);
   };
 
   const handleToday = () => {
-    setCurrentDate(getCurrentMonthStart());
+    setMonthOffset(0);
   };
 
   const monthName = currentDate.toLocaleString('fr-FR', { month: 'long' });
@@ -210,7 +205,7 @@ export default function CalendarView({ upcomingEvents, pastEvents, iCalFeedUrl }
             <div className="grid grid-cols-5 gap-4">
               {calendarDays.map((day, index) => {
                 const event = eventsByDay[day];
-                const isToday = day === today && currentMonth === now.getMonth() && currentYear === now.getFullYear();
+                const isToday = day === today.day && monthOffset === 0;
 
                 return (
                   <div

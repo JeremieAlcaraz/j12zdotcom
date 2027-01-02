@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import { EVENT_DRAWINGS } from '../model/event-drawings'
 import type { EventDetail } from '../model/types'
-import { getEventTicketDate } from '../lib/formatDate'
+import { getEventTicketDate, getParisDay } from '../lib/formatDate'
 import EventLevelBadge from './EventLevelBadge'
 
 interface EventTicketProps {
   event: EventDetail
+  now: number
   isPast: boolean
   isMasterclass: boolean
   /** Bouton d'inscription, replay et liens, dans le talon. */
@@ -13,11 +14,11 @@ interface EventTicketProps {
 }
 
 /** Le haut de la fiche : un billet, avec la date et l'inscription dans le talon. */
-export default function EventTicket({ event, isPast, isMasterclass, children }: EventTicketProps) {
+export default function EventTicket({ event, now, isPast, isMasterclass, children }: EventTicketProps) {
   const drawing = EVENT_DRAWINGS[event.id]
   const date = getEventTicketDate(event.eventDate, event.eventEndDate)
   const isOnline = !event.location || event.location.trim().toLowerCase() === 'en ligne'
-  const showYear = date && Number(date.year) !== new Date().getFullYear() && isPast
+  const showYear = date && Number(date.year) !== getParisDay(now)?.year && isPast
 
   return (
     <div className="event-ticket">

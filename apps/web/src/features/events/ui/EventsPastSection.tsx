@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, MotionConfig } from 'motion/react'
 import type { EventCard } from '../model/types'
 import { formatEventLongDate } from '../lib/formatDate'
+import { useNow } from '../lib/useNow'
 
 const FILTERS = [
   { label: 'Tous', themes: null },
@@ -15,9 +16,12 @@ const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000
 interface EventsPastSectionProps {
   /** Du plus récent au plus ancien. */
   pastEvents: EventCard[]
+  /** Date du build, en millisecondes. */
+  builtAt: number
 }
 
-export default function EventsPastSection({ pastEvents }: EventsPastSectionProps) {
+export default function EventsPastSection({ pastEvents, builtAt }: EventsPastSectionProps) {
+  const now = useNow(builtAt)
   const [filter, setFilter] = useState(FILTERS[0])
   const [showAll, setShowAll] = useState(false)
 
@@ -57,7 +61,7 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
             >
               <time dateTime={event.eventDate}>{formatEventLongDate(event.eventDate)}</time>
               <a className="events-list__title" href={`/events/${event.id}`}>{event.title}</a>
-              <ReplayStatus event={event} />
+              <ReplayStatus event={event} now={now} />
             </motion.li>
           ))}
         </ul>
@@ -75,9 +79,9 @@ export default function EventsPastSection({ pastEvents }: EventsPastSectionProps
 }
 
 /** Simple mention : toute la ligne mène à la fiche, où se trouve le bouton du replay. */
-function ReplayStatus({ event }: { event: EventCard }) {
+function ReplayStatus({ event, now }: { event: EventCard; now: number }) {
   if (event.replayUrl) return <span className="events-list__status">Replay disponible</span>
 
   const endedAt = new Date(event.eventEndDate ?? event.eventDate).getTime()
-  return Date.now() - endedAt < SEVEN_DAYS_MS ? <span className="events-list__status">Replay bientôt disponible</span> : null
+  return now - endedAt < SEVEN_DAYS_MS ? <span className="events-list__status">Replay bientôt disponible</span> : null
 }

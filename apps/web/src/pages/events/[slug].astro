@@ -80,6 +80,6 @@ const description = data.excerpt || body.substring(0, 160).trim()
 
 <BaseLayout title={title} description={description} image={socialImage}>
   <div slot="hero">
-    <EventDetailView client:load event={event} body={body} />
+    <EventDetailView client:load event={event} body={body} builtAt={now.getTime()} />
   </div>
 </BaseLayout>
