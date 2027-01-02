@@ -2,56 +2,35 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '@/layouts/Base.astro'
 import { CalendarView } from '@features/events'
-import '@features/events/ui/events.css'
-import { isPastEvent, isPublicContent } from '@/content/visibility'
+import { EVENT_DRAWINGS } from '@features/events/model/event-drawings'
+import '@features/events/ui/events-calendar.css'
+import { isPublicContent } from '@/content/visibility'
 
-const allEvents = await getCollection('events', ({ data }) =>
+const events = await getCollection('events', ({ data }) =>
   isPublicContent({
     editorialStatus: data.editorialStatus,
     lifecycleStatus: data.lifecycleStatus,
   })
 )
 
-const now = new Date()
+const workshops = events.map(({ id, data }) => ({
+  id,
+  title: data.title,
+  eventDate: data.eventDate,
+  eventEndDate: data.eventEndDate,
+  lifecycleStatus: data.lifecycleStatus,
+  location: data.location,
+  level: data.level,
+  hasReplay: Boolean(data.replayUrl),
+  image: EVENT_DRAWINGS[id]?.src ?? `/covers/events/${id}.4x3.svg?v=4`,
+  tone: EVENT_DRAWINGS[id]?.tone,
+}))
 
-const upcomingEvents = allEvents
-  .filter(e => !isPastEvent({
-    lifecycleStatus: e.data.lifecycleStatus,
-    eventDate: e.data.eventDate,
-    now,
-  }))
-  .map(e => ({ id: e.id, ...e.data }))
-
-const pastEvents = allEvents
-  .filter(e => isPastEvent({
-    lifecycleStatus: e.data.lifecycleStatus,
-    eventDate: e.data.eventDate,
-    now,
-  }))
-  .map(e => ({ id: e.id, ...e.data }))
-
-const title = 'Calendrier des événements'
-const description = 'Vue calendrier de tous les événements à venir et passés.'
-const iCalFeedUrl = new URL('/events.ics', Astro.url).href
+const title = 'Calendrier des ateliers'
+const description = 'Les prochains ateliers, en direct et en ligne, et ceux qui sont déjà passés.'
+const feedUrl = new URL('/events.ics', Astro.url).href
 ---
 
-<BaseLayout title={title} description={description} contentWidth="full">
-  <div class="min-h-screen pb-20 overflow-x-hidden">
-    <div class="pt-12">
-      <a
-        href="/events"
-        class="inline-flex items-center gap-2 transition-colors font-medium mb-4 hover:opacity-80"
-        style="color: var(--card-text-muted);"
-      >
-        ← Retour à l'accueil
-      </a>
-      <CalendarView
-        client:load
-        upcomingEvents={upcomingEvents}
-        pastEvents={pastEvents}
-        iCalFeedUrl={iCalFeedUrl}
-        builtAt={now.getTime()}
-      />
-    </div>
-  </div>
+<BaseLayout title={title} description={description}>
+  <CalendarView slot="hero" client:load workshops={workshops} feedUrl={feedUrl} builtAt={Date.now()} />
 </BaseLayout>

@@ -17,7 +17,6 @@ export type { TelegramEventsChannelCtaProps, TelegramEventsChannelCtaVariant } f
 export { default as CalendarView } from './ui/CalendarView'
 export { default as ShareModal } from './ui/ShareModal'
 export { default as CalendarModal } from './ui/CalendarModal'
-export { default as ICalModal } from './ui/ICalModal'
 export * from './ui/HandDrawnIcons'
 export type * from './model/types'
 export * from './model/defaultHost'

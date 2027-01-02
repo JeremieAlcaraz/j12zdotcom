@@ -62,10 +62,15 @@ describe('premier rendu des pages d’ateliers', () => {
     expect(expectSameFirstRender('2026-09-12T10:00:00Z', create)).toContain('Replay bientôt disponible')
   })
 
-  it('garde le mois du build et le jour de Paris dans le calendrier', () => {
-    const create = builtAt =>
-      React.createElement(CalendarView, { upcomingEvents: [workshop], pastEvents: [], iCalFeedUrl: '/events.ics', builtAt })
+  it('garde le jour du build, à Paris, sur le chemin des ateliers', () => {
+    const next = { ...workshop, hasReplay: false }
+    const create = builtAt => React.createElement(CalendarView, { workshops: [next], feedUrl: 'https://exemple.test/events.ics', builtAt })
 
-    expect(expectSameFirstRender('2026-09-01T10:00:00Z', create)).toContain('Atelier test')
+    expect(expectSameFirstRender('2026-09-01T10:00:00Z', create)).toContain('mardi 1 septembre')
+    // Le 9 en UTC, déjà le 10 à Paris.
+    const sameDay = expectSameFirstRender('2026-09-09T22:10:00Z', create)
+    expect(sameDay).toContain('jeudi 10 septembre')
+    expect(sameDay).toContain('aujourd’hui')
+    expect(expectSameFirstRender('2026-09-12T10:00:00Z', create)).toContain('De nouvelles étapes arrivent <!-- -->bientôt')
   })
 })
